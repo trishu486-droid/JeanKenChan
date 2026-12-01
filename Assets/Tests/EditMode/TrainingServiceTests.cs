@@ -46,6 +46,21 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void レベルが上がると最大HPも増える()
+        {
+            var progress = new GameProgress();
+            var before = progress.Stats.MaxHp;
+
+            TrainingService.Train(progress, Boxing());
+            Assert.That(progress.Stats.MaxHp, Is.EqualTo(before), "レベルが上がるまでは増えない");
+
+            var result = TrainingService.Train(progress, Boxing());
+
+            Assert.That(result.MaxHpGained, Is.EqualTo(LevelCurve.MaxHpPerLevel));
+            Assert.That(progress.Stats.MaxHp, Is.EqualTo(before + LevelCurve.MaxHpPerLevel));
+        }
+
+        [Test]
         public void 一度に複数レベル上がることもある()
         {
             var progress = new GameProgress();

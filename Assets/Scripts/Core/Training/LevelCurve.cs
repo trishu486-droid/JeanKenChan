@@ -7,6 +7,13 @@ namespace JeanKenChan.Core.Training
     {
         public const int MaxLevel = 20;
 
+        /// <summary>
+        /// レベルが1つ上がるごとに増える最大HP。
+        /// これが 0 だと、鍛えて攻撃力だけが上がり、試合が短くなって運の比重が増す
+        /// （＝育てた手応えが出ない）ので、HP も一緒に伸ばしている。仮の値。
+        /// </summary>
+        public const int MaxHpPerLevel = 10;
+
         /// <summary><paramref name="level"/> から次のレベルに上がるのに必要な経験値。</summary>
         public static int ExpToNext(int level)
         {

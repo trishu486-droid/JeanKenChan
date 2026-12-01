@@ -25,6 +25,9 @@ namespace JeanKenChan.Core.Training
 
         public int CostGained { get; internal set; }
 
+        /// <summary>レベルアップで増えた最大HP。</summary>
+        public int MaxHpGained { get; internal set; }
+
         public bool LeveledUp => LevelsGained > 0;
     }
 
@@ -81,6 +84,12 @@ namespace JeanKenChan.Core.Training
             if (stats.Level >= LevelCurve.MaxLevel)
             {
                 stats.Exp = 0;
+            }
+
+            if (result.LevelsGained > 0)
+            {
+                result.MaxHpGained = result.LevelsGained * LevelCurve.MaxHpPerLevel;
+                progress.Stats.MaxHp += result.MaxHpGained;
             }
 
             result.NewLevel = stats.Level;

@@ -4,21 +4,55 @@
     "name": "ヤンキー",
     "maxHp": 60,
     "hands": {
-      "gu": { "level": 1, "attack": 2, "critical": 5, "haste": 0 },
-      "choki": { "level": 1, "attack": 1, "critical": 5, "haste": 0 },
-      "pa": { "level": 1, "attack": 1, "critical": 5, "haste": 0 }
+      "gu": {
+        "level": 1,
+        "attack": 2,
+        "critical": 5,
+        "haste": 0
+      },
+      "choki": {
+        "level": 1,
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      },
+      "pa": {
+        "level": 1,
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      }
     },
-    "deck": ["wp_gu_jab", "wp_choki_cut", "wp_pa_push"],
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
     "strategy": "simple"
   },
   {
     "id": "en_alien",
     "name": "宇宙人",
-    "maxHp": 220,
+    "maxHp": 520,
     "hands": {
-      "gu": { "level": 10, "attack": 18, "critical": 20, "haste": 50 },
-      "choki": { "level": 10, "attack": 18, "critical": 20, "haste": 50 },
-      "pa": { "level": 10, "attack": 18, "critical": 20, "haste": 50 }
+      "gu": {
+        "level": 10,
+        "attack": 28,
+        "critical": 20,
+        "haste": 50
+      },
+      "choki": {
+        "level": 10,
+        "attack": 28,
+        "critical": 20,
+        "haste": 50
+      },
+      "pa": {
+        "level": 10,
+        "attack": 28,
+        "critical": 20,
+        "haste": 50
+      }
     },
     "deck": [
       "wp_gu_jab",
