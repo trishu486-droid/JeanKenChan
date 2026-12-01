@@ -1,7 +1,0 @@
-{
-  "id": "dlg_heroine1_date",
-  "nodes": [
-    { "id": "d1", "speaker": "heroine1", "expression": "smile", "text": "ねえ、明日ひま？ 練習、見ててあげる。" },
-    { "id": "d2", "speaker": "player", "text": "……助かる。正直、ひとりだと心が折れそうだった。" }
-  ]
-}

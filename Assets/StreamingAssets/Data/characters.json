@@ -1,0 +1,56 @@
+[
+  {
+    "id": "player",
+    "name": "主人公"
+  },
+  {
+    "id": "ex_girlfriend",
+    "name": "元カノ"
+  },
+  {
+    "id": "yankee",
+    "name": "ヤンキー"
+  },
+  {
+    "id": "alien",
+    "name": "宇宙人"
+  },
+  {
+    "id": "champion",
+    "name": "じゃけチャン王者"
+  },
+  {
+    "id": "mea",
+    "name": "めあ",
+    "fullName": "芦田 愛（旧姓：春日）",
+    "romanceable": true
+  },
+  {
+    "id": "run",
+    "name": "るん",
+    "fullName": "月島 瑠偉",
+    "romanceable": true
+  },
+  {
+    "id": "rui",
+    "name": "るい",
+    "fullName": "月島 瑠偉（素顔）"
+  },
+  {
+    "id": "ribbon",
+    "name": "りぼん",
+    "fullName": "蝶野 結",
+    "romanceable": true
+  },
+  {
+    "id": "fly",
+    "name": "フライ",
+    "fullName": "早瀬 翔子",
+    "romanceable": true
+  },
+  {
+    "id": "shal",
+    "name": "しゃる",
+    "fullName": "朝倉 灯"
+  }
+]

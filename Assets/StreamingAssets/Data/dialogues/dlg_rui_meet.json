@@ -1,0 +1,43 @@
+{
+  "id": "dlg_rui_meet",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "昼の河原。土手に座って、ぼんやり川を眺めている青年がいた。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "線が細くて、どこかで見たことのある横顔だった。"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……ここ、座る？ 空いてるよ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "どうも。"
+    },
+    {
+      "id": "a5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "静かでいいでしょ。ここなら、誰も僕のことを見てないから。"
+    },
+    {
+      "id": "a6",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "僕、るい。……君、なんか話しやすいね。"
+    },
+    {
+      "id": "a7",
+      "speaker": null,
+      "text": "結局、日が傾くまで、どうでもいい話をした。"
+    }
+  ]
+}

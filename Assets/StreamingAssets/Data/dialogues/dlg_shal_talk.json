@@ -1,0 +1,33 @@
+{
+  "id": "dlg_shal_talk",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "あ、お兄さん！ 今日も来てくれたんですね〜。"
+    },
+    {
+      "id": "a2",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "今日の企画は『公園のハトとじゃんけんしてみた』です！"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "……ハトは手を出さないだろ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "そこがいいんですよ〜！ 永遠にあいこ！"
+    },
+    {
+      "id": "a5",
+      "speaker": null,
+      "text": "再生数は、12回だった。"
+    }
+  ]
+}

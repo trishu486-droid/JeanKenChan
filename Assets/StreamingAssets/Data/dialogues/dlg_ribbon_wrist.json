@@ -1,0 +1,118 @@
+{
+  "id": "dlg_ribbon_wrist",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "閉店まで、あと十日。りぼんは毎晩、店が閉まるまで同じ台の前にいる。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "曲の途中で、彼女の手が止まった。右手首を押さえて、うずくまる。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "tired",
+      "text": "……平気。いつものこと。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "tired",
+      "text": "あと少しなの。あと少しで、届くのに。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "どうする？",
+      "choices": [
+        {
+          "text": "もうやめろ。手が壊れるぞ",
+          "next": "s1",
+          "effects": {
+            "affection": {
+              "ribbon": -10
+            },
+            "setFlags": [
+              "ribbon_bad"
+            ]
+          }
+        },
+        {
+          "text": "りぼんなら取れる。がんばれ",
+          "next": "p1",
+          "effects": {
+            "affection": {
+              "ribbon": -10
+            },
+            "setFlags": [
+              "ribbon_bad"
+            ]
+          }
+        },
+        {
+          "text": "閉店の日まで休もう。最後の一曲は、隣で見てるから",
+          "next": "k1",
+          "effects": {
+            "affection": {
+              "ribbon": 10
+            },
+            "setFlags": [
+              "ribbon_promise"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "speaker": "ribbon",
+      "expression": "angry",
+      "text": "……あんたに、何がわかるの。"
+    },
+    {
+      "id": "s2",
+      "speaker": null,
+      "text": "彼女は鞄をつかんで、店を出ていった。",
+      "end": true
+    },
+    {
+      "id": "p1",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……うん。ありがと。"
+    },
+    {
+      "id": "p2",
+      "speaker": null,
+      "text": "その夜、彼女は閉店まで叩き続けた。何度も、何度も、右の手首を押さえながら。",
+      "end": true
+    },
+    {
+      "id": "k1",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "……最後の一曲。"
+    },
+    {
+      "id": "k2",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "スコア、出なくても？"
+    },
+    {
+      "id": "k3",
+      "speaker": "player",
+      "text": "出なくても。"
+    },
+    {
+      "id": "k4",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……ばか。じゃあ、休む。閉店の日まで。",
+      "end": true
+    }
+  ]
+}

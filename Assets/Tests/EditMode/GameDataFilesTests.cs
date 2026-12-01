@@ -103,14 +103,14 @@ namespace JeanKenChan.Tests
             Assert.That(tutorial.Id, Is.EqualTo("ev_tutorial_yankee"));
             EventRunner.Apply(tutorial, progress);
 
-            // 3日目の夜、コンビニでヒロインと出会える
-            progress.SetCalendar(new GameCalendar(null, 3, TimeSlot.Night));
-            var meet = selector.Select("convenience_store", progress);
+            // 5日目の昼、商店街を選んだ時点でりぼんと出会える
+            progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
+            var meet = selector.Select("shopping_street", progress);
             Assert.That(meet, Is.Not.Null);
-            Assert.That(meet.Id, Is.EqualTo("ev_heroine1_meet"));
+            Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
 
             var outcome = EventRunner.Apply(meet, progress);
-            Assert.That(outcome.UnlockedAffectionHeroine, Is.EqualTo("heroine1"));
+            Assert.That(outcome.UnlockedAffectionHeroine, Is.EqualTo("ribbon"));
             Assert.That(database.Dialogues.ContainsKey(outcome.DialogueId), Is.True);
         }
 
@@ -124,46 +124,161 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 通い続ければ夏休みのうちに彼女にできる()
+        public void 通い続ければ夏休みのうちにりぼんを彼女にできる()
         {
             var session = new GameSession(Load());
 
-            // 毎回コンビニに行き、選択肢は常に好感度が上がる方（先頭）を選ぶ
+            // 毎回商店街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
             while (true)
             {
-                var result = session.Visit("convenience_store");
-                if (result.HasDialogue)
+                var choice = session.ChooseArea("shopping_street");
+                var result = choice.Result;
+                if (choice.NeedsSpotChoice)
                 {
-                    var player = session.CreateDialoguePlayer(result.Dialogue);
-                    var steps = 0;
-                    while (!player.IsFinished)
+                    var spot = choice.Spots[0];
+                    foreach (var candidate in choice.Spots)
                     {
-                        if (player.IsWaitingForChoice)
+                        if (candidate.Id == "game_center")
                         {
-                            player.Choose(0);
+                            spot = candidate;
                         }
-                        else
-                        {
-                            player.Advance();
-                        }
-
-                        Assert.That(++steps, Is.LessThan(500), "会話 " + result.Dialogue.Id + " が終わらない");
                     }
+
+                    result = session.Visit(spot.Id);
                 }
 
+                PlayDialogueWithBestChoices(session, result);
                 if (!result.HasNextAction)
                 {
                     break;
                 }
             }
 
-            Assert.That(session.Progress.Flags.Contains("met_heroine1"), Is.True, "出会えていない");
-            Assert.That(session.Progress.Flags.Contains("dated_heroine1"), Is.True, "デートまで行けていない");
-            Assert.That(session.Progress.Flags.Contains("couple_heroine1"), Is.True, "彼女にできていない");
+            var flags = session.Progress.Flags;
+            Assert.That(flags.Contains("met_ribbon"), Is.True, "出会えていない");
+            Assert.That(flags.Contains("ribbon_gamer_known"), Is.True, "夜のゲーセンの顔を知れていない");
+            Assert.That(flags.Contains("ribbon_closing_known"), Is.True, "閉店を知れていない");
+            Assert.That(flags.Contains("ribbon_promise"), Is.True, "手首の山場で約束できていない");
+            Assert.That(flags.Contains("ribbon_bad"), Is.False, "正解を選んでいるのに BAD に入っている");
+            Assert.That(flags.Contains("couple_ribbon"), Is.True, "彼女にできていない");
             Assert.That(
-                session.Progress.OwnedWeaponIds.Contains("wp_gu_lovepunch"),
+                session.Progress.OwnedWeaponIds.Contains("wp_pa_fullcombo"),
                 Is.True,
                 "彼女になると手に入るウェポンが入手できていない");
+        }
+
+        [Test]
+        public void りぼんの山場で選択を誤るとBADに入る()
+        {
+            var session = new GameSession(Load());
+            session.Progress.SetCalendar(new GameCalendar(null, 45, TimeSlot.Night));
+            session.Progress.Flags.Add("met_ribbon");
+            session.Progress.Flags.Add("ribbon_gamer_known");
+            session.Progress.Flags.Add("ribbon_closing_known");
+            session.Progress.AddAffection("ribbon", 60);
+
+            var wrist = session.Visit("game_center");
+            Assert.That(wrist.Event.Id, Is.EqualTo("ev_ribbon_wrist"));
+
+            var player = session.CreateDialoguePlayer(wrist.Dialogue);
+            while (!player.IsWaitingForChoice)
+            {
+                player.Advance();
+            }
+
+            player.Choose(1); // 「がんばれ」と背中を押す
+
+            Assert.That(session.Progress.Flags.Contains("ribbon_bad"), Is.True);
+            var next = session.Visit("game_center");
+            Assert.That(next.Event.Id, Is.EqualTo("ev_ribbon_bad"));
+        }
+
+        [Test]
+        public void 出会うとエリアの行き先が増える()
+        {
+            var session = new GameSession(Load());
+            session.Progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
+            session.Progress.Flags.Add("prologue_done");
+            session.Progress.Flags.Add("tutorial_done");
+
+            Assert.That(SpotIds(session, "shopping_street"), Does.Not.Contain("game_center"));
+
+            var choice = session.ChooseArea("shopping_street");
+            Assert.That(choice.NeedsSpotChoice, Is.False, "出会いはエリアを選んだ時点で起きる");
+            Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
+
+            session.Progress.SetCalendar(new GameCalendar(null, 6, TimeSlot.Day));
+            Assert.That(SpotIds(session, "shopping_street"), Does.Contain("game_center"));
+        }
+
+        [Test]
+        public void ゲーセンは閉店日を過ぎると行けなくなる()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("met_ribbon");
+
+            session.Progress.SetCalendar(new GameCalendar(null, 57, TimeSlot.Night));
+            Assert.That(SpotIds(session, "shopping_street"), Does.Contain("game_center"));
+
+            session.Progress.SetCalendar(new GameCalendar(null, 58, TimeSlot.Day));
+            Assert.That(SpotIds(session, "shopping_street"), Does.Not.Contain("game_center"));
+        }
+
+        private static System.Collections.Generic.List<string> SpotIds(GameSession session, string areaId)
+        {
+            var ids = new System.Collections.Generic.List<string>();
+            foreach (var spot in session.AvailableSpots(areaId))
+            {
+                ids.Add(spot.Id);
+            }
+
+            return ids;
+        }
+
+        /// <summary>会話を最後まで進める。選択肢では好感度がいちばん上がるものを選ぶ。</summary>
+        private static void PlayDialogueWithBestChoices(GameSession session, VisitResult result)
+        {
+            if (!result.HasDialogue)
+            {
+                return;
+            }
+
+            var player = session.CreateDialoguePlayer(result.Dialogue);
+            var steps = 0;
+            while (!player.IsFinished)
+            {
+                if (player.IsWaitingForChoice)
+                {
+                    var best = 0;
+                    var bestScore = int.MinValue;
+                    for (var i = 0; i < player.Current.Choices.Count; i++)
+                    {
+                        var score = 0;
+                        var effects = player.Current.Choices[i].Effects;
+                        if (effects?.Affection != null)
+                        {
+                            foreach (var pair in effects.Affection)
+                            {
+                                score += pair.Value;
+                            }
+                        }
+
+                        if (score > bestScore)
+                        {
+                            best = i;
+                            bestScore = score;
+                        }
+                    }
+
+                    player.Choose(best);
+                }
+                else
+                {
+                    player.Advance();
+                }
+
+                Assert.That(++steps, Is.LessThan(500), "会話 " + result.Dialogue.Id + " が終わらない");
+            }
         }
 
         [Test]

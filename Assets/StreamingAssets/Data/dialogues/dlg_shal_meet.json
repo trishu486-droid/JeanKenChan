@@ -1,0 +1,50 @@
+{
+  "id": "dlg_shal_meet",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "商店街の真ん中で、スマホに向かって手を振っている女の子がいる。"
+    },
+    {
+      "id": "a2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！ しゃるずキッチンでおなじみ、しゃるです！"
+    },
+    {
+      "id": "a3",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "今日はですね〜、商店街のコロッケを……あっ。"
+    },
+    {
+      "id": "a4",
+      "speaker": null,
+      "text": "目が合った。"
+    },
+    {
+      "id": "a5",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "お兄さん、もしかして……視聴者さん!?"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "いや、違う。"
+    },
+    {
+      "id": "a7",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "ですよね〜。登録者、まだ37人なんで……。"
+    },
+    {
+      "id": "a8",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "でもでも！ お兄さん、なんか面白そうな顔してる。そこの公園で撮影してるんで、よかったら見に来てください！"
+    }
+  ]
+}

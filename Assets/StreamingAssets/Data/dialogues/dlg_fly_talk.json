@@ -1,0 +1,63 @@
+{
+  "id": "dlg_fly_talk",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "よう。また来たのか。"
+    },
+    {
+      "id": "a2",
+      "speaker": "fly",
+      "expression": "tired",
+      "text": "……ふぁ。悪い、昨日も仕事でさ。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "なんて言う？",
+      "choices": [
+        {
+          "text": "さすが、タフだな",
+          "next": "p1",
+          "effects": {}
+        },
+        {
+          "text": "無理すんなよ",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "fly": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "当たり前だろ。あたしを誰だと思ってんだ。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "fly",
+      "expression": "surprised",
+      "text": "……は？ 誰が無理してるって？"
+    },
+    {
+      "id": "g2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "……ほっとけ。"
+    },
+    {
+      "id": "g3",
+      "speaker": null,
+      "text": "そう言いながら、彼女はしばらく黙って夜景を見ていた。",
+      "end": true
+    }
+  ]
+}

@@ -3,9 +3,9 @@
     "id": "ev_prologue",
     "type": "story",
     "place": null,
+    "timeSlot": "day",
     "dayMin": 1,
     "dayMax": 1,
-    "timeSlot": "day",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -38,119 +38,63 @@
     },
     "priority": 900,
     "dialogueId": "dlg_tutorial_yankee",
+    "battle": "en_yankee",
     "effects": {
       "setFlags": [
         "tutorial_done"
       ]
-    },
-    "battle": "en_yankee"
-  },
-  {
-    "id": "ev_heroine1_meet",
-    "type": "romance",
-    "heroine": "heroine1",
-    "place": "convenience_store",
-    "timeSlot": "night",
-    "dayMin": 3,
-    "dayMax": 20,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [
-        "met_heroine1"
-      ],
-      "affectionMin": null
-    },
-    "priority": 10,
-    "dialogueId": "dlg_heroine1_meet",
-    "effects": {
-      "setFlags": [
-        "met_heroine1"
-      ],
-      "unlockAffectionMeter": "heroine1"
     }
   },
   {
-    "id": "ev_heroine1_talk",
+    "id": "ev_festival_ribbon",
     "type": "romance",
-    "heroine": "heroine1",
-    "place": "convenience_store",
+    "heroine": "ribbon",
+    "place": null,
     "timeSlot": "night",
-    "dayMin": 3,
-    "dayMax": 59,
+    "dayMin": 35,
+    "dayMax": 35,
     "conditions": {
       "flagsRequired": [
-        "met_heroine1"
+        "ribbon_gamer_known"
       ],
-      "flagsForbidden": [],
-      "affectionMin": null
+      "flagsForbidden": [
+        "festival_done",
+        "ribbon_end"
+      ],
+      "affectionMin": 30
     },
-    "priority": 5,
-    "dialogueId": "dlg_heroine1_talk",
-    "repeatable": true,
+    "priority": 600,
+    "dialogueId": "dlg_festival_ribbon",
     "effects": {
+      "setFlags": [
+        "festival_done"
+      ],
       "affection": {
-        "heroine1": 3
+        "ribbon": 5
       }
     }
   },
   {
-    "id": "ev_heroine1_date",
-    "type": "romance",
-    "heroine": "heroine1",
-    "place": "convenience_store",
+    "id": "ev_festival_shal",
+    "type": "story",
+    "place": null,
     "timeSlot": "night",
-    "dayMin": 10,
-    "dayMax": 50,
+    "dayMin": 35,
+    "dayMax": 35,
     "conditions": {
       "flagsRequired": [
-        "met_heroine1"
+        "met_shal"
       ],
       "flagsForbidden": [
-        "dated_heroine1"
+        "festival_done"
       ],
-      "affectionMin": 20
+      "affectionMin": null
     },
-    "priority": 20,
-    "dialogueId": "dlg_heroine1_date",
+    "priority": 550,
+    "dialogueId": "dlg_festival_shal",
     "effects": {
       "setFlags": [
-        "dated_heroine1"
-      ],
-      "affection": {
-        "heroine1": 5
-      }
-    }
-  },
-  {
-    "id": "ev_heroine1_couple",
-    "type": "romance",
-    "heroine": "heroine1",
-    "place": "convenience_store",
-    "timeSlot": "night",
-    "dayMin": 30,
-    "dayMax": 58,
-    "conditions": {
-      "flagsRequired": [
-        "dated_heroine1"
-      ],
-      "flagsForbidden": [
-        "couple_heroine1"
-      ],
-      "affectionMin": 45
-    },
-    "priority": 30,
-    "dialogueId": "dlg_heroine1_couple",
-    "effects": {
-      "setFlags": [
-        "couple_heroine1"
-      ],
-      "affection": {
-        "heroine1": 10
-      },
-      "grantWeapons": [
-        "wp_gu_lovepunch"
+        "festival_done"
       ]
     }
   },
@@ -158,9 +102,9 @@
     "id": "ev_summer_festival",
     "type": "story",
     "place": null,
+    "timeSlot": "night",
     "dayMin": 35,
     "dayMax": 35,
-    "timeSlot": "night",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -180,9 +124,9 @@
     "id": "ev_alien_invasion",
     "type": "story",
     "place": null,
+    "timeSlot": "night",
     "dayMin": 59,
     "dayMax": 59,
-    "timeSlot": "night",
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -194,20 +138,20 @@
     },
     "priority": 950,
     "dialogueId": "dlg_alien_invasion",
+    "battle": "en_alien",
     "effects": {
       "setFlags": [
         "alien_done"
       ]
-    },
-    "battle": "en_alien"
+    }
   },
   {
     "id": "ev_finals",
     "type": "story",
     "place": null,
+    "timeSlot": "day",
     "dayMin": 60,
     "dayMax": 60,
-    "timeSlot": "day",
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -224,6 +168,429 @@
       "setFlags": [
         "finals_done"
       ]
+    }
+  },
+  {
+    "id": "ev_ribbon_meet",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "shopping_street",
+    "timeSlot": "day",
+    "dayMin": 5,
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_ribbon"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_ribbon_meet",
+    "effects": {
+      "setFlags": [
+        "met_ribbon"
+      ],
+      "unlockAffectionMeter": "ribbon"
+    }
+  },
+  {
+    "id": "ev_ribbon_night",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_ribbon"
+      ],
+      "flagsForbidden": [
+        "ribbon_gamer_known"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_ribbon_night",
+    "effects": {
+      "setFlags": [
+        "ribbon_gamer_known"
+      ],
+      "affection": {
+        "ribbon": 5
+      }
+    }
+  },
+  {
+    "id": "ev_ribbon_talk",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_gamer_known"
+      ],
+      "flagsForbidden": [
+        "ribbon_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_ribbon_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "ribbon": 3
+      }
+    }
+  },
+  {
+    "id": "ev_ribbon_closing",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 30,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_gamer_known"
+      ],
+      "flagsForbidden": [
+        "ribbon_closing_known",
+        "ribbon_end"
+      ],
+      "affectionMin": 25
+    },
+    "priority": 60,
+    "dialogueId": "dlg_ribbon_closing",
+    "effects": {
+      "setFlags": [
+        "ribbon_closing_known"
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_wrist",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "timeSlot": "night",
+    "dayMin": 45,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_closing_known"
+      ],
+      "flagsForbidden": [
+        "ribbon_wrist_done",
+        "ribbon_end"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 70,
+    "dialogueId": "dlg_ribbon_wrist",
+    "effects": {
+      "setFlags": [
+        "ribbon_wrist_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_bad",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_bad"
+      ],
+      "flagsForbidden": [
+        "ribbon_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_ribbon_bad",
+    "effects": {
+      "setFlags": [
+        "ribbon_end"
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_lastsong",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "timeSlot": "night",
+    "dayMin": 55,
+    "dayMax": 57,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [
+        "ribbon_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_ribbon_lastsong",
+    "effects": {
+      "setFlags": [
+        "couple_ribbon",
+        "ribbon_end"
+      ],
+      "affection": {
+        "ribbon": 10
+      },
+      "grantWeapons": [
+        "wp_pa_fullcombo"
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_meet",
+    "type": "story",
+    "place": "shopping_street",
+    "timeSlot": "day",
+    "dayMin": 7,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_shal"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_shal_meet",
+    "effects": {
+      "setFlags": [
+        "met_shal"
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_talk",
+    "type": "story",
+    "place": "park",
+    "timeSlot": "day",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_shal_talk",
+    "repeatable": true,
+    "effects": {}
+  },
+  {
+    "id": "ev_mea_meet",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "downtown",
+    "timeSlot": "night",
+    "dayMin": 10,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_mea"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_mea_meet",
+    "effects": {
+      "setFlags": [
+        "met_mea"
+      ],
+      "unlockAffectionMeter": "mea"
+    }
+  },
+  {
+    "id": "ev_mea_talk",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_mea_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "mea": 3
+      }
+    }
+  },
+  {
+    "id": "ev_run_meet",
+    "type": "romance",
+    "heroine": "run",
+    "place": "downtown",
+    "timeSlot": "night",
+    "dayMin": 15,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_run"
+      ],
+      "affectionMin": null
+    },
+    "priority": 95,
+    "dialogueId": "dlg_run_meet",
+    "effects": {
+      "setFlags": [
+        "met_run"
+      ],
+      "unlockAffectionMeter": "run"
+    }
+  },
+  {
+    "id": "ev_run_talk",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_run"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_run_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 3
+      }
+    }
+  },
+  {
+    "id": "ev_rui_meet",
+    "type": "romance",
+    "heroine": "run",
+    "place": "outskirts",
+    "timeSlot": "day",
+    "dayMin": 16,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "met_run"
+      ],
+      "flagsForbidden": [
+        "met_rui"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_rui_meet",
+    "effects": {
+      "setFlags": [
+        "met_rui"
+      ],
+      "affection": {
+        "run": 3
+      }
+    }
+  },
+  {
+    "id": "ev_rui_talk",
+    "type": "romance",
+    "heroine": "run",
+    "place": "riverbank",
+    "timeSlot": "day",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_rui"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_rui_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 3
+      }
+    }
+  },
+  {
+    "id": "ev_fly_meet",
+    "type": "romance",
+    "heroine": "fly",
+    "place": "outskirts",
+    "timeSlot": "night",
+    "dayMin": 20,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_fly"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_fly_meet",
+    "battle": "en_fly",
+    "effects": {
+      "setFlags": [
+        "met_fly"
+      ],
+      "unlockAffectionMeter": "fly"
+    }
+  },
+  {
+    "id": "ev_fly_talk",
+    "type": "romance",
+    "heroine": "fly",
+    "place": "touge",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_fly_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "fly": 3
+      }
     }
   }
 ]

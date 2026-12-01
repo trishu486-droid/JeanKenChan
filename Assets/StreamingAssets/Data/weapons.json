@@ -8,7 +8,9 @@
     "power": 10,
     "cooldown": 0,
     "effects": [],
-    "obtain": { "type": "initial" }
+    "obtain": {
+      "type": "initial"
+    }
   },
   {
     "id": "wp_gu_straight",
@@ -19,7 +21,11 @@
     "power": 26,
     "cooldown": 2,
     "effects": [],
-    "obtain": { "type": "levelUp", "hand": "gu", "level": 3 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "gu",
+      "level": 3
+    }
   },
   {
     "id": "wp_gu_knuckle",
@@ -30,7 +36,11 @@
     "power": 60,
     "gaugeCost": 100,
     "effects": [],
-    "obtain": { "type": "levelUp", "hand": "gu", "level": 6 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "gu",
+      "level": 6
+    }
   },
   {
     "id": "wp_choki_cut",
@@ -41,7 +51,9 @@
     "power": 9,
     "cooldown": 0,
     "effects": [],
-    "obtain": { "type": "initial" }
+    "obtain": {
+      "type": "initial"
+    }
   },
   {
     "id": "wp_choki_bind",
@@ -52,9 +64,17 @@
     "power": 12,
     "cooldown": 3,
     "effects": [
-      { "type": "sealHand", "amount": 0, "duration": 1 }
+      {
+        "type": "sealHand",
+        "amount": 0,
+        "duration": 1
+      }
     ],
-    "obtain": { "type": "levelUp", "hand": "choki", "level": 3 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "choki",
+      "level": 3
+    }
   },
   {
     "id": "wp_choki_scissors",
@@ -65,7 +85,11 @@
     "power": 55,
     "gaugeCost": 100,
     "effects": [],
-    "obtain": { "type": "levelUp", "hand": "choki", "level": 6 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "choki",
+      "level": 6
+    }
   },
   {
     "id": "wp_pa_push",
@@ -76,7 +100,9 @@
     "power": 11,
     "cooldown": 0,
     "effects": [],
-    "obtain": { "type": "initial" }
+    "obtain": {
+      "type": "initial"
+    }
   },
   {
     "id": "wp_pa_harite",
@@ -87,9 +113,17 @@
     "power": 20,
     "cooldown": 2,
     "effects": [
-      { "type": "attackBuff", "amount": 5, "duration": 2 }
+      {
+        "type": "attackBuff",
+        "amount": 5,
+        "duration": 2
+      }
     ],
-    "obtain": { "type": "levelUp", "hand": "pa", "level": 3 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "pa",
+      "level": 3
+    }
   },
   {
     "id": "wp_pa_yorikiri",
@@ -100,19 +134,30 @@
     "power": 58,
     "gaugeCost": 100,
     "effects": [],
-    "obtain": { "type": "levelUp", "hand": "pa", "level": 6 }
+    "obtain": {
+      "type": "levelUp",
+      "hand": "pa",
+      "level": 6
+    }
   },
   {
-    "id": "wp_gu_lovepunch",
-    "hand": "gu",
+    "id": "wp_pa_fullcombo",
+    "hand": "pa",
     "slot": "special",
-    "name": "ラブリーインパクト",
+    "name": "フルコンボ",
     "cost": 9,
-    "power": 70,
+    "power": 62,
     "gaugeCost": 100,
     "effects": [
-      { "type": "heal", "amount": 15, "duration": 0 }
+      {
+        "type": "gaugeGain",
+        "amount": 60,
+        "duration": 0
+      }
     ],
-    "obtain": { "type": "event", "eventId": "ev_heroine1_couple" }
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_ribbon_lastsong"
+    }
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "id": "dlg_ribbon_talk",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……また来たの。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "どうする？",
+      "choices": [
+        {
+          "text": "一曲、教えてくれ",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "ribbon": 2
+            }
+          }
+        },
+        {
+          "text": "今日のスコアは？",
+          "next": "s1",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……しょうがないな。左手、ずっと遅れてる。",
+      "end": true
+    },
+    {
+      "id": "s1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "まだ足りない。全国まで、あと少し。",
+      "end": true
+    }
+  ]
+}

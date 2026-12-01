@@ -1,0 +1,57 @@
+{
+  "id": "dlg_mea_talk",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "おかえりなさいませ〜！ ……あ、お兄さん！"
+    },
+    {
+      "id": "a2",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "ねえ、昨日送ったメッセージ、見た？ 既読つかなくて、めあ、ちょっと泣いちゃった。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "どう答える？",
+      "choices": [
+        {
+          "text": "ごめん、寝てた。今日はちゃんと来たよ",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "mea": 2
+            }
+          }
+        },
+        {
+          "text": "……泣くほどのこと？",
+          "next": "b1",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "……うん。来てくれたから、いいの。",
+      "end": true
+    },
+    {
+      "id": "b1",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……そうだよね。ごめんね、めあ、重いよね。"
+    },
+    {
+      "id": "b2",
+      "speaker": null,
+      "text": "笑っている顔が、少しだけ引きつって見えた。",
+      "end": true
+    }
+  ]
+}

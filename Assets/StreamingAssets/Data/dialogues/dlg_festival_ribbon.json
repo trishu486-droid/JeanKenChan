@@ -1,0 +1,27 @@
+{
+  "id": "dlg_festival_ribbon",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "夏祭りの夜。りぼんは浴衣ではなく、いつものパーカーで来た。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……人、多すぎ。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "でも、太鼓のリズムは好き。ドン、ドン、カッ。"
+    },
+    {
+      "id": "a4",
+      "speaker": null,
+      "text": "射的の屋台で、彼女は一発も外さなかった。"
+    }
+  ]
+}

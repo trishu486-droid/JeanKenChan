@@ -1,0 +1,66 @@
+{
+  "id": "dlg_run_talk",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "終演後の特典会。るんの列は、今日もいちばん長い。"
+    },
+    {
+      "id": "a2",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "来てくれたんだ！ うれしい！"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "なんて言う？",
+      "choices": [
+        {
+          "text": "今日のセンター、すごかった",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "run": 2
+            }
+          }
+        },
+        {
+          "text": "いつも完璧だけど、疲れない？",
+          "next": "t1",
+          "effects": {
+            "affection": {
+              "run": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "ありがと！ るん、もっとがんばるね！",
+      "end": true
+    },
+    {
+      "id": "t1",
+      "speaker": "run",
+      "expression": "surprised",
+      "text": "……え。"
+    },
+    {
+      "id": "t2",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "つかれないよ〜！ アイドルだもん！"
+    },
+    {
+      "id": "t3",
+      "speaker": null,
+      "text": "握手した手が、少しだけこわばっていた。",
+      "end": true
+    }
+  ]
+}

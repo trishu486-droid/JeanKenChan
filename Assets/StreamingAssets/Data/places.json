@@ -1,35 +1,172 @@
 [
   {
+    "id": "training",
+    "name": "トレーニング",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "shopping_street",
+    "name": "商店街",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "downtown",
+    "name": "繁華街",
+    "timeSlots": [
+      "night"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "outskirts",
+    "name": "郊外（河原・峠）",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {}
+  },
+  {
     "id": "boxing_gym",
     "name": "ボクシングジム",
+    "parent": "training",
     "trainsHand": "gu",
-    "timeSlots": ["day", "night"],
-    "gain": { "exp": 6, "attack": 2, "critical": 1, "haste": 0 }
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {
+      "exp": 6,
+      "attack": 2,
+      "critical": 1,
+      "haste": 0
+    }
   },
   {
     "id": "sewing_class",
     "name": "裁縫・手芸教室",
+    "parent": "training",
     "trainsHand": "choki",
-    "timeSlots": ["day"],
-    "gain": { "exp": 6, "attack": 1, "critical": 2, "haste": 1 }
+    "timeSlots": [
+      "day"
+    ],
+    "gain": {
+      "exp": 6,
+      "attack": 1,
+      "critical": 2,
+      "haste": 1
+    }
   },
   {
     "id": "sumo_dojo",
     "name": "すもう部屋",
+    "parent": "training",
     "trainsHand": "pa",
-    "timeSlots": ["day", "night"],
-    "gain": { "exp": 6, "attack": 3, "critical": 0, "haste": 0 }
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {
+      "exp": 6,
+      "attack": 3,
+      "critical": 0,
+      "haste": 0
+    }
   },
   {
     "id": "gym",
     "name": "ジム",
-    "timeSlots": ["day", "night"],
-    "gain": { "cost": 1 }
+    "parent": "training",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {
+      "cost": 1
+    }
   },
   {
-    "id": "convenience_store",
-    "name": "コンビニ",
-    "timeSlots": ["day", "night"],
+    "id": "game_center",
+    "name": "ゲーセン",
+    "parent": "shopping_street",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "requiredFlags": [
+      "met_ribbon"
+    ],
+    "dayMax": 57,
+    "gain": {
+      "haste": 2
+    }
+  },
+  {
+    "id": "park",
+    "name": "公園",
+    "parent": "shopping_street",
+    "timeSlots": [
+      "day"
+    ],
+    "requiredFlags": [
+      "met_shal"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "maid_cafe",
+    "name": "コンカフェ",
+    "parent": "downtown",
+    "timeSlots": [
+      "night"
+    ],
+    "requiredFlags": [
+      "met_mea"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "live_house",
+    "name": "ライブハウス",
+    "parent": "downtown",
+    "timeSlots": [
+      "night"
+    ],
+    "requiredFlags": [
+      "met_run"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "riverbank",
+    "name": "河原",
+    "parent": "outskirts",
+    "timeSlots": [
+      "day"
+    ],
+    "requiredFlags": [
+      "met_rui"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "touge",
+    "name": "峠",
+    "parent": "outskirts",
+    "timeSlots": [
+      "night"
+    ],
+    "requiredFlags": [
+      "met_fly"
+    ],
     "gain": {}
   }
 ]

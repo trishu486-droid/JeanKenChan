@@ -1,0 +1,79 @@
+{
+  "id": "dlg_mea_meet",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "繁華街の路地。ピンクのネオンで『コンカフェ ぱすてる』と光っている。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "呼び込みの女の子に腕を引かれて、気づけば店の中にいた。"
+    },
+    {
+      "id": "a3",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "おかえりなさいませ〜！ めあです！ はじめてさん？"
+    },
+    {
+      "id": "a4",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "じゃあ、じゃんけんチェキしよ！ めあに勝ったら、ツーショット撮れるよ〜。"
+    },
+    {
+      "id": "a5",
+      "speaker": null,
+      "text": "三回続けて負けた。"
+    },
+    {
+      "id": "a6",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "え、待って。弱すぎない？ ……ふふ、逆にかわいい。"
+    },
+    {
+      "id": "a7",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "お兄さん、最初はぜったいグー出すでしょ。顔に書いてあるもん。"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "どう答える？",
+      "choices": [
+        {
+          "text": "……また来たら、勝てるかな",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "mea": 5
+            }
+          }
+        },
+        {
+          "text": "顔で分かるわけないだろ",
+          "next": "b1",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "来て来て！ めあ、ずっと待ってるから。……ずっとね。",
+      "end": true
+    },
+    {
+      "id": "b1",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "分かるよ。めあ、人の顔を見るの、得意だから。",
+      "end": true
+    }
+  ]
+}

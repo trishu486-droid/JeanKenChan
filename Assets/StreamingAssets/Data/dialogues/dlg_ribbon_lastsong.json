@@ -1,0 +1,50 @@
+{
+  "id": "dlg_ribbon_lastsong",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "閉店の夜。シャッターが半分下りた店内で、あの台だけが光っている。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……来た。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "手、もう痛くない。ちゃんと休んだから。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "最後の一曲。スコアは、どうでもいい。"
+    },
+    {
+      "id": "a5",
+      "speaker": null,
+      "text": "曲が始まる。速くはない。でも、一度も止まらなかった。"
+    },
+    {
+      "id": "a6",
+      "speaker": null,
+      "text": "画面に FULL COMBO の文字が浮かぶ。ランキングの順位は、変わらなかった。"
+    },
+    {
+      "id": "a7",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "……あんたが隣にいるとさ。次に来るのが、分かんなくなる。"
+    },
+    {
+      "id": "a8",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "それ、たぶん、悪くない。"
+    }
+  ]
+}

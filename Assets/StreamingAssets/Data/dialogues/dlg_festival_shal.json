@@ -1,0 +1,27 @@
+{
+  "id": "dlg_festival_shal",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "夏祭りの夜。屋台の明かりが河原に並んでいる。"
+    },
+    {
+      "id": "a2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！ 夏祭りから生配信です！"
+    },
+    {
+      "id": "a3",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さんも映ってください！ ほら、たこ焼き持って！"
+    },
+    {
+      "id": "a4",
+      "speaker": null,
+      "text": "同時接続は3人だった。うち1人は、しゃる自身のサブアカウントらしい。"
+    }
+  ]
+}
