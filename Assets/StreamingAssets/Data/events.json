@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ev_prologue",
+    "type": "story",
+    "place": null,
+    "dayMin": 1,
+    "dayMax": 1,
+    "timeSlot": "day",
+    "conditions": { "flagsRequired": [], "flagsForbidden": ["prologue_done"], "affectionMin": null },
+    "priority": 1000,
+    "dialogueId": "dlg_prologue",
+    "effects": { "setFlags": ["prologue_done"] }
+  },
+  {
+    "id": "ev_tutorial_yankee",
+    "type": "story",
+    "place": null,
+    "dayMin": 1,
+    "dayMax": 2,
+    "conditions": { "flagsRequired": ["prologue_done"], "flagsForbidden": ["tutorial_done"], "affectionMin": null },
+    "priority": 900,
+    "dialogueId": "dlg_tutorial_yankee",
+    "effects": { "setFlags": ["tutorial_done"] }
+  },
+  {
+    "id": "ev_heroine1_meet",
+    "type": "romance",
+    "heroine": "heroine1",
+    "place": "convenience_store",
+    "timeSlot": "night",
+    "dayMin": 3,
+    "dayMax": 20,
+    "conditions": { "flagsRequired": ["tutorial_done"], "flagsForbidden": ["met_heroine1"], "affectionMin": null },
+    "priority": 10,
+    "dialogueId": "dlg_heroine1_meet",
+    "effects": { "setFlags": ["met_heroine1"], "unlockAffectionMeter": "heroine1" }
+  },
+  {
+    "id": "ev_heroine1_date",
+    "type": "romance",
+    "heroine": "heroine1",
+    "place": "convenience_store",
+    "timeSlot": "night",
+    "dayMin": 10,
+    "dayMax": 50,
+    "conditions": { "flagsRequired": ["met_heroine1"], "flagsForbidden": ["dated_heroine1"], "affectionMin": 20 },
+    "priority": 20,
+    "dialogueId": "dlg_heroine1_date",
+    "effects": { "setFlags": ["dated_heroine1"], "affection": { "heroine1": 5 } }
+  },
+  {
+    "id": "ev_heroine1_couple",
+    "type": "romance",
+    "heroine": "heroine1",
+    "place": "convenience_store",
+    "timeSlot": "night",
+    "dayMin": 30,
+    "dayMax": 58,
+    "conditions": { "flagsRequired": ["dated_heroine1"], "flagsForbidden": ["couple_heroine1"], "affectionMin": 60 },
+    "priority": 30,
+    "dialogueId": "dlg_heroine1_couple",
+    "effects": {
+      "setFlags": ["couple_heroine1"],
+      "affection": { "heroine1": 10 },
+      "grantWeapons": ["wp_gu_lovepunch"]
+    }
+  },
+  {
+    "id": "ev_summer_festival",
+    "type": "story",
+    "place": null,
+    "dayMin": 35,
+    "dayMax": 35,
+    "timeSlot": "night",
+    "conditions": { "flagsRequired": [], "flagsForbidden": ["festival_done"], "affectionMin": null },
+    "priority": 500,
+    "dialogueId": "dlg_summer_festival",
+    "effects": { "setFlags": ["festival_done"] }
+  },
+  {
+    "id": "ev_alien_invasion",
+    "type": "story",
+    "place": null,
+    "dayMin": 59,
+    "dayMax": 59,
+    "timeSlot": "night",
+    "conditions": { "flagsRequired": ["tutorial_done"], "flagsForbidden": ["alien_done"], "affectionMin": null },
+    "priority": 950,
+    "dialogueId": "dlg_alien_invasion",
+    "effects": { "setFlags": ["alien_done"] }
+  }
+]

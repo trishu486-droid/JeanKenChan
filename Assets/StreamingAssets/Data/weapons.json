@@ -1,0 +1,118 @@
+[
+  {
+    "id": "wp_gu_jab",
+    "hand": "gu",
+    "slot": "main",
+    "name": "ジャブ",
+    "cost": 2,
+    "power": 10,
+    "cooldown": 0,
+    "effects": [],
+    "obtain": { "type": "initial" }
+  },
+  {
+    "id": "wp_gu_straight",
+    "hand": "gu",
+    "slot": "sub",
+    "name": "ストレート",
+    "cost": 5,
+    "power": 26,
+    "cooldown": 2,
+    "effects": [],
+    "obtain": { "type": "levelUp", "hand": "gu", "level": 3 }
+  },
+  {
+    "id": "wp_gu_knuckle",
+    "hand": "gu",
+    "slot": "special",
+    "name": "鉄拳制裁",
+    "cost": 8,
+    "power": 60,
+    "gaugeCost": 100,
+    "effects": [],
+    "obtain": { "type": "levelUp", "hand": "gu", "level": 6 }
+  },
+  {
+    "id": "wp_choki_cut",
+    "hand": "choki",
+    "slot": "main",
+    "name": "カット",
+    "cost": 2,
+    "power": 9,
+    "cooldown": 0,
+    "effects": [],
+    "obtain": { "type": "initial" }
+  },
+  {
+    "id": "wp_choki_bind",
+    "hand": "choki",
+    "slot": "sub",
+    "name": "しばり縫い",
+    "cost": 5,
+    "power": 12,
+    "cooldown": 3,
+    "effects": [
+      { "type": "sealHand", "amount": 0, "duration": 1 }
+    ],
+    "obtain": { "type": "levelUp", "hand": "choki", "level": 3 }
+  },
+  {
+    "id": "wp_choki_scissors",
+    "hand": "choki",
+    "slot": "special",
+    "name": "大裁断",
+    "cost": 8,
+    "power": 55,
+    "gaugeCost": 100,
+    "effects": [],
+    "obtain": { "type": "levelUp", "hand": "choki", "level": 6 }
+  },
+  {
+    "id": "wp_pa_push",
+    "hand": "pa",
+    "slot": "main",
+    "name": "てつっぱり",
+    "cost": 2,
+    "power": 11,
+    "cooldown": 0,
+    "effects": [],
+    "obtain": { "type": "initial" }
+  },
+  {
+    "id": "wp_pa_harite",
+    "hand": "pa",
+    "slot": "sub",
+    "name": "はりて",
+    "cost": 4,
+    "power": 20,
+    "cooldown": 2,
+    "effects": [
+      { "type": "attackBuff", "amount": 5, "duration": 2 }
+    ],
+    "obtain": { "type": "levelUp", "hand": "pa", "level": 3 }
+  },
+  {
+    "id": "wp_pa_yorikiri",
+    "hand": "pa",
+    "slot": "special",
+    "name": "寄り切り",
+    "cost": 8,
+    "power": 58,
+    "gaugeCost": 100,
+    "effects": [],
+    "obtain": { "type": "levelUp", "hand": "pa", "level": 6 }
+  },
+  {
+    "id": "wp_gu_lovepunch",
+    "hand": "gu",
+    "slot": "special",
+    "name": "ラブリーインパクト",
+    "cost": 9,
+    "power": 70,
+    "gaugeCost": 100,
+    "effects": [
+      { "type": "heal", "amount": 15, "duration": 0 }
+    ],
+    "obtain": { "type": "event", "eventId": "ev_heroine1_couple" }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "dlg_prologue",
+  "nodes": [
+    { "id": "p1", "speaker": "ex_girlfriend", "expression": "normal", "text": "ごめん。あなた、じゃんけん弱いから。" },
+    { "id": "p2", "speaker": "player", "expression": "shock", "text": "……それ、理由になるのか？" },
+    { "id": "p3", "speaker": "ex_girlfriend", "expression": "cold", "text": "なるよ。じゃんけんは人生だから。" },
+    { "id": "p4", "speaker": null, "text": "こうして、何も持っていない夏休みが始まった。" }
+  ]
+}

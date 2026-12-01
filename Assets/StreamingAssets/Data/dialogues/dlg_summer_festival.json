@@ -1,0 +1,7 @@
+{
+  "id": "dlg_summer_festival",
+  "nodes": [
+    { "id": "f1", "speaker": null, "text": "夏祭りの夜。屋台の明かりが河原に並んでいる。" },
+    { "id": "f2", "speaker": "heroine1", "expression": "yukata", "text": "……来ちゃった。浴衣、変じゃない？" }
+  ]
+}

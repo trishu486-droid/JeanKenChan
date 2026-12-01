@@ -1,0 +1,8 @@
+{
+  "id": "dlg_heroine1_couple",
+  "nodes": [
+    { "id": "c1", "speaker": "heroine1", "expression": "blush", "text": "決勝、勝ってきてよ。わたしの分も。" },
+    { "id": "c2", "speaker": "player", "text": "……ああ。約束する。" },
+    { "id": "c3", "speaker": null, "text": "新しいウェポン「ラブリーインパクト」を手に入れた！" }
+  ]
+}
