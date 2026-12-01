@@ -14,7 +14,8 @@
 | `Assets/Tests/EditMode/` | EditMode テスト（NUnit）。Unity の Test Runner と `dotnet test` の両方で動く |
 | `Assets/StreamingAssets/Data/` | 固定データ（ウェポン・イベント・会話・ぶらつき先・対戦相手）。仮の内容 |
 | `Assets/Art/` | 立ち絵・背景の**仮画像**。本物ができたら同じファイル名で差し替える |
-| `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity のビルドには関与しない |
+| `DevTools/Core/` | Core を Unity と同じ条件（.NET Standard 2.1 / C# 9 / 同じアセンブリ名）でビルドする csproj |
+| `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity と同じく Core とは別アセンブリ |
 | `DevTools/Prototype/` | ターミナルで遊べる試作版（夏休み一周・バトル・自動対戦） |
 | `DevTools/Placeholders/` | 仮画像を書き出すスクリプト |
 | `docs/` | 仕様書と各種メモ |

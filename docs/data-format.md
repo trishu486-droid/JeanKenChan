@@ -85,18 +85,46 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## places.json
 
+ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
+
+```json
+{ "id": "shopping_street", "name": "商店街", "timeSlots": ["day", "night"] }
+```
+
 ```json
 {
-  "id": "boxing_gym",
-  "name": "ボクシングジム",
-  "trainsHand": "gu",
+  "id": "game_center",
+  "name": "ゲーセン",
+  "parent": "shopping_street",
   "timeSlots": ["day", "night"],
-  "gain": { "exp": 6, "attack": 2, "critical": 1, "haste": 0, "cost": 0 }
+  "requiredFlags": ["met_ribbon"],
+  "dayMax": 57,
+  "gain": { "haste": 2 }
 }
 ```
 
-- `trainsHand` を省くとコスト専用の施設（ジムなど）
-- `timeSlots` を省くといつでも行ける
+| 項目 | 内容 |
+|---|---|
+| `parent` | 属するエリアのID。省くとエリアになる（2段まで） |
+| `timeSlots` | 行ける行動枠。省くといつでも |
+| `requiredFlags` | 行けるようになるのに必要なフラグ。出会いで行き先を増やすのに使う |
+| `dayMin` / `dayMax` | 行ける期間（閉店など） |
+| `trainsHand` | 鍛えられる手。省くと**3つの手すべて**に `attack` / `critical` / `haste` が入る（経験値は入らない） |
+| `gain` | `exp` `attack` `critical` `haste` `cost` |
+
+- イベントの `place` にエリアのIDを書くと、**エリアを選んだ時点**で起きる（出会いなど）
+- 行き先のIDを書くと、その行き先を選んだときに起きる
+- **誰も立てないフラグを `requiredFlags` に書くと、読み込み時にエラーになる**（永久に行けない行き先を防ぐ）
+
+## characters.json
+
+会話の話し手（`speaker`）はここのIDで指す。表示名もここから引く。
+
+```json
+{ "id": "ribbon", "name": "りぼん", "fullName": "蝶野 結", "romanceable": true }
+```
+
+**ここに無い話し手を会話に書くと、読み込み時にエラーになる**（打ち間違い防止）。
 
 ## enemies.json
 

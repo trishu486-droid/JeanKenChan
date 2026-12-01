@@ -53,7 +53,7 @@ git lfs install
    - `Assets/Scripts/Core/JeanKenChan.Core.asmdef`（Unity 非依存）
    - `Assets/Scripts/Game/JeanKenChan.Game.asmdef`（Unity 依存）
 2. Window → General → **Test Runner** → EditMode → Run All
-   - 現在 110 件のテストが通る状態
+   - 現在 135 件のテストが通る状態
 3. **バトルを遊んでみる**（配置作業は要らない）
    1. 新しいシーンを作る
    2. 空の GameObject を作り、`Assets/Scripts/Game/Battle/BattleDebugScreen.cs` を付ける
