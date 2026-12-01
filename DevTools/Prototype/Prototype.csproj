@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Unity を起動せずに、じゃんけんバトルを実際に遊んでみるための試作版。
-    バランス調整（BattleRules.cs の数値いじり）の確認に使う。
+    Unity を起動せずに、ゲームを実際に遊んでみるための試作版。
+    夏休みの一周（ぶらつき・会話・バトル）と、バランス調整用の自動対戦ができる。
     Unity のビルドには関与しない（Assets の外にあるため Unity は無視する）。
 
-      遊ぶ     : dotnet run (引数なし)
-      勝率を見る : dotnet run に自動対戦の引数を渡す（Program.cs の使い方を参照）
+      遊ぶ      : dotnet run (引数なし)
+      使い方を見る : dotnet run に help の引数を渡す
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -14,13 +14,13 @@
     <LangVersion>9</LangVersion>
     <Nullable>disable</Nullable>
     <RootNamespace>JeanKenChan.Prototype</RootNamespace>
-    <AssemblyName>JeanKenChan.BattlePrototype</AssemblyName>
+    <AssemblyName>JeanKenChan.Prototype</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Program.cs" />
+    <Compile Include="*.cs" />
     <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
   </ItemGroup>
 
