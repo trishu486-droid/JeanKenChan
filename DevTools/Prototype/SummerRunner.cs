@@ -54,16 +54,37 @@ namespace JeanKenChan.Prototype
             Ui.Rule(calendar.Day + "日目 " + Ui.SlotLabel(calendar.Slot) + "（残り " + calendar.RemainingActions + " 行動）");
             PrintStatus(session);
 
-            var places = session.AvailablePlaces();
+            var areas = session.AvailablePlaces();
             Console.WriteLine();
             Console.WriteLine("どこへ行く？");
-            for (var i = 0; i < places.Count; i++)
+            for (var i = 0; i < areas.Count; i++)
             {
-                Console.WriteLine("  " + (i + 1) + ") " + places[i].Name + TrainsLabel(places[i]));
+                Console.WriteLine("  " + (i + 1) + ") " + areas[i].Name);
             }
 
-            var place = places[Ui.ReadChoice(places.Count) - 1];
-            var result = session.Visit(place.Id);
+            var area = areas[Ui.ReadChoice(areas.Count) - 1];
+            var unlockedBefore = new HashSet<string>();
+            foreach (var spot in UnlockedSpots(database, session))
+            {
+                unlockedBefore.Add(spot.Id);
+            }
+
+            var choice = session.ChooseArea(area.Id);
+            var place = area;
+            var result = choice.Result;
+
+            if (choice.NeedsSpotChoice)
+            {
+                Console.WriteLine();
+                Console.WriteLine(area.Name + "。今日はどこに行こう？");
+                for (var i = 0; i < choice.Spots.Count; i++)
+                {
+                    Console.WriteLine("  " + (i + 1) + ") " + choice.Spots[i].Name + TrainsLabel(choice.Spots[i]));
+                }
+
+                place = choice.Spots[Ui.ReadChoice(choice.Spots.Count) - 1];
+                result = session.Visit(place.Id);
+            }
 
             Console.WriteLine();
             if (result.Event != null)
@@ -71,10 +92,10 @@ namespace JeanKenChan.Prototype
                 Console.WriteLine("【イベント】" + result.Event.Id);
                 if (result.HasDialogue)
                 {
-                    PlayDialogue(session, result.Dialogue);
+                    PlayDialogue(database, session, result.Dialogue);
                 }
 
-                PrintEventOutcome(result);
+                PrintEventOutcome(database, result);
 
                 if (result.HasBattle)
                 {
@@ -92,10 +113,44 @@ namespace JeanKenChan.Prototype
                 PrintTraining(place, result);
             }
 
+            foreach (var spot in UnlockedSpots(database, session))
+            {
+                if (!unlockedBefore.Contains(spot.Id))
+                {
+                    Console.WriteLine("  ＊ 行き先が増えた: " + database.Place(spot.Parent).Name + "の「" + spot.Name + "」");
+                }
+            }
+
             return result.HasNextAction;
         }
 
-        private static void PlayDialogue(GameSession session, DialogueDef dialogue)
+        /// <summary>解放条件を満たしている行き先（昼夜や日付は問わない）。</summary>
+        private static List<PlaceDef> UnlockedSpots(GameDatabase database, GameSession session)
+        {
+            var spots = new List<PlaceDef>();
+            foreach (var place in database.PlaceList)
+            {
+                if (place.IsArea || place.RequiredFlags.Count == 0)
+                {
+                    continue;
+                }
+
+                var unlocked = true;
+                foreach (var flag in place.RequiredFlags)
+                {
+                    unlocked &= session.Progress.Flags.Contains(flag);
+                }
+
+                if (unlocked)
+                {
+                    spots.Add(place);
+                }
+            }
+
+            return spots;
+        }
+
+        private static void PlayDialogue(GameDatabase database, GameSession session, DialogueDef dialogue)
         {
             var player = session.CreateDialoguePlayer(dialogue);
             while (!player.IsFinished)
@@ -117,14 +172,15 @@ namespace JeanKenChan.Prototype
                     continue;
                 }
 
-                Console.WriteLine(string.IsNullOrEmpty(node.Speaker)
+                var speaker = database.SpeakerName(node.Speaker);
+                Console.WriteLine(speaker == null
                     ? "  " + node.Text
-                    : "  " + node.Speaker + "「" + node.Text + "」");
+                    : "  " + speaker + "「" + node.Text + "」");
                 player.Advance();
             }
         }
 
-        private static void PrintEventOutcome(VisitResult result)
+        private static void PrintEventOutcome(GameDatabase database, VisitResult result)
         {
             var outcome = result.EventOutcome;
             if (outcome == null)
@@ -134,7 +190,7 @@ namespace JeanKenChan.Prototype
 
             if (!string.IsNullOrEmpty(outcome.UnlockedAffectionHeroine))
             {
-                Console.WriteLine("  ＊ " + outcome.UnlockedAffectionHeroine + " の好感度メーターが解放された！");
+                Console.WriteLine("  ＊ " + database.SpeakerName(outcome.UnlockedAffectionHeroine) + " の好感度メーターが解放された！");
             }
 
             foreach (var weapon in result.UnlockedWeapons)
@@ -167,7 +223,15 @@ namespace JeanKenChan.Prototype
                 parts.Add("コスト上限 +" + training.CostGained);
             }
 
-            Console.WriteLine(place.Name + "で鍛えた。" + (parts.Count > 0 ? string.Join("、", parts) : "変化なし"));
+            if (parts.Count == 0)
+            {
+                Console.WriteLine(place.Name + "をぶらぶらした。特に何もなかった。");
+            }
+            else
+            {
+                var scope = training.Hand.HasValue ? "" : "（全部の手）";
+                Console.WriteLine(place.Name + "で過ごした。" + string.Join("、", parts) + scope);
+            }
 
             if (training.LeveledUp)
             {
@@ -198,7 +262,7 @@ namespace JeanKenChan.Prototype
                 var affection = new List<string>();
                 foreach (var heroine in session.Progress.AffectionUnlocked)
                 {
-                    affection.Add(heroine + " " + session.Progress.AffectionOf(heroine));
+                    affection.Add(session.Database.SpeakerName(heroine) + " " + session.Progress.AffectionOf(heroine));
                 }
 
                 Console.WriteLine("好感度: " + string.Join("  ", affection));
@@ -230,7 +294,7 @@ namespace JeanKenChan.Prototype
             Console.WriteLine("  所持ウェポン " + progress.OwnedWeaponIds.Count + " 種");
             foreach (var heroine in progress.AffectionUnlocked)
             {
-                Console.WriteLine("  " + heroine + " 好感度 " + progress.AffectionOf(heroine) +
+                Console.WriteLine("  " + session.Database.SpeakerName(heroine) + " 好感度 " + progress.AffectionOf(heroine) +
                                   (progress.Flags.Contains("couple_" + heroine) ? "（恋人）" : ""));
             }
         }
