@@ -53,13 +53,16 @@ git lfs install
    - `Assets/Scripts/Core/JeanKenChan.Core.asmdef`（Unity 非依存）
    - `Assets/Scripts/Game/JeanKenChan.Game.asmdef`（Unity 依存）
 2. Window → General → **Test Runner** → EditMode → Run All
-   - 現在 96 件のテストが通る状態
-3. 何か1つのシーンで、固定データが読めることを確認する
-
-```csharp
-var database = JeanKenChan.Game.Data.StreamingAssetsDataSource.LoadDatabase();
-Debug.Log("ウェポン数: " + database.WeaponList.Count);
-```
+   - 現在 110 件のテストが通る状態
+3. **バトルを遊んでみる**（配置作業は要らない）
+   1. 新しいシーンを作る
+   2. 空の GameObject を作り、`Assets/Scripts/Game/Battle/BattleDebugScreen.cs` を付ける
+   3. 再生ボタンを押す → そのまま戦える
+   - インスペクタの `Enemy Id` を `en_alien` にすると裏ボス戦、`Train Actions` を増やすと
+     鍛えた状態で試せる
+   - `Player Portrait` / `Enemy Portrait` に `Assets/Art/Characters/` の仮画像を入れると絵が出る
+     （未設定なら色付きの四角）
+   - この画面は本番UIができたら消してよい（ロジックは Core 側にある）
 
 ## 7. 最初のコミット
 

@@ -13,7 +13,10 @@
 | `Assets/Scripts/Game/` | Unity に依存する部分（StreamingAssets 読み込み、セーブのファイル入出力） |
 | `Assets/Tests/EditMode/` | EditMode テスト（NUnit）。Unity の Test Runner と `dotnet test` の両方で動く |
 | `Assets/StreamingAssets/Data/` | 固定データ（ウェポン・イベント・会話・ぶらつき先・対戦相手）。仮の内容 |
+| `Assets/Art/` | 立ち絵・背景の**仮画像**。本物ができたら同じファイル名で差し替える |
 | `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity のビルドには関与しない |
+| `DevTools/BattlePrototype/` | ターミナルでバトルを遊ぶ試作版（バランス調整用） |
+| `DevTools/Placeholders/` | 仮画像を書き出すスクリプト |
 | `docs/` | 仕様書と各種メモ |
 
 `Core` の構成:
@@ -30,6 +33,30 @@ Save/      セーブデータの JSON 化
 GameSession.cs  上記をつないで「ぶらつき1回」を進める
 ```
 
+## バトルを遊んでみる（Unity なしで）
+
+```bash
+dotnet run --project DevTools/BattlePrototype
+```
+
+数値をいじったあとの確認は自動対戦で:
+
+```bash
+dotnet run --project DevTools/BattlePrototype -- --sim 500 --train 40
+```
+
+Unity 側では、空の GameObject に `BattleDebugScreen` を付けて再生すれば同じことができる。
+調整の記録は [docs/balance.md](docs/balance.md)。
+
+## 仮画像
+
+```bash
+python3 DevTools/Placeholders/make_placeholders.py
+```
+
+会話データから「誰の、どの表情が必要か」を集めて `Assets/Art/` に書き出す。
+本物の絵は上書きしない（仮画像には目印が入れてある）。
+
 ## テストの走らせ方
 
 Unity なしで（この環境・CI 向け。.NET 8 SDK が必要）:
@@ -43,8 +70,9 @@ Unity 側では Window → General → Test Runner → EditMode から同じテ�
 ## これから
 
 1. Unity プロジェクトを作る → [docs/unity-setup.md](docs/unity-setup.md) の手順どおりに進める
-2. 仮に決めた数値・仕様は [docs/decisions.md](docs/decisions.md) にまとめてある（要確認の項目つき）
-3. データの書き方は [docs/data-format.md](docs/data-format.md)
+2. バトルを遊んで数値を詰める → [docs/balance.md](docs/balance.md)
+3. 仮に決めた数値・仕様は [docs/decisions.md](docs/decisions.md) にまとめてある（要確認の項目つき）
+4. データの書き方は [docs/data-format.md](docs/data-format.md)
 
 ## 注意
 
