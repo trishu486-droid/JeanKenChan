@@ -270,6 +270,56 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 相手AIは手を固定しない()
+        {
+            // スペシャルがグーにしか無い相手でも、毎ターン同じ手を出し続けないこと。
+            // （固定されると、同じ手を返す相手とあいこのまま永久に終わらなくなる）
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("e");
+            deck.Set(TestFactory.Weapon("e_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: 0));
+            var enemy = new Fighter("相手", TestFactory.Stats(), deck);
+            var player = TestFactory.Fighter("主人公");
+            var state = engine.Start(player, enemy);
+            var strategy = new SimpleStrategy(new XorShiftRandom(99));
+
+            var hands = new HashSet<Hand>();
+            for (var i = 0; i < 40; i++)
+            {
+                hands.Add(strategy.Choose(engine, state, enemy, player).Hand);
+            }
+
+            Assert.That(hands.Count, Is.GreaterThan(1), "毎回同じ手しか出していない");
+        }
+
+        [Test]
+        public void 簡易AI同士の戦いは必ず決着する()
+        {
+            // あいこが延々と続いて終わらない組み合わせが無いことを確かめる
+            for (var seed = 1; seed <= 20; seed++)
+            {
+                var random = new XorShiftRandom(seed);
+                var engine = new BattleEngine(random);
+                var deck = TestFactory.MainOnlyDeck("e");
+                deck.Set(TestFactory.Weapon("e_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: 0));
+                var player = new Fighter("主人公", TestFactory.Stats(), deck);
+                var enemy = new Fighter("相手", TestFactory.Stats(), TestFactory.MainOnlyDeck("f"));
+                var state = engine.Start(player, enemy);
+                var playerStrategy = new SimpleStrategy(random);
+                var enemyStrategy = new SimpleStrategy(random);
+
+                while (!state.IsFinished && state.TurnNumber < 300)
+                {
+                    engine.ResolveTurn(
+                        state,
+                        playerStrategy.Choose(engine, state, player, enemy),
+                        enemyStrategy.Choose(engine, state, enemy, player));
+                }
+
+                Assert.That(state.IsFinished, Is.True, "seed " + seed + " で決着しなかった");
+            }
+        }
+
+        [Test]
         public void 相手AIは使える選択だけを選ぶ()
         {
             var engine = Engine();

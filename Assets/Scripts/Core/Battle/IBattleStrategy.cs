@@ -10,11 +10,20 @@ namespace JeanKenChan.Core.Battle
     }
 
     /// <summary>
-    /// 使える選択の中からランダムに選ぶだけの相手。
-    /// スペシャルが撃てるなら優先、次にサブ、無ければメイン。
+    /// 相手の簡易AI。チュートリアルのヤンキーから裏ボスまで、まずはこれで戦う。
+    ///
+    /// 「まず手をランダムに決め、その手で使える一番強いウェポンを出す」順にしている。
+    /// 先にウェポンの種類を決めてしまうと、スペシャルが撃てる状態で持っている手が1つだけのとき、
+    /// 毎ターン同じ手しか出さなくなり、相手も同じ手を出し続けるとあいこで永久に終わらなくなる。
+    /// じゃんけんの読み合いとしても、手が固定された相手は戦いとして成立しない。
     /// </summary>
     public sealed class SimpleStrategy : IBattleStrategy
     {
+        private static readonly WeaponSlot[] SlotPreference =
+        {
+            WeaponSlot.Special, WeaponSlot.Sub, WeaponSlot.Main,
+        };
+
         private readonly IRandomSource _random;
 
         public SimpleStrategy(IRandomSource random)
@@ -24,31 +33,36 @@ namespace JeanKenChan.Core.Battle
 
         public BattleAction Choose(BattleEngine engine, BattleState state, Fighter self, Fighter opponent)
         {
-            var candidates = new List<BattleAction>();
-            foreach (var slot in new[] { WeaponSlot.Special, WeaponSlot.Sub, WeaponSlot.Main })
+            var hands = new List<Hand>();
+            foreach (var hand in JankenRule.AllHands())
             {
-                foreach (var hand in JankenRule.AllHands())
+                foreach (var slot in SlotPreference)
                 {
-                    var action = new BattleAction(hand, slot);
-                    if (engine.CanAct(self, action).IsAvailable)
+                    if (engine.CanAct(self, new BattleAction(hand, slot)).IsAvailable)
                     {
-                        candidates.Add(action);
+                        hands.Add(hand);
+                        break;
                     }
-                }
-
-                if (candidates.Count > 0)
-                {
-                    break;
                 }
             }
 
-            if (candidates.Count == 0)
+            if (hands.Count == 0)
             {
                 // 全ての手が封じられているなど、何も選べない状態。呼び出し側で握る。
                 throw new NoAvailableActionException(self.Name + " が選べる行動がありません。");
             }
 
-            return candidates[_random.NextInt(candidates.Count)];
+            var chosen = hands[_random.NextInt(hands.Count)];
+            foreach (var slot in SlotPreference)
+            {
+                var action = new BattleAction(chosen, slot);
+                if (engine.CanAct(self, action).IsAvailable)
+                {
+                    return action;
+                }
+            }
+
+            throw new NoAvailableActionException(self.Name + " が選べる行動がありません。");
         }
     }
 
