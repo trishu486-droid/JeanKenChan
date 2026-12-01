@@ -1,7 +1,12 @@
 {
   "id": "dlg_heroine1_meet",
   "nodes": [
-    { "id": "m1", "speaker": "heroine1", "expression": "normal", "text": "あ……最後のアイス、取られちゃった。" },
+    {
+      "id": "m1",
+      "speaker": "heroine1",
+      "expression": "normal",
+      "text": "あ……最後のアイス、取られちゃった。"
+    },
     {
       "id": "m2",
       "speaker": "player",
@@ -10,16 +15,36 @@
         {
           "text": "アイスを譲る",
           "next": "m3",
-          "effects": { "affection": { "heroine1": 5 } }
+          "effects": {
+            "affection": {
+              "heroine1": 5
+            }
+          }
         },
         {
           "text": "黙って食べる",
           "next": "m4",
-          "effects": { "affection": { "heroine1": -3 } }
+          "effects": {
+            "affection": {
+              "heroine1": -3
+            }
+          }
         }
       ]
     },
-    { "id": "m3", "speaker": "heroine1", "expression": "smile", "text": "……ありがとう。きみ、いい人だね。" },
-    { "id": "m4", "speaker": "heroine1", "expression": "sad", "text": "……そう。おいしそうだね、それ。" }
+    {
+      "id": "m3",
+      "speaker": "heroine1",
+      "expression": "smile",
+      "text": "……ありがとう。きみ、いい人だね。",
+      "end": true
+    },
+    {
+      "id": "m4",
+      "speaker": "heroine1",
+      "expression": "sad",
+      "text": "……そう。おいしそうだね、それ。",
+      "end": true
+    }
   ]
 }

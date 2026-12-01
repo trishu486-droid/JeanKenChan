@@ -103,6 +103,11 @@ namespace JeanKenChan.Core.Data
                     errors.Add("イベント " + def.Id + ": ぶらつき先 " + def.Place + " がありません。");
                 }
 
+                if (def.BattleEnemyId != null && !database.Enemies.ContainsKey(def.BattleEnemyId))
+                {
+                    errors.Add("イベント " + def.Id + ": 対戦相手 " + def.BattleEnemyId + " がありません。");
+                }
+
                 CheckGrantedWeapons(database, def.Effects, "イベント " + def.Id, errors);
             }
 
@@ -128,6 +133,7 @@ namespace JeanKenChan.Core.Data
 
             foreach (var dialogue in database.DialogueList)
             {
+                CheckDialogueLoops(dialogue, errors);
                 foreach (var node in dialogue.Nodes)
                 {
                     if (node.Next != null && dialogue.Find(node.Next) == null)
@@ -167,6 +173,45 @@ namespace JeanKenChan.Core.Data
             }
 
             throw new DataLoadException(message.ToString());
+        }
+
+        /// <summary>
+        /// 選択肢を挟まずに進み続けると同じノードに戻ってくる会話を見つける。
+        /// 「分岐の片方が定義順で次に流れて、そこから戻る」書き間違いは、
+        /// 遊んでいると会話が終わらなくなるので、読み込み時に止める。
+        /// </summary>
+        private static void CheckDialogueLoops(DialogueDef dialogue, List<string> errors)
+        {
+            foreach (var start in dialogue.Nodes)
+            {
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                var node = start;
+                while (node != null && seen.Add(node.Id))
+                {
+                    if (node.IsEnd || node.HasChoices)
+                    {
+                        node = null;
+                        break;
+                    }
+
+                    if (!string.IsNullOrEmpty(node.Next))
+                    {
+                        node = dialogue.Find(node.Next);
+                        continue;
+                    }
+
+                    var index = dialogue.IndexOf(node);
+                    node = index >= 0 && index + 1 < dialogue.Nodes.Count ? dialogue.Nodes[index + 1] : null;
+                }
+
+                if (node != null)
+                {
+                    errors.Add("会話 " + dialogue.Id + ": ノード " + start.Id +
+                               " から進むと会話が終わりません（" + node.Id + " に戻ってきます）。" +
+                               "終わりのノードには \"end\": true を付けてください。");
+                    break;
+                }
+            }
         }
 
         private static void CheckGrantedWeapons(

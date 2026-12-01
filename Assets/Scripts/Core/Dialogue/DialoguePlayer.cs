@@ -66,6 +66,11 @@ namespace JeanKenChan.Core.Dialogue
 
         private DialogueNode NextOf(DialogueNode from, string explicitNext)
         {
+            if (from != null && from.IsEnd && string.IsNullOrEmpty(explicitNext))
+            {
+                return null;
+            }
+
             if (!string.IsNullOrEmpty(explicitNext))
             {
                 var node = _def.Find(explicitNext);

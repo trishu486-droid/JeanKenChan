@@ -32,6 +32,12 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 
+        /// <summary>
+        /// ここで会話が終わる。
+        /// 分岐して合流しない会話では、定義順で次のノードに流れてしまうのを防ぐために使う。
+        /// </summary>
+        public bool IsEnd { get; set; }
+
         public IReadOnlyList<DialogueChoice> Choices { get; set; } = Array.Empty<DialogueChoice>();
 
         public bool HasChoices => Choices != null && Choices.Count > 0;

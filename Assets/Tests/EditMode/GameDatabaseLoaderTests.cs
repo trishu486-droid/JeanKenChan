@@ -112,6 +112,38 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 終わらない会話は読み込み時に弾かれる()
+        {
+            // b は定義順で c に流れ、c は b に戻る → 選択肢を挟まずに無限に回る
+            var source = new MemoryDataSource().Add("dialogues/dlg_loop.json", @"{
+              ""id"": ""dlg_loop"",
+              ""nodes"": [
+                { ""id"": ""a"", ""text"": ""1"" },
+                { ""id"": ""b"", ""text"": ""2"" },
+                { ""id"": ""c"", ""text"": ""3"", ""next"": ""b"" }
+              ]
+            }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("終わりません"));
+        }
+
+        [Test]
+        public void 終わりの印があれば弾かれない()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_ok.json", @"{
+              ""id"": ""dlg_ok"",
+              ""nodes"": [
+                { ""id"": ""a"", ""text"": ""1"", ""end"": true },
+                { ""id"": ""b"", ""text"": ""2"", ""next"": ""a"" }
+              ]
+            }");
+
+            Assert.That(GameDatabaseLoader.Load(source).Dialogue("dlg_ok").Nodes[0].IsEnd, Is.True);
+        }
+
+        [Test]
         public void IDが重複していると例外になる()
         {
             var source = new MemoryDataSource().Add("places.json", @"[

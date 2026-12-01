@@ -1,17 +1,46 @@
 {
   "id": "dlg_tutorial_yankee",
   "nodes": [
-    { "id": "t1", "speaker": "yankee", "expression": "angry", "text": "おい、そこのヒマそうなの。じゃんけんで勝負しろや。" },
+    {
+      "id": "t1",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "おい、そこのヒマそうなの。じゃんけんで勝負しろや。"
+    },
     {
       "id": "t2",
       "speaker": "player",
       "text": "どうする？",
       "choices": [
-        { "text": "受けて立つ", "next": "t3", "effects": { "setFlags": ["accepted_yankee"] } },
-        { "text": "逃げる", "next": "t4", "effects": {} }
+        {
+          "text": "受けて立つ",
+          "next": "t3",
+          "effects": {
+            "setFlags": [
+              "accepted_yankee"
+            ]
+          }
+        },
+        {
+          "text": "逃げる",
+          "next": "t4",
+          "effects": {}
+        }
       ]
     },
-    { "id": "t3", "speaker": "yankee", "expression": "grin", "text": "いい度胸だ。泣いても知らねえぞ！" },
-    { "id": "t4", "speaker": "yankee", "expression": "grin", "text": "逃げても追いかけるからな。結局やるんだよ。", "next": "t3" }
+    {
+      "id": "t3",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "いい度胸だ。泣いても知らねえぞ！",
+      "end": true
+    },
+    {
+      "id": "t4",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "逃げても追いかけるからな。結局やるんだよ。",
+      "next": "t3"
+    }
   ]
 }

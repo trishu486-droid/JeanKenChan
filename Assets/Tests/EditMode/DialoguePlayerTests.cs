@@ -39,8 +39,8 @@ namespace JeanKenChan.Tests
                         },
                     },
                 },
-                new DialogueNode { Id = "n_good", Text = "いい雰囲気になった。" },
-                new DialogueNode { Id = "n_bad", Text = "気まずくなった。" },
+                new DialogueNode { Id = "n_good", Text = "いい雰囲気になった。", IsEnd = true },
+                new DialogueNode { Id = "n_bad", Text = "気まずくなった。", IsEnd = true },
             });
         }
 
@@ -80,13 +80,28 @@ namespace JeanKenChan.Tests
         public void 間違った選択肢では好感度が下がる()
         {
             var progress = new GameProgress();
+            progress.AddAffection("heroine1", 20);
             var player = new DialoguePlayer(Sample(), progress);
 
             player.Advance();
             player.Choose(1);
 
             Assert.That(player.Current.Id, Is.EqualTo("n_bad"));
-            Assert.That(progress.AffectionOf("heroine1"), Is.EqualTo(-5));
+            Assert.That(progress.AffectionOf("heroine1"), Is.EqualTo(15));
+        }
+
+        [Test]
+        public void 終わりの印がある分岐は次のノードに流れない()
+        {
+            var player = new DialoguePlayer(Sample(), new GameProgress());
+
+            player.Advance();
+            player.Choose(0);
+
+            Assert.That(player.Current.Id, Is.EqualTo("n_good"));
+            player.Advance();
+
+            Assert.That(player.IsFinished, Is.True, "n_bad に流れてしまっている");
         }
 
         [Test]
