@@ -1,0 +1,52 @@
+# JeanKenChan（じゃけチャン）
+
+じゃんけん × 恋愛アドベンチャー。仕様は [docs/game-design.md](docs/game-design.md)。
+
+今の状態: **Unity プロジェクト本体はまだ無く、Unity に依存しないゲームロジックとデータだけがある段階。**
+ロジックは `Assets/` 以下の最終的な置き場所に、そのまま入れてある（Unity プロジェクトを作ればそのまま読み込まれる）。
+
+## 中身
+
+| 場所 | 内容 |
+|---|---|
+| `Assets/Scripts/Core/` | Unity に依存しないゲームロジック（アセンブリ `JeanKenChan.Core`、`noEngineReferences`） |
+| `Assets/Scripts/Game/` | Unity に依存する部分（StreamingAssets 読み込み、セーブのファイル入出力） |
+| `Assets/Tests/EditMode/` | EditMode テスト（NUnit）。Unity の Test Runner と `dotnet test` の両方で動く |
+| `Assets/StreamingAssets/Data/` | 固定データ（ウェポン・イベント・会話・ぶらつき先・対戦相手）。仮の内容 |
+| `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity のビルドには関与しない |
+| `docs/` | 仕様書と各種メモ |
+
+`Core` の構成:
+
+```
+Janken/    じゃんけんの勝敗判定
+Progress/  日付・昼夜（60日120行動）、進行状況（セーブ対象の状態）
+Training/  ステータス、レベル、ぶらつき先、トレーニング
+Battle/    ウェポン、デッキ、ダメージ計算、バトル進行、相手AI
+Events/    イベントの条件判定と効果の適用
+Dialogue/  会話・選択肢の再生
+Data/      JSON の読み込み・検証（自前の軽量 JSON パーサつき）
+Save/      セーブデータの JSON 化
+GameSession.cs  上記をつないで「ぶらつき1回」を進める
+```
+
+## テストの走らせ方
+
+Unity なしで（この環境・CI 向け。.NET 8 SDK が必要）:
+
+```bash
+dotnet test DevTools/CoreTests/CoreTests.csproj
+```
+
+Unity 側では Window → General → Test Runner → EditMode から同じテストが走る。
+
+## これから
+
+1. Unity プロジェクトを作る → [docs/unity-setup.md](docs/unity-setup.md) の手順どおりに進める
+2. 仮に決めた数値・仕様は [docs/decisions.md](docs/decisions.md) にまとめてある（要確認の項目つき）
+3. データの書き方は [docs/data-format.md](docs/data-format.md)
+
+## 注意
+
+- 既存ゲームのコード・画像・音・キャラ・シナリオは使わず、すべてオリジナルで作る
+- 画像・音声は Git LFS で管理する（`.gitattributes` に設定済み）

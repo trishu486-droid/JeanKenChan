@@ -1,0 +1,141 @@
+# データの書き方
+
+固定データは `Assets/StreamingAssets/Data/` に置く。すべて UTF-8。
+読み込み時に書式と ID の相互参照を検証し、不備があれば**どのファイルのどの項目か**を示して止まる。
+
+テストで検証されるので、書き換えたら次を実行する:
+
+```bash
+dotnet test DevTools/CoreTests/CoreTests.csproj
+```
+
+## weapons.json
+
+```json
+{
+  "id": "wp_gu_jab",
+  "hand": "gu",
+  "slot": "main",
+  "name": "ジャブ",
+  "cost": 2,
+  "power": 10,
+  "cooldown": 0,
+  "gaugeCost": 0,
+  "effects": [],
+  "obtain": { "type": "levelUp", "hand": "gu", "level": 1 }
+}
+```
+
+| 項目 | 必須 | 内容 |
+|---|---|---|
+| `id` | ○ | 一意なID |
+| `hand` | ○ | `gu` / `choki` / `pa` |
+| `slot` | ○ | `main` / `sub` / `special` |
+| `name` | ○ | 表示名 |
+| `cost` | | デッキのコスト（0以上） |
+| `power` | | 素の威力 |
+| `cooldown` | sub は○ | 再使用までのターン数（sub は1以上） |
+| `gaugeCost` | | special の消費ゲージ。0 なら上限（100）扱い |
+| `effects` | | 下記 |
+| `obtain` | | `type`: `initial` / `levelUp` / `event`、`hand`・`level`・`eventId` |
+
+### effects（勝ったときだけ発動）
+
+```json
+{ "type": "attackBuff", "amount": 5, "duration": 2 }
+{ "type": "sealHand", "duration": 1, "targetHand": "choki" }
+{ "type": "gaugeGain", "amount": 20 }
+{ "type": "heal", "amount": 15 }
+```
+
+`sealHand` で `targetHand` を省くと、**相手がそのターンに出した手**を封じる。
+
+## events.json
+
+```json
+{
+  "id": "ev_heroine1_meet",
+  "type": "romance",
+  "heroine": "heroine1",
+  "place": "convenience_store",
+  "timeSlot": "night",
+  "dayMin": 3,
+  "dayMax": 20,
+  "conditions": { "flagsRequired": [], "flagsForbidden": ["met_heroine1"], "affectionMin": null },
+  "priority": 10,
+  "dialogueId": "dlg_heroine1_meet",
+  "repeatable": false,
+  "effects": {
+    "setFlags": ["met_heroine1"],
+    "clearFlags": [],
+    "unlockAffectionMeter": "heroine1",
+    "affection": { "heroine1": 5 },
+    "grantWeapons": []
+  }
+}
+```
+
+- `place` を省く（または `null`）と**どの場所でも**発生しうる（プロローグ・夏祭り・宇宙人などの固定イベント向け）
+- `timeSlot` を省くと昼夜どちらでも
+- `affectionMin` を使うときは `heroine` も必要
+- 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
+- `repeatable` が `false`（既定）なら一度だけ
+
+## places.json
+
+```json
+{
+  "id": "boxing_gym",
+  "name": "ボクシングジム",
+  "trainsHand": "gu",
+  "timeSlots": ["day", "night"],
+  "gain": { "exp": 6, "attack": 2, "critical": 1, "haste": 0, "cost": 0 }
+}
+```
+
+- `trainsHand` を省くとコスト専用の施設（ジムなど）
+- `timeSlots` を省くといつでも行ける
+
+## enemies.json
+
+```json
+{
+  "id": "en_yankee",
+  "name": "ヤンキー",
+  "maxHp": 60,
+  "hands": { "gu": { "level": 1, "attack": 2, "critical": 5, "haste": 0 } },
+  "deck": ["wp_gu_jab", "wp_choki_cut", "wp_pa_push"],
+  "strategy": "simple"
+}
+```
+
+`deck` には `weapons.json` にある ID を書く。3つの手それぞれにメインウェポンを入れる。
+
+## dialogues/*.json
+
+1ファイル1本。ファイル名は中身の `id` に合わせる。
+
+```json
+{
+  "id": "dlg_heroine1_meet",
+  "nodes": [
+    { "id": "m1", "speaker": "heroine1", "expression": "normal", "text": "……" },
+    { "id": "m2", "text": "どうする？", "choices": [
+      { "text": "アイスを譲る", "next": "m3", "effects": { "affection": { "heroine1": 5 } } },
+      { "text": "黙って食べる", "next": "m4", "effects": { "affection": { "heroine1": -3 } } }
+    ] },
+    { "id": "m3", "speaker": "heroine1", "expression": "smile", "text": "……ありがとう。" },
+    { "id": "m4", "speaker": "heroine1", "expression": "sad", "text": "……そう。" }
+  ]
+}
+```
+
+- `next` を省くと**定義順で次のノード**へ進み、最後まで行くと会話が終わる
+- `speaker` を省くとナレーション
+- `expression` は立ち絵の表情差分ID（絵が決まるまでは好きな名前でよい）
+- 選択肢の `effects` は `events.json` の `effects` と同じ形
+
+## セーブデータ
+
+`Application.persistentDataPath/Saves/save01.json`。固定データは入れず、ID と数値だけを持つ。
+形を変えるときは `SaveSerializer.CurrentVersion` を上げる（古いセーブの読み替えはそこに足す）。
