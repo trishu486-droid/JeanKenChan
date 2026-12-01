@@ -15,7 +15,7 @@
 | `Assets/StreamingAssets/Data/` | 固定データ（ウェポン・イベント・会話・ぶらつき先・対戦相手）。仮の内容 |
 | `Assets/Art/` | 立ち絵・背景の**仮画像**。本物ができたら同じファイル名で差し替える |
 | `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity のビルドには関与しない |
-| `DevTools/BattlePrototype/` | ターミナルでバトルを遊ぶ試作版（バランス調整用） |
+| `DevTools/Prototype/` | ターミナルで遊べる試作版（夏休み一周・バトル・自動対戦） |
 | `DevTools/Placeholders/` | 仮画像を書き出すスクリプト |
 | `docs/` | 仕様書と各種メモ |
 
@@ -33,19 +33,26 @@ Save/      セーブデータの JSON 化
 GameSession.cs  上記をつないで「ぶらつき1回」を進める
 ```
 
-## バトルを遊んでみる（Unity なしで）
+## 遊んでみる（Unity なしで）
 
 ```bash
-dotnet run --project DevTools/BattlePrototype
+dotnet run --project DevTools/Prototype
 ```
 
-数値をいじったあとの確認は自動対戦で:
+夏休み60日（120行動）を頭から通しで遊べる。ぶらつき先を選ぶ → イベント（会話・バトル）か
+トレーニング → 次の行動、の繰り返し。プロローグ・チュートリアル戦・恋愛・夏祭り・裏ボス・決勝まで繋がっている。
+
+バトルだけ試す / 数値をいじったあとの確認:
 
 ```bash
-dotnet run --project DevTools/BattlePrototype -- --sim 500 --train 40
+dotnet run --project DevTools/Prototype -- --battle
 ```
 
-Unity 側では、空の GameObject に `BattleDebugScreen` を付けて再生すれば同じことができる。
+```bash
+dotnet run --project DevTools/Prototype -- --sim 500 --train 40
+```
+
+Unity 側では、空の GameObject に `BattleDebugScreen` を付けて再生すればバトルが試せる。
 調整の記録は [docs/balance.md](docs/balance.md)。
 
 ## 仮画像

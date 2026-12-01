@@ -3,11 +3,11 @@
 数値をいじったら、Unity を起動せずに自動対戦で確認できる。
 
 ```bash
-dotnet run --project DevTools/BattlePrototype -- --sim 500
+dotnet run --project DevTools/Prototype -- --sim 500
 ```
 
 ```bash
-dotnet run --project DevTools/BattlePrototype -- --sim 500 --enemy en_alien --train 116
+dotnet run --project DevTools/Prototype -- --sim 500 --enemy en_alien --train 116
 ```
 
 `--train <回数>` は「先に何行動ぶん鍛えてから戦うか」。夏休みは全部で120行動なので、
@@ -40,6 +40,17 @@ dotnet run --project DevTools/BattlePrototype -- --sim 500 --enemy en_alien --tr
 | 116行動（育成全振り） | 83.0% |
 
 恋愛に時間を使うと厳しく、全振りなら勝てる、という形にしてある。
+
+### 決勝（じゃけチャン王者・60日目）
+
+| 育成 | 勝率 |
+|---|---|
+| 40行動 | 13.3% |
+| 70行動 | 35.0% |
+| 100行動 | 53.5% |
+| 116行動（育成全振り） | 76.8% |
+
+裏ボスより少しやさしく、恋愛と半々でも手が届く位置。
 
 ## 調整で分かったこと
 

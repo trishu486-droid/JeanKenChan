@@ -64,6 +64,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "conditions": { "flagsRequired": [], "flagsForbidden": ["met_heroine1"], "affectionMin": null },
   "priority": 10,
   "dialogueId": "dlg_heroine1_meet",
+  "battle": null,
   "repeatable": false,
   "effects": {
     "setFlags": ["met_heroine1"],
@@ -79,7 +80,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `timeSlot` を省くと昼夜どちらでも
 - `affectionMin` を使うときは `heroine` も必要
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
-- `repeatable` が `false`（既定）なら一度だけ
+- `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
+- `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
 
 ## places.json
 
@@ -131,6 +133,9 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ```
 
 - `next` を省くと**定義順で次のノード**へ進み、最後まで行くと会話が終わる
+- **分岐して合流しない場合は、終わりのノードに `"end": true` を付ける**。
+  付け忘れると次のノードに流れ込み、戻る `next` があると会話が終わらなくなる
+  （読み込み時に検出して止めるようにしてある）
 - `speaker` を省くとナレーション
 - `expression` は立ち絵の表情差分ID（絵が決まるまでは好きな名前でよい）
 - 選択肢の `effects` は `events.json` の `effects` と同じ形
