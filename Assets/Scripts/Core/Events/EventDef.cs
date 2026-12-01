@@ -62,6 +62,9 @@ namespace JeanKenChan.Core.Events
 
         public string DialogueId { get; set; }
 
+        /// <summary>このイベントで戦う相手のID。バトルが無いイベントでは null。</summary>
+        public string BattleEnemyId { get; set; }
+
         public EventEffects Effects { get; set; } = new EventEffects();
 
         /// <summary>何度でも発生するか。false なら1回限り。</summary>

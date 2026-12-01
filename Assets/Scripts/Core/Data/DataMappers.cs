@@ -153,6 +153,7 @@ namespace JeanKenChan.Core.Data
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
+                BattleEnemyId = JsonFields.OptionalString(json, "battle", itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
                 Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
                 Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
@@ -299,6 +300,7 @@ namespace JeanKenChan.Core.Data
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
+                    IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,
                 });
             }

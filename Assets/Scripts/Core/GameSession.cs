@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
@@ -17,6 +18,18 @@ namespace JeanKenChan.Core
         public EventDef Event { get; internal set; }
 
         public EventOutcome EventOutcome { get; internal set; }
+
+        /// <summary>再生する会話。イベントに会話が無ければ null。</summary>
+        public DialogueDef Dialogue { get; internal set; }
+
+        /// <summary>このあと戦う相手のID。バトルが無ければ null。</summary>
+        public string BattleEnemyId { get; internal set; }
+
+        /// <summary>会話がある。</summary>
+        public bool HasDialogue => Dialogue != null;
+
+        /// <summary>バトルがある。</summary>
+        public bool HasBattle => BattleEnemyId != null;
 
         /// <summary>トレーニングの結果。イベントが起きた場合は null。</summary>
         public TrainingResult Training { get; internal set; }
@@ -79,6 +92,17 @@ namespace JeanKenChan.Core
             return _selector.Select(placeId, Progress);
         }
 
+        /// <summary>会話を再生する入れ物を作る。選択肢の効果は進行状況にそのまま反映される。</summary>
+        public DialoguePlayer CreateDialoguePlayer(DialogueDef dialogue)
+        {
+            if (dialogue == null)
+            {
+                throw new ArgumentNullException(nameof(dialogue));
+            }
+
+            return new DialoguePlayer(dialogue, Progress);
+        }
+
         /// <summary>ぶらつき1回を実行する。</summary>
         public VisitResult Visit(string placeId)
         {
@@ -99,6 +123,11 @@ namespace JeanKenChan.Core
             {
                 result.Event = def;
                 result.EventOutcome = EventRunner.Apply(def, Progress);
+                result.BattleEnemyId = def.BattleEnemyId;
+                if (def.DialogueId != null)
+                {
+                    result.Dialogue = Database.Dialogue(def.DialogueId);
+                }
             }
             else
             {
