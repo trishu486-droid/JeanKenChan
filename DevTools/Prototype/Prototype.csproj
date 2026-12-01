@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <Compile Include="*.cs" />
-    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+    <ProjectReference Include="../Core/Core.csproj" />
   </ItemGroup>
 
 </Project>

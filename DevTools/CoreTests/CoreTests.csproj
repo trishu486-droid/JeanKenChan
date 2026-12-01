@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Unity を起動せずに Core と EditMode テストをコンパイル・実行するためのプロジェクト。
+    Unity を起動せずに EditMode テストを実行するためのプロジェクト。
+    Unity と同じく、Core（DevTools/Core）とテストを別アセンブリにしてある。
+    アセンブリ名も Unity の asmdef と同じ JeanKenChan.Tests.EditMode。
     Unity 側のビルドには一切関与しない（Assets の外に置いてあるため Unity は無視する）。
     使い方: dotnet test DevTools/CoreTests/CoreTests.csproj
   -->
@@ -12,14 +14,17 @@
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
     <RootNamespace>JeanKenChan.Tests</RootNamespace>
-    <AssemblyName>JeanKenChan.CoreTests</AssemblyName>
+    <AssemblyName>JeanKenChan.Tests.EditMode</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
     <Compile Include="../../Assets/Tests/EditMode/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Assets/Scripts/Core を、Unity と同じ条件で1つのアセンブリとしてビルドする。
+      - アセンブリ名は Unity の asmdef と同じ JeanKenChan.Core
+      - Unity の既定（API 互換レベル .NET Standard 2.1 / C# 9）に合わせる
+    テストと試作版はこれを参照するので、Unity で通らない書き方はここで気づける。
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>JeanKenChan.Core</AssemblyName>
+    <RootNamespace>JeanKenChan.Core</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+  </ItemGroup>
+
+</Project>
