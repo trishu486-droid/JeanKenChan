@@ -33,22 +33,22 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 
-# 会話に出てこないが、画面に必要な立ち絵
+# 会話に出てこないが、画面に必要な立ち絵（全員の通常顔は必ず作る）
 EXTRA_EXPRESSIONS = {
     "player": ["normal", "smile", "shock"],
-    "heroine1": ["normal"],
-    "yankee": ["normal"],
-    "ex_girlfriend": ["normal"],
-    "alien": ["normal"],
 }
 
-DISPLAY_NAMES = {
-    "player": "主人公",
-    "heroine1": "ヒロイン1",
-    "yankee": "ヤンキー",
-    "ex_girlfriend": "元カノ",
-    "alien": "宇宙人",
-}
+
+def load_display_names():
+    """characters.json から表示名を読む。無ければIDをそのまま使う。"""
+    path = DATA_DIRECTORY / "characters.json"
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return {c["id"]: c.get("name", c["id"]) for c in json.load(handle)}
+
+
+DISPLAY_NAMES = {}
 
 
 def load_font(size):
@@ -188,6 +188,9 @@ def collect_characters():
     for character_id, expressions in EXTRA_EXPRESSIONS.items():
         needed.setdefault(character_id, set()).update(expressions)
 
+    for character_id in DISPLAY_NAMES:
+        needed.setdefault(character_id, set()).add("normal")
+
     directory = DATA_DIRECTORY / "dialogues"
     for path in sorted(directory.glob("*.json")):
         with open(path, encoding="utf-8") as handle:
@@ -220,6 +223,7 @@ def main():
         print("データが見つかりません: " + str(DATA_DIRECTORY), file=sys.stderr)
         return 1
 
+    DISPLAY_NAMES.update(load_display_names())
     characters = collect_characters()
     print("立ち絵:")
     count = 0
