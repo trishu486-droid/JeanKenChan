@@ -31,6 +31,40 @@
     "strategy": "simple"
   },
   {
+    "id": "en_champion",
+    "name": "じゃけチャン王者",
+    "maxHp": 380,
+    "hands": {
+      "gu": {
+        "level": 9,
+        "attack": 20,
+        "critical": 15,
+        "haste": 30
+      },
+      "choki": {
+        "level": 9,
+        "attack": 20,
+        "critical": 15,
+        "haste": 30
+      },
+      "pa": {
+        "level": 9,
+        "attack": 20,
+        "critical": 15,
+        "haste": 30
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
     "id": "en_alien",
     "name": "宇宙人",
     "maxHp": 520,

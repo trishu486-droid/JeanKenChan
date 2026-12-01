@@ -1,4 +1,5 @@
 using System.IO;
+using JeanKenChan.Core;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Events;
@@ -111,6 +112,58 @@ namespace JeanKenChan.Tests
             var outcome = EventRunner.Apply(meet, progress);
             Assert.That(outcome.UnlockedAffectionHeroine, Is.EqualTo("heroine1"));
             Assert.That(database.Dialogues.ContainsKey(outcome.DialogueId), Is.True);
+        }
+
+        [Test]
+        public void チュートリアルと裏ボスにはバトルが紐づいている()
+        {
+            var database = Load();
+
+            Assert.That(database.Events["ev_tutorial_yankee"].BattleEnemyId, Is.EqualTo("en_yankee"));
+            Assert.That(database.Events["ev_alien_invasion"].BattleEnemyId, Is.EqualTo("en_alien"));
+        }
+
+        [Test]
+        public void 通い続ければ夏休みのうちに彼女にできる()
+        {
+            var session = new GameSession(Load());
+
+            // 毎回コンビニに行き、選択肢は常に好感度が上がる方（先頭）を選ぶ
+            while (true)
+            {
+                var result = session.Visit("convenience_store");
+                if (result.HasDialogue)
+                {
+                    var player = session.CreateDialoguePlayer(result.Dialogue);
+                    var steps = 0;
+                    while (!player.IsFinished)
+                    {
+                        if (player.IsWaitingForChoice)
+                        {
+                            player.Choose(0);
+                        }
+                        else
+                        {
+                            player.Advance();
+                        }
+
+                        Assert.That(++steps, Is.LessThan(500), "会話 " + result.Dialogue.Id + " が終わらない");
+                    }
+                }
+
+                if (!result.HasNextAction)
+                {
+                    break;
+                }
+            }
+
+            Assert.That(session.Progress.Flags.Contains("met_heroine1"), Is.True, "出会えていない");
+            Assert.That(session.Progress.Flags.Contains("dated_heroine1"), Is.True, "デートまで行けていない");
+            Assert.That(session.Progress.Flags.Contains("couple_heroine1"), Is.True, "彼女にできていない");
+            Assert.That(
+                session.Progress.OwnedWeaponIds.Contains("wp_gu_lovepunch"),
+                Is.True,
+                "彼女になると手に入るウェポンが入手できていない");
         }
 
         [Test]
