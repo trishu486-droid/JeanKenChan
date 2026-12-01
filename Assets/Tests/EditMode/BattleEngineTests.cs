@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Janken;
+using NUnit.Framework;
+
+namespace JeanKenChan.Tests
+{
+    public class BattleEngineTests
+    {
+        private static BattleEngine Engine(IRandomSource random = null)
+        {
+            return new BattleEngine(random ?? TestFactory.NoCritical());
+        }
+
+        [Test]
+        public void 勝った側だけがダメージを与える()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公", attack: 5);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Win));
+            Assert.That(result.Damage, Is.EqualTo(15));
+            Assert.That(enemy.Hp, Is.EqualTo(85));
+            Assert.That(player.Hp, Is.EqualTo(100));
+        }
+
+        [Test]
+        public void 負けると相手にダメージを受ける()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公");
+            var enemy = TestFactory.Fighter("ヤンキー", attack: 10);
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Pa, WeaponSlot.Main));
+
+            Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Lose));
+            Assert.That(result.Damage, Is.EqualTo(20));
+            Assert.That(player.Hp, Is.EqualTo(80));
+            Assert.That(enemy.Hp, Is.EqualTo(100));
+        }
+
+        [Test]
+        public void あいこでは誰もダメージを受けずゲージも増えない()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公");
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Pa, WeaponSlot.Main),
+                new BattleAction(Hand.Pa, WeaponSlot.Main));
+
+            Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Draw));
+            Assert.That(result.Damage, Is.EqualTo(0));
+            Assert.That(result.AttackWeapon, Is.Null);
+            Assert.That(player.Gauge, Is.EqualTo(0));
+            Assert.That(enemy.Gauge, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 勝つとゲージが溜まる()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公", haste: 50);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(player.Gauge, Is.EqualTo(30)); // ヘイスト 50 で 1.5 倍
+            Assert.That(enemy.Gauge, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void クリティカルが乗る()
+        {
+            var engine = Engine(TestFactory.AlwaysCritical());
+            var player = TestFactory.Fighter("主人公", attack: 10, critical: 50);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(result.IsCritical, Is.True);
+            Assert.That(result.Damage, Is.EqualTo(30));
+        }
+
+        [Test]
+        public void サブウェポンは指定ターン数だけ使えなくなる()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon("p_sub", Hand.Gu, WeaponSlot.Sub, power: 30, cooldown: 2));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+            var sub = new BattleAction(Hand.Gu, WeaponSlot.Sub);
+            var main = new BattleAction(Hand.Gu, WeaponSlot.Main);
+            var enemyMain = new BattleAction(Hand.Choki, WeaponSlot.Main);
+
+            engine.ResolveTurn(state, sub, enemyMain);
+            Assert.That(engine.CanAct(player, sub).IsAvailable, Is.False, "使った直後は使えない");
+
+            engine.ResolveTurn(state, main, enemyMain);
+            Assert.That(engine.CanAct(player, sub).IsAvailable, Is.False, "1ターン後もまだ使えない");
+
+            engine.ResolveTurn(state, main, enemyMain);
+            Assert.That(engine.CanAct(player, sub).IsAvailable, Is.True, "2ターン経てば使える");
+        }
+
+        [Test]
+        public void スペシャルはゲージが満タンでないと使えない()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon("p_special", Hand.Gu, WeaponSlot.Special, power: 50));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var special = new BattleAction(Hand.Gu, WeaponSlot.Special);
+
+            Assert.That(engine.CanAct(player, special).IsAvailable, Is.False);
+            Assert.That(engine.CanAct(player, special).Reason, Does.Contain("ゲージ"));
+        }
+
+        [Test]
+        public void スペシャルで負けると不発になりゲージだけ減る()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon("p_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: 20));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            // まず1勝してゲージを 20 溜める
+            engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+            Assert.That(player.Gauge, Is.EqualTo(20));
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Special),
+                new BattleAction(Hand.Pa, WeaponSlot.Main));
+
+            Assert.That(result.PlayerSpecialFizzled, Is.True);
+            Assert.That(player.Gauge, Is.EqualTo(0));
+            Assert.That(enemy.Hp, Is.EqualTo(90), "不発なのでスペシャルのダメージは入らない");
+        }
+
+        [Test]
+        public void あいこならスペシャルのゲージは消費しない()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon("p_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: 20));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Special),
+                new BattleAction(Hand.Gu, WeaponSlot.Main));
+
+            Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Draw));
+            Assert.That(player.Gauge, Is.EqualTo(20));
+            Assert.That(result.PlayerSpecialFizzled, Is.False);
+        }
+
+        [Test]
+        public void 封じ効果で相手の手が使えなくなる()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon(
+                "p_seal",
+                Hand.Gu,
+                WeaponSlot.Sub,
+                power: 5,
+                cooldown: 3,
+                effects: new List<WeaponEffect>
+                {
+                    new WeaponEffect(WeaponEffectType.SealHand, 0, 1, Hand.Choki),
+                }));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Sub),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(enemy.IsHandSealed(Hand.Choki), Is.True);
+            Assert.That(engine.CanAct(enemy, new BattleAction(Hand.Choki, WeaponSlot.Main)).IsAvailable, Is.False);
+            Assert.That(engine.CanAct(enemy, new BattleAction(Hand.Gu, WeaponSlot.Main)).IsAvailable, Is.True);
+
+            engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Gu, WeaponSlot.Main));
+
+            Assert.That(enemy.IsHandSealed(Hand.Choki), Is.False, "1ターンで封じが解ける");
+        }
+
+        [Test]
+        public void HPが0になると決着する()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公", attack: 90);
+            var enemy = TestFactory.Fighter("ヤンキー", maxHp: 30);
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(result.Status, Is.EqualTo(BattleStatus.PlayerWin));
+            Assert.That(state.IsFinished, Is.True);
+            Assert.That(enemy.Hp, Is.EqualTo(0));
+            Assert.That(
+                () => engine.ResolveTurn(
+                    state,
+                    new BattleAction(Hand.Gu, WeaponSlot.Main),
+                    new BattleAction(Hand.Choki, WeaponSlot.Main)),
+                Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void 使えない選択は例外になる()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公");
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            Assert.That(
+                () => engine.ResolveTurn(
+                    state,
+                    new BattleAction(Hand.Gu, WeaponSlot.Sub),
+                    new BattleAction(Hand.Choki, WeaponSlot.Main)),
+                Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void 相手AIは使える選択だけを選ぶ()
+        {
+            var engine = Engine();
+            var random = new XorShiftRandom(12345);
+            var strategy = new SimpleStrategy(random);
+            var player = TestFactory.Fighter("主人公");
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            for (var i = 0; i < 20; i++)
+            {
+                var action = strategy.Choose(engine, state, enemy, player);
+                Assert.That(engine.CanAct(enemy, action).IsAvailable, Is.True);
+            }
+        }
+    }
+}

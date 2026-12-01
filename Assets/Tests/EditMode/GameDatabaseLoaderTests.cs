@@ -1,0 +1,161 @@
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Progress;
+using NUnit.Framework;
+
+namespace JeanKenChan.Tests
+{
+    public class GameDatabaseLoaderTests
+    {
+        private static MemoryDataSource MinimumSource()
+        {
+            return new MemoryDataSource()
+                .Add("weapons.json", @"[
+                  { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"",
+                    ""cost"": 2, ""power"": 10 },
+                  { ""id"": ""wp_choki_bind"", ""hand"": ""choki"", ""slot"": ""sub"", ""name"": ""しばり縫い"",
+                    ""cost"": 5, ""power"": 12, ""cooldown"": 3,
+                    ""effects"": [ { ""type"": ""sealHand"", ""duration"": 1 } ] }
+                ]")
+                .Add("places.json", @"[
+                  { ""id"": ""gym"", ""name"": ""ジム"", ""timeSlots"": [""day"", ""night""],
+                    ""gain"": { ""cost"": 1 } },
+                  { ""id"": ""boxing_gym"", ""name"": ""ボクシングジム"", ""trainsHand"": ""gu"",
+                    ""gain"": { ""exp"": 6, ""attack"": 2 } }
+                ]")
+                .Add("events.json", @"[
+                  { ""id"": ""ev_a"", ""type"": ""romance"", ""heroine"": ""heroine1"", ""place"": ""gym"",
+                    ""timeSlot"": ""night"", ""dayMin"": 3, ""dayMax"": 20, ""priority"": 10,
+                    ""dialogueId"": ""dlg_a"",
+                    ""conditions"": { ""flagsForbidden"": [""met_heroine1""] },
+                    ""effects"": { ""setFlags"": [""met_heroine1""], ""unlockAffectionMeter"": ""heroine1"",
+                                   ""grantWeapons"": [""wp_gu_jab""] } }
+                ]")
+                .Add("enemies.json", @"[
+                  { ""id"": ""en_yankee"", ""name"": ""ヤンキー"", ""maxHp"": 60,
+                    ""hands"": { ""gu"": { ""attack"": 2 } }, ""deck"": [""wp_gu_jab""] }
+                ]")
+                .Add("dialogues/dlg_a.json", @"{
+                  ""id"": ""dlg_a"",
+                  ""nodes"": [
+                    { ""id"": ""n1"", ""speaker"": ""heroine1"", ""text"": ""こんにちは。"" },
+                    { ""id"": ""n2"", ""text"": ""どうする？"", ""choices"": [
+                      { ""text"": ""挨拶する"", ""next"": ""n1"", ""effects"": { ""affection"": { ""heroine1"": 5 } } }
+                    ] }
+                  ]
+                }");
+        }
+
+        [Test]
+        public void 一式を読み込める()
+        {
+            var database = GameDatabaseLoader.Load(MinimumSource());
+
+            Assert.That(database.Weapons.Count, Is.EqualTo(2));
+            Assert.That(database.Weapon("wp_gu_jab").Hand, Is.EqualTo(Hand.Gu));
+            Assert.That(database.Weapon("wp_gu_jab").Slot, Is.EqualTo(WeaponSlot.Main));
+            Assert.That(database.Weapon("wp_choki_bind").Cooldown, Is.EqualTo(3));
+            Assert.That(database.Weapon("wp_choki_bind").Effects[0].Type, Is.EqualTo(WeaponEffectType.SealHand));
+            Assert.That(database.Place("boxing_gym").TrainsHand, Is.EqualTo(Hand.Gu));
+            Assert.That(database.Place("gym").TrainsHand, Is.Null);
+            Assert.That(database.Dialogue("dlg_a").Nodes.Count, Is.EqualTo(2));
+
+            var def = database.Events["ev_a"];
+            Assert.That(def.TimeSlot, Is.EqualTo(TimeSlot.Night));
+            Assert.That(def.Conditions.FlagsForbidden, Is.EquivalentTo(new[] { "met_heroine1" }));
+            Assert.That(def.Effects.UnlockAffectionMeter, Is.EqualTo("heroine1"));
+        }
+
+        [Test]
+        public void 対戦相手から戦闘用の状態を組み立てられる()
+        {
+            var database = GameDatabaseLoader.Load(MinimumSource());
+
+            var fighter = database.BuildEnemyFighter("en_yankee");
+
+            Assert.That(fighter.Name, Is.EqualTo("ヤンキー"));
+            Assert.That(fighter.MaxHp, Is.EqualTo(60));
+            Assert.That(fighter.Stats[Hand.Gu].Attack, Is.EqualTo(2));
+            Assert.That(fighter.Deck.Get(Hand.Gu, WeaponSlot.Main).Id, Is.EqualTo("wp_gu_jab"));
+        }
+
+        [Test]
+        public void ファイルが無くても空として読める()
+        {
+            var database = GameDatabaseLoader.Load(new MemoryDataSource());
+
+            Assert.That(database.WeaponList.Count, Is.EqualTo(0));
+            Assert.That(database.EventList.Count, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 存在しない会話を参照していると例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""dialogueId"": ""dlg_missing"" } ]");
+
+            var exception = Assert.Throws<DataLoadException>(() => GameDatabaseLoader.Load(source));
+
+            Assert.That(exception.Message, Does.Contain("dlg_missing"));
+        }
+
+        [Test]
+        public void 存在しないウェポンを配るイベントは例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""effects"": { ""grantWeapons"": [""wp_missing""] } } ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("wp_missing"));
+        }
+
+        [Test]
+        public void IDが重複していると例外になる()
+        {
+            var source = new MemoryDataSource().Add("places.json", @"[
+              { ""id"": ""gym"", ""name"": ""ジム"" },
+              { ""id"": ""gym"", ""name"": ""ジム2"" }
+            ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("重複"));
+        }
+
+        [Test]
+        public void 必須項目が欠けていると場所がわかる例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[ { ""id"": ""wp_a"", ""hand"": ""gu"", ""slot"": ""main"" } ]");
+
+            var exception = Assert.Throws<DataLoadException>(() => GameDatabaseLoader.Load(source));
+
+            Assert.That(exception.Message, Does.Contain("wp_a"));
+            Assert.That(exception.Message, Does.Contain("name"));
+        }
+
+        [Test]
+        public void 手やスロットの綴り間違いは例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[ { ""id"": ""wp_a"", ""hand"": ""rock"", ""slot"": ""main"", ""name"": ""a"" } ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("gu / choki / pa"));
+        }
+
+        [Test]
+        public void サブウェポンにクールダウンが無いと例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[ { ""id"": ""wp_a"", ""hand"": ""gu"", ""slot"": ""sub"", ""name"": ""a"" } ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("cooldown"));
+        }
+    }
+}

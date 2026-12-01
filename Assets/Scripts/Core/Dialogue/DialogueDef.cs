@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Events;
+
+namespace JeanKenChan.Core.Dialogue
+{
+    /// <summary>会話の選択肢。</summary>
+    public sealed class DialogueChoice
+    {
+        public string Text { get; set; }
+
+        /// <summary>選んだあとに進むノードID。null なら会話終了。</summary>
+        public string Next { get; set; }
+
+        /// <summary>選んだときの効果（好感度の増減・フラグなど）。</summary>
+        public EventEffects Effects { get; set; }
+    }
+
+    /// <summary>会話の1単位。セリフ1つ、または選択肢の提示。</summary>
+    public sealed class DialogueNode
+    {
+        public string Id { get; set; }
+
+        /// <summary>話し手のID。ナレーションなら null。</summary>
+        public string Speaker { get; set; }
+
+        public string Text { get; set; }
+
+        /// <summary>立ち絵の表情差分ID。</summary>
+        public string Expression { get; set; }
+
+        /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
+        public string Next { get; set; }
+
+        public IReadOnlyList<DialogueChoice> Choices { get; set; } = Array.Empty<DialogueChoice>();
+
+        public bool HasChoices => Choices != null && Choices.Count > 0;
+    }
+
+    /// <summary>会話1本。dialogues/*.json の1ファイルに対応する。</summary>
+    public sealed class DialogueDef
+    {
+        private readonly Dictionary<string, int> _indexById = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        public DialogueDef(string id, IReadOnlyList<DialogueNode> nodes)
+        {
+            Id = id ?? throw new ArgumentNullException(nameof(id));
+            Nodes = nodes ?? throw new ArgumentNullException(nameof(nodes));
+            for (var i = 0; i < nodes.Count; i++)
+            {
+                var nodeId = nodes[i].Id;
+                if (string.IsNullOrEmpty(nodeId))
+                {
+                    continue;
+                }
+
+                _indexById[nodeId] = i;
+            }
+        }
+
+        public string Id { get; }
+
+        public IReadOnlyList<DialogueNode> Nodes { get; }
+
+        public DialogueNode StartNode => Nodes.Count > 0 ? Nodes[0] : null;
+
+        public DialogueNode Find(string nodeId)
+        {
+            return nodeId != null && _indexById.TryGetValue(nodeId, out var index) ? Nodes[index] : null;
+        }
+
+        public int IndexOf(DialogueNode node)
+        {
+            return node != null && node.Id != null && _indexById.TryGetValue(node.Id, out var index) ? index : -1;
+        }
+    }
+}

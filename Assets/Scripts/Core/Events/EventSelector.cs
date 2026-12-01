@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Progress;
+
+namespace JeanKenChan.Core.Events
+{
+    /// <summary>
+    /// ぶらつき先と進行状況から、発生するイベントを選ぶ。
+    /// 同じ条件が重なったときは優先度の高い順、同値ならID順で決まる（＝結果が再現できる）。
+    /// </summary>
+    public sealed class EventSelector
+    {
+        private readonly IReadOnlyList<EventDef> _events;
+
+        public EventSelector(IReadOnlyList<EventDef> events)
+        {
+            _events = events ?? throw new ArgumentNullException(nameof(events));
+        }
+
+        /// <summary>条件を満たすイベントを優先度順に返す。</summary>
+        public List<EventDef> Candidates(string place, GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var matched = new List<EventDef>();
+            foreach (var def in _events)
+            {
+                if (Matches(def, place, progress))
+                {
+                    matched.Add(def);
+                }
+            }
+
+            matched.Sort(Compare);
+            return matched;
+        }
+
+        /// <summary>最優先のイベント1件。該当なしなら null。</summary>
+        public EventDef Select(string place, GameProgress progress)
+        {
+            var candidates = Candidates(place, progress);
+            return candidates.Count > 0 ? candidates[0] : null;
+        }
+
+        public bool Matches(EventDef def, string place, GameProgress progress)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            if (!def.Repeatable && progress.FiredEventIds.Contains(def.Id))
+            {
+                return false;
+            }
+
+            if (def.Place != null && def.Place != place)
+            {
+                return false;
+            }
+
+            var calendar = progress.Calendar;
+            if (def.TimeSlot.HasValue && def.TimeSlot.Value != calendar.Slot)
+            {
+                return false;
+            }
+
+            if (calendar.Day < def.DayMin || calendar.Day > def.DayMax)
+            {
+                return false;
+            }
+
+            var conditions = def.Conditions;
+            if (conditions != null)
+            {
+                if (conditions.FlagsRequired != null)
+                {
+                    foreach (var flag in conditions.FlagsRequired)
+                    {
+                        if (!progress.Flags.Contains(flag))
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                if (conditions.FlagsForbidden != null)
+                {
+                    foreach (var flag in conditions.FlagsForbidden)
+                    {
+                        if (progress.Flags.Contains(flag))
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                if (conditions.AffectionMin.HasValue)
+                {
+                    if (string.IsNullOrEmpty(def.Heroine))
+                    {
+                        // 対象ヒロインが無いのに好感度条件が付いているのはデータ不備。発生させない。
+                        return false;
+                    }
+
+                    if (progress.AffectionOf(def.Heroine) < conditions.AffectionMin.Value)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        private static int Compare(EventDef a, EventDef b)
+        {
+            var byPriority = b.Priority.CompareTo(a.Priority);
+            return byPriority != 0 ? byPriority : string.CompareOrdinal(a.Id, b.Id);
+        }
+    }
+}

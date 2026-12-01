@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Progress;
+
+namespace JeanKenChan.Core.Events
+{
+    /// <summary>イベントの発生条件。</summary>
+    public sealed class EventConditions
+    {
+        /// <summary>すべて立っている必要があるフラグ。</summary>
+        public IReadOnlyList<string> FlagsRequired { get; set; } = Array.Empty<string>();
+
+        /// <summary>1つでも立っていたら発生しないフラグ。</summary>
+        public IReadOnlyList<string> FlagsForbidden { get; set; } = Array.Empty<string>();
+
+        /// <summary>対象ヒロインの好感度の下限。null なら条件なし。</summary>
+        public int? AffectionMin { get; set; }
+    }
+
+    /// <summary>イベントの結果として進行状況に加える変化。</summary>
+    public sealed class EventEffects
+    {
+        public IReadOnlyList<string> SetFlags { get; set; } = Array.Empty<string>();
+
+        public IReadOnlyList<string> ClearFlags { get; set; } = Array.Empty<string>();
+
+        /// <summary>好感度メーターを解放するヒロインID。</summary>
+        public string UnlockAffectionMeter { get; set; }
+
+        /// <summary>ヒロインIDごとの好感度の増減。</summary>
+        public IReadOnlyDictionary<string, int> Affection { get; set; } = new Dictionary<string, int>();
+
+        /// <summary>入手するウェポンID。</summary>
+        public IReadOnlyList<string> GrantWeaponIds { get; set; } = Array.Empty<string>();
+    }
+
+    /// <summary>イベント1件の固定データ。events.json の1要素に対応する。</summary>
+    public sealed class EventDef
+    {
+        public string Id { get; set; }
+
+        /// <summary>"romance" / "training" / "story" / "weapon" など。</summary>
+        public string Type { get; set; }
+
+        /// <summary>恋愛イベントの対象ヒロインID。</summary>
+        public string Heroine { get; set; }
+
+        /// <summary>発生するぶらつき先。null なら場所を問わない。</summary>
+        public string Place { get; set; }
+
+        /// <summary>発生する行動枠。null なら昼夜どちらでも。</summary>
+        public TimeSlot? TimeSlot { get; set; }
+
+        public int DayMin { get; set; } = 1;
+
+        public int DayMax { get; set; } = int.MaxValue;
+
+        public EventConditions Conditions { get; set; } = new EventConditions();
+
+        /// <summary>同じ条件で複数該当したときの優先度。大きいほど先に選ばれる。</summary>
+        public int Priority { get; set; }
+
+        public string DialogueId { get; set; }
+
+        public EventEffects Effects { get; set; } = new EventEffects();
+
+        /// <summary>何度でも発生するか。false なら1回限り。</summary>
+        public bool Repeatable { get; set; }
+
+        public override string ToString()
+        {
+            return Id;
+        }
+    }
+}

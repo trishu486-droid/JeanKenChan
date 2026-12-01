@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Generic;
+
+namespace JeanKenChan.Core.Events
+{
+    /// <summary>イベントの効果を進行状況に反映した結果。UI の通知に使う。</summary>
+    public sealed class EventOutcome
+    {
+        public string EventId { get; internal set; }
+
+        public string DialogueId { get; internal set; }
+
+        internal readonly List<string> GrantedWeaponIdsList = new List<string>();
+
+        /// <summary>このイベントで新しく手に入れたウェポン。</summary>
+        public IReadOnlyList<string> GrantedWeaponIds => GrantedWeaponIdsList;
+
+        /// <summary>好感度メーターが解放されたヒロイン。解放が無ければ null。</summary>
+        public string UnlockedAffectionHeroine { get; internal set; }
+
+        internal readonly Dictionary<string, int> AffectionChangesMap = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        public IReadOnlyDictionary<string, int> AffectionChanges => AffectionChangesMap;
+    }
+}

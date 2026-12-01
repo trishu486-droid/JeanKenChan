@@ -1,0 +1,82 @@
+using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Training;
+using NUnit.Framework;
+
+namespace JeanKenChan.Tests
+{
+    public class TrainingServiceTests
+    {
+        private static PlaceDef Boxing(int exp = 6)
+        {
+            return new PlaceDef
+            {
+                Id = "boxing_gym",
+                Name = "ボクシングジム",
+                TrainsHand = Hand.Gu,
+                Gain = new TrainingGain { Exp = exp, Attack = 2, Critical = 1 },
+            };
+        }
+
+        [Test]
+        public void サブステータスが上がる()
+        {
+            var progress = new GameProgress();
+
+            var result = TrainingService.Train(progress, Boxing());
+
+            Assert.That(progress.Stats[Hand.Gu].Attack, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Gu].Critical, Is.EqualTo(1));
+            Assert.That(progress.Stats[Hand.Choki].Attack, Is.EqualTo(0), "鍛えた手だけが伸びる");
+            Assert.That(result.LeveledUp, Is.False);
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void 経験値が溜まるとレベルが上がる()
+        {
+            var progress = new GameProgress();
+
+            TrainingService.Train(progress, Boxing());
+            var result = TrainingService.Train(progress, Boxing());
+
+            Assert.That(result.LeveledUp, Is.True);
+            Assert.That(result.NewLevel, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(2), "余った経験値は次に繰り越す");
+        }
+
+        [Test]
+        public void 一度に複数レベル上がることもある()
+        {
+            var progress = new GameProgress();
+
+            var result = TrainingService.Train(progress, Boxing(exp: 100));
+
+            Assert.That(result.LevelsGained, Is.GreaterThan(1));
+        }
+
+        [Test]
+        public void ジムではコスト上限が上がる()
+        {
+            var progress = new GameProgress();
+            var gym = new PlaceDef { Id = "gym", Name = "ジム", Gain = new TrainingGain { Cost = 1 } };
+            var before = progress.Stats.CostCapacity;
+
+            var result = TrainingService.Train(progress, gym);
+
+            Assert.That(progress.Stats.CostCapacity, Is.EqualTo(before + 1));
+            Assert.That(result.CostGained, Is.EqualTo(1));
+            Assert.That(result.Hand, Is.Null);
+        }
+
+        [Test]
+        public void 行ける行動枠を判定できる()
+        {
+            var place = new PlaceDef { Id = "p", Name = "p", TimeSlots = new[] { TimeSlot.Day } };
+
+            Assert.That(place.IsOpenAt(TimeSlot.Day), Is.True);
+            Assert.That(place.IsOpenAt(TimeSlot.Night), Is.False);
+            Assert.That(new PlaceDef { Id = "q", Name = "q" }.IsOpenAt(TimeSlot.Night), Is.True, "未指定ならいつでも");
+        }
+    }
+}

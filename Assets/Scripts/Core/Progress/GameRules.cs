@@ -1,0 +1,26 @@
+namespace JeanKenChan.Core.Progress
+{
+    /// <summary>
+    /// 日程など、ゲーム全体の固定ルール。数値は仕様書の想定値。
+    /// バランス調整で動かすことを前提に、コード内に定数を散らさずここに集める。
+    /// </summary>
+    public sealed class GameRules
+    {
+        public static readonly GameRules Default = new GameRules();
+
+        /// <summary>夏休みの日数。</summary>
+        public int TotalDays { get; set; } = 60;
+
+        /// <summary>じゃけチャン決勝の日。</summary>
+        public int FinalsDay { get; set; } = 60;
+
+        /// <summary>裏ボス（宇宙人襲来）の発生日。</summary>
+        public int AlienDay { get; set; } = 59;
+
+        /// <summary>1日あたりの行動回数（昼・夜）。</summary>
+        public int SlotsPerDay { get; set; } = 2;
+
+        /// <summary>総行動回数。</summary>
+        public int TotalActions => TotalDays * SlotsPerDay;
+    }
+}

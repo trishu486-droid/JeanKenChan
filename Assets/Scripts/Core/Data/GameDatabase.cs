@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Dialogue;
+using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Training;
+
+namespace JeanKenChan.Core.Data
+{
+    /// <summary>
+    /// 読み込み済みの固定データ一式。ゲーム中は書き換えない。
+    /// プレイヤーの進行状況は <see cref="Progress.GameProgress"/> 側に持つ。
+    /// </summary>
+    public sealed class GameDatabase
+    {
+        public GameDatabase(
+            IReadOnlyList<WeaponDef> weapons,
+            IReadOnlyList<EventDef> events,
+            IReadOnlyList<PlaceDef> places,
+            IReadOnlyList<DialogueDef> dialogues,
+            IReadOnlyList<EnemyDef> enemies = null)
+        {
+            WeaponList = weapons ?? Array.Empty<WeaponDef>();
+            EventList = events ?? Array.Empty<EventDef>();
+            PlaceList = places ?? Array.Empty<PlaceDef>();
+            DialogueList = dialogues ?? Array.Empty<DialogueDef>();
+            EnemyList = enemies ?? Array.Empty<EnemyDef>();
+
+            Weapons = Index(WeaponList, w => w.Id, "ウェポン");
+            Events = Index(EventList, e => e.Id, "イベント");
+            Places = Index(PlaceList, p => p.Id, "ぶらつき先");
+            Dialogues = Index(DialogueList, d => d.Id, "会話");
+            Enemies = Index(EnemyList, e => e.Id, "対戦相手");
+        }
+
+        public IReadOnlyList<WeaponDef> WeaponList { get; }
+
+        public IReadOnlyList<EventDef> EventList { get; }
+
+        public IReadOnlyList<PlaceDef> PlaceList { get; }
+
+        public IReadOnlyList<DialogueDef> DialogueList { get; }
+
+        public IReadOnlyDictionary<string, WeaponDef> Weapons { get; }
+
+        public IReadOnlyDictionary<string, EventDef> Events { get; }
+
+        public IReadOnlyDictionary<string, PlaceDef> Places { get; }
+
+        public IReadOnlyList<EnemyDef> EnemyList { get; }
+
+        public IReadOnlyDictionary<string, DialogueDef> Dialogues { get; }
+
+        public IReadOnlyDictionary<string, EnemyDef> Enemies { get; }
+
+        public WeaponDef Weapon(string id)
+        {
+            if (id == null || !Weapons.TryGetValue(id, out var weapon))
+            {
+                throw new DataLoadException("ウェポン \"" + id + "\" がありません。");
+            }
+
+            return weapon;
+        }
+
+        public PlaceDef Place(string id)
+        {
+            if (id == null || !Places.TryGetValue(id, out var place))
+            {
+                throw new DataLoadException("ぶらつき先 \"" + id + "\" がありません。");
+            }
+
+            return place;
+        }
+
+        public DialogueDef Dialogue(string id)
+        {
+            if (id == null || !Dialogues.TryGetValue(id, out var dialogue))
+            {
+                throw new DataLoadException("会話 \"" + id + "\" がありません。");
+            }
+
+            return dialogue;
+        }
+
+        public EnemyDef Enemy(string id)
+        {
+            if (id == null || !Enemies.TryGetValue(id, out var enemy))
+            {
+                throw new DataLoadException("対戦相手 \"" + id + "\" がありません。");
+            }
+
+            return enemy;
+        }
+
+        /// <summary>固定データから対戦相手の <see cref="Fighter"/> を組み立てる。</summary>
+        public Fighter BuildEnemyFighter(string enemyId)
+        {
+            var def = Enemy(enemyId);
+            return new Fighter(def.Name, def.ToStats(), BuildDeck(def.DeckWeaponIds));
+        }
+
+        /// <summary>デッキを組む。所持していないウェポンや存在しないIDは例外。</summary>
+        public Deck BuildDeck(IEnumerable<string> weaponIds)
+        {
+            var deck = new Deck();
+            if (weaponIds == null)
+            {
+                return deck;
+            }
+
+            foreach (var id in weaponIds)
+            {
+                deck.Set(Weapon(id));
+            }
+
+            return deck;
+        }
+
+        private static IReadOnlyDictionary<string, T> Index<T>(
+            IReadOnlyList<T> items,
+            Func<T, string> idOf,
+            string label)
+        {
+            var map = new Dictionary<string, T>(StringComparer.Ordinal);
+            foreach (var item in items)
+            {
+                var id = idOf(item);
+                if (map.ContainsKey(id))
+                {
+                    throw new DataLoadException(label + "のID \"" + id + "\" が重複しています。");
+                }
+
+                map[id] = item;
+            }
+
+            return map;
+        }
+    }
+}

@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Training;
+
+namespace JeanKenChan.Core.Progress
+{
+    /// <summary>
+    /// プレイヤーの進行状況。セーブデータに保存される可変の状態はすべてここに集める。
+    /// 固定データ（イベント定義・ウェポン定義）は含めない。
+    /// </summary>
+    public sealed class GameProgress
+    {
+        public GameProgress(GameRules rules = null)
+        {
+            Calendar = new GameCalendar(rules);
+        }
+
+        public GameCalendar Calendar { get; private set; }
+
+        public FighterStats Stats { get; set; } = new FighterStats();
+
+        /// <summary>立っているイベントフラグ。</summary>
+        public HashSet<string> Flags { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>発生済みのイベントID。1回限りのイベントの再発生を防ぐ。</summary>
+        public HashSet<string> FiredEventIds { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>ヒロインごとの好感度。</summary>
+        public Dictionary<string, int> Affection { get; } = new Dictionary<string, int>(StringComparer.Ordinal);
+
+        /// <summary>好感度メーターが解放されたヒロイン。</summary>
+        public HashSet<string> AffectionUnlocked { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>所持しているウェポンID。</summary>
+        public HashSet<string> OwnedWeaponIds { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>デッキに入れているウェポンID。</summary>
+        public List<string> DeckWeaponIds { get; } = new List<string>();
+
+        /// <summary>図鑑に登録済みのウェポンID。</summary>
+        public HashSet<string> ZukanWeaponIds { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        public int AffectionOf(string heroineId)
+        {
+            return heroineId != null && Affection.TryGetValue(heroineId, out var value) ? value : 0;
+        }
+
+        public void AddAffection(string heroineId, int delta)
+        {
+            if (string.IsNullOrEmpty(heroineId) || delta == 0)
+            {
+                return;
+            }
+
+            Affection[heroineId] = AffectionOf(heroineId) + delta;
+        }
+
+        internal void SetCalendar(GameCalendar calendar)
+        {
+            Calendar = calendar ?? throw new ArgumentNullException(nameof(calendar));
+        }
+    }
+}

@@ -1,0 +1,309 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Data.Json;
+using JeanKenChan.Core.Dialogue;
+using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Training;
+
+namespace JeanKenChan.Core.Data
+{
+    /// <summary>JSON から固定データのクラスへ変換する。</summary>
+    public static class DataMappers
+    {
+        public static Hand ParseHand(string id, string path, string field = "hand")
+        {
+            if (!HandId.TryParse(id, out var hand))
+            {
+                throw new DataLoadException(
+                    "\"" + field + "\" は gu / choki / pa のいずれかにしてください（指定値: " + id + "）。", path);
+            }
+
+            return hand;
+        }
+
+        public static TimeSlot ParseTimeSlot(string id, string path, string field = "timeSlot")
+        {
+            switch (id)
+            {
+                case "day":
+                    return TimeSlot.Day;
+                case "night":
+                    return TimeSlot.Night;
+                default:
+                    throw new DataLoadException(
+                        "\"" + field + "\" は day / night のいずれかにしてください（指定値: " + id + "）。", path);
+            }
+        }
+
+        public static WeaponDef Weapon(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var slotId = JsonFields.RequiredString(json, "slot", itemPath);
+            if (!WeaponSlotId.TryParse(slotId, out var slot))
+            {
+                throw new DataLoadException(
+                    "\"slot\" は main / sub / special のいずれかにしてください（指定値: " + slotId + "）。", itemPath);
+            }
+
+            var weapon = new WeaponDef
+            {
+                Id = id,
+                Hand = ParseHand(JsonFields.RequiredString(json, "hand", itemPath), itemPath),
+                Slot = slot,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                Cost = JsonFields.OptionalInt(json, "cost", itemPath),
+                Power = JsonFields.OptionalInt(json, "power", itemPath),
+                Cooldown = JsonFields.OptionalInt(json, "cooldown", itemPath),
+                GaugeCost = JsonFields.OptionalInt(json, "gaugeCost", itemPath),
+                Effects = WeaponEffects(json, itemPath),
+                Obtain = Obtain(JsonFields.ObjectMember(json, "obtain", itemPath), itemPath),
+            };
+
+            if (weapon.Cost < 0)
+            {
+                throw new DataLoadException("\"cost\" は 0 以上にしてください。", itemPath);
+            }
+
+            if (weapon.Slot == WeaponSlot.Sub && weapon.Cooldown <= 0)
+            {
+                throw new DataLoadException("サブウェポンには 1 以上の \"cooldown\" が必要です。", itemPath);
+            }
+
+            return weapon;
+        }
+
+        private static IReadOnlyList<WeaponEffect> WeaponEffects(JsonValue json, string path)
+        {
+            var members = JsonFields.ArrayMembers(json, "effects", path);
+            if (members.Count == 0)
+            {
+                return Array.Empty<WeaponEffect>();
+            }
+
+            var effects = new List<WeaponEffect>(members.Count);
+            foreach (var member in members)
+            {
+                var typeId = JsonFields.RequiredString(member, "type", path);
+                var type = ParseEffectType(typeId, path);
+                var targetHandId = JsonFields.OptionalString(member, "targetHand", path);
+                Hand? targetHand = targetHandId == null ? (Hand?)null : ParseHand(targetHandId, path, "targetHand");
+                effects.Add(new WeaponEffect(
+                    type,
+                    JsonFields.OptionalInt(member, "amount", path),
+                    JsonFields.OptionalInt(member, "duration", path),
+                    targetHand));
+            }
+
+            return effects;
+        }
+
+        private static WeaponEffectType ParseEffectType(string id, string path)
+        {
+            switch (id)
+            {
+                case "attackBuff":
+                    return WeaponEffectType.AttackBuff;
+                case "sealHand":
+                    return WeaponEffectType.SealHand;
+                case "gaugeGain":
+                    return WeaponEffectType.GaugeGain;
+                case "heal":
+                    return WeaponEffectType.Heal;
+                default:
+                    throw new DataLoadException(
+                        "\"effects[].type\" は attackBuff / sealHand / gaugeGain / heal のいずれかにしてください" +
+                        "（指定値: " + id + "）。", path);
+            }
+        }
+
+        private static WeaponObtain Obtain(JsonValue json, string path)
+        {
+            if (json == null)
+            {
+                return new WeaponObtain { Type = "initial" };
+            }
+
+            var handId = JsonFields.OptionalString(json, "hand", path);
+            return new WeaponObtain
+            {
+                Type = JsonFields.OptionalString(json, "type", path, "initial"),
+                Hand = handId == null ? (Hand?)null : ParseHand(handId, path),
+                Level = JsonFields.OptionalInt(json, "level", path),
+                EventId = JsonFields.OptionalString(json, "eventId", path),
+            };
+        }
+
+        public static EventDef Event(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var timeSlotId = JsonFields.OptionalString(json, "timeSlot", itemPath);
+            var def = new EventDef
+            {
+                Id = id,
+                Type = JsonFields.OptionalString(json, "type", itemPath, "story"),
+                Heroine = JsonFields.OptionalString(json, "heroine", itemPath),
+                Place = JsonFields.OptionalString(json, "place", itemPath),
+                TimeSlot = timeSlotId == null ? (TimeSlot?)null : ParseTimeSlot(timeSlotId, itemPath),
+                DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
+                DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
+                Priority = JsonFields.OptionalInt(json, "priority", itemPath),
+                DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
+                Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
+                Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
+                Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
+            };
+
+            if (def.DayMin > def.DayMax)
+            {
+                throw new DataLoadException("\"dayMin\" が \"dayMax\" を超えています。", itemPath);
+            }
+
+            return def;
+        }
+
+        private static EventConditions Conditions(JsonValue json, string path)
+        {
+            if (json == null)
+            {
+                return new EventConditions();
+            }
+
+            return new EventConditions
+            {
+                FlagsRequired = JsonFields.StringList(json, "flagsRequired", path),
+                FlagsForbidden = JsonFields.StringList(json, "flagsForbidden", path),
+                AffectionMin = JsonFields.OptionalNullableInt(json, "affectionMin", path),
+            };
+        }
+
+        public static EventEffects Effects(JsonValue json, string path)
+        {
+            if (json == null)
+            {
+                return new EventEffects();
+            }
+
+            return new EventEffects
+            {
+                SetFlags = JsonFields.StringList(json, "setFlags", path),
+                ClearFlags = JsonFields.StringList(json, "clearFlags", path),
+                UnlockAffectionMeter = JsonFields.OptionalString(json, "unlockAffectionMeter", path),
+                Affection = JsonFields.IntMap(json, "affection", path),
+                GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
+            };
+        }
+
+        public static EnemyDef Enemy(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var hands = new Dictionary<Hand, HandStats>();
+            var handsJson = JsonFields.ObjectMember(json, "hands", itemPath);
+            if (handsJson != null)
+            {
+                foreach (var pair in handsJson.Members)
+                {
+                    var hand = ParseHand(pair.Key, itemPath, "hands");
+                    hands[hand] = new HandStats
+                    {
+                        Level = JsonFields.OptionalInt(pair.Value, "level", itemPath, 1),
+                        Attack = JsonFields.OptionalInt(pair.Value, "attack", itemPath),
+                        Critical = JsonFields.OptionalInt(pair.Value, "critical", itemPath),
+                        Haste = JsonFields.OptionalInt(pair.Value, "haste", itemPath),
+                    };
+                }
+            }
+
+            return new EnemyDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                MaxHp = JsonFields.OptionalInt(json, "maxHp", itemPath, 100),
+                Hands = hands,
+                DeckWeaponIds = JsonFields.StringList(json, "deck", itemPath),
+                Strategy = JsonFields.OptionalString(json, "strategy", itemPath, "simple"),
+            };
+        }
+
+        public static PlaceDef Place(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var handId = JsonFields.OptionalString(json, "trainsHand", itemPath);
+            var slots = new List<TimeSlot>();
+            foreach (var slotId in JsonFields.StringList(json, "timeSlots", itemPath))
+            {
+                slots.Add(ParseTimeSlot(slotId, itemPath, "timeSlots"));
+            }
+
+            var gainJson = JsonFields.ObjectMember(json, "gain", itemPath);
+            return new PlaceDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                TrainsHand = handId == null ? (Hand?)null : ParseHand(handId, itemPath, "trainsHand"),
+                TimeSlots = slots,
+                Gain = gainJson == null
+                    ? new TrainingGain()
+                    : new TrainingGain
+                    {
+                        Exp = JsonFields.OptionalInt(gainJson, "exp", itemPath),
+                        Attack = JsonFields.OptionalInt(gainJson, "attack", itemPath),
+                        Critical = JsonFields.OptionalInt(gainJson, "critical", itemPath),
+                        Haste = JsonFields.OptionalInt(gainJson, "haste", itemPath),
+                        Cost = JsonFields.OptionalInt(gainJson, "cost", itemPath),
+                    },
+            };
+        }
+
+        public static DialogueDef Dialogue(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var nodes = new List<DialogueNode>();
+            var nodeJsons = JsonFields.ArrayMembers(json, "nodes", itemPath);
+            if (nodeJsons.Count == 0)
+            {
+                throw new DataLoadException("\"nodes\" が空です。", itemPath);
+            }
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var nodeJson in nodeJsons)
+            {
+                var nodeId = JsonFields.RequiredString(nodeJson, "id", itemPath);
+                if (!seen.Add(nodeId))
+                {
+                    throw new DataLoadException("ノードID \"" + nodeId + "\" が重複しています。", itemPath);
+                }
+
+                var choices = new List<DialogueChoice>();
+                foreach (var choiceJson in JsonFields.ArrayMembers(nodeJson, "choices", itemPath))
+                {
+                    choices.Add(new DialogueChoice
+                    {
+                        Text = JsonFields.RequiredString(choiceJson, "text", itemPath),
+                        Next = JsonFields.OptionalString(choiceJson, "next", itemPath),
+                        Effects = Effects(JsonFields.ObjectMember(choiceJson, "effects", itemPath), itemPath),
+                    });
+                }
+
+                nodes.Add(new DialogueNode
+                {
+                    Id = nodeId,
+                    Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
+                    Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
+                    Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
+                    Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
+                    Choices = choices,
+                });
+            }
+
+            return new DialogueDef(id, nodes);
+        }
+    }
+}
