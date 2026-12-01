@@ -11,6 +11,13 @@ namespace JeanKenChan.Tests
         private static GameDatabase Database()
         {
             var source = new MemoryDataSource()
+                .Add("weapons.json", @"[
+                  { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"",
+                    ""power"": 10, ""obtain"": { ""type"": ""initial"" } },
+                  { ""id"": ""wp_gu_straight"", ""hand"": ""gu"", ""slot"": ""sub"", ""name"": ""ストレート"",
+                    ""power"": 26, ""cooldown"": 2,
+                    ""obtain"": { ""type"": ""levelUp"", ""hand"": ""gu"", ""level"": 2 } }
+                ]")
                 .Add("places.json", @"[
                   { ""id"": ""boxing_gym"", ""name"": ""ボクシングジム"", ""trainsHand"": ""gu"",
                     ""timeSlots"": [""day""], ""gain"": { ""exp"": 6, ""attack"": 2 } },
@@ -85,6 +92,30 @@ namespace JeanKenChan.Tests
             Assert.That(session.PeekEvent("convenience_store").Id, Is.EqualTo("ev_meet"));
             Assert.That(session.Progress.Flags.Count, Is.EqualTo(0));
             Assert.That(session.PeekEvent("boxing_gym"), Is.Null);
+        }
+
+        [Test]
+        public void 最初から持っているウェポンが配られる()
+        {
+            var session = new GameSession(Database());
+
+            Assert.That(session.Progress.OwnedWeaponIds, Is.EquivalentTo(new[] { "wp_gu_jab" }));
+        }
+
+        [Test]
+        public void 鍛えてレベルが上がると新しいウェポンが手に入る()
+        {
+            var session = new GameSession(Database());
+
+            // 昼のボクシングジムは経験値6。2回でレベル2に上がる
+            session.Visit("boxing_gym");
+            session.Visit("convenience_store"); // 夜はジムに行けないので別の場所で1行動
+            var result = session.Visit("boxing_gym");
+
+            Assert.That(result.Training.LeveledUp, Is.True);
+            Assert.That(result.UnlockedWeapons.Count, Is.EqualTo(1));
+            Assert.That(result.UnlockedWeapons[0].Id, Is.EqualTo("wp_gu_straight"));
+            Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_gu_straight"), Is.True);
         }
 
         [Test]

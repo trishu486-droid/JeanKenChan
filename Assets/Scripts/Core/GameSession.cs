@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Progress;
@@ -19,6 +20,11 @@ namespace JeanKenChan.Core
 
         /// <summary>トレーニングの結果。イベントが起きた場合は null。</summary>
         public TrainingResult Training { get; internal set; }
+
+        internal readonly List<WeaponDef> UnlockedWeaponList = new List<WeaponDef>();
+
+        /// <summary>この行動で新しく手に入れたウェポン（レベルアップ・イベントの両方）。</summary>
+        public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
 
         /// <summary>この行動のあと、まだ行動枠が残っているか。</summary>
         public bool HasNextAction { get; internal set; }
@@ -43,6 +49,7 @@ namespace JeanKenChan.Core
             Database = database ?? throw new ArgumentNullException(nameof(database));
             Progress = progress ?? new GameProgress();
             _selector = new EventSelector(Database.EventList);
+            WeaponUnlockService.GrantInitial(Database.WeaponList, Progress);
         }
 
         public GameDatabase Database { get; }
@@ -96,6 +103,16 @@ namespace JeanKenChan.Core
             else
             {
                 result.Training = TrainingService.Train(Progress, place);
+                result.UnlockedWeaponList.AddRange(
+                    WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+            }
+
+            if (result.EventOutcome != null)
+            {
+                foreach (var weaponId in result.EventOutcome.GrantedWeaponIds)
+                {
+                    result.UnlockedWeaponList.Add(Database.Weapon(weaponId));
+                }
             }
 
             result.HasNextAction = Calendar.Advance();
