@@ -144,6 +144,46 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 行き先の親エリアが無いと例外になる()
+        {
+            var source = new MemoryDataSource().Add("places.json", @"[
+              { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""nowhere"" }
+            ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("nowhere"));
+        }
+
+        [Test]
+        public void 誰も立てないフラグで解放される行き先は例外になる()
+        {
+            var source = new MemoryDataSource().Add("places.json", @"[
+              { ""id"": ""town"", ""name"": ""商店街"" },
+              { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""town"", ""requiredFlags"": [""met_typo""] }
+            ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("永久に行けません"));
+        }
+
+        [Test]
+        public void キャラ定義に無い話し手は例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("characters.json", @"[ { ""id"": ""ribbon"", ""name"": ""りぼん"" } ]")
+                .Add("dialogues/dlg_a.json", @"{
+                  ""id"": ""dlg_a"",
+                  ""nodes"": [ { ""id"": ""n1"", ""speaker"": ""ribon"", ""text"": ""……"" } ]
+                }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("ribon"));
+        }
+
+        [Test]
         public void IDが重複していると例外になる()
         {
             var source = new MemoryDataSource().Add("places.json", @"[

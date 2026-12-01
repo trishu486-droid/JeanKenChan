@@ -247,6 +247,10 @@ namespace JeanKenChan.Core.Data
             {
                 Id = id,
                 Name = JsonFields.RequiredString(json, "name", itemPath),
+                Parent = JsonFields.OptionalString(json, "parent", itemPath),
+                RequiredFlags = JsonFields.StringList(json, "requiredFlags", itemPath),
+                DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
+                DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 TrainsHand = handId == null ? (Hand?)null : ParseHand(handId, itemPath, "trainsHand"),
                 TimeSlots = slots,
                 Gain = gainJson == null
@@ -259,6 +263,19 @@ namespace JeanKenChan.Core.Data
                         Haste = JsonFields.OptionalInt(gainJson, "haste", itemPath),
                         Cost = JsonFields.OptionalInt(gainJson, "cost", itemPath),
                     },
+            };
+        }
+
+        public static CharacterDef Character(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            return new CharacterDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                FullName = JsonFields.OptionalString(json, "fullName", itemPath),
+                Romanceable = JsonFields.OptionalBool(json, "romanceable", itemPath),
             };
         }
 

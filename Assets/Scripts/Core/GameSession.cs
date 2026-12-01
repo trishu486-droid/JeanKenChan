@@ -44,11 +44,32 @@ namespace JeanKenChan.Core
     }
 
     /// <summary>
+    /// エリアを選んだ結果。
+    /// イベントが起きた（または行き先が無かった）なら <see cref="Result"/> に1行動の結果が入る。
+    /// そうでなければ <see cref="Spots"/> から行き先を選んで <see cref="GameSession.Visit"/> を呼ぶ。
+    /// </summary>
+    public sealed class AreaChoice
+    {
+        public PlaceDef Area { get; internal set; }
+
+        /// <summary>この時点で行動が済んだときの結果。行き先を選ぶ必要があるなら null。</summary>
+        public VisitResult Result { get; internal set; }
+
+        /// <summary>選べる行き先。</summary>
+        public IReadOnlyList<PlaceDef> Spots { get; internal set; } = Array.Empty<PlaceDef>();
+
+        /// <summary>このあと行き先を選ぶ必要がある。</summary>
+        public bool NeedsSpotChoice => Result == null;
+    }
+
+    /// <summary>
     /// 固定データと進行状況をつないで、1行動（ぶらつき）を進める。
     /// Unity に依存しないので、ここまでをテストで通しで確認できる。
     ///
     /// 1行動の流れ:
-    ///   1. 行き先を選ぶ
+    ///   0. エリア（商店街・繁華街など）を選ぶ（<see cref="ChooseArea"/>）
+    ///      出会いのような優先度の高いイベントは、ここで起きる
+    ///   1. 行き先（ゲーセン・コンカフェなど）を選ぶ
     ///   2. 条件を満たすイベントがあれば、それが起きる（トレーニングはしない）
     ///   3. イベントが無ければ、その場所のトレーニングをする
     ///   4. 昼→夜→翌日の昼へ進む
@@ -71,19 +92,66 @@ namespace JeanKenChan.Core
 
         public GameCalendar Calendar => Progress.Calendar;
 
-        /// <summary>今の行動枠で行ける場所。</summary>
+        /// <summary>今行けるエリア。</summary>
         public List<PlaceDef> AvailablePlaces()
         {
             var places = new List<PlaceDef>();
             foreach (var place in Database.PlaceList)
             {
-                if (place.IsOpenAt(Calendar.Slot))
+                if (place.IsArea && place.IsAvailable(Progress))
                 {
                     places.Add(place);
                 }
             }
 
             return places;
+        }
+
+        /// <summary>エリアの中で今行ける行き先。</summary>
+        public List<PlaceDef> AvailableSpots(string areaId)
+        {
+            var spots = new List<PlaceDef>();
+            foreach (var place in Database.PlaceList)
+            {
+                if (place.Parent == areaId && place.IsAvailable(Progress))
+                {
+                    spots.Add(place);
+                }
+            }
+
+            return spots;
+        }
+
+        /// <summary>
+        /// エリアを選ぶ。
+        /// エリアで起きるイベント（出会いなど）があれば、その場で起きて1行動が終わる。
+        /// 無ければ行き先の一覧を返すので、そこから選んで <see cref="Visit"/> を呼ぶ。
+        /// 行き先が1つも無ければ、エリアをぶらついて1行動が終わる。
+        /// </summary>
+        public AreaChoice ChooseArea(string areaId)
+        {
+            var area = Database.Place(areaId);
+            if (!area.IsArea)
+            {
+                throw new InvalidOperationException(area.Name + " はエリアではありません。");
+            }
+
+            var choice = new AreaChoice { Area = area };
+            if (_selector.Select(area.Id, Progress) != null)
+            {
+                choice.Result = Visit(area.Id);
+                return choice;
+            }
+
+            var spots = AvailableSpots(area.Id);
+            if (spots.Count == 0)
+            {
+                choice.Result = Visit(area.Id);
+                return choice;
+            }
+
+            choice.Spots = spots;
+            return choice;
         }
 
         /// <summary>その場所で今起きるイベント。無ければ null。実際には発生させない（下見用）。</summary>
@@ -112,7 +180,7 @@ namespace JeanKenChan.Core
             }
 
             var place = Database.Place(placeId);
-            if (!place.IsOpenAt(Calendar.Slot))
+            if (!place.IsAvailable(Progress))
             {
                 throw new InvalidOperationException(place.Name + " には今は行けません。");
             }

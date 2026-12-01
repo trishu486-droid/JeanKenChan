@@ -85,6 +85,20 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 手を問わない練習は3つの手すべてに効く()
+        {
+            var progress = new GameProgress();
+            var arcade = new PlaceDef { Id = "game_center", Name = "ゲーセン", Gain = new TrainingGain { Haste = 2 } };
+
+            TrainingService.Train(progress, arcade);
+
+            Assert.That(progress.Stats[Hand.Gu].Haste, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Choki].Haste, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Pa].Haste, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(0), "手を問わない練習では経験値は入らない");
+        }
+
+        [Test]
         public void 行ける行動枠を判定できる()
         {
             var place = new PlaceDef { Id = "p", Name = "p", TimeSlots = new[] { TimeSlot.Day } };

@@ -62,6 +62,18 @@ namespace JeanKenChan.Core.Training
 
             if (!place.TrainsHand.HasValue)
             {
+                // 手を問わない練習（ゲーセンでの反射神経など）は3つの手すべてに効く。経験値は入らない
+                foreach (var hand in JankenRule.AllHands())
+                {
+                    var all = progress.Stats[hand];
+                    all.Attack += gain.Attack;
+                    all.Critical += gain.Critical;
+                    all.Haste += gain.Haste;
+                }
+
+                result.AttackGained = gain.Attack;
+                result.CriticalGained = gain.Critical;
+                result.HasteGained = gain.Haste;
                 return result;
             }
 

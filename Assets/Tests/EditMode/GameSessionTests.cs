@@ -179,6 +179,112 @@ namespace JeanKenChan.Tests
             Assert.That(result.Training, Is.Null, "イベントが起きた行動ではトレーニングしない");
         }
 
+        private static GameDatabase AreaDatabase()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[
+                  { ""id"": ""town"", ""name"": ""商店街"" },
+                  { ""id"": ""night_town"", ""name"": ""繁華街"", ""timeSlots"": [""night""] },
+                  { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""town"",
+                    ""requiredFlags"": [""met_girl""], ""dayMax"": 3, ""gain"": { ""haste"": 2 } },
+                  { ""id"": ""bakery"", ""name"": ""パン屋"", ""parent"": ""town"" }
+                ]")
+                .Add("events.json", @"[
+                  { ""id"": ""ev_meet"", ""place"": ""town"", ""dayMin"": 2, ""priority"": 100,
+                    ""conditions"": { ""flagsForbidden"": [""met_girl""] },
+                    ""effects"": { ""setFlags"": [""met_girl""] } },
+                  { ""id"": ""ev_arcade"", ""place"": ""arcade"", ""priority"": 10,
+                    ""conditions"": { ""flagsForbidden"": [""arcade_seen""] },
+                    ""effects"": { ""setFlags"": [""arcade_seen""] } }
+                ]");
+            return GameDatabaseLoader.Load(source);
+        }
+
+        [Test]
+        public void 選べるのはエリアだけ()
+        {
+            var session = new GameSession(AreaDatabase());
+
+            var areas = session.AvailablePlaces();
+
+            Assert.That(areas.Count, Is.EqualTo(1), "繁華街は夜だけ、ゲーセンとパン屋は行き先");
+            Assert.That(areas[0].Id, Is.EqualTo("town"));
+        }
+
+        [Test]
+        public void エリアでイベントが無ければ行き先を選ぶ()
+        {
+            var session = new GameSession(AreaDatabase());
+
+            var choice = session.ChooseArea("town");
+
+            Assert.That(choice.NeedsSpotChoice, Is.True);
+            Assert.That(choice.Spots.Count, Is.EqualTo(1), "ゲーセンはまだ解放されていない");
+            Assert.That(choice.Spots[0].Id, Is.EqualTo("bakery"));
+            Assert.That(session.Calendar.Slot, Is.EqualTo(TimeSlot.Day), "行き先を選ぶまで行動は進まない");
+        }
+
+        [Test]
+        public void 優先度の高いイベントはエリアを選んだ時点で起きる()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.SetCalendar(new GameCalendar(null, 2));
+
+            var choice = session.ChooseArea("town");
+
+            Assert.That(choice.NeedsSpotChoice, Is.False);
+            Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_meet"));
+            Assert.That(session.Calendar.Slot, Is.EqualTo(TimeSlot.Night), "1行動進む");
+        }
+
+        [Test]
+        public void 出会うと行き先が増え2回目からは行き先を選べる()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.SetCalendar(new GameCalendar(null, 2));
+            session.ChooseArea("town"); // 出会い
+
+            var choice = session.ChooseArea("town");
+
+            Assert.That(choice.NeedsSpotChoice, Is.True);
+            Assert.That(choice.Spots.Count, Is.EqualTo(2));
+            Assert.That(session.Visit("arcade").Event.Id, Is.EqualTo("ev_arcade"));
+        }
+
+        [Test]
+        public void 行き先は期間を過ぎると選べなくなる()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.Flags.Add("met_girl");
+            session.Progress.SetCalendar(new GameCalendar(null, 4));
+
+            Assert.That(session.AvailableSpots("town").Count, Is.EqualTo(1), "ゲーセンは3日目まで");
+            Assert.That(() => session.Visit("arcade"), Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void 行き先が無ければエリアをぶらついて終わる()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.SetCalendar(new GameCalendar(null, 1, TimeSlot.Night));
+            session.Progress.Flags.Add("met_girl");
+
+            var choice = session.ChooseArea("night_town");
+
+            Assert.That(choice.NeedsSpotChoice, Is.False);
+            Assert.That(choice.Result.Event, Is.Null);
+            Assert.That(choice.Result.Training, Is.Not.Null);
+        }
+
+        [Test]
+        public void 行き先はエリアとして選べない()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.Flags.Add("met_girl");
+
+            Assert.That(() => session.ChooseArea("arcade"), Throws.InvalidOperationException);
+        }
+
         [Test]
         public void 存在しない場所は例外()
         {

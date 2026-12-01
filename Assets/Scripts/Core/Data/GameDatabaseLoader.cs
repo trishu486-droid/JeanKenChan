@@ -19,6 +19,7 @@ namespace JeanKenChan.Core.Data
         public const string EventsFile = "events.json";
         public const string PlacesFile = "places.json";
         public const string EnemiesFile = "enemies.json";
+        public const string CharactersFile = "characters.json";
         public const string DialoguesDirectory = "dialogues";
 
         public static GameDatabase Load(IDataSource source)
@@ -32,6 +33,7 @@ namespace JeanKenChan.Core.Data
             var events = LoadList(source, EventsFile, DataMappers.Event);
             var places = LoadList(source, PlacesFile, DataMappers.Place);
             var enemies = LoadList(source, EnemiesFile, DataMappers.Enemy);
+            var characters = LoadList(source, CharactersFile, DataMappers.Character);
 
             var dialogues = new List<DialogueDef>();
             foreach (var path in source.List(DialoguesDirectory))
@@ -40,7 +42,7 @@ namespace JeanKenChan.Core.Data
                 dialogues.Add(DataMappers.Dialogue(json, path));
             }
 
-            var database = new GameDatabase(weapons, events, places, dialogues, enemies);
+            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters);
             Validate(database);
             return database;
         }
@@ -120,6 +122,9 @@ namespace JeanKenChan.Core.Data
                 }
             }
 
+            CheckPlaces(database, errors);
+            CheckSpeakers(database, errors);
+
             foreach (var enemy in database.EnemyList)
             {
                 foreach (var weaponId in enemy.DeckWeaponIds)
@@ -173,6 +178,100 @@ namespace JeanKenChan.Core.Data
             }
 
             throw new DataLoadException(message.ToString());
+        }
+
+        /// <summary>
+        /// 行き先の親エリアと、行き先を解放するフラグを確かめる。
+        /// 誰も立てないフラグを解放条件にすると、その行き先には永久に行けない。
+        /// </summary>
+        private static void CheckPlaces(GameDatabase database, List<string> errors)
+        {
+            var settable = SettableFlags(database);
+            foreach (var place in database.PlaceList)
+            {
+                if (!place.IsArea)
+                {
+                    if (!database.Places.TryGetValue(place.Parent, out var parent))
+                    {
+                        errors.Add("ぶらつき先 " + place.Id + ": エリア " + place.Parent + " がありません。");
+                    }
+                    else if (!parent.IsArea)
+                    {
+                        errors.Add("ぶらつき先 " + place.Id + ": " + place.Parent + " はエリアではありません（2段まで）。");
+                    }
+                }
+
+                foreach (var flag in place.RequiredFlags)
+                {
+                    if (!settable.Contains(flag))
+                    {
+                        errors.Add("ぶらつき先 " + place.Id + ": 解放フラグ " + flag +
+                                   " を立てるイベントがありません（永久に行けません）。");
+                    }
+                }
+            }
+        }
+
+        /// <summary>会話の話し手が characters.json にいるか確かめる。キャラ定義が無いときは確かめない。</summary>
+        private static void CheckSpeakers(GameDatabase database, List<string> errors)
+        {
+            if (database.CharacterList.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var dialogue in database.DialogueList)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    if (!string.IsNullOrEmpty(node.Speaker) && !database.Characters.ContainsKey(node.Speaker))
+                    {
+                        errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の話し手 " + node.Speaker +
+                                   " が characters.json にいません。");
+                    }
+                }
+            }
+        }
+
+        /// <summary>イベントか会話の選択肢で立てられるフラグの一覧。</summary>
+        private static HashSet<string> SettableFlags(GameDatabase database)
+        {
+            var flags = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var def in database.EventList)
+            {
+                AddFlags(def.Effects, flags);
+            }
+
+            foreach (var dialogue in database.DialogueList)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    if (!node.HasChoices)
+                    {
+                        continue;
+                    }
+
+                    foreach (var choice in node.Choices)
+                    {
+                        AddFlags(choice.Effects, flags);
+                    }
+                }
+            }
+
+            return flags;
+        }
+
+        private static void AddFlags(EventEffects effects, HashSet<string> flags)
+        {
+            if (effects?.SetFlags == null)
+            {
+                return;
+            }
+
+            foreach (var flag in effects.SetFlags)
+            {
+                flags.Add(flag);
+            }
         }
 
         /// <summary>

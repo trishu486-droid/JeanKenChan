@@ -20,12 +20,32 @@ namespace JeanKenChan.Core.Training
         public int Cost { get; set; }
     }
 
-    /// <summary>ぶらつき先1件の固定データ。places.json の1要素に対応する。</summary>
+    /// <summary>
+    /// ぶらつき先1件の固定データ。places.json の1要素に対応する。
+    ///
+    /// ぶらつき先は2段になっている。
+    ///   エリア（商店街・繁華街など）: <see cref="Parent"/> が null。最初に選ぶ
+    ///   行き先（ゲーセン・コンカフェなど）: <see cref="Parent"/> にエリアのIDを持つ。エリアを選んだあとに選ぶ
+    /// </summary>
     public sealed class PlaceDef
     {
         public string Id { get; set; }
 
         public string Name { get; set; }
+
+        /// <summary>属するエリアのID。エリアそのものなら null。</summary>
+        public string Parent { get; set; }
+
+        /// <summary>行けるようになるのに必要なフラグ（すべて）。出会いで行き先を増やすのに使う。</summary>
+        public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
+
+        /// <summary>行ける最初の日。</summary>
+        public int DayMin { get; set; } = 1;
+
+        /// <summary>行ける最後の日（閉店など）。</summary>
+        public int DayMax { get; set; } = int.MaxValue;
+
+        public bool IsArea => string.IsNullOrEmpty(Parent);
 
         /// <summary>鍛えられる手。コスト専用の施設（ジムなど）では null。</summary>
         public Hand? TrainsHand { get; set; }
@@ -51,6 +71,34 @@ namespace JeanKenChan.Core.Training
             }
 
             return false;
+        }
+
+        /// <summary>今の進行状況で行けるか（昼夜・日付・解放条件）。</summary>
+        public bool IsAvailable(GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var calendar = progress.Calendar;
+            if (!IsOpenAt(calendar.Slot) || calendar.Day < DayMin || calendar.Day > DayMax)
+            {
+                return false;
+            }
+
+            if (RequiredFlags != null)
+            {
+                foreach (var flag in RequiredFlags)
+                {
+                    if (!progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         public override string ToString()

@@ -18,19 +18,22 @@ namespace JeanKenChan.Core.Data
             IReadOnlyList<EventDef> events,
             IReadOnlyList<PlaceDef> places,
             IReadOnlyList<DialogueDef> dialogues,
-            IReadOnlyList<EnemyDef> enemies = null)
+            IReadOnlyList<EnemyDef> enemies = null,
+            IReadOnlyList<CharacterDef> characters = null)
         {
             WeaponList = weapons ?? Array.Empty<WeaponDef>();
             EventList = events ?? Array.Empty<EventDef>();
             PlaceList = places ?? Array.Empty<PlaceDef>();
             DialogueList = dialogues ?? Array.Empty<DialogueDef>();
             EnemyList = enemies ?? Array.Empty<EnemyDef>();
+            CharacterList = characters ?? Array.Empty<CharacterDef>();
 
             Weapons = Index(WeaponList, w => w.Id, "ウェポン");
             Events = Index(EventList, e => e.Id, "イベント");
             Places = Index(PlaceList, p => p.Id, "ぶらつき先");
             Dialogues = Index(DialogueList, d => d.Id, "会話");
             Enemies = Index(EnemyList, e => e.Id, "対戦相手");
+            Characters = Index(CharacterList, c => c.Id, "キャラ");
         }
 
         public IReadOnlyList<WeaponDef> WeaponList { get; }
@@ -52,6 +55,21 @@ namespace JeanKenChan.Core.Data
         public IReadOnlyDictionary<string, DialogueDef> Dialogues { get; }
 
         public IReadOnlyDictionary<string, EnemyDef> Enemies { get; }
+
+        public IReadOnlyList<CharacterDef> CharacterList { get; }
+
+        public IReadOnlyDictionary<string, CharacterDef> Characters { get; }
+
+        /// <summary>話し手の表示名。ナレーション（null）なら null、知らないIDならIDをそのまま返す。</summary>
+        public string SpeakerName(string speakerId)
+        {
+            if (string.IsNullOrEmpty(speakerId))
+            {
+                return null;
+            }
+
+            return Characters.TryGetValue(speakerId, out var character) ? character.Name : speakerId;
+        }
 
         public WeaponDef Weapon(string id)
         {
