@@ -45,6 +45,7 @@ namespace JeanKenChan.Core.Progress
             return heroineId != null && Affection.TryGetValue(heroineId, out var value) ? value : 0;
         }
 
+        /// <summary>好感度を増減する。0 〜 <see cref="GameRules.AffectionMax"/> の範囲に収める。</summary>
         public void AddAffection(string heroineId, int delta)
         {
             if (string.IsNullOrEmpty(heroineId) || delta == 0)
@@ -52,7 +53,8 @@ namespace JeanKenChan.Core.Progress
                 return;
             }
 
-            Affection[heroineId] = AffectionOf(heroineId) + delta;
+            var max = Calendar.Rules.AffectionMax;
+            Affection[heroineId] = Math.Max(0, Math.Min(max, AffectionOf(heroineId) + delta));
         }
 
         internal void SetCalendar(GameCalendar calendar)

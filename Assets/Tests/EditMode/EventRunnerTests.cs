@@ -54,6 +54,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 好感度は0とメーター上限の間に収まる()
+        {
+            var progress = new GameProgress();
+            var max = progress.Calendar.Rules.AffectionMax;
+
+            progress.AddAffection("heroine1", max + 50);
+            Assert.That(progress.AffectionOf("heroine1"), Is.EqualTo(max), "メーターより上には行かない");
+
+            progress.AddAffection("heroine1", -(max + 50));
+            Assert.That(progress.AffectionOf("heroine1"), Is.EqualTo(0), "0 より下には行かない");
+        }
+
+        [Test]
         public void フラグを消す効果も効く()
         {
             var progress = new GameProgress();

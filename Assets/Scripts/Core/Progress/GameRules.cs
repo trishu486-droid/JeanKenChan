@@ -20,6 +20,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>1日あたりの行動回数（昼・夜）。</summary>
         public int SlotsPerDay { get; set; } = 2;
 
+        /// <summary>好感度の上限。メーターの満タン。</summary>
+        public int AffectionMax { get; set; } = 100;
+
         /// <summary>総行動回数。</summary>
         public int TotalActions => TotalDays * SlotsPerDay;
     }
