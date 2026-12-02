@@ -61,7 +61,7 @@
 絵柄の指定（全キャラ共通。各プロンプトに含まれている）:
 
 ```
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 ```
 
 見本に合わせる一文（りぼん以外のプロンプトの先頭に入っている）:
@@ -83,16 +83,22 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 - 攻略対象・ゲーセン店員の音ゲーマー
 - イメージカラー：シアン
 - ワンポイント：手首のサポーターに結んだリボン（名前と、手首の秘密）
-- これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。
+- これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。
 
 ```
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed neutral pose with her arms at her sides.
+Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted slightly, one hand in her hoodie pocket and the other raised in a small, lazy wave near her face.
 
-Character: a 20-year-old woman who works part-time at an arcade. Shoulder-length black hair with a cyan inner color. Half-lidded, sleepy eyes and a slightly unfriendly expression. Oversized light gray hoodie with cyan accents, black shorts, and sneakers. A small blank staff name tag clipped to the hoodie. A white wrist support on her right wrist with a cyan ribbon tied around it.
+Character: a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black hair with a bright cyan inner color and soft side bangs, a small cyan hair clip. Big, cat-like cyan eyes with a relaxed, slightly sleepy look and a faint, teasing smile. Large white headphones with cyan accents resting around her neck. A loose, slightly oversized light gray hoodie with cyan drawstrings and a cyan lining in the hood, a fitted black skirt, black knee socks, and chunky gray-and-cyan sneakers. A small blank staff name tag clipped to the hoodie. A white wrist support on her right wrist with a cyan ribbon tied in a bow around it.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+**かわいく直す（怖い・地味に出たとき、同じ会話で）**
+
+```
+Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter eyes with sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light blush, glossier hair. Keep her hairstyle, colors, outfit, and pose the same.
 ```
 
 **手首を押さえる（ポーズ違いの差分）**
@@ -124,7 +130,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose with her hands clasped in front of her.
 
@@ -155,7 +161,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer in a cute idol pose, with one hand making a peace sign near her face.
 
@@ -191,7 +197,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture and her hands in her pockets.
 
@@ -221,7 +227,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.
 
@@ -257,7 +263,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if challenging them to rock-paper-scissors.
 
@@ -287,7 +293,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming himself.
 
@@ -312,7 +318,7 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.
 
@@ -355,7 +361,7 @@ The man who wears the costume, without it: a short, gentle-looking man in his 50
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, standing with a swagger, leaning forward and glaring at the viewer, one fist raised.
 
@@ -384,7 +390,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, standing still with arms crossed, looking down at the viewer with calm, cold confidence.
 
@@ -414,7 +420,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, floating slightly above the ground, its three arms spread wide, facing the viewer.
 
@@ -443,7 +449,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
-Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose, raising one hand in a casual greeting, with a notebook tucked under his other arm.
 
@@ -1277,6 +1283,14 @@ Wide panoramic background with no text and no characters: a small Japanese town 
 ```
 
 ### 仕上げ
+
+#### かわいく直す（どのヒロインでも、同じ会話で）
+
+```
+Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter eyes with sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light blush, glossier hair. Keep her hairstyle, colors, outfit, and pose the same.
+```
+
+怖い・地味・大人びすぎに出たら、作った会話でそのまま送る。服や髪型は変えずに顔と雰囲気だけ直る。
 
 #### 合成テスト（夜のデンキ街と、りぼんの立ち絵を両方貼って）
 

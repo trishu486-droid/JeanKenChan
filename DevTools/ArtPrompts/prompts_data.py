@@ -1,8 +1,11 @@
 """絵の生成プロンプトの原本。ここを直して build.py を実行すると、仕様書とページの両方に反映される。"""
 
-STYLE = ("Japanese anime-style character illustration. Clean lineart with medium-weight outlines. "
-         "Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. "
-         "Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.")
+STYLE = ("Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). "
+         "Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and "
+         "bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. "
+         "Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly "
+         "texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. "
+         "Not chibi, not semi-realistic.")
 
 STYLE_REF = ("Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, "
              "and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.")
@@ -47,17 +50,27 @@ CHARACTERS = [
         id="ribbon", name="りぼん", full="蝶野 結", age=20, role="攻略対象・ゲーセン店員の音ゲーマー",
         color=("シアン", "#12A9C4"), point="手首のサポーターに結んだリボン（名前と、手首の秘密）",
         pos="her", base=True,
-        pose="facing the viewer in a relaxed neutral pose with her arms at her sides.",
-        body=("a 20-year-old woman who works part-time at an arcade. Shoulder-length black hair with a cyan inner color. "
-              "Half-lidded, sleepy eyes and a slightly unfriendly expression. Oversized light gray hoodie with cyan accents, "
-              "black shorts, and sneakers. A small blank staff name tag clipped to the hoodie. A white wrist support on her "
-              "right wrist with a cyan ribbon tied around it."),
+        pose=("facing the viewer with her head tilted slightly, one hand in her hoodie pocket and the other raised in "
+              "a small, lazy wave near her face."),
+        body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. "
+              "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black "
+              "hair with a bright cyan inner color and soft side bangs, a small cyan hair clip. Big, cat-like cyan eyes "
+              "with a relaxed, slightly sleepy look and a faint, teasing smile. Large white headphones with cyan accents "
+              "resting around her neck. A loose, slightly oversized light gray hoodie with cyan drawstrings and a cyan "
+              "lining in the hood, a fitted black skirt, black knee socks, and chunky gray-and-cyan sneakers. A small "
+              "blank staff name tag clipped to the hoodie. A white wrist support on her right wrist with a cyan ribbon "
+              "tied in a bow around it."),
         expressions=[("はにかみ", "a small, shy smile"), ("怒り", "annoyed and angry, with furrowed eyebrows"),
                      ("照れ", "blushing and looking away, embarrassed"), ("驚き", "surprised, eyes wide open")],
-        extras=[("手首を押さえる（ポーズ違いの差分）",
+        extras=[("かわいく直す（怖い・地味に出たとき、同じ会話で）",
+                 "Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter "
+                 "eyes with sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light "
+                 "blush, glossier hair. Keep her hairstyle, colors, outfit, and pose the same."),
+                ("手首を押さえる（ポーズ違いの差分）",
                  "Same character, same outfit and art style. She looks exhausted and is holding her right wrist in pain, wincing.")],
         chibi=("the same black hair with a cyan inner color, the same hoodie, and the cyan ribbon on her wrist", "pa"),
-        note="これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。",
+        note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
+              "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
     dict(
         id="mea", name="めあ", full="芦田 愛（旧姓：春日）", age=22, role="攻略対象・コンカフェ嬢",
@@ -348,6 +361,11 @@ BACKGROUNDS = [
 ]
 
 FINISHING = [
+    ("かわいく直す（どのヒロインでも、同じ会話で）",
+     "Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter eyes with "
+     "sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light blush, glossier hair. "
+     "Keep her hairstyle, colors, outfit, and pose the same.",
+     "怖い・地味・大人びすぎに出たら、作った会話でそのまま送る。服や髪型は変えずに顔と雰囲気だけ直る。"),
     ("合成テスト（夜のデンキ街と、りぼんの立ち絵を両方貼って）",
      "Place the character from the second image into the first image, standing on the street in front of the game center "
      "entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. "
