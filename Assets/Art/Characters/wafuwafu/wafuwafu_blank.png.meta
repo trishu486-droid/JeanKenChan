@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 89cb5e2699b881b419258c2bce1606b4
+guid: d2ced1c005f00374b8c927bfafdc5bd1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2304674518549428126
-    second: shopping_street_0
+      213: -580092746204876451
+    second: wafuwafu_blank_0
+  - first:
+      213: 8743391732844815416
+    second: wafuwafu_blank_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +103,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: shopping_street_0
+      name: wafuwafu_blank_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 222
+        y: 924
+        width: 276
+        height: 277
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +118,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 26887fe6cb62400e0800000000000000
-      internalID: -2304674518549428126
+      spriteID: d517da588b813f7f0800000000000000
+      internalID: -580092746204876451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wafuwafu_blank_1
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 36
+        width: 407
+        height: 861
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8346d40e474c65970800000000000000
+      internalID: 8743391732844815416
       vertices: []
       indices: 
       edges: []
@@ -135,7 +160,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      shopping_street_0: -2304674518549428126
+      wafuwafu_blank_0: -580092746204876451
+      wafuwafu_blank_1: 8743391732844815416
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

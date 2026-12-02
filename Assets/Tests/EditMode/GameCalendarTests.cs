@@ -83,5 +83,21 @@ namespace JeanKenChan.Tests
             Assert.That(() => new GameCalendar(GameRules.Default, 61), Throws.InstanceOf<System.ArgumentOutOfRangeException>());
             Assert.That(() => new GameCalendar(GameRules.Default, 0), Throws.InstanceOf<System.ArgumentOutOfRangeException>());
         }
+
+        [Test]
+        public void 日付は8月1日の月曜から数える()
+        {
+            Assert.That(new GameCalendar().DateLabel, Is.EqualTo("8/1（月）"));
+            Assert.That(new GameCalendar(GameRules.Default, 14).DateLabel, Is.EqualTo("8/14（日）"));
+            Assert.That(new GameCalendar(GameRules.Default, 32).DateLabel, Is.EqualTo("9/1（木）"));
+            Assert.That(new GameCalendar(GameRules.Default, 60).DateLabel, Is.EqualTo("9/29（木）"));
+        }
+
+        [Test]
+        public void 残りの日数は今日を含まない()
+        {
+            Assert.That(new GameCalendar(GameRules.Default, 14).DaysLeft, Is.EqualTo(46));
+            Assert.That(new GameCalendar(GameRules.Default, 60).DaysLeft, Is.EqualTo(0));
+        }
     }
 }

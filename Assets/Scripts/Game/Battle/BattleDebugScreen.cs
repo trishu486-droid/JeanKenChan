@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
@@ -6,16 +7,26 @@ using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Data;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace JeanKenChan.Game.Battle
 {
     /// <summary>
-    /// 仮のバトル画面。空の GameObject にこれを付けて再生すれば、それだけで戦える。
+    /// 仮のバトル画面。使い方は2通り:
+    ///   - 空の GameObject にこれを付けて再生すれば、それだけで戦える（Start On Play）
+    ///   - 1日の進行（<see cref="Flow.DayLoop"/>）から <see cref="Begin"/> で呼ばれ、勝ち負けを返す
     /// Prefab も UI の配置も要らないので、見た目を作る前に「遊んで確かめる」ために使う。
     /// 本番の UI ができたら、この画面は消してよい（ロジックは Core 側にあるので何も失われない）。
     /// </summary>
     public sealed class BattleDebugScreen : MonoBehaviour
     {
+        // 画面の基準の高さ。これを画面の高さに合わせて拡大する（文字が小さくなりすぎないように）
+        private const float ReferenceHeight = 720f;
+
+        [Tooltip("再生したらすぐ戦う（このコンポーネントだけで試すとき）。1日の進行から呼ぶときは外す")]
+        [SerializeField]
+        private bool _startOnPlay = true;
+
         [SerializeField]
         private string _enemyId = "en_yankee";
 
@@ -39,16 +50,65 @@ namespace JeanKenChan.Game.Battle
         private Fighter _player;
         private Fighter _enemy;
         private SimpleStrategy _enemyStrategy;
+        private BattleRecord _record;
+        private Action<bool, BattleRecord> _onFinished;
         private readonly List<string> _log = new List<string>();
         private string _error;
         private Vector2 _logScroll;
 
-        private void Start()
+        /// <summary>戦っている最中か（決着後、「つづける」を押すまでを含む）。</summary>
+        public bool IsActive => _state != null;
+
+        /// <summary>
+        /// 1戦を始める。決着して「つづける」が押されたら、onFinished に勝ったかどうかと戦いの記録を渡す。
+        /// 連戦（大会）のときは、同じ record を渡すと全試合の記録がまとまる。
+        /// </summary>
+        public void Begin(
+            GameDatabase database,
+            Fighter player,
+            string enemyId,
+            IRandomSource random,
+            Texture2D playerPortrait,
+            Texture2D enemyPortrait,
+            Action<bool, BattleRecord> onFinished,
+            BattleRecord record = null)
         {
-            StartBattle();
+            _database = database ?? throw new ArgumentNullException(nameof(database));
+            _onFinished = onFinished;
+            _playerPortrait = playerPortrait;
+            _enemyPortrait = enemyPortrait;
+            _enemyId = enemyId;
+            _log.Clear();
+            _error = null;
+            _record = record ?? new BattleRecord();
+            _engine = new BattleEngine(random);
+            _enemyStrategy = new SimpleStrategy(random);
+            _player = player;
+            _enemy = _database.BuildEnemyFighter(enemyId);
+            _state = _engine.Start(_player, _enemy);
+            _log.Add(_enemy.Name + "が勝負を仕掛けてきた！");
+            DescribeAbility(_player);
+            DescribeAbility(_enemy);
         }
 
-        private void StartBattle()
+        /// <summary>開発用：その場で決着したことにする（自動撮影で使う）。</summary>
+        public void DevFinish(bool won)
+        {
+            if (_state != null)
+            {
+                Close(won);
+            }
+        }
+
+        private void Start()
+        {
+            if (_startOnPlay && _state == null)
+            {
+                StartStandalone();
+            }
+        }
+
+        private void StartStandalone()
         {
             _log.Clear();
             _error = null;
@@ -61,12 +121,7 @@ namespace JeanKenChan.Game.Battle
                 }
 
                 var random = new XorShiftRandom(_seed == 0 ? Random.Range(1, int.MaxValue) : _seed);
-                _engine = new BattleEngine(random);
-                _enemyStrategy = new SimpleStrategy(random);
-                _player = CreatePlayer();
-                _enemy = _database.BuildEnemyFighter(_enemyId);
-                _state = _engine.Start(_player, _enemy);
-                _log.Add(_enemy.Name + "が勝負を仕掛けてきた！");
+                Begin(_database, CreateTrainedPlayer(), _enemyId, random, _playerPortrait, _enemyPortrait, null);
             }
             catch (DataLoadException exception)
             {
@@ -75,7 +130,7 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
-        private Fighter CreatePlayer()
+        private Fighter CreateTrainedPlayer()
         {
             var progress = new GameProgress();
             WeaponUnlockService.GrantInitial(_database.WeaponList, progress);
@@ -97,36 +152,49 @@ namespace JeanKenChan.Game.Battle
                 AbilityUnlockService.GrantByLevel(_database.AbilityList, progress);
             }
 
-            var owned = new List<WeaponDef>();
-            foreach (var id in progress.OwnedWeaponIds)
-            {
-                owned.Add(_database.Weapon(id));
-            }
+            return _database.BuildPlayerFighter(progress);
+        }
 
-            var abilities = new List<AbilityDef>();
-            foreach (var id in progress.OwnedAbilityIds)
+        private void DescribeAbility(Fighter fighter)
+        {
+            var ability = fighter.Deck.Ability;
+            if (ability != null)
             {
-                abilities.Add(_database.Ability(id));
+                _log.Add(fighter.Name + "の特殊能力「" + ability.Name + "」：" + ability.Description);
             }
+        }
 
-            var deck = DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity, abilities);
-            return new Fighter("主人公", progress.Stats, deck);
+        private void Close(bool won)
+        {
+            var callback = _onFinished;
+            var record = _record;
+            _onFinished = null;
+            _state = null;
+            callback?.Invoke(won, record);
         }
 
         private void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(20, 20, Screen.width - 40, Screen.height - 40));
+            if (_error == null && _state == null)
+            {
+                return;
+            }
+
+            var scale = Screen.height / ReferenceHeight;
+            var width = Screen.width / scale;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+
+            // 下にある会話画面が透けないように塗りつぶす
+            var previousColor = GUI.color;
+            GUI.color = new Color(0.07f, 0.09f, 0.13f, 1f);
+            GUI.DrawTexture(new Rect(0, 0, width, ReferenceHeight), Texture2D.whiteTexture);
+            GUI.color = previousColor;
+
+            GUILayout.BeginArea(new Rect(20, 20, width - 40, ReferenceHeight - 40));
 
             if (_error != null)
             {
                 GUILayout.Label("データを読めませんでした:\n" + _error);
-                GUILayout.EndArea();
-                return;
-            }
-
-            if (_state == null)
-            {
-                GUILayout.Label("準備中…");
                 GUILayout.EndArea();
                 return;
             }
@@ -136,10 +204,18 @@ namespace JeanKenChan.Game.Battle
 
             if (_state.IsFinished)
             {
-                GUILayout.Label(_state.Status == BattleStatus.PlayerWin ? "勝利！" : "敗北……");
-                if (GUILayout.Button("もう一度", GUILayout.Width(160), GUILayout.Height(32)))
+                var won = _state.Status == BattleStatus.PlayerWin;
+                GUILayout.Label(won ? "勝利！" : "敗北……");
+                if (_onFinished != null)
                 {
-                    StartBattle();
+                    if (GUILayout.Button("つづける", GUILayout.Width(160), GUILayout.Height(32)))
+                    {
+                        Close(won);
+                    }
+                }
+                else if (GUILayout.Button("もう一度", GUILayout.Width(160), GUILayout.Height(32)))
+                {
+                    StartStandalone();
                 }
             }
             else
@@ -163,7 +239,7 @@ namespace JeanKenChan.Game.Battle
 
         private void DrawPortrait(Fighter fighter, Texture2D portrait, Color fallback)
         {
-            GUILayout.BeginVertical(GUILayout.Width(220));
+            GUILayout.BeginVertical(GUILayout.Width(260));
             var rect = GUILayoutUtility.GetRect(140, 200);
             if (portrait != null)
             {
@@ -179,6 +255,11 @@ namespace JeanKenChan.Game.Battle
 
             GUILayout.Label(fighter.Name + "  HP " + fighter.Hp + " / " + fighter.MaxHp);
             GUILayout.Label("ゲージ " + fighter.Gauge);
+            if (fighter.Deck.Ability != null)
+            {
+                GUILayout.Label("特殊能力：" + fighter.Deck.Ability.Name);
+            }
+
             foreach (var hand in JankenRule.AllHands())
             {
                 if (fighter.IsHandSealed(hand))
@@ -226,6 +307,7 @@ namespace JeanKenChan.Game.Battle
         {
             var enemyAction = _enemyStrategy.Choose(_engine, _state, _enemy, _player);
             var result = _engine.ResolveTurn(_state, action, enemyAction);
+            _record.Add(result);
             _log.Add("――");
             foreach (var line in result.Log)
             {

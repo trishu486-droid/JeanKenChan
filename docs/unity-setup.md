@@ -54,12 +54,16 @@ Edit → Project Settings:
    - `Player Portrait` / `Enemy Portrait` に `Assets/Art/Characters/` の仮画像を入れると絵が出る
      （未設定なら色付きの四角）
    - この画面は本番UIができたら消してよい（ロジックは Core 側にある）
-4. **会話画面を試す**
-   1. `Assets/Scenes/Main.unity` を開いて再生する → プロローグが流れる
-   2. クリック / Space / Enter で次へ。選択肢はクリックか数字キー
-   - Hierarchy の `DialogueDemo` を選ぶと、Inspector で流す会話（`Dialogue Id`）と背景（`Background Id`）を変えられる
-     （例: `dlg_ribbon_talk` と `game_center` で、選択肢のある会話）
+4. **夏休みを通して遊ぶ（仮の1日進行）**
+   1. `Assets/Scenes/Main.unity` を開いて再生する → 8/1（月）の朝、プロローグが流れる
+   2. クリック / Space / Enter で次へ。選択肢・行き先はクリックか数字キー
+   3. 1日の流れ：朝のイベント → 行き先（エリア → 行き先）を選ぶ → 会話・バトル・トレーニング → 夜のイベント → 今日のふりかえり → 翌日
+   - 行き先のメニューの「ステータスを見る」で手のレベルやコスト、「特殊能力を選ぶ」でデッキに付ける特殊能力を変えられる
+     （デッキ編成画面ができるまでの代わり。ウェポンはおまかせ編成）
+   - バトルは仮のバトル画面（`BattleScreen`。OnGUI）に切り替わり、決着して「つづける」で戻る
+   - Hierarchy の `DayLoop` の `Seed` を 0 以外にすると、野良試合の相手やバトルの乱数が毎回同じになる
    - 見た目は `Assets/UI/Dialogue/DialogueScreen.uss`。UI Builder（ダブルクリックで開く）でも調整できる
+   - この進行は仮。本番のぶらつき画面（主人公の部屋・案内標識・日めくり）ができたら、流れ（`Game/Flow/DayLoop.cs`）をそちらに移す
 
 ## 5. エディタ拡張（メニュー「JeanKenChan」）
 

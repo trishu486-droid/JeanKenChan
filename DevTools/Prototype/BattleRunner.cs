@@ -153,27 +153,7 @@ namespace JeanKenChan.Prototype
         /// <summary>進行状況から、今のステータスとデッキで戦う主人公を作る。</summary>
         public static Fighter FromProgress(GameDatabase database, GameProgress progress, string name, bool quiet = false)
         {
-            var owned = new List<WeaponDef>();
-            foreach (var id in progress.OwnedWeaponIds)
-            {
-                owned.Add(database.Weapon(id));
-            }
-
-            var abilities = new List<AbilityDef>();
-            foreach (var id in progress.OwnedAbilityIds)
-            {
-                abilities.Add(database.Ability(id));
-            }
-
-            // 装備を選んでいればそれを、選んでいなければいちばん強い（コストの高い）ものを自動で付ける
-            var deck = progress.EquippedAbilityId != null
-                ? DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity - database.Ability(progress.EquippedAbilityId).Cost)
-                : DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity, abilities);
-            if (progress.EquippedAbilityId != null)
-            {
-                deck.Ability = database.Ability(progress.EquippedAbilityId);
-            }
-
+            var deck = database.BuildPlayerDeck(progress);
             var validation = deck.Validate(progress.Stats.CostCapacity);
             if (!validation.IsValid && !quiet)
             {

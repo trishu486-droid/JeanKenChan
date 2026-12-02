@@ -2,7 +2,11 @@
 using System;
 using System.Collections;
 using System.IO;
+using JeanKenChan.Core.Dialogue;
+using JeanKenChan.Core.Progress;
+using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
+using JeanKenChan.Game.Flow;
 using UnityEngine;
 
 namespace JeanKenChan.Game.Dev
@@ -12,9 +16,13 @@ namespace JeanKenChan.Game.Dev
     /// 製品ビルド（Development Build のチェックなし）には入らない。
     ///
     /// 使い方:
-    ///   JeanKenChan.exe -jkc-capture &lt;保存先フォルダ&gt; [-jkc-dialogue &lt;会話ID&gt;] [-jkc-background &lt;行き先ID&gt;]
-    ///                   [-jkc-steps "0,3,c0,2"]
-    /// steps は撮影の手順。数字は「その回数だけ次へ進めて撮る」、c&lt;番号&gt; は「選択肢を選んで撮る」。
+    ///   JeanKenChan.exe -jkc-capture &lt;保存先フォルダ&gt; [-jkc-steps "0,3,c0,w,2"]
+    ///                   [-jkc-dialogue &lt;会話ID&gt; [-jkc-background &lt;背景ID&gt;]]
+    /// steps は撮影の手順。1つごとに撮る。
+    ///   数字       … その回数だけ次へ進める（クリックと同じ）
+    ///   c&lt;番号&gt;   … 選択肢・メニューを選ぶ（0 始まり）
+    ///   w / l      … 戦っている最中なら、勝ち / 負けで決着させる
+    /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
     /// 全部撮り終えたら終了する。
     /// </summary>
     internal static class DevCapture
@@ -62,17 +70,32 @@ namespace JeanKenChan.Game.Dev
             Directory.CreateDirectory(Folder);
             yield return Frames(5);
 
-            var demo = FindAnyObjectByType<DialogueDemo>();
-            if (demo != null && DialogueId != null)
+            var loop = FindAnyObjectByType<DayLoop>();
+            var screen = loop != null ? loop.Screen : FindAnyObjectByType<DialogueScreen>();
+            if (DialogueId != null && screen != null)
             {
-                demo.Play(DialogueId, BackgroundId);
+                if (loop != null)
+                {
+                    loop.StopAllCoroutines();
+                    loop.enabled = false;
+                }
+
+                var database = StreamingAssetsDataSource.LoadDatabase();
+                screen.SetHud(null);
+                screen.Play(database, new DialoguePlayer(database.Dialogue(DialogueId), new GameProgress()), BackgroundId);
             }
 
-            var screen = demo != null ? demo.Screen : FindAnyObjectByType<DialogueScreen>();
             for (var i = 0; i < Steps.Length; i++)
             {
                 var step = Steps[i].Trim();
-                if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
+                if (step == "w" || step == "l")
+                {
+                    if (loop != null && loop.Battle != null)
+                    {
+                        loop.Battle.DevFinish(step == "w");
+                    }
+                }
+                else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {
                     screen.Choose(int.Parse(step.Substring(1)));
                 }
@@ -81,6 +104,10 @@ namespace JeanKenChan.Game.Dev
                     for (var n = 0; n < count; n++)
                     {
                         screen.Advance();
+
+                        // 1日の進行は次のフレームで次の画面を出すので、1回ごとに待つ
+                        yield return null;
+                        yield return null;
                     }
                 }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 
 namespace JeanKenChan.Core.Data
@@ -139,6 +140,56 @@ namespace JeanKenChan.Core.Data
             }
 
             return new Fighter(def.Name, def.ToStats(), deck);
+        }
+
+        /// <summary>
+        /// 進行状況から、今のステータスとデッキで戦う主人公を作る。
+        /// デッキは <see cref="BuildPlayerDeck"/>。
+        /// </summary>
+        public Fighter BuildPlayerFighter(GameProgress progress, string name = "主人公")
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            return new Fighter(name, progress.Stats, BuildPlayerDeck(progress));
+        }
+
+        /// <summary>
+        /// 進行状況から主人公のデッキを組む（おまかせ編成）。
+        /// 特殊能力は、装備を選んでいれば（<see cref="GameProgress.EquippedAbilityId"/>）それを、
+        /// 選んでいなければ持っている中でコスト上限に入るいちばん強いものを付ける。
+        /// </summary>
+        public Deck BuildPlayerDeck(GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var owned = new List<WeaponDef>();
+            foreach (var id in progress.OwnedWeaponIds)
+            {
+                owned.Add(Weapon(id));
+            }
+
+            var capacity = progress.Stats.CostCapacity;
+            if (progress.EquippedAbilityId != null)
+            {
+                var equipped = Ability(progress.EquippedAbilityId);
+                var deck = DeckBuilder.BuildWithinCost(owned, capacity - equipped.Cost);
+                deck.Ability = equipped;
+                return deck;
+            }
+
+            var abilities = new List<AbilityDef>();
+            foreach (var id in progress.OwnedAbilityIds)
+            {
+                abilities.Add(Ability(id));
+            }
+
+            return DeckBuilder.BuildWithinCost(owned, capacity, abilities);
         }
 
         /// <summary>デッキを組む。所持していないウェポンや存在しないIDは例外。</summary>

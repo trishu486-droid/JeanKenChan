@@ -16,5 +16,8 @@
             <ui:Label name="next-indicator" text="▼" class="dlg-next" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="choices" class="dlg-choices" />
+        <ui:VisualElement name="hud" class="dlg-hud" picking-mode="Ignore">
+            <ui:Label name="hud-text" text="8/1（月）" class="dlg-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

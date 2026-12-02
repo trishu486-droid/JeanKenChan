@@ -4,7 +4,7 @@
 
 > PC の Unity 側で作業を始めるときは、まず [docs/handoff.md](docs/handoff.md)（引き継ぎメモ）を読む。
 
-今の状態: **Unity プロジェクトを作成済み（Unity 6.3 LTS / Universal 2D）。ゲームロジックとデータはあり、画面は会話画面の仮組みまで。**
+今の状態: **Unity プロジェクトを作成済み（Unity 6.3 LTS / Universal 2D）。ゲームロジックとデータはあり、画面は会話画面と、夏休みを通して遊べる仮の1日進行まで（見た目は仮）。**
 このフォルダを Unity Hub で開けばそのまま動く。手順は [docs/unity-setup.md](docs/unity-setup.md)。
 
 ## 中身
@@ -15,7 +15,7 @@
 | `Assets/Scripts/Game/` | Unity に依存する部分（画面の動き、絵の一覧、StreamingAssets 読み込み、セーブのファイル入出力） |
 | `Assets/Scripts/Editor/` | エディタ拡張（シーンや設定をコードから作る、絵の一覧の自動更新、確認用ビルド）。メニュー「JeanKenChan」 |
 | `Assets/UI/` | 画面の構造（UXML）と見た目（USS）。UI Toolkit |
-| `Assets/Scenes/Main.unity` | ぶらつき・会話のシーン。今は会話画面の試し用（再生すればプロローグが流れる） |
+| `Assets/Scenes/Main.unity` | ぶらつき・会話のシーン。再生すると仮の1日進行で夏休みを最初から遊べる（行き先選び・会話・バトル・ふりかえり） |
 | `Assets/Tests/EditMode/` | EditMode テスト（NUnit）。Unity の Test Runner と `dotnet test` の両方で動く |
 | `Assets/StreamingAssets/Data/` | 固定データ（ウェポン・イベント・会話・ぶらつき先・対戦相手）。仮の内容 |
 | `Assets/Art/` | 立ち絵・背景の**仮画像**。本物ができたら同じファイル名で差し替える |
@@ -24,7 +24,7 @@
 | `DevTools/Prototype/` | ターミナルで遊べる試作版（夏休み一周・バトル・自動対戦） |
 | `DevTools/Placeholders/` | 仮画像を書き出すスクリプト |
 | `DevTools/ArtPrompts/` | 絵の生成プロンプトの原本と、仕様書・スマホ用ページを作るスクリプト |
-| `docs/` | 仕様書と各種メモ。画面イメージのプロンプトは [docs/ui-mockups.md](docs/ui-mockups.md) |
+| `docs/` | 仕様書と各種メモ。画面イメージのプロンプトは [docs/art-direction.md](docs/art-direction.md) の「画面イメージ」 |
 
 `Core` の構成:
 
@@ -90,7 +90,7 @@ Unity 側では Window → General → Test Runner → EditMode から同じテ�
 ## これから
 
 1. Unity でプロジェクトを開いて動作を確かめる → [docs/unity-setup.md](docs/unity-setup.md)
-2. 画面を作る（UI Toolkit）。会話画面 → ぶらつき画面 → バトル画面 → タイトル・セーブの順。見た目の方向は [docs/ui-mockups.md](docs/ui-mockups.md) のイメージで決める
+2. 画面を作る（UI Toolkit）。会話画面（仮組み済み）→ ぶらつき画面（今は仮の1日進行）→ バトル画面 → タイトル・セーブの順。見た目の方向は [docs/art-direction.md](docs/art-direction.md) の画面イメージで決める
 3. バトルを遊んで数値を詰める → [docs/balance.md](docs/balance.md)
 4. 仮に決めた数値・仕様は [docs/decisions.md](docs/decisions.md) にまとめてある（要確認の項目つき）
 5. データの書き方は [docs/data-format.md](docs/data-format.md)

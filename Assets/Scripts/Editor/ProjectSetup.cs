@@ -1,6 +1,8 @@
 using System;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Dialogue;
+using JeanKenChan.Game.Flow;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -112,11 +114,22 @@ namespace JeanKenChan.EditorTools
             var screen = uiObject.AddComponent<DialogueScreen>();
             SetReference(screen, "_art", art);
 
-            var demo = new GameObject("DialogueDemo").AddComponent<DialogueDemo>();
-            SetReference(demo, "_screen", screen);
+            var battle = new GameObject("BattleScreen").AddComponent<BattleDebugScreen>();
+            SetBool(battle, "_startOnPlay", false);
+
+            var loop = new GameObject("DayLoop").AddComponent<DayLoop>();
+            SetReference(loop, "_screen", screen);
+            SetReference(loop, "_battle", battle);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             Debug.Log("Main シーンを作りました: " + MainScenePath);
+        }
+
+        private static void SetBool(UnityEngine.Object target, string field, bool value)
+        {
+            var serialized = new SerializedObject(target);
+            serialized.FindProperty(field).boolValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SetReference(UnityEngine.Object target, string field, UnityEngine.Object value)

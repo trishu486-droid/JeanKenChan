@@ -12,6 +12,7 @@
     right: 0;
     bottom: 0;
     background-color: rgb(18, 22, 32);
+    overflow: hidden;
 }
 
 .dlg-background {
@@ -23,14 +24,15 @@
     -unity-background-scale-mode: scale-and-crop;
 }
 
-/* ---- 立ち絵（画面中央、下揃え） ---- */
+/* ---- 立ち絵（画面中央） ----
+ * 立ち絵は全身（1696x2528）。大きく出して、腰から下はメッセージウィンドウと画面の下端で隠す */
 
 .dlg-portrait {
     position: absolute;
-    bottom: 0;
+    top: 20px;
     left: 50%;
-    width: 600px;
-    height: 1066px;
+    width: 1000px;
+    height: 1490px;
     translate: -50% 0;
     -unity-background-scale-mode: scale-to-fit;
 }
@@ -83,8 +85,10 @@
     border-color: rgb(0, 190, 210);
     background-color: rgb(40, 48, 64);
     -unity-background-scale-mode: scale-and-crop;
-    background-size: 200% auto;
-    background-position-y: top 8%;
+    /* 全身の絵から顔のあたりを切り抜く（主人公の絵に合わせた値） */
+    background-size: 400% auto;
+    background-position-x: center;
+    background-position-y: top 4%;
 }
 
 .dlg-message {
@@ -138,6 +142,26 @@
 .dlg-choice:active {
     background-color: rgb(0, 190, 210);
     color: rgb(12, 18, 30);
+}
+
+/* ---- 日付など（左上） ---- */
+
+.dlg-hud {
+    position: absolute;
+    left: 40px;
+    top: 32px;
+    padding: 12px 28px;
+    background-color: rgba(12, 18, 30, 0.86);
+    border-width: 3px;
+    border-color: rgb(0, 190, 210);
+    border-radius: 14px;
+}
+
+.dlg-hud-text {
+    font-size: 34px;
+    color: rgb(245, 248, 255);
+    padding: 0;
+    margin: 0;
 }
 
 /* ---- 共通 ---- */

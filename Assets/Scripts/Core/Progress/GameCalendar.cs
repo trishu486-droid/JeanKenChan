@@ -50,6 +50,21 @@ namespace JeanKenChan.Core.Progress
         /// <summary>曜日の1文字（月〜日）。</summary>
         public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);
 
+        /// <summary>カレンダー上の月（1日目＝<see cref="GameRules.StartMonth"/> 月）。</summary>
+        public int Month => Date.Month;
+
+        /// <summary>カレンダー上の日にち。</summary>
+        public int DayOfMonth => Date.Day;
+
+        /// <summary>画面に出す日付。「8/14（日）」の形。</summary>
+        public string DateLabel => Month + "/" + DayOfMonth + "（" + WeekdayLabel + "）";
+
+        /// <summary>今日のあとに残っている日数（最終日は 0）。</summary>
+        public int DaysLeft => _rules.TotalDays - Day;
+
+        // 閏年の無い年で数える（2月をまたぐ夏休みは無いので、年は表示にも曜日にも使わない）
+        private DateTime Date => new DateTime(2001, _rules.StartMonth, _rules.StartDayOfMonth).AddDays(Day - 1);
+
         /// <summary>日曜か（駅前ジャンブレカップの日）。</summary>
         public bool IsSunday => Weekday == 6;
 
