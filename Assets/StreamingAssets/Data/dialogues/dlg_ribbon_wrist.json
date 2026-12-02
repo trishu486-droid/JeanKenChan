@@ -61,6 +61,12 @@
             },
             "setFlags": [
               "ribbon_promise"
+            ],
+            "train": [
+              {
+                "hand": "pa",
+                "haste": 3
+              }
             ]
           }
         }

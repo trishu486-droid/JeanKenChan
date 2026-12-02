@@ -95,7 +95,13 @@
       ],
       "affection": {
         "ribbon": 5
-      }
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "haste": 2
+        }
+      ]
     }
   },
   {
@@ -215,7 +221,13 @@
       "setFlags": [
         "met_ribbon"
       ],
-      "unlockAffectionMeter": "ribbon"
+      "unlockAffectionMeter": "ribbon",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
     }
   },
   {
@@ -243,7 +255,14 @@
       ],
       "affection": {
         "ribbon": 5
-      }
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4,
+          "haste": 3
+        }
+      ]
     }
   },
   {
@@ -269,7 +288,15 @@
     "effects": {
       "affection": {
         "ribbon": 3
-      }
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4,
+          "attack": 2,
+          "haste": 2
+        }
+      ]
     }
   },
   {
@@ -294,6 +321,11 @@
     "effects": {
       "setFlags": [
         "ribbon_closing_known"
+      ],
+      "train": [
+        {
+          "exp": 3
+        }
       ]
     }
   },
@@ -376,6 +408,13 @@
       },
       "grantWeapons": [
         "wp_pa_fullcombo"
+      ],
+      "train": [
+        {
+          "exp": 5,
+          "cost": 3,
+          "attack": 8
+        }
       ]
     }
   },
@@ -398,6 +437,12 @@
     "effects": {
       "setFlags": [
         "met_shal"
+      ],
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
       ]
     }
   },
@@ -418,7 +463,13 @@
     "priority": 5,
     "dialogueId": "dlg_shal_talk",
     "repeatable": true,
-    "effects": {}
+    "effects": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
   },
   {
     "id": "ev_mea_meet",
@@ -441,7 +492,13 @@
       "setFlags": [
         "met_mea"
       ],
-      "unlockAffectionMeter": "mea"
+      "unlockAffectionMeter": "mea",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
     }
   },
   {
@@ -465,7 +522,15 @@
     "effects": {
       "affection": {
         "mea": 3
-      }
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 4,
+          "attack": 2,
+          "critical": 2
+        }
+      ]
     }
   },
   {
@@ -489,7 +554,13 @@
       "setFlags": [
         "met_run"
       ],
-      "unlockAffectionMeter": "run"
+      "unlockAffectionMeter": "run",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
     }
   },
   {
@@ -513,7 +584,16 @@
     "effects": {
       "affection": {
         "run": 3
-      }
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 4,
+          "attack": 2,
+          "critical": 1,
+          "haste": 1
+        }
+      ]
     }
   },
   {
@@ -541,7 +621,13 @@
       ],
       "affection": {
         "run": 3
-      }
+      },
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
     }
   },
   {
@@ -565,7 +651,15 @@
     "effects": {
       "affection": {
         "run": 3
-      }
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 4,
+          "attack": 2,
+          "haste": 1
+        }
+      ]
     }
   },
   {
@@ -590,7 +684,13 @@
       "setFlags": [
         "met_fly"
       ],
-      "unlockAffectionMeter": "fly"
+      "unlockAffectionMeter": "fly",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
     }
   },
   {
@@ -614,7 +714,14 @@
     "effects": {
       "affection": {
         "fly": 3
-      }
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4,
+          "attack": 3
+        }
+      ]
     }
   },
   {
@@ -640,15 +747,28 @@
     ],
     "effects": {},
     "onWin": {
-      "train": {
-        "exp": 3,
-        "haste": 1
-      }
+      "train": [
+        {
+          "exp": 1,
+          "haste": 1
+        },
+        {
+          "hand": "top",
+          "attack": 1,
+          "exp": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 1
-      }
+      "train": [
+        {
+          "exp": 1
+        },
+        {
+          "hand": "top",
+          "exp": 1
+        }
+      ]
     }
   },
   {
@@ -674,15 +794,28 @@
     ],
     "effects": {},
     "onWin": {
-      "train": {
-        "exp": 3,
-        "haste": 1
-      }
+      "train": [
+        {
+          "exp": 1,
+          "haste": 1
+        },
+        {
+          "hand": "top",
+          "attack": 1,
+          "exp": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 1
-      }
+      "train": [
+        {
+          "exp": 1
+        },
+        {
+          "hand": "top",
+          "exp": 1
+        }
+      ]
     }
   },
   {
@@ -708,15 +841,28 @@
     ],
     "effects": {},
     "onWin": {
-      "train": {
-        "exp": 3,
-        "haste": 1
-      }
+      "train": [
+        {
+          "exp": 1,
+          "haste": 1
+        },
+        {
+          "hand": "top",
+          "attack": 1,
+          "exp": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 1
-      }
+      "train": [
+        {
+          "exp": 1
+        },
+        {
+          "hand": "top",
+          "exp": 1
+        }
+      ]
     }
   },
   {
@@ -745,15 +891,24 @@
       "setFlags": [
         "street_cup_1_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -782,15 +937,24 @@
       "setFlags": [
         "street_cup_2_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -819,15 +983,24 @@
       "setFlags": [
         "street_cup_3_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -856,15 +1029,24 @@
       "setFlags": [
         "street_cup_4_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -893,15 +1075,24 @@
       "setFlags": [
         "street_cup_5_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -930,15 +1121,24 @@
       "setFlags": [
         "street_cup_6_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -967,15 +1167,24 @@
       "setFlags": [
         "street_cup_7_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -1004,15 +1213,24 @@
       "setFlags": [
         "street_cup_8_won"
       ],
-      "train": {
-        "exp": 8,
-        "cost": 1
-      }
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1,
+          "attack": 1
+        },
+        {
+          "hand": "top",
+          "attack": 2
+        }
+      ]
     },
     "onLose": {
-      "train": {
-        "exp": 2
-      }
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   }
 ]

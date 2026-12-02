@@ -85,7 +85,7 @@
     ],
     "gain": {
       "exp": 6,
-      "attack": 3,
+      "attack": 2,
       "critical": 0,
       "haste": 0
     }
