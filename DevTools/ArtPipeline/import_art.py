@@ -1,0 +1,103 @@
+"""Gemini などで作った画像を、ゲームの決まった場所に取り込む。
+
+    python3 DevTools/ArtPipeline/import_art.py <manifest.json>
+
+manifest.json の形:
+    {"characters": {"ribbon": "path/to/ribbon.jpg", ...},
+     "backgrounds": {"denkigai": "path/to/day.jpg", ...},
+     "concepts": {"battle": "path/to/battle.jpg", ...},
+     "keepEnclosed": []}   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
+
+- 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
+- キャラは灰色の背景を透明にして Assets/Art/Characters/<id>/<id>_normal.png に置く（画像の大きさはそのまま）
+- 背景は PNG にして Assets/Art/Backgrounds/<id>.png に置く
+- 画面イメージ（見た目の参考）は Art/Concept/ に置く
+"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# 背景とみなす色の差（0〜255）。これより近い色が、外側からつながっていれば背景
+NEAR = 24
+# ここまで離れたら完全に不透明。NEAR との間はなめらかに透ける（ふちの灰色を残さない）
+FAR = 70
+# キャラの内側に閉じた背景のすき間（脚のあいだ、腕と体のあいだなど）も消す。
+# 背景の色にほぼ同じ（差が4以下）で、ある程度大きいかたまりだけ。これより緩めると灰色の服（りぼんのパーカー）まで消える。
+# 灰色の服が欠けるキャラは、manifest の keepEnclosed に入れるとすき間を消さない
+ENCLOSED_NEAR = 4
+ENCLOSED_MIN_AREA = 800
+
+
+def cutout(src, remove_enclosed=True):
+    img = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
+    h, w, _ = img.shape
+    border = np.concatenate([img[0], img[-1], img[:, 0], img[:, -1]])
+    bg = np.median(border, axis=0)
+    dist = np.abs(img - bg).max(axis=2)
+
+    near = dist < NEAR
+    labels, _ = ndimage.label(near)
+    edge_labels = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    background = np.isin(labels, edge_labels[edge_labels > 0])
+
+    # 閉じたすき間：とても背景に近い色の、ある程度大きなかたまり
+    very_near = dist < ENCLOSED_NEAR
+    gap_labels, count = ndimage.label(very_near & ~background)
+    if remove_enclosed and count:
+        sizes = ndimage.sum(np.ones_like(dist), gap_labels, index=np.arange(1, count + 1))
+        for index, size in enumerate(sizes, start=1):
+            if size >= ENCLOSED_MIN_AREA:
+                background |= gap_labels == index
+
+    alpha = np.ones((h, w), np.float32)
+    alpha[background] = 0.0
+    # ふち：背景のすぐ外側の数ピクセルは、色の差に応じて半透明にする
+    band = ndimage.binary_dilation(background, iterations=3) & ~background
+    soft = np.clip((dist - NEAR) / (FAR - NEAR), 0.0, 1.0)
+    alpha[band] = np.minimum(alpha[band], soft[band])
+
+    # 半透明のふちから背景の灰色を抜く（暗い背景に置いたときに白っぽく縁取られないように）
+    a = alpha[..., None]
+    safe = np.where(a > 0.01, a, 1.0)
+    rgb = np.where(a > 0.01, (img - (1.0 - a) * bg) / safe, 0.0)
+    rgb = np.clip(rgb, 0, 255)
+    out = np.dstack([rgb, alpha * 255.0]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def main(manifest_path):
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    for cid, src in manifest.get("characters", {}).items():
+        src = Path(src)
+        keep = ROOT / "Art" / "Source" / "characters" / (cid + src.suffix.lower())
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, keep)
+        dest = ROOT / "Assets" / "Art" / "Characters" / cid / (cid + "_normal.png")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", [])).save(dest, optimize=True)
+        print("character", cid, "->", dest.relative_to(ROOT))
+    for bid, src in manifest.get("backgrounds", {}).items():
+        src = Path(src)
+        keep = ROOT / "Art" / "Source" / "backgrounds" / (bid + src.suffix.lower())
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, keep)
+        dest = ROOT / "Assets" / "Art" / "Backgrounds" / (bid + ".png")
+        Image.open(src).convert("RGB").save(dest, optimize=True)
+        print("background", bid, "->", dest.relative_to(ROOT))
+    for name, src in manifest.get("concepts", {}).items():
+        src = Path(src)
+        dest = ROOT / "Art" / "Concept" / (name + src.suffix.lower())
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+        print("concept", name, "->", dest.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

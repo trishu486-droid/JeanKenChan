@@ -76,6 +76,17 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **技**：`wp_gu_yomikiri`（読み切り。井上に勝つと手に入る）
 - **イベントの書き方**：`timing`（`"before"` / `"after"`）、`endsDay`、`winDialogueId` / `loseDialogueId`、`weekdays`（起きる曜日）を足した。詳しくは [data-format.md](data-format.md)
 
+### 6. 本物の絵が入った（通常立ち絵と背景）
+
+- **キャラの通常立ち絵**（背景を透明にした PNG、1696×2528）：`Assets/Art/Characters/<id>/<id>_normal.png`
+  - ribbon, mea, run, nana, inoue, aki, champion, shal, fly, yankee, player（主人公）, alien, wafuwafu
+  - 表情差分（`_smile` など）はまだ仮画像のまま。全員同じ大きさの画像なので、並べたときの縮尺は揃っている
+- **背景**（2000×1116 前後）：`Assets/Art/Backgrounds/<id>.png`
+  - 行き先と同じ名前：`denkigai`（昼）、`maid_cafe`、`street_square`、`touge`
+  - 新しく増えた名前：`room`（主人公の部屋・日常画面）、`denkigai_night`（デンキ街の夜）、`denkigai_alley`（裏路地。ライブハウスの入口）
+  - ほかの行き先はまだ仮画像
+- 元の画像は `Art/Source/`、画面イメージ（タイトル・バトルの見た目の参考）は `Art/Concept/`。どちらも Unity の外に置いてある
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
