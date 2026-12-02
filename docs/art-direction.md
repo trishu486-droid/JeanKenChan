@@ -1,4 +1,7 @@
-# 絵の方向性と、試作用プロンプト
+# 絵の方向性と、生成プロンプト
+
+> プロンプトの原本は `DevTools/ArtPrompts/prompts_data.py`。直したら `python3 DevTools/ArtPrompts/build.py` で
+> この文書とスマホ用のページ（`DevTools/ArtPrompts/prompts.html`）が作り直される。
 
 ## 方向性
 
@@ -7,7 +10,7 @@
   - キャラは差分の一貫性が要るので、シンプルなアニメ塗りで安定させる
 - **キャラの絵柄**：線ははっきり、影は1段のアニメ塗り、彩度高めの夏色。6.5頭身前後の大人の体型
 - **重い場面は絵柄を変えず、時間帯と色温度で落とす**（夕方・夜・雨）
-- **バトル画面だけ2〜3頭身のちびキャラ**。背景はぼかして集中線や色の帯を重ねた抽象的なものにする
+- **バトル画面だけ2〜3頭身のちびキャラ**。背景はぼかして、集中線や色の帯を重ねた抽象的なものにする
 
 ### キャラのイメージカラーとワンポイント
 
@@ -15,13 +18,14 @@
 
 | | イメージカラー | ワンポイント |
 |---|---|---|
+| りぼん | シアン | 手首のサポーターに結んだリボン（名前と、手首の秘密） |
 | めあ | ピンク | 左手の薬指だけ、いつも絆創膏（指輪の跡を隠している） |
-| るん／るい | パステルの水色 | **二つの顔に同じ泣きぼくろ**（正体の伏線） |
-| りぼん | シアン | 手首のサポーターにリボンを結んでいる |
-| フライ | 赤 | 運送会社の作業着の上着を腰に巻いている |
+| るん | パステルの水色 | 左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線） |
+| フライ | 赤 | 運送会社の作業着の上着を腰に巻いている（連勤の名残り） |
 | 井上 | 紺 | 大きめの黒縁の伊達メガネ（変装）。山場の解決で外す |
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
-| しゃる | オレンジ | エプロンをしているのに料理をしない |
+| しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
+| あき | カーキ | 付箋だらけのボロボロのノート（じゃんけんのデータ帳） |
 
 ### 気をつけること
 
@@ -29,32 +33,53 @@
 - **看板の文字**：AI は読めない変な文字を出しがち。後から消すか描き直す
 - **実在の場所・店に似せない**：架空の町にして、ロゴは使わない
 - **昼と夜で同じ場所に見えるように**：昼の絵を元に夜版を作る
-- プロンプトに**作家名・スタジオ名を入れない**
-- 製品に使う前に、生成ツールの商用利用の条件を確認する
 
 ### 枚数の目安
 
-エリア4つと行き先10か所 × 昼夜で**30枚弱**。夕方や雨は必要な場面だけ足す。
+エリア4つと行き先12か所 × 昼夜で**30枚前後**。夕方や雨は必要な場面だけ足す。
 
 ---
 
-## 試作用プロンプト（Gemini 向け・りぼん）
+## プロンプト（Gemini 向け）
 
 英語の方が指示どおりに出やすいので英語で書いている。
 
-### ① 背景：商店街（昼）
+### 手順
+
+1. りぼんの立ち絵を作り、気に入る1枚が出るまで作り直す。これが全員の「絵柄の見本」になる
+2. 同じ会話のまま、りぼんの表情差分とちびキャラを作る
+3. 他のキャラは1人ごとに新しい会話で、りぼんの見本の画像を貼ってからプロンプトを送る（このページのプロンプトは、見本に合わせる一文が先頭に入っている）
+4. 背景を作る。昼を作ったら、同じ会話で夜版にする
+5. 合成テストと、全員を並べた確認をする
+
+### 共通の部分
+
+絵柄の指定（全キャラ共通。各プロンプトに含まれている）:
 
 ```
-Anime film background art with realistic lighting and rich detail. A shopping arcade street (shotengai) in a small Japanese town on a bright summer afternoon. Strong sunlight, deep blue sky with tall summer clouds visible beyond the arcade roof. Small shops on both sides with awnings, a few bicycles parked, and a game center entrance with crane game machines on the right side. No people. Shop signs are blank or show only abstract shapes: no readable text, no logos, no brand names. Eye-level camera. 16:9 landscape.
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 ```
 
-### ② ①を夜にする（同じ会話で）
+見本に合わせる一文（りぼん以外のプロンプトの先頭に入っている）:
 
 ```
-Turn this exact same street into a summer night. Keep the layout, buildings, and camera angle identical. Shop lights and the glowing screens of the game center light up the street, with warm light and cyan light spilling onto the pavement under a dark blue night sky. Still no people and no readable text.
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 ```
 
-### ③ りぼんの立ち絵（新しい会話で。これが基準になる）
+表情差分の型（最後の部分を入れ替える。男性キャラは `her` を `his` に）:
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a small, shy smile.
+```
+
+### キャラ
+
+#### りぼん（蝶野 結・20）
+
+- 攻略対象・ゲーセン店員の音ゲーマー
+- イメージカラー：シアン
+- ワンポイント：手首のサポーターに結んだリボン（名前と、手首の秘密）
+- これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。
 
 ```
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
@@ -66,66 +91,35 @@ Character: a 20-year-old woman who works part-time at an arcade. Shoulder-length
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-### ④ 表情差分（③と同じ会話で、1つずつ）
-
-```
-Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a small, shy smile.
-```
-
-最後の部分を入れ替える:
-- `annoyed and angry, with furrowed eyebrows`（怒り）
-- `blushing and looking away, embarrassed`（照れ）
-- `surprised, eyes wide open`（驚き）
-
-ポーズも変える差分:
+**手首を押さえる（ポーズ違いの差分）**
 
 ```
 Same character, same outfit and art style. She looks exhausted and is holding her right wrist in pain, wincing.
 ```
 
-### ⑤ 合成テスト（②と③を両方貼って）
+表情差分:
+
+- はにかみ：`a small, shy smile`
+- 怒り：`annoyed and angry, with furrowed eyebrows`
+- 照れ：`blushing and looking away, embarrassed`
+- 驚き：`surprised, eyes wide open`
+
+バトル用ちびキャラ（パー）:
 
 ```
-Place the character from the second image into the first image, standing on the street in front of the game center entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. Match the lighting to the scene: cool cyan light from the game center on one side and warm shop light on the other. Slightly blur the background to keep the focus on her. 16:9.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black hair with a cyan inner color, the same hoodie, and the cyan ribbon on her wrist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### ⑥ バトル用のちびキャラ（③と同じ会話で）
+#### めあ（芦田 愛（旧姓：春日）・22）
 
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, with the same black hair and cyan inner color, the same hoodie, and the cyan ribbon on her wrist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
-### 見るポイント
-
-- 差分で別人になっていないか（髪のインナーカラー、手首のリボン、目の形、服）
-- 20歳に見えるか（幼く見えたら ③ に `mature face` を足す）
-- 背景とキャラが馴染むか
-- 看板に変な文字が出ていないか
-
-### 使うときのコツ
-
-- 差分は基準を作った会話の中で頼む。崩れてきたら基準の画像を貼り直してから頼む
-- 背景は透明にできないので、立ち絵は単色背景で出して後で切り抜く
-
----
-
-## 試作用プロンプト（残りの登場キャラ）
-
-年齢は仮（めあ22、るん20、りぼん20、フライ24、井上20、なーちゃん20、しゃる20）。
-
-### 絵柄を揃えるコツ
-
-りぼんの気に入った1枚を「絵柄の見本」として貼り、各プロンプトの先頭にこれを足す。1人ごとに新しい会話で作る。
+- 攻略対象・コンカフェ嬢
+- イメージカラー：ピンク
+- ワンポイント：左手の薬指だけ、いつも絆創膏（指輪の跡を隠している）
+- 手を前で組ませているのは、薬指の絆創膏が見えるようにするため。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
-```
 
-表情差分は、りぼんの ④ と同じ文の最後を入れ替える。
-
-### めあ（ピンク／左手の薬指に絆創膏）
-
-```
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose with her hands clasped in front of her.
@@ -135,11 +129,28 @@ Character: a 22-year-old woman who works at a concept café. Long black hair wit
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `surprised, eyes wide open` ／ `sad, on the verge of tears` ／ `a forced, hollow smile with sad eyes`
+表情差分:
 
-### るん（パステルの水色／左目の下に泣きぼくろ）
+- 驚き：`surprised, eyes wide open`
+- 泣きそう：`sad, on the verge of tears`
+- 作り笑い（重い場面）：`a forced, hollow smile with sad eyes`
+
+バトル用ちびキャラ（グー）:
 
 ```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black twin tails with pink tips, the same café uniform, and the bandage on her ring finger. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### るん（月島 瑠偉・20）
+
+- 攻略対象・地下アイドルのセンター
+- イメージカラー：パステルの水色
+- ワンポイント：左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）
+- るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer in a cute idol pose, with one hand making a peace sign near her face.
@@ -149,19 +160,33 @@ Character: a 20-year-old underground idol, the center of her group, with a slend
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `surprised, eyes wide open` ／ `a strained smile, as if holding back tears`
-
-### るい（るんの素顔。るんと同じ会話で続けて）
+**るい（素顔）— るんと同じ会話で続けて**
 
 ```
 Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and the same teardrop mole under the left eye, so that someone looking closely could tell it is the same person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. Plain solid light gray background, no text. Portrait orientation, 2:3.
 ```
 
-確認ポイント: 泣きぼくろと目が残っているか。ぱっと見では気づかず、見比べると分かるくらいが理想。
+表情差分:
 
-### フライ（赤／腰に巻いた作業着）
+- 驚き：`surprised, eyes wide open`
+- こらえた笑顔（正体がばれそうな場面）：`a strained smile, as if holding back tears`
+
+バトル用ちびキャラ（チョキ）:
 
 ```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pastel light-blue twin tails, the same idol costume, and the teardrop mole under her left eye. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### フライ（早瀬 翔子・24）
+
+- 攻略対象・峠の走り屋
+- イメージカラー：赤
+- ワンポイント：運送会社の作業着の上着を腰に巻いている（連勤の名残り）
+- 目の下のうっすらしたクマは連勤の伏線。手をポケットに入れているのは、性格を出すためと、AI が苦手な手を隠すため。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture and her hands in her pockets.
@@ -171,11 +196,27 @@ Character: a 24-year-old woman, the fastest street racer on the local mountain p
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `surprised, caught off guard` ／ `exhausted, eyes half-closed, forcing a smile` ／ `crying with relief, finally letting her guard down`
+表情差分:
 
-### 井上（紺／黒縁の伊達メガネ）
+- 不意を突かれる：`surprised, caught off guard`
+- 疲れを隠した笑顔：`exhausted, eyes half-closed, forcing a smile`
+- 安心して泣く（山場の解決）：`crying with relief, finally letting her guard down`
+
+バトル用ちびキャラ（パー）:
 
 ```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same short black wolf-cut hair, the same red T-shirt, and the work jacket tied around her waist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### 井上（井上 一花・20）
+
+- 攻略対象・同じ大学のゼミ仲間（元じゃんけん Jr. チャンピオン）
+- イメージカラー：紺
+- ワンポイント：大きめの黒縁の伊達メガネ（変装）。山場の解決で外す
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.
@@ -185,15 +226,33 @@ Character: a 20-year-old university student with a cool, dry personality who kee
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `a faint, knowing smirk` ／ `startled and tense, as if she has been recognized` ／ 山場の解決用（服装はそのまま、メガネだけ外す）:
+**メガネを外す（山場の解決）**
 
 ```
 Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, as if facing an opponent at last.
 ```
 
-### なーちゃん（向日葵の黄色／病院のリストバンド）
+表情差分:
+
+- 見透かした笑み：`a faint, knowing smirk`
+- 気づかれて身構える：`startled and tense, as if she has been recognized`
+
+バトル用ちびキャラ（グー）:
 
 ```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### なーちゃん（七海 夏希・20）
+
+- 攻略対象・じゃんけん好きの嘘つき
+- イメージカラー：向日葵の黄色
+- ワンポイント：左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）
+- うっすら顔色が悪いのは病気の伏線。強すぎると最初から重く見えるので、出方を見て調整する。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
 Full-body standing illustration of an original visual novel character, facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if challenging them to rock-paper-scissors.
@@ -203,80 +262,193 @@ Character: a 20-year-old woman who loves rock-paper-scissors more than anything 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `pouting, caught in a lie` ／ `a quiet, sincere expression without her usual grin` ／ `crying, but smiling`
+表情差分:
 
-### しゃる（オレンジ／使った形跡のないエプロン）
+- 嘘がばれてむくれる：`pouting, caught in a lie`
+- 嘘のない顔：`a quiet, sincere expression without her usual grin`
+- 泣き笑い：`crying, but smiling`
+
+バトル用ちびキャラ（チョキ）:
 
 ```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail, the same yellow T-shirt, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### しゃる（朝倉 灯（ともる）・20）
+
+- 攻略対象外・主人公の挑戦を撮る配信者
+- イメージカラー：オレンジ
+- ワンポイント：使った形跡のないエプロン（料理をしない）
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
 Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming herself.
+Full-body standing illustration of an original visual novel character, facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming himself.
 
-Character: a 20-year-old woman who runs a tiny video channel and is always upbeat. Orange-brown bob haircut with a big hair clip, bright round eyes, and a wide, energetic smile. A casual white T-shirt and denim overalls, with a spotless orange cooking apron on top that looks like it has never been used. Sneakers.
+Character: a 20-year-old man who runs a tiny video channel and is always upbeat. Messy orange-brown hair with his bangs pinned back by a hair clip, bright round eyes, and a wide, energetic smile. A white T-shirt and loose denim pants, with a spotless orange cooking apron on top that looks like it has never been used. Sneakers.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
-表情差分: `surprised, eyes wide open` ／ `flustered and panicking` ／ `a sad smile, looking down`
+表情差分:
 
-### 全員を並べて確認
+- 驚き：`surprised, eyes wide open`
+- あたふた：`flustered and panicking`
+- 寂しい笑顔（お母さんの話）：`a sad smile, looking down`
 
-全員の気に入った1枚を貼って:
+#### あき（秋山 誠・20）
+
+- 攻略対象外・主人公の幼なじみで相棒（解説役）
+- イメージカラー：カーキ
+- ワンポイント：付箋だらけのボロボロのノート（じゃんけんのデータ帳）
+- ノートは、試合前に相手のクセを教えてくれる解説役のしるし。
 
 ```
-Line up the characters from all attached images side by side in one image, full body, at the same scale, keeping each one exactly as drawn. Plain light gray background. 16:9.
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose, raising one hand in a casual greeting, with a notebook tucked under his other arm.
+
+Character: a 20-year-old university student, the main character's childhood friend and self-appointed rock-paper-scissors analyst. Short, messy brown hair, a friendly, easygoing grin, and slightly droopy eyes. An open khaki short-sleeve shirt over a white T-shirt, olive cargo shorts, and sandals. A battered notebook stuffed with sticky notes.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
----
+表情差分:
 
-## 背景の試作用プロンプト（各キャラの居場所）
+- にやり：`a teasing grin`
+- 真面目な顔（解説中）：`serious and focused, as if explaining a strategy`
+- 驚き：`surprised, eyes wide open`
 
-共通の決まり: 人物なし、看板は読める文字・ロゴなし、16:9。昼の絵を作ったら、同じ会話で ② と同じ要領で夜版にする。
+### 背景
 
-### コンカフェ（夜・めあ）
+共通の決まり：人物なし、看板は読める文字・ロゴなし、16:9。
+
+#### 商店街（昼）
+
+```
+Anime film background art with realistic lighting and rich detail. A shopping arcade street (shotengai) in a small Japanese town on a bright summer afternoon. Strong sunlight, deep blue sky with tall summer clouds visible beyond the arcade roof. Small shops on both sides with awnings, a few bicycles parked, and a game center entrance with crane game machines on the right side. No people. Shop signs are blank or show only abstract shapes: no readable text, no logos, no brand names. Eye-level camera. 16:9 landscape.
+```
+
+#### 商店街を夜にする（同じ会話で）
+
+```
+Turn this exact same street into a summer night. Keep the layout, buildings, and camera angle identical. Shop lights and the glowing screens of the game center light up the street, with warm light and cyan light spilling onto the pavement under a dark blue night sky. Still no people and no readable text.
+```
+
+昼の絵を元に作るので、同じ場所に見えるかがポイント。他の場所も、昼を作ったらこの文を応用して夜版にする。
+
+#### 繁華街（夜）
+
+```
+Anime film background art with realistic lighting and rich detail. A narrow nightlife street in a Japanese city on a summer night. Glowing pink and purple neon signs, small bars and cafés stacked on several floors, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
+```
+
+#### コンカフェ（夜・めあ）
 
 ```
 Anime film background art with realistic lighting and rich detail. The inside of a small concept café in a Japanese nightlife district at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
-### ライブハウス（夜・るん）
+#### ライブハウス（夜・るん）
 
 ```
 Anime film background art with realistic lighting and rich detail. A small underground live music venue in Japan, seen from the audience floor. A low stage with pastel blue and pink stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before the show. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-### 河原（昼・るい）
+#### 河原（昼・るい）
 
 ```
 Anime film background art with realistic lighting and rich detail. A wide riverbank in a Japanese town on a hot summer afternoon. A grassy embankment, a calm river, a long concrete bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. 16:9 landscape.
 ```
 
-### 峠（夜・フライ）
+#### 峠（夜・フライ）
 
 ```
 Anime film background art with realistic lighting and rich detail. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the lights of a small town spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.
 ```
 
-### 公園（昼・しゃる）
+#### 公園（昼・しゃる）
 
 ```
 Anime film background art with realistic lighting and rich detail. A small neighborhood park next to a Japanese shopping street on a bright summer day. A bench under a large tree, a drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No readable text. 16:9 landscape.
 ```
 
-### ファミレス（昼・井上）
+#### ファミレス（昼・井上）
 
 ```
 Anime film background art with realistic lighting and rich detail. The inside of an ordinary family restaurant in a Japanese town on a summer afternoon. Booth seats by a large window, sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-### 駄菓子屋（昼・なーちゃん）
+#### 駄菓子屋（昼・なーちゃん）
 
 ```
 Anime film background art with realistic lighting and rich detail. An old-fashioned Japanese candy shop (dagashiya) on a corner of a shopping street on a hot summer afternoon. Colorful cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-### 病院の屋上（夕方・なーちゃんの山場）
+#### 病院の屋上（夕方・なーちゃんの山場）
 
 ```
 Anime film background art with realistic lighting and rich detail. The rooftop of a hospital in a Japanese town at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the town spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
 ```
+
+#### ボクシングジム（グー）
+
+```
+Anime film background art with realistic lighting and rich detail. A small, old boxing gym in a Japanese town on a summer afternoon. A ring with worn ropes, heavy bags hanging from the ceiling, sunlight through dusty windows, fans spinning. Gritty but warm. No people. No readable text, no logos. 16:9 landscape.
+```
+
+#### すもう部屋（パー）
+
+```
+Anime film background art with realistic lighting and rich detail. The practice room of a small sumo stable in Japan. A clay ring (dohyo) on the floor, wooden walls, a hanging rope for practice, morning light through high windows. Traditional and calm. No people. No readable text. 16:9 landscape.
+```
+
+#### 裁縫・手芸教室（チョキ）
+
+```
+Anime film background art with realistic lighting and rich detail. A cozy sewing and handicraft classroom in a Japanese community center on a summer afternoon. Sewing machines on long tables, colorful spools of thread, fabric samples, large scissors on a cutting mat, sunlight through lace curtains. No people. No readable text. 16:9 landscape.
+```
+
+#### ジム（コスト）
+
+```
+Anime film background art with realistic lighting and rich detail. A small modern fitness gym in a Japanese town at night. Treadmills by the window overlooking the street lights, weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.
+```
+
+### 仕上げ
+
+#### 合成テスト（夜の商店街と、りぼんの立ち絵を両方貼って）
+
+```
+Place the character from the second image into the first image, standing on the street in front of the game center entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. Match the lighting to the scene: cool cyan light from the game center on one side and warm shop light on the other. Slightly blur the background to keep the focus on her. 16:9.
+```
+
+背景とキャラが馴染むかを見る。キャラだけ浮いていたら、背景のぼかしを強くするよう頼む。
+
+#### 全員を並べて確認（全員の気に入った1枚を貼って）
+
+```
+Line up the characters from all attached images side by side in one image, full body, at the same scale, keeping each one exactly as drawn. Plain light gray background. 16:9.
+```
+
+絵柄が揃っているか、背の高さの差が自然かを一目で確かめる。
+
+### 見るポイント
+
+- 差分で別人になっていないか（髪の色、ワンポイント、目の形、服）
+- 20歳以上に見えるか。幼く見えたら、立ち絵のプロンプトの Character: のあとに mature face を足す
+- 背景とキャラが馴染むか
+- 看板に変な文字が出ていないか
+- るんとるいで、目と泣きぼくろが同じか
+
+### コツ
+
+- 差分は、基準を作った会話の中で頼む。会話が長くなって崩れてきたら、基準の画像を貼り直してから頼む
+- 背景は透明にできないので、立ち絵は単色背景で出して、あとで切り抜く
+- プロンプトに作家名やスタジオ名（「〇〇風」）は入れない
+- 製品に使う前に、生成ツールの商用利用の条件を確認する
+- 主人公のプロンプトは、見た目が決まってから足す

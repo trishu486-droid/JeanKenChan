@@ -1,0 +1,279 @@
+"""絵の生成プロンプトの原本。ここを直して build.py を実行すると、仕様書とページの両方に反映される。"""
+
+STYLE = ("Japanese anime-style character illustration. Clean lineart with medium-weight outlines. "
+         "Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. "
+         "Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.")
+
+STYLE_REF = ("Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, "
+             "and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.")
+
+BG_STYLE = "Anime film background art with realistic lighting and rich detail."
+
+FOOTER = "Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3."
+
+GESTURES = {
+    "gu": "thrusting {pos} clenched fist forward, as if throwing \"rock\" in rock-paper-scissors",
+    "choki": "thrusting a V sign with {pos} index and middle fingers forward, as if throwing \"scissors\" in rock-paper-scissors",
+    "pa": "thrusting {pos} open palm forward, as if throwing \"paper\" in rock-paper-scissors",
+}
+HAND_LABEL = {"gu": "グー", "choki": "チョキ", "pa": "パー"}
+
+
+def expression(pos, text):
+    return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
+            "and art style. Only change " + pos + " facial expression to: " + text + ".")
+
+
+def chibi(pos, keep, hand):
+    return ("Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, "
+            "keeping " + keep + ". Energetic pose " + GESTURES[hand].format(pos=pos) + ". "
+            "Same clean lineart and flat cel shading. Plain white background.")
+
+
+def character_prompt(pose, body, base=False):
+    parts = []
+    if not base:
+        parts.append(STYLE_REF)
+    parts.append(STYLE)
+    parts.append("Full-body standing illustration of an original visual novel character, " + pose)
+    parts.append("Character: " + body)
+    parts.append(FOOTER)
+    return "\n\n".join(parts)
+
+
+# id, 表示名, 本名, 年齢, 役割, イメージカラー（名前, 色コード）, ワンポイント, 代名詞
+CHARACTERS = [
+    dict(
+        id="ribbon", name="りぼん", full="蝶野 結", age=20, role="攻略対象・ゲーセン店員の音ゲーマー",
+        color=("シアン", "#12A9C4"), point="手首のサポーターに結んだリボン（名前と、手首の秘密）",
+        pos="her", base=True,
+        pose="facing the viewer in a relaxed neutral pose with her arms at her sides.",
+        body=("a 20-year-old woman who works part-time at an arcade. Shoulder-length black hair with a cyan inner color. "
+              "Half-lidded, sleepy eyes and a slightly unfriendly expression. Oversized light gray hoodie with cyan accents, "
+              "black shorts, and sneakers. A small blank staff name tag clipped to the hoodie. A white wrist support on her "
+              "right wrist with a cyan ribbon tied around it."),
+        expressions=[("はにかみ", "a small, shy smile"), ("怒り", "annoyed and angry, with furrowed eyebrows"),
+                     ("照れ", "blushing and looking away, embarrassed"), ("驚き", "surprised, eyes wide open")],
+        extras=[("手首を押さえる（ポーズ違いの差分）",
+                 "Same character, same outfit and art style. She looks exhausted and is holding her right wrist in pain, wincing.")],
+        chibi=("the same black hair with a cyan inner color, the same hoodie, and the cyan ribbon on her wrist", "pa"),
+        note="これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。",
+    ),
+    dict(
+        id="mea", name="めあ", full="芦田 愛（旧姓：春日）", age=22, role="攻略対象・コンカフェ嬢",
+        color=("ピンク", "#E85A9B"), point="左手の薬指だけ、いつも絆創膏（指輪の跡を隠している）",
+        pos="her",
+        pose="facing the viewer in a relaxed pose with her hands clasped in front of her.",
+        body=("a 22-year-old woman who works at a concept café. Long black hair with pink tips, tied in low twin tails. "
+              "Big, bright eyes with soft pink eye makeup, and a sweet smile that looks a little too eager to please. "
+              "A pastel pink and black café uniform with a frilly white apron and a knee-length skirt, and black platform "
+              "shoes. A small adhesive bandage wrapped around the ring finger of her left hand."),
+        expressions=[("驚き", "surprised, eyes wide open"), ("泣きそう", "sad, on the verge of tears"),
+                     ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
+        extras=[],
+        chibi=("the same black twin tails with pink tips, the same café uniform, and the bandage on her ring finger", "gu"),
+        note="手を前で組ませているのは、薬指の絆創膏が見えるようにするため。",
+    ),
+    dict(
+        id="run", name="るん", full="月島 瑠偉", age=20, role="攻略対象・地下アイドルのセンター",
+        color=("パステルの水色", "#7EC8EE"), point="左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）",
+        pos="her",
+        pose="facing the viewer in a cute idol pose, with one hand making a peace sign near her face.",
+        body=("a 20-year-old underground idol, the center of her group, with a slender, slightly androgynous build. "
+              "Long pastel light-blue twin tails. Large sparkling eyes and a perfect, practiced idol smile. A small teardrop "
+              "mole under her left eye. A pastel blue and white idol stage costume with frills and small star motifs, and "
+              "white knee-high boots."),
+        expressions=[("驚き", "surprised, eyes wide open"),
+                     ("こらえた笑顔（正体がばれそうな場面）", "a strained smile, as if holding back tears")],
+        extras=[("るい（素顔）— るんと同じ会話で続けて",
+                 "Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair "
+                 "is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and "
+                 "the same teardrop mole under the left eye, so that someone looking closely could tell it is the same "
+                 "person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his "
+                 "hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. "
+                 "Plain solid light gray background, no text. Portrait orientation, 2:3.")],
+        chibi=("the same pastel light-blue twin tails, the same idol costume, and the teardrop mole under her left eye", "choki"),
+        note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
+    ),
+    dict(
+        id="fly", name="フライ", full="早瀬 翔子", age=24, role="攻略対象・峠の走り屋",
+        color=("赤", "#D93A2B"), point="運送会社の作業着の上着を腰に巻いている（連勤の名残り）",
+        pos="her",
+        pose="facing the viewer with a confident, slightly cocky posture and her hands in her pockets.",
+        body=("a 24-year-old woman, the fastest street racer on the local mountain pass, with a tough, tomboyish "
+              "personality. Short black hair in a wolf cut, sharp eyes, and a bold grin. Faint dark circles under her eyes "
+              "that she does not bother to hide. A fitted red T-shirt, black cargo pants, and work boots. A gray delivery "
+              "company work jacket tied around her waist by the sleeves, with no logo or text."),
+        expressions=[("不意を突かれる", "surprised, caught off guard"),
+                     ("疲れを隠した笑顔", "exhausted, eyes half-closed, forcing a smile"),
+                     ("安心して泣く（山場の解決）", "crying with relief, finally letting her guard down")],
+        extras=[],
+        chibi=("the same short black wolf-cut hair, the same red T-shirt, and the work jacket tied around her waist", "pa"),
+        note="目の下のうっすらしたクマは連勤の伏線。手をポケットに入れているのは、性格を出すためと、AI が苦手な手を隠すため。",
+    ),
+    dict(
+        id="inoue", name="井上", full="井上 一花", age=20, role="攻略対象・同じ大学のゼミ仲間（元じゃんけん Jr. チャンピオン）",
+        color=("紺", "#24345E"), point="大きめの黒縁の伊達メガネ（変装）。山場の解決で外す",
+        pos="her",
+        pose="facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.",
+        body=("a 20-year-old university student with a cool, dry personality who keeps people at arm's length. Straight "
+              "black hair in a neat chin-length bob. Calm, sharp eyes that seem to read everything. Large black-rimmed "
+              "glasses with clear lenses, worn as a disguise. A loose navy cardigan over a white blouse, a long dark "
+              "skirt, and loafers."),
+        expressions=[("見透かした笑み", "a faint, knowing smirk"),
+                     ("気づかれて身構える", "startled and tense, as if she has been recognized")],
+        extras=[("メガネを外す（山場の解決）",
+                 "Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, "
+                 "as if facing an opponent at last.")],
+        chibi=("the same black bob, the same navy cardigan, and the black-rimmed glasses", "gu"),
+        note="",
+    ),
+    dict(
+        id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・じゃんけん好きの嘘つき",
+        color=("向日葵の黄色", "#F2B705"), point="左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）",
+        pos="her",
+        pose=("facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if "
+              "challenging them to rock-paper-scissors."),
+        body=("a 20-year-old woman who loves rock-paper-scissors more than anything and is always grinning. Light brown "
+              "hair in a messy side ponytail tied with a yellow scrunchie. Big, lively eyes and a mischievous grin. A "
+              "bright yellow oversized T-shirt, denim shorts, and sneakers. A thin white plastic ID wristband, like the "
+              "ones used in hospitals, on her left wrist. Her skin is slightly pale."),
+        expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
+                     ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
+                     ("泣き笑い", "crying, but smiling")],
+        extras=[],
+        chibi=("the same light brown side ponytail, the same yellow T-shirt, and the white wristband on her left wrist", "choki"),
+        note="うっすら顔色が悪いのは病気の伏線。強すぎると最初から重く見えるので、出方を見て調整する。",
+    ),
+    dict(
+        id="shal", name="しゃる", full="朝倉 灯（ともる）", age=20, role="攻略対象外・主人公の挑戦を撮る配信者",
+        color=("オレンジ", "#F07C24"), point="使った形跡のないエプロン（料理をしない）",
+        pos="his",
+        pose="facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming himself.",
+        body=("a 20-year-old man who runs a tiny video channel and is always upbeat. Messy orange-brown hair with his "
+              "bangs pinned back by a hair clip, bright round eyes, and a wide, energetic smile. A white T-shirt and loose "
+              "denim pants, with a spotless orange cooking apron on top that looks like it has never been used. Sneakers."),
+        expressions=[("驚き", "surprised, eyes wide open"), ("あたふた", "flustered and panicking"),
+                     ("寂しい笑顔（お母さんの話）", "a sad smile, looking down")],
+        extras=[],
+        chibi=None,
+        note="",
+    ),
+    dict(
+        id="aki", name="あき", full="秋山 誠", age=20, role="攻略対象外・主人公の幼なじみで相棒（解説役）",
+        color=("カーキ", "#7A7A3A"), point="付箋だらけのボロボロのノート（じゃんけんのデータ帳）",
+        pos="his",
+        pose=("facing the viewer in a relaxed pose, raising one hand in a casual greeting, with a notebook tucked under "
+              "his other arm."),
+        body=("a 20-year-old university student, the main character's childhood friend and self-appointed "
+              "rock-paper-scissors analyst. Short, messy brown hair, a friendly, easygoing grin, and slightly droopy eyes. "
+              "An open khaki short-sleeve shirt over a white T-shirt, olive cargo shorts, and sandals. A battered notebook "
+              "stuffed with sticky notes."),
+        expressions=[("にやり", "a teasing grin"), ("真面目な顔（解説中）", "serious and focused, as if explaining a strategy"),
+                     ("驚き", "surprised, eyes wide open")],
+        extras=[],
+        chibi=None,
+        note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。",
+    ),
+]
+
+BACKGROUNDS = [
+    ("商店街（昼）", "shopping_street",
+     "A shopping arcade street (shotengai) in a small Japanese town on a bright summer afternoon. Strong sunlight, deep blue "
+     "sky with tall summer clouds visible beyond the arcade roof. Small shops on both sides with awnings, a few bicycles "
+     "parked, and a game center entrance with crane game machines on the right side. No people. Shop signs are blank or "
+     "show only abstract shapes: no readable text, no logos, no brand names. Eye-level camera. 16:9 landscape.", None),
+    ("商店街を夜にする（同じ会話で）", "shopping_street_night",
+     "Turn this exact same street into a summer night. Keep the layout, buildings, and camera angle identical. Shop lights "
+     "and the glowing screens of the game center light up the street, with warm light and cyan light spilling onto the "
+     "pavement under a dark blue night sky. Still no people and no readable text.",
+     "昼の絵を元に作るので、同じ場所に見えるかがポイント。他の場所も、昼を作ったらこの文を応用して夜版にする。"),
+    ("繁華街（夜）", "downtown",
+     "A narrow nightlife street in a Japanese city on a summer night. Glowing pink and purple neon signs, small bars and "
+     "cafés stacked on several floors, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: "
+     "no readable text, no logos. Eye-level camera. 16:9 landscape.", None),
+    ("コンカフェ（夜・めあ）", "maid_cafe",
+     "The inside of a small concept café in a Japanese nightlife district at night. Pastel pink and black interior, a small "
+     "counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely "
+     "atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.", None),
+    ("ライブハウス（夜・るん）", "live_house",
+     "A small underground live music venue in Japan, seen from the audience floor. A low stage with pastel blue and pink "
+     "stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before "
+     "the show. No people. No readable text, no logos. 16:9 landscape.", None),
+    ("河原（昼・るい）", "riverbank",
+     "A wide riverbank in a Japanese town on a hot summer afternoon. A grassy embankment, a calm river, a long concrete "
+     "bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. "
+     "16:9 landscape.", None),
+    ("峠（夜・フライ）", "touge",
+     "A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports "
+     "cars with red tail lights glowing, and the lights of a small town spread out far below. Deep blue night sky with "
+     "stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.", None),
+    ("公園（昼・しゃる）", "park",
+     "A small neighborhood park next to a Japanese shopping street on a bright summer day. A bench under a large tree, a "
+     "drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No "
+     "readable text. 16:9 landscape.", None),
+    ("ファミレス（昼・井上）", "family_restaurant",
+     "The inside of an ordinary family restaurant in a Japanese town on a summer afternoon. Booth seats by a large window, "
+     "sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. "
+     "No people. No readable text, no logos. 16:9 landscape.", None),
+    ("駄菓子屋（昼・なーちゃん）", "dagashiya",
+     "An old-fashioned Japanese candy shop (dagashiya) on a corner of a shopping street on a hot summer afternoon. Colorful "
+     "cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at "
+     "the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.", None),
+    ("病院の屋上（夕方・なーちゃんの山場）", "hospital_rooftop",
+     "The rooftop of a hospital in a Japanese town at sunset in late summer. White laundry sheets drying on lines and "
+     "swaying in the wind, a chain-link fence, a bench, and the town spread out below under an orange and purple sky. "
+     "Quiet and bittersweet. No people. No readable text. 16:9 landscape.", None),
+    ("ボクシングジム（グー）", "boxing_gym",
+     "A small, old boxing gym in a Japanese town on a summer afternoon. A ring with worn ropes, heavy bags hanging from the "
+     "ceiling, sunlight through dusty windows, fans spinning. Gritty but warm. No people. No readable text, no logos. "
+     "16:9 landscape.", None),
+    ("すもう部屋（パー）", "sumo_dojo",
+     "The practice room of a small sumo stable in Japan. A clay ring (dohyo) on the floor, wooden walls, a hanging rope "
+     "for practice, morning light through high windows. Traditional and calm. No people. No readable text. "
+     "16:9 landscape.", None),
+    ("裁縫・手芸教室（チョキ）", "sewing_class",
+     "A cozy sewing and handicraft classroom in a Japanese community center on a summer afternoon. Sewing machines on long "
+     "tables, colorful spools of thread, fabric samples, large scissors on a cutting mat, sunlight through lace curtains. "
+     "No people. No readable text. 16:9 landscape.", None),
+    ("ジム（コスト）", "gym",
+     "A small modern fitness gym in a Japanese town at night. Treadmills by the window overlooking the street lights, "
+     "weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.", None),
+]
+
+FINISHING = [
+    ("合成テスト（夜の商店街と、りぼんの立ち絵を両方貼って）",
+     "Place the character from the second image into the first image, standing on the street in front of the game center "
+     "entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. "
+     "Match the lighting to the scene: cool cyan light from the game center on one side and warm shop light on the other. "
+     "Slightly blur the background to keep the focus on her. 16:9.",
+     "背景とキャラが馴染むかを見る。キャラだけ浮いていたら、背景のぼかしを強くするよう頼む。"),
+    ("全員を並べて確認（全員の気に入った1枚を貼って）",
+     "Line up the characters from all attached images side by side in one image, full body, at the same scale, keeping "
+     "each one exactly as drawn. Plain light gray background. 16:9.",
+     "絵柄が揃っているか、背の高さの差が自然かを一目で確かめる。"),
+]
+
+WORKFLOW = [
+    "りぼんの立ち絵を作り、気に入る1枚が出るまで作り直す。これが全員の「絵柄の見本」になる",
+    "同じ会話のまま、りぼんの表情差分とちびキャラを作る",
+    "他のキャラは1人ごとに新しい会話で、りぼんの見本の画像を貼ってからプロンプトを送る（このページのプロンプトは、見本に合わせる一文が先頭に入っている）",
+    "背景を作る。昼を作ったら、同じ会話で夜版にする",
+    "合成テストと、全員を並べた確認をする",
+]
+
+CHECKS = [
+    "差分で別人になっていないか（髪の色、ワンポイント、目の形、服）",
+    "20歳以上に見えるか。幼く見えたら、立ち絵のプロンプトの Character: のあとに mature face を足す",
+    "背景とキャラが馴染むか",
+    "看板に変な文字が出ていないか",
+    "るんとるいで、目と泣きぼくろが同じか",
+]
+
+TIPS = [
+    "差分は、基準を作った会話の中で頼む。会話が長くなって崩れてきたら、基準の画像を貼り直してから頼む",
+    "背景は透明にできないので、立ち絵は単色背景で出して、あとで切り抜く",
+    "プロンプトに作家名やスタジオ名（「〇〇風」）は入れない",
+    "製品に使う前に、生成ツールの商用利用の条件を確認する",
+    "主人公のプロンプトは、見た目が決まってから足す",
+]
