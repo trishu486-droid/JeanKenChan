@@ -32,6 +32,12 @@ namespace JeanKenChan.Core.Events
 
         /// <summary>入手するウェポンID。</summary>
         public IReadOnlyList<string> GrantWeaponIds { get; set; } = Array.Empty<string>();
+
+        /// <summary>
+        /// 3つの手すべてに入る経験値・ステータス（野良試合や大会のごほうびなど）。null なら無し。
+        /// 経験値が溜まればレベルも上がる。
+        /// </summary>
+        public Training.TrainingGain Train { get; set; }
     }
 
     /// <summary>イベント1件の固定データ。events.json の1要素に対応する。</summary>
@@ -62,8 +68,25 @@ namespace JeanKenChan.Core.Events
 
         public string DialogueId { get; set; }
 
-        /// <summary>このイベントで戦う相手のID。バトルが無いイベントでは null。</summary>
-        public string BattleEnemyId { get; set; }
+        /// <summary>
+        /// このイベントで戦う相手のID。並んでいる順に戦い、負けたらそこで終わる（大会の連戦）。
+        /// </summary>
+        public IReadOnlyList<string> BattleEnemyIds { get; set; } = Array.Empty<string>();
+
+        /// <summary>この中から1人がランダムに相手になる（野良試合）。<see cref="BattleEnemyIds"/> とは併用しない。</summary>
+        public IReadOnlyList<string> BattlePool { get; set; } = Array.Empty<string>();
+
+        /// <summary>最初に戦う相手。バトルが無ければ null。ランダムな相手のときも null。</summary>
+        public string BattleEnemyId => BattleEnemyIds != null && BattleEnemyIds.Count > 0 ? BattleEnemyIds[0] : null;
+
+        public bool HasBattle =>
+            (BattleEnemyIds != null && BattleEnemyIds.Count > 0) || (BattlePool != null && BattlePool.Count > 0);
+
+        /// <summary>バトルに勝ったとき（連戦なら全勝したとき）の効果。</summary>
+        public EventEffects WinEffects { get; set; } = new EventEffects();
+
+        /// <summary>バトルに負けたときの効果。</summary>
+        public EventEffects LoseEffects { get; set; } = new EventEffects();
 
         public EventEffects Effects { get; set; } = new EventEffects();
 

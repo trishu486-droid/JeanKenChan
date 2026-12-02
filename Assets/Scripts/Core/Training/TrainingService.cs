@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 
@@ -85,7 +86,58 @@ namespace JeanKenChan.Core.Training
             result.CriticalGained = gain.Critical;
             result.HasteGained = gain.Haste;
 
-            stats.Exp += gain.Exp;
+            GainExp(progress, place.TrainsHand.Value, gain.Exp, result);
+            return result;
+        }
+
+        /// <summary>
+        /// 3つの手すべてに経験値とステータスを入れる（野良試合や大会のごほうび）。
+        /// 手ごとの結果を返す。コストは1回だけ上がる。
+        /// </summary>
+        public static List<TrainingResult> ApplyToAllHands(GameProgress progress, TrainingGain gain)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var results = new List<TrainingResult>();
+            if (gain == null)
+            {
+                return results;
+            }
+
+            progress.Stats.CostCapacity += gain.Cost;
+            var first = true;
+            foreach (var hand in JankenRule.AllHands())
+            {
+                var stats = progress.Stats[hand];
+                stats.Attack += gain.Attack;
+                stats.Critical += gain.Critical;
+                stats.Haste += gain.Haste;
+
+                var result = new TrainingResult
+                {
+                    Hand = hand,
+                    ExpGained = gain.Exp,
+                    AttackGained = gain.Attack,
+                    CriticalGained = gain.Critical,
+                    HasteGained = gain.Haste,
+                    CostGained = first ? gain.Cost : 0,
+                };
+                first = false;
+                GainExp(progress, hand, gain.Exp, result);
+                results.Add(result);
+            }
+
+            return results;
+        }
+
+        /// <summary>経験値を入れ、溜まった分だけレベルを上げる。レベルが上がると最大HPも増える。</summary>
+        private static void GainExp(GameProgress progress, Hand hand, int exp, TrainingResult result)
+        {
+            var stats = progress.Stats[hand];
+            stats.Exp += exp;
             while (stats.Level < LevelCurve.MaxLevel && stats.Exp >= LevelCurve.ExpToNext(stats.Level))
             {
                 stats.Exp -= LevelCurve.ExpToNext(stats.Level);
@@ -105,7 +157,6 @@ namespace JeanKenChan.Core.Training
             }
 
             result.NewLevel = stats.Level;
-            return result;
         }
     }
 }

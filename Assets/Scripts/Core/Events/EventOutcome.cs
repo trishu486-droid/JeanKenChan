@@ -21,5 +21,10 @@ namespace JeanKenChan.Core.Events
         internal readonly Dictionary<string, int> AffectionChangesMap = new Dictionary<string, int>(StringComparer.Ordinal);
 
         public IReadOnlyDictionary<string, int> AffectionChanges => AffectionChangesMap;
+
+        internal readonly List<Training.TrainingResult> TrainingResultsList = new List<Training.TrainingResult>();
+
+        /// <summary>ごほうびで伸びたステータス（手ごと）。</summary>
+        public IReadOnlyList<Training.TrainingResult> TrainingResults => TrainingResultsList;
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data.Json;
@@ -105,12 +106,17 @@ namespace JeanKenChan.Core.Data
                     errors.Add("イベント " + def.Id + ": ぶらつき先 " + def.Place + " がありません。");
                 }
 
-                if (def.BattleEnemyId != null && !database.Enemies.ContainsKey(def.BattleEnemyId))
+                foreach (var enemyId in def.BattleEnemyIds.Concat(def.BattlePool))
                 {
-                    errors.Add("イベント " + def.Id + ": 対戦相手 " + def.BattleEnemyId + " がありません。");
+                    if (!database.Enemies.ContainsKey(enemyId))
+                    {
+                        errors.Add("イベント " + def.Id + ": 対戦相手 " + enemyId + " がありません。");
+                    }
                 }
 
                 CheckGrantedWeapons(database, def.Effects, "イベント " + def.Id, errors);
+                CheckGrantedWeapons(database, def.WinEffects, "イベント " + def.Id + " の勝ち", errors);
+                CheckGrantedWeapons(database, def.LoseEffects, "イベント " + def.Id + " の負け", errors);
             }
 
             foreach (var weapon in database.WeaponList)
@@ -240,6 +246,8 @@ namespace JeanKenChan.Core.Data
             foreach (var def in database.EventList)
             {
                 AddFlags(def.Effects, flags);
+                AddFlags(def.WinEffects, flags);
+                AddFlags(def.LoseEffects, flags);
             }
 
             foreach (var dialogue in database.DialogueList)

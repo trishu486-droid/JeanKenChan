@@ -1,0 +1,169 @@
+using JeanKenChan.Core;
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Progress;
+using NUnit.Framework;
+
+namespace JeanKenChan.Tests
+{
+    /// <summary>野良試合（ランダムな相手）と大会（連戦）、勝敗による結果の反映。</summary>
+    public class StreetMatchTests
+    {
+        private static GameDatabase Database()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[
+                  { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"",
+                    ""power"": 10, ""obtain"": { ""type"": ""initial"" } },
+                  { ""id"": ""wp_gu_straight"", ""hand"": ""gu"", ""slot"": ""sub"", ""name"": ""ストレート"",
+                    ""power"": 26, ""cooldown"": 2, ""obtain"": { ""type"": ""levelUp"", ""hand"": ""gu"", ""level"": 2 } },
+                  { ""id"": ""wp_prize"", ""hand"": ""pa"", ""slot"": ""main"", ""name"": ""賞品"", ""power"": 12,
+                    ""obtain"": { ""type"": ""event"", ""eventId"": ""ev_cup"" } }
+                ]")
+                .Add("places.json", @"[ { ""id"": ""square"", ""name"": ""駅前広場"" } ]")
+                .Add("enemies.json", @"[
+                  { ""id"": ""en_a"", ""name"": ""A"", ""deck"": [""wp_gu_jab""] },
+                  { ""id"": ""en_b"", ""name"": ""B"", ""deck"": [""wp_gu_jab""] },
+                  { ""id"": ""en_c"", ""name"": ""C"", ""deck"": [""wp_gu_jab""] }
+                ]")
+                .Add("events.json", @"[
+                  { ""id"": ""ev_match"", ""place"": ""square"", ""priority"": 5, ""repeatable"": true,
+                    ""battlePool"": [""en_a"", ""en_b"", ""en_c""],
+                    ""onWin"": { ""train"": { ""exp"": 3, ""haste"": 1 } },
+                    ""onLose"": { ""train"": { ""exp"": 1 } } },
+                  { ""id"": ""ev_cup"", ""place"": ""square"", ""dayMin"": 7, ""dayMax"": 7, ""priority"": 100,
+                    ""battles"": [""en_a"", ""en_b"", ""en_c""],
+                    ""onWin"": { ""setFlags"": [""cup_won""], ""train"": { ""exp"": 10, ""cost"": 1 },
+                                ""grantWeapons"": [""wp_prize""] },
+                    ""onLose"": { ""train"": { ""exp"": 2 } } }
+                ]");
+            return GameDatabaseLoader.Load(source);
+        }
+
+        [Test]
+        public void 野良試合の相手は候補の中から選ばれる()
+        {
+            var session = new GameSession(Database(), random: new QueuedRandom(2));
+
+            var result = session.ChooseArea("square").Result;
+
+            Assert.That(result.Event.Id, Is.EqualTo("ev_match"));
+            Assert.That(result.BattleEnemyIds.Count, Is.EqualTo(1));
+            Assert.That(result.BattleEnemyId, Is.EqualTo("en_c"));
+        }
+
+        [Test]
+        public void 大会は並んだ順に連戦する()
+        {
+            var session = new GameSession(Database());
+            session.Progress.SetCalendar(new GameCalendar(null, 7));
+
+            var result = session.ChooseArea("square").Result;
+
+            Assert.That(result.Event.Id, Is.EqualTo("ev_cup"));
+            Assert.That(result.BattleEnemyIds, Is.EqualTo(new[] { "en_a", "en_b", "en_c" }));
+        }
+
+        [Test]
+        public void 勝つと3つの手すべてに経験値が入る()
+        {
+            var session = new GameSession(Database());
+            var result = session.ChooseArea("square").Result;
+
+            var finish = session.FinishBattle(result, true);
+
+            Assert.That(finish.Won, Is.True);
+            foreach (var hand in JankenRule.AllHands())
+            {
+                Assert.That(session.Progress.Stats[hand].Exp, Is.EqualTo(3));
+                Assert.That(session.Progress.Stats[hand].Haste, Is.EqualTo(1));
+            }
+
+            Assert.That(finish.Outcome.TrainingResults.Count, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void 負けても少しだけ経験値が入る()
+        {
+            var session = new GameSession(Database());
+            var result = session.ChooseArea("square").Result;
+
+            session.FinishBattle(result, false);
+
+            Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(1));
+            Assert.That(session.Progress.Stats[Hand.Pa].Haste, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 大会で優勝すると賞品とフラグが入りレベルアップで技も覚える()
+        {
+            var session = new GameSession(Database());
+            session.Progress.SetCalendar(new GameCalendar(null, 7));
+            var result = session.ChooseArea("square").Result;
+
+            var finish = session.FinishBattle(result, true);
+
+            Assert.That(session.Progress.Flags.Contains("cup_won"), Is.True);
+            Assert.That(session.Progress.Stats.CostCapacity, Is.EqualTo(11));
+            Assert.That(session.Progress.Stats[Hand.Gu].Level, Is.EqualTo(2), "経験値10でレベル2");
+            var ids = new System.Collections.Generic.List<string>();
+            foreach (var weapon in finish.UnlockedWeapons)
+            {
+                ids.Add(weapon.Id);
+            }
+
+            Assert.That(ids, Does.Contain("wp_prize"), "賞品");
+            Assert.That(ids, Does.Contain("wp_gu_straight"), "レベルアップで覚える技");
+        }
+
+        [Test]
+        public void 結果は1回しか反映できない()
+        {
+            var session = new GameSession(Database());
+            var result = session.ChooseArea("square").Result;
+            session.FinishBattle(result, true);
+
+            Assert.That(() => session.FinishBattle(result, true), Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void バトルの無い行動に結果は反映できない()
+        {
+            var source = new MemoryDataSource().Add("places.json", @"[ { ""id"": ""town"", ""name"": ""町"" } ]");
+            var session = new GameSession(GameDatabaseLoader.Load(source));
+            var result = session.ChooseArea("town").Result;
+
+            Assert.That(() => session.FinishBattle(result, true), Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void 存在しない相手を候補に入れると読み込みで止まる()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""battlePool"": [""en_missing""] } ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("en_missing"));
+        }
+
+        [Test]
+        public void 決まった相手とランダムな相手は同時に指定できない()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""battle"": ""en_a"", ""battlePool"": [""en_b""] } ]");
+
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
+
+        [Test]
+        public void 曜日は1日目を月曜として数える()
+        {
+            Assert.That(new GameCalendar(null, 1).WeekdayLabel, Is.EqualTo("月"));
+            Assert.That(new GameCalendar(null, 7).WeekdayLabel, Is.EqualTo("日"));
+            Assert.That(new GameCalendar(null, 7).IsSunday, Is.True);
+            Assert.That(new GameCalendar(null, 8).WeekdayLabel, Is.EqualTo("月"));
+        }
+    }
+}

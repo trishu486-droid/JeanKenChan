@@ -7,8 +7,8 @@ namespace JeanKenChan.Core.Battle
     /// <summary>ウェポンの入手条件（固定データ）。</summary>
     public sealed class WeaponObtain
     {
-        /// <summary>"levelUp" / "event" / "initial" など。</summary>
-        public string Type { get; set; } = "initial";
+        /// <summary>"initial"（最初から）/ "levelUp" / "event" / "none"（入手しない。対戦相手だけが使う技など）。</summary>
+        public string Type { get; set; } = "none";
 
         /// <summary>levelUp のとき、どの手のレベルで入手するか。</summary>
         public Hand? Hand { get; set; }

@@ -62,6 +62,12 @@ namespace JeanKenChan.Core.Events
                 }
             }
 
+            if (effects.Train != null)
+            {
+                var results = Training.TrainingService.ApplyToAllHands(progress, effects.Train);
+                outcome?.TrainingResultsList.AddRange(results);
+            }
+
             if (effects.GrantWeaponIds != null)
             {
                 foreach (var weaponId in effects.GrantWeaponIds)

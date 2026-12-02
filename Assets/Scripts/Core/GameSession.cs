@@ -22,14 +22,22 @@ namespace JeanKenChan.Core
         /// <summary>再生する会話。イベントに会話が無ければ null。</summary>
         public DialogueDef Dialogue { get; internal set; }
 
-        /// <summary>このあと戦う相手のID。バトルが無ければ null。</summary>
-        public string BattleEnemyId { get; internal set; }
+        internal readonly List<string> BattleEnemyIdList = new List<string>();
+
+        /// <summary>このあと戦う相手のID。並んでいる順に戦い、負けたらそこで終わる。</summary>
+        public IReadOnlyList<string> BattleEnemyIds => BattleEnemyIdList;
+
+        /// <summary>最初に戦う相手のID。バトルが無ければ null。</summary>
+        public string BattleEnemyId => BattleEnemyIdList.Count > 0 ? BattleEnemyIdList[0] : null;
 
         /// <summary>会話がある。</summary>
         public bool HasDialogue => Dialogue != null;
 
         /// <summary>バトルがある。</summary>
-        public bool HasBattle => BattleEnemyId != null;
+        public bool HasBattle => BattleEnemyIdList.Count > 0;
+
+        /// <summary>バトルの結果をもう反映したか。</summary>
+        public bool BattleFinished { get; internal set; }
 
         /// <summary>トレーニングの結果。イベントが起きた場合は null。</summary>
         public TrainingResult Training { get; internal set; }
@@ -41,6 +49,20 @@ namespace JeanKenChan.Core
 
         /// <summary>この行動のあと、まだ行動枠が残っているか。</summary>
         public bool HasNextAction { get; internal set; }
+    }
+
+    /// <summary>バトルの勝ち負けを反映した結果。</summary>
+    public sealed class BattleFinish
+    {
+        public bool Won { get; internal set; }
+
+        /// <summary>勝敗に応じた効果（経験値・フラグなど）。</summary>
+        public EventOutcome Outcome { get; internal set; }
+
+        internal readonly List<WeaponDef> UnlockedWeaponList = new List<WeaponDef>();
+
+        /// <summary>この結果で新しく手に入れたウェポン（レベルアップ・賞品の両方）。</summary>
+        public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
     }
 
     /// <summary>
@@ -77,11 +99,14 @@ namespace JeanKenChan.Core
     public sealed class GameSession
     {
         private readonly EventSelector _selector;
+        private readonly IRandomSource _random;
 
-        public GameSession(GameDatabase database, GameProgress progress = null)
+        /// <param name="random">野良試合の相手選びに使う乱数。省くと毎回ちがう相手になる。</param>
+        public GameSession(GameDatabase database, GameProgress progress = null, IRandomSource random = null)
         {
             Database = database ?? throw new ArgumentNullException(nameof(database));
             Progress = progress ?? new GameProgress();
+            _random = random ?? new XorShiftRandom(unchecked((int)DateTime.Now.Ticks));
             _selector = new EventSelector(Database.EventList);
             WeaponUnlockService.GrantInitial(Database.WeaponList, Progress);
         }
@@ -160,6 +185,44 @@ namespace JeanKenChan.Core
             return _selector.Select(placeId, Progress);
         }
 
+        /// <summary>
+        /// バトルの勝ち負けを反映する。<see cref="VisitResult.HasBattle"/> のある結果に対して1回だけ呼ぶ。
+        /// 連戦（大会）は、全員に勝ったときだけ勝ちとして渡す。
+        /// </summary>
+        public BattleFinish FinishBattle(VisitResult visit, bool playerWon)
+        {
+            if (visit == null)
+            {
+                throw new ArgumentNullException(nameof(visit));
+            }
+
+            if (visit.Event == null || !visit.HasBattle)
+            {
+                throw new InvalidOperationException("バトルの無い行動です。");
+            }
+
+            if (visit.BattleFinished)
+            {
+                throw new InvalidOperationException("このバトルの結果はもう反映しています。");
+            }
+
+            visit.BattleFinished = true;
+            var finish = new BattleFinish
+            {
+                Won = playerWon,
+                Outcome = new EventOutcome { EventId = visit.Event.Id },
+            };
+            EffectsApplier.Apply(playerWon ? visit.Event.WinEffects : visit.Event.LoseEffects, Progress, finish.Outcome);
+
+            foreach (var weaponId in finish.Outcome.GrantedWeaponIds)
+            {
+                finish.UnlockedWeaponList.Add(Database.Weapon(weaponId));
+            }
+
+            finish.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+            return finish;
+        }
+
         /// <summary>会話を再生する入れ物を作る。選択肢の効果は進行状況にそのまま反映される。</summary>
         public DialoguePlayer CreateDialoguePlayer(DialogueDef dialogue)
         {
@@ -191,11 +254,22 @@ namespace JeanKenChan.Core
             {
                 result.Event = def;
                 result.EventOutcome = EventRunner.Apply(def, Progress);
-                result.BattleEnemyId = def.BattleEnemyId;
+                if (def.BattlePool != null && def.BattlePool.Count > 0)
+                {
+                    result.BattleEnemyIdList.Add(def.BattlePool[_random.NextInt(def.BattlePool.Count)]);
+                }
+                else if (def.BattleEnemyIds != null)
+                {
+                    result.BattleEnemyIdList.AddRange(def.BattleEnemyIds);
+                }
+
                 if (def.DialogueId != null)
                 {
                     result.Dialogue = Database.Dialogue(def.DialogueId);
                 }
+
+                // イベントのごほうびでレベルが上がった場合も、新しいウェポンを配る
+                result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
             }
             else
             {

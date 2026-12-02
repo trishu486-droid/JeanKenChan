@@ -38,6 +38,15 @@ namespace JeanKenChan.Core.Progress
 
         private bool _finishedNightConsumed;
 
+        /// <summary>曜日。1日目を月曜として 0=月 … 6=日。</summary>
+        public int Weekday => (Day - 1) % 7;
+
+        /// <summary>曜日の1文字（月〜日）。</summary>
+        public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);
+
+        /// <summary>日曜か（駅前じゃんけんカップの日）。</summary>
+        public bool IsSunday => Weekday == 6;
+
         /// <summary>じゃけチャン決勝の日か。</summary>
         public bool IsFinalsDay => Day == _rules.FinalsDay;
 
@@ -74,7 +83,7 @@ namespace JeanKenChan.Core.Progress
 
         public override string ToString()
         {
-            return Day + "日目 " + (Slot == TimeSlot.Day ? "昼" : "夜");
+            return Day + "日目（" + WeekdayLabel + "） " + (Slot == TimeSlot.Day ? "昼" : "夜");
         }
     }
 }

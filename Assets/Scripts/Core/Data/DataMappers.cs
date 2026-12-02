@@ -124,13 +124,15 @@ namespace JeanKenChan.Core.Data
         {
             if (json == null)
             {
-                return new WeaponObtain { Type = "initial" };
+                // 書き忘れた強い技が初日から手に入らないよう、書いていなければ「入手しない」扱いにする
+                // （対戦相手だけが使う技はこれでよい）
+                return new WeaponObtain { Type = "none" };
             }
 
             var handId = JsonFields.OptionalString(json, "hand", path);
             return new WeaponObtain
             {
-                Type = JsonFields.OptionalString(json, "type", path, "initial"),
+                Type = JsonFields.OptionalString(json, "type", path, "none"),
                 Hand = handId == null ? (Hand?)null : ParseHand(handId, path),
                 Level = JsonFields.OptionalInt(json, "level", path),
                 EventId = JsonFields.OptionalString(json, "eventId", path),
@@ -153,7 +155,10 @@ namespace JeanKenChan.Core.Data
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
-                BattleEnemyId = JsonFields.OptionalString(json, "battle", itemPath),
+                BattleEnemyIds = BattleSequence(json, itemPath),
+                BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
+                WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
+                LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
                 Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
                 Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
@@ -164,7 +169,26 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"dayMin\" が \"dayMax\" を超えています。", itemPath);
             }
 
+            if (def.BattleEnemyIds.Count > 0 && def.BattlePool.Count > 0)
+            {
+                throw new DataLoadException("\"battle\"/\"battles\" と \"battlePool\" は同時に使えません。", itemPath);
+            }
+
             return def;
+        }
+
+        /// <summary>"battle"（1人）と "battles"（連戦）を、戦う順の一覧にまとめる。</summary>
+        private static IReadOnlyList<string> BattleSequence(JsonValue json, string path)
+        {
+            var list = new List<string>();
+            var single = JsonFields.OptionalString(json, "battle", path);
+            if (single != null)
+            {
+                list.Add(single);
+            }
+
+            list.AddRange(JsonFields.StringList(json, "battles", path));
+            return list;
         }
 
         private static EventConditions Conditions(JsonValue json, string path)
@@ -196,6 +220,24 @@ namespace JeanKenChan.Core.Data
                 UnlockAffectionMeter = JsonFields.OptionalString(json, "unlockAffectionMeter", path),
                 Affection = JsonFields.IntMap(json, "affection", path),
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
+                Train = TrainGain(JsonFields.ObjectMember(json, "train", path), path),
+            };
+        }
+
+        private static TrainingGain TrainGain(JsonValue json, string path)
+        {
+            if (json == null)
+            {
+                return null;
+            }
+
+            return new TrainingGain
+            {
+                Exp = JsonFields.OptionalInt(json, "exp", path),
+                Attack = JsonFields.OptionalInt(json, "attack", path),
+                Critical = JsonFields.OptionalInt(json, "critical", path),
+                Haste = JsonFields.OptionalInt(json, "haste", path),
+                Cost = JsonFields.OptionalInt(json, "cost", path),
             };
         }
 

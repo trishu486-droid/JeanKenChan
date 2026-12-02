@@ -282,6 +282,65 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 駅前じゃんけんカップは毎週日曜の昼に開かれる()
+        {
+            var database = Load();
+            var selector = new EventSelector(database.EventList);
+            var progress = new GameProgress();
+            progress.Flags.Add("tutorial_done");
+
+            var cups = 0;
+            for (var day = 1; day <= 60; day++)
+            {
+                progress.SetCalendar(new GameCalendar(null, day, TimeSlot.Day));
+                var def = selector.Select("street_square", progress);
+                Assert.That(def, Is.Not.Null, day + "日目の駅前広場で何も起きない");
+                if (def.Place == null)
+                {
+                    continue; // プロローグや決勝など、どこを選んでも起きる物語のイベントが優先される日
+                }
+
+                var isCup = def.Id.StartsWith("ev_street_cup_");
+                Assert.That(isCup, Is.EqualTo(progress.Calendar.IsSunday), day + "日目");
+                if (isCup)
+                {
+                    cups++;
+                    Assert.That(def.BattleEnemyIds.Count, Is.EqualTo(3), "3人抜き");
+                }
+                else
+                {
+                    Assert.That(def.BattlePool.Count, Is.GreaterThan(0), "野良試合の相手がいない");
+                }
+            }
+
+            Assert.That(cups, Is.EqualTo(8));
+        }
+
+        [Test]
+        public void 野良試合の相手は時期で強くなる()
+        {
+            var database = Load();
+            var selector = new EventSelector(database.EventList);
+            var progress = new GameProgress();
+            progress.Flags.Add("tutorial_done");
+
+            int MaxHpAt(int day)
+            {
+                progress.SetCalendar(new GameCalendar(null, day, TimeSlot.Night));
+                var max = 0;
+                foreach (var id in selector.Select("street_square", progress).BattlePool)
+                {
+                    max = System.Math.Max(max, database.Enemy(id).MaxHp);
+                }
+
+                return max;
+            }
+
+            Assert.That(MaxHpAt(10), Is.LessThan(MaxHpAt(30)));
+            Assert.That(MaxHpAt(30), Is.LessThan(MaxHpAt(50)));
+        }
+
+        [Test]
         public void 裏ボスは決勝の前日に発生する()
         {
             var database = Load();
