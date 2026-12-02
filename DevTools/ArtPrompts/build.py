@@ -143,7 +143,8 @@ def done_box(key):
 
 
 def build_html():
-    nav = ['<a class="chip" href="#how">手順</a>', '<a class="chip" href="#common">共通</a>']
+    nav = ['<a class="chip" href="#how">手順</a>', '<a class="chip" href="#standing">立ち絵だけ</a>',
+           '<a class="chip" href="#common">共通</a>']
     for c in P.CHARACTERS:
         nav.append('<a class="chip" href="#' + c["id"] + '"><i style="background:' + c["color"][1] + '"></i>'
                    + esc(c["name"]) + '</a>')
@@ -208,11 +209,15 @@ def build_html():
                    + '</h3></div></header>' + prompt_block("f-" + str(i), text) + '<p class="note">' + esc(note) + '</p></section>')
 
     steps = "".join('<li>' + esc(s) + '</li>' for s in P.WORKFLOW)
+    names = {c["id"]: c["name"] for c in P.CHARACTERS}
+    standing = "".join(
+        '<li><a href="#' + cid + '">' + esc(names[cid]) + '</a>' + ('<span>' + esc(note) + '</span>' if note else '')
+        + '</li>' for cid, note in P.STANDING_ORDER)
     checks = "".join('<li>' + esc(s) + '</li>' for s in P.CHECKS)
     tips = "".join('<li>' + esc(s) + '</li>' for s in P.TIPS)
 
     return TEMPLATE.format(
-        nav="".join(nav), steps=steps,
+        nav="".join(nav), steps=steps, standing=standing,
         style=prompt_block("s-style", P.STYLE, "絵柄の指定（各プロンプトに入っている）"),
         styleref=prompt_block("s-ref", P.STYLE_REF, "見本に合わせる一文（りぼん以外の先頭に入っている）"),
         exp=prompt_block("s-exp", P.expression("her", "a small, shy smile"), "表情差分の型"),
@@ -257,6 +262,8 @@ body::before {{ content: ""; position: fixed; inset: 0 0 auto; height: env(safe-
 h1, h2, h3, h4 {{ font-family: var(--font-display); text-wrap: balance; margin: 0; }}
 h1 {{ font-size: 1.7rem; line-height: 1.3; }}
 h2 {{ font-size: 1.25rem; }}
+ol.standing {{ margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }}
+ol.standing span {{ color: var(--muted); font-size: 0.85rem; margin-left: 8px; }}
 h3.sub {{ margin: 10px 0 0; font-size: 1.05rem; color: var(--muted); }}
 h3 {{ font-size: 1.1rem; }}
 .lede {{ color: var(--muted); margin: 6px 0 0; }}
@@ -334,6 +341,12 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
   <section class="group" id="how">
     <h2>手順</h2>
     <ol class="steps">{steps}</ol>
+  </section>
+
+  <section class="group" id="standing">
+    <h2>まず通常立ち絵だけ作る</h2>
+    <p>1人ごとに新しい会話で、各キャラのいちばん上の「立ち絵」のプロンプトを送る。りぼん以外は、りぼんの完成版を貼ってから。作ったら各カードの「作った」にチェック。</p>
+    <ol class="standing">{standing}</ol>
   </section>
 
   <section class="group" id="common">

@@ -32,6 +32,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 h1 { font-size: 1.7rem; line-height: 1.3; }
 h2 { font-size: 1.25rem; }
+ol.standing { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+ol.standing span { color: var(--muted); font-size: 0.85rem; margin-left: 8px; }
 h3.sub { margin: 10px 0 0; font-size: 1.05rem; color: var(--muted); }
 h3 { font-size: 1.1rem; }
 .lede { color: var(--muted); margin: 6px 0 0; }
@@ -104,11 +106,17 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
     <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ 13 人、背景 23 か所、画面 56 枚。「コピー」を押して、そのまま貼り付けて使う。</p>
   </header>
 
-  <nav class="jump" aria-label="ページ内の移動"><div class="chips"><a class="chip" href="#how">手順</a><a class="chip" href="#common">共通</a><a class="chip" href="#ribbon"><i style="background:#12A9C4"></i>りぼん</a><a class="chip" href="#mea"><i style="background:#E85A9B"></i>めあ</a><a class="chip" href="#run"><i style="background:#7EC8EE"></i>るん</a><a class="chip" href="#fly"><i style="background:#D93A2B"></i>フライ</a><a class="chip" href="#inoue"><i style="background:#24345E"></i>井上</a><a class="chip" href="#nana"><i style="background:#F2B705"></i>なーちゃん</a><a class="chip" href="#hero"><i style="background:#2E3A59"></i>主人公</a><a class="chip" href="#shal"><i style="background:#F07C24"></i>しゃる</a><a class="chip" href="#wafuwafu"><i style="background:#E8D9A8"></i>ワフワフさん</a><a class="chip" href="#yankee"><i style="background:#8E2C5A"></i>ヤンキー</a><a class="chip" href="#champion"><i style="background:#1E1E1E"></i>RSPチャンピオン</a><a class="chip" href="#alien"><i style="background:#7FD6FF"></i>宇宙人</a><a class="chip" href="#aki"><i style="background:#7A7A3A"></i>あき</a><a class="chip" href="#bg">背景</a><a class="chip" href="#screens">画面</a><a class="chip" href="#finish">仕上げ</a><a class="chip" href="#check">見るポイント</a></div></nav>
+  <nav class="jump" aria-label="ページ内の移動"><div class="chips"><a class="chip" href="#how">手順</a><a class="chip" href="#standing">立ち絵だけ</a><a class="chip" href="#common">共通</a><a class="chip" href="#ribbon"><i style="background:#12A9C4"></i>りぼん</a><a class="chip" href="#mea"><i style="background:#E85A9B"></i>めあ</a><a class="chip" href="#run"><i style="background:#7EC8EE"></i>るん</a><a class="chip" href="#fly"><i style="background:#D93A2B"></i>フライ</a><a class="chip" href="#inoue"><i style="background:#24345E"></i>井上</a><a class="chip" href="#nana"><i style="background:#F2B705"></i>なーちゃん</a><a class="chip" href="#hero"><i style="background:#2E3A59"></i>主人公</a><a class="chip" href="#shal"><i style="background:#F07C24"></i>しゃる</a><a class="chip" href="#wafuwafu"><i style="background:#E8D9A8"></i>ワフワフさん</a><a class="chip" href="#yankee"><i style="background:#8E2C5A"></i>ヤンキー</a><a class="chip" href="#champion"><i style="background:#1E1E1E"></i>RSPチャンピオン</a><a class="chip" href="#alien"><i style="background:#7FD6FF"></i>宇宙人</a><a class="chip" href="#aki"><i style="background:#7A7A3A"></i>あき</a><a class="chip" href="#bg">背景</a><a class="chip" href="#screens">画面</a><a class="chip" href="#finish">仕上げ</a><a class="chip" href="#check">見るポイント</a></div></nav>
 
   <section class="group" id="how">
     <h2>手順</h2>
     <ol class="steps"><li>りぼんの立ち絵を作り、気に入る1枚が出るまで作り直す。これが全員の「絵柄の見本」になる</li><li>同じ会話のまま、りぼんの表情差分とちびキャラを作る</li><li>他のキャラは1人ごとに新しい会話で、りぼんの見本の画像を貼ってからプロンプトを送る（このページのプロンプトは、見本に合わせる一文が先頭に入っている）</li><li>背景を作る。デンキ街のように昼も夜も出てくる場所は、昼を作ったら同じ会話で夜版にする</li><li>合成テストと、全員を並べた確認をする</li></ol>
+  </section>
+
+  <section class="group" id="standing">
+    <h2>まず通常立ち絵だけ作る</h2>
+    <p>1人ごとに新しい会話で、各キャラのいちばん上の「立ち絵」のプロンプトを送る。りぼん以外は、りぼんの完成版を貼ってから。作ったら各カードの「作った」にチェック。</p>
+    <ol class="standing"><li><a href="#ribbon">りぼん</a><span>見本。完成版を保存しておく（もう作ってあればとばす）</span></li><li><a href="#mea">めあ</a><span>ここから、りぼんの完成版を貼って送る</span></li><li><a href="#run">るん</a></li><li><a href="#fly">フライ</a></li><li><a href="#inoue">井上</a></li><li><a href="#nana">なーちゃん</a></li><li><a href="#hero">主人公</a><span>目が見えたら「前髪をもっと長く」と送る</span></li><li><a href="#aki">あき</a></li><li><a href="#shal">しゃる</a></li><li><a href="#yankee">ヤンキー</a></li><li><a href="#champion">RSPチャンピオン</a><span>見た目は仮</span></li><li><a href="#wafuwafu">ワフワフさん</a><span>実在のマスコットに似ていないか確かめる</span></li><li><a href="#alien">宇宙人</a><span>見た目は仮</span></li></ol>
   </section>
 
   <section class="group" id="common">
