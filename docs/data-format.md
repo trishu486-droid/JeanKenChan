@@ -85,12 +85,18 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
 - `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
 - `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
-- `effects` / `onWin` / `onLose` の `train` は、**3つの手すべて**に入る経験値・ステータス。経験値が溜まればレベルも上がる
+- `effects` / `onWin` / `onLose` の `train` は、経験値・ステータスのごほうび。経験値が溜まればレベルも上がる
+  - オブジェクト1つでも、その配列でもよい
+  - `hand` を省くと**3つの手すべて**、`gu`/`choki`/`pa` ならその手、`top` なら**そのバトルでいちばん多く勝った手**（`onWin`/`onLose` だけで使える。1回も勝っていなければ入らない）
 
 ```json
 "battlePool": ["en_street_kid", "en_street_salaryman", "en_street_obachan"],
-"onWin": { "train": { "exp": 3, "haste": 1 } },
-"onLose": { "train": { "exp": 1 } }
+"onWin": { "train": [ { "exp": 1, "haste": 1 }, { "hand": "top", "attack": 1, "exp": 2 } ] },
+"onLose": { "train": [ { "hand": "top", "exp": 1 } ] }
+```
+
+```json
+"effects": { "train": { "hand": "pa", "exp": 4, "attack": 2, "haste": 2 } }
 ```
 
 ## places.json

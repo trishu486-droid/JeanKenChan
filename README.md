@@ -54,6 +54,12 @@ dotnet run --project DevTools/Prototype -- --battle
 dotnet run --project DevTools/Prototype -- --sim 500 --train 40
 ```
 
+遊び方ごとに夏休みを丸ごと自動で回して、強さを比べる（バランスを触ったら必ず確かめる）:
+
+```bash
+dotnet run --project DevTools/Prototype -- --playstyle all --summers 40
+```
+
 Unity 側では、空の GameObject に `BattleDebugScreen` を付けて再生すればバトルが試せる。
 調整の記録は [docs/balance.md](docs/balance.md)。
 
