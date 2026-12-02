@@ -767,6 +767,7 @@ SCREEN_GROUPS = [
         screen("deck", "デッキ編成",
                "Deck editing screen: three columns \"グー\", \"チョキ\", \"パー\", each with three slots \"メイン\", "
                "\"サブ\", \"スペシャル\" holding technique cards that show a name and a cost (\"ジャブ 2\", \"ストレート 5\"). "
+               "Below the columns, one special wide slot labeled \"特殊能力\" holding a glowing badge-like card \"倍返し 3\". "
                "A cost gauge at the top \"12 / 13\". A list of owned cards on the right. A button \"おまかせ編成\".",
                attach="日常画面で気に入った1枚"),
         screen("status", "ステータス",

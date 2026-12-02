@@ -76,6 +76,56 @@ namespace JeanKenChan.Core.Data
             return weapon;
         }
 
+        public static AbilityDef Ability(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var triggerId = JsonFields.RequiredString(json, "trigger", itemPath);
+            if (!AbilityTriggers.TryGetValue(triggerId, out var trigger))
+            {
+                throw new DataLoadException(
+                    "\"trigger\" が分かりません（\"" + triggerId + "\"）。使えるのは " +
+                    string.Join(" / ", AbilityTriggers.Keys) + "。", itemPath);
+            }
+
+            var ability = new AbilityDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                Description = JsonFields.OptionalString(json, "description", itemPath, ""),
+                Cost = JsonFields.OptionalInt(json, "cost", itemPath),
+                Trigger = trigger,
+                Amount = JsonFields.OptionalInt(json, "amount", itemPath),
+                Percent = JsonFields.OptionalInt(json, "percent", itemPath),
+                Max = JsonFields.OptionalInt(json, "max", itemPath),
+                Obtain = Obtain(JsonFields.ObjectMember(json, "obtain", itemPath), itemPath),
+            };
+
+            if (ability.Cost < 0)
+            {
+                throw new DataLoadException("\"cost\" は 0 以上にしてください。", itemPath);
+            }
+
+            return ability;
+        }
+
+        private static readonly Dictionary<string, AbilityTrigger> AbilityTriggers =
+            new Dictionary<string, AbilityTrigger>(StringComparer.Ordinal)
+            {
+                { "drawHeal", AbilityTrigger.DrawHeal },
+                { "drawGauge", AbilityTrigger.DrawGauge },
+                { "comeback", AbilityTrigger.Comeback },
+                { "afterDraw", AbilityTrigger.AfterDraw },
+                { "firstStrike", AbilityTrigger.FirstStrike },
+                { "lowHpPower", AbilityTrigger.LowHpPower },
+                { "streak", AbilityTrigger.Streak },
+                { "criticalUp", AbilityTrigger.CriticalUp },
+                { "winHeal", AbilityTrigger.WinHeal },
+                { "loseGuard", AbilityTrigger.LoseGuard },
+                { "startGauge", AbilityTrigger.StartGauge },
+                { "lastStand", AbilityTrigger.LastStand },
+            };
+
         private static IReadOnlyList<WeaponEffect> WeaponEffects(JsonValue json, string path)
         {
             var members = JsonFields.ArrayMembers(json, "effects", path);
@@ -272,6 +322,7 @@ namespace JeanKenChan.Core.Data
                 UnlockAffectionMeter = JsonFields.OptionalString(json, "unlockAffectionMeter", path),
                 Affection = JsonFields.IntMap(json, "affection", path),
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
+                GrantAbilityIds = JsonFields.StringList(json, "grantAbilities", path),
                 Trains = TrainEffects(json, path),
             };
         }
@@ -348,6 +399,7 @@ namespace JeanKenChan.Core.Data
                 Hands = hands,
                 DeckWeaponIds = JsonFields.StringList(json, "deck", itemPath),
                 Strategy = JsonFields.OptionalString(json, "strategy", itemPath, "simple"),
+                AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
             };
         }
 

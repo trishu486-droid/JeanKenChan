@@ -159,7 +159,21 @@ namespace JeanKenChan.Prototype
                 owned.Add(database.Weapon(id));
             }
 
-            var deck = DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity);
+            var abilities = new List<AbilityDef>();
+            foreach (var id in progress.OwnedAbilityIds)
+            {
+                abilities.Add(database.Ability(id));
+            }
+
+            // 装備を選んでいればそれを、選んでいなければいちばん強い（コストの高い）ものを自動で付ける
+            var deck = progress.EquippedAbilityId != null
+                ? DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity - database.Ability(progress.EquippedAbilityId).Cost)
+                : DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity, abilities);
+            if (progress.EquippedAbilityId != null)
+            {
+                deck.Ability = database.Ability(progress.EquippedAbilityId);
+            }
+
             var validation = deck.Validate(progress.Stats.CostCapacity);
             if (!validation.IsValid && !quiet)
             {

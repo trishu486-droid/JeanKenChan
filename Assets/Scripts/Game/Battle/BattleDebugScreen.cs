@@ -79,6 +79,7 @@ namespace JeanKenChan.Game.Battle
         {
             var progress = new GameProgress();
             WeaponUnlockService.GrantInitial(_database.WeaponList, progress);
+            AbilityUnlockService.GrantInitial(_database.AbilityList, progress);
 
             var rotation = new List<PlaceDef>();
             foreach (var id in new[] { "boxing_gym", "sewing_class", "sumo_dojo", "gym" })
@@ -93,6 +94,7 @@ namespace JeanKenChan.Game.Battle
             {
                 TrainingService.Train(progress, rotation[i % rotation.Count]);
                 WeaponUnlockService.GrantByLevel(_database.WeaponList, progress);
+                AbilityUnlockService.GrantByLevel(_database.AbilityList, progress);
             }
 
             var owned = new List<WeaponDef>();
@@ -101,7 +103,13 @@ namespace JeanKenChan.Game.Battle
                 owned.Add(_database.Weapon(id));
             }
 
-            var deck = DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity);
+            var abilities = new List<AbilityDef>();
+            foreach (var id in progress.OwnedAbilityIds)
+            {
+                abilities.Add(_database.Ability(id));
+            }
+
+            var deck = DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity, abilities);
             return new Fighter("主人公", progress.Stats, deck);
         }
 

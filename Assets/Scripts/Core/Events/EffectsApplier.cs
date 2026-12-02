@@ -116,6 +116,17 @@ namespace JeanKenChan.Core.Events
                     }
                 }
             }
+
+            if (effects.GrantAbilityIds != null)
+            {
+                foreach (var abilityId in effects.GrantAbilityIds)
+                {
+                    if (!string.IsNullOrEmpty(abilityId) && progress.OwnedAbilityIds.Add(abilityId))
+                    {
+                        outcome?.GrantedAbilityIdsList.Add(abilityId);
+                    }
+                }
+            }
         }
     }
 }

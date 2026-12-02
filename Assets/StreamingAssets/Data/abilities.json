@@ -1,0 +1,209 @@
+[
+  {
+    "id": "ab_hitoiki",
+    "name": "ひと呼吸",
+    "description": "あいこのとき、HP が 6 回復する。",
+    "cost": 2,
+    "trigger": "drawHeal",
+    "amount": 6,
+    "obtain": {
+      "type": "initial"
+    }
+  },
+  {
+    "id": "ab_maai",
+    "name": "間合い",
+    "description": "あいこのとき、スペシャルゲージが 15 溜まる。",
+    "cost": 2,
+    "trigger": "drawGauge",
+    "amount": 15,
+    "obtain": {
+      "type": "initial"
+    }
+  },
+  {
+    "id": "ab_senkou",
+    "name": "先手必勝",
+    "description": "1ターン目に勝つと、威力 +60%。",
+    "cost": 2,
+    "trigger": "firstStrike",
+    "percent": 60,
+    "obtain": {
+      "type": "levelUp",
+      "hand": "gu",
+      "level": 5
+    }
+  },
+  {
+    "id": "ab_shoubukan",
+    "name": "勝負勘",
+    "description": "クリティカル率 +10。",
+    "cost": 3,
+    "trigger": "criticalUp",
+    "amount": 10,
+    "obtain": {
+      "type": "levelUp",
+      "hand": "choki",
+      "level": 5
+    }
+  },
+  {
+    "id": "ab_tatenaoshi",
+    "name": "立て直し",
+    "description": "勝つたびに、HP が 8 回復する。",
+    "cost": 3,
+    "trigger": "winHeal",
+    "amount": 8,
+    "obtain": {
+      "type": "levelUp",
+      "hand": "pa",
+      "level": 5
+    }
+  },
+  {
+    "id": "ab_baigaeshi",
+    "name": "倍返し",
+    "description": "負けた次のターンに勝つと、威力 +50%。（あきに教わる）",
+    "cost": 3,
+    "trigger": "comeback",
+    "percent": 50,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_aki_guide"
+    }
+  },
+  {
+    "id": "ab_nigeashi",
+    "name": "逃げ足",
+    "description": "負けたときに受けるダメージ −25%。（フライと UFO から逃げて身につく）",
+    "cost": 3,
+    "trigger": "loseGuard",
+    "percent": 25,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_fly_ufo_flee"
+    }
+  },
+  {
+    "id": "ab_tension",
+    "name": "テンション",
+    "description": "スペシャルゲージが 50 溜まった状態で始まる。（しゃるに教わる）",
+    "cost": 3,
+    "trigger": "startGauge",
+    "amount": 50,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_shal_meet"
+    }
+  },
+  {
+    "id": "ab_haisui",
+    "name": "背水",
+    "description": "HP が 30% 以下のとき、威力 +40%。",
+    "cost": 3,
+    "trigger": "lowHpPower",
+    "amount": 30,
+    "percent": 40,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_street_cup_1"
+    }
+  },
+  {
+    "id": "ab_konjou",
+    "name": "根性",
+    "description": "1バトルに1回、倒れるはずのダメージを HP 1 で耐える。",
+    "cost": 4,
+    "trigger": "lastStand",
+    "percent": 0,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_street_cup_3"
+    }
+  },
+  {
+    "id": "ab_kiai",
+    "name": "気合い",
+    "description": "あいこの次のターンに勝つと、威力 +40%。",
+    "cost": 3,
+    "trigger": "afterDraw",
+    "percent": 40,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_street_cup_5"
+    }
+  },
+  {
+    "id": "ab_renshou",
+    "name": "連勝ボーナス",
+    "description": "連勝するたびに威力 +10%（最大 +30%）。",
+    "cost": 4,
+    "trigger": "streak",
+    "percent": 10,
+    "max": 30,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_street_cup_7"
+    }
+  },
+  {
+    "id": "ab_fullcombo",
+    "name": "フルコンボ",
+    "description": "連勝するたびに威力 +25%（最大 +100%）。りぼんの特典。",
+    "cost": 6,
+    "trigger": "streak",
+    "percent": 25,
+    "max": 100,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_ribbon_lastsong"
+    }
+  },
+  {
+    "id": "ab_centerpiece",
+    "name": "センターピース",
+    "description": "スペシャルゲージが満タンの状態で始まる。るんの特典。",
+    "cost": 5,
+    "trigger": "startGauge",
+    "amount": 100,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_run_farewell"
+    }
+  },
+  {
+    "id": "ab_yomikiri",
+    "name": "読み切り",
+    "description": "あいこの次のターンに勝つと、クリティカル確定で威力 +50%。井上の特典。",
+    "cost": 5,
+    "trigger": "afterDraw",
+    "amount": 1,
+    "percent": 50,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_finals_inoue"
+    }
+  },
+  {
+    "id": "ab_heavylove",
+    "name": "ヘビーラブ",
+    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあの特典（ルートはこれから）。",
+    "cost": 6,
+    "trigger": "winHeal",
+    "percent": 35,
+    "obtain": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "ab_isshou",
+    "name": "一生のお願い",
+    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの特典（ルートはこれから）。",
+    "cost": 6,
+    "trigger": "lastStand",
+    "percent": 50,
+    "obtain": {
+      "type": "none"
+    }
+  }
+]

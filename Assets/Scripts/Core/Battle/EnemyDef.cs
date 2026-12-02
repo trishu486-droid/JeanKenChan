@@ -23,6 +23,9 @@ namespace JeanKenChan.Core.Battle
         /// <summary>行動選択の種類。今は "simple" のみ。</summary>
         public string Strategy { get; set; } = "simple";
 
+        /// <summary>装備している特殊能力のID。無ければ null。</summary>
+        public string AbilityId { get; set; }
+
         public FighterStats ToStats()
         {
             var stats = new FighterStats { MaxHp = MaxHp };

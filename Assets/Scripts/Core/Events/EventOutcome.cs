@@ -15,6 +15,11 @@ namespace JeanKenChan.Core.Events
         /// <summary>このイベントで新しく手に入れたウェポン。</summary>
         public IReadOnlyList<string> GrantedWeaponIds => GrantedWeaponIdsList;
 
+        internal readonly List<string> GrantedAbilityIdsList = new List<string>();
+
+        /// <summary>このイベントで新しく手に入れた特殊能力。</summary>
+        public IReadOnlyList<string> GrantedAbilityIds => GrantedAbilityIdsList;
+
         /// <summary>好感度メーターが解放されたヒロイン。解放が無ければ null。</summary>
         public string UnlockedAffectionHeroine { get; internal set; }
 

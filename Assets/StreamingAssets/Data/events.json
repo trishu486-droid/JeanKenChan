@@ -64,6 +64,9 @@
     "effects": {
       "setFlags": [
         "aki_guide_done"
+      ],
+      "grantAbilities": [
+        "ab_baigaeshi"
       ]
     }
   },
@@ -403,15 +406,15 @@
       "affection": {
         "ribbon": 10
       },
-      "grantWeapons": [
-        "wp_pa_fullcombo"
-      ],
       "train": [
         {
           "exp": 5,
           "cost": 3,
           "attack": 8
         }
+      ],
+      "grantAbilities": [
+        "ab_fullcombo"
       ]
     }
   },
@@ -439,6 +442,9 @@
           "exp": 2,
           "cost": 1
         }
+      ],
+      "grantAbilities": [
+        "ab_tension"
       ]
     }
   },
@@ -811,8 +817,8 @@
           "attack": 8
         }
       ],
-      "grantWeapons": [
-        "wp_choki_centerpiece"
+      "grantAbilities": [
+        "ab_centerpiece"
       ]
     }
   },
@@ -1025,6 +1031,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_haisui"
       ]
     },
     "onLose": {
@@ -1115,6 +1124,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_konjou"
       ]
     },
     "onLose": {
@@ -1205,6 +1217,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_kiai"
       ]
     },
     "onLose": {
@@ -1295,6 +1310,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_renshou"
       ]
     },
     "onLose": {
@@ -1525,8 +1543,8 @@
       "affection": {
         "inoue": 10
       },
-      "grantWeapons": [
-        "wp_gu_yomikiri"
+      "grantAbilities": [
+        "ab_yomikiri"
       ]
     },
     "winDialogueId": "dlg_inoue_confess"
@@ -1783,6 +1801,9 @@
           "exp": 4,
           "haste": 3
         }
+      ],
+      "grantAbilities": [
+        "ab_nigeashi"
       ]
     }
   },

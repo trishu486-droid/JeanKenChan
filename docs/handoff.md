@@ -73,7 +73,10 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **行き先**：`family_restaurant`（ファミレス。デンキ街の中、井上と出会うと行ける）。仮の背景あり
 - **フライ**：ヒロインから外し、**男性のキーマン**（峠の走り屋）にした。峠（`touge`）は最初から行ける。表情 `normal` `smirk` `surprised` `sweat`
 - **敵**：`en_inoue`（決勝の井上）
-- **技**：`wp_gu_yomikiri`（読み切り。井上に勝つと手に入る）
+- **特殊能力**（新しい仕組み）：デッキに1つだけ、コストを払って装備するパッシブ能力。データは `abilities.json`、装備は `Deck.Ability` と `GameProgress.EquippedAbilityId`、持っているものは `GameProgress.OwnedAbilityIds`
+  - 手に入ったものは `VisitResult.UnlockedAbilities` / `BattleFinish.UnlockedAbilities` に入る。UI で通知を出す
+  - デッキ編成画面に「特殊能力」の枠を1つ足す（コストはウェポンと共通）
+  - 彼女の特典は技から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
 - **イベントの書き方**：`timing`（`"before"` / `"after"`）、`endsDay`、`winDialogueId` / `loseDialogueId`、`weekdays`（起きる曜日）を足した。詳しくは [data-format.md](data-format.md)
 
 ### 6. 本物の絵が入った（通常立ち絵と背景）

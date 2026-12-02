@@ -37,6 +37,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>デッキに入れているウェポンID。</summary>
         public List<string> DeckWeaponIds { get; } = new List<string>();
 
+        /// <summary>持っている特殊能力のID。</summary>
+        public HashSet<string> OwnedAbilityIds { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>装備している特殊能力のID（1つだけ）。無ければ null。</summary>
+        public string EquippedAbilityId { get; set; }
+
         /// <summary>図鑑に登録済みのウェポンID。</summary>
         public HashSet<string> ZukanWeaponIds { get; } = new HashSet<string>(StringComparer.Ordinal);
 

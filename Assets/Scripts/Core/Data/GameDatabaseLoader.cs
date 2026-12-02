@@ -21,6 +21,7 @@ namespace JeanKenChan.Core.Data
         public const string PlacesFile = "places.json";
         public const string EnemiesFile = "enemies.json";
         public const string CharactersFile = "characters.json";
+        public const string AbilitiesFile = "abilities.json";
         public const string DialoguesDirectory = "dialogues";
 
         public static GameDatabase Load(IDataSource source)
@@ -35,6 +36,7 @@ namespace JeanKenChan.Core.Data
             var places = LoadList(source, PlacesFile, DataMappers.Place);
             var enemies = LoadList(source, EnemiesFile, DataMappers.Enemy);
             var characters = LoadList(source, CharactersFile, DataMappers.Character);
+            var abilities = LoadList(source, AbilitiesFile, DataMappers.Ability);
 
             var dialogues = new List<DialogueDef>();
             foreach (var path in source.List(DialoguesDirectory))
@@ -43,7 +45,7 @@ namespace JeanKenChan.Core.Data
                 dialogues.Add(DataMappers.Dialogue(json, path));
             }
 
-            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters);
+            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters, abilities);
             Validate(database);
             return database;
         }
@@ -125,6 +127,23 @@ namespace JeanKenChan.Core.Data
                 CheckGrantedWeapons(database, def.Effects, "イベント " + def.Id, errors);
                 CheckGrantedWeapons(database, def.WinEffects, "イベント " + def.Id + " の勝ち", errors);
                 CheckGrantedWeapons(database, def.LoseEffects, "イベント " + def.Id + " の負け", errors);
+            }
+
+            foreach (var enemy in database.EnemyList)
+            {
+                if (enemy.AbilityId != null && !database.Abilities.ContainsKey(enemy.AbilityId))
+                {
+                    errors.Add("対戦相手 " + enemy.Id + ": 特殊能力 " + enemy.AbilityId + " がありません。");
+                }
+            }
+
+            foreach (var ability in database.AbilityList)
+            {
+                var obtain = ability.Obtain;
+                if (obtain != null && obtain.Type == "levelUp" && !obtain.Hand.HasValue)
+                {
+                    errors.Add("特殊能力 " + ability.Id + ": レベルアップで覚えるなら \"hand\" が必要です。");
+                }
             }
 
             foreach (var weapon in database.WeaponList)
@@ -345,6 +364,14 @@ namespace JeanKenChan.Core.Data
                 if (!database.Weapons.ContainsKey(weaponId))
                 {
                     errors.Add(label + ": ウェポン " + weaponId + " がありません。");
+                }
+            }
+
+            foreach (var abilityId in effects.GrantAbilityIds ?? Array.Empty<string>())
+            {
+                if (!database.Abilities.ContainsKey(abilityId))
+                {
+                    errors.Add(label + ": 特殊能力 " + abilityId + " がありません。");
                 }
             }
         }

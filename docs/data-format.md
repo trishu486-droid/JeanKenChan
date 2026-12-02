@@ -102,6 +102,32 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 "effects": { "train": { "hand": "pa", "exp": 4, "attack": 2, "haste": 2 } }
 ```
 
+## abilities.json（特殊能力）
+
+```json
+{ "id": "ab_baigaeshi", "name": "倍返し", "description": "負けた次のターンに勝つと、威力 +50%。",
+  "cost": 3, "trigger": "comeback", "percent": 50,
+  "obtain": { "type": "event", "eventId": "ev_aki_guide" } }
+```
+
+| `trigger` | 中身 | 使う数値 |
+|---|---|---|
+| `drawHeal` | あいこのとき HP 回復 | `amount` |
+| `drawGauge` | あいこのときゲージ増加 | `amount` |
+| `comeback` | 負けた次のターンに勝つと威力アップ | `percent` |
+| `afterDraw` | あいこの次のターンに勝つと威力アップ（`amount: 1` でクリティカル確定） | `percent`, `amount` |
+| `firstStrike` | 1ターン目に勝つと威力アップ | `percent` |
+| `lowHpPower` | HP が `amount`% 以下のとき威力アップ | `amount`, `percent` |
+| `streak` | 連勝するたびに威力アップ（最大 `max`%） | `percent`, `max` |
+| `criticalUp` | クリティカル率アップ | `amount` |
+| `winHeal` | 勝つと HP 回復（`amount` ＋ 与えたダメージの `percent`%） | `amount`, `percent` |
+| `loseGuard` | 負けたときのダメージを減らす | `percent` |
+| `startGauge` | ゲージが溜まった状態で始まる | `amount` |
+| `lastStand` | 1バトルに1回、倒れずに HP 1 で耐え、最大 HP の `percent`% まで回復 | `percent` |
+
+- `obtain` はウェポンと同じ（`initial` / `levelUp`（`hand` と `level`）/ `event` / `none`）
+- イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
+
 ## places.json
 
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。

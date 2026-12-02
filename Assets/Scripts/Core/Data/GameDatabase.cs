@@ -19,8 +19,11 @@ namespace JeanKenChan.Core.Data
             IReadOnlyList<PlaceDef> places,
             IReadOnlyList<DialogueDef> dialogues,
             IReadOnlyList<EnemyDef> enemies = null,
-            IReadOnlyList<CharacterDef> characters = null)
+            IReadOnlyList<CharacterDef> characters = null,
+            IReadOnlyList<AbilityDef> abilities = null)
         {
+            AbilityList = abilities ?? Array.Empty<AbilityDef>();
+            Abilities = Index(AbilityList, a => a.Id, "特殊能力");
             WeaponList = weapons ?? Array.Empty<WeaponDef>();
             EventList = events ?? Array.Empty<EventDef>();
             PlaceList = places ?? Array.Empty<PlaceDef>();
@@ -37,6 +40,20 @@ namespace JeanKenChan.Core.Data
         }
 
         public IReadOnlyList<WeaponDef> WeaponList { get; }
+
+        public IReadOnlyList<AbilityDef> AbilityList { get; }
+
+        public IReadOnlyDictionary<string, AbilityDef> Abilities { get; }
+
+        public AbilityDef Ability(string id)
+        {
+            if (id == null || !Abilities.TryGetValue(id, out var ability))
+            {
+                throw new DataLoadException("特殊能力 \"" + id + "\" がありません。");
+            }
+
+            return ability;
+        }
 
         public IReadOnlyList<EventDef> EventList { get; }
 
@@ -115,7 +132,13 @@ namespace JeanKenChan.Core.Data
         public Fighter BuildEnemyFighter(string enemyId)
         {
             var def = Enemy(enemyId);
-            return new Fighter(def.Name, def.ToStats(), BuildDeck(def.DeckWeaponIds));
+            var deck = BuildDeck(def.DeckWeaponIds);
+            if (def.AbilityId != null)
+            {
+                deck.Ability = Ability(def.AbilityId);
+            }
+
+            return new Fighter(def.Name, def.ToStats(), deck);
         }
 
         /// <summary>デッキを組む。所持していないウェポンや存在しないIDは例外。</summary>

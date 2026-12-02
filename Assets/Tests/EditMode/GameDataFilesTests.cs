@@ -14,7 +14,7 @@ namespace JeanKenChan.Tests
     /// </summary>
     public class GameDataFilesTests
     {
-        private static string FindDataDirectory()
+        internal static string FindDataDirectory()
         {
             var candidates = new[] { Directory.GetCurrentDirectory(), System.AppContext.BaseDirectory };
             foreach (var start in candidates)
@@ -35,7 +35,7 @@ namespace JeanKenChan.Tests
             return null;
         }
 
-        private static GameDatabase Load()
+        internal static GameDatabase Load()
         {
             var directory = FindDataDirectory();
             if (directory == null)
@@ -159,9 +159,9 @@ namespace JeanKenChan.Tests
             Assert.That(flags.Contains("ribbon_bad"), Is.False, "正解を選んでいるのに BAD に入っている");
             Assert.That(flags.Contains("couple_ribbon"), Is.True, "彼女にできていない");
             Assert.That(
-                session.Progress.OwnedWeaponIds.Contains("wp_pa_fullcombo"),
+                session.Progress.OwnedAbilityIds.Contains("ab_fullcombo"),
                 Is.True,
-                "彼女になると手に入るウェポンが入手できていない");
+                "彼女になると手に入る特殊能力が入手できていない");
         }
 
         [Test]
@@ -413,7 +413,7 @@ namespace JeanKenChan.Tests
             var farewell = session.ReadyToAct().ChooseArea("denkigai");
             Assert.That(farewell.Result.Event.Id, Is.EqualTo("ev_run_farewell"), "引退ライブ");
             Assert.That(session.Progress.Flags.Contains("couple_run"), Is.True);
-            Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_choki_centerpiece"), Is.True);
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_centerpiece"), Is.True);
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False);
         }
 
@@ -636,7 +636,7 @@ namespace JeanKenChan.Tests
 
             var finish = session.FinishBattle(start.Event, true);
             Assert.That(session.Progress.Flags.Contains("couple_inoue"), Is.True);
-            Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_gu_yomikiri"), Is.True);
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_yomikiri"), Is.True);
             Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_confess"), "勝ったあとに告白");
 
             Assert.That(session.EndDay().HasNextDay, Is.False);

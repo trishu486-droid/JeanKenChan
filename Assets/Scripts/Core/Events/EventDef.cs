@@ -33,6 +33,9 @@ namespace JeanKenChan.Core.Events
         /// <summary>入手するウェポンID。</summary>
         public IReadOnlyList<string> GrantWeaponIds { get; set; } = Array.Empty<string>();
 
+        /// <summary>入手する特殊能力ID。</summary>
+        public IReadOnlyList<string> GrantAbilityIds { get; set; } = Array.Empty<string>();
+
         /// <summary>
         /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>

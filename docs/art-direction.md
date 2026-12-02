@@ -1044,7 +1044,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Deck editing screen: three columns "グー", "チョキ", "パー", each with three slots "メイン", "サブ", "スペシャル" holding technique cards that show a name and a cost ("ジャブ 2", "ストレート 5"). A cost gauge at the top "12 / 13". A list of owned cards on the right. A button "おまかせ編成".
+Deck editing screen: three columns "グー", "チョキ", "パー", each with three slots "メイン", "サブ", "スペシャル" holding technique cards that show a name and a cost ("ジャブ 2", "ストレート 5"). Below the columns, one special wide slot labeled "特殊能力" holding a glowing badge-like card "倍返し 3". A cost gauge at the top "12 / 13". A list of owned cards on the right. A button "おまかせ編成".
 ```
 
 ##### ステータス

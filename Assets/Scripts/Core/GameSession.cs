@@ -51,6 +51,11 @@ namespace JeanKenChan.Core
         /// <summary>この行動で新しく手に入れたウェポン（レベルアップ・イベントの両方）。</summary>
         public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
 
+        internal readonly List<AbilityDef> UnlockedAbilityList = new List<AbilityDef>();
+
+        /// <summary>この行動で新しく手に入れた特殊能力（レベルアップ・イベントの両方）。</summary>
+        public IReadOnlyList<AbilityDef> UnlockedAbilities => UnlockedAbilityList;
+
         /// <summary>今日のあとに、まだ日が残っているか。</summary>
         [Obsolete("1日1行動になった。行動のあとは GameSession.EndDay を呼び、DayEnd.HasNextDay を使う。")]
         public bool HasNextAction { get; internal set; }
@@ -111,6 +116,11 @@ namespace JeanKenChan.Core
         /// <summary>この結果で新しく手に入れたウェポン（レベルアップ・賞品の両方）。</summary>
         public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
 
+        internal readonly List<AbilityDef> UnlockedAbilityList = new List<AbilityDef>();
+
+        /// <summary>この結果で新しく手に入れた特殊能力（レベルアップ・賞品・彼女の特典など）。</summary>
+        public IReadOnlyList<AbilityDef> UnlockedAbilities => UnlockedAbilityList;
+
         /// <summary>バトルのあとに再生する会話（勝ち・負けで別）。無ければ null。</summary>
         public DialogueDef Dialogue { get; internal set; }
     }
@@ -159,6 +169,7 @@ namespace JeanKenChan.Core
             _random = random ?? new XorShiftRandom(unchecked((int)DateTime.Now.Ticks));
             _selector = new EventSelector(Database.EventList);
             WeaponUnlockService.GrantInitial(Database.WeaponList, Progress);
+            AbilityUnlockService.GrantInitial(Database.AbilityList, Progress);
         }
 
         public GameDatabase Database { get; }
@@ -327,6 +338,12 @@ namespace JeanKenChan.Core
             }
 
             finish.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+            foreach (var abilityId in finish.Outcome.GrantedAbilityIds)
+            {
+                finish.UnlockedAbilityList.Add(Database.Ability(abilityId));
+            }
+
+            finish.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             var afterId = playerWon ? visit.Event.WinDialogueId : visit.Event.LoseDialogueId;
             if (afterId != null)
             {
@@ -369,6 +386,7 @@ namespace JeanKenChan.Core
                 result.Training = TrainingService.Train(Progress, place);
                 result.UnlockedWeaponList.AddRange(
                     WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             }
 
             Phase = DayPhase.AfterAction;
@@ -401,11 +419,17 @@ namespace JeanKenChan.Core
 
                 // イベントのごほうびでレベルが上がった場合も、新しいウェポンを配る
                 result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             }
 
             foreach (var weaponId in result.EventOutcome.GrantedWeaponIds)
             {
                 result.UnlockedWeaponList.Add(Database.Weapon(weaponId));
+            }
+
+            foreach (var abilityId in result.EventOutcome.GrantedAbilityIds)
+            {
+                result.UnlockedAbilityList.Add(Database.Ability(abilityId));
             }
 
             return result;

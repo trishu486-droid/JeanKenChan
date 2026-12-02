@@ -28,6 +28,14 @@ namespace JeanKenChan.Core.Battle
 
         public BattleState Start(Fighter player, Fighter enemy)
         {
+            foreach (var fighter in new[] { player, enemy })
+            {
+                if (fighter != null && fighter.Has(AbilityTrigger.StartGauge))
+                {
+                    fighter.AddGauge(fighter.Ability.Amount, _rules.GaugeMax);
+                }
+            }
+
             return new BattleState(player, enemy);
         }
 
@@ -109,14 +117,19 @@ namespace JeanKenChan.Core.Battle
             {
                 case JankenOutcome.Draw:
                     result.LogLines.Add("あいこ。");
+                    ApplyDrawAbility(player, result);
+                    ApplyDrawAbility(enemy, result);
                     break;
                 case JankenOutcome.Win:
-                    Attack(player, enemy, playerAction, enemyAction, playerWeapon, result);
+                    Attack(player, enemy, playerAction, enemyAction, playerWeapon, result, state.TurnNumber == 0);
                     break;
                 case JankenOutcome.Lose:
-                    Attack(enemy, player, enemyAction, playerAction, enemyWeapon, result);
+                    Attack(enemy, player, enemyAction, playerAction, enemyWeapon, result, state.TurnNumber == 0);
                     break;
             }
+
+            RecordOutcome(player, outcome);
+            RecordOutcome(enemy, Invert(outcome));
 
             result.PlayerSpecialFizzled = playerAction.Slot == WeaponSlot.Special && outcome == JankenOutcome.Lose;
             result.EnemySpecialFizzled = enemyAction.Slot == WeaponSlot.Special && outcome == JankenOutcome.Win;
@@ -192,13 +205,51 @@ namespace JeanKenChan.Core.Battle
             BattleAction attackerAction,
             BattleAction defenderAction,
             WeaponDef weapon,
-            TurnResult result)
+            TurnResult result,
+            bool isFirstTurn)
         {
             var stats = attacker.Stats[attackerAction.Hand];
-            var isCritical = _random.NextInt(100) < DamageCalculator.CriticalRate(stats, _rules);
+            var critRate = DamageCalculator.CriticalRate(stats, _rules);
+            if (attacker.Has(AbilityTrigger.CriticalUp))
+            {
+                critRate = Math.Min(100, critRate + attacker.Ability.Amount);
+            }
+
+            var forcedCritical = attacker.Has(AbilityTrigger.AfterDraw) && attacker.Ability.Amount > 0 &&
+                                 attacker.LastOutcome == JankenOutcome.Draw;
+            var isCritical = forcedCritical || _random.NextInt(100) < critRate;
             var damage = DamageCalculator.Damage(weapon, stats, attacker.AttackBuff, isCritical, _rules);
 
-            defender.TakeDamage(damage);
+            var bonus = AttackBonusPercent(attacker, isFirstTurn);
+            if (bonus > 0)
+            {
+                damage = damage * (100 + bonus) / 100;
+                result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」！ 威力 +" + bonus + "%");
+            }
+
+            if (defender.Has(AbilityTrigger.LoseGuard))
+            {
+                damage = Math.Max(_rules.MinimumDamage, damage * (100 - defender.Ability.Percent) / 100);
+                result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」で、ダメージを減らした。");
+            }
+
+            if (defender.Has(AbilityTrigger.LastStand) && !defender.LastStandUsed && damage >= defender.Hp)
+            {
+                damage = Math.Max(0, defender.Hp - 1);
+                defender.TakeDamage(damage);
+                defender.LastStandUsed = true;
+                var target = defender.MaxHp * defender.Ability.Percent / 100;
+                if (target > defender.Hp)
+                {
+                    defender.Heal(target - defender.Hp);
+                }
+
+                result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
+            }
+            else
+            {
+                defender.TakeDamage(damage);
+            }
 
             result.AttackWeapon = weapon;
             result.Damage = damage;
@@ -208,6 +259,62 @@ namespace JeanKenChan.Core.Battle
                 damage + " ダメージ。");
 
             ApplyEffects(attacker, defender, weapon, defenderAction.Hand, result);
+
+            if (attacker.Has(AbilityTrigger.WinHeal))
+            {
+                var heal = attacker.Ability.Amount + damage * attacker.Ability.Percent / 100;
+                if (heal > 0)
+                {
+                    attacker.Heal(heal);
+                    result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」で " + heal + " 回復した。");
+                }
+            }
+        }
+
+        /// <summary>勝って攻撃するときの、特殊能力による威力の上乗せ（%）。</summary>
+        private static int AttackBonusPercent(Fighter attacker, bool isFirstTurn)
+        {
+            var ability = attacker.Ability;
+            if (ability == null)
+            {
+                return 0;
+            }
+
+            switch (ability.Trigger)
+            {
+                case AbilityTrigger.Comeback:
+                    return attacker.LastOutcome == JankenOutcome.Lose ? ability.Percent : 0;
+                case AbilityTrigger.AfterDraw:
+                    return attacker.LastOutcome == JankenOutcome.Draw ? ability.Percent : 0;
+                case AbilityTrigger.FirstStrike:
+                    return isFirstTurn ? ability.Percent : 0;
+                case AbilityTrigger.LowHpPower:
+                    return attacker.Hp * 100 <= attacker.MaxHp * ability.Amount ? ability.Percent : 0;
+                case AbilityTrigger.Streak:
+                    var streakBonus = attacker.WinStreak * ability.Percent;
+                    return ability.Max > 0 ? Math.Min(ability.Max, streakBonus) : streakBonus;
+                default:
+                    return 0;
+            }
+        }
+
+        private void ApplyDrawAbility(Fighter fighter, TurnResult result)
+        {
+            if (fighter.Has(AbilityTrigger.DrawHeal) && fighter.Hp < fighter.MaxHp)
+            {
+                fighter.Heal(fighter.Ability.Amount);
+                result.LogLines.Add(fighter.Name + "の特殊能力「" + fighter.Ability.Name + "」で " + fighter.Ability.Amount + " 回復した。");
+            }
+            else if (fighter.Has(AbilityTrigger.DrawGauge))
+            {
+                fighter.AddGauge(fighter.Ability.Amount, _rules.GaugeMax);
+            }
+        }
+
+        private static void RecordOutcome(Fighter fighter, JankenOutcome outcome)
+        {
+            fighter.LastOutcome = outcome;
+            fighter.WinStreak = outcome == JankenOutcome.Win ? fighter.WinStreak + 1 : 0;
         }
 
         private void ApplyEffects(
