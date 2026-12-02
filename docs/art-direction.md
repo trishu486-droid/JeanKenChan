@@ -19,6 +19,8 @@
 | るん／るい | パステルの水色 | **二つの顔に同じ泣きぼくろ**（正体の伏線） |
 | りぼん | シアン | 手首のサポーターにリボンを結んでいる |
 | フライ | 赤 | 運送会社の作業着の上着を腰に巻いている |
+| 井上 | 紺 | 大きめの黒縁の伊達メガネ（変装）。山場の解決で外す |
+| なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | しゃる | オレンジ | エプロンをしているのに料理をしない |
 
 ### 気をつけること
@@ -109,7 +111,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 
 ## 試作用プロンプト（残りの登場キャラ）
 
-年齢は仮（めあ22、るん20、りぼん20、フライ24、しゃる20）。
+年齢は仮（めあ22、るん20、りぼん20、フライ24、井上20、なーちゃん20、しゃる20）。
 
 ### 絵柄を揃えるコツ
 
@@ -171,6 +173,38 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 
 表情差分: `surprised, caught off guard` ／ `exhausted, eyes half-closed, forcing a smile` ／ `crying with relief, finally letting her guard down`
 
+### 井上（紺／黒縁の伊達メガネ）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.
+
+Character: a 20-year-old university student with a cool, dry personality who keeps people at arm's length. Straight black hair in a neat chin-length bob. Calm, sharp eyes that seem to read everything. Large black-rimmed glasses with clear lenses, worn as a disguise. A loose navy cardigan over a white blouse, a long dark skirt, and loafers.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `a faint, knowing smirk` ／ `startled and tense, as if she has been recognized` ／ 山場の解決用（服装はそのまま、メガネだけ外す）:
+
+```
+Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, as if facing an opponent at last.
+```
+
+### なーちゃん（向日葵の黄色／病院のリストバンド）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if challenging them to rock-paper-scissors.
+
+Character: a 20-year-old woman who loves rock-paper-scissors more than anything and is always grinning. Light brown hair in a messy side ponytail tied with a yellow scrunchie. Big, lively eyes and a mischievous grin. A bright yellow oversized T-shirt, denim shorts, and sneakers. A thin white plastic ID wristband, like the ones used in hospitals, on her left wrist. Her skin is slightly pale.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `pouting, caught in a lie` ／ `a quiet, sincere expression without her usual grin` ／ `crying, but smiling`
+
 ### しゃる（オレンジ／使った形跡のないエプロン）
 
 ```
@@ -227,4 +261,22 @@ Anime film background art with realistic lighting and rich detail. A mountain pa
 
 ```
 Anime film background art with realistic lighting and rich detail. A small neighborhood park next to a Japanese shopping street on a bright summer day. A bench under a large tree, a drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No readable text. 16:9 landscape.
+```
+
+### ファミレス（昼・井上）
+
+```
+Anime film background art with realistic lighting and rich detail. The inside of an ordinary family restaurant in a Japanese town on a summer afternoon. Booth seats by a large window, sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. No people. No readable text, no logos. 16:9 landscape.
+```
+
+### 駄菓子屋（昼・なーちゃん）
+
+```
+Anime film background art with realistic lighting and rich detail. An old-fashioned Japanese candy shop (dagashiya) on a corner of a shopping street on a hot summer afternoon. Colorful cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.
+```
+
+### 病院の屋上（夕方・なーちゃんの山場）
+
+```
+Anime film background art with realistic lighting and rich detail. The rooftop of a hospital in a Japanese town at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the town spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
 ```
