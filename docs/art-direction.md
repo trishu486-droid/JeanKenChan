@@ -25,7 +25,7 @@
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | 主人公 | ネイビーと黒 | 目が完全に隠れるほど長い前髪（目は絶対に見せない） |
 | しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
-| ワフワフさん | くすんだクリーム色 | 少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船 |
+| ワフワフさん | くすんだ茶色 | 少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船 |
 | ヤンキー | 赤紫 | きっちり固めたリーゼント |
 | RSPチャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
 | 宇宙人 | 青白い光 | たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている |
@@ -324,8 +324,8 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 #### ワフワフさん（犬飼 善三（中の人）・50）
 
 - 攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）
-- イメージカラー：くすんだクリーム色
-- ワンポイント：少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船
+- イメージカラー：くすんだ茶色
+- ワンポイント：少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船
 - 着ぐるみなので表情は変わらない。表情差分はポーズで出す。実在のマスコットに似ないよう、毎回確かめる。
 
 ```
@@ -335,7 +335,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body illustration of an original visual novel character, standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.
 
-Character: an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere between a dog and a bear. Clearly old and well-worn: cream-colored fur that has gone dull, matted and pilled, a few visible seams and a small mended patch, slightly faded colors, floppy ears, big round black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. Not based on any existing mascot or character.
+Character: an original, slightly shabby homemade-looking mascot costume of a round, chubby tanuki (Japanese raccoon dog). Warm brown fur with a dark brown mask around the eyes, a cream-colored round belly, small round ears, and a big fluffy striped tail. Clearly old and well-worn: the fur has gone dull, matted and pilled, a few visible seams and a small mended patch, slightly faded colors. Big round black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. An original design, not based on or resembling any existing mascot, anime, or video game tanuki character.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```

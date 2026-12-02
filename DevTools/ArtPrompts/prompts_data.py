@@ -227,14 +227,16 @@ CHARACTERS = [
     ),
     dict(
         id="wafuwafu", name="ワフワフさん", full="犬飼 善三（中の人）", age=50, role="攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）",
-        color=("くすんだクリーム色", "#E8D9A8"), point="少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船",
+        color=("くすんだ茶色", "#8A6A4A"), point="少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船",
         pos="its",
         pose="standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.",
-        body=("an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere "
-              "between a dog and a bear. Clearly old and well-worn: cream-colored fur that has gone dull, matted and pilled, a "
-              "few visible seams and a small mended patch, slightly faded colors, floppy ears, big round "
-              "black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little "
-              "unsettling up close. Not based on any existing mascot or character."),
+        body=("an original, slightly shabby homemade-looking mascot costume of a round, chubby tanuki (Japanese raccoon "
+              "dog). Warm brown fur with a dark brown mask around the eyes, a cream-colored round belly, small round ears, "
+              "and a big fluffy striped tail. Clearly old and well-worn: the fur has gone dull, matted and pilled, a few "
+              "visible seams and a small mended patch, slightly faded colors. Big round black eyes with a fixed, "
+              "unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. "
+              "An original design, not based on or resembling any existing mascot, anime, or video game tanuki "
+              "character."),
         expressions=[],
         extras=[("子どもに向けるポーズ（同じ会話で）",
                  "Same costume, same art style. Change only the pose: bouncing happily with both arms raised, handing a "
