@@ -39,13 +39,19 @@ def chibi(pos, keep, hand):
             "Same clean lineart and flat cel shading. Plain white background.")
 
 
-def character_prompt(pose, body, base=False, pos="her"):
+def character_prompt(pose, body, base=False, pos="her", nonhuman=False):
     parts = []
     if not base:
         parts.append(STYLE_REF)
-    extra = {"her": HER_STYLE, "his": HIS_STYLE}.get(pos)
-    parts.append(STYLE + (" " + extra if extra else ""))
-    parts.append("Full-body standing illustration of an original visual novel character, " + pose)
+    if pos == "its":
+        # 人ではないキャラ（着ぐるみ・宇宙人）には、頭身の指定を入れない（人型に寄ってしまうため）
+        style = STYLE.replace(" Slender, youthful adult proportions, about 6 heads tall.", "")
+        parts.append(style + (" This is not a human character; do not give it a human body." if nonhuman else ""))
+        parts.append("Full-body illustration of an original visual novel character, " + pose)
+    else:
+        extra = {"her": HER_STYLE, "his": HIS_STYLE}.get(pos)
+        parts.append(STYLE + (" " + extra if extra else ""))
+        parts.append("Full-body standing illustration of an original visual novel character, " + pose)
     parts.append("Character: " + body)
     parts.append(FOOTER)
     return "\n\n".join(parts)
@@ -290,7 +296,7 @@ CHARACTERS = [
         note="見た目は仮。違ったら言ってもらえれば直す。",
     ),
     dict(
-        id="alien", name="宇宙人", full="（裏ボス）", age=0, role="裏ボス・ジャンケンの発祥者を名乗る",
+        id="alien", name="宇宙人", full="（裏ボス）", age=0, role="裏ボス・ジャンケンの発祥者を名乗る", nonhuman=True,
         color=("青白い光", "#7FD6FF"), point="たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている",
         pos="its",
         pose="floating in the air with its tentacles spread out in a wide circle, facing the viewer.",
