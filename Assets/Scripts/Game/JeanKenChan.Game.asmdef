@@ -2,7 +2,8 @@
     "name": "JeanKenChan.Game",
     "rootNamespace": "JeanKenChan.Game",
     "references": [
-        "JeanKenChan.Core"
+        "JeanKenChan.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

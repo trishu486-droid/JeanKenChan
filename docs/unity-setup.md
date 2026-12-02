@@ -6,7 +6,8 @@ Unity プロジェクトは作成済み（2026-12-02）。このリポジトリ�
 |---|---|
 | Unity のバージョン | **Unity 6.3 LTS（6000.3.29f1）**。`ProjectSettings/ProjectVersion.txt` で固定 |
 | テンプレート | **Universal 2D**（URP の 2D。Unity 6.3 に同梱のテンプレート） |
-| シーン | `Assets/Scenes/SampleScene.unity`（テンプレートのまま。本番のシーンができたら消してよい） |
+| シーン | `Assets/Scenes/Main.unity`（ぶらつき・会話。コードから作る）。`SampleScene.unity` はテンプレートの残りで、消してよい |
+| 画面 | UI Toolkit。構造は `Assets/UI/**/*.uxml`、見た目は `*.uss`、設定は `Assets/UI/PanelSettings.asset`（基準 1920x1080） |
 | URP の設定 | `Assets/Settings/`（テンプレートのまま） |
 
 バージョンを上げるときは相談のうえで行う。
@@ -53,8 +54,24 @@ Edit → Project Settings:
    - `Player Portrait` / `Enemy Portrait` に `Assets/Art/Characters/` の仮画像を入れると絵が出る
      （未設定なら色付きの四角）
    - この画面は本番UIができたら消してよい（ロジックは Core 側にある）
+4. **会話画面を試す**
+   1. `Assets/Scenes/Main.unity` を開いて再生する → プロローグが流れる
+   2. クリック / Space / Enter で次へ。選択肢はクリックか数字キー
+   - Hierarchy の `DialogueDemo` を選ぶと、Inspector で流す会話（`Dialogue Id`）と背景（`Background Id`）を変えられる
+     （例: `dlg_ribbon_talk` と `game_center` で、選択肢のある会話）
+   - 見た目は `Assets/UI/Dialogue/DialogueScreen.uss`。UI Builder（ダブルクリックで開く）でも調整できる
 
-## 5. Git
+## 5. エディタ拡張（メニュー「JeanKenChan」）
+
+| メニュー | すること |
+|---|---|
+| Main シーンを作り直す | Main シーンと UI の設定をコードから作り直す（シーンで手を加えた部分は消える） |
+| 絵の一覧を作り直す | `Assets/Art/ArtLibrary.asset` を作り直す。画像を足すと自動で走るので、ふだんは不要 |
+
+- 絵は `Art/Characters/<キャラID>/<キャラID>_<表情>.png`、`Art/Backgrounds/<行き先ID>.png` の名前で置けば画面に出る。
+  表情の絵が無ければ通常顔（`_normal`）で代わりに出す
+
+## 6. Git
 
 - `.meta` ファイルは必ずコミットする（削除・作り直しをしない）
 - `Library/` `Temp/` `Logs/` `UserSettings/` などは `.gitignore` で除外済み
@@ -65,4 +82,5 @@ Edit → Project Settings:
 - Test Runner に EditMode のテストが出てこない → `Assets/Tests/EditMode/JeanKenChan.Tests.EditMode.asmdef` が
   読み込まれているか、Package Manager に **Test Framework** が入っているかを確認する
 - `JeanKenChan.Core` が `UnityEngine` を参照できないのは意図どおり（テストしやすさのため切り離してある）
+- 日本語が □ になる → 今は Windows のフォント（游ゴシック・メイリオ）を借りている（`Game/UI/JapaneseFont.cs`）。製品版ではフォントを同梱する
 - コマンドでテストを走らせると「プロジェクトが別の Unity で開かれている」と言われる → エディタを閉じてからやる

@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!--
+        会話画面の構造。見た目（位置・大きさ・色）は DialogueScreen.uss で決める。
+        name はスクリプト（DialogueScreen.cs）が探すので変えないこと。class は自由に変えてよい。
+    -->
+    <Style src="DialogueScreen.uss" />
+    <ui:VisualElement name="screen" class="dlg-screen">
+        <ui:VisualElement name="background" class="dlg-background" picking-mode="Ignore" />
+        <ui:VisualElement name="portrait" class="dlg-portrait" picking-mode="Ignore" />
+        <ui:VisualElement name="message-window" class="dlg-window">
+            <ui:VisualElement name="name-plate" class="dlg-name-plate">
+                <ui:Label name="speaker-name" text="名前" class="dlg-name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="face" class="dlg-face" picking-mode="Ignore" />
+            <ui:Label name="message" text="セリフ" class="dlg-message" picking-mode="Ignore" />
+            <ui:Label name="next-indicator" text="▼" class="dlg-next" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="choices" class="dlg-choices" />
+    </ui:VisualElement>
+</ui:UXML>

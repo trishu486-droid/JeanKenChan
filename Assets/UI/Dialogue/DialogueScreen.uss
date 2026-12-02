@@ -1,0 +1,147 @@
+/*
+ * 会話画面の見た目（仮）。基準の画面サイズは 1920x1080（PanelSettings で拡大縮小する）。
+ * 色や大きさはここを書き換えれば変わる。UI Builder で開いて調整してもよい。
+ */
+
+/* ---- 画面全体 ---- */
+
+.dlg-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(18, 22, 32);
+}
+
+.dlg-background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+/* ---- 立ち絵（画面中央、下揃え） ---- */
+
+.dlg-portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 600px;
+    height: 1066px;
+    translate: -50% 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* ---- メッセージウィンドウ（画面下） ---- */
+
+.dlg-window {
+    position: absolute;
+    left: 140px;
+    right: 140px;
+    bottom: 36px;
+    height: 270px;
+    flex-direction: row;
+    padding: 44px 56px 36px 56px;
+    background-color: rgba(12, 18, 30, 0.86);
+    border-width: 3px;
+    border-color: rgb(0, 190, 210);
+    border-radius: 18px;
+}
+
+.dlg-window.is-narration {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.dlg-name-plate {
+    position: absolute;
+    left: 40px;
+    top: -30px;
+    padding: 6px 28px;
+    background-color: rgb(0, 190, 210);
+    border-radius: 10px;
+}
+
+.dlg-name {
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(12, 18, 30);
+    padding: 0;
+    margin: 0;
+}
+
+/* 主人公が話すときの顔アイコン */
+.dlg-face {
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+    margin-right: 40px;
+    border-radius: 85px;
+    border-width: 3px;
+    border-color: rgb(0, 190, 210);
+    background-color: rgb(40, 48, 64);
+    -unity-background-scale-mode: scale-and-crop;
+    background-size: 200% auto;
+    background-position-y: top 8%;
+}
+
+.dlg-message {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 40px;
+    color: rgb(245, 248, 255);
+    white-space: normal;
+    -unity-text-align: upper-left;
+    padding: 0;
+    margin: 0;
+}
+
+.dlg-next {
+    position: absolute;
+    right: 36px;
+    bottom: 20px;
+    font-size: 28px;
+    color: rgb(0, 190, 210);
+}
+
+/* ---- 選択肢（画面中央） ---- */
+
+.dlg-choices {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 330px;
+    justify-content: center;
+    align-items: center;
+}
+
+.dlg-choice {
+    width: 960px;
+    height: 88px;
+    margin: 10px 0;
+    font-size: 36px;
+    color: rgb(245, 248, 255);
+    background-color: rgba(12, 18, 30, 0.9);
+    border-width: 3px;
+    border-color: rgb(0, 190, 210);
+    border-radius: 14px;
+    -unity-text-align: middle-center;
+}
+
+.dlg-choice:hover {
+    background-color: rgb(0, 150, 170);
+}
+
+.dlg-choice:active {
+    background-color: rgb(0, 190, 210);
+    color: rgb(12, 18, 30);
+}
+
+/* ---- 共通 ---- */
+
+.is-hidden {
+    display: none;
+}

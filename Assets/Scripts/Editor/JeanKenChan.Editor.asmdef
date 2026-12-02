@@ -1,0 +1,21 @@
+{
+    "name": "JeanKenChan.Editor",
+    "rootNamespace": "JeanKenChan.EditorTools",
+    "references": [
+        "JeanKenChan.Core",
+        "JeanKenChan.Game",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

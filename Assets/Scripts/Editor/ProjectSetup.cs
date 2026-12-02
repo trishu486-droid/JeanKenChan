@@ -1,0 +1,129 @@
+using System;
+using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Dialogue;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+namespace JeanKenChan.EditorTools
+{
+    /// <summary>
+    /// 画面に必要な設定ファイルとシーンを、コードから作る（エディタでの配置作業を減らすため）。
+    /// メニュー: JeanKenChan → Main シーンを作り直す
+    /// </summary>
+    public static class ProjectSetup
+    {
+        public const string MainScenePath = "Assets/Scenes/Main.unity";
+        public const string PanelSettingsPath = "Assets/UI/PanelSettings.asset";
+        public const string ThemePath = "Assets/UI/Theme/RuntimeTheme.tss";
+        public const string DialogueUxmlPath = "Assets/UI/Dialogue/DialogueScreen.uxml";
+
+        [MenuItem("JeanKenChan/Main シーンを作り直す")]
+        public static void RebuildMainSceneFromMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return;
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(MainScenePath) != null &&
+                !EditorUtility.DisplayDialog("Main シーンを作り直す",
+                    "Main シーンを作り直します。シーン上で手を加えた部分は消えます。", "作り直す", "やめる"))
+            {
+                return;
+            }
+
+            Setup(true);
+        }
+
+        /// <summary>コマンドラインから: Unity.exe -batchmode -executeMethod JeanKenChan.EditorTools.ProjectSetup.SetupFromCommandLine</summary>
+        public static void SetupFromCommandLine()
+        {
+            var force = Array.IndexOf(Environment.GetCommandLineArgs(), "-force") >= 0;
+            Setup(force);
+        }
+
+        public static void Setup(bool rebuildScene)
+        {
+            ArtLibraryBuilder.Rebuild();
+            EnsurePanelSettings();
+            AssetDatabase.SaveAssets();
+
+            if (rebuildScene || AssetDatabase.LoadAssetAtPath<SceneAsset>(MainScenePath) == null)
+            {
+                BuildMainScene();
+            }
+
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
+            AssetDatabase.SaveAssets();
+        }
+
+        private static PanelSettings EnsurePanelSettings()
+        {
+            var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            if (settings != null)
+            {
+                return settings;
+            }
+
+            settings = ScriptableObject.CreateInstance<PanelSettings>();
+            settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
+            settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            settings.referenceResolution = new Vector2Int(1920, 1080);
+            settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            settings.match = 0.5f;
+            AssetDatabase.CreateAsset(settings, PanelSettingsPath);
+            return settings;
+        }
+
+        private static void BuildMainScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            // 新しいシーンを作ると使われていないアセットがメモリから降ろされるので、参照はこのあとで読み込む
+            var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtLibraryBuilder.LibraryPath);
+            var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUxmlPath);
+            if (art == null || panelSettings == null || uxml == null)
+            {
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / PanelSettings / UXML）。");
+            }
+
+            var cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            cameraObject.transform.position = new Vector3(0, 0, -10);
+
+            var eventSystem = new GameObject("EventSystem");
+            eventSystem.AddComponent<EventSystem>();
+            eventSystem.AddComponent<InputSystemUIInputModule>();
+
+            var uiObject = new GameObject("DialogueScreen");
+            var document = uiObject.AddComponent<UIDocument>();
+            document.panelSettings = panelSettings;
+            document.visualTreeAsset = uxml;
+            var screen = uiObject.AddComponent<DialogueScreen>();
+            SetReference(screen, "_art", art);
+
+            var demo = new GameObject("DialogueDemo").AddComponent<DialogueDemo>();
+            SetReference(demo, "_screen", screen);
+
+            EditorSceneManager.SaveScene(scene, MainScenePath);
+            Debug.Log("Main シーンを作りました: " + MainScenePath);
+        }
+
+        private static void SetReference(UnityEngine.Object target, string field, UnityEngine.Object value)
+        {
+            var serialized = new SerializedObject(target);
+            serialized.FindProperty(field).objectReferenceValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}
