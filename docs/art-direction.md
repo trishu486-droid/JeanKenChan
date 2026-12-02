@@ -24,12 +24,12 @@
 | フライ | 赤 | 運送会社の作業着の上着を腰に巻いている（連勤の名残り） |
 | 井上 | 紺 | 大きめの黒縁の伊達メガネ（変装）。山場の解決で外す |
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
-| 主人公 | 白とネイビー | 目が完全に隠れるほど長い前髪（目は絶対に見せない） |
+| 主人公 | ネイビーと黒 | 目が完全に隠れるほど長い前髪（目は絶対に見せない） |
 | しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
 | ワフワフさん | くすんだクリーム色 | 少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船 |
 | ヤンキー | 赤紫 | きっちり固めたリーゼント |
 | RSPチャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
-| 宇宙人 | 青白い光 | 3本の腕。それぞれの手がグー・チョキ・パーの形のまま固まっている |
+| 宇宙人 | 青白い光 | たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている |
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 
 ### 気をつけること
@@ -294,18 +294,18 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 #### 主人公（（名前はプレイヤーが決める）・20）
 
 - 主人公・振られたばかりの大学生
-- イメージカラー：白とネイビー
+- イメージカラー：ネイビーと黒
 - ワンポイント：目が完全に隠れるほど長い前髪（目は絶対に見せない）
-- ギャルゲーの主人公らしく、目は前髪で隠す。目が見えてしまったら「Make the bangs longer so his eyes are completely hidden.」と送る。ちびキャラがグーなのは「最初は絶対グー」のクセから。
+- ギャルゲーの主人公らしく、目は前髪で隠す。基本はクールでかっこいい。照れ顔はヒロインの前だけの差分。目が見えたら「Make the bangs longer so his eyes are completely hidden.」と送る。ちびキャラがグーなのは「最初は絶対グー」のクセから。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
 
-Full-body standing illustration of an original visual novel character, facing the viewer, slightly hunched and scratching the back of his head with one hand, with an awkward, embarrassed smile.
+Full-body standing illustration of an original visual novel character, standing in a relaxed, cool stance with his weight on one leg, one hand in his pants pocket and the other hanging loosely, his body turned slightly to the side, his face toward the viewer.
 
-Character: an ordinary, likable 20-year-old university student, the protagonist of a Japanese dating sim. Messy dark brown hair with long, heavy bangs that completely cover his eyes, so his eyes are never visible; only his nose, mouth, and a slightly awkward smile can be seen. A slim, average build. A simple but neat summer outfit: a white short-sleeve open-collar shirt over a navy T-shirt, beige chino pants, white sneakers, and a cheap black wristwatch.
+Character: a handsome, cool 20-year-old university student, the protagonist of a Japanese dating sim. Quiet and composed; he rarely shows his feelings. Sleek, slightly messy jet-black hair with long, heavy bangs that completely cover his eyes, so his eyes are never visible; a clean, sharp jawline and a calm, neutral mouth with the faintest hint of a smile. Tall and slim. Simple but stylish summer fashion: an open dark navy short-sleeve shirt over a plain white T-shirt, a thin silver chain necklace, black slim-fit pants, and clean white low-top sneakers. A black wristwatch.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -318,14 +318,15 @@ Same character, same outfit and art style, seen from behind at a slight angle, s
 
 表情差分:
 
-- 苦笑い：`an awkward, wry smile; his eyes stay hidden by his bangs`
-- 驚き：`surprised, mouth open; his eyes stay hidden by his bangs`
+- ふっと笑う：`a small, cool half-smile; his eyes stay hidden by his bangs`
+- 驚き：`slightly surprised, lips parted; his eyes stay hidden by his bangs`
 - 本気（決勝）：`jaw set and lips pressed together in determination; his eyes stay hidden by his bangs`
+- 照れ（ヒロインの前だけ）：`a faint blush, looking away; his eyes stay hidden by his bangs`
 
 バトル用ちびキャラ（グー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same messy dark brown hair with bangs covering his eyes and the same white shirt over a navy T-shirt. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same jet-black hair with bangs covering his eyes and the same navy shirt over a white T-shirt. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### しゃる（朝倉 灯（ともる）・20）
@@ -458,29 +459,29 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 
 - 裏ボス・ジャンケンの発祥者を名乗る
 - イメージカラー：青白い光
-- ワンポイント：3本の腕。それぞれの手がグー・チョキ・パーの形のまま固まっている
-- 見た目は仮。違ったら言ってもらえれば直す。
+- ワンポイント：たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている
+- 人型だと気持ち悪く見えるので、タコ・クラゲのような姿にしている。人の体が出たら「No human body.」と送る。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, floating slightly above the ground, its three arms spread wide, facing the viewer.
+Full-body standing illustration of an original visual novel character, floating in the air with its tentacles spread out in a wide circle, facing the viewer.
 
-Character: an original alien with a smooth, pale blue-white body that glows faintly. A large, smooth head with three black oval eyes and no mouth. It has three long arms: one hand is permanently clenched as rock, one is frozen in a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its waist. Eerie but a little comical. Not based on any existing alien character.
+Character: an original, non-humanoid alien shaped like a floating octopus or jellyfish. A big, round, smooth dome head that glows a soft blue-white from inside, with three large black glossy eyes in a row and no mouth. Below the head, many long, wavy, semi-transparent tentacles that fade to violet at the tips. Three of the tentacles end in small, smooth hands: one is clenched as rock, one makes a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its head like a halo. Strange and a little eerie, but also a bit cute and comical, not gross. No human body, no human limbs. Not based on any existing alien character.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
 
 表情差分:
 
-- 負けて崩れる：`its glow flickering and fading, arms drooping`
+- 負けて崩れる：`its glow flickering and fading, tentacles drooping limply`
 
 バトル用ちびキャラ（パー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same three arms and the glowing blue-white body. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same round glowing dome head with three eyes and the wavy tentacles with rock, scissors and paper hands. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### あき（秋山 誠・20）
@@ -515,7 +516,7 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 #### 主人公の部屋（昼）
 
 ```
-Anime film background art with realistic lighting and rich detail. The hero's small bedroom in an ordinary Japanese house on a bright summer afternoon. A desk by the open window with a notebook, a smartphone and a battered training glove; a bed against the wall; a wall calendar and a few sticky notes. Through the window: blue sky, tall summer clouds, rooftops and power lines. A curtain moving in the breeze, an electric fan on the floor. No people. Posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.
+Anime film background art with realistic lighting and rich detail. The small bedroom of a 20-year-old male university student in an ordinary Japanese house on a bright summer afternoon. A desk by the open window with a laptop, a smartphone, an open notebook, university textbooks, and a battered training glove; a bed against the wall; a simple black backpack and a pair of headphones; a game controller on the floor cushion; a wall calendar and a few sticky notes. Through the window: blue sky, tall summer clouds, rooftops and power lines. A curtain moving in the breeze, an electric fan on the floor. It must look like a young adult's room: no school satchel, no randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。
@@ -729,7 +730,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen at the start of the day, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a bright summer morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the one thing to do today.
+Daily-life menu screen at the start of the day, viewed from inside the small bedroom of a 20-year-old male university student in a Japanese house: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, on a bright summer morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the one thing to do today.
 ```
 
 1日1行動なので、日常画面は朝に「今日は何をするか」を決める場面。外ではなく自分の部屋にしている。
@@ -743,7 +744,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-End-of-day screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a summer night: lights off except a warm desk lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style panel titled "今日のふりかえり" lists: "デンキ街・ゲーセン", "パー 経験値+8 速さ+6", and a small cyan heart "りぼん +6". The tear-off calendar page still shows "8/14" with "日". A button "寝る（次の日へ）" with a cartoon hand cursor. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "明日は月曜。ジムでも行っとけ". Calm, quiet mood.
+End-of-day screen, viewed from inside the small bedroom of a 20-year-old male university student in a Japanese house: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, on a summer night: lights off except a warm desk lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style panel titled "今日のふりかえり" lists: "デンキ街・ゲーセン", "パー 経験値+8 速さ+6", and a small cyan heart "りぼん +6". The tear-off calendar page still shows "8/14" with "日". A button "寝る（次の日へ）" with a cartoon hand cursor. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "明日は月曜。ジムでも行っとけ". Calm, quiet mood.
 ```
 
 行動のあとの画面。夏祭りや宇宙人のような夜のイベントは、この前に起きる。
@@ -757,7 +758,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen at the start of the day, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, near the end of summer: pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows "9/26" with "月", and "あと3日" in red. The menu signs are the same as usual. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "もうすぐ決勝だな".
+Daily-life menu screen at the start of the day, viewed from inside the small bedroom of a 20-year-old male university student in a Japanese house: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, near the end of summer: pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows "9/26" with "月", and "あと3日" in red. The menu signs are the same as usual. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "もうすぐ決勝だな".
 ```
 
 夏が終わっていく寂しさを、光の色だけで出せるかを見る。
@@ -973,7 +974,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the second attached image, floating, its three hands in rock, scissors and paper shapes. Huge HP bar for the boss with a warning label "???". The usual hand buttons at the bottom.
+Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the second attached image, an octopus-like alien floating with its tentacles spread, three of them ending in rock, scissors and paper hands. Huge HP bar for the boss with a warning label "???". The usual hand buttons at the bottom.
 ```
 
 #### メニュー画面
@@ -1137,7 +1138,7 @@ Settings screen: sliders for text speed, auto speed, music volume and sound effe
 ##### プロローグ（振られる）
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A young woman seen from behind walking away under a summer evening sky at a small train station, while the hero, seen from behind, stands frozen on the platform. Cicadas, long shadows, bittersweet and a little comical.
 ```
@@ -1149,7 +1150,7 @@ A young woman seen from behind walking away under a summer evening sky at a smal
 貼るもの：あきの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Inside a small ramen shop at night. The hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt sits at the counter grinning and pushing a bowl of ramen toward the viewer, as if saying "so, let's enter the tournament". Warm steam and yellow light.
 ```
@@ -1159,7 +1160,7 @@ Inside a small ramen shop at night. The hero's best friend, a friendly young man
 貼るもの：るんの立ち絵 ＋ るいの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's lightsticks stopped in the air, pastel blue and pink stage lights.
 ```
@@ -1169,7 +1170,7 @@ A small underground live stage. A sudden gust from a stage fan blows the twin-ta
 貼るもの：ワフワフさんの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A hot summer afternoon on the main street of an Akihabara-like electric town. The shabby mascot from the attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand reaches out and is ignored. Heat haze, bright sunlight.
 ```
@@ -1179,7 +1180,7 @@ A hot summer afternoon on the main street of an Akihabara-like electric town. Th
 貼るもの：ワフワフさんの「洗脳」
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Late at night on the rooftop of a small building in an electric town, the mascot from the attached image stands perfectly still, looking up at a strange blue light in the sky, its eyes glowing faintly blue. Neon below, eerie silence.
 ```
@@ -1189,7 +1190,7 @@ Late at night on the rooftop of a small building in an electric town, the mascot
 貼るもの：ワフワフさんの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A small TV screen in a ramen shop showing a news report: a mascot costume being pushed into a police car at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred around it.
 ```
@@ -1199,7 +1200,7 @@ A small TV screen in a ramen shop showing a news report: a mascot costume being 
 貼るもの：ワフワフさんの「中の人」
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A plain police visiting room. Behind a glass partition sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
 ```
@@ -1207,7 +1208,7 @@ A plain police visiting room. Behind a glass partition sits the tired man from t
 ##### 峠のアンテナ
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its base shows the number "59".
 ```
@@ -1217,9 +1218,9 @@ Night at the far end of a mountain pass. The hero, seen from behind with a flash
 貼るもの：宇宙人の立ち絵 ＋ あきの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-The night before the grand final. The sky over a small Japanese town glows an impossible blue, and the alien from the attached image descends slowly, its three hands in rock, scissors and paper shapes. The hero and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt look up from the street, stunned.
+The night before the grand final. The sky over a small Japanese town glows an impossible blue, and the octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them ending in rock, scissors and paper hands. The hero and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt look up from the street, stunned.
 ```
 
 ##### 決勝に井上が上がってくる
@@ -1227,7 +1228,7 @@ The night before the grand final. The sky over a small Japanese town glows an im
 貼るもの：井上の「メガネを外す」
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A huge tournament stage under spotlights. The young woman from the attached image walks up the steps onto the stage, taking off her black-rimmed glasses with one hand, eyes fixed on the viewer. The crowd is a blur of light behind her.
 ```
@@ -1237,7 +1238,7 @@ A huge tournament stage under spotlights. The young woman from the attached imag
 貼るもの：井上の「メガネを外す」
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Behind the tournament arena after the award ceremony, late summer evening. The young woman from the attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy smile. Soft orange light.
 ```
@@ -1247,7 +1248,7 @@ Behind the tournament arena after the award ceremony, late summer evening. The y
 貼るもの：ワフワフさんの立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 The last day of summer vacation, late afternoon on the main street of an electric town. The mascot from the attached image, its fur a little neater and wearing a brand-new red bow tie, holds out a single red balloon toward the viewer, while children gather around it laughing.
 ```
@@ -1271,7 +1272,7 @@ New technique acquired: a glowing card rises into the center with a paper hand i
 貼るもの：その子の立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 The moment two characters become a couple: the character from the attached image, blushing, under soft summer evening light, with an elegant banner "恋人になった" and a gentle glow.
 ```
@@ -1281,7 +1282,7 @@ The moment two characters become a couple: the character from the attached image
 貼るもの：その子の立ち絵
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Ending illustration: a late-summer evening, the hero and the character from the attached image walking side by side seen from behind on a riverside path at sunset. Small text at the bottom: "9/29 — 夏の終わり".
 ```
@@ -1321,7 +1322,7 @@ Vertical poster, 2:3: the characters from the attached images stacked in a dynam
 ##### 文字なしの横長背景
 
 ```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide his eyes, in a white open-collar shirt over a navy T-shirt; never show his eyes. Cinematic composition. 16:9.
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Wide panoramic background with no text and no characters: a small Japanese town on a summer evening, telephone poles and power lines, a station plaza with a small stage, and the neon glow of a busy electric town in the distance.
 ```

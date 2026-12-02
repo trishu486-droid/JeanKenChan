@@ -195,23 +195,26 @@ CHARACTERS = [
     ),
     dict(
         id="hero", name="主人公", full="（名前はプレイヤーが決める）", age=20, role="主人公・振られたばかりの大学生",
-        color=("白とネイビー", "#2E3A59"), point="目が完全に隠れるほど長い前髪（目は絶対に見せない）",
+        color=("ネイビーと黒", "#2E3A59"), point="目が完全に隠れるほど長い前髪（目は絶対に見せない）",
         pos="his",
-        pose=("facing the viewer, slightly hunched and scratching the back of his head with one hand, with an awkward, "
-              "embarrassed smile."),
-        body=("an ordinary, likable 20-year-old university student, the protagonist of a Japanese dating sim. Messy "
-              "dark brown hair with long, heavy bangs that completely cover his eyes, so his eyes are never visible; "
-              "only his nose, mouth, and a slightly awkward smile can be seen. A slim, average build. A simple but neat "
-              "summer outfit: a white short-sleeve open-collar shirt over a navy T-shirt, beige chino pants, white "
-              "sneakers, and a cheap black wristwatch."),
-        expressions=[("苦笑い", "an awkward, wry smile; his eyes stay hidden by his bangs"),
-                     ("驚き", "surprised, mouth open; his eyes stay hidden by his bangs"),
-                     ("本気（決勝）", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs")],
+        pose=("standing in a relaxed, cool stance with his weight on one leg, one hand in his pants pocket and the "
+              "other hanging loosely, his body turned slightly to the side, his face toward the viewer."),
+        body=("a handsome, cool 20-year-old university student, the protagonist of a Japanese dating sim. Quiet and "
+              "composed; he rarely shows his feelings. Sleek, slightly messy jet-black hair with long, heavy bangs "
+              "that completely cover his eyes, so his eyes are never visible; a clean, sharp jawline and a calm, "
+              "neutral mouth with the faintest hint of a smile. Tall and slim. Simple but stylish summer fashion: an "
+              "open dark navy short-sleeve shirt over a plain white T-shirt, a thin silver chain necklace, black "
+              "slim-fit pants, and clean white low-top sneakers. A black wristwatch."),
+        expressions=[("ふっと笑う", "a small, cool half-smile; his eyes stay hidden by his bangs"),
+                     ("驚き", "slightly surprised, lips parted; his eyes stay hidden by his bangs"),
+                     ("本気（決勝）", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs"),
+                     ("照れ（ヒロインの前だけ）", "a faint blush, looking away; his eyes stay hidden by his bangs")],
         extras=[("後ろ姿（バトル・イベントCG用）",
                  "Same character, same outfit and art style, seen from behind at a slight angle, standing with his right "
                  "fist clenched at his side, facing an unseen opponent.")],
-        chibi=("the same messy dark brown hair with bangs covering his eyes and the same white shirt over a navy T-shirt", "gu"),
-        note="ギャルゲーの主人公らしく、目は前髪で隠す。目が見えてしまったら「Make the bangs longer so his eyes are completely hidden.」と送る。ちびキャラがグーなのは「最初は絶対グー」のクセから。",
+        chibi=("the same jet-black hair with bangs covering his eyes and the same navy shirt over a white T-shirt", "gu"),
+        note=("ギャルゲーの主人公らしく、目は前髪で隠す。基本はクールでかっこいい。照れ顔はヒロインの前だけの差分。"
+              "目が見えたら「Make the bangs longer so his eyes are completely hidden.」と送る。ちびキャラがグーなのは「最初は絶対グー」のクセから。"),
     ),
     dict(
         id="shal", name="しゃる", full="朝倉 灯（ともる）", age=20, role="攻略対象外・主人公の挑戦を撮る配信者",
@@ -286,17 +289,20 @@ CHARACTERS = [
     ),
     dict(
         id="alien", name="宇宙人", full="（裏ボス）", age=0, role="裏ボス・ジャンケンの発祥者を名乗る",
-        color=("青白い光", "#7FD6FF"), point="3本の腕。それぞれの手がグー・チョキ・パーの形のまま固まっている",
+        color=("青白い光", "#7FD6FF"), point="たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている",
         pos="its",
-        pose="floating slightly above the ground, its three arms spread wide, facing the viewer.",
-        body=("an original alien with a smooth, pale blue-white body that glows faintly. A large, smooth head with three "
-              "black oval eyes and no mouth. It has three long arms: one hand is permanently clenched as rock, one is "
-              "frozen in a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its waist. "
-              "Eerie but a little comical. Not based on any existing alien character."),
-        expressions=[("負けて崩れる", "its glow flickering and fading, arms drooping")],
+        pose="floating in the air with its tentacles spread out in a wide circle, facing the viewer.",
+        body=("an original, non-humanoid alien shaped like a floating octopus or jellyfish. A big, round, smooth dome "
+              "head that glows a soft blue-white from inside, with three large black glossy eyes in a row and no "
+              "mouth. Below the head, many long, wavy, semi-transparent tentacles that fade to violet at the tips. "
+              "Three of the tentacles end in small, smooth hands: one is clenched as rock, one makes a scissors V sign, "
+              "and one is an open paper palm. A thin metallic ring floats around its head like a halo. Strange and a "
+              "little eerie, but also a bit cute and comical, not gross. No human body, no human limbs. Not based on "
+              "any existing alien character."),
+        expressions=[("負けて崩れる", "its glow flickering and fading, tentacles drooping limply")],
         extras=[],
-        chibi=("the same three arms and the glowing blue-white body", "pa"),
-        note="見た目は仮。違ったら言ってもらえれば直す。",
+        chibi=("the same round glowing dome head with three eyes and the wavy tentacles with rock, scissors and paper hands", "pa"),
+        note="人型だと気持ち悪く見えるので、タコ・クラゲのような姿にしている。人の体が出たら「No human body.」と送る。",
     ),
     dict(
         id="aki", name="あき", full="秋山 誠", age=20, role="攻略対象外・主人公の幼なじみで相棒（解説役）",
@@ -320,11 +326,13 @@ CHARACTERS = [
 
 BACKGROUNDS = [
     ("主人公の部屋（昼）", "room",
-     "The hero's small bedroom in an ordinary Japanese house on a bright summer afternoon. A desk by the open window with a "
-     "notebook, a smartphone and a battered training glove; a bed against the wall; a wall calendar and a few sticky notes. "
-     "Through the window: blue sky, tall summer clouds, rooftops and power lines. A curtain moving in the breeze, an "
-     "electric fan on the floor. No people. Posters and books have no readable text, no logos. Eye-level camera. "
-     "16:9 landscape.",
+     "The small bedroom of a 20-year-old male university student in an ordinary Japanese house on a bright summer "
+     "afternoon. A desk by the open window with a laptop, a smartphone, an open notebook, university textbooks, and a "
+     "battered training glove; a bed against the wall; a simple black backpack and a pair of headphones; a game "
+     "controller on the floor cushion; a wall calendar and a few sticky notes. Through the window: blue sky, tall "
+     "summer clouds, rooftops and power lines. A curtain moving in the breeze, an electric fan on the floor. It must "
+     "look like a young adult's room: no school satchel, no randoseru, no children's items. No people. Posters show "
+     "only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.",
      "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, "
      "the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。"),
     ("デンキ街（昼）", "denkigai",
@@ -505,8 +513,8 @@ UI_STYLE_REF = (
     "style. Draw the new screen described below."
 )
 
-HERO = ("the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide "
-        "his eyes, in a white open-collar shirt over a navy T-shirt")
+HERO = ("the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely "
+        "hide his eyes, in an open dark navy shirt over a white T-shirt and black pants")
 
 CG_STYLE = (
     "Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background "
@@ -519,7 +527,10 @@ FRIEND = ("the hero's best friend, a friendly young man with messy light brown h
           "open khaki shirt")
 
 
-ROOM = "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people"
+ROOM = ("the small bedroom of a 20-year-old male university student in a Japanese house: a desk by the window with a "
+        "laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a "
+        "calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. "
+        "No people")
 
 
 def screen(key, title, body, note=None, attach=None, kind="ui", ref=True):
@@ -699,7 +710,8 @@ SCREEN_GROUPS = [
         screen("battle_alien", "裏ボス戦（宇宙人）",
                "Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an "
                "impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the "
-               "second attached image, floating, its three hands in rock, scissors and paper shapes. Huge HP bar for the "
+               "second attached image, an octopus-like alien floating with its tentacles spread, three of them ending in "
+               "rock, scissors and paper hands. Huge HP bar for the "
                "boss with a warning label \"???\". The usual hand buttons at the bottom.",
                attach="バトル画面で気に入った1枚 ＋ 宇宙人のちびキャラ"),
     ]),
@@ -812,7 +824,8 @@ SCREEN_GROUPS = [
                kind="cg"),
         screen("cg_alien", "宇宙人襲来（59日目の夜）",
                "The night before the grand final. The sky over a small Japanese town glows an impossible blue, and the "
-               "alien from the attached image descends slowly, its three hands in rock, scissors and paper shapes. The "
+               "octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them "
+               "ending in rock, scissors and paper hands. The "
                "hero and " + FRIEND + " look up from the street, stunned.",
                kind="cg", attach="宇宙人の立ち絵 ＋ あきの立ち絵"),
         screen("cg_inoue_finals", "決勝に井上が上がってくる",
