@@ -132,6 +132,7 @@ namespace JeanKenChan.Prototype
             }
 
             var won = true;
+            var record = new BattleRecord();
             for (var i = 0; i < rounds.Count; i++)
             {
                 if (rounds.Count > 1)
@@ -147,7 +148,7 @@ namespace JeanKenChan.Prototype
                     Console.WriteLine(BattleRunner.DescribeStats(player));
                 }
 
-                if (BattleRunner.Play(database, player, rounds[i], random) != BattleStatus.PlayerWin)
+                if (BattleRunner.Play(database, player, rounds[i], random, record) != BattleStatus.PlayerWin)
                 {
                     won = false;
                     if (rounds.Count > 1)
@@ -164,47 +165,70 @@ namespace JeanKenChan.Prototype
                 Console.WriteLine("*** 優勝！ ***");
             }
 
-            var finish = session.FinishBattle(result, won);
+            var finish = session.FinishBattle(result, won, record.TopHand);
             PrintRewards(finish);
         }
 
         private static void PrintRewards(BattleFinish finish)
         {
-            var training = finish.Outcome.TrainingResults;
-            if (training.Count > 0)
-            {
-                var first = training[0];
-                var parts = new List<string> { "経験値 +" + first.ExpGained + "（全部の手）" };
-                if (first.HasteGained != 0)
-                {
-                    parts.Add("ヘイスト +" + first.HasteGained);
-                }
-
-                var cost = 0;
-                foreach (var t in training)
-                {
-                    cost += t.CostGained;
-                }
-
-                if (cost != 0)
-                {
-                    parts.Add("コスト上限 +" + cost);
-                }
-
-                Console.WriteLine("  ＊ " + string.Join("、", parts));
-                foreach (var t in training)
-                {
-                    if (t.LeveledUp)
-                    {
-                        Console.WriteLine("  ＊ " + Ui.HandLabel(t.Hand.Value) + " がレベル " + t.NewLevel +
-                                          " になった！（最大HP +" + t.MaxHpGained + "）");
-                    }
-                }
-            }
+            PrintTrainingResults(finish.Outcome.TrainingResults);
 
             foreach (var weapon in finish.UnlockedWeapons)
             {
                 Console.WriteLine("  ＊ ウェポン「" + weapon.Name + "」を手に入れた！");
+            }
+        }
+
+        /// <summary>ごほうびで伸びたものを、手ごとにまとめて表示する。</summary>
+        private static void PrintTrainingResults(IReadOnlyList<TrainingResult> results)
+        {
+            var byHand = new Dictionary<Hand, List<string>>();
+            var cost = 0;
+            var levelUps = new List<TrainingResult>();
+            foreach (var t in results)
+            {
+                cost += t.CostGained;
+                if (!t.Hand.HasValue)
+                {
+                    continue;
+                }
+
+                if (!byHand.TryGetValue(t.Hand.Value, out var parts))
+                {
+                    parts = new List<string>();
+                    byHand[t.Hand.Value] = parts;
+                }
+
+                if (t.ExpGained != 0) parts.Add("経験値+" + t.ExpGained);
+                if (t.AttackGained != 0) parts.Add("攻撃+" + t.AttackGained);
+                if (t.CriticalGained != 0) parts.Add("会心+" + t.CriticalGained);
+                if (t.HasteGained != 0) parts.Add("速さ+" + t.HasteGained);
+                if (t.LeveledUp) levelUps.Add(t);
+            }
+
+            var lines = new List<string>();
+            foreach (var hand in JankenRule.AllHands())
+            {
+                if (byHand.TryGetValue(hand, out var parts) && parts.Count > 0)
+                {
+                    lines.Add(Ui.HandLabel(hand) + " " + string.Join(" ", parts));
+                }
+            }
+
+            if (cost != 0)
+            {
+                lines.Add("コスト上限+" + cost);
+            }
+
+            if (lines.Count > 0)
+            {
+                Console.WriteLine("  ＊ " + string.Join(" ／ ", lines));
+            }
+
+            foreach (var t in levelUps)
+            {
+                Console.WriteLine("  ＊ " + Ui.HandLabel(t.Hand.Value) + " がレベル " + t.NewLevel +
+                                  " になった！（最大HP +" + t.MaxHpGained + "）");
             }
         }
 
@@ -277,6 +301,7 @@ namespace JeanKenChan.Prototype
                 Console.WriteLine("  ＊ " + database.SpeakerName(outcome.UnlockedAffectionHeroine) + " の好感度メーターが解放された！");
             }
 
+            PrintTrainingResults(outcome.TrainingResults);
             foreach (var weapon in result.UnlockedWeapons)
             {
                 Console.WriteLine("  ＊ ウェポン「" + weapon.Name + "」を手に入れた！");

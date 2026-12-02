@@ -12,7 +12,8 @@ namespace JeanKenChan.Prototype
     public static class BattleRunner
     {
         /// <summary>1戦を遊ぶ。決着したときの状態を返す。</summary>
-        public static BattleStatus Play(GameDatabase database, Fighter player, string enemyId, IRandomSource random)
+        public static BattleStatus Play(
+            GameDatabase database, Fighter player, string enemyId, IRandomSource random, BattleRecord record = null)
         {
             var engine = new BattleEngine(random);
             var enemy = database.BuildEnemyFighter(enemyId);
@@ -42,6 +43,7 @@ namespace JeanKenChan.Prototype
 
                 var action = choices[Ui.ReadChoice(choices.Count) - 1];
                 var result = engine.ResolveTurn(state, action, enemyStrategy.Choose(engine, state, enemy, player));
+                record?.Add(result);
                 Console.WriteLine();
                 foreach (var line in result.Log)
                 {
@@ -149,7 +151,7 @@ namespace JeanKenChan.Prototype
         }
 
         /// <summary>進行状況から、今のステータスとデッキで戦う主人公を作る。</summary>
-        public static Fighter FromProgress(GameDatabase database, GameProgress progress, string name)
+        public static Fighter FromProgress(GameDatabase database, GameProgress progress, string name, bool quiet = false)
         {
             var owned = new List<WeaponDef>();
             foreach (var id in progress.OwnedWeaponIds)
@@ -159,7 +161,7 @@ namespace JeanKenChan.Prototype
 
             var deck = DeckBuilder.BuildWithinCost(owned, progress.Stats.CostCapacity);
             var validation = deck.Validate(progress.Stats.CostCapacity);
-            if (!validation.IsValid)
+            if (!validation.IsValid && !quiet)
             {
                 Console.WriteLine("（デッキに不備: " + string.Join(" / ", validation.Errors) + "）");
             }

@@ -21,6 +21,8 @@ namespace JeanKenChan.Prototype
             var enemyId = "en_yankee";
             var trainActions = 0;
             var playerHp = 0;
+            var playstyle = "all";
+            var summers = 20;
 
             for (var i = 0; i < args.Length; i++)
             {
@@ -41,6 +43,13 @@ namespace JeanKenChan.Prototype
                         break;
                     case "--train":
                         trainActions = i + 1 < args.Length ? int.Parse(args[++i]) : 0;
+                        break;
+                    case "--playstyle":
+                        mode = "playstyle";
+                        playstyle = i + 1 < args.Length ? args[++i] : "all";
+                        break;
+                    case "--summers":
+                        summers = i + 1 < args.Length ? int.Parse(args[++i]) : summers;
                         break;
                     case "--hp":
                         playerHp = i + 1 < args.Length ? int.Parse(args[++i]) : 0;
@@ -74,6 +83,8 @@ namespace JeanKenChan.Prototype
                 {
                     case "sim":
                         return BattleRunner.Simulate(database, enemyId, simulations, seed, trainActions, playerHp);
+                    case "playstyle":
+                        return PlaystyleRunner.Run(database, playstyle, summers, seed);
                     case "battle":
                         var player = BattleRunner.CreatePlayer(database, trainActions, playerHp);
                         Console.WriteLine(BattleRunner.DescribeStats(player));
@@ -101,6 +112,8 @@ namespace JeanKenChan.Prototype
             Console.WriteLine("  --enemy <ID>   相手を変える（既定: en_yankee）");
             Console.WriteLine("  --hp <数>      主人公の最大HPを変えて試す（バランス検証用）");
             Console.WriteLine("  --seed <数>    乱数の種を固定する");
+            Console.WriteLine("  --playstyle <all|janken|event|training|hybrid>  遊び方ごとに夏休みを自動で回して比べる");
+            Console.WriteLine("  --summers <回数>  --playstyle で回す夏休みの数（既定20）");
         }
     }
 }
