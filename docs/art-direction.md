@@ -26,6 +26,9 @@
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
 | ワフワフさん | くすんだクリーム色 | 少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船 |
+| ヤンキー | 赤紫 | きっちり固めたリーゼント |
+| RSPチャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
+| 宇宙人 | 青白い光 | 3本の腕。それぞれの手がグー・チョキ・パーの形のまま固まっている |
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 
 ### 気をつけること
@@ -343,6 +346,93 @@ The man who wears the costume, without it: a short, gentle-looking man in his 50
 ```
 
 
+#### ヤンキー（（名前なし）・19）
+
+- 対戦相手・チュートリアルの相手
+- イメージカラー：赤紫
+- ワンポイント：きっちり固めたリーゼント
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, standing with a swagger, leaning forward and glaring at the viewer, one fist raised.
+
+Character: a 19-year-old delinquent from a small Japanese town, more comical than scary. A tall, glossy pompadour hairstyle, thin eyebrows, a toothpick in his mouth. A long, embroidered dark purple school-style jacket worn open over a white undershirt, baggy pants, and sandals.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- 負けて悔しい：`frustrated, gritting his teeth, eyes watering a little`
+
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pompadour, the toothpick, and the open purple jacket. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### RSPチャンピオン（（名前は未定）・28）
+
+- 対戦相手・決勝の王者（10年前に井上を倒した相手）
+- イメージカラー：黒と金
+- ワンポイント：黒地に金のラインのジャージ。手首に古いテーピング
+- 見た目は仮。違ったら言ってもらえれば直す。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, standing still with arms crossed, looking down at the viewer with calm, cold confidence.
+
+Character: a 28-year-old reigning rock-paper-scissors champion with an intimidating, quiet presence. Slicked-back dark hair with a few loose strands, sharp narrow eyes, a thin scar on his chin. A black track jacket with gold lines, zipped halfway, black pants, and old athletic tape wrapped around his right wrist.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- わずかに笑う：`a thin, almost invisible smile`
+- 驚き（負けそうになる）：`surprised, eyes slightly widened`
+
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same slicked-back hair and the black-and-gold track jacket. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### 宇宙人（（裏ボス））
+
+- 裏ボス・ジャンケンの発祥者を名乗る
+- イメージカラー：青白い光
+- ワンポイント：3本の腕。それぞれの手がグー・チョキ・パーの形のまま固まっている
+- 見た目は仮。違ったら言ってもらえれば直す。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, floating slightly above the ground, its three arms spread wide, facing the viewer.
+
+Character: an original alien with a smooth, pale blue-white body that glows faintly. A large, smooth head with three black oval eyes and no mouth. It has three long arms: one hand is permanently clenched as rock, one is frozen in a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its waist. Eerie but a little comical. Not based on any existing alien character.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- 負けて崩れる：`its glow flickering and fading, arms drooping`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same three arms and the glowing blue-white body. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### あき（秋山 誠・20）
 
 - 攻略対象外・主人公の幼なじみで相棒（解説役）
@@ -478,6 +568,44 @@ Anime film background art with realistic lighting and rich detail. A cozy sewing
 Anime film background art with realistic lighting and rich detail. A small modern fitness gym in a Japanese town at night. Treadmills by the window overlooking the street lights, weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.
 ```
 
+#### ラーメン屋（夜・プロローグ）
+
+```
+Anime film background art with realistic lighting and rich detail. A small, old ramen shop counter in a Japanese town at night. Steam rising from bowls, a worn wooden counter, paper lanterns, a TV on a high shelf, warm yellow light. Cozy and a little shabby. No people. No readable text, no logos. 16:9 landscape.
+```
+
+プロローグで、振られた主人公にあきがラーメンをおごる場所。
+
+#### 雑居ビルの屋上（夜・ワフワフさん）
+
+```
+Anime film background art with realistic lighting and rich detail. The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, strange blue light high above. Quiet and eerie. No people. No readable text, no logos. 16:9 landscape.
+```
+
+#### 警察署の面会室（ワフワフさんの事情聴取）
+
+```
+Anime film background art with realistic lighting and rich detail. A plain visiting room in a small Japanese police station. A glass partition with a small speaking grille, a metal chair on each side, fluorescent lights, pale green walls. Cold and quiet. No people. No readable text. 16:9 landscape.
+```
+
+#### 峠のアンテナ（夜・裏ボスの手がかり）
+
+```
+Anime film background art with realistic lighting and rich detail. The far end of a mountain pass in Japan at night. Beyond the guardrail in tall grass stands a crooked, homemade antenna built from scavenged electronic parts and cables, pointing straight up at the starry sky. A tiny screen at its base glows. Lonely and mysterious. No people. No readable text other than the glow. 16:9 landscape.
+```
+
+#### 夏祭り（夜・35日目）
+
+```
+Anime film background art with realistic lighting and rich detail. A small Japanese summer festival at night in a shrine approach. Rows of food stalls with glowing paper lanterns, strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no logos. 16:9 landscape.
+```
+
+#### RSPトーナメントの会場（決勝）
+
+```
+Anime film background art with realistic lighting and rich detail. A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.
+```
+
 ### 画面イメージ
 
 タイトル：ジャンブレ！。主人公は顔を見せない。バトルは格闘ゲーム風。日常画面は主人公の部屋。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。
@@ -503,10 +631,32 @@ Game logo design only, on a plain white background. The title "ジャンブレ�
 ```
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Title screen. A wide summer sky at sunset over a small Japanese town with telephone poles and power lines. In the center, a bold, playful logo reading "ジャンブレ！". Below it, a small vertical menu: "はじめから", "つづきから", "設定". In a lower corner, a tear-off calendar page reading "8/1". Bright, nostalgic and exciting.
+Title screen. A wide summer sky at sunset over Hoshimi, a small Japanese town with telephone poles and power lines, and the colorful billboards of an Akihabara-like electric town rising in the distance. In the center, a bold, playful logo reading "ジャンブレ！". Below it, a small vertical menu: "はじめから", "つづきから", "設定". In a lower corner, a tear-off calendar page reading "8/1". Bright, nostalgic and exciting.
 ```
 
 キャラを入れない版。全員の絵が揃ったら、下の「キャラ入り」を使う。
+
+##### タイトル画面（夜のデンキ街）
+
+貼るもの：タイトル画面で気に入った1枚
+
+```
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+Title screen, night version. The neon-lit main street of an Akihabara-like electric town on a summer night, seen from slightly above, cyan and pink lights reflecting on the pavement. A single red balloon floats up into the dark sky. The logo "ジャンブレ！" glows in the center. A small vertical menu: "はじめから", "つづきから", "設定".
+```
+
+クリア後にタイトルが夜に変わる、などの使い方もできる。赤い風船はワフワフさんの小ネタ。
+
+##### 最初の画面（ボタンを押してね）
+
+貼るもの：タイトル画面で気に入った1枚 ＋ 主人公の部屋
+
+```
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+The very first screen before the title menu. The hero's bedroom window at dawn on the first day of summer vacation, a tear-off calendar on the wall showing "8/1". The logo "ジャンブレ！" in the upper half, and a small blinking line at the bottom: "ボタンを押してね".
+```
 
 ##### タイトル画面（キャラ入り）
 
@@ -752,6 +902,86 @@ The grand final entrance of a big rock-paper-scissors tournament: a large stage 
 
 決勝は、テレビのスポーツ中継のような見せ方にしている。
 
+##### 決勝の相手が井上だったとき
+
+貼るもの：バトル画面で気に入った1枚 ＋ 井上の「メガネを外す」
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+The grand final of a big rock-paper-scissors tournament. Sports-broadcast style graphics: a lower-third banner "RSPトーナメント 決勝" and a surprise caption "王者を倒した挑戦者". On the stage stands the young woman from the second attached image, glasses taken off, fierce and determined, pointing at the viewer. Spotlights, a roaring crowd.
+```
+
+##### 裏ボス戦（宇宙人）
+
+貼るもの：バトル画面で気に入った1枚 ＋ 宇宙人のちびキャラ
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the second attached image, floating, its three hands in rock, scissors and paper shapes. Huge HP bar for the boss with a warning label "???". The usual hand buttons at the bottom.
+```
+
+#### メニュー画面
+
+##### メニュー（パネル型）
+
+貼るもの：日常・朝で気に入った1枚
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+In-game menu opened over the daily-life screen in the hero's bedroom. The background is dimmed and blurred. A column of large rounded menu buttons with small icons: "ステータス", "デッキ", "知り合い", "絵日記", "技の図鑑", "セーブ", "設定", "タイトルへ". On the side, a compact summary card: the date "8/14（日）", "あと46日", "HP 170", "コスト 13", and three small hand icons with levels. A cartoon hand cursor makes the scissors sign at "デッキ".
+```
+
+いちばん普通の形。迷ったらこれ。
+
+##### メニュー（机の上の物がメニュー）
+
+貼るもの：日常・朝で気に入った1枚 ＋ 主人公の部屋
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+In-game menu shown as the top of the hero's desk, seen from above, warm lamp light. Each object is a menu item with a small label tag: a battered notebook "ステータス", a pair of training gloves "デッキ", a smartphone "知り合い", a summer diary "絵日記", a card box "技の図鑑", a floppy-disk-like save card "セーブ", and a small fan "設定". The hovered object (the gloves) lifts slightly and glows.
+```
+
+部屋の中の物を、そのままメニューにする案。世界観に溶け込むが、作るのは少し手間。
+
+##### メニュー（あきのノート風）
+
+貼るもの：日常・朝で気に入った1枚
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+In-game menu designed as an open notebook full of colorful sticky notes, like a friend's handwritten data book. Each sticky note is a menu item: "ステータス", "デッキ", "知り合い", "絵日記", "技の図鑑", "セーブ", "設定". Handwritten scribbles and arrows in the margins. A small doodle of the hero's best friend, a young man with short messy brown hair in an open khaki shirt in a corner giving a thumbs up.
+```
+
+あきのデータ帳がメニューになっている案。
+
+##### 確認のポップアップ
+
+貼るもの：メニューで気に入った1枚
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+A small confirmation pop-up in the center of the screen over a dimmed background: "タイトルに戻りますか？" with two buttons "はい" and "いいえ". Same panel style as the rest of the UI.
+```
+
 #### 確認・準備の画面
 
 ##### デッキ編成
@@ -850,6 +1080,126 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
 Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and clean summer-styled panels.
+```
+
+#### イベントCG（物語の山場）
+
+##### プロローグ（振られる）
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A young woman seen from behind walking away under a summer evening sky at a small train station, while the hero, seen from behind, stands frozen on the platform. Cicadas, long shadows, bittersweet and a little comical.
+```
+
+元カノの顔は見せない。
+
+##### ラーメン屋のあき（プロローグ）
+
+貼るもの：あきの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+Inside a small ramen shop at night. The hero's best friend, a young man with short messy brown hair in an open khaki shirt sits at the counter grinning and pushing a bowl of ramen toward the viewer, as if saying "so, let's enter the tournament". Warm steam and yellow light.
+```
+
+##### るんの正体が明かされる（ライブ）
+
+貼るもの：るんの立ち絵 ＋ るいの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's lightsticks stopped in the air, pastel blue and pink stage lights.
+```
+
+##### ワフワフさんと子どもたち
+
+貼るもの：ワフワフさんの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A hot summer afternoon on the main street of an Akihabara-like electric town. The shabby mascot from the attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand reaches out and is ignored. Heat haze, bright sunlight.
+```
+
+##### 屋上のワフワフさん（洗脳）
+
+貼るもの：ワフワフさんの「洗脳」
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+Late at night on the rooftop of a small building in an electric town, the mascot from the attached image stands perfectly still, looking up at a strange blue light in the sky, its eyes glowing faintly blue. Neon below, eerie silence.
+```
+
+##### 逮捕のニュース
+
+貼るもの：ワフワフさんの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A small TV screen in a ramen shop showing a news report: a mascot costume being pushed into a police car at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred around it.
+```
+
+##### 面会室の中の人
+
+貼るもの：ワフワフさんの「中の人」
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A plain police visiting room. Behind a glass partition sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
+```
+
+##### 峠のアンテナ
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its base shows the number "59".
+```
+
+##### 宇宙人襲来（59日目の夜）
+
+貼るもの：宇宙人の立ち絵 ＋ あきの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+The night before the grand final. The sky over a small Japanese town glows an impossible blue, and the alien from the attached image descends slowly, its three hands in rock, scissors and paper shapes. The hero and the hero's best friend, a young man with short messy brown hair in an open khaki shirt look up from the street, stunned.
+```
+
+##### 決勝に井上が上がってくる
+
+貼るもの：井上の「メガネを外す」
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+A huge tournament stage under spotlights. The young woman from the attached image walks up the steps onto the stage, taking off her black-rimmed glasses with one hand, eyes fixed on the viewer. The crowd is a blur of light behind her.
+```
+
+##### 井上の告白（決勝のあと）
+
+貼るもの：井上の「メガネを外す」
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+Behind the tournament arena after the award ceremony, late summer evening. The young woman from the attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy smile. Soft orange light.
+```
+
+##### 後日談（ワフワフさんが戻ってくる）
+
+貼るもの：ワフワフさんの立ち絵
+
+```
+Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters with clean lineart and flat cel shading. Cinematic composition. 16:9.
+
+The last day of summer vacation, late afternoon on the main street of an electric town. The mascot from the attached image, its fur a little neater and wearing a brand-new red bow tie, holds out a single red balloon toward the viewer, while children gather around it laughing.
 ```
 
 #### 節目の画面

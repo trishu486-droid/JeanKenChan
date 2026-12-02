@@ -65,7 +65,7 @@ def build_markdown():
     w("```\n" + P.expression("her", "a small, shy smile") + "\n```\n")
     w("### キャラ\n")
     for c in P.CHARACTERS:
-        w("#### " + c["name"] + "（" + c["full"] + "・" + str(c["age"]) + "）\n")
+        w("#### " + c["name"] + "（" + c["full"] + ("・" + str(c["age"]) if c["age"] else "") + "）\n")
         w("- " + c["role"])
         w("- イメージカラー：" + c["color"][0])
         w("- ワンポイント：" + c["point"])
@@ -155,7 +155,7 @@ def build_html():
         k = c["id"]
         parts = ['<section class="card" id="' + k + '">',
                  '<header class="card-head"><span class="swatch" style="background:' + c["color"][1] + '"></span>'
-                 '<div class="who"><h3>' + esc(c["name"]) + '<small>' + esc(c["full"]) + '・' + str(c["age"]) + '</small></h3>'
+                 '<div class="who"><h3>' + esc(c["name"]) + '<small>' + esc(c["full"]) + (('・' + str(c["age"])) if c["age"] else '') + '</small></h3>'
                  '<p class="role">' + esc(c["role"]) + '</p></div>' + done_box(k) + '</header>',
                  '<dl class="facts"><div><dt>イメージカラー</dt><dd>' + esc(c["color"][0]) + '</dd></div>'
                  '<div><dt>ワンポイント</dt><dd>' + esc(c["point"]) + '</dd></div></dl>']
