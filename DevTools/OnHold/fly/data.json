@@ -1,0 +1,118 @@
+{
+  "events": [
+    {
+      "id": "ev_fly_meet",
+      "type": "romance",
+      "heroine": "fly",
+      "place": "outskirts",
+      "dayMin": 20,
+      "dayMax": 50,
+      "conditions": {
+        "flagsRequired": [],
+        "flagsForbidden": [
+          "met_fly"
+        ],
+        "affectionMin": null
+      },
+      "priority": 100,
+      "dialogueId": "dlg_fly_meet",
+      "battle": "en_fly",
+      "effects": {
+        "setFlags": [
+          "met_fly"
+        ],
+        "unlockAffectionMeter": "fly",
+        "train": [
+          {
+            "exp": 2,
+            "cost": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ev_fly_talk",
+      "type": "romance",
+      "heroine": "fly",
+      "place": "touge",
+      "dayMin": 1,
+      "dayMax": 60,
+      "conditions": {
+        "flagsRequired": [
+          "met_fly"
+        ],
+        "flagsForbidden": [],
+        "affectionMin": null
+      },
+      "priority": 5,
+      "dialogueId": "dlg_fly_talk",
+      "repeatable": true,
+      "effects": {
+        "affection": {
+          "fly": 6
+        },
+        "train": [
+          {
+            "hand": "pa",
+            "exp": 8,
+            "attack": 6
+          }
+        ]
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "touge",
+      "name": "峠",
+      "parent": "outskirts",
+      "requiredFlags": [
+        "met_fly"
+      ],
+      "gain": {}
+    }
+  ],
+  "enemies": [
+    {
+      "id": "en_fly",
+      "name": "フライ",
+      "maxHp": 160,
+      "hands": {
+        "gu": {
+          "level": 4,
+          "attack": 8,
+          "critical": 10,
+          "haste": 20
+        },
+        "choki": {
+          "level": 4,
+          "attack": 8,
+          "critical": 10,
+          "haste": 20
+        },
+        "pa": {
+          "level": 4,
+          "attack": 8,
+          "critical": 10,
+          "haste": 20
+        }
+      },
+      "deck": [
+        "wp_gu_jab",
+        "wp_gu_straight",
+        "wp_choki_cut",
+        "wp_pa_push",
+        "wp_pa_harite"
+      ],
+      "strategy": "simple"
+    }
+  ],
+  "characters": [
+    {
+      "id": "fly",
+      "name": "フライ",
+      "fullName": "早瀬 翔子",
+      "romanceable": true
+    }
+  ]
+}

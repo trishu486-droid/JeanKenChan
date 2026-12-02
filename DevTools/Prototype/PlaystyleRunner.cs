@@ -71,7 +71,7 @@ namespace JeanKenChan.Prototype
             switch (style)
             {
                 case "janken":
-                    return "じゃんけん一筋";
+                    return "ジャンブレ一筋";
                 case "event":
                     return "イベント一筋";
                 case "training":
@@ -88,60 +88,24 @@ namespace JeanKenChan.Prototype
             var trainingTurn = 0;
             while (!session.Calendar.IsFinished)
             {
-                var calendar = session.Calendar;
-                string area;
-                switch (style)
+                var start = session.BeginDay();
+                if (start.Event != null)
                 {
-                    case "janken":
-                        area = "street_square";
-                        break;
-                    case "training":
-                        area = "training";
-                        break;
-                    case "event":
-                        area = PickEventArea(session);
-                        break;
-                    default:
-                        if (calendar.IsSunday && calendar.Slot == TimeSlot.Day)
-                        {
-                            area = "street_square";
-                        }
-                        else if (calendar.Slot == TimeSlot.Day)
-                        {
-                            area = HasPendingMeeting(session) ? PickEventArea(session) : "training";
-                        }
-                        else
-                        {
-                            area = PickEventArea(session);
-                        }
-
-                        break;
+                    PlayResult(database, session, start.Event, random);
                 }
 
-                if (!session.AvailablePlaces().Any(p => p.Id == area))
+                if (!start.SkipsAction)
                 {
-                    area = session.AvailablePlaces()[0].Id;
+                    PlayAction(database, session, style, random, ref trainingTurn);
                 }
 
-                var choice = session.ChooseArea(area);
-                var result = choice.Result;
-                if (choice.NeedsSpotChoice)
+                var end = session.EndDay();
+                if (end.Event != null)
                 {
-                    var spot = area == "training"
-                        ? PickTrainingSpot(choice.Spots, ref trainingTurn)
-                        : PickEventSpot(session, choice.Spots);
-                    result = session.Visit(spot.Id);
+                    PlayResult(database, session, end.Event, random);
                 }
 
-                PlayDialogue(session, result);
-                if (result.HasBattle)
-                {
-                    var record = new BattleRecord();
-                    var won = AutoBattles(database, session.Progress, result.BattleEnemyIds, random, record);
-                    session.FinishBattle(result, won, record.TopHand);
-                }
-
-                if (!result.HasNextAction)
+                if (!end.HasNextDay)
                 {
                     break;
                 }
@@ -150,7 +114,74 @@ namespace JeanKenChan.Prototype
             return session.Progress;
         }
 
-        /// <summary>出会いなど、1回きりのイベントが今どこかで待っているか。</summary>
+        private static void PlayAction(
+            GameDatabase database, GameSession session, string style, IRandomSource random, ref int trainingTurn)
+        {
+            var calendar = session.Calendar;
+            string area;
+            switch (style)
+            {
+                case "janken":
+                    area = "street_square";
+                    break;
+                case "training":
+                    area = "training";
+                    break;
+                case "event":
+                    area = PickEventArea(session);
+                    break;
+                default:
+                    // ハイブリッド: 日曜は大会、出会いが待っていればそちら、それ以外は練習とヒロインを1日おき
+                    if (calendar.IsSunday)
+                    {
+                        area = "street_square";
+                    }
+                    else if (HasPendingMeeting(session) || calendar.Day % 2 == 0)
+                    {
+                        area = PickEventArea(session);
+                    }
+                    else
+                    {
+                        area = "training";
+                    }
+
+                    break;
+            }
+
+            if (!session.AvailablePlaces().Any(p => p.Id == area))
+            {
+                area = session.AvailablePlaces()[0].Id;
+            }
+
+            var choice = session.ChooseArea(area);
+            var result = choice.Result;
+            if (choice.NeedsSpotChoice)
+            {
+                var spot = area == "training"
+                    ? PickTrainingSpot(choice.Spots, ref trainingTurn)
+                    : PickEventSpot(session, choice.Spots);
+                result = session.Visit(spot.Id);
+            }
+
+            PlayResult(database, session, result, random);
+        }
+
+        private static void PlayResult(GameDatabase database, GameSession session, VisitResult result, IRandomSource random)
+        {
+            PlayDialogue(session, result.Dialogue);
+            if (result.HasBattle)
+            {
+                var record = new BattleRecord();
+                var won = AutoBattles(database, session.Progress, result.BattleEnemyIds, random, record);
+                var finish = session.FinishBattle(result, won, record.TopHand);
+                if (finish.Dialogue != null)
+                {
+                    PlayDialogue(session, finish.Dialogue);
+                }
+            }
+        }
+
+        /// <summary>出会いやルートの山場など、1回きりのイベントが今どこかで待っているか。</summary>
         private static bool HasPendingMeeting(GameSession session)
         {
             foreach (var area in session.AvailablePlaces())
@@ -164,6 +195,16 @@ namespace JeanKenChan.Prototype
                 if (def != null && !def.Repeatable && def.Place != null)
                 {
                     return true;
+                }
+
+                // 行き先で話が進むイベント（ルートの山場など）が待っている
+                foreach (var spot in session.AvailableSpots(area.Id))
+                {
+                    var spotEvent = session.PeekEvent(spot.Id);
+                    if (spotEvent != null && !spotEvent.Repeatable)
+                    {
+                        return true;
+                    }
                 }
             }
 
@@ -236,14 +277,14 @@ namespace JeanKenChan.Prototype
         }
 
         /// <summary>会話を最後まで進める。選択肢は好感度がいちばん上がるもの。</summary>
-        private static void PlayDialogue(GameSession session, VisitResult result)
+        private static void PlayDialogue(GameSession session, Core.Dialogue.DialogueDef dialogue)
         {
-            if (!result.HasDialogue)
+            if (dialogue == null)
             {
                 return;
             }
 
-            var player = session.CreateDialoguePlayer(result.Dialogue);
+            var player = session.CreateDialoguePlayer(dialogue);
             while (!player.IsFinished)
             {
                 if (!player.IsWaitingForChoice)

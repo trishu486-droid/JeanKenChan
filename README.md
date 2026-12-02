@@ -1,6 +1,8 @@
-# JeanKenChan（じゃけチャン）
+# JeanKenChan（ジャンブレ！）
 
-じゃんけん × 恋愛アドベンチャー。仕様は [docs/game-design.md](docs/game-design.md)。
+ジャンブレ（じゃんけんバトル）× 恋愛アドベンチャー。タイトルは「ジャンブレ！」。仕様は [docs/game-design.md](docs/game-design.md)。
+
+> PC の Unity 側で作業を始めるときは、まず [docs/handoff.md](docs/handoff.md)（引き継ぎメモ）を読む。
 
 今の状態: **Unity プロジェクトを作成済み（Unity 6.3 LTS / Universal 2D）。ゲームロジックとデータはあり、画面は会話画面の仮組みまで。**
 このフォルダを Unity Hub で開けばそのまま動く。手順は [docs/unity-setup.md](docs/unity-setup.md)。
@@ -28,7 +30,7 @@
 
 ```
 Janken/    じゃんけんの勝敗判定
-Progress/  日付・昼夜（60日120行動）、進行状況（セーブ対象の状態）
+Progress/  日付（60日、1日1行動）、進行状況（セーブ対象の状態）
 Training/  ステータス、レベル、ぶらつき先、トレーニング
 Battle/    ウェポン、デッキ、ダメージ計算、バトル進行、相手AI
 Events/    イベントの条件判定と効果の適用
@@ -44,7 +46,7 @@ GameSession.cs  上記をつないで「ぶらつき1回」を進める
 dotnet run --project DevTools/Prototype
 ```
 
-夏休み60日（120行動）を頭から通しで遊べる。ぶらつき先を選ぶ → イベント（会話・バトル）か
+夏休み60日（1日1行動）を頭から通しで遊べる。ぶらつき先を選ぶ → イベント（会話・バトル）か
 トレーニング → 次の行動、の繰り返し。プロローグ・チュートリアル戦・恋愛・夏祭り・裏ボス・決勝まで繋がっている。
 
 バトルだけ試す / 数値をいじったあとの確認:

@@ -1,0 +1,55 @@
+{
+  "id": "dlg_finals_inoue",
+  "nodes": [
+    {
+      "id": "f1",
+      "speaker": null,
+      "text": "RSPトーナメント決勝。会場は、夏休みの終わりとは思えない熱気だった。"
+    },
+    {
+      "id": "f2",
+      "speaker": "announcer",
+      "text": "さあ、決勝の相手は……王者を準決勝で下した、ノーシードの挑戦者！"
+    },
+    {
+      "id": "f3",
+      "speaker": "announcer",
+      "text": "10年前のジュニア王者が、帰ってきた！ 井上 一花！"
+    },
+    {
+      "id": "f4",
+      "speaker": "player",
+      "text": "……は？"
+    },
+    {
+      "id": "f5",
+      "speaker": null,
+      "text": "ステージの向こうで、伊達メガネを外した井上が、まっすぐこっちを見ていた。"
+    },
+    {
+      "id": "f6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "黙っててごめん。……あなたの話を聞いて、もう一回だけ、向き合ってみたくなった。"
+    },
+    {
+      "id": "f7",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "10年前、私は叩かれて逃げた。その次の年、あの王者に負けて、全部やめた。"
+    },
+    {
+      "id": "f8",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "今日はその王者に勝ってきた。……最後の相手は、私。"
+    },
+    {
+      "id": "f9",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "手加減したら、許さないから。",
+      "end": true
+    }
+  ]
+}

@@ -18,7 +18,8 @@ PAGE = HERE / "prompts.html"
 
 
 def char_main(c):
-    return P.character_prompt(c["pose"], c["body"], base=c.get("base", False))
+    return P.character_prompt(c["pose"], c["body"], base=c.get("base", False), pos=c["pos"],
+                              nonhuman=c.get("nonhuman", False))
 
 
 # ----------------------------------------------------------------- Markdown
@@ -46,9 +47,9 @@ def build_markdown():
     w("- リアルな背景にキャラが**浮いて見えないように**：背景を少しぼかす、キャラに時間帯の色を乗せる、背景の細かさを少し落とす")
     w("- **看板の文字**：AI は読めない変な文字を出しがち。後から消すか描き直す")
     w("- **実在の場所・店に似せない**：架空の町にして、ロゴは使わない")
-    w("- **昼と夜で同じ場所に見えるように**：昼の絵を元に夜版を作る\n")
+    w("- **昼と夜で同じ場所に見えるように**：昼夜どちらも出る場所（デンキ街など）は、昼の絵を元に夜版を作る\n")
     w("### 枚数の目安\n")
-    w("エリア4つと行き先12か所 × 昼夜で**30枚前後**。夕方や雨は必要な場面だけ足す。\n")
+    w("1日1行動で昼夜の区別は無いので、基本は**1か所1枚**（その場所らしい時間帯で）。デンキ街のような場所だけ昼夜2枚。合わせて**20枚前後**。夕方や雨は必要な場面だけ足す。\n")
     w("---\n")
     w("## プロンプト（Gemini 向け）\n")
     w("英語の方が指示どおりに出やすいので英語で書いている。\n")
@@ -65,7 +66,7 @@ def build_markdown():
     w("```\n" + P.expression("her", "a small, shy smile") + "\n```\n")
     w("### キャラ\n")
     for c in P.CHARACTERS:
-        w("#### " + c["name"] + "（" + c["full"] + "・" + str(c["age"]) + "）\n")
+        w("#### " + c["name"] + "（" + c["full"] + ("・" + str(c["age"]) if c["age"] else "") + "）\n")
         w("- " + c["role"])
         w("- イメージカラー：" + c["color"][0])
         w("- ワンポイント：" + c["point"])
@@ -76,7 +77,8 @@ def build_markdown():
         for label, text in c["extras"]:
             w("**" + label + "**\n")
             w("```\n" + text + "\n```\n")
-        w("表情差分:\n")
+        if c["expressions"]:
+            w("表情差分:\n")
         for label, text in c["expressions"]:
             w("- " + label + "：`" + text + "`")
         w("")
@@ -92,6 +94,20 @@ def build_markdown():
         w("```\n" + full + "\n```\n")
         if note:
             w(note + "\n")
+    w("### 画面イメージ\n")
+    w("タイトル：" + P.TITLE + "。主人公は顔を見せない。バトルは格闘ゲーム風。日常画面は主人公の部屋。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。\n")
+    for item in P.SCREEN_TIPS:
+        w("- " + item)
+    w("")
+    for group, items in P.SCREEN_GROUPS:
+        w("#### " + group + "\n")
+        for sc in items:
+            w("##### " + sc["title"] + "\n")
+            if sc["attach"]:
+                w("貼るもの：" + sc["attach"] + "\n")
+            w("```\n" + P.screen_prompt(sc) + "\n```\n")
+            if sc["note"]:
+                w(sc["note"] + "\n")
     w("### 仕上げ\n")
     for label, text, note in P.FINISHING:
         w("#### " + label + "\n")
@@ -128,11 +144,12 @@ def done_box(key):
 
 
 def build_html():
-    nav = ['<a class="chip" href="#how">手順</a>', '<a class="chip" href="#common">共通</a>']
+    nav = ['<a class="chip" href="#how">手順</a>', '<a class="chip" href="#standing">立ち絵だけ</a>',
+           '<a class="chip" href="#common">共通</a>']
     for c in P.CHARACTERS:
         nav.append('<a class="chip" href="#' + c["id"] + '"><i style="background:' + c["color"][1] + '"></i>'
                    + esc(c["name"]) + '</a>')
-    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#finish">仕上げ</a>',
+    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#screens">画面</a>', '<a class="chip" href="#finish">仕上げ</a>',
             '<a class="chip" href="#check">見るポイント</a>']
 
     cards = []
@@ -140,7 +157,7 @@ def build_html():
         k = c["id"]
         parts = ['<section class="card" id="' + k + '">',
                  '<header class="card-head"><span class="swatch" style="background:' + c["color"][1] + '"></span>'
-                 '<div class="who"><h3>' + esc(c["name"]) + '<small>' + esc(c["full"]) + '・' + str(c["age"]) + '</small></h3>'
+                 '<div class="who"><h3>' + esc(c["name"]) + '<small>' + esc(c["full"]) + (('・' + str(c["age"])) if c["age"] else '') + '</small></h3>'
                  '<p class="role">' + esc(c["role"]) + '</p></div>' + done_box(k) + '</header>',
                  '<dl class="facts"><div><dt>イメージカラー</dt><dd>' + esc(c["color"][0]) + '</dd></div>'
                  '<div><dt>ワンポイント</dt><dd>' + esc(c["point"]) + '</dd></div></dl>']
@@ -155,7 +172,8 @@ def build_html():
             rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
-        parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ</span></h4><ul>' + "".join(rows) + '</ul></div>')
+        if rows:
+            parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ</span></h4><ul>' + "".join(rows) + '</ul></div>')
         if c["chibi"]:
             keep, hand = c["chibi"]
             parts.append(prompt_block("c-" + k, P.chibi(c["pos"], keep, hand), "バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）"))
@@ -171,26 +189,47 @@ def build_html():
                    + esc(label) + '</h3></div>' + done_box("bg-" + k) + '</header>'
                    + prompt_block("b-" + k, full) + ('<p class="note">' + esc(note) + '</p>' if note else '') + '</section>')
 
+    scr = []
+    nscreens = 0
+    for group, items in P.SCREEN_GROUPS:
+        scr.append('<h3 class="sub">' + esc(group) + '</h3>')
+        for sc in items:
+            nscreens += 1
+            k = "ui-" + sc["key"]
+            attach = ('<p class="how">貼るもの：' + esc(sc["attach"]) + '</p>') if sc["attach"] else \
+                '<p class="how">何も貼らずに送る</p>'
+            scr.append('<section class="card" id="' + k + '"><header class="card-head"><div class="who"><h3>'
+                       + esc(sc["title"]) + '</h3></div>' + done_box(k) + '</header>' + attach
+                       + prompt_block("u-" + sc["key"], P.screen_prompt(sc))
+                       + ('<p class="note">' + esc(sc["note"]) + '</p>' if sc["note"] else '') + '</section>')
+    scrtips = "".join('<li>' + esc(t) + '</li>' for t in P.SCREEN_TIPS)
+
     fin = []
     for i, (label, text, note) in enumerate(P.FINISHING):
         fin.append('<section class="card"><header class="card-head"><div class="who"><h3>' + esc(label)
                    + '</h3></div></header>' + prompt_block("f-" + str(i), text) + '<p class="note">' + esc(note) + '</p></section>')
 
     steps = "".join('<li>' + esc(s) + '</li>' for s in P.WORKFLOW)
+    names = {c["id"]: c["name"] for c in P.CHARACTERS}
+    standing = "".join(
+        '<li><a href="#' + cid + '">' + esc(names[cid]) + '</a>' + ('<span>' + esc(note) + '</span>' if note else '')
+        + '</li>' for cid, note in P.STANDING_ORDER)
     checks = "".join('<li>' + esc(s) + '</li>' for s in P.CHECKS)
     tips = "".join('<li>' + esc(s) + '</li>' for s in P.TIPS)
 
     return TEMPLATE.format(
-        nav="".join(nav), steps=steps,
+        nav="".join(nav), steps=steps, standing=standing,
         style=prompt_block("s-style", P.STYLE, "絵柄の指定（各プロンプトに入っている）"),
         styleref=prompt_block("s-ref", P.STYLE_REF, "見本に合わせる一文（りぼん以外の先頭に入っている）"),
         exp=prompt_block("s-exp", P.expression("her", "a small, shy smile"), "表情差分の型"),
         cards="".join(cards), bgs="".join(bgs), fin="".join(fin), checks=checks, tips=tips,
+        screens="".join(scr), scrtips=scrtips, title=esc(P.TITLE), scrcount=nscreens,
+        uistyle=prompt_block("s-ui", P.UI_STYLE, "画面の共通指定（各プロンプトに入っている）"),
         count=len(P.CHARACTERS), bgcount=len(P.BACKGROUNDS),
     )
 
 
-TEMPLATE = """<title>じゃけチャン 絵プロンプト</title>
+TEMPLATE = """<title>ジャンブレ！ 絵プロンプト</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,6 +263,9 @@ body::before {{ content: ""; position: fixed; inset: 0 0 auto; height: env(safe-
 h1, h2, h3, h4 {{ font-family: var(--font-display); text-wrap: balance; margin: 0; }}
 h1 {{ font-size: 1.7rem; line-height: 1.3; }}
 h2 {{ font-size: 1.25rem; }}
+ol.standing {{ margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }}
+ol.standing span {{ color: var(--muted); font-size: 0.85rem; margin-left: 8px; }}
+h3.sub {{ margin: 10px 0 0; font-size: 1.05rem; color: var(--muted); }}
 h3 {{ font-size: 1.1rem; }}
 .lede {{ color: var(--muted); margin: 6px 0 0; }}
 nav.jump {{
@@ -291,8 +333,8 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
 
 <div class="wrap">
   <header>
-    <h1>じゃけチャン 絵プロンプト</h1>
-    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所。「コピー」を押して、そのまま貼り付けて使う。</p>
+    <h1>ジャンブレ！ 絵プロンプト</h1>
+    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所、画面 {scrcount} 枚。「コピー」を押して、そのまま貼り付けて使う。</p>
   </header>
 
   <nav class="jump" aria-label="ページ内の移動"><div class="chips">{nav}</div></nav>
@@ -300,6 +342,12 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
   <section class="group" id="how">
     <h2>手順</h2>
     <ol class="steps">{steps}</ol>
+  </section>
+
+  <section class="group" id="standing">
+    <h2>まず通常立ち絵だけ作る</h2>
+    <p>1人ごとに新しい会話で、各キャラのいちばん上の「立ち絵」のプロンプトを送る。りぼん以外は、りぼんの完成版を貼ってから。作ったら各カードの「作った」にチェック。</p>
+    <ol class="standing">{standing}</ol>
   </section>
 
   <section class="group" id="common">
@@ -319,6 +367,14 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
     <h2>背景</h2>
     <p>人物なし、看板は読める文字・ロゴなし、16:9。昼を作ったら、同じ会話で夜版にする。</p>
     {bgs}
+  </section>
+
+  <section class="group" id="screens">
+    <h2>画面イメージ</h2>
+    <p>ゲーム画面のコンセプト画 {scrcount} 枚分。タイトルは「{title}」。主人公は顔を見せない（後ろ姿など）。バトルは格闘ゲーム風。</p>
+    <ul class="plain">{scrtips}</ul>
+    {uistyle}
+    {screens}
   </section>
 
   <section class="group" id="finish">

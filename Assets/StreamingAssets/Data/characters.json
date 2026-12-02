@@ -22,7 +22,7 @@
   },
   {
     "id": "champion",
-    "name": "じゃけチャン王者"
+    "name": "RSPチャンピオン"
   },
   {
     "id": "mea",
@@ -48,12 +48,6 @@
     "romanceable": true
   },
   {
-    "id": "fly",
-    "name": "フライ",
-    "fullName": "早瀬 翔子",
-    "romanceable": true
-  },
-  {
     "id": "shal",
     "name": "しゃる",
     "fullName": "朝倉 灯（あさくら ともる）"
@@ -61,5 +55,32 @@
   {
     "id": "otaku",
     "name": "厄介オタ"
+  },
+  {
+    "id": "inoue",
+    "name": "井上",
+    "fullName": "井上 一花（いのうえ いちか）"
+  },
+  {
+    "id": "wafuwafu",
+    "name": "ワフワフさん",
+    "fullName": "犬飼 善三（いぬかい ぜんぞう）"
+  },
+  {
+    "id": "detective",
+    "name": "刑事"
+  },
+  {
+    "id": "clerk",
+    "name": "店員"
+  },
+  {
+    "id": "announcer",
+    "name": "実況"
+  },
+  {
+    "id": "fly",
+    "name": "フライ",
+    "fullName": "早瀬 翔（はやせ かける）"
   }
 ]

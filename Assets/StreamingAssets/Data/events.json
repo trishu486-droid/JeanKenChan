@@ -2,8 +2,7 @@
   {
     "id": "ev_prologue",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 1,
     "dayMax": 1,
     "conditions": {
@@ -48,8 +47,7 @@
   {
     "id": "ev_aki_guide",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 2,
     "dayMax": 3,
     "conditions": {
@@ -66,15 +64,17 @@
     "effects": {
       "setFlags": [
         "aki_guide_done"
+      ],
+      "grantAbilities": [
+        "ab_baigaeshi"
       ]
     }
   },
   {
     "id": "ev_festival_ribbon",
     "type": "romance",
+    "timing": "after",
     "heroine": "ribbon",
-    "place": null,
-    "timeSlot": "night",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -107,8 +107,7 @@
   {
     "id": "ev_festival_shal",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -131,8 +130,7 @@
   {
     "id": "ev_summer_festival",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -153,13 +151,14 @@
   {
     "id": "ev_alien_invasion",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 59,
     "dayMax": 59,
     "conditions": {
       "flagsRequired": [
-        "tutorial_done"
+        "tutorial_done",
+        "ufo_seen",
+        "alien_trace"
       ],
       "flagsForbidden": [
         "alien_done"
@@ -173,13 +172,18 @@
       "setFlags": [
         "alien_done"
       ]
-    }
+    },
+    "onWin": {
+      "setFlags": [
+        "alien_defeated"
+      ]
+    },
+    "winDialogueId": "dlg_alien_defeated"
   },
   {
     "id": "ev_finals",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 60,
     "dayMax": 60,
     "conditions": {
@@ -198,14 +202,14 @@
       "setFlags": [
         "finals_done"
       ]
-    }
+    },
+    "endsDay": true
   },
   {
     "id": "ev_ribbon_meet",
     "type": "romance",
     "heroine": "ribbon",
-    "place": "shopping_street",
-    "timeSlot": "day",
+    "place": "denkigai",
     "dayMin": 5,
     "dayMax": 40,
     "conditions": {
@@ -235,7 +239,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -270,7 +273,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 54,
     "conditions": {
@@ -287,14 +289,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "ribbon": 3
+        "ribbon": 6
       },
       "train": [
         {
           "hand": "pa",
-          "exp": 4,
-          "attack": 2,
-          "haste": 2
+          "exp": 8,
+          "attack": 4,
+          "haste": 4
         }
       ]
     }
@@ -334,7 +336,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 45,
     "dayMax": 54,
     "conditions": {
@@ -384,7 +385,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 55,
     "dayMax": 57,
     "conditions": {
@@ -406,23 +406,22 @@
       "affection": {
         "ribbon": 10
       },
-      "grantWeapons": [
-        "wp_pa_fullcombo"
-      ],
       "train": [
         {
           "exp": 5,
           "cost": 3,
           "attack": 8
         }
+      ],
+      "grantAbilities": [
+        "ab_fullcombo"
       ]
     }
   },
   {
     "id": "ev_shal_meet",
     "type": "story",
-    "place": "shopping_street",
-    "timeSlot": "day",
+    "place": "denkigai",
     "dayMin": 7,
     "dayMax": 50,
     "conditions": {
@@ -443,6 +442,9 @@
           "exp": 2,
           "cost": 1
         }
+      ],
+      "grantAbilities": [
+        "ab_tension"
       ]
     }
   },
@@ -450,7 +452,6 @@
     "id": "ev_shal_talk",
     "type": "story",
     "place": "park",
-    "timeSlot": "day",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -466,7 +467,7 @@
     "effects": {
       "train": [
         {
-          "exp": 2
+          "exp": 4
         }
       ]
     }
@@ -475,8 +476,7 @@
     "id": "ev_mea_meet",
     "type": "romance",
     "heroine": "mea",
-    "place": "downtown",
-    "timeSlot": "night",
+    "place": "denkigai",
     "dayMin": 10,
     "dayMax": 45,
     "conditions": {
@@ -506,7 +506,6 @@
     "type": "romance",
     "heroine": "mea",
     "place": "maid_cafe",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -521,14 +520,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "mea": 3
+        "mea": 6
       },
       "train": [
         {
           "hand": "gu",
-          "exp": 4,
-          "attack": 2,
-          "critical": 2
+          "exp": 8,
+          "attack": 4,
+          "critical": 4
         }
       ]
     }
@@ -537,8 +536,7 @@
     "id": "ev_run_meet",
     "type": "romance",
     "heroine": "run",
-    "place": "downtown",
-    "timeSlot": "night",
+    "place": "denkigai",
     "dayMin": 15,
     "dayMax": 45,
     "conditions": {
@@ -568,7 +566,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -583,15 +580,15 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 4,
-          "attack": 2,
-          "critical": 1,
-          "haste": 1
+          "exp": 8,
+          "attack": 4,
+          "critical": 2,
+          "haste": 2
         }
       ]
     }
@@ -601,7 +598,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -637,7 +633,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -681,12 +676,12 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 2
+        "run": 4
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 2
+          "exp": 4
         }
       ]
     }
@@ -696,7 +691,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 28,
     "dayMax": 54,
     "conditions": {
@@ -738,15 +732,15 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       }
     }
   },
   {
     "id": "ev_run_outside",
     "type": "romance",
+    "timing": "after",
     "heroine": "run",
-    "place": null,
     "dayMin": 40,
     "dayMax": 56,
     "conditions": {
@@ -769,8 +763,8 @@
   {
     "id": "ev_run_bad",
     "type": "romance",
+    "timing": "after",
     "heroine": "run",
-    "place": null,
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -794,8 +788,7 @@
     "id": "ev_run_farewell",
     "type": "romance",
     "heroine": "run",
-    "place": "downtown",
-    "timeSlot": "night",
+    "place": "denkigai",
     "dayMin": 48,
     "dayMax": 58,
     "conditions": {
@@ -824,8 +817,8 @@
           "attack": 8
         }
       ],
-      "grantWeapons": [
-        "wp_choki_centerpiece"
+      "grantAbilities": [
+        "ab_centerpiece"
       ]
     }
   },
@@ -834,7 +827,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "riverbank",
-    "timeSlot": "day",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -851,76 +843,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 4,
-          "attack": 2,
-          "haste": 1
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_meet",
-    "type": "romance",
-    "heroine": "fly",
-    "place": "outskirts",
-    "timeSlot": "night",
-    "dayMin": 20,
-    "dayMax": 50,
-    "conditions": {
-      "flagsRequired": [],
-      "flagsForbidden": [
-        "met_fly"
-      ],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_fly_meet",
-    "battle": "en_fly",
-    "effects": {
-      "setFlags": [
-        "met_fly"
-      ],
-      "unlockAffectionMeter": "fly",
-      "train": [
-        {
-          "exp": 2,
-          "cost": 1
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_talk",
-    "type": "romance",
-    "heroine": "fly",
-    "place": "touge",
-    "timeSlot": "night",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "met_fly"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_fly_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "fly": 3
-      },
-      "train": [
-        {
-          "hand": "pa",
-          "exp": 4,
-          "attack": 3
+          "exp": 8,
+          "attack": 4,
+          "haste": 2
         }
       ]
     }
@@ -950,24 +880,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -997,24 +927,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -1044,24 +974,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -1070,7 +1000,6 @@
     "id": "ev_street_cup_1",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 7,
     "dayMax": 7,
     "conditions": {
@@ -1102,6 +1031,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_haisui"
       ]
     },
     "onLose": {
@@ -1116,7 +1048,6 @@
     "id": "ev_street_cup_2",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 14,
     "dayMax": 14,
     "conditions": {
@@ -1162,7 +1093,6 @@
     "id": "ev_street_cup_3",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 21,
     "dayMax": 21,
     "conditions": {
@@ -1194,6 +1124,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_konjou"
       ]
     },
     "onLose": {
@@ -1208,7 +1141,6 @@
     "id": "ev_street_cup_4",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 28,
     "dayMax": 28,
     "conditions": {
@@ -1254,7 +1186,6 @@
     "id": "ev_street_cup_5",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -1286,6 +1217,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_kiai"
       ]
     },
     "onLose": {
@@ -1300,7 +1234,6 @@
     "id": "ev_street_cup_6",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 42,
     "dayMax": 42,
     "conditions": {
@@ -1346,7 +1279,6 @@
     "id": "ev_street_cup_7",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 49,
     "dayMax": 49,
     "conditions": {
@@ -1378,6 +1310,9 @@
           "hand": "top",
           "attack": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_renshou"
       ]
     },
     "onLose": {
@@ -1392,7 +1327,6 @@
     "id": "ev_street_cup_8",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 56,
     "dayMax": 56,
     "conditions": {
@@ -1430,6 +1364,477 @@
       "train": [
         {
           "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_meet",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "denkigai",
+    "dayMin": 2,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_inoue"
+      ],
+      "affectionMin": null
+    },
+    "priority": 105,
+    "dialogueId": "dlg_inoue_meet",
+    "effects": {
+      "setFlags": [
+        "met_inoue"
+      ],
+      "unlockAffectionMeter": "inoue",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_talk",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_inoue"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_inoue_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "inoue": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 8,
+          "attack": 4,
+          "critical": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_bill",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 8,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "met_inoue"
+      ],
+      "flagsForbidden": [
+        "inoue_bill_done"
+      ],
+      "affectionMin": 15
+    },
+    "priority": 60,
+    "dialogueId": "dlg_inoue_bill",
+    "effects": {
+      "setFlags": [
+        "inoue_bill_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_story",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 20,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_bill_done"
+      ],
+      "flagsForbidden": [
+        "inoue_story_done"
+      ],
+      "affectionMin": 35
+    },
+    "priority": 70,
+    "dialogueId": "dlg_inoue_story",
+    "effects": {
+      "setFlags": [
+        "inoue_story_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_absent",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 59,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "inoue_absent_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_inoue_absent",
+    "effects": {
+      "setFlags": [
+        "inoue_absent_seen"
+      ],
+      "affection": {
+        "inoue": 5
+      }
+    }
+  },
+  {
+    "id": "ev_finals_inoue",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "finals_done",
+        "inoue_bad",
+        "couple_ribbon",
+        "couple_run",
+        "couple_mea",
+        "couple_nana"
+      ],
+      "affectionMin": 60
+    },
+    "priority": 1100,
+    "dialogueId": "dlg_finals_inoue",
+    "battle": "en_inoue",
+    "effects": {
+      "setFlags": [
+        "finals_done",
+        "finals_inoue"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "couple_inoue",
+        "inoue_end"
+      ],
+      "affection": {
+        "inoue": 10
+      },
+      "grantAbilities": [
+        "ab_yomikiri"
+      ]
+    },
+    "winDialogueId": "dlg_inoue_confess"
+  },
+  {
+    "id": "ev_wafu_meet",
+    "type": "story",
+    "place": "denkigai",
+    "dayMin": 3,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_wafu"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_wafu_meet",
+    "effects": {
+      "setFlags": [
+        "met_wafu"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_strange",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 20,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "met_wafu",
+        "ufo_seen"
+      ],
+      "flagsForbidden": [
+        "wafu_strange"
+      ],
+      "affectionMin": null
+    },
+    "priority": 400,
+    "dialogueId": "dlg_wafu_strange",
+    "effects": {
+      "setFlags": [
+        "wafu_strange"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_incident",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 21,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_strange"
+      ],
+      "flagsForbidden": [
+        "wafu_arrested"
+      ],
+      "affectionMin": null
+    },
+    "priority": 450,
+    "dialogueId": "dlg_wafu_incident",
+    "effects": {
+      "setFlags": [
+        "wafu_arrested"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_interrogation",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 22,
+    "dayMax": 57,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_arrested"
+      ],
+      "flagsForbidden": [
+        "wafu_questioned"
+      ],
+      "affectionMin": null
+    },
+    "priority": 500,
+    "dialogueId": "dlg_wafu_interrogation",
+    "effects": {
+      "setFlags": [
+        "wafu_questioned"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_clue",
+    "type": "story",
+    "place": "outskirts",
+    "dayMin": 22,
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_investigate"
+      ],
+      "flagsForbidden": [
+        "alien_trace"
+      ],
+      "affectionMin": null
+    },
+    "priority": 600,
+    "dialogueId": "dlg_wafu_clue",
+    "effects": {
+      "setFlags": [
+        "alien_trace"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_epilogue",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 800,
+    "dialogueId": "dlg_wafu_epilogue",
+    "effects": {
+      "setFlags": [
+        "wafu_released"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_meet",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 3,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_fly"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_fly_meet",
+    "battle": "en_fly",
+    "effects": {
+      "setFlags": [
+        "met_fly"
+      ],
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_talk",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_fly_talk",
+    "repeatable": true,
+    "effects": {
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 8,
+          "attack": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_star",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 1,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [
+        "fly_star_told"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_fly_star",
+    "effects": {
+      "setFlags": [
+        "fly_star_told"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_ufo_flee",
+    "type": "story",
+    "place": "touge",
+    "weekdays": [
+      "sat"
+    ],
+    "dayMin": 1,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "fly_star_told"
+      ],
+      "flagsForbidden": [
+        "fly_ufo_fled"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_fly_ufo_flee",
+    "effects": {
+      "setFlags": [
+        "fly_ufo_fled"
+      ],
+      "train": [
+        {
+          "exp": 4,
+          "haste": 3
+        }
+      ],
+      "grantAbilities": [
+        "ab_nigeashi"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_ufo_seen",
+    "type": "story",
+    "place": "touge",
+    "weekdays": [
+      "sat"
+    ],
+    "dayMin": 1,
+    "dayMax": 55,
+    "conditions": {
+      "flagsRequired": [
+        "fly_ufo_fled"
+      ],
+      "flagsForbidden": [
+        "ufo_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_fly_ufo_seen",
+    "effects": {
+      "setFlags": [
+        "ufo_seen"
+      ],
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1
         }
       ]
     }

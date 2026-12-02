@@ -48,7 +48,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database(), random: new QueuedRandom(2));
 
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             Assert.That(result.Event.Id, Is.EqualTo("ev_match"));
             Assert.That(result.BattleEnemyIds.Count, Is.EqualTo(1));
@@ -61,7 +61,7 @@ namespace JeanKenChan.Tests
             var session = new GameSession(Database());
             session.Progress.SetCalendar(new GameCalendar(null, 7));
 
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             Assert.That(result.Event.Id, Is.EqualTo("ev_cup"));
             Assert.That(result.BattleEnemyIds, Is.EqualTo(new[] { "en_a", "en_b", "en_c" }));
@@ -71,7 +71,7 @@ namespace JeanKenChan.Tests
         public void 勝つと3つの手すべてに経験値が入る()
         {
             var session = new GameSession(Database());
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             var finish = session.FinishBattle(result, true);
 
@@ -89,7 +89,7 @@ namespace JeanKenChan.Tests
         public void いちばん勝った手の攻撃力だけが上がる()
         {
             var session = new GameSession(Database());
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             session.FinishBattle(result, true, Hand.Choki);
 
@@ -102,7 +102,7 @@ namespace JeanKenChan.Tests
         public void 一度も勝っていなければいちばん勝った手のごほうびは入らない()
         {
             var session = new GameSession(Database());
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             session.FinishBattle(result, true, null);
 
@@ -117,7 +117,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            session.ChooseArea("bench");
+            session.ReadyToAct().ChooseArea("bench");
 
             Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(4));
             Assert.That(session.Progress.Stats[Hand.Pa].Haste, Is.EqualTo(2));
@@ -154,7 +154,7 @@ namespace JeanKenChan.Tests
         public void 負けても少しだけ経験値が入る()
         {
             var session = new GameSession(Database());
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             session.FinishBattle(result, false);
 
@@ -167,7 +167,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
             session.Progress.SetCalendar(new GameCalendar(null, 7));
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
 
             var finish = session.FinishBattle(result, true);
 
@@ -188,7 +188,7 @@ namespace JeanKenChan.Tests
         public void 結果は1回しか反映できない()
         {
             var session = new GameSession(Database());
-            var result = session.ChooseArea("square").Result;
+            var result = session.ReadyToAct().ChooseArea("square").Result;
             session.FinishBattle(result, true);
 
             Assert.That(() => session.FinishBattle(result, true), Throws.InvalidOperationException);
@@ -199,7 +199,7 @@ namespace JeanKenChan.Tests
         {
             var source = new MemoryDataSource().Add("places.json", @"[ { ""id"": ""town"", ""name"": ""町"" } ]");
             var session = new GameSession(GameDatabaseLoader.Load(source));
-            var result = session.ChooseArea("town").Result;
+            var result = session.ReadyToAct().ChooseArea("town").Result;
 
             Assert.That(() => session.FinishBattle(result, true), Throws.InvalidOperationException);
         }

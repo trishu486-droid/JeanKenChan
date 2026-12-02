@@ -1,0 +1,44 @@
+{
+  "id": "dlg_fly_meet",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "夜の峠。展望台の駐車場に、改造車が何台も並んでいる。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "その真ん中で、赤いクーペにもたれかかっている女がいた。"
+    },
+    {
+      "id": "a3",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "あ？ 見ない顔だな。走りに来たのか？"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "いや、車は持ってない。"
+    },
+    {
+      "id": "a5",
+      "speaker": "fly",
+      "expression": "smile",
+      "text": "じゃあ何しに来たんだよ。……まあいい。ここのルール、知ってるか？"
+    },
+    {
+      "id": "a6",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "この峠じゃ、勝負は全部ジャンブレで決めんだよ。あたしに勝てたら、名前くらい覚えてやる。"
+    },
+    {
+      "id": "a7",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "フライだ。かかってきな。"
+    }
+  ]
+}

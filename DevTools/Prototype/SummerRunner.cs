@@ -20,8 +20,8 @@ namespace JeanKenChan.Prototype
             var random = new XorShiftRandom(seed);
             var session = new GameSession(database);
 
-            Console.WriteLine("=== じゃけチャン（試作版）===");
-            Console.WriteLine("夏休みは " + session.Calendar.Rules.TotalDays + "日、昼夜で合計 " +
+            Console.WriteLine("=== ジャンブレ！（試作版）===");
+            Console.WriteLine("夏休みは " + session.Calendar.Rules.TotalDays + "日、1日1行動で合計 " +
                               session.Calendar.Rules.TotalActions + " 行動。");
             Console.WriteLine("q でいつでもやめられます。");
 
@@ -29,7 +29,7 @@ namespace JeanKenChan.Prototype
             {
                 while (!session.Calendar.IsFinished)
                 {
-                    if (!PlayOneAction(database, session, random))
+                    if (!PlayOneDay(database, session, random))
                     {
                         break;
                     }
@@ -48,11 +48,53 @@ namespace JeanKenChan.Prototype
             return 0;
         }
 
-        private static bool PlayOneAction(GameDatabase database, GameSession session, IRandomSource random)
+        private static bool PlayOneDay(GameDatabase database, GameSession session, IRandomSource random)
         {
             var calendar = session.Calendar;
-            Ui.Rule(calendar.Day + "日目（" + calendar.WeekdayLabel + "） " + Ui.SlotLabel(calendar.Slot) +
-                    "（残り " + calendar.RemainingActions + " 行動）");
+            Ui.Rule(calendar.Day + "日目（" + calendar.WeekdayLabel + "）" +
+                    "（残り " + calendar.RemainingActions + " 日）");
+
+            var start = session.BeginDay();
+            if (start.Event != null)
+            {
+                Console.WriteLine();
+                Console.WriteLine("〔朝〕");
+                PlayEventResult(database, session, start.Event, random);
+            }
+
+            if (!start.SkipsAction)
+            {
+                PlayOneAction(database, session, random);
+            }
+
+            var end = session.EndDay();
+            if (end.Event != null)
+            {
+                Console.WriteLine();
+                Console.WriteLine("〔夜〕");
+                PlayEventResult(database, session, end.Event, random);
+            }
+
+            return end.HasNextDay;
+        }
+
+        private static void PlayEventResult(GameDatabase database, GameSession session, VisitResult result, IRandomSource random)
+        {
+            Console.WriteLine("【イベント】" + result.Event.Id);
+            if (result.HasDialogue)
+            {
+                PlayDialogue(database, session, result.Dialogue);
+            }
+
+            PrintEventOutcome(database, result);
+            if (result.HasBattle)
+            {
+                PlayBattles(database, session, result, random);
+            }
+        }
+
+        private static void PlayOneAction(GameDatabase database, GameSession session, IRandomSource random)
+        {
             PrintStatus(session);
 
             var areas = session.AvailablePlaces();
@@ -90,18 +132,7 @@ namespace JeanKenChan.Prototype
             Console.WriteLine();
             if (result.Event != null)
             {
-                Console.WriteLine("【イベント】" + result.Event.Id);
-                if (result.HasDialogue)
-                {
-                    PlayDialogue(database, session, result.Dialogue);
-                }
-
-                PrintEventOutcome(database, result);
-
-                if (result.HasBattle)
-                {
-                    PlayBattles(database, session, result, random);
-                }
+                PlayEventResult(database, session, result, random);
             }
             else if (result.Training != null)
             {
@@ -115,8 +146,6 @@ namespace JeanKenChan.Prototype
                     Console.WriteLine("  ＊ 行き先が増えた: " + database.Place(spot.Parent).Name + "の「" + spot.Name + "」");
                 }
             }
-
-            return result.HasNextAction;
         }
 
         /// <summary>
@@ -167,6 +196,10 @@ namespace JeanKenChan.Prototype
 
             var finish = session.FinishBattle(result, won, record.TopHand);
             PrintRewards(finish);
+            if (finish.Dialogue != null)
+            {
+                PlayDialogue(database, session, finish.Dialogue);
+            }
         }
 
         private static void PrintRewards(BattleFinish finish)
@@ -391,7 +424,7 @@ namespace JeanKenChan.Prototype
         private static void PrintSummary(GameSession session)
         {
             var progress = session.Progress;
-            Console.WriteLine(session.Calendar.Day + "日目 " + Ui.SlotLabel(session.Calendar.Slot) + " まで進んだ。");
+            Console.WriteLine(session.Calendar.Day + "日目まで進んだ。");
             foreach (var hand in JankenRule.AllHands())
             {
                 var stats = progress.Stats[hand];

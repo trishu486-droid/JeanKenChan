@@ -3,7 +3,8 @@ using System;
 namespace JeanKenChan.Core.Progress
 {
     /// <summary>
-    /// 日付と昼夜の進行を管理する。1日目の昼から始まり、最終日の夜で終わる。
+    /// 日付の進行を管理する。1日目から始まり、最終日の行動を終えると終わる。
+    /// 1日の行動回数は <see cref="GameRules.SlotsPerDay"/>（標準は1回。2にすると昼・夜の2行動になる）。
     /// </summary>
     public sealed class GameCalendar
     {
@@ -18,7 +19,7 @@ namespace JeanKenChan.Core.Progress
             }
 
             Day = day;
-            Slot = slot;
+            Slot = SlotsPerDay == 1 ? TimeSlot.Day : slot;
         }
 
         /// <summary>1 始まりの日付。</summary>
@@ -31,12 +32,17 @@ namespace JeanKenChan.Core.Progress
         /// <summary>残り行動回数（今いる枠を含む）。終了後は 0。</summary>
         public int RemainingActions => IsFinished
             ? 0
-            : (_rules.TotalDays - Day) * _rules.SlotsPerDay + (Slot == TimeSlot.Day ? 2 : 1);
+            : (_rules.TotalDays - Day) * SlotsPerDay + (SlotsPerDay - (int)Slot);
 
-        /// <summary>最終日の夜まで来ていて、これ以上進めないか。</summary>
-        public bool IsFinished => Day >= _rules.TotalDays && Slot == TimeSlot.Night && _finishedNightConsumed;
+        /// <summary>最終日の最後の行動まで終わっていて、これ以上進めないか。</summary>
+        public bool IsFinished => _finished;
 
-        private bool _finishedNightConsumed;
+        /// <summary>最終日か。</summary>
+        public bool IsLastDay => Day >= _rules.TotalDays;
+
+        private bool _finished;
+
+        private int SlotsPerDay => _rules.SlotsPerDay >= 2 ? 2 : 1;
 
         /// <summary>曜日。1日目を月曜として 0=月 … 6=日。</summary>
         public int Weekday => (Day - 1) % 7;
@@ -44,17 +50,18 @@ namespace JeanKenChan.Core.Progress
         /// <summary>曜日の1文字（月〜日）。</summary>
         public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);
 
-        /// <summary>日曜か（駅前じゃんけんカップの日）。</summary>
+        /// <summary>日曜か（駅前ジャンブレカップの日）。</summary>
         public bool IsSunday => Weekday == 6;
 
-        /// <summary>じゃけチャン決勝の日か。</summary>
+        /// <summary>RSPトーナメント決勝の日か。</summary>
         public bool IsFinalsDay => Day == _rules.FinalsDay;
 
         /// <summary>裏ボス（宇宙人）が発生しうる日か。</summary>
         public bool IsAlienDay => Day == _rules.AlienDay;
 
         /// <summary>
-        /// 1行動分進める。昼→夜、夜→翌日の昼。最終日の夜を消費すると <see cref="IsFinished"/> が立つ。
+        /// 1行動分進める。1日1行動なら翌日へ。昼夜の2行動なら昼→夜、夜→翌日の昼。
+        /// 最終日の最後の行動を消費すると <see cref="IsFinished"/> が立つ。
         /// </summary>
         /// <returns>まだ行動できる枠が残っていれば true。</returns>
         public bool Advance()
@@ -64,7 +71,7 @@ namespace JeanKenChan.Core.Progress
                 return false;
             }
 
-            if (Slot == TimeSlot.Day)
+            if (SlotsPerDay == 2 && Slot == TimeSlot.Day)
             {
                 Slot = TimeSlot.Night;
                 return true;
@@ -72,7 +79,7 @@ namespace JeanKenChan.Core.Progress
 
             if (Day >= _rules.TotalDays)
             {
-                _finishedNightConsumed = true;
+                _finished = true;
                 return false;
             }
 
@@ -83,7 +90,8 @@ namespace JeanKenChan.Core.Progress
 
         public override string ToString()
         {
-            return Day + "日目（" + WeekdayLabel + "） " + (Slot == TimeSlot.Day ? "昼" : "夜");
+            var date = Day + "日目（" + WeekdayLabel + "）";
+            return SlotsPerDay == 1 ? date : date + " " + (Slot == TimeSlot.Day ? "昼" : "夜");
         }
     }
 }

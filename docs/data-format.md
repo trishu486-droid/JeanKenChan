@@ -58,7 +58,6 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "type": "romance",
   "heroine": "heroine1",
   "place": "convenience_store",
-  "timeSlot": "night",
   "dayMin": 3,
   "dayMax": 20,
   "conditions": { "flagsRequired": [], "flagsForbidden": ["met_heroine1"], "affectionMin": null },
@@ -77,7 +76,10 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ```
 
 - `place` を省く（または `null`）と**どの場所でも**発生しうる（プロローグ・夏祭り・宇宙人などの固定イベント向け）
-- `timeSlot` を省くと昼夜どちらでも
+- `timing` は起きるタイミング。省くと行動の中（その場所を選んだとき）。`"before"` なら行動の前（朝）、`"after"` なら行動の後（夜）。行動の前後のイベントには `place` を書けない
+- `weekdays` は起きる曜日（`"mon"` 〜 `"sun"` の配列）。省くとどの曜日でも。1日目は月曜
+- `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
+- `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
 - `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
@@ -85,6 +87,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
 - `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
 - `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
+- `winDialogueId` / `loseDialogueId` は、バトルに勝ったあと／負けたあとに再生する会話。バトルのあるイベントにだけ書ける
 - `effects` / `onWin` / `onLose` の `train` は、経験値・ステータスのごほうび。経験値が溜まればレベルも上がる
   - オブジェクト1つでも、その配列でもよい
   - `hand` を省くと**3つの手すべて**、`gu`/`choki`/`pa` ならその手、`top` なら**そのバトルでいちばん多く勝った手**（`onWin`/`onLose` だけで使える。1回も勝っていなければ入らない）
@@ -99,20 +102,45 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 "effects": { "train": { "hand": "pa", "exp": 4, "attack": 2, "haste": 2 } }
 ```
 
+## abilities.json（特殊能力）
+
+```json
+{ "id": "ab_baigaeshi", "name": "倍返し", "description": "負けた次のターンに勝つと、威力 +50%。",
+  "cost": 3, "trigger": "comeback", "percent": 50,
+  "obtain": { "type": "event", "eventId": "ev_aki_guide" } }
+```
+
+| `trigger` | 中身 | 使う数値 |
+|---|---|---|
+| `drawHeal` | あいこのとき HP 回復 | `amount` |
+| `drawGauge` | あいこのときゲージ増加 | `amount` |
+| `comeback` | 負けた次のターンに勝つと威力アップ | `percent` |
+| `afterDraw` | あいこの次のターンに勝つと威力アップ（`amount: 1` でクリティカル確定） | `percent`, `amount` |
+| `firstStrike` | 1ターン目に勝つと威力アップ | `percent` |
+| `lowHpPower` | HP が `amount`% 以下のとき威力アップ | `amount`, `percent` |
+| `streak` | 連勝するたびに威力アップ（最大 `max`%） | `percent`, `max` |
+| `criticalUp` | クリティカル率アップ | `amount` |
+| `winHeal` | 勝つと HP 回復（`amount` ＋ 与えたダメージの `percent`%） | `amount`, `percent` |
+| `loseGuard` | 負けたときのダメージを減らす | `percent` |
+| `startGauge` | ゲージが溜まった状態で始まる | `amount` |
+| `lastStand` | 1バトルに1回、倒れずに HP 1 で耐え、最大 HP の `percent`% まで回復 | `percent` |
+
+- `obtain` はウェポンと同じ（`initial` / `levelUp`（`hand` と `level`）/ `event` / `none`）
+- イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
+
 ## places.json
 
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
 
 ```json
-{ "id": "shopping_street", "name": "商店街", "timeSlots": ["day", "night"] }
+{ "id": "denkigai", "name": "デンキ街" }
 ```
 
 ```json
 {
   "id": "game_center",
   "name": "ゲーセン",
-  "parent": "shopping_street",
-  "timeSlots": ["day", "night"],
+  "parent": "denkigai",
   "requiredFlags": ["met_ribbon"],
   "dayMax": 57,
   "gain": { "haste": 2 }
@@ -122,7 +150,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | 項目 | 内容 |
 |---|---|
 | `parent` | 属するエリアのID。省くとエリアになる（2段まで） |
-| `timeSlots` | 行ける行動枠。省くといつでも |
+| `timeSlots` | 昼夜の2行動制の名残。1日1行動の標準では書かない |
 | `requiredFlags` | 行けるようになるのに必要なフラグ。出会いで行き先を増やすのに使う |
 | `forbiddenFlags` | このフラグが1つでも立っていたら行けない（活動休止・閉店など） |
 | `dayMin` / `dayMax` | 行ける期間（閉店など） |

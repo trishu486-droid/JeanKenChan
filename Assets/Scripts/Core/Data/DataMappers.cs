@@ -76,6 +76,56 @@ namespace JeanKenChan.Core.Data
             return weapon;
         }
 
+        public static AbilityDef Ability(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " [" + id + "]";
+            var triggerId = JsonFields.RequiredString(json, "trigger", itemPath);
+            if (!AbilityTriggers.TryGetValue(triggerId, out var trigger))
+            {
+                throw new DataLoadException(
+                    "\"trigger\" が分かりません（\"" + triggerId + "\"）。使えるのは " +
+                    string.Join(" / ", AbilityTriggers.Keys) + "。", itemPath);
+            }
+
+            var ability = new AbilityDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                Description = JsonFields.OptionalString(json, "description", itemPath, ""),
+                Cost = JsonFields.OptionalInt(json, "cost", itemPath),
+                Trigger = trigger,
+                Amount = JsonFields.OptionalInt(json, "amount", itemPath),
+                Percent = JsonFields.OptionalInt(json, "percent", itemPath),
+                Max = JsonFields.OptionalInt(json, "max", itemPath),
+                Obtain = Obtain(JsonFields.ObjectMember(json, "obtain", itemPath), itemPath),
+            };
+
+            if (ability.Cost < 0)
+            {
+                throw new DataLoadException("\"cost\" は 0 以上にしてください。", itemPath);
+            }
+
+            return ability;
+        }
+
+        private static readonly Dictionary<string, AbilityTrigger> AbilityTriggers =
+            new Dictionary<string, AbilityTrigger>(StringComparer.Ordinal)
+            {
+                { "drawHeal", AbilityTrigger.DrawHeal },
+                { "drawGauge", AbilityTrigger.DrawGauge },
+                { "comeback", AbilityTrigger.Comeback },
+                { "afterDraw", AbilityTrigger.AfterDraw },
+                { "firstStrike", AbilityTrigger.FirstStrike },
+                { "lowHpPower", AbilityTrigger.LowHpPower },
+                { "streak", AbilityTrigger.Streak },
+                { "criticalUp", AbilityTrigger.CriticalUp },
+                { "winHeal", AbilityTrigger.WinHeal },
+                { "loseGuard", AbilityTrigger.LoseGuard },
+                { "startGauge", AbilityTrigger.StartGauge },
+                { "lastStand", AbilityTrigger.LastStand },
+            };
+
         private static IReadOnlyList<WeaponEffect> WeaponEffects(JsonValue json, string path)
         {
             var members = JsonFields.ArrayMembers(json, "effects", path);
@@ -151,10 +201,15 @@ namespace JeanKenChan.Core.Data
                 Heroine = JsonFields.OptionalString(json, "heroine", itemPath),
                 Place = JsonFields.OptionalString(json, "place", itemPath),
                 TimeSlot = timeSlotId == null ? (TimeSlot?)null : ParseTimeSlot(timeSlotId, itemPath),
+                Timing = ParseTiming(JsonFields.OptionalString(json, "timing", itemPath), itemPath),
+                EndsDay = JsonFields.OptionalBool(json, "endsDay", itemPath),
+                Weekdays = ParseWeekdays(JsonFields.StringList(json, "weekdays", itemPath), itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
+                WinDialogueId = JsonFields.OptionalString(json, "winDialogueId", itemPath),
+                LoseDialogueId = JsonFields.OptionalString(json, "loseDialogueId", itemPath),
                 BattleEnemyIds = BattleSequence(json, itemPath),
                 BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
@@ -174,7 +229,54 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"battle\"/\"battles\" と \"battlePool\" は同時に使えません。", itemPath);
             }
 
+            if (def.Timing != EventTiming.Visit && def.Place != null)
+            {
+                throw new DataLoadException("行動の前後に起きるイベントには \"place\" を書けません。", itemPath);
+            }
+
+            if (def.EndsDay && def.Timing != EventTiming.BeforeAction)
+            {
+                throw new DataLoadException("\"endsDay\" は \"timing\": \"before\" のイベントにだけ書けます。", itemPath);
+            }
+
             return def;
+        }
+
+        private static readonly string[] WeekdayIds = { "mon", "tue", "wed", "thu", "fri", "sat", "sun" };
+
+        private static IReadOnlyList<int> ParseWeekdays(IReadOnlyList<string> ids, string path)
+        {
+            var list = new List<int>();
+            foreach (var id in ids)
+            {
+                var index = Array.IndexOf(WeekdayIds, id);
+                if (index < 0)
+                {
+                    throw new DataLoadException(
+                        "\"weekdays\" は mon / tue / wed / thu / fri / sat / sun で書きます（\"" + id + "\"）。", path);
+                }
+
+                list.Add(index);
+            }
+
+            return list;
+        }
+
+        private static EventTiming ParseTiming(string id, string path)
+        {
+            switch (id)
+            {
+                case null:
+                case "visit":
+                    return EventTiming.Visit;
+                case "before":
+                    return EventTiming.BeforeAction;
+                case "after":
+                    return EventTiming.AfterAction;
+                default:
+                    throw new DataLoadException(
+                        "\"timing\" は \"before\" / \"visit\" / \"after\" のどれかです（\"" + id + "\"）。", path);
+            }
         }
 
         /// <summary>"battle"（1人）と "battles"（連戦）を、戦う順の一覧にまとめる。</summary>
@@ -220,6 +322,7 @@ namespace JeanKenChan.Core.Data
                 UnlockAffectionMeter = JsonFields.OptionalString(json, "unlockAffectionMeter", path),
                 Affection = JsonFields.IntMap(json, "affection", path),
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
+                GrantAbilityIds = JsonFields.StringList(json, "grantAbilities", path),
                 Trains = TrainEffects(json, path),
             };
         }
@@ -296,6 +399,7 @@ namespace JeanKenChan.Core.Data
                 Hands = hands,
                 DeckWeaponIds = JsonFields.StringList(json, "deck", itemPath),
                 Strategy = JsonFields.OptionalString(json, "strategy", itemPath, "simple"),
+                AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
             };
         }
 

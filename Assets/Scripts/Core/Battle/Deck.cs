@@ -22,6 +22,7 @@ namespace JeanKenChan.Core.Battle
     /// <summary>
     /// 3つの手 × 3種類のスロットにウェポンを割り当てたデッキ。
     /// メインウェポンは各手に必須、サブ・スペシャルは任意。
+    /// ほかに特殊能力を1つだけ装備できる（コストはウェポンと同じ上限から払う）。
     /// </summary>
     public sealed class Deck
     {
@@ -90,12 +91,15 @@ namespace JeanKenChan.Core.Battle
             }
         }
 
-        /// <summary>デッキ全体のコスト。</summary>
+        /// <summary>装備している特殊能力。無ければ null。1つだけ装備できる。</summary>
+        public AbilityDef Ability { get; set; }
+
+        /// <summary>デッキ全体のコスト（特殊能力を含む）。</summary>
         public int TotalCost
         {
             get
             {
-                var total = 0;
+                var total = Ability != null ? Ability.Cost : 0;
                 foreach (var weapon in All())
                 {
                     total += weapon.Cost;

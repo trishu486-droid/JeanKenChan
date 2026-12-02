@@ -10,12 +10,16 @@ namespace JeanKenChan.Core.Battle
     ///
     /// 組み方:
     ///   1. 各手のメインウェポンを先に確保する（威力の高いもの）
-    ///   2. 残ったコストで、威力の高いサブ・スペシャルから詰める
+    ///   2. 特殊能力を1つ付ける（コストが高い＝強いものから、残りコストに収まるもの）
+    ///   3. 残ったコストで、威力の高いサブ・スペシャルから詰める
     /// 威力が同じときはID順。同じ所持品なら毎回同じデッキになる。
     /// </summary>
     public static class DeckBuilder
     {
-        public static Deck BuildWithinCost(IEnumerable<WeaponDef> owned, int costCapacity)
+        public static Deck BuildWithinCost(
+            IEnumerable<WeaponDef> owned,
+            int costCapacity,
+            IEnumerable<AbilityDef> ownedAbilities = null)
         {
             if (owned == null)
             {
@@ -41,6 +45,25 @@ namespace JeanKenChan.Core.Battle
                     deck.Set(weapon);
                     cost += weapon.Cost;
                     break;
+                }
+            }
+
+            if (ownedAbilities != null)
+            {
+                var abilities = new List<AbilityDef>(ownedAbilities);
+                abilities.Sort((a, b) =>
+                {
+                    var byCost = b.Cost.CompareTo(a.Cost);
+                    return byCost != 0 ? byCost : string.CompareOrdinal(a.Id, b.Id);
+                });
+                foreach (var ability in abilities)
+                {
+                    if (cost + ability.Cost <= costCapacity)
+                    {
+                        deck.Ability = ability;
+                        cost += ability.Cost;
+                        break;
+                    }
                 }
             }
 

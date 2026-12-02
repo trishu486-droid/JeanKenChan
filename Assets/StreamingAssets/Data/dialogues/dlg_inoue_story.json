@@ -1,0 +1,121 @@
+{
+  "id": "dlg_inoue_story",
+  "nodes": [
+    {
+      "id": "s1",
+      "speaker": null,
+      "text": "閉店間際のファミレス。今日はなぜか、井上の方から話しかけてきた。"
+    },
+    {
+      "id": "s2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ねえ。なんでRSPトーナメントなんか出るの。あなた、正直そんなに強くないでしょ。"
+    },
+    {
+      "id": "s3",
+      "speaker": "player",
+      "text": "……振られたんだよ。ジャンブレが弱いからって。"
+    },
+    {
+      "id": "s4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……それで？ 見返すため？"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "どう答える？",
+      "choices": [
+        {
+          "text": "そうだよ。勝てば全部チャラだ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "inoue": -5
+            }
+          }
+        },
+        {
+          "text": "井上もやればいいのに。向いてそうだし",
+          "next": "b1",
+          "effects": {
+            "affection": {
+              "inoue": -15
+            },
+            "setFlags": [
+              "inoue_bad"
+            ]
+          }
+        },
+        {
+          "text": "最初はな。でも今は、負けても相手のこと考えるのが楽しいんだ",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "inoue": 10
+            },
+            "setFlags": [
+              "inoue_resolved"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……そう。"
+    },
+    {
+      "id": "x2",
+      "speaker": null,
+      "text": "井上はそれ以上、何も聞かなかった。",
+      "end": true
+    },
+    {
+      "id": "b1",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……やらないって、言ったよね。"
+    },
+    {
+      "id": "b2",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "みんなそう。私が何かできると分かると、やらせようとする。"
+    },
+    {
+      "id": "b3",
+      "speaker": null,
+      "text": "その日を最後に、井上はファミレスに来なくなった。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "g2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……負けても、楽しい、か。"
+    },
+    {
+      "id": "g3",
+      "speaker": null,
+      "text": "井上はしばらくグラスの氷を見ていた。それから伝票を持って、黙って立ち上がった。"
+    },
+    {
+      "id": "g4",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "今日は、私がおごる。",
+      "end": true
+    }
+  ]
+}

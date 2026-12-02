@@ -33,6 +33,9 @@ namespace JeanKenChan.Core.Events
         /// <summary>入手するウェポンID。</summary>
         public IReadOnlyList<string> GrantWeaponIds { get; set; } = Array.Empty<string>();
 
+        /// <summary>入手する特殊能力ID。</summary>
+        public IReadOnlyList<string> GrantAbilityIds { get; set; } = Array.Empty<string>();
+
         /// <summary>
         /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>
@@ -65,11 +68,23 @@ namespace JeanKenChan.Core.Events
         /// <summary>恋愛イベントの対象ヒロインID。</summary>
         public string Heroine { get; set; }
 
-        /// <summary>発生するぶらつき先。null なら場所を問わない。</summary>
+        /// <summary>発生するぶらつき先。null なら場所を問わない。行動の前後に起きるイベントは常に null。</summary>
         public string Place { get; set; }
 
-        /// <summary>発生する行動枠。null なら昼夜どちらでも。</summary>
+        /// <summary>起きるタイミング（行動の前・行動の中・行動の後）。</summary>
+        public EventTiming Timing { get; set; } = EventTiming.Visit;
+
+        /// <summary>
+        /// 行動の前に起きるイベントで、その日の行動を使い切るか（決勝など）。
+        /// true なら行き先は選ばず、そのまま行動の後へ進む。
+        /// </summary>
+        public bool EndsDay { get; set; }
+
+        /// <summary>発生する行動枠。null なら昼夜どちらでも。1日1行動では使わない（昼夜の2行動制の名残）。</summary>
         public TimeSlot? TimeSlot { get; set; }
+
+        /// <summary>起きる曜日（0=月 … 6=日）。空ならどの曜日でも。</summary>
+        public IReadOnlyList<int> Weekdays { get; set; } = Array.Empty<int>();
 
         public int DayMin { get; set; } = 1;
 
@@ -81,6 +96,12 @@ namespace JeanKenChan.Core.Events
         public int Priority { get; set; }
 
         public string DialogueId { get; set; }
+
+        /// <summary>バトルに勝ったあとに再生する会話。無ければ null。</summary>
+        public string WinDialogueId { get; set; }
+
+        /// <summary>バトルに負けたあとに再生する会話。無ければ null。</summary>
+        public string LoseDialogueId { get; set; }
 
         /// <summary>
         /// このイベントで戦う相手のID。並んでいる順に戦い、負けたらそこで終わる（大会の連戦）。

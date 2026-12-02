@@ -41,6 +41,24 @@ namespace JeanKenChan.Core.Battle
 
         public bool IsDefeated => Hp <= 0;
 
+        /// <summary>装備している特殊能力（デッキのもの）。無ければ null。</summary>
+        public AbilityDef Ability => Deck.Ability;
+
+        /// <summary>前のターンの結果（この Fighter から見て）。1ターン目は null。</summary>
+        public Janken.JankenOutcome? LastOutcome { get; internal set; }
+
+        /// <summary>今の連勝数。</summary>
+        public int WinStreak { get; internal set; }
+
+        /// <summary>「倒れるはずのダメージを耐える」特殊能力を、このバトルでもう使ったか。</summary>
+        public bool LastStandUsed { get; internal set; }
+
+        /// <summary>その種類の特殊能力を装備しているか。</summary>
+        public bool Has(AbilityTrigger trigger)
+        {
+            return Ability != null && Ability.Trigger == trigger;
+        }
+
         /// <summary>そのウェポンが使えるようになるまでの残りターン数。</summary>
         public int CooldownOf(string weaponId)
         {

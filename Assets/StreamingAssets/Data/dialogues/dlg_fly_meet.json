@@ -2,43 +2,33 @@
   "id": "dlg_fly_meet",
   "nodes": [
     {
-      "id": "a1",
+      "id": "m1",
       "speaker": null,
-      "text": "夜の峠。展望台の駐車場に、改造車が何台も並んでいる。"
+      "text": "夜の峠。展望台の駐車場に、改造したスポーツカーが何台も並んでいる。"
     },
     {
-      "id": "a2",
-      "speaker": null,
-      "text": "その真ん中で、赤いクーペにもたれかかっている女がいた。"
-    },
-    {
-      "id": "a3",
+      "id": "m2",
       "speaker": "fly",
-      "expression": "grin",
-      "text": "あ？ 見ない顔だな。走りに来たのか？"
+      "expression": "normal",
+      "text": "見ねえ顔だな。ここは走り屋の峠だぜ。"
     },
     {
-      "id": "a4",
+      "id": "m3",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "……っても、この街じゃ勝負は全部ジャンブレで決めんだ。おれに勝てたら、名前くらい覚えてやるよ。"
+    },
+    {
+      "id": "m4",
       "speaker": "player",
-      "text": "いや、車は持ってない。"
+      "text": "車で勝負じゃないのかよ。"
     },
     {
-      "id": "a5",
+      "id": "m5",
       "speaker": "fly",
-      "expression": "smile",
-      "text": "じゃあ何しに来たんだよ。……まあいい。ここのルール、知ってるか？"
-    },
-    {
-      "id": "a6",
-      "speaker": "fly",
-      "expression": "grin",
-      "text": "この峠じゃ、勝負は全部じゃんけんで決めんだよ。あたしに勝てたら、名前くらい覚えてやる。"
-    },
-    {
-      "id": "a7",
-      "speaker": "fly",
-      "expression": "grin",
-      "text": "フライだ。かかってきな。"
+      "expression": "smirk",
+      "text": "車は傷つくだろうが。ほら、構えな。",
+      "end": true
     }
   ]
 }

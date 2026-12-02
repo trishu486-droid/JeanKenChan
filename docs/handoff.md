@@ -1,0 +1,143 @@
+# 引き継ぎメモ（スマホ側のセッション → PC の Unity 側のセッションへ）
+
+ブランチ `claude/sharp-tesla-5cst0n` に、スマホ側のセッションで入れた変更のまとめ。
+Unity 側で作業を始める前、または区切りのいいところで、まずこれを読む。
+
+## 取り込み方
+
+1. 今の作業をコミットする
+2. `git pull`（または `git fetch origin claude/sharp-tesla-5cst0n && git merge FETCH_HEAD`）で取り込む
+3. ぶつかった箇所は**両方の変更を残す**形で直す。リモート側の変更は、データ（JSON）、Core のコード、テスト、資料が中心
+4. `dotnet test DevTools/CoreTests/CoreTests.csproj` を回して、全部通ることを確かめてからプッシュする
+
+## Unity 側で対応が要ること（チェックリスト）
+
+### 1. 1日の進め方が変わった（いちばん大事）
+
+- **1日1行動**になった（60日＝60行動）。昼・夜の2行動制はやめた
+- 1日は必ずこの順に進める。順番を飛ばすと `InvalidOperationException`
+
+```
+var start = session.BeginDay();        // 朝：行動の前のイベント
+if (start.Event != null) { 会話・バトルを再生 }
+if (!start.SkipsAction)
+{
+    var choice = session.ChooseArea(areaId);   // 今までどおり
+    var result = choice.NeedsSpotChoice ? session.Visit(spotId) : choice.Result;
+    会話・バトル・トレーニング結果を再生
+}
+var end = session.EndDay();            // 夜：行動の後のイベント。ここで日付が進む
+if (end.Event != null) { 会話・バトルを再生 }
+if (!end.HasNextDay) { 夏休みおわり }
+```
+
+- `Visit` はもう日付を進めない。日付は `EndDay` で進む
+- `VisitResult.HasNextAction` は使わない（`[Obsolete]`）。代わりに `DayEnd.HasNextDay`
+- `GameSession.Phase`（`BeforeAction` / `Action` / `AfterAction` / `Finished`）で、今どの段階かが分かる
+- **決勝**は `BeginDay` で起きて、`DayStart.SkipsAction` が true になる（その日は行き先を選ばない）
+- 警察の事情聴取（ワフワフさん）も同じく、朝に起きてその日の行動を使い切る
+- `DayStart.Event` / `DayEnd.Event` は `VisitResult`。`Place` が null なだけで、会話・バトル・`FinishBattle` は今までと同じ扱い
+
+### 2. バトルのあとの会話
+
+- `FinishBattle` の結果（`BattleFinish`）に `Dialogue` が入ることがある。null でなければ、バトルのあとに再生する
+- 今使っているのは、井上に決勝で勝ったあとの告白、宇宙人に勝ったあとの会話
+
+### 3. 昼・夜の表示をなくす
+
+- 日付表示は「8/14（日）」のように日付と曜日だけ。`GameCalendar.ToString()` も「14日目（日）」になった
+- `Calendar.Slot` は常に `Day`。昼夜で背景や行き先を切り替える処理があれば外す
+- 行き先の「昼だけ」「夜だけ」もなくなった（データから `timeSlots` を消した）
+
+### 4. 名前の変更
+
+| 前 | 今 |
+|---|---|
+| じゃんけん（この世界の勝負） | **ジャンブレ** |
+| じゃけチャン（大会） | **RSPトーナメント** |
+| じゃけチャン王者 | **RSPチャンピオン** |
+| 駅前じゃんけんカップ | **駅前ジャンブレカップ** |
+| ゲームのタイトル | **ジャンブレ！** |
+| 舞台の町 | **星見町（ほしみちょう）** |
+| 商店街・繁華街（2エリア） | **デンキ街**（1エリアにまとめた） |
+
+- 行き先の id：`shopping_street` と `downtown` は、どちらも **`denkigai`** になった。Unity 側で id を直接書いていたら直す
+- 遊びのじゃんけん（めあのじゃんけんチェキなど）と、手や勝敗判定そのものの説明は「じゃんけん」のまま
+- コードの名前（`Janken` 名前空間など）とリポジトリ名は変えていない
+
+### 5. 増えたデータ
+
+- **キャラ（話し手）**：`inoue`（井上）、`wafuwafu`（ワフワフさん）、`detective`（刑事）、`clerk`（店員）、`announcer`（実況）
+  - 使っている表情：井上 `normal` `cold` `smile` `shy` `surprised` `sad`、ワフワフさん `normal` `cold` `happy` `blank` `sad`
+  - 仮画像は `Assets/Art/Characters/` に作ってある（`DevTools/Placeholders/make_placeholders.py`）
+- **行き先**：`family_restaurant`（ファミレス。デンキ街の中、井上と出会うと行ける）。仮の背景あり
+- **フライ**：ヒロインから外し、**男性のキーマン**（峠の走り屋）にした。峠（`touge`）は最初から行ける。表情 `normal` `smirk` `surprised` `sweat`
+- **敵**：`en_inoue`（決勝の井上）
+- **イベントの書き方**：`timing`（`"before"` / `"after"`）、`endsDay`、`winDialogueId` / `loseDialogueId`、`weekdays`（起きる曜日）を足した。詳しくは [data-format.md](data-format.md)
+
+### 6. 本物の絵が入った（通常立ち絵と背景）
+
+- **キャラの通常立ち絵**（背景を透明にした PNG、1696×2528）：`Assets/Art/Characters/<id>/<id>_normal.png`
+  - ribbon, mea, run, nana, inoue, aki, champion, shal, fly, yankee, player（主人公）, alien, wafuwafu
+  - 表情差分（`_smile` など）はまだ仮画像のまま。全員同じ大きさの画像なので、並べたときの縮尺は揃っている
+- **背景**（2000×1116 前後）：`Assets/Art/Backgrounds/<id>.png`
+  - 行き先と同じ名前：`denkigai`（昼）、`maid_cafe`、`street_square`、`touge`
+  - 新しく増えた名前：`room`（主人公の部屋・日常画面）、`denkigai_night`（デンキ街の夜）、`denkigai_alley`（裏路地。ライブハウスの入口）
+  - ほかの行き先はまだ仮画像
+- 元の画像は `Art/Source/`、画面イメージ（タイトル・バトルの見た目の参考）は `Art/Concept/`。どちらも Unity の外に置いてある
+
+### 7. 特殊能力（新しい仕組み）
+
+- デッキに**1つだけ**、コストを払って装備するパッシブ能力。コストはウェポンと同じ上限から払う
+  - データ：`abilities.json`（`AbilityDef`）。装備：`Deck.Ability`（`Deck.TotalCost` に含まれる）
+  - 進行状況：持っているもの `GameProgress.OwnedAbilityIds`、装備中 `GameProgress.EquippedAbilityId`（セーブされる）
+  - おまかせ編成：`DeckBuilder.BuildWithinCost(weapons, capacity, ownedAbilities)` で、入る中でいちばん強いものを付ける
+- 手に入ったものは `VisitResult.UnlockedAbilities` / `BattleFinish.UnlockedAbilities` に入る。**UI で通知を出す**
+- **デッキ編成画面に「特殊能力」の枠を1つ足す**。選んだら `EquippedAbilityId` に入れる
+- バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したときに演出を出すと分かりやすい
+- 彼女の特典は「技」から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
+
+## 物語で決まったこと（要約）
+
+詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
+
+- **井上**：本音の場面で主人公の話を聞き、主人公に知られないままジャンブレに向き合うと決める。条件（好感度60以上、BADでない、他の子と付き合っていない）を満たすと、**決勝の相手が王者ではなく井上**になる。勝つと彼女
+- **フライの「イベント流れ星」**：峠の2回目で「毎週土曜の夜に山が光る」と聞く → 土曜に行くと光から全力で逃げる → 次の土曜に山の上で UFO を見る。ここからワフワフさんの洗脳が始まる
+- **ワフワフさん**：たぬきの着ぐるみが好きで、子ども好きなだけのおじさん。宇宙人に洗脳されて部品を盗み、逮捕される。UFO を見て、事情聴取で「調べる」を選び、郊外で手がかりを見つけた周だけ、59日目に**宇宙人（裏ボス）**が来る。勝つと、60日目の夜に釈放されたワフワフさんが子どもたちのところに戻る後日談
+- **るん**：ライブで正体が明かされる → 電話に出なくなる → かけ続けると外で再会 → 引退ライブのあと恋人に（前回から変わらず）
+- **バランス**：1日1行動に合わせて伸びを調整済み。ハイブリッドがいちばん強い（決勝の勝率は約62%）が、差は小さめ。[balance.md](balance.md)
+
+## 見た目の方針（UI を作るとき）
+
+- 主人公は**長い前髪で目が隠れている**（目は見せない）。立ち絵もある
+- 絵柄は今どきのギャルゲー風。りぼんの立ち絵が全員の見本
+- **日常画面**は主人公の部屋。朝に「今日は何をするか」を決める。行き先は道路の案内標識、日付は日めくり、カーソルはじゃんけんの手
+- 夜は「1日の終わり（今日のふりかえり）」の画面
+- **バトル**は格闘ゲーム風（大きな HP バー、ちびキャラ同士）。決勝はテレビのスポーツ中継風
+- 画面イメージのプロンプト集：https://claude.ai/artifact/94nr9hyeGnWyTRoE9xJ8Rf （元データは `DevTools/ArtPrompts/`、生成物は [art-direction.md](art-direction.md)）
+- Gemini で作った画面は**見た目の参考**。実際の UI は Unity で組む。パーツ（看板ボタン、日めくり、手のカーソル、HP バーの枠など）は別に用意する
+
+## まだ決めていないこと
+
+- **体力**のような仕組みを入れるか（今はハイブリッドとトレーニング一筋がほぼ同じ強さ）
+
+- **体力**のような仕組み（同じことばかりだと伸びが落ちる）を入れて、ハイブリッドの強さをはっきりさせるか
+- 一周で彼女は1人だけのルールを、井上以外でどう守るか（本命の仕組み）
+- 負けたときの「あきの反省会」とデスペナ
+- RSPチャンピオンと宇宙人の見た目（プロンプトは仮）
+- 「読み切り」の本来の効果（次の相手の手が分かる）を作るか
+- めあ・なーちゃんのルートの続き、宣言じゃんけんなどの新しい戦い方
+
+## 確かめるコマンド
+
+```bash
+dotnet test DevTools/CoreTests/CoreTests.csproj
+```
+
+```bash
+dotnet run --project DevTools/Prototype
+```
+
+```bash
+dotnet run --project DevTools/Prototype -- --playstyle all --summers 40
+```

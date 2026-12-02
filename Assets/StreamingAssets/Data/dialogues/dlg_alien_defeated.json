@@ -1,0 +1,28 @@
+{
+  "id": "dlg_alien_defeated",
+  "nodes": [
+    {
+      "id": "d1",
+      "speaker": "alien",
+      "expression": "normal",
+      "text": "……ワレラノ、マケダ。コノ星ノ、ジャンブレハ……ツヨイ。"
+    },
+    {
+      "id": "d2",
+      "speaker": null,
+      "text": "空の光がほどけるように消えて、星見町の夜に、いつもの虫の声が戻ってきた。"
+    },
+    {
+      "id": "d3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "……おい。明日、決勝だぞ。寝ろ。"
+    },
+    {
+      "id": "d4",
+      "speaker": "player",
+      "text": "お前もな。",
+      "end": true
+    }
+  ]
+}

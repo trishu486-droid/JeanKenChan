@@ -1,0 +1,39 @@
+{
+  "id": "dlg_inoue_confess",
+  "nodes": [
+    {
+      "id": "c1",
+      "speaker": null,
+      "text": "表彰式が終わった会場の裏。井上が、手すりにもたれて待っていた。"
+    },
+    {
+      "id": "c2",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "……負けた。でも、ちゃんと相手を見て負けた。"
+    },
+    {
+      "id": "c3",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "グーの後にグー、もう出さなくなったね。"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "見てる人がいたからな。"
+    },
+    {
+      "id": "c5",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……ねえ。ゼミの外でも、向かいに座っていい？"
+    },
+    {
+      "id": "c6",
+      "speaker": null,
+      "text": "夏休みの最後の日。ふたりの関係のルールが、ひとつ消えた。",
+      "end": true
+    }
+  ]
+}

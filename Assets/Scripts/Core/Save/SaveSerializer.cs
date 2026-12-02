@@ -57,6 +57,8 @@ namespace JeanKenChan.Core.Save
                 { "affectionUnlocked", StringArray(progress.AffectionUnlocked) },
                 { "ownedWeapons", StringArray(progress.OwnedWeaponIds) },
                 { "deck", StringArray(progress.DeckWeaponIds) },
+                { "ownedAbilities", StringArray(progress.OwnedAbilityIds) },
+                { "ability", progress.EquippedAbilityId == null ? JsonValue.Null : JsonValue.FromString(progress.EquippedAbilityId) },
                 { "zukan", StringArray(progress.ZukanWeaponIds) },
             };
 
@@ -122,6 +124,8 @@ namespace JeanKenChan.Core.Save
             AddAll(JsonFields.StringList(root, "ownedWeapons", path), progress.OwnedWeaponIds);
             AddAll(JsonFields.StringList(root, "zukan", path), progress.ZukanWeaponIds);
             progress.DeckWeaponIds.AddRange(JsonFields.StringList(root, "deck", path));
+            AddAll(JsonFields.StringList(root, "ownedAbilities", path), progress.OwnedAbilityIds);
+            progress.EquippedAbilityId = JsonFields.OptionalString(root, "ability", path);
 
             foreach (var pair in JsonFields.IntMap(root, "affection", path))
             {
