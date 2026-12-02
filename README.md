@@ -2,8 +2,8 @@
 
 じゃんけん × 恋愛アドベンチャー。仕様は [docs/game-design.md](docs/game-design.md)。
 
-今の状態: **Unity プロジェクト本体はまだ無く、Unity に依存しないゲームロジックとデータだけがある段階。**
-ロジックは `Assets/` 以下の最終的な置き場所に、そのまま入れてある（Unity プロジェクトを作ればそのまま読み込まれる）。
+今の状態: **Unity プロジェクトを作成済み（Unity 6.3 LTS / Universal 2D）。ゲームロジックとデータはあり、画面（UI・シーン）はこれから。**
+このフォルダを Unity Hub で開けばそのまま動く。手順は [docs/unity-setup.md](docs/unity-setup.md)。
 
 ## 中身
 
@@ -84,7 +84,7 @@ Unity 側では Window → General → Test Runner → EditMode から同じテ�
 
 ## これから
 
-1. Unity プロジェクトを作る → [docs/unity-setup.md](docs/unity-setup.md) の手順どおりに進める
+1. Unity でプロジェクトを開いて動作を確かめる → [docs/unity-setup.md](docs/unity-setup.md)
 2. バトルを遊んで数値を詰める → [docs/balance.md](docs/balance.md)
 3. 仮に決めた数値・仕様は [docs/decisions.md](docs/decisions.md) にまとめてある（要確認の項目つき）
 4. データの書き方は [docs/data-format.md](docs/data-format.md)

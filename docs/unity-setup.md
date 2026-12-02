@@ -1,59 +1,49 @@
-# Unity プロジェクトの作り方（手元での作業手順）
+# Unity プロジェクトの開き方と確認手順
 
-この環境には Unity エディタが無いため、プロジェクト本体の作成は手元で行う。
-**既にあるファイル（`Assets/` や `.gitignore` など）は消さずに、同じフォルダに Unity プロジェクトを作る。**
+Unity プロジェクトは作成済み（2026-12-02）。このリポジトリのフォルダがそのまま Unity プロジェクトになっている。
 
-## 1. Unity のインストール
+| 項目 | 内容 |
+|---|---|
+| Unity のバージョン | **Unity 6.3 LTS（6000.3.29f1）**。`ProjectSettings/ProjectVersion.txt` で固定 |
+| テンプレート | **Universal 2D**（URP の 2D。Unity 6.3 に同梱のテンプレート） |
+| シーン | `Assets/Scenes/SampleScene.unity`（テンプレートのまま。本番のシーンができたら消してよい） |
+| URP の設定 | `Assets/Settings/`（テンプレートのまま） |
+
+バージョンを上げるときは相談のうえで行う。
+
+## 1. Unity のインストール（別の PC で作業するとき）
 
 1. Unity Hub をインストールする
-2. Installs → Install Editor → **最新の LTS** を入れる（Windows Build Support を含める）
+2. Installs → Install Editor → Archive から **6000.3.29f1** を入れる（Windows Build Support は本体に含まれる）
+   - コマンドで入れる場合（UAC の確認が出るので許可する）:
+     ```
+     "Unity Hub.exe" -- --headless install --version 6000.3.29f1 --changeset 96d2fe17529c
+     ```
 
-## 2. プロジェクトを作る
+## 2. プロジェクトを開く
 
-このリポジトリのフォルダに直接作る場合、Unity Hub は「空でないフォルダ」を嫌うことがある。
-その場合は次の手順が安全。
+Unity Hub → Projects → Add（Add project from disk）→ このリポジトリのフォルダを選ぶ。
+初回は `Library/` を作るので、開くまで数分かかる。
 
-1. Unity Hub → New project → **2D (Built-in Render Pipeline)**（3D 表現は使わない想定）
-2. 置き場所は一時フォルダ（例: `~/tmp/JeanKenChan`）、名前は `JeanKenChan`
-3. 作成後、Unity を一度閉じる
-4. できた一時フォルダから、次を**このリポジトリのルートにコピー**する
-   - `ProjectSettings/`
-   - `Packages/`
-   - `Assets/` の中身（`Scenes/` など。既にある `Scripts/` `Tests/` `StreamingAssets/` は上書きしない）
-5. このリポジトリのフォルダを Unity Hub の Open で開く
+## 3. 設定（作成時に確認済み）
 
-## 3. Unity 側の設定（コミット前に必ず）
+Edit → Project Settings:
 
-Edit → Project Settings → Editor:
+- Editor → **Version Control → Mode: Visible Meta Files**（済）
+- Editor → **Asset Serialization → Mode: Force Text**（済）
+- Player → Product Name: `JeanKenChan`（済）
+- Player → **Company Name: `DefaultCompany` のまま**（要確認。`Application.persistentDataPath` に使われるので、セーブデータを作り始める前に決める）
 
-- **Version Control → Mode: Visible Meta Files**
-- **Asset Serialization → Mode: Force Text**
+## 4. 動作確認
 
-Edit → Project Settings → Player:
-
-- Company Name / Product Name を設定（`Application.persistentDataPath` に使われる）
-
-## 4. Unity のバージョンを固定する
-
-`ProjectSettings/ProjectVersion.txt` が作られるので、これをコミットする（バージョンの記録になる）。
-上げるときは相談のうえで行う。
-
-## 5. Git LFS
-
-```bash
-git lfs install
-```
-
-`.gitattributes` に LFS 対象（`*.png` `*.wav` など）は設定済み。
-**画像や音を最初にコミットする前に** 上のコマンドを一度実行しておく。
-
-## 6. 動作確認
-
-1. Unity でプロジェクトを開き、コンパイルエラーが出ないことを確認する
+1. コンパイルエラーが出ないことを確認する
    - `Assets/Scripts/Core/JeanKenChan.Core.asmdef`（Unity 非依存）
    - `Assets/Scripts/Game/JeanKenChan.Game.asmdef`（Unity 依存）
 2. Window → General → **Test Runner** → EditMode → Run All
-   - 現在 135 件のテストが通る状態
+   - コマンドで走らせる場合（Unity を閉じた状態で）:
+     ```
+     Unity.exe -batchmode -projectPath <このフォルダ> -runTests -testPlatform EditMode -testResults results.xml
+     ```
 3. **バトルを遊んでみる**（配置作業は要らない）
    1. 新しいシーンを作る
    2. 空の GameObject を作り、`Assets/Scripts/Game/Battle/BattleDebugScreen.cs` を付ける
@@ -64,17 +54,15 @@ git lfs install
      （未設定なら色付きの四角）
    - この画面は本番UIができたら消してよい（ロジックは Core 側にある）
 
-## 7. 最初のコミット
+## 5. Git
 
-```bash
-git add -A
-git commit -m "Unity プロジェクトを作成（最新LTS、2D）"
-```
-
-`Library/` `Temp/` などは `.gitignore` で除外済み。`.meta` ファイルは必ずコミットする。
+- `.meta` ファイルは必ずコミットする（削除・作り直しをしない）
+- `Library/` `Temp/` `Logs/` `UserSettings/` などは `.gitignore` で除外済み
+- 画像・音は Git LFS で管理する（`.gitattributes` に設定済み。この PC では `git lfs install` 済み）
 
 ## 詰まったときのメモ
 
 - Test Runner に EditMode のテストが出てこない → `Assets/Tests/EditMode/JeanKenChan.Tests.EditMode.asmdef` が
   読み込まれているか、Package Manager に **Test Framework** が入っているかを確認する
 - `JeanKenChan.Core` が `UnityEngine` を参照できないのは意図どおり（テストしやすさのため切り離してある）
+- コマンドでテストを走らせると「プロジェクトが別の Unity で開かれている」と言われる → エディタを閉じてからやる

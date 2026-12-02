@@ -116,6 +116,14 @@
 - 宇宙人襲来: 59日目の夜
 - **要確認**: 花火大会など、他の固定イベントの日程
 
+## Unity のバージョンとテンプレート（2026-12-02）
+
+- **Unity 6.3 LTS（6000.3.29f1）**。作成時点の最新 LTS
+- テンプレートは **Universal 2D**（URP）。当初は「2D (Built-in Render Pipeline)」の予定だったが、
+  Unity 6.3 に同梱の 2D テンプレートは URP 版だけで、Built-in は Unity 6 系で非推奨に向かっているため変えた
+  - 今あるコードは描画方式に依存していない（`BattleDebugScreen` は OnGUI）ので影響なし
+- Company Name は `DefaultCompany` のまま（**要確認**: セーブデータの保存先に使われるので、作り始める前に決める）
+
 ## データの置き場所と読み込み
 
 - **StreamingAssets を採用**（`Assets/StreamingAssets/Data/`）
