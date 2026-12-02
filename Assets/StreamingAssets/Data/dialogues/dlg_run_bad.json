@@ -1,0 +1,20 @@
+{
+  "id": "dlg_run_bad",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "翌日。るいに電話をかけた。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "『おかけになった電話番号は、現在使われておりません』"
+    },
+    {
+      "id": "a3",
+      "speaker": null,
+      "text": "あの河原にも、もう彼の姿はなかった。"
+    }
+  ]
+}

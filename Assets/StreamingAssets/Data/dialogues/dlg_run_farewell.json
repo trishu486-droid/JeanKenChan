@@ -1,0 +1,54 @@
+{
+  "id": "dlg_run_farewell",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "引退ライブ。小さなライブハウスに、それでも人は集まった。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "ステージに立ったのは、ウィッグも衣装もない、短い黒髪の青年だった。"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……はじめまして。月島 瑠偉です。るんとして、ずっと嘘をついてました。"
+    },
+    {
+      "id": "a4",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "でも、ステージが好きだったのは本当です。だから最後に、僕のまま歌わせてください。"
+    },
+    {
+      "id": "a5",
+      "speaker": null,
+      "text": "拍手は、思っていたよりずっと大きかった。"
+    },
+    {
+      "id": "a6",
+      "speaker": null,
+      "text": "ライブのあと。裏口で、彼は待っていた。"
+    },
+    {
+      "id": "a7",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……アイドル、やめた。これからは、ただの僕だよ。"
+    },
+    {
+      "id": "a8",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "それでも、いい？"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "最初から、そう言ってる。"
+    }
+  ]
+}

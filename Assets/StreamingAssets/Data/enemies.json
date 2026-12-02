@@ -64,6 +64,35 @@
     "strategy": "simple"
   },
   {
+    "id": "en_otaku",
+    "name": "厄介オタ",
+    "maxHp": 110,
+    "hands": {
+      "gu": {
+        "attack": 6,
+        "critical": 15,
+        "haste": 10
+      },
+      "choki": {
+        "attack": 6,
+        "critical": 15,
+        "haste": 10
+      },
+      "pa": {
+        "attack": 6,
+        "critical": 15,
+        "haste": 10
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_choki_bind"
+    ],
+    "strategy": "simple"
+  },
+  {
     "id": "en_champion",
     "name": "じゃけチャン王者",
     "maxHp": 380,

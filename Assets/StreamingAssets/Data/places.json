@@ -44,6 +44,21 @@
     "gain": {}
   },
   {
+    "id": "phone",
+    "name": "電話をかける",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "requiredFlags": [
+      "run_contact"
+    ],
+    "forbiddenFlags": [
+      "run_end"
+    ],
+    "gain": {}
+  },
+  {
     "id": "boxing_gym",
     "name": "ボクシングジム",
     "parent": "training",
@@ -152,7 +167,10 @@
     "requiredFlags": [
       "met_run"
     ],
-    "gain": {}
+    "gain": {},
+    "forbiddenFlags": [
+      "run_revealed"
+    ]
   },
   {
     "id": "riverbank",
@@ -162,9 +180,12 @@
       "day"
     ],
     "requiredFlags": [
-      "met_rui"
+      "run_outside_met"
     ],
-    "gain": {}
+    "gain": {},
+    "forbiddenFlags": [
+      "run_bad"
+    ]
   },
   {
     "id": "touge",
@@ -175,6 +196,22 @@
     ],
     "requiredFlags": [
       "met_fly"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "call_run",
+    "name": "るんに電話",
+    "parent": "phone",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "requiredFlags": [
+      "run_contact"
+    ],
+    "forbiddenFlags": [
+      "run_end"
     ],
     "gain": {}
   }

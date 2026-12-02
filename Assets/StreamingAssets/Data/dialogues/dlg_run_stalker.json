@@ -1,0 +1,44 @@
+{
+  "id": "dlg_run_stalker",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "終演後。ライブハウスの裏口の前で、るんが誰かに腕をつかまれていた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "るんちゃん、なんでDM返してくれないの？ 俺、毎回最前で見てるよね？"
+    },
+    {
+      "id": "a3",
+      "speaker": "run",
+      "expression": "surprised",
+      "text": "……は、はなして、ください。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "おい。離せよ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "は？ なんだお前。……この町のルール、知ってるよな。"
+    },
+    {
+      "id": "a6",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "じゃんけんで決めようぜ。負けた方が、二度とるんちゃんに近づかない。"
+    },
+    {
+      "id": "a7",
+      "speaker": null,
+      "text": "なぜか、受けて立つことになった。"
+    }
+  ]
+}

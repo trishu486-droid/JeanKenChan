@@ -1,0 +1,58 @@
+{
+  "id": "dlg_run_reveal",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "定期公演の夜。客席は、いつもより人が多い。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "最前列で、あの厄介オタがこちらをにらんでいた。"
+    },
+    {
+      "id": "a3",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "お前だろ。最近、るんちゃんの周りをうろちょろしてるの。"
+    },
+    {
+      "id": "a4",
+      "speaker": null,
+      "text": "胸ぐらをつかまれた。その瞬間――"
+    },
+    {
+      "id": "a5",
+      "speaker": "run",
+      "expression": "angry",
+      "text": "――その人に、触るな！"
+    },
+    {
+      "id": "a6",
+      "speaker": null,
+      "text": "低い声だった。ステージから飛び降りた、るんの地声だった。"
+    },
+    {
+      "id": "a7",
+      "speaker": null,
+      "text": "もみ合いの中で、水色のツインテールが床に落ちた。"
+    },
+    {
+      "id": "a8",
+      "speaker": null,
+      "text": "照明の下に立っていたのは、短い黒髪の、細い青年だった。客席が、静まり返った。"
+    },
+    {
+      "id": "a9",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "……ごめんなさい。"
+    },
+    {
+      "id": "a10",
+      "speaker": null,
+      "text": "そう言って、彼は会場を飛び出していった。グループは、その夜のうちに活動休止を発表した。"
+    }
+  ]
+}

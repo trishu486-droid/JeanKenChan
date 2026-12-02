@@ -1,0 +1,48 @@
+{
+  "id": "dlg_run_noanswer",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "るんに電話をかけた。呼び出し音だけが、ずっと続いている。"
+    },
+    {
+      "id": "a2",
+      "speaker": null,
+      "text": "留守番電話に切り替わった。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "何を残す？",
+      "choices": [
+        {
+          "text": "ちゃんと飯、食ってるか",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "run": 3
+            }
+          }
+        },
+        {
+          "text": "なんで黙ってたんだよ",
+          "next": "b1",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": null,
+      "text": "通話はすぐに切れた。でも、着信拒否はされていなかった。",
+      "end": true
+    },
+    {
+      "id": "b1",
+      "speaker": null,
+      "text": "言ってから、少しだけ後悔した。",
+      "end": true
+    }
+  ]
+}

@@ -5,21 +5,21 @@
       "id": "a1",
       "speaker": "rui",
       "expression": "smile",
-      "text": "あ、来た。今日も暑いね。"
+      "text": "あ、来た。……ここ、静かでいいでしょ。"
     },
     {
       "id": "a2",
       "speaker": "rui",
       "expression": "normal",
-      "text": "ねえ。……好きな人に好かれるために、自分を変えるのって、変かな。"
+      "text": "るんだった頃は、こんなふうに川を見てる時間もなかった。"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "どう答える？",
+      "text": "なんて言う？",
       "choices": [
         {
-          "text": "変えたい自分なら変えればいい。でも、無理してるなら違うと思う",
+          "text": "これからは、いくらでも見られるな",
           "next": "g1",
           "effects": {
             "affection": {
@@ -28,30 +28,28 @@
           }
         },
         {
-          "text": "好かれるためなら、がんばるしかないだろ",
-          "next": "b1",
-          "effects": {}
+          "text": "ステージ、恋しくないのか",
+          "next": "s1",
+          "effects": {
+            "affection": {
+              "run": 1
+            }
+          }
         }
       ]
     },
     {
       "id": "g1",
       "speaker": "rui",
-      "expression": "sad",
-      "text": "……無理、してるのかな。分かんないや。"
-    },
-    {
-      "id": "g2",
-      "speaker": "rui",
-      "expression": "smile",
-      "text": "でも、ありがと。",
+      "expression": "blush",
+      "text": "……うん。君と一緒なら、もっといい。",
       "end": true
     },
     {
-      "id": "b1",
+      "id": "s1",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……だよね。がんばらなきゃ、だよね。",
+      "text": "恋しいよ。でも、今度立つなら、僕のままがいい。",
       "end": true
     }
   ]

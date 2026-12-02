@@ -597,36 +597,235 @@
     }
   },
   {
-    "id": "ev_rui_meet",
+    "id": "ev_run_stalker",
     "type": "romance",
     "heroine": "run",
-    "place": "outskirts",
-    "timeSlot": "day",
-    "dayMin": 16,
-    "dayMax": 50,
+    "place": "live_house",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
     "conditions": {
       "flagsRequired": [
         "met_run"
       ],
       "flagsForbidden": [
-        "met_rui"
+        "run_stalker_done"
+      ],
+      "affectionMin": 15
+    },
+    "priority": 60,
+    "dialogueId": "dlg_run_stalker",
+    "battle": "en_otaku",
+    "effects": {
+      "setFlags": [
+        "run_stalker_done"
+      ]
+    },
+    "onWin": {
+      "affection": {
+        "run": 5
+      }
+    },
+    "onLose": {
+      "affection": {
+        "run": 2
+      }
+    }
+  },
+  {
+    "id": "ev_run_contact",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "timeSlot": "night",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_stalker_done"
+      ],
+      "flagsForbidden": [
+        "run_contact"
       ],
       "affectionMin": null
     },
-    "priority": 100,
-    "dialogueId": "dlg_rui_meet",
+    "priority": 60,
+    "dialogueId": "dlg_run_contact",
     "effects": {
       "setFlags": [
-        "met_rui"
+        "run_contact"
       ],
       "affection": {
-        "run": 3
+        "run": 5
+      }
+    }
+  },
+  {
+    "id": "ev_run_call",
+    "type": "romance",
+    "heroine": "run",
+    "place": "call_run",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_contact"
+      ],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_run_call",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 2
       },
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "hand": "choki",
+          "exp": 2
         }
+      ]
+    }
+  },
+  {
+    "id": "ev_run_reveal",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "timeSlot": "night",
+    "dayMin": 28,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "run_contact"
+      ],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 80,
+    "dialogueId": "dlg_run_reveal",
+    "effects": {
+      "setFlags": [
+        "run_revealed"
+      ]
+    }
+  },
+  {
+    "id": "ev_run_noanswer",
+    "type": "romance",
+    "heroine": "run",
+    "place": "call_run",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_revealed"
+      ],
+      "flagsForbidden": [
+        "run_outside_met",
+        "run_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_run_noanswer",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 3
+      }
+    }
+  },
+  {
+    "id": "ev_run_outside",
+    "type": "romance",
+    "heroine": "run",
+    "place": null,
+    "dayMin": 40,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "run_revealed"
+      ],
+      "flagsForbidden": [
+        "run_outside_met"
+      ],
+      "affectionMin": 60
+    },
+    "priority": 700,
+    "dialogueId": "dlg_run_outside",
+    "effects": {
+      "setFlags": [
+        "run_outside_met"
+      ]
+    }
+  },
+  {
+    "id": "ev_run_bad",
+    "type": "romance",
+    "heroine": "run",
+    "place": null,
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_bad"
+      ],
+      "flagsForbidden": [
+        "run_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 700,
+    "dialogueId": "dlg_run_bad",
+    "effects": {
+      "setFlags": [
+        "run_end"
+      ]
+    }
+  },
+  {
+    "id": "ev_run_farewell",
+    "type": "romance",
+    "heroine": "run",
+    "place": "downtown",
+    "timeSlot": "night",
+    "dayMin": 48,
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [
+        "run_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 700,
+    "dialogueId": "dlg_run_farewell",
+    "effects": {
+      "setFlags": [
+        "couple_run",
+        "run_end"
+      ],
+      "affection": {
+        "run": 10
+      },
+      "train": [
+        {
+          "exp": 5,
+          "cost": 3,
+          "attack": 8
+        }
+      ],
+      "grantWeapons": [
+        "wp_choki_centerpiece"
       ]
     }
   },
@@ -640,9 +839,11 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "met_rui"
+        "run_outside_met"
       ],
-      "flagsForbidden": [],
+      "flagsForbidden": [
+        "run_bad"
+      ],
       "affectionMin": null
     },
     "priority": 5,

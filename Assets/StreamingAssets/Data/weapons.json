@@ -159,5 +159,25 @@
       "type": "event",
       "eventId": "ev_ribbon_lastsong"
     }
+  },
+  {
+    "id": "wp_choki_centerpiece",
+    "hand": "choki",
+    "slot": "special",
+    "name": "センターピース",
+    "cost": 9,
+    "power": 60,
+    "gaugeCost": 100,
+    "effects": [
+      {
+        "type": "attackBuff",
+        "amount": 10,
+        "duration": 3
+      }
+    ],
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_run_farewell"
+    }
   }
 ]

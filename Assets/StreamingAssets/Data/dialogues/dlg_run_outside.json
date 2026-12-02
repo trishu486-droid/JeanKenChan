@@ -1,0 +1,137 @@
+{
+  "id": "dlg_run_outside",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "夕方の河原。フードを深くかぶった青年が、ひとりで川を見ていた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "……るん？"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……その名前、もう呼ばないで。るい。月島 瑠偉。それが、僕の名前。"
+    },
+    {
+      "id": "a4",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "電話、ずっと出なくてごめん。……留守電、全部聞いてた。"
+    },
+    {
+      "id": "a5",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "僕ね、男の人が好きなんだ。でも、こんな僕じゃ誰にも好きになってもらえないって、ずっと思ってた。"
+    },
+    {
+      "id": "a6",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "かわいくなれば、好きになってもらえる。だから、るんになった。"
+    },
+    {
+      "id": "a7",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "るんは、僕が好かれるための着ぐるみだったんだ。……でも、ステージは本当に好きだった。"
+    },
+    {
+      "id": "a8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……君は？ 男だって知って、どう思った？"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "どう答える？",
+      "choices": [
+        {
+          "text": "アイドルなんて、もうやめちまえよ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "run": -15
+            },
+            "setFlags": [
+              "run_bad"
+            ]
+          }
+        },
+        {
+          "text": "男でも女でも、関係ないって",
+          "next": "y1",
+          "effects": {
+            "affection": {
+              "run": -10
+            },
+            "setFlags": [
+              "run_bad"
+            ]
+          }
+        },
+        {
+          "text": "るんも、るいも知ってる。それで、今ここにいるお前が好きだ",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "run": 10
+            },
+            "setFlags": [
+              "run_good"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "……そうだよね。ステージに立ってたことも、ぜんぶ間違いだった。"
+    },
+    {
+      "id": "x2",
+      "speaker": null,
+      "text": "彼はフードをかぶり直して、背を向けた。",
+      "end": true
+    },
+    {
+      "id": "y1",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "……関係なく、ないよ。僕が男だってことも、男の人が好きなことも、僕なんだ。"
+    },
+    {
+      "id": "y2",
+      "speaker": null,
+      "text": "それきり、彼は何も言わなかった。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "g2",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "……ばかだな。泣かせないでよ。"
+    },
+    {
+      "id": "g3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ひとつだけ、やり残したことがあるんだ。最後に一回だけ、ステージに立ちたい。",
+      "end": true
+    }
+  ]
+}
