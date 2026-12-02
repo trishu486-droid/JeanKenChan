@@ -16,7 +16,9 @@ STYLE_REF = ("Match the art style of the attached image exactly: the same line w
 
 BG_STYLE = ("Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a "
             "fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, "
-            "convenience stores, and crowded streets. Never a rural or countryside town.")
+            "convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the "
+            "2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, "
+            "not Showa-era; only places described as old should look old.")
 
 FOOTER = "Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3."
 
@@ -334,15 +336,21 @@ CHARACTERS = [
 
 BACKGROUNDS = [
     ("主人公の部屋（昼）", "room",
-     "The small room of a 20-year-old male university student in a one-room apartment on an upper floor in a big Japanese city, on a bright summer "
-     "afternoon. A desk by the open window with a laptop, a smartphone, an open notebook, university textbooks, and a "
-     "battered training glove; a bed against the wall; a simple black backpack and a pair of headphones; a game "
-     "controller on the floor cushion; a wall calendar and a few sticky notes. Through the window: a dense city view of "
-     "apartment buildings, office towers and an elevated train line under a blue sky with tall summer clouds. A curtain moving in the breeze, an electric fan on the floor. It must "
-     "look like a young adult's room: no school satchel, no randoseru, no children's items. No people. Posters show "
-     "only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.",
-     "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, "
-     "the city lights at night through the window with the pink and cyan neon of the electric town in the distance.」と送って夜版を作る。"),
+     "The room of a 20-year-old male university student in a modern one-room apartment (a Japanese 1K flat built in "
+     "the 2020s) on an upper floor in a big Japanese city, on a bright summer afternoon. Clean white walls, light "
+     "wood-look flooring (no tatami), a wall-mounted air conditioner, a flat LED ceiling light, and a large aluminum-"
+     "framed window with a sheer white curtain moving in the breeze. Simple modern furniture: a white desk with a "
+     "laptop, a gaming monitor, a wireless mouse, a smartphone on a charging stand, an open notebook, university "
+     "textbooks, and a battered training glove; a low bed with gray bedding; a small bookshelf; a simple black "
+     "backpack and a pair of headphones; a game controller on a floor cushion; a small white circulator fan; a "
+     "wall calendar and a few sticky notes; a subtle LED strip light behind the monitor. Through the window: a dense "
+     "city view of apartment buildings, office towers and an elevated train line under a blue sky with tall summer "
+     "clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no "
+     "randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no "
+     "readable text, no logos. Eye-level camera. 16:9 landscape.",
+     "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: the ceiling light off, only "
+     "the desk lamp and the soft LED strip behind the monitor on, the city lights at night through the window with the "
+     "pink and cyan neon of the electric town in the distance.」と送って夜版を作る。"),
     ("デンキ街（昼）", "denkigai",
      "The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, "
      "narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated "
@@ -535,7 +543,8 @@ FRIEND = ("the hero's best friend, a friendly young man with messy light brown h
           "open khaki shirt")
 
 
-ROOM = ("the small room of a 20-year-old male university student in a city apartment: a desk by the window with a "
+ROOM = ("the room of a 20-year-old male university student in a modern 2020s one-room city apartment with white walls, "
+        "wood-look flooring, an air conditioner and an LED light: a desk by the window with a "
         "laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a "
         "calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. "
         "No people")
