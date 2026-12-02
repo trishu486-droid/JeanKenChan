@@ -18,6 +18,7 @@
 | `DevTools/CoreTests/` | Unity を起動せずにテストを走らせるための csproj。Unity と同じく Core とは別アセンブリ |
 | `DevTools/Prototype/` | ターミナルで遊べる試作版（夏休み一周・バトル・自動対戦） |
 | `DevTools/Placeholders/` | 仮画像を書き出すスクリプト |
+| `DevTools/ArtPrompts/` | 絵の生成プロンプトの原本と、仕様書・スマホ用ページを作るスクリプト |
 | `docs/` | 仕様書と各種メモ |
 
 `Core` の構成:
