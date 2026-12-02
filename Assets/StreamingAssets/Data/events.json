@@ -616,5 +616,403 @@
         "fly": 3
       }
     }
+  },
+  {
+    "id": "ev_street_match_1",
+    "type": "training",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 20,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": null,
+    "repeatable": true,
+    "battlePool": [
+      "en_street_kid",
+      "en_street_salaryman",
+      "en_street_obachan"
+    ],
+    "effects": {},
+    "onWin": {
+      "train": {
+        "exp": 3,
+        "haste": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 1
+      }
+    }
+  },
+  {
+    "id": "ev_street_match_2",
+    "type": "training",
+    "place": "street_square",
+    "dayMin": 21,
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": null,
+    "repeatable": true,
+    "battlePool": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "effects": {},
+    "onWin": {
+      "train": {
+        "exp": 3,
+        "haste": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 1
+      }
+    }
+  },
+  {
+    "id": "ev_street_match_3",
+    "type": "training",
+    "place": "street_square",
+    "dayMin": 41,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": null,
+    "repeatable": true,
+    "battlePool": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
+    ],
+    "effects": {},
+    "onWin": {
+      "train": {
+        "exp": 3,
+        "haste": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 1
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_1",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 7,
+    "dayMax": 7,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_kid",
+      "en_street_salaryman",
+      "en_street_obachan"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_1_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_2",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 14,
+    "dayMax": 14,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_kid",
+      "en_street_salaryman",
+      "en_street_obachan"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_2_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_3",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 21,
+    "dayMax": 21,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_3_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_4",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 28,
+    "dayMax": 28,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_4_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_5",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 35,
+    "dayMax": 35,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_5_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_6",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 42,
+    "dayMax": 42,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_6_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_7",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 49,
+    "dayMax": 49,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_7_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
+  },
+  {
+    "id": "ev_street_cup_8",
+    "type": "training",
+    "place": "street_square",
+    "timeSlot": "day",
+    "dayMin": 56,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_street_cup",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
+    ],
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "street_cup_8_won"
+      ],
+      "train": {
+        "exp": 8,
+        "cost": 1
+      }
+    },
+    "onLose": {
+      "train": {
+        "exp": 2
+      }
+    }
   }
 ]

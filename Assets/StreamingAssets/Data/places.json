@@ -9,6 +9,15 @@
     "gain": {}
   },
   {
+    "id": "street_square",
+    "name": "駅前広場（野良試合）",
+    "timeSlots": [
+      "day",
+      "night"
+    ],
+    "gain": {}
+  },
+  {
     "id": "shopping_street",
     "name": "商店街",
     "timeSlots": [

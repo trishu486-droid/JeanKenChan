@@ -129,5 +129,269 @@
       "wp_pa_push"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_street_kid",
+    "name": "近所の小学生",
+    "maxHp": 50,
+    "hands": {
+      "gu": {
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      },
+      "choki": {
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      },
+      "pa": {
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_salaryman",
+    "name": "昼休みのサラリーマン",
+    "maxHp": 70,
+    "hands": {
+      "gu": {
+        "attack": 5,
+        "critical": 5,
+        "haste": 0
+      },
+      "choki": {
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      },
+      "pa": {
+        "attack": 1,
+        "critical": 5,
+        "haste": 0
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_obachan",
+    "name": "商店街のおばちゃん",
+    "maxHp": 80,
+    "hands": {
+      "gu": {
+        "attack": 2,
+        "critical": 5,
+        "haste": 0
+      },
+      "choki": {
+        "attack": 2,
+        "critical": 5,
+        "haste": 0
+      },
+      "pa": {
+        "attack": 6,
+        "critical": 10,
+        "haste": 0
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_student",
+    "name": "暇な大学生",
+    "maxHp": 140,
+    "hands": {
+      "gu": {
+        "attack": 8,
+        "critical": 10,
+        "haste": 10
+      },
+      "choki": {
+        "attack": 8,
+        "critical": 10,
+        "haste": 10
+      },
+      "pa": {
+        "attack": 8,
+        "critical": 10,
+        "haste": 10
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_gu_straight"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_regular",
+    "name": "広場の常連",
+    "maxHp": 160,
+    "hands": {
+      "gu": {
+        "attack": 8,
+        "critical": 15,
+        "haste": 20
+      },
+      "choki": {
+        "attack": 13,
+        "critical": 15,
+        "haste": 20
+      },
+      "pa": {
+        "attack": 8,
+        "critical": 15,
+        "haste": 20
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_choki_bind"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_gambler",
+    "name": "ストリートの勝負師",
+    "maxHp": 170,
+    "hands": {
+      "gu": {
+        "attack": 10,
+        "critical": 30,
+        "haste": 10
+      },
+      "choki": {
+        "attack": 10,
+        "critical": 30,
+        "haste": 10
+      },
+      "pa": {
+        "attack": 10,
+        "critical": 30,
+        "haste": 10
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_veteran",
+    "name": "元選手のおじさん",
+    "maxHp": 250,
+    "hands": {
+      "gu": {
+        "attack": 17,
+        "critical": 15,
+        "haste": 30
+      },
+      "choki": {
+        "attack": 15,
+        "critical": 15,
+        "haste": 30
+      },
+      "pa": {
+        "attack": 15,
+        "critical": 15,
+        "haste": 30
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_gu_straight",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_hustler",
+    "name": "賭けじゃんけんの猛者",
+    "maxHp": 270,
+    "hands": {
+      "gu": {
+        "attack": 18,
+        "critical": 25,
+        "haste": 30
+      },
+      "choki": {
+        "attack": 18,
+        "critical": 25,
+        "haste": 30
+      },
+      "pa": {
+        "attack": 18,
+        "critical": 25,
+        "haste": 30
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_choki_bind",
+      "wp_gu_straight",
+      "wp_choki_scissors"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_street_oldman",
+    "name": "謎の老人",
+    "maxHp": 300,
+    "hands": {
+      "gu": {
+        "attack": 20,
+        "critical": 20,
+        "haste": 50
+      },
+      "choki": {
+        "attack": 20,
+        "critical": 20,
+        "haste": 50
+      },
+      "pa": {
+        "attack": 20,
+        "critical": 20,
+        "haste": 50
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_gu_straight",
+      "wp_choki_bind",
+      "wp_pa_harite",
+      "wp_pa_yorikiri"
+    ],
+    "strategy": "simple"
   }
 ]
