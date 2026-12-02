@@ -51,7 +51,8 @@ namespace JeanKenChan.Prototype
         private static bool PlayOneAction(GameDatabase database, GameSession session, IRandomSource random)
         {
             var calendar = session.Calendar;
-            Ui.Rule(calendar.Day + "日目 " + Ui.SlotLabel(calendar.Slot) + "（残り " + calendar.RemainingActions + " 行動）");
+            Ui.Rule(calendar.Day + "日目（" + calendar.WeekdayLabel + "） " + Ui.SlotLabel(calendar.Slot) +
+                    "（残り " + calendar.RemainingActions + " 行動）");
             PrintStatus(session);
 
             var areas = session.AvailablePlaces();
@@ -99,13 +100,7 @@ namespace JeanKenChan.Prototype
 
                 if (result.HasBattle)
                 {
-                    var player = BattleRunner.FromProgress(database, session.Progress, "主人公");
-                    Console.WriteLine(BattleRunner.DescribeStats(player));
-                    var status = BattleRunner.Play(database, player, result.BattleEnemyId, random);
-                    if (status != BattleStatus.PlayerWin)
-                    {
-                        Console.WriteLine("（試作版では、負けてもそのまま夏休みが続きます）");
-                    }
+                    PlayBattles(database, session, result, random);
                 }
             }
             else if (result.Training != null)
@@ -122,6 +117,95 @@ namespace JeanKenChan.Prototype
             }
 
             return result.HasNextAction;
+        }
+
+        /// <summary>
+        /// イベントのバトルを戦う。連戦（大会）は負けたところで終わる。
+        /// 終わったら勝敗をゲームに反映し、ごほうびを表示する。
+        /// </summary>
+        private static void PlayBattles(GameDatabase database, GameSession session, VisitResult result, IRandomSource random)
+        {
+            var rounds = result.BattleEnemyIds;
+            if (result.Event.BattlePool.Count > 0)
+            {
+                Console.WriteLine("野良試合の相手は「" + database.Enemy(rounds[0]).Name + "」。");
+            }
+
+            var won = true;
+            for (var i = 0; i < rounds.Count; i++)
+            {
+                if (rounds.Count > 1)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine(rounds.Count == i + 1 ? "―― 決勝 ――" : "―― " + (i + 1) + "回戦 ――");
+                }
+
+                // 試合ごとにHPは全快で始まる
+                var player = BattleRunner.FromProgress(database, session.Progress, "主人公");
+                if (i == 0)
+                {
+                    Console.WriteLine(BattleRunner.DescribeStats(player));
+                }
+
+                if (BattleRunner.Play(database, player, rounds[i], random) != BattleStatus.PlayerWin)
+                {
+                    won = false;
+                    if (rounds.Count > 1)
+                    {
+                        Console.WriteLine((i + 1) + "回戦で敗退。");
+                    }
+
+                    break;
+                }
+            }
+
+            if (won && rounds.Count > 1)
+            {
+                Console.WriteLine("*** 優勝！ ***");
+            }
+
+            var finish = session.FinishBattle(result, won);
+            PrintRewards(finish);
+        }
+
+        private static void PrintRewards(BattleFinish finish)
+        {
+            var training = finish.Outcome.TrainingResults;
+            if (training.Count > 0)
+            {
+                var first = training[0];
+                var parts = new List<string> { "経験値 +" + first.ExpGained + "（全部の手）" };
+                if (first.HasteGained != 0)
+                {
+                    parts.Add("ヘイスト +" + first.HasteGained);
+                }
+
+                var cost = 0;
+                foreach (var t in training)
+                {
+                    cost += t.CostGained;
+                }
+
+                if (cost != 0)
+                {
+                    parts.Add("コスト上限 +" + cost);
+                }
+
+                Console.WriteLine("  ＊ " + string.Join("、", parts));
+                foreach (var t in training)
+                {
+                    if (t.LeveledUp)
+                    {
+                        Console.WriteLine("  ＊ " + Ui.HandLabel(t.Hand.Value) + " がレベル " + t.NewLevel +
+                                          " になった！（最大HP +" + t.MaxHpGained + "）");
+                    }
+                }
+            }
+
+            foreach (var weapon in finish.UnlockedWeapons)
+            {
+                Console.WriteLine("  ＊ ウェポン「" + weapon.Name + "」を手に入れた！");
+            }
         }
 
         /// <summary>解放条件を満たしている行き先（昼夜や日付は問わない）。</summary>

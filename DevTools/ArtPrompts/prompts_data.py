@@ -188,6 +188,11 @@ BACKGROUNDS = [
      "and the glowing screens of the game center light up the street, with warm light and cyan light spilling onto the "
      "pavement under a dark blue night sky. Still no people and no readable text.",
      "昼の絵を元に作るので、同じ場所に見えるかがポイント。他の場所も、昼を作ったらこの文を応用して夜版にする。"),
+    ("駅前広場（野良試合・日曜は大会）", "street_square",
+     "The plaza in front of a small train station in a Japanese town on a summer afternoon. A paved square with a clock "
+     "pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and "
+     "lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. "
+     "16:9 landscape.", None),
     ("繁華街（夜）", "downtown",
      "A narrow nightlife street in a Japanese city on a summer night. Glowing pink and purple neon signs, small bars and "
      "cafés stacked on several floors, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: "
