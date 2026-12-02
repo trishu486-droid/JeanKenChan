@@ -220,17 +220,43 @@ namespace JeanKenChan.Core.Data
                 UnlockAffectionMeter = JsonFields.OptionalString(json, "unlockAffectionMeter", path),
                 Affection = JsonFields.IntMap(json, "affection", path),
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
-                Train = TrainGain(JsonFields.ObjectMember(json, "train", path), path),
+                Trains = TrainEffects(json, path),
             };
+        }
+
+        /// <summary>"train" はオブジェクト1つでも、その配列でもよい。</summary>
+        private static IReadOnlyList<TrainEffect> TrainEffects(JsonValue owner, string path)
+        {
+            var value = owner["train"];
+            if (value == null || value.IsNull)
+            {
+                return Array.Empty<TrainEffect>();
+            }
+
+            var items = value.Kind == JsonKind.Array ? value.Items : new[] { value };
+            var list = new List<TrainEffect>();
+            foreach (var item in items)
+            {
+                if (item.Kind != JsonKind.Object)
+                {
+                    throw new DataLoadException("\"train\" はオブジェクトか、その配列にしてください。", path);
+                }
+
+                var hand = JsonFields.OptionalString(item, "hand", path);
+                if (hand != null && hand != TrainEffect.TopHand && !HandId.TryParse(hand, out _))
+                {
+                    throw new DataLoadException(
+                        "\"train\" の \"hand\" は gu / choki / pa / top のいずれかにしてください（指定値: " + hand + "）。", path);
+                }
+
+                list.Add(new TrainEffect { Hand = hand, Gain = TrainGain(item, path) });
+            }
+
+            return list;
         }
 
         private static TrainingGain TrainGain(JsonValue json, string path)
         {
-            if (json == null)
-            {
-                return null;
-            }
-
             return new TrainingGain
             {
                 Exp = JsonFields.OptionalInt(json, "exp", path),

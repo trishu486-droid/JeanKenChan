@@ -11,6 +11,15 @@ namespace JeanKenChan.Core.Events
     {
         public static void Apply(EventEffects effects, GameProgress progress, EventOutcome outcome)
         {
+            Apply(effects, progress, outcome, null);
+        }
+
+        /// <param name="topHand">
+        /// バトルでいちばん多く勝った手。"top" 指定のごほうびはこの手に入る。分からない（1回も勝っていない）なら null で、
+        /// その場合 "top" 指定のごほうびは入らない。
+        /// </param>
+        public static void Apply(EventEffects effects, GameProgress progress, EventOutcome outcome, Janken.Hand? topHand)
+        {
             if (progress == null)
             {
                 throw new ArgumentNullException(nameof(progress));
@@ -62,10 +71,39 @@ namespace JeanKenChan.Core.Events
                 }
             }
 
-            if (effects.Train != null)
+            if (effects.Trains != null)
             {
-                var results = Training.TrainingService.ApplyToAllHands(progress, effects.Train);
-                outcome?.TrainingResultsList.AddRange(results);
+                foreach (var train in effects.Trains)
+                {
+                    if (train?.Gain == null)
+                    {
+                        continue;
+                    }
+
+                    if (train.Hand == TrainEffect.AllHands)
+                    {
+                        outcome?.TrainingResultsList.AddRange(Training.TrainingService.ApplyToAllHands(progress, train.Gain));
+                        continue;
+                    }
+
+                    Janken.Hand target;
+                    if (train.Hand == TrainEffect.TopHand)
+                    {
+                        if (!topHand.HasValue)
+                        {
+                            continue;
+                        }
+
+                        target = topHand.Value;
+                    }
+                    else if (!Janken.HandId.TryParse(train.Hand, out target))
+                    {
+                        continue;
+                    }
+
+                    var result = Training.TrainingService.ApplyToHand(progress, target, train.Gain);
+                    outcome?.TrainingResultsList.Add(result);
+                }
             }
 
             if (effects.GrantWeaponIds != null)

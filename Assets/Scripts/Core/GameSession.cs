@@ -4,6 +4,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 
@@ -189,7 +190,8 @@ namespace JeanKenChan.Core
         /// バトルの勝ち負けを反映する。<see cref="VisitResult.HasBattle"/> のある結果に対して1回だけ呼ぶ。
         /// 連戦（大会）は、全員に勝ったときだけ勝ちとして渡す。
         /// </summary>
-        public BattleFinish FinishBattle(VisitResult visit, bool playerWon)
+        /// <param name="topHand">そのバトル（連戦なら全試合）でいちばん多く勝った手。1回も勝っていなければ null。</param>
+        public BattleFinish FinishBattle(VisitResult visit, bool playerWon, Hand? topHand = null)
         {
             if (visit == null)
             {
@@ -212,7 +214,8 @@ namespace JeanKenChan.Core
                 Won = playerWon,
                 Outcome = new EventOutcome { EventId = visit.Event.Id },
             };
-            EffectsApplier.Apply(playerWon ? visit.Event.WinEffects : visit.Event.LoseEffects, Progress, finish.Outcome);
+            EffectsApplier.Apply(
+                playerWon ? visit.Event.WinEffects : visit.Event.LoseEffects, Progress, finish.Outcome, topHand);
 
             foreach (var weaponId in finish.Outcome.GrantedWeaponIds)
             {

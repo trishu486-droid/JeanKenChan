@@ -21,7 +21,7 @@ namespace JeanKenChan.Tests
                   { ""id"": ""wp_prize"", ""hand"": ""pa"", ""slot"": ""main"", ""name"": ""賞品"", ""power"": 12,
                     ""obtain"": { ""type"": ""event"", ""eventId"": ""ev_cup"" } }
                 ]")
-                .Add("places.json", @"[ { ""id"": ""square"", ""name"": ""駅前広場"" } ]")
+                .Add("places.json", @"[ { ""id"": ""square"", ""name"": ""駅前広場"" }, { ""id"": ""bench"", ""name"": ""ベンチ"" } ]")
                 .Add("enemies.json", @"[
                   { ""id"": ""en_a"", ""name"": ""A"", ""deck"": [""wp_gu_jab""] },
                   { ""id"": ""en_b"", ""name"": ""B"", ""deck"": [""wp_gu_jab""] },
@@ -30,8 +30,10 @@ namespace JeanKenChan.Tests
                 .Add("events.json", @"[
                   { ""id"": ""ev_match"", ""place"": ""square"", ""priority"": 5, ""repeatable"": true,
                     ""battlePool"": [""en_a"", ""en_b"", ""en_c""],
-                    ""onWin"": { ""train"": { ""exp"": 3, ""haste"": 1 } },
+                    ""onWin"": { ""train"": [ { ""exp"": 3, ""haste"": 1 }, { ""hand"": ""top"", ""attack"": 2 } ] },
                     ""onLose"": { ""train"": { ""exp"": 1 } } },
+                  { ""id"": ""ev_talk"", ""place"": ""bench"", ""priority"": 5, ""repeatable"": true,
+                    ""effects"": { ""train"": { ""hand"": ""pa"", ""exp"": 4, ""haste"": 2 } } },
                   { ""id"": ""ev_cup"", ""place"": ""square"", ""dayMin"": 7, ""dayMax"": 7, ""priority"": 100,
                     ""battles"": [""en_a"", ""en_b"", ""en_c""],
                     ""onWin"": { ""setFlags"": [""cup_won""], ""train"": { ""exp"": 10, ""cost"": 1 },
@@ -81,6 +83,71 @@ namespace JeanKenChan.Tests
             }
 
             Assert.That(finish.Outcome.TrainingResults.Count, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void いちばん勝った手の攻撃力だけが上がる()
+        {
+            var session = new GameSession(Database());
+            var result = session.ChooseArea("square").Result;
+
+            session.FinishBattle(result, true, Hand.Choki);
+
+            Assert.That(session.Progress.Stats[Hand.Choki].Attack, Is.EqualTo(2));
+            Assert.That(session.Progress.Stats[Hand.Gu].Attack, Is.EqualTo(0));
+            Assert.That(session.Progress.Stats[Hand.Pa].Attack, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 一度も勝っていなければいちばん勝った手のごほうびは入らない()
+        {
+            var session = new GameSession(Database());
+            var result = session.ChooseArea("square").Result;
+
+            session.FinishBattle(result, true, null);
+
+            foreach (var hand in JankenRule.AllHands())
+            {
+                Assert.That(session.Progress.Stats[hand].Attack, Is.EqualTo(0));
+            }
+        }
+
+        [Test]
+        public void 手を指定したごほうびはその手にだけ入る()
+        {
+            var session = new GameSession(Database());
+
+            session.ChooseArea("bench");
+
+            Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(4));
+            Assert.That(session.Progress.Stats[Hand.Pa].Haste, Is.EqualTo(2));
+            Assert.That(session.Progress.Stats[Hand.Gu].Exp, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void バトルの記録はいちばん勝った手を数える()
+        {
+            var record = new BattleRecord();
+            Assert.That(record.TopHand, Is.Null, "まだ勝っていない");
+
+            record.Add(new TurnResult { PlayerHand = Hand.Gu, Outcome = JankenOutcome.Win });
+            record.Add(new TurnResult { PlayerHand = Hand.Pa, Outcome = JankenOutcome.Win });
+            record.Add(new TurnResult { PlayerHand = Hand.Pa, Outcome = JankenOutcome.Win });
+            record.Add(new TurnResult { PlayerHand = Hand.Choki, Outcome = JankenOutcome.Lose });
+
+            Assert.That(record.TopHand, Is.EqualTo(Hand.Pa));
+            Assert.That(record.WinsWith(Hand.Pa), Is.EqualTo(2));
+            Assert.That(record.TimesUsed(Hand.Choki), Is.EqualTo(1));
+            Assert.That(record.Turns, Is.EqualTo(4));
+        }
+
+        [Test]
+        public void 手の指定の綴り間違いは読み込みで止まる()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""effects"": { ""train"": { ""hand"": ""rock"", ""exp"": 1 } } } ]");
+
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
         }
 
         [Test]

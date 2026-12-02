@@ -133,6 +133,34 @@ namespace JeanKenChan.Core.Training
             return results;
         }
 
+        /// <summary>1つの手に経験値とステータスを入れる。コストも上がる。</summary>
+        public static TrainingResult ApplyToHand(GameProgress progress, Hand hand, TrainingGain gain)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            gain = gain ?? new TrainingGain();
+            progress.Stats.CostCapacity += gain.Cost;
+            var stats = progress.Stats[hand];
+            stats.Attack += gain.Attack;
+            stats.Critical += gain.Critical;
+            stats.Haste += gain.Haste;
+
+            var result = new TrainingResult
+            {
+                Hand = hand,
+                ExpGained = gain.Exp,
+                AttackGained = gain.Attack,
+                CriticalGained = gain.Critical,
+                HasteGained = gain.Haste,
+                CostGained = gain.Cost,
+            };
+            GainExp(progress, hand, gain.Exp, result);
+            return result;
+        }
+
         /// <summary>経験値を入れ、溜まった分だけレベルを上げる。レベルが上がると最大HPも増える。</summary>
         private static void GainExp(GameProgress progress, Hand hand, int exp, TrainingResult result)
         {

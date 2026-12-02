@@ -34,10 +34,24 @@ namespace JeanKenChan.Core.Events
         public IReadOnlyList<string> GrantWeaponIds { get; set; } = Array.Empty<string>();
 
         /// <summary>
-        /// 3つの手すべてに入る経験値・ステータス（野良試合や大会のごほうびなど）。null なら無し。
-        /// 経験値が溜まればレベルも上がる。
+        /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>
-        public Training.TrainingGain Train { get; set; }
+        public IReadOnlyList<TrainEffect> Trains { get; set; } = Array.Empty<TrainEffect>();
+    }
+
+    /// <summary>ごほうびを、どの手に入れるか。</summary>
+    public sealed class TrainEffect
+    {
+        /// <summary>3つの手すべて。</summary>
+        public const string AllHands = null;
+
+        /// <summary>そのバトルでいちばん多く勝った手（バトルの結果にだけ使える）。</summary>
+        public const string TopHand = "top";
+
+        /// <summary>null なら3つの手すべて、"gu"/"choki"/"pa" ならその手、"top" ならいちばん勝った手。</summary>
+        public string Hand { get; set; }
+
+        public Training.TrainingGain Gain { get; set; } = new Training.TrainingGain();
     }
 
     /// <summary>イベント1件の固定データ。events.json の1要素に対応する。</summary>
