@@ -1,0 +1,28 @@
+{
+  "id": "dlg_inoue_talk",
+  "nodes": [
+    {
+      "id": "t1",
+      "speaker": null,
+      "text": "ファミレスの窓際。井上と向かい合って、黙々と課題を進める。"
+    },
+    {
+      "id": "t2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "そこ、計算まちがってる。……あと、さっきから考えるとき、右手がグーになってる。"
+    },
+    {
+      "id": "t3",
+      "speaker": "player",
+      "text": "癖まで見るなよ。"
+    },
+    {
+      "id": "t4",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "見えちゃうんだから、しょうがないでしょ。",
+      "end": true
+    }
+  ]
+}

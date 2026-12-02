@@ -179,5 +179,25 @@
       "type": "event",
       "eventId": "ev_run_farewell"
     }
+  },
+  {
+    "id": "wp_gu_yomikiri",
+    "hand": "gu",
+    "slot": "special",
+    "name": "読み切り",
+    "cost": 9,
+    "power": 58,
+    "gaugeCost": 100,
+    "effects": [
+      {
+        "type": "sealHand",
+        "amount": 0,
+        "duration": 2
+      }
+    ],
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_finals_inoue"
+    }
   }
 ]

@@ -160,6 +160,32 @@ CHARACTERS = [
         note="",
     ),
     dict(
+        id="wafuwafu", name="ワフワフさん", full="犬飼 善三（中の人）", age=50, role="攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）",
+        color=("くすんだクリーム色", "#E8D9A8"), point="少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船",
+        pos="its",
+        pose="standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.",
+        body=("an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere "
+              "between a dog and a bear. Cream-colored fur that has gone a little dull and pilled, floppy ears, big round "
+              "black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little "
+              "unsettling up close. Not based on any existing mascot or character."),
+        expressions=[],
+        extras=[("子どもに向けるポーズ（同じ会話で）",
+                 "Same costume, same art style. Change only the pose: bouncing happily with both arms raised, handing a "
+                 "red balloon down to someone small."),
+                ("大人に向けるポーズ（同じ会話で）",
+                 "Same costume, same art style. Change only the pose: turned half away with arms crossed, cold and "
+                 "dismissive body language."),
+                ("洗脳（同じ会話で）",
+                 "Same costume, same art style. Change only this: it stands perfectly still, arms hanging, and its big "
+                 "eyes glow a faint eerie blue."),
+                ("中の人（事情聴取）",
+                 "The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, "
+                 "sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. "
+                 "Same anime art style.")],
+        chibi=None,
+        note="着ぐるみなので表情は変わらない。表情差分はポーズで出す。実在のマスコットに似ないよう、毎回確かめる。",
+    ),
+    dict(
         id="aki", name="あき", full="秋山 誠", age=20, role="攻略対象外・主人公の幼なじみで相棒（解説役）",
         color=("カーキ", "#7A7A3A"), point="付箋だらけのボロボロのノート（ジャンブレのデータ帳）",
         pos="his",

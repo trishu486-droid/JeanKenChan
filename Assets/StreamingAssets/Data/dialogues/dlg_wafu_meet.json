@@ -1,0 +1,44 @@
+{
+  "id": "dlg_wafu_meet",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": null,
+      "text": "真夏のデンキ街。この暑さの中、犬だか熊だか分からない着ぐるみが、子どもたちに風船を配っている。"
+    },
+    {
+      "id": "w2",
+      "speaker": "wafuwafu",
+      "expression": "happy",
+      "text": "ワフワフ〜！ はい、きみにも！ きみにも！ アメもあるよ〜！"
+    },
+    {
+      "id": "w3",
+      "speaker": null,
+      "text": "子どもたちは大喜びだ。少し古びた毛並みから、汗の匂いがする。"
+    },
+    {
+      "id": "w4",
+      "speaker": "player",
+      "text": "あの、俺にもひとつ……"
+    },
+    {
+      "id": "w5",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "w6",
+      "speaker": "wafuwafu",
+      "expression": "cold",
+      "text": "……大人に配る風船は、ない。"
+    },
+    {
+      "id": "w7",
+      "speaker": null,
+      "text": "低い声だった。着ぐるみはくるりと背を向けて、また子どもたちに手を振りはじめた。",
+      "end": true
+    }
+  ]
+}

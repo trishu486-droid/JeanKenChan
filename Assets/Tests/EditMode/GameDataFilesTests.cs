@@ -103,8 +103,9 @@ namespace JeanKenChan.Tests
             Assert.That(tutorial.Id, Is.EqualTo("ev_tutorial_yankee"));
             EventRunner.Apply(tutorial, progress);
 
-            // 5日目の昼、デンキ街を選んだ時点でりぼんと出会える
+            // 5日目、デンキ街を選んだ時点でりぼんと出会える（井上とはもう会っている）
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
+            progress.Flags.Add("met_inoue");
             var meet = selector.Select("denkigai", progress);
             Assert.That(meet, Is.Not.Null);
             Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
@@ -196,6 +197,7 @@ namespace JeanKenChan.Tests
             session.Progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             session.Progress.Flags.Add("prologue_done");
             session.Progress.Flags.Add("tutorial_done");
+            session.Progress.Flags.Add("met_inoue");
 
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
 
@@ -564,6 +566,183 @@ namespace JeanKenChan.Tests
             Assert.That(alien.DayMin, Is.EqualTo(rules.AlienDay));
             Assert.That(alien.DayMax, Is.EqualTo(rules.AlienDay));
             Assert.That(rules.AlienDay, Is.EqualTo(rules.FinalsDay - 1));
+        }
+
+        private static void ChooseInDialogue(GameSession session, VisitResult result, int choice)
+        {
+            var player = session.CreateDialoguePlayer(result.Dialogue);
+            while (!player.IsWaitingForChoice)
+            {
+                player.Advance();
+            }
+
+            player.Choose(choice);
+        }
+
+        private static GameSession InoueAtStory()
+        {
+            var session = new GameSession(Load());
+            session.Progress.SetCalendar(new GameCalendar(null, 30));
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "met_inoue", "inoue_bill_done" })
+            {
+                session.Progress.Flags.Add(flag);
+            }
+
+            session.Progress.AddAffection("inoue", 50);
+            return session;
+        }
+
+        [Test]
+        public void 井上に本音を話すと主人公の知らないところで決心する()
+        {
+            var session = InoueAtStory();
+            var story = session.ReadyToAct().Visit("family_restaurant");
+            Assert.That(story.Event.Id, Is.EqualTo("ev_inoue_story"));
+            ChooseInDialogue(session, story, 2); // 負けても相手のこと考えるのが楽しい
+            Assert.That(session.Progress.Flags.Contains("inoue_resolved"), Is.True);
+
+            Assert.That(session.Progress.AffectionOf("inoue"), Is.EqualTo(60));
+            Assert.That(story.Dialogue, Is.Not.Null);
+        }
+
+        [Test]
+        public void 決勝では条件を満たした井上が王者の代わりに出てくる()
+        {
+            var session = InoueAtStory();
+            session.Progress.Flags.Add("inoue_resolved");
+            session.Progress.AddAffection("inoue", 10);
+            session.Progress.SetCalendar(new GameCalendar(null, 60));
+
+            var start = session.BeginDay();
+
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals_inoue"));
+            Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_inoue"));
+            Assert.That(start.SkipsAction, Is.True);
+
+            session.FinishBattle(start.Event, true);
+            Assert.That(session.Progress.Flags.Contains("couple_inoue"), Is.True);
+            Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_gu_yomikiri"), Is.True);
+
+            var end = session.EndDay();
+            Assert.That(end.Event.Event.Id, Is.EqualTo("ev_inoue_confess"));
+            Assert.That(end.HasNextDay, Is.False);
+        }
+
+        [Test]
+        public void 他の子と付き合っていたり好感度が足りないと決勝は王者になる()
+        {
+            var dating = InoueAtStory();
+            dating.Progress.Flags.Add("inoue_resolved");
+            dating.Progress.Flags.Add("couple_ribbon");
+            dating.Progress.AddAffection("inoue", 30);
+            dating.Progress.SetCalendar(new GameCalendar(null, 60));
+            Assert.That(dating.BeginDay().Event.Event.Id, Is.EqualTo("ev_finals"));
+
+            var cold = new GameSession(Load());
+            cold.Progress.Flags.Add("tutorial_done");
+            cold.Progress.Flags.Add("inoue_resolved");
+            cold.Progress.AddAffection("inoue", 40);
+            cold.Progress.SetCalendar(new GameCalendar(null, 60));
+            var start = cold.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals"));
+            Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_champion"));
+        }
+
+        [Test]
+        public void 井上に無理にジャンブレを勧めるとファミレスに来なくなる()
+        {
+            var session = InoueAtStory();
+            var story = session.ReadyToAct().Visit("family_restaurant");
+            ChooseInDialogue(session, story, 1); // 井上もやればいいのに
+
+            Assert.That(session.Progress.Flags.Contains("inoue_bad"), Is.True);
+            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("family_restaurant"));
+        }
+
+        [Test]
+        public void ワフワフさんを調べると峠で手がかりが見つかり宇宙人が来る()
+        {
+            var session = new GameSession(Load());
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "met_wafu", "wafu_strange", "wafu_arrested" })
+            {
+                session.Progress.Flags.Add(flag);
+            }
+
+            session.Progress.SetCalendar(new GameCalendar(null, 50));
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_wafu_interrogation"));
+            Assert.That(start.SkipsAction, Is.True, "警察署で1日が終わる");
+            ChooseInDialogue(session, start.Event, 0); // 峠、調べてみます
+            session.EndDay();
+
+            var clue = session.ReadyToAct().ChooseArea("outskirts");
+            Assert.That(clue.Result.Event.Id, Is.EqualTo("ev_wafu_clue"));
+            Assert.That(session.Progress.Flags.Contains("alien_trace"), Is.True);
+
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 59));
+            session.BeginDay();
+            session.Visit("boxing_gym");
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_alien_invasion"));
+        }
+
+        [Test]
+        public void ワフワフさんを調べなければ宇宙人は来ない()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("tutorial_done");
+            session.Progress.SetCalendar(new GameCalendar(null, 59));
+
+            session.ReadyToAct().Visit("boxing_gym");
+            var end = session.EndDay();
+
+            Assert.That(end.Event == null || end.Event.Event.Id != "ev_alien_invasion", Is.True);
+        }
+
+        [Test]
+        public void ワフワフさんは出会いのあと夜に様子がおかしくなり逮捕される()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("tutorial_done");
+            session.Progress.Flags.Add("met_wafu");
+            session.Progress.SetCalendar(new GameCalendar(null, 40));
+
+            session.ReadyToAct().Visit("boxing_gym");
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_strange"));
+            session.ReadyToAct().Visit("boxing_gym");
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_incident"));
+            Assert.That(session.Progress.Flags.Contains("wafu_arrested"), Is.True);
+        }
+
+        [Test]
+        public void ファミレスに通い続ければ決勝で井上と戦って彼女にできる()
+        {
+            var session = new GameSession(Load());
+
+            PlayWholeSummer(session, () =>
+            {
+                var choice = session.ChooseArea("denkigai");
+                if (!choice.NeedsSpotChoice)
+                {
+                    return choice.Result;
+                }
+
+                var spot = choice.Spots[0];
+                foreach (var candidate in choice.Spots)
+                {
+                    if (candidate.Id == "family_restaurant")
+                    {
+                        spot = candidate;
+                    }
+                }
+
+                return session.Visit(spot.Id);
+            });
+
+            var flags = session.Progress.Flags;
+            Assert.That(flags.Contains("inoue_resolved"), Is.True, "井上が決心していない");
+            Assert.That(flags.Contains("finals_inoue"), Is.True, "決勝の相手が井上になっていない");
+            Assert.That(flags.Contains("couple_inoue"), Is.True, "彼女にできていない");
         }
     }
 }

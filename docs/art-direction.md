@@ -25,6 +25,7 @@
 | 井上 | 紺 | 大きめの黒縁の伊達メガネ（変装）。山場の解決で外す |
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
+| ワフワフさん | くすんだクリーム色 | 少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船 |
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 
 ### 気をつけること
@@ -297,6 +298,50 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 - 驚き：`surprised, eyes wide open`
 - あたふた：`flustered and panicking`
 - 寂しい笑顔（お母さんの話）：`a sad smile, looking down`
+
+#### ワフワフさん（犬飼 善三（中の人）・50）
+
+- 攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）
+- イメージカラー：くすんだクリーム色
+- ワンポイント：少し古びて毛玉だらけの着ぐるみ。子どもにだけ配る赤い風船
+- 着ぐるみなので表情は変わらない。表情差分はポーズで出す。実在のマスコットに似ないよう、毎回確かめる。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.
+
+Character: an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere between a dog and a bear. Cream-colored fur that has gone a little dull and pilled, floppy ears, big round black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. Not based on any existing mascot or character.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+**子どもに向けるポーズ（同じ会話で）**
+
+```
+Same costume, same art style. Change only the pose: bouncing happily with both arms raised, handing a red balloon down to someone small.
+```
+
+**大人に向けるポーズ（同じ会話で）**
+
+```
+Same costume, same art style. Change only the pose: turned half away with arms crossed, cold and dismissive body language.
+```
+
+**洗脳（同じ会話で）**
+
+```
+Same costume, same art style. Change only this: it stands perfectly still, arms hanging, and its big eyes glow a faint eerie blue.
+```
+
+**中の人（事情聴取）**
+
+```
+The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. Same anime art style.
+```
+
 
 #### あき（秋山 誠・20）
 

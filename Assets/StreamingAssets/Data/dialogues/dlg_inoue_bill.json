@@ -1,0 +1,82 @@
+{
+  "id": "dlg_inoue_bill",
+  "nodes": [
+    {
+      "id": "b1",
+      "speaker": null,
+      "text": "課題が終わって、伝票が一枚。"
+    },
+    {
+      "id": "b2",
+      "speaker": "player",
+      "text": "よし、ジャンブレで決めようぜ。負けた方がおごり。"
+    },
+    {
+      "id": "b3",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……やらない。"
+    },
+    {
+      "id": "b4",
+      "speaker": "player",
+      "text": "ジュース代だぞ？"
+    },
+    {
+      "id": "b5",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "やらないって言ってるでしょ。"
+    },
+    {
+      "id": "b6",
+      "speaker": "player",
+      "text": "どうする？",
+      "choices": [
+        {
+          "text": "なんでそこまで嫌なんだよ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "inoue": -3
+            }
+          }
+        },
+        {
+          "text": "……じゃあ、割り勘にするか",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "inoue": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……別に。あなたに関係ない。"
+    },
+    {
+      "id": "x2",
+      "speaker": null,
+      "text": "井上は自分のぶんだけ払って、先に店を出ていった。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……うん。"
+    },
+    {
+      "id": "g2",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "ありがと。聞かないでくれて。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "dlg_wafu_interrogation",
+  "nodes": [
+    {
+      "id": "q1",
+      "speaker": null,
+      "text": "朝。知らない番号から電話があった。星見町警察署だった。"
+    },
+    {
+      "id": "q2",
+      "speaker": "detective",
+      "text": "あの着ぐるみの男と、話したことがあるそうだね。大人で話しかけたのは、君くらいらしい。"
+    },
+    {
+      "id": "q3",
+      "speaker": "detective",
+      "text": "それがね、本人が妙なことばかり言うんだよ。……宇宙人が、どうとか。"
+    },
+    {
+      "id": "q4",
+      "speaker": null,
+      "text": "面会室のガラスの向こうに、着ぐるみを脱がされた小柄なおじさんが座っていた。"
+    },
+    {
+      "id": "q5",
+      "speaker": "wafuwafu",
+      "expression": "blank",
+      "text": "……空の上から、声がした。子どもが寄ってくる着ぐるみは、いい器だ、って。"
+    },
+    {
+      "id": "q6",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "気づいたら、部品を抱えてた。……峠の上に、何か作ってた気がする。"
+    },
+    {
+      "id": "q7",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "俺は、子どもが笑ってるのが好きなだけだったんだ。……大人は、誰も信じてくれないけどな。"
+    },
+    {
+      "id": "q8",
+      "speaker": "player",
+      "text": "どうする？",
+      "choices": [
+        {
+          "text": "……峠、調べてみます",
+          "next": "g1",
+          "effects": {
+            "setFlags": [
+              "wafu_investigate"
+            ]
+          }
+        },
+        {
+          "text": "俺には関係ない話だ",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "……あんた、変な大人だな。"
+    },
+    {
+      "id": "g2",
+      "speaker": null,
+      "text": "警察署を出るころには、もう日が暮れていた。",
+      "end": true
+    },
+    {
+      "id": "x1",
+      "speaker": null,
+      "text": "警察署を出るころには、もう日が暮れていた。あの話は、きっと何かの間違いだ。",
+      "end": true
+    }
+  ]
+}

@@ -422,5 +422,39 @@
       "wp_pa_yorikiri"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_inoue",
+    "name": "井上 一花",
+    "maxHp": 380,
+    "hands": {
+      "gu": {
+        "level": 10,
+        "attack": 24,
+        "critical": 20,
+        "haste": 30
+      },
+      "choki": {
+        "level": 9,
+        "attack": 20,
+        "critical": 15,
+        "haste": 30
+      },
+      "pa": {
+        "level": 9,
+        "attack": 20,
+        "critical": 15,
+        "haste": 30
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]

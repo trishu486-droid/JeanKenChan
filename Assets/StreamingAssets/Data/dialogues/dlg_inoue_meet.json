@@ -1,0 +1,50 @@
+{
+  "id": "dlg_inoue_meet",
+  "nodes": [
+    {
+      "id": "m1",
+      "speaker": null,
+      "text": "デンキ街のファミレス。ゼミの課題をやりに入ると、窓際の席に見覚えのある伊達メガネがいた。"
+    },
+    {
+      "id": "m2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……あ。ゼミの。"
+    },
+    {
+      "id": "m3",
+      "speaker": "player",
+      "text": "井上か。お前もここで課題？"
+    },
+    {
+      "id": "m4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ドリンクバーがあるから。……座るなら、向かい。ノートは見せるけど、写すのは自分でね。"
+    },
+    {
+      "id": "m5",
+      "speaker": null,
+      "text": "課題を広げてしばらくすると、井上がぽつりと言った。"
+    },
+    {
+      "id": "m6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "この前、駅前でヤンキーとやってたでしょ。……グーの後に、またグー。分かりやすいね。"
+    },
+    {
+      "id": "m7",
+      "speaker": "player",
+      "text": "見てたのかよ。……って、詳しいな？"
+    },
+    {
+      "id": "m8",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "別に。見てれば分かるだけ。",
+      "end": true
+    }
+  ]
+}

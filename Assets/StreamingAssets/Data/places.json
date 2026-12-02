@@ -148,5 +148,17 @@
       "run_end"
     ],
     "gain": {}
+  },
+  {
+    "id": "family_restaurant",
+    "name": "ファミレス",
+    "parent": "denkigai",
+    "requiredFlags": [
+      "met_inoue"
+    ],
+    "forbiddenFlags": [
+      "inoue_bad"
+    ],
+    "gain": {}
   }
 ]

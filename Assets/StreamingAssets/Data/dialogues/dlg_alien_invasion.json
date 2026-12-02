@@ -2,6 +2,11 @@
   "id": "dlg_alien_invasion",
   "nodes": [
     {
+      "id": "a0",
+      "speaker": null,
+      "text": "峠のアンテナが、まっすぐ空を指していた。"
+    },
+    {
       "id": "a1",
       "speaker": null,
       "text": "決勝の前夜。空が、ありえない色に光った。"

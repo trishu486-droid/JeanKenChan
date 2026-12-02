@@ -76,7 +76,8 @@ def build_markdown():
         for label, text in c["extras"]:
             w("**" + label + "**\n")
             w("```\n" + text + "\n```\n")
-        w("表情差分:\n")
+        if c["expressions"]:
+            w("表情差分:\n")
         for label, text in c["expressions"]:
             w("- " + label + "：`" + text + "`")
         w("")
@@ -169,7 +170,8 @@ def build_html():
             rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
-        parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ</span></h4><ul>' + "".join(rows) + '</ul></div>')
+        if rows:
+            parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ</span></h4><ul>' + "".join(rows) + '</ul></div>')
         if c["chibi"]:
             keep, hand = c["chibi"]
             parts.append(prompt_block("c-" + k, P.chibi(c["pos"], keep, hand), "バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）"))

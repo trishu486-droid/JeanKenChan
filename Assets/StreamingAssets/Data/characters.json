@@ -61,5 +61,27 @@
   {
     "id": "otaku",
     "name": "厄介オタ"
+  },
+  {
+    "id": "inoue",
+    "name": "井上",
+    "fullName": "井上 一花（いのうえ いちか）"
+  },
+  {
+    "id": "wafuwafu",
+    "name": "ワフワフさん",
+    "fullName": "犬飼 善三（いぬかい ぜんぞう）"
+  },
+  {
+    "id": "detective",
+    "name": "刑事"
+  },
+  {
+    "id": "clerk",
+    "name": "店員"
+  },
+  {
+    "id": "announcer",
+    "name": "実況"
   }
 ]

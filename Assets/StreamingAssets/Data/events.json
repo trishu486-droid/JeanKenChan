@@ -153,7 +153,8 @@
     "dayMax": 59,
     "conditions": {
       "flagsRequired": [
-        "tutorial_done"
+        "tutorial_done",
+        "alien_trace"
       ],
       "flagsForbidden": [
         "alien_done"
@@ -1399,6 +1400,324 @@
         {
           "exp": 2
         }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_meet",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "denkigai",
+    "dayMin": 2,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_inoue"
+      ],
+      "affectionMin": null
+    },
+    "priority": 105,
+    "dialogueId": "dlg_inoue_meet",
+    "effects": {
+      "setFlags": [
+        "met_inoue"
+      ],
+      "unlockAffectionMeter": "inoue",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_talk",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_inoue"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_inoue_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "inoue": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 8,
+          "attack": 4,
+          "critical": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_bill",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 8,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "met_inoue"
+      ],
+      "flagsForbidden": [
+        "inoue_bill_done"
+      ],
+      "affectionMin": 15
+    },
+    "priority": 60,
+    "dialogueId": "dlg_inoue_bill",
+    "effects": {
+      "setFlags": [
+        "inoue_bill_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_story",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 20,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_bill_done"
+      ],
+      "flagsForbidden": [
+        "inoue_story_done"
+      ],
+      "affectionMin": 35
+    },
+    "priority": 70,
+    "dialogueId": "dlg_inoue_story",
+    "effects": {
+      "setFlags": [
+        "inoue_story_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_absent",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 59,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "inoue_absent_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_inoue_absent",
+    "effects": {
+      "setFlags": [
+        "inoue_absent_seen"
+      ],
+      "affection": {
+        "inoue": 5
+      }
+    }
+  },
+  {
+    "id": "ev_finals_inoue",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "finals_done",
+        "inoue_bad",
+        "couple_ribbon",
+        "couple_run",
+        "couple_mea",
+        "couple_fly",
+        "couple_nana"
+      ],
+      "affectionMin": 60
+    },
+    "priority": 1100,
+    "dialogueId": "dlg_finals_inoue",
+    "battle": "en_inoue",
+    "effects": {
+      "setFlags": [
+        "finals_done",
+        "finals_inoue"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "couple_inoue",
+        "inoue_end"
+      ],
+      "affection": {
+        "inoue": 10
+      },
+      "grantWeapons": [
+        "wp_gu_yomikiri"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_confess",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "couple_inoue"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_inoue_confess",
+    "effects": {}
+  },
+  {
+    "id": "ev_wafu_meet",
+    "type": "story",
+    "place": "denkigai",
+    "dayMin": 3,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_wafu"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_wafu_meet",
+    "effects": {
+      "setFlags": [
+        "met_wafu"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_strange",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 30,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [
+        "met_wafu"
+      ],
+      "flagsForbidden": [
+        "wafu_strange"
+      ],
+      "affectionMin": null
+    },
+    "priority": 400,
+    "dialogueId": "dlg_wafu_strange",
+    "effects": {
+      "setFlags": [
+        "wafu_strange"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_incident",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 40,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_strange"
+      ],
+      "flagsForbidden": [
+        "wafu_arrested"
+      ],
+      "affectionMin": null
+    },
+    "priority": 450,
+    "dialogueId": "dlg_wafu_incident",
+    "effects": {
+      "setFlags": [
+        "wafu_arrested"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_interrogation",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 41,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_arrested"
+      ],
+      "flagsForbidden": [
+        "wafu_questioned"
+      ],
+      "affectionMin": null
+    },
+    "priority": 500,
+    "dialogueId": "dlg_wafu_interrogation",
+    "effects": {
+      "setFlags": [
+        "wafu_questioned"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_clue",
+    "type": "story",
+    "place": "outskirts",
+    "dayMin": 41,
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_investigate"
+      ],
+      "flagsForbidden": [
+        "alien_trace"
+      ],
+      "affectionMin": null
+    },
+    "priority": 600,
+    "dialogueId": "dlg_wafu_clue",
+    "effects": {
+      "setFlags": [
+        "alien_trace"
       ]
     }
   }
