@@ -178,6 +178,14 @@ CHARACTERS = [
 ]
 
 BACKGROUNDS = [
+    ("主人公の部屋（昼）", "room",
+     "The hero's small bedroom in an ordinary Japanese house on a bright summer afternoon. A desk by the open window with a "
+     "notebook, a smartphone and a battered training glove; a bed against the wall; a wall calendar and a few sticky notes. "
+     "Through the window: blue sky, tall summer clouds, rooftops and power lines. A curtain moving in the breeze, an "
+     "electric fan on the floor. No people. Posters and books have no readable text, no logos. Eye-level camera. "
+     "16:9 landscape.",
+     "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, "
+     "the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。"),
     ("商店街（昼）", "shopping_street",
      "A shopping arcade street (shotengai) in a small Japanese town on a bright summer afternoon. Strong sunlight, deep blue "
      "sky with tall summer clouds visible beyond the arcade roof. Small shops on both sides with awnings, a few bicycles "
@@ -288,7 +296,7 @@ TIPS = [
 # 画面イメージ（UI のコンセプト画）
 # =====================================================================
 
-# 仮のタイトル。決まったらここだけ直す
+# ゲームのタイトル（確定）
 TITLE = "ジャンブレ！"
 
 UI_STYLE = (
@@ -338,7 +346,7 @@ SCREEN_GROUPS = [
                "Japanese lettering, with a stylized hand forming rock, scissors and paper worked into the letters. "
                "The feel of a retro Japanese hobby anime, but clean and modern. Show three different variations side "
                "by side.", kind="art",
-               note="タイトルが決まるまでは仮の名前で作る。"),
+               note="ロゴは何度か作り直して、いちばん読みやすいものを選ぶ。"),
         screen("title", "タイトル画面",
                "Title screen. A wide summer sky at sunset over a small Japanese town with telephone poles and "
                "power lines. In the center, a bold, playful logo reading \"" + TITLE + "\". Below it, a small "
@@ -353,29 +361,14 @@ SCREEN_GROUPS = [
     ]),
     ("日常（ぶらつき）", [
         screen("daily_day", "日常・昼（日曜・大会の日）",
-               "Daily-life menu screen on a bright summer afternoon. Background: a quiet residential street under a "
-               "blue sky with tall summer clouds. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" "
-               "and \"昼\", and a small line \"あと46日\" under it. Right side: five blue Japanese road direction signs "
-               "as menu buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", and a grayed-out \"繁華街 夜だけ\". "
-               "\"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign "
-               "points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". "
-               "Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan "
-               "and pink.",
+               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" and \"昼\", and a small line \"あと46日\" under it. Right side: five blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", and a grayed-out \"繁華街 夜だけ\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan and pink. The mood: planning the day before heading out.",
                attach="日常・夜で気に入った1枚"),
         screen("daily_night", "日常・夜",
-               "Daily-life menu screen on a summer night. Background: a quiet residential street with glowing windows "
-               "and a pink neon glow from a nightlife district in the distance. Top left: a tear-off day calendar page "
-               "\"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu "
-               "buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", \"繁華街\". \"繁華街\" glows pink and is selected; "
-               "a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND +
-               ", saying \"繁華街が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan "
-               "and pink.",
-               attach="前回 Gemini が作った夜の画面（直す前のものでもよい）"),
+               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a summer night: lights off except a warm desk lamp, the town at night through the window with a pink neon glow from a nightlife district in the distance. Top left: a tear-off day calendar page \"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", \"繁華街\". \"繁華街\" glows pink and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND + ", saying \"繁華街が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan and pink. The mood: deciding where to go tonight.",
+               attach="前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）",
+               note="日常画面は「これからどうするか」を考える場面なので、外ではなく自分の部屋にしている。"),
         screen("daily_end", "日常・夏の終わり（残り3日）",
-               "Daily-life menu screen at dusk near the end of summer. Background: the same residential street in deep "
-               "orange and purple sunset light, long shadows, a slightly lonely mood. The tear-off calendar page shows "
-               "\"9/26\" with \"月\" and \"夕\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: "
-               "a speech bubble from " + FRIEND + ", saying \"もうすぐ決勝だな\".",
+               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", at dusk near the end of summer: deep orange and purple light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows \"9/26\" with \"月\" and \"夕\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: a speech bubble from " + FRIEND + ", saying \"もうすぐ決勝だな\".",
                attach="日常画面で気に入った1枚",
                note="夏が終わっていく寂しさを、色だけで出せるかを見る。"),
         screen("spot_select", "行き先を選ぶ（商店街の中）",
@@ -548,6 +541,7 @@ SCREEN_GROUPS = [
 ]
 
 SCREEN_TIPS = [
+    "日常画面の背景は主人公の部屋。先に背景の「主人公の部屋」を作っておくと、それも貼れて安定する",
     "まず「日常・夜」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る",
     "キャラが出る画面は、UIの見本とその子の立ち絵の2枚を貼る（2枚目がキャラ）",
     "文字が崩れるのは気にしない。色・質感・光・配置の雰囲気だけを見る",

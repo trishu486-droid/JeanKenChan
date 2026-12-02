@@ -93,7 +93,7 @@ def build_markdown():
         if note:
             w(note + "\n")
     w("### 画面イメージ\n")
-    w("仮のタイトル：" + P.TITLE + "。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。\n")
+    w("タイトル：" + P.TITLE + "。主人公は顔を見せない。バトルは格闘ゲーム風。日常画面は主人公の部屋。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。\n")
     for item in P.SCREEN_TIPS:
         w("- " + item)
     w("")
@@ -355,7 +355,7 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
 
   <section class="group" id="screens">
     <h2>画面イメージ</h2>
-    <p>ゲーム画面のコンセプト画 {scrcount} 枚分。タイトルは仮で「{title}」にしている。</p>
+    <p>ゲーム画面のコンセプト画 {scrcount} 枚分。タイトルは「{title}」。主人公は顔を見せない（後ろ姿など）。バトルは格闘ゲーム風。</p>
     <ul class="plain">{scrtips}</ul>
     {uistyle}
     {screens}
