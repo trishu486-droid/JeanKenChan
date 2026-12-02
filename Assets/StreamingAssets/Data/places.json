@@ -18,18 +18,10 @@
     "gain": {}
   },
   {
-    "id": "shopping_street",
-    "name": "商店街",
+    "id": "denkigai",
+    "name": "電気街",
     "timeSlots": [
       "day",
-      "night"
-    ],
-    "gain": {}
-  },
-  {
-    "id": "downtown",
-    "name": "繁華街",
-    "timeSlots": [
       "night"
     ],
     "gain": {}
@@ -120,7 +112,7 @@
   {
     "id": "game_center",
     "name": "ゲーセン",
-    "parent": "shopping_street",
+    "parent": "denkigai",
     "timeSlots": [
       "day",
       "night"
@@ -136,7 +128,7 @@
   {
     "id": "park",
     "name": "公園",
-    "parent": "shopping_street",
+    "parent": "denkigai",
     "timeSlots": [
       "day"
     ],
@@ -148,7 +140,7 @@
   {
     "id": "maid_cafe",
     "name": "コンカフェ",
-    "parent": "downtown",
+    "parent": "denkigai",
     "timeSlots": [
       "night"
     ],
@@ -160,7 +152,7 @@
   {
     "id": "live_house",
     "name": "ライブハウス",
-    "parent": "downtown",
+    "parent": "denkigai",
     "timeSlots": [
       "night"
     ],

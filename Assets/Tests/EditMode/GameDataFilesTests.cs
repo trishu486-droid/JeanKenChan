@@ -103,9 +103,9 @@ namespace JeanKenChan.Tests
             Assert.That(tutorial.Id, Is.EqualTo("ev_tutorial_yankee"));
             EventRunner.Apply(tutorial, progress);
 
-            // 5日目の昼、商店街を選んだ時点でりぼんと出会える
+            // 5日目の昼、電気街を選んだ時点でりぼんと出会える
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
-            var meet = selector.Select("shopping_street", progress);
+            var meet = selector.Select("denkigai", progress);
             Assert.That(meet, Is.Not.Null);
             Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
 
@@ -128,10 +128,10 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
 
-            // 毎回商店街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
+            // 毎回電気街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
             while (true)
             {
-                var choice = session.ChooseArea("shopping_street");
+                var choice = session.ChooseArea("denkigai");
                 var result = choice.Result;
                 if (choice.NeedsSpotChoice)
                 {
@@ -201,14 +201,14 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("prologue_done");
             session.Progress.Flags.Add("tutorial_done");
 
-            Assert.That(SpotIds(session, "shopping_street"), Does.Not.Contain("game_center"));
+            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
 
-            var choice = session.ChooseArea("shopping_street");
+            var choice = session.ChooseArea("denkigai");
             Assert.That(choice.NeedsSpotChoice, Is.False, "出会いはエリアを選んだ時点で起きる");
             Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
 
             session.Progress.SetCalendar(new GameCalendar(null, 6, TimeSlot.Day));
-            Assert.That(SpotIds(session, "shopping_street"), Does.Contain("game_center"));
+            Assert.That(SpotIds(session, "denkigai"), Does.Contain("game_center"));
         }
 
         [Test]
@@ -218,10 +218,10 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("met_ribbon");
 
             session.Progress.SetCalendar(new GameCalendar(null, 57, TimeSlot.Night));
-            Assert.That(SpotIds(session, "shopping_street"), Does.Contain("game_center"));
+            Assert.That(SpotIds(session, "denkigai"), Does.Contain("game_center"));
 
             session.Progress.SetCalendar(new GameCalendar(null, 58, TimeSlot.Day));
-            Assert.That(SpotIds(session, "shopping_street"), Does.Not.Contain("game_center"));
+            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
         }
 
         private static System.Collections.Generic.List<string> SpotIds(GameSession session, string areaId)
@@ -329,7 +329,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("run_revealed"), Is.True);
 
             session.Progress.SetCalendar(new GameCalendar(null, 31, TimeSlot.Night));
-            Assert.That(SpotIds(session, "downtown"), Does.Not.Contain("live_house"), "活動休止");
+            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("live_house"), "活動休止");
 
             var call = session.Visit("call_run");
             Assert.That(call.Event.Id, Is.EqualTo("ev_run_noanswer"));
@@ -357,7 +357,7 @@ namespace JeanKenChan.Tests
             Assert.That(SpotIds(session, "outskirts"), Does.Contain("riverbank"), "河原がふたりの場所になる");
 
             session.Progress.SetCalendar(new GameCalendar(null, 50, TimeSlot.Night));
-            var farewell = session.ChooseArea("downtown");
+            var farewell = session.ChooseArea("denkigai");
             Assert.That(farewell.Result.Event.Id, Is.EqualTo("ev_run_farewell"), "引退ライブ");
             Assert.That(session.Progress.Flags.Contains("couple_run"), Is.True);
             Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_choki_centerpiece"), Is.True);
@@ -381,9 +381,9 @@ namespace JeanKenChan.Tests
 
                 string area;
                 string spot;
-                if (calendar.Slot == TimeSlot.Night && SpotIds(session, "downtown").Contains("live_house"))
+                if (calendar.Slot == TimeSlot.Night && SpotIds(session, "denkigai").Contains("live_house"))
                 {
-                    area = "downtown";
+                    area = "denkigai";
                     spot = "live_house";
                 }
                 else if (areas.Contains("phone") && !session.Progress.Flags.Contains("run_outside_met"))
@@ -396,9 +396,9 @@ namespace JeanKenChan.Tests
                     area = "outskirts";
                     spot = "riverbank";
                 }
-                else if (calendar.Slot == TimeSlot.Night && areas.Contains("downtown"))
+                else if (calendar.Slot == TimeSlot.Night && areas.Contains("denkigai"))
                 {
-                    area = "downtown";
+                    area = "denkigai";
                     spot = null;
                 }
                 else

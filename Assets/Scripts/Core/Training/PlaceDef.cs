@@ -24,7 +24,7 @@ namespace JeanKenChan.Core.Training
     /// ぶらつき先1件の固定データ。places.json の1要素に対応する。
     ///
     /// ぶらつき先は2段になっている。
-    ///   エリア（商店街・繁華街など）: <see cref="Parent"/> が null。最初に選ぶ
+    ///   エリア（電気街・郊外など）: <see cref="Parent"/> が null。最初に選ぶ
     ///   行き先（ゲーセン・コンカフェなど）: <see cref="Parent"/> にエリアのIDを持つ。エリアを選んだあとに選ぶ
     /// </summary>
     public sealed class PlaceDef
