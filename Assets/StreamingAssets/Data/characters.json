@@ -4,6 +4,11 @@
     "name": "主人公"
   },
   {
+    "id": "aki",
+    "name": "あき",
+    "fullName": "秋山 誠（あきやま まこと）"
+  },
+  {
     "id": "ex_girlfriend",
     "name": "元カノ"
   },
@@ -51,6 +56,6 @@
   {
     "id": "shal",
     "name": "しゃる",
-    "fullName": "朝倉 灯"
+    "fullName": "朝倉 灯（あさくら ともる）"
   }
 ]

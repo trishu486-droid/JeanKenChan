@@ -1,8 +1,34 @@
 {
   "id": "dlg_finals",
   "nodes": [
-    { "id": "f1", "speaker": null, "text": "じゃけチャン決勝。会場は、夏休みの終わりとは思えない熱気だった。" },
-    { "id": "f2", "speaker": "champion", "expression": "calm", "text": "ここまで来たか。だが、じゃんけんは運じゃない。" },
-    { "id": "f3", "speaker": "player", "text": "……知ってる。この夏で、いやというほど。", "end": true }
+    {
+      "id": "f1",
+      "speaker": null,
+      "text": "じゃけチャン決勝。会場は、夏休みの終わりとは思えない熱気だった。"
+    },
+    {
+      "id": "s1",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "王者はスペシャルを溜めてから一気に来る。向こうのゲージが満タンになったら気をつけろ。"
+    },
+    {
+      "id": "s2",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "……ま、ここまで来たんだ。楽しんでこい。"
+    },
+    {
+      "id": "f2",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "ここまで来たか。だが、じゃんけんは運じゃない。"
+    },
+    {
+      "id": "f3",
+      "speaker": "player",
+      "text": "……知ってる。この夏で、いやというほど。",
+      "end": true
+    }
   ]
 }

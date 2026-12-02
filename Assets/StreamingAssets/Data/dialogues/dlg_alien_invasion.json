@@ -1,8 +1,27 @@
 {
   "id": "dlg_alien_invasion",
   "nodes": [
-    { "id": "a1", "speaker": null, "text": "決勝の前夜。空が、ありえない色に光った。" },
-    { "id": "a2", "speaker": "alien", "expression": "normal", "text": "ワレラハ、ジャンケンノ、ハッショウシャデアル。" },
-    { "id": "a3", "speaker": "player", "text": "……決勝の前に、何なんだこれは。" }
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "決勝の前夜。空が、ありえない色に光った。"
+    },
+    {
+      "id": "a2",
+      "speaker": "alien",
+      "expression": "normal",
+      "text": "ワレラハ、ジャンケンノ、ハッショウシャデアル。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "……決勝の前に、何なんだこれは。"
+    },
+    {
+      "id": "a4",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "おい、なんだよあれ!? ……って、じゃんけんで来るのかよ！"
+    }
   ]
 }

@@ -32,7 +32,37 @@
       "id": "t3",
       "speaker": "yankee",
       "expression": "grin",
-      "text": "いい度胸だ。泣いても知らねえぞ！",
+      "text": "いい度胸だ。泣いても知らねえぞ！"
+    },
+    {
+      "id": "k1",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "待て待て！ ……しょうがない、ルールだけ教えとく。"
+    },
+    {
+      "id": "k2",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "この町のじゃんけんは、勝った方だけが攻撃できる。あいこなら何も起きない。"
+    },
+    {
+      "id": "k3",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "グー・チョキ・パーには、それぞれ『メイン』の技がついてる。勝ったときに出してた手の技で殴る。"
+    },
+    {
+      "id": "k4",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "勝つとゲージが溜まる。満タンなら『スペシャル』が撃てる。ただし負けたら不発で、ゲージは消える。"
+    },
+    {
+      "id": "k5",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "あとは読みだ。お前、小学生の頃から最初は絶対グーだからな。そこ、読まれてるぞ。",
       "end": true
     },
     {

@@ -1,9 +1,62 @@
 {
   "id": "dlg_prologue",
   "nodes": [
-    { "id": "p1", "speaker": "ex_girlfriend", "expression": "normal", "text": "ごめん。あなた、じゃんけん弱いから。" },
-    { "id": "p2", "speaker": "player", "expression": "shock", "text": "……それ、理由になるのか？" },
-    { "id": "p3", "speaker": "ex_girlfriend", "expression": "cold", "text": "なるよ。じゃんけんは人生だから。" },
-    { "id": "p4", "speaker": null, "text": "こうして、何も持っていない夏休みが始まった。" }
+    {
+      "id": "p1",
+      "speaker": "ex_girlfriend",
+      "expression": "normal",
+      "text": "ごめん。あなた、じゃんけん弱いから。"
+    },
+    {
+      "id": "p2",
+      "speaker": "player",
+      "expression": "shock",
+      "text": "……それ、理由になるのか？"
+    },
+    {
+      "id": "p3",
+      "speaker": "ex_girlfriend",
+      "expression": "cold",
+      "text": "なるよ。じゃんけんは人生だから。"
+    },
+    {
+      "id": "a1",
+      "speaker": null,
+      "text": "その夜。幼なじみのあきが、ラーメンをおごってくれた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "……で、振られた理由が『じゃんけんが弱いから』？"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "笑うなよ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "笑ってないって。……いや、ちょっと笑った。"
+    },
+    {
+      "id": "a5",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "でもさ。じゃんけんで振られたなら、じゃんけんで見返せばいいじゃん。"
+    },
+    {
+      "id": "a6",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "60日後に『じゃけチャン』の決勝がある。この町いちばんのじゃんけん大会だ。出ようぜ。"
+    },
+    {
+      "id": "p4",
+      "speaker": null,
+      "text": "こうして、何も持っていない夏休みが始まった。"
+    }
   ]
 }

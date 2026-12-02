@@ -1,0 +1,46 @@
+{
+  "id": "dlg_aki_guide",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "よし、作戦会議だ。決勝まで60日。昼と夜で、1日に2回動ける。"
+    },
+    {
+      "id": "a2",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "まずは『トレーニング』。ボクシングでグー、すもうでパー、裁縫教室でチョキが鍛えられる。"
+    },
+    {
+      "id": "a3",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "ジムはコスト。強い技をデッキに積む余裕のことだ。強い技ほどコストを食うからな。"
+    },
+    {
+      "id": "a4",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "レベルが上がれば新しい技を覚えるし、HPも増える。決勝までに鍛えとけよ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "あと、商店街とか繁華街もぶらついてみろ。繁華街は夜しか開いてないけどな。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "……遊んでる場合か？"
+    },
+    {
+      "id": "a7",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "遊びじゃねえよ。じゃんけんは、結局は人を見るゲームだ。いろんなやつに会っとけ。"
+    }
+  ]
+}

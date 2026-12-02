@@ -46,6 +46,30 @@
     }
   },
   {
+    "id": "ev_aki_guide",
+    "type": "story",
+    "place": null,
+    "timeSlot": "day",
+    "dayMin": 2,
+    "dayMax": 3,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [
+        "aki_guide_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 800,
+    "dialogueId": "dlg_aki_guide",
+    "effects": {
+      "setFlags": [
+        "aki_guide_done"
+      ]
+    }
+  },
+  {
     "id": "ev_festival_ribbon",
     "type": "romance",
     "heroine": "ribbon",
