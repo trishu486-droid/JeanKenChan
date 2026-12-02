@@ -123,7 +123,7 @@ Same character, same outfit and art style. Add a white wrist support on her righ
 バトル用ちびキャラ（パー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black hair with a cyan inner color, the same hoodie, and the cyan ribbon on her wrist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### めあ（芦田 愛（旧姓：春日）・22）
@@ -131,16 +131,16 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 - 攻略対象・コンカフェ嬢
 - イメージカラー：ピンク
 - ワンポイント：左手の薬指だけ、いつも絆創膏（指輪の跡を隠している）
-- 手を前で組ませているのは、薬指の絆創膏が見えるようにするため。
+- 手を胸の前で組ませているのは、薬指の絆創膏が見えるようにするため。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose with her hands clasped in front of her.
+Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her chest, as if greeting a customer.
 
-Character: a 22-year-old woman who works at a concept café. Long black hair with pink tips, tied in low twin tails. Big, bright eyes with soft pink eye makeup, and a sweet smile that looks a little too eager to please. A pastel pink and black café uniform with a frilly white apron and a knee-length skirt, and black platform shoes. A small adhesive bandage wrapped around the ring finger of her left hand.
+Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. A small adhesive bandage wrapped around the ring finger of her left hand.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -154,7 +154,7 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 バトル用ちびキャラ（グー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black twin tails with pink tips, the same café uniform, and the bandage on her ring finger. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black twin tails with pink tips and ribbon bows, the same café uniform, and the bandage on her ring finger. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### るん（月島 瑠偉・20）
@@ -169,9 +169,9 @@ Match the art style of the attached image exactly: the same line weight, cel sha
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer in a cute idol pose, with one hand making a peace sign near her face.
+Full-body standing illustration of an original visual novel character, facing the viewer in a cute idol pose, winking, with one hand making a peace sign near her face and the other hand on her hip.
 
-Character: a 20-year-old underground idol, the center of her group, with a slender, slightly androgynous build. Long pastel light-blue twin tails. Large sparkling eyes and a perfect, practiced idol smile. A small teardrop mole under her left eye. A pastel blue and white idol stage costume with frills and small star motifs, and white knee-high boots.
+Character: an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous build. Long, fluffy pastel light-blue twin tails with white star-shaped hair clips and see-through blue ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. A small teardrop mole under her left eye. A stylish pastel blue and white idol stage costume: a frilled top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white lace gloves, and white knee-high boots with blue ribbons. A small microphone-shaped charm on her belt.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -198,16 +198,16 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 - 攻略対象・峠の走り屋
 - イメージカラー：赤
 - ワンポイント：運送会社の作業着の上着を腰に巻いている（連勤の名残り）
-- 目の下のうっすらしたクマは連勤の伏線。手をポケットに入れているのは、性格を出すためと、AI が苦手な手を隠すため。
+- 目の下のうっすらしたクマは連勤の伏線。かわいさを損ねない程度に、ほんのり。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture and her hands in her pockets.
+Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture, one hand in her pocket and the other twirling a car key on her finger.
 
-Character: a 24-year-old woman, the fastest street racer on the local mountain pass, with a tough, tomboyish personality. Short black hair in a wolf cut, sharp eyes, and a bold grin. Faint dark circles under her eyes that she does not bother to hide. A fitted red T-shirt, black cargo pants, and work boots. A gray delivery company work jacket tied around her waist by the sleeves, with no logo or text.
+Character: a cool and attractive 24-year-old woman, the fastest street racer on the local mountain pass, with a tough, tomboyish personality and a cute side she hides. Glossy short black hair in a stylish wolf cut with red streaks in the inner layer. Sharp but pretty red eyes with long lashes and a bold, confident grin; very faint shadows under her eyes that she does not bother to hide. Stylish racing-inspired street fashion: a cropped black racing jacket with red stripes worn open over a fitted red top, black cargo pants with a red belt, fingerless driving gloves, and chunky black boots. A gray delivery company work jacket tied around her waist by the sleeves, with no logo or text.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -221,7 +221,7 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 バトル用ちびキャラ（パー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same short black wolf-cut hair, the same red T-shirt, and the work jacket tied around her waist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same short black wolf-cut hair with red streaks, the same racing jacket, and the work jacket tied around her waist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### 井上（井上 一花・20）
@@ -235,9 +235,9 @@ Match the art style of the attached image exactly: the same line weight, cel sha
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic.
 
-Full-body standing illustration of an original visual novel character, facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.
+Full-body standing illustration of an original visual novel character, facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding a notebook against her chest.
 
-Character: a 20-year-old university student with a cool, dry personality who keeps people at arm's length. Straight black hair in a neat chin-length bob. Calm, sharp eyes that seem to read everything. Large black-rimmed glasses with clear lenses, worn as a disguise. A loose navy cardigan over a white blouse, a long dark skirt, and loafers.
+Character: a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather shoulder bag.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -256,7 +256,7 @@ Same character, same outfit and art style, but she has taken off her glasses. A 
 バトル用ちびキャラ（グー）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### なーちゃん（七海 夏希・20）
@@ -264,7 +264,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 - 攻略対象・ジャンブレ好きの嘘つき
 - イメージカラー：向日葵の黄色
 - ワンポイント：左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）
-- うっすら顔色が悪いのは病気の伏線。強すぎると最初から重く見えるので、出方を見て調整する。
+- 色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
@@ -273,7 +273,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if challenging them to rock-paper-scissors.
 
-Character: a 20-year-old woman who loves rock-paper-scissors more than anything and is always grinning. Light brown hair in a messy side ponytail tied with a yellow scrunchie. Big, lively eyes and a mischievous grin. A bright yellow oversized T-shirt, denim shorts, and sneakers. A thin white plastic ID wristband, like the ones used in hospitals, on her left wrist. Her skin is slightly pale.
+Character: a cheerful, adorable 20-year-old woman who loves rock-paper-scissors more than anything and is always grinning. Fluffy light brown hair in a messy side ponytail tied with a big yellow scrunchie, with a few sunflower hair clips. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a small fang. Cute summer street fashion: a bright yellow oversized T-shirt with a small rock-paper-scissors hand print, tied at the waist, a denim overall skirt with one strap hanging loose, white socks with yellow lines, and colorful sneakers. A thin white plastic ID wristband, like the ones used in hospitals, on her left wrist. A delicate, fair complexion.
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -287,7 +287,7 @@ Plain solid light gray background, no scenery, no text. Portrait orientation, 2:
 バトル用ちびキャラ（チョキ）:
 
 ```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail, the same yellow T-shirt, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### しゃる（朝倉 灯（ともる）・20）
