@@ -65,10 +65,19 @@ namespace JeanKenChan.Core.Events
         /// <summary>恋愛イベントの対象ヒロインID。</summary>
         public string Heroine { get; set; }
 
-        /// <summary>発生するぶらつき先。null なら場所を問わない。</summary>
+        /// <summary>発生するぶらつき先。null なら場所を問わない。行動の前後に起きるイベントは常に null。</summary>
         public string Place { get; set; }
 
-        /// <summary>発生する行動枠。null なら昼夜どちらでも。</summary>
+        /// <summary>起きるタイミング（行動の前・行動の中・行動の後）。</summary>
+        public EventTiming Timing { get; set; } = EventTiming.Visit;
+
+        /// <summary>
+        /// 行動の前に起きるイベントで、その日の行動を使い切るか（決勝など）。
+        /// true なら行き先は選ばず、そのまま行動の後へ進む。
+        /// </summary>
+        public bool EndsDay { get; set; }
+
+        /// <summary>発生する行動枠。null なら昼夜どちらでも。1日1行動では使わない（昼夜の2行動制の名残）。</summary>
         public TimeSlot? TimeSlot { get; set; }
 
         public int DayMin { get; set; } = 1;

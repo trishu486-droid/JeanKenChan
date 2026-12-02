@@ -65,10 +65,10 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 昼夜の指定を守る()
+        public void 昼夜の2行動制では昼夜の指定を守る()
         {
             var selector = new EventSelector(new List<EventDef> { Event("ev_night", slot: TimeSlot.Night) });
-            var progress = new GameProgress();
+            var progress = new GameProgress(new GameRules { SlotsPerDay = 2 });
 
             Assert.That(selector.Select("convenience_store", progress), Is.Null);
 

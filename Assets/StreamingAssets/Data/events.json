@@ -2,8 +2,7 @@
   {
     "id": "ev_prologue",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 1,
     "dayMax": 1,
     "conditions": {
@@ -48,8 +47,7 @@
   {
     "id": "ev_aki_guide",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 2,
     "dayMax": 3,
     "conditions": {
@@ -72,9 +70,8 @@
   {
     "id": "ev_festival_ribbon",
     "type": "romance",
+    "timing": "after",
     "heroine": "ribbon",
-    "place": null,
-    "timeSlot": "night",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -107,8 +104,7 @@
   {
     "id": "ev_festival_shal",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -131,8 +127,7 @@
   {
     "id": "ev_summer_festival",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -153,8 +148,7 @@
   {
     "id": "ev_alien_invasion",
     "type": "story",
-    "place": null,
-    "timeSlot": "night",
+    "timing": "after",
     "dayMin": 59,
     "dayMax": 59,
     "conditions": {
@@ -178,8 +172,7 @@
   {
     "id": "ev_finals",
     "type": "story",
-    "place": null,
-    "timeSlot": "day",
+    "timing": "before",
     "dayMin": 60,
     "dayMax": 60,
     "conditions": {
@@ -198,14 +191,14 @@
       "setFlags": [
         "finals_done"
       ]
-    }
+    },
+    "endsDay": true
   },
   {
     "id": "ev_ribbon_meet",
     "type": "romance",
     "heroine": "ribbon",
     "place": "denkigai",
-    "timeSlot": "day",
     "dayMin": 5,
     "dayMax": 40,
     "conditions": {
@@ -235,7 +228,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -270,7 +262,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 54,
     "conditions": {
@@ -287,14 +278,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "ribbon": 3
+        "ribbon": 6
       },
       "train": [
         {
           "hand": "pa",
-          "exp": 4,
-          "attack": 2,
-          "haste": 2
+          "exp": 8,
+          "attack": 4,
+          "haste": 4
         }
       ]
     }
@@ -334,7 +325,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 45,
     "dayMax": 54,
     "conditions": {
@@ -384,7 +374,6 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "timeSlot": "night",
     "dayMin": 55,
     "dayMax": 57,
     "conditions": {
@@ -422,7 +411,6 @@
     "id": "ev_shal_meet",
     "type": "story",
     "place": "denkigai",
-    "timeSlot": "day",
     "dayMin": 7,
     "dayMax": 50,
     "conditions": {
@@ -450,7 +438,6 @@
     "id": "ev_shal_talk",
     "type": "story",
     "place": "park",
-    "timeSlot": "day",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -466,7 +453,7 @@
     "effects": {
       "train": [
         {
-          "exp": 2
+          "exp": 4
         }
       ]
     }
@@ -476,7 +463,6 @@
     "type": "romance",
     "heroine": "mea",
     "place": "denkigai",
-    "timeSlot": "night",
     "dayMin": 10,
     "dayMax": 45,
     "conditions": {
@@ -506,7 +492,6 @@
     "type": "romance",
     "heroine": "mea",
     "place": "maid_cafe",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -521,14 +506,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "mea": 3
+        "mea": 6
       },
       "train": [
         {
           "hand": "gu",
-          "exp": 4,
-          "attack": 2,
-          "critical": 2
+          "exp": 8,
+          "attack": 4,
+          "critical": 4
         }
       ]
     }
@@ -538,7 +523,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "denkigai",
-    "timeSlot": "night",
     "dayMin": 15,
     "dayMax": 45,
     "conditions": {
@@ -568,7 +552,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -583,15 +566,15 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 4,
-          "attack": 2,
-          "critical": 1,
-          "haste": 1
+          "exp": 8,
+          "attack": 4,
+          "critical": 2,
+          "haste": 2
         }
       ]
     }
@@ -601,7 +584,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -637,7 +619,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -681,12 +662,12 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 2
+        "run": 4
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 2
+          "exp": 4
         }
       ]
     }
@@ -696,7 +677,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "timeSlot": "night",
     "dayMin": 28,
     "dayMax": 54,
     "conditions": {
@@ -738,15 +718,15 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       }
     }
   },
   {
     "id": "ev_run_outside",
     "type": "romance",
+    "timing": "after",
     "heroine": "run",
-    "place": null,
     "dayMin": 40,
     "dayMax": 56,
     "conditions": {
@@ -769,8 +749,8 @@
   {
     "id": "ev_run_bad",
     "type": "romance",
+    "timing": "after",
     "heroine": "run",
-    "place": null,
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -795,7 +775,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "denkigai",
-    "timeSlot": "night",
     "dayMin": 48,
     "dayMax": 58,
     "conditions": {
@@ -834,7 +813,6 @@
     "type": "romance",
     "heroine": "run",
     "place": "riverbank",
-    "timeSlot": "day",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -851,14 +829,14 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "run": 3
+        "run": 6
       },
       "train": [
         {
           "hand": "choki",
-          "exp": 4,
-          "attack": 2,
-          "haste": 1
+          "exp": 8,
+          "attack": 4,
+          "haste": 2
         }
       ]
     }
@@ -868,7 +846,6 @@
     "type": "romance",
     "heroine": "fly",
     "place": "outskirts",
-    "timeSlot": "night",
     "dayMin": 20,
     "dayMax": 50,
     "conditions": {
@@ -899,7 +876,6 @@
     "type": "romance",
     "heroine": "fly",
     "place": "touge",
-    "timeSlot": "night",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -914,13 +890,13 @@
     "repeatable": true,
     "effects": {
       "affection": {
-        "fly": 3
+        "fly": 6
       },
       "train": [
         {
           "hand": "pa",
-          "exp": 4,
-          "attack": 3
+          "exp": 8,
+          "attack": 6
         }
       ]
     }
@@ -950,24 +926,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -997,24 +973,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -1044,24 +1020,24 @@
     "onWin": {
       "train": [
         {
-          "exp": 1,
-          "haste": 1
+          "exp": 2,
+          "haste": 2
         },
         {
           "hand": "top",
-          "attack": 1,
-          "exp": 2
+          "attack": 2,
+          "exp": 4
         }
       ]
     },
     "onLose": {
       "train": [
         {
-          "exp": 1
+          "exp": 2
         },
         {
           "hand": "top",
-          "exp": 1
+          "exp": 2
         }
       ]
     }
@@ -1070,7 +1046,6 @@
     "id": "ev_street_cup_1",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 7,
     "dayMax": 7,
     "conditions": {
@@ -1116,7 +1091,6 @@
     "id": "ev_street_cup_2",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 14,
     "dayMax": 14,
     "conditions": {
@@ -1162,7 +1136,6 @@
     "id": "ev_street_cup_3",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 21,
     "dayMax": 21,
     "conditions": {
@@ -1208,7 +1181,6 @@
     "id": "ev_street_cup_4",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 28,
     "dayMax": 28,
     "conditions": {
@@ -1254,7 +1226,6 @@
     "id": "ev_street_cup_5",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
@@ -1300,7 +1271,6 @@
     "id": "ev_street_cup_6",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 42,
     "dayMax": 42,
     "conditions": {
@@ -1346,7 +1316,6 @@
     "id": "ev_street_cup_7",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 49,
     "dayMax": 49,
     "conditions": {
@@ -1392,7 +1361,6 @@
     "id": "ev_street_cup_8",
     "type": "training",
     "place": "street_square",
-    "timeSlot": "day",
     "dayMin": 56,
     "dayMax": 56,
     "conditions": {

@@ -32,11 +32,11 @@
 - リアルな背景にキャラが**浮いて見えないように**：背景を少しぼかす、キャラに時間帯の色を乗せる、背景の細かさを少し落とす
 - **看板の文字**：AI は読めない変な文字を出しがち。後から消すか描き直す
 - **実在の場所・店に似せない**：架空の町にして、ロゴは使わない
-- **昼と夜で同じ場所に見えるように**：昼の絵を元に夜版を作る
+- **昼と夜で同じ場所に見えるように**：昼夜どちらも出る場所（デンキ街など）は、昼の絵を元に夜版を作る
 
 ### 枚数の目安
 
-エリア4つと行き先12か所 × 昼夜で**30枚前後**。夕方や雨は必要な場面だけ足す。
+1日1行動で昼夜の区別は無いので、基本は**1か所1枚**（その場所らしい時間帯で）。デンキ街のような場所だけ昼夜2枚。合わせて**20枚前後**。夕方や雨は必要な場面だけ足す。
 
 ---
 
@@ -49,7 +49,7 @@
 1. りぼんの立ち絵を作り、気に入る1枚が出るまで作り直す。これが全員の「絵柄の見本」になる
 2. 同じ会話のまま、りぼんの表情差分とちびキャラを作る
 3. 他のキャラは1人ごとに新しい会話で、りぼんの見本の画像を貼ってからプロンプトを送る（このページのプロンプトは、見本に合わせる一文が先頭に入っている）
-4. 背景を作る。昼を作ったら、同じ会話で夜版にする
+4. 背景を作る。デンキ街のように昼も夜も出てくる場所は、昼を作ったら同じ会話で夜版にする
 5. 合成テストと、全員を並べた確認をする
 
 ### 共通の部分
@@ -438,7 +438,7 @@ Anime film background art with realistic lighting and rich detail. A small moder
 タイトル：ジャンブレ！。主人公は顔を見せない。バトルは格闘ゲーム風。日常画面は主人公の部屋。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。
 
 - 日常画面の背景は主人公の部屋。先に背景の「主人公の部屋」を作っておくと、それも貼れて安定する
-- まず「日常・夜」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る
+- まず「日常・朝」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る
 - キャラが出る画面は、UIの見本とその子の立ち絵の2枚を貼る（2枚目がキャラ）
 - 文字が崩れるのは気にしない。色・質感・光・配置の雰囲気だけを見る
 - 一度に変えたいことが多いときは、2〜3個ずつに分けて頼む
@@ -475,19 +475,7 @@ Title screen. Place the characters from the attached images in a lively group co
 
 #### 日常（ぶらつき）
 
-##### 日常・昼（日曜・大会の日）
-
-貼るもの：日常・夜で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日" and "昼", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the day before heading out.
-```
-
-##### 日常・夜
+##### 日常・朝（日曜・大会の日）
 
 貼るもの：前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）
 
@@ -496,10 +484,24 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page "8/14" with "日" and "夜", and "あと46日". Right side: blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "デンキ街" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "デンキ街、夜の店が開いてるぞ". Bottom: "HP 170", "コスト 13", and round affection meters in cyan and pink. The mood: deciding where to go tonight.
+Daily-life menu screen at the start of the day, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a bright summer morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the one thing to do today.
 ```
 
-日常画面は「これからどうするか」を考える場面なので、外ではなく自分の部屋にしている。
+1日1行動なので、日常画面は朝に「今日は何をするか」を決める場面。外ではなく自分の部屋にしている。
+
+##### 1日の終わり（夜のふりかえり）
+
+貼るもの：日常・朝で気に入った1枚
+
+```
+Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
+
+Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
+
+End-of-day screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a summer night: lights off except a warm desk lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style panel titled "今日のふりかえり" lists: "デンキ街・ゲーセン", "パー 経験値+8 速さ+6", and a small cyan heart "りぼん +6". The tear-off calendar page still shows "8/14" with "日". A button "寝る（次の日へ）" with a cartoon hand cursor. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "明日は月曜。ジムでも行っとけ". Calm, quiet mood.
+```
+
+行動のあとの画面。夏祭りや宇宙人のような夜のイベントは、この前に起きる。
 
 ##### 日常・夏の終わり（残り3日）
 
@@ -510,12 +512,12 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, at dusk near the end of summer: deep orange and purple light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows "9/26" with "月" and "夕", and "あと3日" in red. The menu signs are the same as usual. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "もうすぐ決勝だな".
+Daily-life menu screen at the start of the day, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, near the end of summer: pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows "9/26" with "月", and "あと3日" in red. The menu signs are the same as usual. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "もうすぐ決勝だな".
 ```
 
-夏が終わっていく寂しさを、色だけで出せるかを見る。
+夏が終わっていく寂しさを、光の色だけで出せるかを見る。
 
-##### 行き先を選ぶ（デンキ街の中・夜）
+##### 行き先を選ぶ（デンキ街の中）
 
 貼るもの：日常画面で気に入った1枚
 
@@ -524,7 +526,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like electric town at night, full of neon billboards, slightly blurred. A header panel "デンキ街 — 今夜はどこに行こう？". Four smaller road-sign style buttons with small icons: "ゲーセン", "コンカフェ", "ライブハウス", and a grayed-out "公園 昼だけ". A back button "もどる".
+Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like electric town at dusk as the neon billboards light up, slightly blurred. A header panel "デンキ街 — 今日はどこに行こう？". Four smaller road-sign style buttons with small icons: "ゲーセン", "コンカフェ", "ライブハウス", "公園". A back button "もどる".
 ```
 
 ##### トレーニングの結果
@@ -790,7 +792,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail of the place, and text like "8/14 夜 デンキ街" and "プレイ時間 3:24".
+Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail of the place, and text like "8/14（日） デンキ街" and "プレイ時間 3:24".
 ```
 
 ##### 設定

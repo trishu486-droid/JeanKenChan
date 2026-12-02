@@ -17,8 +17,8 @@ namespace JeanKenChan.Core.Progress
         /// <summary>裏ボス（宇宙人襲来）の発生日。</summary>
         public int AlienDay { get; set; } = 59;
 
-        /// <summary>1日あたりの行動回数（昼・夜）。</summary>
-        public int SlotsPerDay { get; set; } = 2;
+        /// <summary>1日あたりの行動回数。標準は1回。2にすると昼・夜の2行動になる（それ以外の値は1として扱う）。</summary>
+        public int SlotsPerDay { get; set; } = 1;
 
         /// <summary>好感度の上限。メーターの満タン。</summary>
         public int AffectionMax { get; set; } = 100;

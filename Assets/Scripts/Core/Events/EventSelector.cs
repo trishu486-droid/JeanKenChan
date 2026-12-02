@@ -17,8 +17,20 @@ namespace JeanKenChan.Core.Events
             _events = events ?? throw new ArgumentNullException(nameof(events));
         }
 
-        /// <summary>条件を満たすイベントを優先度順に返す。</summary>
+        /// <summary>行動の中（その場所で）条件を満たすイベントを優先度順に返す。</summary>
         public List<EventDef> Candidates(string place, GameProgress progress)
+        {
+            return Candidates(EventTiming.Visit, place, progress);
+        }
+
+        /// <summary>行動の前・後に起きるイベント1件。該当なしなら null。</summary>
+        public EventDef Select(EventTiming timing, GameProgress progress)
+        {
+            var candidates = Candidates(timing, null, progress);
+            return candidates.Count > 0 ? candidates[0] : null;
+        }
+
+        private List<EventDef> Candidates(EventTiming timing, string place, GameProgress progress)
         {
             if (progress == null)
             {
@@ -28,7 +40,7 @@ namespace JeanKenChan.Core.Events
             var matched = new List<EventDef>();
             foreach (var def in _events)
             {
-                if (Matches(def, place, progress))
+                if (def != null && def.Timing == timing && Matches(def, place, progress))
                 {
                     matched.Add(def);
                 }

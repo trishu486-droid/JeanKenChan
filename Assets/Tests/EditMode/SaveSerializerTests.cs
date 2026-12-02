@@ -11,7 +11,7 @@ namespace JeanKenChan.Tests
         private static GameProgress Sample()
         {
             var progress = new GameProgress();
-            progress.SetCalendar(new GameCalendar(null, 12, TimeSlot.Night));
+            progress.SetCalendar(new GameCalendar(null, 12));
             progress.Stats.CostCapacity = 18;
             progress.Stats.MaxHp = 120;
             progress.Stats[Hand.Gu].Level = 4;
@@ -37,7 +37,7 @@ namespace JeanKenChan.Tests
             var loaded = SaveSerializer.FromJson(json);
 
             Assert.That(loaded.Calendar.Day, Is.EqualTo(12));
-            Assert.That(loaded.Calendar.Slot, Is.EqualTo(TimeSlot.Night));
+            Assert.That(loaded.Calendar.Slot, Is.EqualTo(TimeSlot.Day));
             Assert.That(loaded.Stats.CostCapacity, Is.EqualTo(18));
             Assert.That(loaded.Stats.MaxHp, Is.EqualTo(120));
             Assert.That(loaded.Stats[Hand.Gu].Level, Is.EqualTo(4));

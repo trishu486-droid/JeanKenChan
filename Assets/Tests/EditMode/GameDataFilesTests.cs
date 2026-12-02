@@ -93,8 +93,8 @@ namespace JeanKenChan.Tests
             var selector = new EventSelector(database.EventList);
             var progress = new GameProgress();
 
-            var prologue = selector.Select(null, progress);
-            Assert.That(prologue, Is.Not.Null, "1日目の昼に発生するイベントが無い");
+            var prologue = selector.Select(EventTiming.BeforeAction, progress);
+            Assert.That(prologue, Is.Not.Null, "1日目の朝に発生するイベントが無い");
             Assert.That(prologue.Id, Is.EqualTo("ev_prologue"));
             EventRunner.Apply(prologue, progress);
 
@@ -128,8 +128,8 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
 
-            // 毎回デンキ街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
-            while (true)
+            // 毎日デンキ街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
+            PlayWholeSummer(session, () =>
             {
                 var choice = session.ChooseArea("denkigai");
                 var result = choice.Result;
@@ -147,12 +147,8 @@ namespace JeanKenChan.Tests
                     result = session.Visit(spot.Id);
                 }
 
-                PlayDialogueWithBestChoices(session, result);
-                if (!result.HasNextAction)
-                {
-                    break;
-                }
-            }
+                return result;
+            });
 
             var flags = session.Progress.Flags;
             Assert.That(flags.Contains("met_ribbon"), Is.True, "出会えていない");
@@ -177,7 +173,7 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("ribbon_closing_known");
             session.Progress.AddAffection("ribbon", 60);
 
-            var wrist = session.Visit("game_center");
+            var wrist = session.ReadyToAct().Visit("game_center");
             Assert.That(wrist.Event.Id, Is.EqualTo("ev_ribbon_wrist"));
 
             var player = session.CreateDialoguePlayer(wrist.Dialogue);
@@ -189,7 +185,7 @@ namespace JeanKenChan.Tests
             player.Choose(1); // 「がんばれ」と背中を押す
 
             Assert.That(session.Progress.Flags.Contains("ribbon_bad"), Is.True);
-            var next = session.Visit("game_center");
+            var next = session.ReadyToAct().Visit("game_center");
             Assert.That(next.Event.Id, Is.EqualTo("ev_ribbon_bad"));
         }
 
@@ -203,7 +199,7 @@ namespace JeanKenChan.Tests
 
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
 
-            var choice = session.ChooseArea("denkigai");
+            var choice = session.ReadyToAct().ChooseArea("denkigai");
             Assert.That(choice.NeedsSpotChoice, Is.False, "出会いはエリアを選んだ時点で起きる");
             Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
 
@@ -236,6 +232,46 @@ namespace JeanKenChan.Tests
         }
 
         /// <summary>会話を最後まで進める。選択肢では好感度がいちばん上がるものを選ぶ。</summary>
+        /// <summary>
+        /// 夏休みを最後まで1日ずつ進める。行動の前後のイベントも含め、会話は好感度がいちばん上がる選択肢を選び、バトルは勝ったことにする。
+        /// </summary>
+        private static void PlayWholeSummer(GameSession session, System.Func<VisitResult> action)
+        {
+            while (true)
+            {
+                var start = session.BeginDay();
+                if (start.Event != null)
+                {
+                    PlayAndWin(session, start.Event);
+                }
+
+                if (!start.SkipsAction)
+                {
+                    PlayAndWin(session, action());
+                }
+
+                var end = session.EndDay();
+                if (end.Event != null)
+                {
+                    PlayAndWin(session, end.Event);
+                }
+
+                if (!end.HasNextDay)
+                {
+                    break;
+                }
+            }
+        }
+
+        private static void PlayAndWin(GameSession session, VisitResult result)
+        {
+            PlayDialogueWithBestChoices(session, result);
+            if (result.HasBattle && !result.BattleFinished)
+            {
+                session.FinishBattle(result, true);
+            }
+        }
+
         private static void PlayDialogueWithBestChoices(GameSession session, VisitResult result)
         {
             if (!result.HasDialogue)
@@ -304,7 +340,7 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(20, TimeSlot.Night, 15, "met_run");
 
-            var stalker = session.Visit("live_house");
+            var stalker = session.ReadyToAct().Visit("live_house");
             Assert.That(stalker.Event.Id, Is.EqualTo("ev_run_stalker"));
             Assert.That(stalker.BattleEnemyId, Is.EqualTo("en_otaku"), "厄介オタとジャンブレ");
             session.FinishBattle(stalker, true);
@@ -313,7 +349,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False, "まだ電話はできない");
 
             session.Progress.SetCalendar(new GameCalendar(null, 21, TimeSlot.Night));
-            var contact = session.Visit("live_house");
+            var contact = session.ReadyToAct().Visit("live_house");
             Assert.That(contact.Event.Id, Is.EqualTo("ev_run_contact"));
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.True, "連絡先を交換すると電話できる");
             Assert.That(session.AvailableSpots("phone")[0].Id, Is.EqualTo("call_run"));
@@ -324,16 +360,16 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(30, TimeSlot.Night, 45, "met_run", "run_stalker_done", "run_contact");
 
-            var reveal = session.Visit("live_house");
+            var reveal = session.ReadyToAct().Visit("live_house");
             Assert.That(reveal.Event.Id, Is.EqualTo("ev_run_reveal"));
             Assert.That(session.Progress.Flags.Contains("run_revealed"), Is.True);
 
             session.Progress.SetCalendar(new GameCalendar(null, 31, TimeSlot.Night));
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("live_house"), "活動休止");
 
-            var call = session.Visit("call_run");
+            var call = session.ReadyToAct().Visit("call_run");
             Assert.That(call.Event.Id, Is.EqualTo("ev_run_noanswer"));
-            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(48), "出なくても、かけることで好感度が上がる");
+            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(51), "出なくても、かけることで好感度が上がる");
         }
 
         [Test]
@@ -341,15 +377,15 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(44, TimeSlot.Day, 57, "met_run", "run_stalker_done", "run_contact", "run_revealed");
 
-            var call = session.ChooseArea("phone");
+            var call = session.ReadyToAct().ChooseArea("phone");
             Assert.That(call.NeedsSpotChoice, Is.True);
             PlayDialogueWithBestChoices(session, session.Visit("call_run"));
             Assert.That(session.Progress.AffectionOf("run"), Is.GreaterThanOrEqualTo(60));
 
-            // 次はどこを選んでも、外でるいに出会う
-            var outside = session.ChooseArea("training");
-            Assert.That(outside.Result.Event.Id, Is.EqualTo("ev_run_outside"));
-            PlayDialogueWithBestChoices(session, outside.Result);
+            // その日の行動のあと（帰り道）に、外でるいに出会う
+            var outside = session.EndDay().Event;
+            Assert.That(outside.Event.Id, Is.EqualTo("ev_run_outside"));
+            PlayDialogueWithBestChoices(session, outside);
             Assert.That(session.Progress.Flags.Contains("run_good"), Is.True);
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.False);
 
@@ -357,7 +393,7 @@ namespace JeanKenChan.Tests
             Assert.That(SpotIds(session, "outskirts"), Does.Contain("riverbank"), "河原がふたりの場所になる");
 
             session.Progress.SetCalendar(new GameCalendar(null, 50, TimeSlot.Night));
-            var farewell = session.ChooseArea("denkigai");
+            var farewell = session.ReadyToAct().ChooseArea("denkigai");
             Assert.That(farewell.Result.Event.Id, Is.EqualTo("ev_run_farewell"), "引退ライブ");
             Assert.That(session.Progress.Flags.Contains("couple_run"), Is.True);
             Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_choki_centerpiece"), Is.True);
@@ -369,10 +405,10 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
 
-            // 夜はライブハウス（閉じたあとは電話）、昼は電話か河原、それ以外はトレーニング
-            while (true)
+            // 出会うまではデンキ街、ライブハウスがあればライブハウス、閉じたあとは電話、再会したら河原、
+            // 引退ライブの時期はデンキ街、それ以外はトレーニング
+            PlayWholeSummer(session, () =>
             {
-                var calendar = session.Calendar;
                 var areas = new System.Collections.Generic.List<string>();
                 foreach (var place in session.AvailablePlaces())
                 {
@@ -381,7 +417,7 @@ namespace JeanKenChan.Tests
 
                 string area;
                 string spot;
-                if (calendar.Slot == TimeSlot.Night && SpotIds(session, "denkigai").Contains("live_house"))
+                if (SpotIds(session, "denkigai").Contains("live_house"))
                 {
                     area = "denkigai";
                     spot = "live_house";
@@ -391,15 +427,15 @@ namespace JeanKenChan.Tests
                     area = "phone";
                     spot = "call_run";
                 }
-                else if (calendar.Slot == TimeSlot.Day && SpotIds(session, "outskirts").Contains("riverbank"))
-                {
-                    area = "outskirts";
-                    spot = "riverbank";
-                }
-                else if (calendar.Slot == TimeSlot.Night && areas.Contains("denkigai"))
+                else if ((!session.Progress.Flags.Contains("met_run") || session.Calendar.Day >= 48) && areas.Contains("denkigai"))
                 {
                     area = "denkigai";
                     spot = null;
+                }
+                else if (SpotIds(session, "outskirts").Contains("riverbank"))
+                {
+                    area = "outskirts";
+                    spot = "riverbank";
                 }
                 else
                 {
@@ -423,17 +459,8 @@ namespace JeanKenChan.Tests
                     result = session.Visit(target.Id);
                 }
 
-                PlayDialogueWithBestChoices(session, result);
-                if (result.HasBattle && !result.BattleFinished)
-                {
-                    session.FinishBattle(result, true);
-                }
-
-                if (!result.HasNextAction)
-                {
-                    break;
-                }
-            }
+                return result;
+            });
 
             var flags = session.Progress.Flags;
             Assert.That(flags.Contains("met_run"), Is.True, "出会えていない");
@@ -448,7 +475,8 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(44, TimeSlot.Day, 60, "met_run", "run_stalker_done", "run_contact", "run_revealed");
 
-            var outside = session.ChooseArea("training").Result;
+            session.ReadyToAct().Visit("boxing_gym");
+            var outside = session.EndDay().Event;
             Assert.That(outside.Event.Id, Is.EqualTo("ev_run_outside"));
             var player = session.CreateDialoguePlayer(outside.Dialogue);
             while (!player.IsWaitingForChoice)
@@ -459,7 +487,8 @@ namespace JeanKenChan.Tests
             player.Choose(1); // 「男でも女でも、関係ないって」
 
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.True);
-            var bad = session.ChooseArea("training").Result;
+            session.ReadyToAct().Visit("boxing_gym");
+            var bad = session.EndDay().Event;
             Assert.That(bad.Event.Id, Is.EqualTo("ev_run_bad"));
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False, "電話番号はもう使われていない");
             session.Progress.SetCalendar(new GameCalendar(null, 46, TimeSlot.Day));

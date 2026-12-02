@@ -274,7 +274,7 @@ WORKFLOW = [
     "りぼんの立ち絵を作り、気に入る1枚が出るまで作り直す。これが全員の「絵柄の見本」になる",
     "同じ会話のまま、りぼんの表情差分とちびキャラを作る",
     "他のキャラは1人ごとに新しい会話で、りぼんの見本の画像を貼ってからプロンプトを送る（このページのプロンプトは、見本に合わせる一文が先頭に入っている）",
-    "背景を作る。昼を作ったら、同じ会話で夜版にする",
+    "背景を作る。デンキ街のように昼も夜も出てくる場所は、昼を作ったら同じ会話で夜版にする",
     "合成テストと、全員を並べた確認をする",
 ]
 
@@ -325,6 +325,9 @@ CG_STYLE = (
 FRIEND = "the hero's best friend, a young man with short messy brown hair in an open khaki shirt"
 
 
+ROOM = "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people"
+
+
 def screen(key, title, body, note=None, attach=None, kind="ui", ref=True):
     return dict(key=key, title=title, body=body, note=note, attach=attach, kind=kind, ref=ref)
 
@@ -363,22 +366,39 @@ SCREEN_GROUPS = [
                attach="ヒロイン全員の立ち絵（UIの見本はなし）", ref=False),
     ]),
     ("日常（ぶらつき）", [
-        screen("daily_day", "日常・昼（日曜・大会の日）",
-               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" and \"昼\", and a small line \"あと46日\" under it. Right side: four blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"デンキ街\", \"郊外\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan and pink. The mood: planning the day before heading out.",
-               attach="日常・夜で気に入った1枚"),
-        screen("daily_night", "日常・夜",
-               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page \"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"デンキ街\", \"郊外\". \"デンキ街\" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND + ", saying \"デンキ街、夜の店が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan and pink. The mood: deciding where to go tonight.",
+        screen("daily_day", "日常・朝（日曜・大会の日）",
+               "Daily-life menu screen at the start of the day, viewed from inside " + ROOM + ", on a bright summer "
+               "morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a "
+               "tear-off day calendar page showing \"8/14\" with \"日\", and a small line \"あと46日\" under it. Right "
+               "side: four blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", "
+               "\"デンキ街\", \"郊外\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making "
+               "the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying "
+               "\"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small "
+               "round affection meters in cyan and pink. The mood: planning the one thing to do today.",
                attach="前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）",
-               note="日常画面は「これからどうするか」を考える場面なので、外ではなく自分の部屋にしている。"),
+               note="1日1行動なので、日常画面は朝に「今日は何をするか」を決める場面。外ではなく自分の部屋にしている。"),
+        screen("daily_night", "1日の終わり（夜のふりかえり）",
+               "End-of-day screen, viewed from inside " + ROOM + ", on a summer night: lights off except a warm desk "
+               "lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style "
+               "panel titled \"今日のふりかえり\" lists: \"デンキ街・ゲーセン\", \"パー 経験値+8 速さ+6\", and a small "
+               "cyan heart \"りぼん +6\". The tear-off calendar page still shows \"8/14\" with \"日\". A button "
+               "\"寝る（次の日へ）\" with a cartoon hand cursor. Bottom left: a speech bubble from " + FRIEND + ", saying "
+               "\"明日は月曜。ジムでも行っとけ\". Calm, quiet mood.",
+               attach="日常・朝で気に入った1枚",
+               note="行動のあとの画面。夏祭りや宇宙人のような夜のイベントは、この前に起きる。"),
         screen("daily_end", "日常・夏の終わり（残り3日）",
-               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", at dusk near the end of summer: deep orange and purple light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows \"9/26\" with \"月\" and \"夕\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: a speech bubble from " + FRIEND + ", saying \"もうすぐ決勝だな\".",
+               "Daily-life menu screen at the start of the day, viewed from inside " + ROOM + ", near the end of summer: "
+               "pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages "
+               "on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows \"9/26\" with "
+               "\"月\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: a speech bubble from "
+               + FRIEND + ", saying \"もうすぐ決勝だな\".",
                attach="日常画面で気に入った1枚",
-               note="夏が終わっていく寂しさを、色だけで出せるかを見る。"),
-        screen("spot_select", "行き先を選ぶ（デンキ街の中・夜）",
+               note="夏が終わっていく寂しさを、光の色だけで出せるかを見る。"),
+        screen("spot_select", "行き先を選ぶ（デンキ街の中）",
                "Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like "
-               "electric town at night, full of neon billboards, slightly blurred. A header panel \"デンキ街 — 今夜はどこに行こう？\". "
-               "Four smaller road-sign style buttons with small icons: \"ゲーセン\", \"コンカフェ\", \"ライブハウス\", "
-               "and a grayed-out \"公園 昼だけ\". A back button \"もどる\".",
+               "electric town at dusk as the neon billboards light up, slightly blurred. A header panel "
+               "\"デンキ街 — 今日はどこに行こう？\". Four smaller road-sign style buttons with small icons: \"ゲーセン\", "
+               "\"コンカフェ\", \"ライブハウス\", \"公園\". A back button \"もどる\".",
                attach="日常画面で気に入った1枚"),
         screen("training", "トレーニングの結果",
                "Training result pop-up over a background of an old boxing gym. A burst effect behind big text "
@@ -498,7 +518,7 @@ SCREEN_GROUPS = [
                attach="日常画面で気に入った1枚"),
         screen("save", "セーブ・ロード",
                "Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail "
-               "of the place, and text like \"8/14 夜 デンキ街\" and \"プレイ時間 3:24\".",
+               "of the place, and text like \"8/14（日） デンキ街\" and \"プレイ時間 3:24\".",
                attach="日常画面で気に入った1枚"),
         screen("settings", "設定",
                "Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and "
@@ -545,7 +565,7 @@ SCREEN_GROUPS = [
 
 SCREEN_TIPS = [
     "日常画面の背景は主人公の部屋。先に背景の「主人公の部屋」を作っておくと、それも貼れて安定する",
-    "まず「日常・夜」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る",
+    "まず「日常・朝」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る",
     "キャラが出る画面は、UIの見本とその子の立ち絵の2枚を貼る（2枚目がキャラ）",
     "文字が崩れるのは気にしない。色・質感・光・配置の雰囲気だけを見る",
     "一度に変えたいことが多いときは、2〜3個ずつに分けて頼む",

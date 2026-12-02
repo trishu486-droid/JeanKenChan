@@ -2,46 +2,26 @@
   {
     "id": "training",
     "name": "トレーニング",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {}
   },
   {
     "id": "street_square",
     "name": "駅前広場（野良試合）",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {}
   },
   {
     "id": "denkigai",
     "name": "デンキ街",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {}
   },
   {
     "id": "outskirts",
     "name": "郊外（河原・峠）",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {}
   },
   {
     "id": "phone",
     "name": "電話をかける",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "requiredFlags": [
       "run_contact"
     ],
@@ -55,13 +35,9 @@
     "name": "ボクシングジム",
     "parent": "training",
     "trainsHand": "gu",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {
-      "exp": 6,
-      "attack": 2,
+      "exp": 9,
+      "attack": 3,
       "critical": 1,
       "haste": 0
     }
@@ -71,13 +47,10 @@
     "name": "裁縫・手芸教室",
     "parent": "training",
     "trainsHand": "choki",
-    "timeSlots": [
-      "day"
-    ],
     "gain": {
-      "exp": 6,
-      "attack": 1,
-      "critical": 2,
+      "exp": 9,
+      "attack": 2,
+      "critical": 3,
       "haste": 1
     }
   },
@@ -86,13 +59,9 @@
     "name": "すもう部屋",
     "parent": "training",
     "trainsHand": "pa",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {
-      "exp": 6,
-      "attack": 2,
+      "exp": 9,
+      "attack": 3,
       "critical": 0,
       "haste": 0
     }
@@ -101,37 +70,26 @@
     "id": "gym",
     "name": "ジム",
     "parent": "training",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "gain": {
-      "cost": 1
+      "cost": 2
     }
   },
   {
     "id": "game_center",
     "name": "ゲーセン",
     "parent": "denkigai",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "requiredFlags": [
       "met_ribbon"
     ],
     "dayMax": 57,
     "gain": {
-      "haste": 2
+      "haste": 4
     }
   },
   {
     "id": "park",
     "name": "公園",
     "parent": "denkigai",
-    "timeSlots": [
-      "day"
-    ],
     "requiredFlags": [
       "met_shal"
     ],
@@ -141,9 +99,6 @@
     "id": "maid_cafe",
     "name": "コンカフェ",
     "parent": "denkigai",
-    "timeSlots": [
-      "night"
-    ],
     "requiredFlags": [
       "met_mea"
     ],
@@ -153,9 +108,6 @@
     "id": "live_house",
     "name": "ライブハウス",
     "parent": "denkigai",
-    "timeSlots": [
-      "night"
-    ],
     "requiredFlags": [
       "met_run"
     ],
@@ -168,9 +120,6 @@
     "id": "riverbank",
     "name": "河原",
     "parent": "outskirts",
-    "timeSlots": [
-      "day"
-    ],
     "requiredFlags": [
       "run_outside_met"
     ],
@@ -183,9 +132,6 @@
     "id": "touge",
     "name": "峠",
     "parent": "outskirts",
-    "timeSlots": [
-      "night"
-    ],
     "requiredFlags": [
       "met_fly"
     ],
@@ -195,10 +141,6 @@
     "id": "call_run",
     "name": "るんに電話",
     "parent": "phone",
-    "timeSlots": [
-      "day",
-      "night"
-    ],
     "requiredFlags": [
       "run_contact"
     ],

@@ -55,12 +55,13 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            var result = session.Visit("boxing_gym");
+            var result = session.ReadyToAct().Visit("boxing_gym");
 
             Assert.That(result.Event, Is.Null);
             Assert.That(result.Training, Is.Not.Null);
             Assert.That(session.Progress.Stats[Hand.Gu].Attack, Is.EqualTo(2));
-            Assert.That(session.Calendar.Slot, Is.EqualTo(TimeSlot.Night), "1行動進む");
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.AfterAction), "その日の行動は終わり");
+            Assert.That(session.Calendar.Day, Is.EqualTo(1), "日付は EndDay で進む");
         }
 
         [Test]
@@ -68,7 +69,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            var result = session.Visit("convenience_store");
+            var result = session.ReadyToAct().Visit("convenience_store");
 
             Assert.That(result.Event.Id, Is.EqualTo("ev_meet"));
             Assert.That(result.Training, Is.Null);
@@ -81,25 +82,26 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            session.Visit("convenience_store");
-            var second = session.Visit("convenience_store");
+            session.ReadyToAct().Visit("convenience_store");
+            var second = session.ReadyToAct().Visit("convenience_store");
 
             Assert.That(second.Event, Is.Null);
         }
 
         [Test]
-        public void 行動枠で行ける場所が変わる()
+        public void 昼夜の2行動制では行動枠で行ける場所が変わる()
         {
-            var session = new GameSession(Database());
+            var session = new GameSession(Database(), new GameProgress(new GameRules { SlotsPerDay = 2 }));
 
             Assert.That(session.AvailablePlaces().Count, Is.EqualTo(2));
 
-            session.Visit("convenience_store"); // 昼 → 夜
+            session.ReadyToAct().Visit("convenience_store");
+            session.EndDay(); // 昼 → 夜
             var night = session.AvailablePlaces();
 
             Assert.That(night.Count, Is.EqualTo(1));
             Assert.That(night[0].Id, Is.EqualTo("convenience_store"));
-            Assert.That(() => session.Visit("boxing_gym"), Throws.InvalidOperationException);
+            Assert.That(() => session.ReadyToAct().Visit("boxing_gym"), Throws.InvalidOperationException);
         }
 
         [Test]
@@ -125,10 +127,9 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            // 昼のボクシングジムは経験値6。2回でレベル2に上がる
-            session.Visit("boxing_gym");
-            session.Visit("convenience_store"); // 夜はジムに行けないので別の場所で1行動
-            var result = session.Visit("boxing_gym");
+            // ボクシングジムは経験値6。2回でレベル2に上がる
+            session.ReadyToAct().Visit("boxing_gym");
+            var result = session.ReadyToAct().Visit("boxing_gym");
 
             Assert.That(result.Training.LeveledUp, Is.True);
             Assert.That(result.UnlockedWeapons.Count, Is.EqualTo(1));
@@ -141,7 +142,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            var result = session.Visit("convenience_store");
+            var result = session.ReadyToAct().Visit("convenience_store");
 
             Assert.That(result.HasDialogue, Is.True);
             Assert.That(result.Dialogue.Id, Is.EqualTo("dlg_meet"));
@@ -152,7 +153,7 @@ namespace JeanKenChan.Tests
         public void 会話の選択肢が好感度に反映される()
         {
             var session = new GameSession(Database());
-            var result = session.Visit("convenience_store");
+            var result = session.ReadyToAct().Visit("convenience_store");
 
             var player = session.CreateDialoguePlayer(result.Dialogue);
             player.Advance();          // n1 → n2（選択肢）
@@ -171,7 +172,7 @@ namespace JeanKenChan.Tests
             var session = new GameSession(Database());
             session.Progress.Flags.Add("ready_to_fight");
 
-            var result = session.Visit("boxing_gym");
+            var result = session.ReadyToAct().Visit("boxing_gym");
 
             Assert.That(result.HasBattle, Is.True);
             Assert.That(result.BattleEnemyId, Is.EqualTo("en_yankee"));
@@ -184,7 +185,7 @@ namespace JeanKenChan.Tests
             var source = new MemoryDataSource()
                 .Add("places.json", @"[
                   { ""id"": ""town"", ""name"": ""商店街"" },
-                  { ""id"": ""night_town"", ""name"": ""繁華街"", ""timeSlots"": [""night""] },
+                  { ""id"": ""night_town"", ""name"": ""繁華街"" },
                   { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""town"",
                     ""requiredFlags"": [""met_girl""], ""dayMax"": 3, ""gain"": { ""haste"": 2 } },
                   { ""id"": ""bakery"", ""name"": ""パン屋"", ""parent"": ""town"" },
@@ -209,8 +210,9 @@ namespace JeanKenChan.Tests
 
             var areas = session.AvailablePlaces();
 
-            Assert.That(areas.Count, Is.EqualTo(1), "繁華街は夜だけ、ゲーセンとパン屋は行き先");
+            Assert.That(areas.Count, Is.EqualTo(2), "ゲーセン・パン屋・ライブハウスは行き先");
             Assert.That(areas[0].Id, Is.EqualTo("town"));
+            Assert.That(areas[1].Id, Is.EqualTo("night_town"));
         }
 
         [Test]
@@ -218,12 +220,12 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(AreaDatabase());
 
-            var choice = session.ChooseArea("town");
+            var choice = session.ReadyToAct().ChooseArea("town");
 
             Assert.That(choice.NeedsSpotChoice, Is.True);
             Assert.That(choice.Spots.Count, Is.EqualTo(1), "ゲーセンはまだ解放されていない");
             Assert.That(choice.Spots[0].Id, Is.EqualTo("bakery"));
-            Assert.That(session.Calendar.Slot, Is.EqualTo(TimeSlot.Day), "行き先を選ぶまで行動は進まない");
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.Action), "行き先を選ぶまで行動は終わらない");
         }
 
         [Test]
@@ -232,11 +234,11 @@ namespace JeanKenChan.Tests
             var session = new GameSession(AreaDatabase());
             session.Progress.SetCalendar(new GameCalendar(null, 2));
 
-            var choice = session.ChooseArea("town");
+            var choice = session.ReadyToAct().ChooseArea("town");
 
             Assert.That(choice.NeedsSpotChoice, Is.False);
             Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_meet"));
-            Assert.That(session.Calendar.Slot, Is.EqualTo(TimeSlot.Night), "1行動進む");
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.AfterAction), "その日の行動は終わり");
         }
 
         [Test]
@@ -244,13 +246,13 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(AreaDatabase());
             session.Progress.SetCalendar(new GameCalendar(null, 2));
-            session.ChooseArea("town"); // 出会い
+            session.ReadyToAct().ChooseArea("town"); // 出会い
 
-            var choice = session.ChooseArea("town");
+            var choice = session.ReadyToAct().ChooseArea("town");
 
             Assert.That(choice.NeedsSpotChoice, Is.True);
             Assert.That(choice.Spots.Count, Is.EqualTo(2));
-            Assert.That(session.Visit("arcade").Event.Id, Is.EqualTo("ev_arcade"));
+            Assert.That(session.ReadyToAct().Visit("arcade").Event.Id, Is.EqualTo("ev_arcade"));
         }
 
         [Test]
@@ -261,18 +263,17 @@ namespace JeanKenChan.Tests
             session.Progress.SetCalendar(new GameCalendar(null, 4));
 
             Assert.That(session.AvailableSpots("town").Count, Is.EqualTo(1), "ゲーセンは3日目まで");
-            Assert.That(() => session.Visit("arcade"), Throws.InvalidOperationException);
+            Assert.That(() => session.ReadyToAct().Visit("arcade"), Throws.InvalidOperationException);
         }
 
         [Test]
         public void 行き先が無ければエリアをぶらついて終わる()
         {
             var session = new GameSession(AreaDatabase());
-            session.Progress.SetCalendar(new GameCalendar(null, 1, TimeSlot.Night));
             session.Progress.Flags.Add("met_girl");
             session.Progress.Flags.Add("hiatus");
 
-            var choice = session.ChooseArea("night_town");
+            var choice = session.ReadyToAct().ChooseArea("night_town");
 
             Assert.That(choice.NeedsSpotChoice, Is.False);
             Assert.That(choice.Result.Event, Is.Null);
@@ -283,7 +284,6 @@ namespace JeanKenChan.Tests
         public void 禁止フラグが立つと行き先が消える()
         {
             var session = new GameSession(AreaDatabase());
-            session.Progress.SetCalendar(new GameCalendar(null, 1, TimeSlot.Night));
 
             Assert.That(session.AvailableSpots("night_town").Count, Is.EqualTo(1));
 
@@ -297,7 +297,7 @@ namespace JeanKenChan.Tests
             var session = new GameSession(AreaDatabase());
             session.Progress.Flags.Add("met_girl");
 
-            Assert.That(() => session.ChooseArea("arcade"), Throws.InvalidOperationException);
+            Assert.That(() => session.ReadyToAct().ChooseArea("arcade"), Throws.InvalidOperationException);
         }
 
         [Test]
@@ -305,19 +305,123 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Database());
 
-            Assert.That(() => session.Visit("nowhere"), Throws.InstanceOf<DataLoadException>());
+            Assert.That(() => session.ReadyToAct().Visit("nowhere"), Throws.InstanceOf<DataLoadException>());
         }
 
         [Test]
         public void 夏休みが終わると行動できない()
         {
             var session = new GameSession(Database());
-            while (session.Visit("convenience_store").HasNextAction)
+            var days = 0;
+            while (true)
             {
+                session.ReadyToAct().Visit("convenience_store");
+                days++;
+                if (!session.EndDay().HasNextDay)
+                {
+                    break;
+                }
             }
 
+            Assert.That(days, Is.EqualTo(60), "1日1行動で60日");
             Assert.That(session.Calendar.IsFinished, Is.True);
-            Assert.That(() => session.Visit("convenience_store"), Throws.InvalidOperationException);
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.Finished));
+            Assert.That(() => session.BeginDay(), Throws.InvalidOperationException);
+            Assert.That(() => session.ReadyToAct().Visit("convenience_store"), Throws.InvalidOperationException);
+        }
+
+        private static GameDatabase DayDatabase()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[
+                  { ""id"": ""gym"", ""name"": ""ジム"", ""gain"": { ""exp"": 1 } }
+                ]")
+                .Add("events.json", @"[
+                  { ""id"": ""ev_morning"", ""timing"": ""before"", ""dayMin"": 1, ""dayMax"": 1,
+                    ""effects"": { ""setFlags"": [""morning""] } },
+                  { ""id"": ""ev_night"", ""timing"": ""after"", ""dayMin"": 2, ""dayMax"": 2,
+                    ""effects"": { ""setFlags"": [""night""] } },
+                  { ""id"": ""ev_gym"", ""place"": ""gym"", ""dayMin"": 1, ""dayMax"": 1,
+                    ""effects"": { ""setFlags"": [""visited""] } },
+                  { ""id"": ""ev_finals"", ""timing"": ""before"", ""endsDay"": true, ""dayMin"": 3, ""dayMax"": 3,
+                    ""effects"": { ""setFlags"": [""finals""] } }
+                ]");
+            return GameDatabaseLoader.Load(source);
+        }
+
+        [Test]
+        public void 一日は行動の前と行動と行動の後で進む()
+        {
+            var session = new GameSession(DayDatabase());
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.BeforeAction));
+
+            var start = session.BeginDay();
+            Assert.That(start.Day, Is.EqualTo(1));
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_morning"), "行き先を選ぶ前に起きる");
+            Assert.That(start.Event.Place, Is.Null);
+            Assert.That(start.SkipsAction, Is.False);
+            Assert.That(session.Progress.Flags.Contains("morning"), Is.True);
+
+            var visit = session.Visit("gym");
+            Assert.That(visit.Event.Id, Is.EqualTo("ev_gym"), "行動の前のイベントとは別に、行動の中のイベントも起きる");
+
+            var end = session.EndDay();
+            Assert.That(end.Day, Is.EqualTo(1));
+            Assert.That(end.Event, Is.Null);
+            Assert.That(end.HasNextDay, Is.True);
+            Assert.That(session.Calendar.Day, Is.EqualTo(2));
+
+            session.BeginDay();
+            Assert.That(session.Visit("gym").Training, Is.Not.Null);
+            end = session.EndDay();
+            Assert.That(end.Event.Event.Id, Is.EqualTo("ev_night"), "行動のあとに起きる");
+            Assert.That(session.Progress.Flags.Contains("night"), Is.True);
+        }
+
+        [Test]
+        public void 行動を使い切るイベントでは行き先を選ばない()
+        {
+            var session = new GameSession(DayDatabase());
+            session.Progress.SetCalendar(new GameCalendar(null, 3));
+
+            var start = session.BeginDay();
+
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals"));
+            Assert.That(start.SkipsAction, Is.True);
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.AfterAction));
+            Assert.That(() => session.Visit("gym"), Throws.InvalidOperationException);
+            Assert.That(session.EndDay().HasNextDay, Is.True);
+        }
+
+        [Test]
+        public void 順番を飛ばすと例外()
+        {
+            var session = new GameSession(DayDatabase());
+
+            Assert.That(() => session.Visit("gym"), Throws.InvalidOperationException, "BeginDay の前");
+            Assert.That(() => session.EndDay(), Throws.InvalidOperationException, "行動の前");
+            session.BeginDay();
+            Assert.That(() => session.BeginDay(), Throws.InvalidOperationException, "2回目");
+            Assert.That(() => session.EndDay(), Throws.InvalidOperationException, "行動していない");
+        }
+
+        [Test]
+        public void 行動の前後のイベントに場所は書けない()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("events.json", @"[ { ""id"": ""ev"", ""timing"": ""after"", ""place"": ""gym"" } ]");
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+
+            var endsDay = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("events.json", @"[ { ""id"": ""ev"", ""timing"": ""after"", ""endsDay"": true } ]");
+            Assert.That(() => GameDatabaseLoader.Load(endsDay), Throws.InstanceOf<DataLoadException>());
+
+            var unknown = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("events.json", @"[ { ""id"": ""ev"", ""timing"": ""noon"" } ]");
+            Assert.That(() => GameDatabaseLoader.Load(unknown), Throws.InstanceOf<DataLoadException>());
         }
     }
 }

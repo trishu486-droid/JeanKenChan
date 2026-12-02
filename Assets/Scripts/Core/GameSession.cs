@@ -10,7 +10,10 @@ using JeanKenChan.Core.Training;
 
 namespace JeanKenChan.Core
 {
-    /// <summary>ぶらつき1回の結果。</summary>
+    /// <summary>
+    /// ぶらつき1回、または行動の前後に起きたイベント1件の結果。
+    /// 行動の前後のイベントでは <see cref="Place"/> は null。
+    /// </summary>
     public sealed class VisitResult
     {
         public PlaceDef Place { get; internal set; }
@@ -48,8 +51,51 @@ namespace JeanKenChan.Core
         /// <summary>この行動で新しく手に入れたウェポン（レベルアップ・イベントの両方）。</summary>
         public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
 
-        /// <summary>この行動のあと、まだ行動枠が残っているか。</summary>
+        /// <summary>今日のあとに、まだ日が残っているか。</summary>
+        [Obsolete("1日1行動になった。行動のあとは GameSession.EndDay を呼び、DayEnd.HasNextDay を使う。")]
         public bool HasNextAction { get; internal set; }
+    }
+
+    /// <summary>1日の始まり（行動の前）の結果。</summary>
+    public sealed class DayStart
+    {
+        /// <summary>何日目か。</summary>
+        public int Day { get; internal set; }
+
+        /// <summary>行動の前に起きたイベント。無ければ null。</summary>
+        public VisitResult Event { get; internal set; }
+
+        /// <summary>イベントでその日の行動を使い切った（決勝など）。このあとは行き先を選ばず <see cref="GameSession.EndDay"/> へ。</summary>
+        public bool SkipsAction { get; internal set; }
+    }
+
+    /// <summary>1日の終わり（行動の後）の結果。</summary>
+    public sealed class DayEnd
+    {
+        /// <summary>終わった日。<see cref="GameSession.Calendar"/> はもう翌日になっている。</summary>
+        public int Day { get; internal set; }
+
+        /// <summary>行動の後に起きたイベント。無ければ null。</summary>
+        public VisitResult Event { get; internal set; }
+
+        /// <summary>まだ次の日がある。false なら夏休みはここで終わり。</summary>
+        public bool HasNextDay { get; internal set; }
+    }
+
+    /// <summary>1日のどの段階にいるか。</summary>
+    public enum DayPhase
+    {
+        /// <summary>朝。<see cref="GameSession.BeginDay"/> を待っている。</summary>
+        BeforeAction = 0,
+
+        /// <summary>行き先を選ぶところ。<see cref="GameSession.ChooseArea"/> / <see cref="GameSession.Visit"/>。</summary>
+        Action = 1,
+
+        /// <summary>行動を終えた。<see cref="GameSession.EndDay"/> を待っている。</summary>
+        AfterAction = 2,
+
+        /// <summary>夏休みが終わった。</summary>
+        Finished = 3,
     }
 
     /// <summary>バトルの勝ち負けを反映した結果。</summary>
@@ -89,13 +135,13 @@ namespace JeanKenChan.Core
     /// 固定データと進行状況をつないで、1行動（ぶらつき）を進める。
     /// Unity に依存しないので、ここまでをテストで通しで確認できる。
     ///
-    /// 1行動の流れ:
-    ///   0. エリア（デンキ街・郊外など）を選ぶ（<see cref="ChooseArea"/>）
+    /// 1日の流れ（1日1行動）:
+    ///   1. <see cref="BeginDay"/>：行動の前のイベント（朝のあきのアドバイス、決勝など）が起きる
+    ///   2. エリア（デンキ街・郊外など）を選ぶ（<see cref="ChooseArea"/>）
     ///      出会いのような優先度の高いイベントは、ここで起きる
-    ///   1. 行き先（ゲーセン・コンカフェなど）を選ぶ
-    ///   2. 条件を満たすイベントがあれば、それが起きる（トレーニングはしない）
-    ///   3. イベントが無ければ、その場所のトレーニングをする
-    ///   4. 昼→夜→翌日の昼へ進む
+    ///   3. 行き先（ゲーセン・コンカフェなど）を選ぶ（<see cref="Visit"/>）
+    ///      条件を満たすイベントがあればそれが起きる。無ければその場所のトレーニングをする
+    ///   4. <see cref="EndDay"/>：行動の後のイベント（夏祭り、宇宙人など）が起きて、翌日へ進む
     /// </summary>
     public sealed class GameSession
     {
@@ -117,6 +163,60 @@ namespace JeanKenChan.Core
         public GameProgress Progress { get; }
 
         public GameCalendar Calendar => Progress.Calendar;
+
+        /// <summary>1日のどの段階にいるか。</summary>
+        public DayPhase Phase { get; private set; } = DayPhase.BeforeAction;
+
+        /// <summary>
+        /// 1日を始める。行動の前に起きるイベントがあれば起こす。
+        /// 結果に会話やバトルがあれば、それを見せてから行き先を選ばせる。
+        /// </summary>
+        public DayStart BeginDay()
+        {
+            RequirePhase(DayPhase.BeforeAction, "BeginDay");
+            var start = new DayStart { Day = Calendar.Day };
+            var def = _selector.Select(EventTiming.BeforeAction, Progress);
+            if (def != null)
+            {
+                start.Event = RunEvent(def, null);
+                start.SkipsAction = def.EndsDay;
+            }
+
+            Phase = start.SkipsAction ? DayPhase.AfterAction : DayPhase.Action;
+            return start;
+        }
+
+        /// <summary>
+        /// 1日を終える。行動の後に起きるイベントがあれば起こし、翌日へ進む。
+        /// </summary>
+        public DayEnd EndDay()
+        {
+            RequirePhase(DayPhase.AfterAction, "EndDay");
+            var end = new DayEnd { Day = Calendar.Day };
+            var def = _selector.Select(EventTiming.AfterAction, Progress);
+            if (def != null)
+            {
+                end.Event = RunEvent(def, null);
+            }
+
+            end.HasNextDay = Calendar.Advance();
+            Phase = end.HasNextDay ? DayPhase.BeforeAction : DayPhase.Finished;
+            return end;
+        }
+
+        private void RequirePhase(DayPhase expected, string method)
+        {
+            if (Calendar.IsFinished || Phase == DayPhase.Finished)
+            {
+                throw new InvalidOperationException("夏休みはもう終わっています。");
+            }
+
+            if (Phase != expected)
+            {
+                throw new InvalidOperationException(
+                    method + " は今は呼べません（今の段階: " + Phase + "）。1日は BeginDay → ChooseArea/Visit → EndDay の順に進めます。");
+            }
+        }
 
         /// <summary>今行けるエリア。</summary>
         public List<PlaceDef> AvailablePlaces()
@@ -156,6 +256,7 @@ namespace JeanKenChan.Core
         /// </summary>
         public AreaChoice ChooseArea(string areaId)
         {
+            RequirePhase(DayPhase.Action, "ChooseArea");
             var area = Database.Place(areaId);
             if (!area.IsArea)
             {
@@ -237,23 +338,41 @@ namespace JeanKenChan.Core
             return new DialoguePlayer(dialogue, Progress);
         }
 
-        /// <summary>ぶらつき1回を実行する。</summary>
+        /// <summary>ぶらつき1回を実行する。これでその日の行動は終わり、あとは <see cref="EndDay"/> を呼ぶ。</summary>
         public VisitResult Visit(string placeId)
         {
-            if (Calendar.IsFinished)
-            {
-                throw new InvalidOperationException("夏休みはもう終わっています。");
-            }
-
+            RequirePhase(DayPhase.Action, "Visit");
             var place = Database.Place(placeId);
             if (!place.IsAvailable(Progress))
             {
                 throw new InvalidOperationException(place.Name + " には今は行けません。");
             }
 
-            var result = new VisitResult { Place = place };
             var def = _selector.Select(place.Id, Progress);
+            VisitResult result;
             if (def != null)
+            {
+                result = RunEvent(def, place);
+            }
+            else
+            {
+                result = new VisitResult { Place = place };
+                result.Training = TrainingService.Train(Progress, place);
+                result.UnlockedWeaponList.AddRange(
+                    WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+            }
+
+            Phase = DayPhase.AfterAction;
+#pragma warning disable 618
+            result.HasNextAction = !Calendar.IsLastDay;
+#pragma warning restore 618
+            return result;
+        }
+
+        /// <summary>イベントを1件起こして、結果をまとめる。</summary>
+        private VisitResult RunEvent(EventDef def, PlaceDef place)
+        {
+            var result = new VisitResult { Place = place };
             {
                 result.Event = def;
                 result.EventOutcome = EventRunner.Apply(def, Progress);
@@ -274,22 +393,12 @@ namespace JeanKenChan.Core
                 // イベントのごほうびでレベルが上がった場合も、新しいウェポンを配る
                 result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
             }
-            else
+
+            foreach (var weaponId in result.EventOutcome.GrantedWeaponIds)
             {
-                result.Training = TrainingService.Train(Progress, place);
-                result.UnlockedWeaponList.AddRange(
-                    WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+                result.UnlockedWeaponList.Add(Database.Weapon(weaponId));
             }
 
-            if (result.EventOutcome != null)
-            {
-                foreach (var weaponId in result.EventOutcome.GrantedWeaponIds)
-                {
-                    result.UnlockedWeaponList.Add(Database.Weapon(weaponId));
-                }
-            }
-
-            result.HasNextAction = Calendar.Advance();
             return result;
         }
     }

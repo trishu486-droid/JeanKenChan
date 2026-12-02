@@ -58,7 +58,6 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "type": "romance",
   "heroine": "heroine1",
   "place": "convenience_store",
-  "timeSlot": "night",
   "dayMin": 3,
   "dayMax": 20,
   "conditions": { "flagsRequired": [], "flagsForbidden": ["met_heroine1"], "affectionMin": null },
@@ -77,7 +76,9 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ```
 
 - `place` を省く（または `null`）と**どの場所でも**発生しうる（プロローグ・夏祭り・宇宙人などの固定イベント向け）
-- `timeSlot` を省くと昼夜どちらでも
+- `timing` は起きるタイミング。省くと行動の中（その場所を選んだとき）。`"before"` なら行動の前（朝）、`"after"` なら行動の後（夜）。行動の前後のイベントには `place` を書けない
+- `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
+- `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
 - `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
@@ -104,7 +105,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
 
 ```json
-{ "id": "denkigai", "name": "デンキ街", "timeSlots": ["day", "night"] }
+{ "id": "denkigai", "name": "デンキ街" }
 ```
 
 ```json
@@ -112,7 +113,6 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "id": "game_center",
   "name": "ゲーセン",
   "parent": "denkigai",
-  "timeSlots": ["day", "night"],
   "requiredFlags": ["met_ribbon"],
   "dayMax": 57,
   "gain": { "haste": 2 }
@@ -122,7 +122,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | 項目 | 内容 |
 |---|---|
 | `parent` | 属するエリアのID。省くとエリアになる（2段まで） |
-| `timeSlots` | 行ける行動枠。省くといつでも |
+| `timeSlots` | 昼夜の2行動制の名残。1日1行動の標準では書かない |
 | `requiredFlags` | 行けるようになるのに必要なフラグ。出会いで行き先を増やすのに使う |
 | `forbiddenFlags` | このフラグが1つでも立っていたら行けない（活動休止・閉店など） |
 | `dayMin` / `dayMax` | 行ける期間（閉店など） |

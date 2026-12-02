@@ -151,6 +151,8 @@ namespace JeanKenChan.Core.Data
                 Heroine = JsonFields.OptionalString(json, "heroine", itemPath),
                 Place = JsonFields.OptionalString(json, "place", itemPath),
                 TimeSlot = timeSlotId == null ? (TimeSlot?)null : ParseTimeSlot(timeSlotId, itemPath),
+                Timing = ParseTiming(JsonFields.OptionalString(json, "timing", itemPath), itemPath),
+                EndsDay = JsonFields.OptionalBool(json, "endsDay", itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
@@ -174,7 +176,34 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"battle\"/\"battles\" と \"battlePool\" は同時に使えません。", itemPath);
             }
 
+            if (def.Timing != EventTiming.Visit && def.Place != null)
+            {
+                throw new DataLoadException("行動の前後に起きるイベントには \"place\" を書けません。", itemPath);
+            }
+
+            if (def.EndsDay && def.Timing != EventTiming.BeforeAction)
+            {
+                throw new DataLoadException("\"endsDay\" は \"timing\": \"before\" のイベントにだけ書けます。", itemPath);
+            }
+
             return def;
+        }
+
+        private static EventTiming ParseTiming(string id, string path)
+        {
+            switch (id)
+            {
+                case null:
+                case "visit":
+                    return EventTiming.Visit;
+                case "before":
+                    return EventTiming.BeforeAction;
+                case "after":
+                    return EventTiming.AfterAction;
+                default:
+                    throw new DataLoadException(
+                        "\"timing\" は \"before\" / \"visit\" / \"after\" のどれかです（\"" + id + "\"）。", path);
+            }
         }
 
         /// <summary>"battle"（1人）と "battles"（連戦）を、戦う順の一覧にまとめる。</summary>
