@@ -37,7 +37,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `cooldown` | sub は○ | 再使用までのターン数（sub は1以上） |
 | `gaugeCost` | | special の消費ゲージ。0 なら上限（100）扱い |
 | `effects` | | 下記 |
-| `obtain` | | `type`: `initial` / `levelUp` / `event`、`hand`・`level`・`eventId` |
+| `obtain` | | `type`: `initial`（最初から）/ `levelUp` / `event` / `none`、`hand`・`level`・`eventId`。**省くと `none`（入手しない）** |
 
 ### effects（勝ったときだけ発動）
 
@@ -82,6 +82,16 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
 - `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
 - `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
+- `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
+- `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
+- `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
+- `effects` / `onWin` / `onLose` の `train` は、**3つの手すべて**に入る経験値・ステータス。経験値が溜まればレベルも上がる
+
+```json
+"battlePool": ["en_street_kid", "en_street_salaryman", "en_street_obachan"],
+"onWin": { "train": { "exp": 3, "haste": 1 } },
+"onLose": { "train": { "exp": 1 } }
+```
 
 ## places.json
 

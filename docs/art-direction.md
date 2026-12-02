@@ -341,6 +341,12 @@ Turn this exact same street into a summer night. Keep the layout, buildings, and
 
 昼の絵を元に作るので、同じ場所に見えるかがポイント。他の場所も、昼を作ったらこの文を応用して夜版にする。
 
+#### 駅前広場（野良試合・日曜は大会）
+
+```
+Anime film background art with realistic lighting and rich detail. The plaza in front of a small train station in a Japanese town on a summer afternoon. A paved square with a clock pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+```
+
 #### 繁華街（夜）
 
 ```
