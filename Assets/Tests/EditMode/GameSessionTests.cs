@@ -187,7 +187,9 @@ namespace JeanKenChan.Tests
                   { ""id"": ""night_town"", ""name"": ""繁華街"", ""timeSlots"": [""night""] },
                   { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""town"",
                     ""requiredFlags"": [""met_girl""], ""dayMax"": 3, ""gain"": { ""haste"": 2 } },
-                  { ""id"": ""bakery"", ""name"": ""パン屋"", ""parent"": ""town"" }
+                  { ""id"": ""bakery"", ""name"": ""パン屋"", ""parent"": ""town"" },
+                  { ""id"": ""live"", ""name"": ""ライブハウス"", ""parent"": ""night_town"",
+                    ""forbiddenFlags"": [""hiatus""] }
                 ]")
                 .Add("events.json", @"[
                   { ""id"": ""ev_meet"", ""place"": ""town"", ""dayMin"": 2, ""priority"": 100,
@@ -268,12 +270,25 @@ namespace JeanKenChan.Tests
             var session = new GameSession(AreaDatabase());
             session.Progress.SetCalendar(new GameCalendar(null, 1, TimeSlot.Night));
             session.Progress.Flags.Add("met_girl");
+            session.Progress.Flags.Add("hiatus");
 
             var choice = session.ChooseArea("night_town");
 
             Assert.That(choice.NeedsSpotChoice, Is.False);
             Assert.That(choice.Result.Event, Is.Null);
             Assert.That(choice.Result.Training, Is.Not.Null);
+        }
+
+        [Test]
+        public void 禁止フラグが立つと行き先が消える()
+        {
+            var session = new GameSession(AreaDatabase());
+            session.Progress.SetCalendar(new GameCalendar(null, 1, TimeSlot.Night));
+
+            Assert.That(session.AvailableSpots("night_town").Count, Is.EqualTo(1));
+
+            session.Progress.Flags.Add("hiatus");
+            Assert.That(session.AvailableSpots("night_town").Count, Is.EqualTo(0));
         }
 
         [Test]

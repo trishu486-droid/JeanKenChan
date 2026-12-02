@@ -317,6 +317,7 @@ namespace JeanKenChan.Core.Data
                 Name = JsonFields.RequiredString(json, "name", itemPath),
                 Parent = JsonFields.OptionalString(json, "parent", itemPath),
                 RequiredFlags = JsonFields.StringList(json, "requiredFlags", itemPath),
+                ForbiddenFlags = JsonFields.StringList(json, "forbiddenFlags", itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 TrainsHand = handId == null ? (Hand?)null : ParseHand(handId, itemPath, "trainsHand"),

@@ -39,6 +39,9 @@ namespace JeanKenChan.Core.Training
         /// <summary>行けるようになるのに必要なフラグ（すべて）。出会いで行き先を増やすのに使う。</summary>
         public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
 
+        /// <summary>このフラグが1つでも立っていたら行けない（閉店・活動休止など）。</summary>
+        public IReadOnlyList<string> ForbiddenFlags { get; set; } = Array.Empty<string>();
+
         /// <summary>行ける最初の日。</summary>
         public int DayMin { get; set; } = 1;
 
@@ -92,6 +95,17 @@ namespace JeanKenChan.Core.Training
                 foreach (var flag in RequiredFlags)
                 {
                     if (!progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (ForbiddenFlags != null)
+            {
+                foreach (var flag in ForbiddenFlags)
+                {
+                    if (progress.Flags.Contains(flag))
                     {
                         return false;
                     }
