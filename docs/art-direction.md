@@ -21,7 +21,6 @@
 | りぼん | シアン | 髪に結んだシアンのリボンと、大きなヘッドホン（手首のサポーターは、痛めたことが分かってから） |
 | めあ | ピンク | 左手の薬指だけ、いつも絆創膏（指輪の跡を隠している） |
 | るん | パステルの水色 | 左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線） |
-| フライ | 赤 | 運送会社の作業着の上着を腰に巻いている（連勤の名残り） |
 | 井上 | 紺 | 大きめの黒縁の伊達メガネ（変装）。山場の解決で外す |
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | 主人公 | ネイビーと黒 | 目が完全に隠れるほど長い前髪（目は絶対に見せない） |
@@ -141,7 +140,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her chest, as if greeting a customer.
 
-Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. A small adhesive bandage wrapped around the ring finger of her left hand.
+Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. A small adhesive bandage wrapped all the way around the ring finger of her left hand, right where a wedding ring would be (not on the back of her hand).
 
 Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
 ```
@@ -192,37 +191,6 @@ Draw the same person as in this image, as he looks in private. The twin tails we
 
 ```
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pastel light-blue twin tails, the same idol costume, and the teardrop mole under her left eye. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
-#### フライ（早瀬 翔子・24）
-
-- 攻略対象・峠の走り屋
-- イメージカラー：赤
-- ワンポイント：運送会社の作業着の上着を腰に巻いている（連勤の名残り）
-- 目の下のうっすらしたクマは連勤の伏線。かわいさを損ねない程度に、ほんのり。
-
-```
-Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
-
-Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Cute and feminine: long eyelashes, a small nose and mouth, a soft blush on the cheeks.
-
-Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture, one hand in her pocket and the other twirling a car key on her finger.
-
-Character: a cool and attractive 24-year-old woman, the fastest street racer on the local mountain pass, with a tough, tomboyish personality and a cute side she hides. Glossy short black hair in a stylish wolf cut with red streaks in the inner layer. Sharp but pretty red eyes with long lashes and a bold, confident grin; very faint shadows under her eyes that she does not bother to hide. Stylish racing-inspired street fashion: a cropped black racing jacket with red stripes worn open over a fitted red top, black cargo pants with a red belt, fingerless driving gloves, and chunky black boots. A gray delivery company work jacket tied around her waist by the sleeves, with no logo or text.
-
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
-```
-
-表情差分:
-
-- 不意を突かれる：`surprised, caught off guard`
-- 疲れを隠した笑顔：`exhausted, eyes half-closed, forcing a smile`
-- 安心して泣く（山場の解決）：`crying with relief, finally letting her guard down`
-
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same short black wolf-cut hair with red streaks, the same racing jacket, and the work jacket tied around her waist. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
 #### 井上（井上 一花・20）
@@ -565,7 +533,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A wide riverbank of a big river running through a Japanese city on a hot summer afternoon, the city skyline in the distance. A grassy embankment, a calm river, a long concrete bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. 16:9 landscape.
 ```
 
-#### 峠（夜・フライ）
+#### 峠（夜）
 
 ```
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.

@@ -111,7 +111,7 @@ CHARACTERS = [
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
               "ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart "
-              "hair clip. A small adhesive bandage wrapped around the ring finger of her left hand."),
+              "hair clip. A small adhesive bandage wrapped all the way around the ring finger of her left hand, right where a wedding ring would be (not on the back of her hand)."),
         expressions=[("驚き", "surprised, eyes wide open"), ("泣きそう", "sad, on the verge of tears"),
                      ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
         extras=[],
@@ -141,26 +141,6 @@ CHARACTERS = [
                  "Plain solid light gray background, no text. Portrait orientation, 2:3.")],
         chibi=("the same pastel light-blue twin tails, the same idol costume, and the teardrop mole under her left eye", "choki"),
         note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
-    ),
-    dict(
-        id="fly", name="フライ", full="早瀬 翔子", age=24, role="攻略対象・峠の走り屋",
-        color=("赤", "#D93A2B"), point="運送会社の作業着の上着を腰に巻いている（連勤の名残り）",
-        pos="her",
-        pose=("facing the viewer with a confident, slightly cocky posture, one hand in her pocket and the other "
-              "twirling a car key on her finger."),
-        body=("a cool and attractive 24-year-old woman, the fastest street racer on the local mountain pass, with a "
-              "tough, tomboyish personality and a cute side she hides. Glossy short black hair in a stylish wolf cut "
-              "with red streaks in the inner layer. Sharp but pretty red eyes with long lashes and a bold, confident "
-              "grin; very faint shadows under her eyes that she does not bother to hide. Stylish racing-inspired street "
-              "fashion: a cropped black racing jacket with red stripes worn open over a fitted red top, black cargo "
-              "pants with a red belt, fingerless driving gloves, and chunky black boots. A gray delivery company work "
-              "jacket tied around her waist by the sleeves, with no logo or text."),
-        expressions=[("不意を突かれる", "surprised, caught off guard"),
-                     ("疲れを隠した笑顔", "exhausted, eyes half-closed, forcing a smile"),
-                     ("安心して泣く（山場の解決）", "crying with relief, finally letting her guard down")],
-        extras=[],
-        chibi=("the same short black wolf-cut hair with red streaks, the same racing jacket, and the work jacket tied around her waist", "pa"),
-        note="目の下のうっすらしたクマは連勤の伏線。かわいさを損ねない程度に、ほんのり。",
     ),
     dict(
         id="inoue", name="井上", full="井上 一花", age=20, role="攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）",
@@ -385,7 +365,7 @@ BACKGROUNDS = [
      "A wide riverbank of a big river running through a Japanese city on a hot summer afternoon, the city skyline in the distance. A grassy embankment, a calm river, a long concrete "
      "bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. "
      "16:9 landscape.", None),
-    ("峠（夜・フライ）", "touge",
+    ("峠（夜）", "touge",
      "A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports "
      "cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with "
      "stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.", None),
@@ -469,7 +449,6 @@ STANDING_ORDER = [
     ("ribbon", "見本。完成版を保存しておく（もう作ってあればとばす）"),
     ("mea", "ここから、りぼんの完成版を貼って送る"),
     ("run", ""),
-    ("fly", ""),
     ("inoue", ""),
     ("nana", ""),
     ("hero", "目が見えたら「前髪をもっと長く」と送る"),

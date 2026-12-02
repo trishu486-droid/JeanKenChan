@@ -16,7 +16,7 @@
   },
   {
     "id": "outskirts",
-    "name": "郊外（河原・峠）",
+    "name": "郊外（河原）",
     "gain": {}
   },
   {
@@ -127,15 +127,6 @@
     "forbiddenFlags": [
       "run_bad"
     ]
-  },
-  {
-    "id": "touge",
-    "name": "峠",
-    "parent": "outskirts",
-    "requiredFlags": [
-      "met_fly"
-    ],
-    "gain": {}
   },
   {
     "id": "call_run",

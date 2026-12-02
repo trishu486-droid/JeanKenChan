@@ -849,66 +849,6 @@
     }
   },
   {
-    "id": "ev_fly_meet",
-    "type": "romance",
-    "heroine": "fly",
-    "place": "outskirts",
-    "dayMin": 20,
-    "dayMax": 50,
-    "conditions": {
-      "flagsRequired": [],
-      "flagsForbidden": [
-        "met_fly"
-      ],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_fly_meet",
-    "battle": "en_fly",
-    "effects": {
-      "setFlags": [
-        "met_fly"
-      ],
-      "unlockAffectionMeter": "fly",
-      "train": [
-        {
-          "exp": 2,
-          "cost": 1
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_talk",
-    "type": "romance",
-    "heroine": "fly",
-    "place": "touge",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "met_fly"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_fly_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "fly": 6
-      },
-      "train": [
-        {
-          "hand": "pa",
-          "exp": 8,
-          "attack": 6
-        }
-      ]
-    }
-  },
-  {
     "id": "ev_street_match_1",
     "type": "training",
     "place": "street_square",
@@ -1563,7 +1503,6 @@
         "couple_ribbon",
         "couple_run",
         "couple_mea",
-        "couple_fly",
         "couple_nana"
       ],
       "affectionMin": 60
