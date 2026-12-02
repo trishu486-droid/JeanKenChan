@@ -423,5 +423,38 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_fly",
+    "name": "フライ",
+    "maxHp": 160,
+    "hands": {
+      "gu": {
+        "level": 4,
+        "attack": 8,
+        "critical": 10,
+        "haste": 20
+      },
+      "choki": {
+        "level": 4,
+        "attack": 8,
+        "critical": 10,
+        "haste": 20
+      },
+      "pa": {
+        "level": 4,
+        "attack": 8,
+        "critical": 10,
+        "haste": 20
+      }
+    },
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]

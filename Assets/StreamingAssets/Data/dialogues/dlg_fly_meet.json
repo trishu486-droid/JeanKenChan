@@ -1,0 +1,34 @@
+{
+  "id": "dlg_fly_meet",
+  "nodes": [
+    {
+      "id": "m1",
+      "speaker": null,
+      "text": "夜の峠。展望台の駐車場に、改造したスポーツカーが何台も並んでいる。"
+    },
+    {
+      "id": "m2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "見ねえ顔だな。ここは走り屋の峠だぜ。"
+    },
+    {
+      "id": "m3",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "……っても、この街じゃ勝負は全部ジャンブレで決めんだ。おれに勝てたら、名前くらい覚えてやるよ。"
+    },
+    {
+      "id": "m4",
+      "speaker": "player",
+      "text": "車で勝負じゃないのかよ。"
+    },
+    {
+      "id": "m5",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "車は傷つくだろうが。ほら、構えな。",
+      "end": true
+    }
+  ]
+}

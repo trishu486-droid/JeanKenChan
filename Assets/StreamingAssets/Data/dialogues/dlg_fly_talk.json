@@ -1,0 +1,22 @@
+{
+  "id": "dlg_fly_talk",
+  "nodes": [
+    {
+      "id": "t1",
+      "speaker": null,
+      "text": "峠の駐車場。フライが缶コーヒーを投げてよこした。"
+    },
+    {
+      "id": "t2",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "今日も来たのか。ヒマだな、お前も。……一本やってくか？"
+    },
+    {
+      "id": "t3",
+      "speaker": null,
+      "text": "何本か勝負して、夜風に当たって帰った。",
+      "end": true
+    }
+  ]
+}

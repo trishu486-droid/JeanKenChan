@@ -1,0 +1,39 @@
+{
+  "id": "dlg_fly_star",
+  "nodes": [
+    {
+      "id": "s1",
+      "speaker": null,
+      "text": "峠の展望台。フライが、めずらしく空ばっかり見ている。"
+    },
+    {
+      "id": "s2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "なあ、知ってるか。毎週土曜の夜、22時ごろになると、あの山のてっぺんがピカーッて光るんだよ。"
+    },
+    {
+      "id": "s3",
+      "speaker": "player",
+      "text": "……何それ。"
+    },
+    {
+      "id": "s4",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "流れ星だよ、きっと。毎週同じ時間に、同じ場所に落ちる流れ星。"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "そんな流れ星あるか？"
+    },
+    {
+      "id": "s6",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "あるんだよ。……気になるなら、土曜の夜に来てみな。",
+      "end": true
+    }
+  ]
+}

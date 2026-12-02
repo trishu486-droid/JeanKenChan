@@ -77,6 +77,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 - `place` を省く（または `null`）と**どの場所でも**発生しうる（プロローグ・夏祭り・宇宙人などの固定イベント向け）
 - `timing` は起きるタイミング。省くと行動の中（その場所を選んだとき）。`"before"` なら行動の前（朝）、`"after"` なら行動の後（夜）。行動の前後のイベントには `place` を書けない
+- `weekdays` は起きる曜日（`"mon"` 〜 `"sun"` の配列）。省くとどの曜日でも。1日目は月曜
 - `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
 - `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要

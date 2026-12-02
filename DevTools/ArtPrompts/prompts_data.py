@@ -226,6 +226,22 @@ CHARACTERS = [
         note="",
     ),
     dict(
+        id="fly", name="フライ", full="早瀬 翔（仮）", age=24, role="攻略対象外・峠の走り屋（裏ボスに繋がるキーマン）",
+        color=("赤", "#D93A2B"), point="レーシングジャケットと、くるくる回す車のキー",
+        pos="his",
+        pose=("leaning back against an invisible car with his arms loosely crossed, a car key dangling from one finger, "
+              "grinning confidently at the viewer."),
+        body=("a cool, good-looking 24-year-old man, the fastest street racer on the city's mountain pass, cocky and "
+              "loud-mouthed but kind-hearted. Spiky dark red-brown hair swept back, sharp red eyes, and a bold grin "
+              "showing his teeth. A black racing jacket with red stripes worn open over a white T-shirt, black slim "
+              "cargo pants, fingerless driving gloves, and chunky black boots. A small silver earring."),
+        expressions=[("にやり", "a cocky grin"), ("ビビる（UFO）", "terrified, eyes wide, cold sweat"),
+                     ("真顔（見なかったことに）", "a stiff, blank face, sweating, pretending nothing happened")],
+        extras=[],
+        chibi=("the same swept-back red-brown hair and the black racing jacket with red stripes", "pa"),
+        note="見た目は仮。ヒロイン時代の女性版のプロンプトは DevTools/OnHold/fly/ にある。",
+    ),
+    dict(
         id="wafuwafu", name="ワフワフさん", full="犬飼 善三（中の人）", age=50, role="攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）",
         color=("くすんだ茶色", "#8A6A4A"), point="少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船",
         pos="its",
@@ -462,6 +478,7 @@ STANDING_ORDER = [
     ("shal", ""),
     ("yankee", ""),
     ("champion", "見た目は仮"),
+    ("fly", "見た目は仮（男性）"),
     ("wafuwafu", "実在のマスコットに似ていないか確かめる"),
     ("alien", "見た目は仮"),
 ]
@@ -805,6 +822,17 @@ SCREEN_GROUPS = [
                "attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand "
                "reaches out and is ignored. Heat haze, bright sunlight.",
                kind="cg", attach="ワフワフさんの立ち絵"),
+        screen("cg_ufo_flee", "流れ星から全力で逃げる",
+               "Night on a mountain pass overlooking a huge city. A blinding light on the mountaintop slowly descends "
+               "toward the viewer. In the foreground, " + HERO + " and the street racer from the attached image sprint "
+               "away in a comical panic, arms flailing, sweat flying.",
+               kind="cg", attach="フライの立ち絵"),
+        screen("cg_ufo_seen", "山の上の UFO（見なかったことに）",
+               "The top of a mountain at night. Above the trees floats a silent, glowing disc-shaped UFO, a thin beam of "
+               "light sweeping slowly over the city lights far below. In the foreground, seen from behind, " + HERO +
+               " and the street racer from the attached image stand frozen, then begin to turn away stiffly as if "
+               "pretending they saw nothing.",
+               kind="cg", attach="フライの立ち絵"),
         screen("cg_wafu_rooftop", "屋上のワフワフさん（洗脳）",
                "Late at night on the rooftop of a small building in an electric town, the mascot from the attached image "
                "stands perfectly still, looking up at a strange blue light in the sky, its eyes glowing faintly blue. "

@@ -80,6 +80,9 @@ namespace JeanKenChan.Core.Events
         /// <summary>発生する行動枠。null なら昼夜どちらでも。1日1行動では使わない（昼夜の2行動制の名残）。</summary>
         public TimeSlot? TimeSlot { get; set; }
 
+        /// <summary>起きる曜日（0=月 … 6=日）。空ならどの曜日でも。</summary>
+        public IReadOnlyList<int> Weekdays { get; set; } = Array.Empty<int>();
+
         public int DayMin { get; set; } = 1;
 
         public int DayMax { get; set; } = int.MaxValue;

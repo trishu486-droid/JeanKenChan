@@ -154,6 +154,7 @@
     "conditions": {
       "flagsRequired": [
         "tutorial_done",
+        "ufo_seen",
         "alien_trace"
       ],
       "flagsForbidden": [
@@ -1560,11 +1561,12 @@
     "id": "ev_wafu_strange",
     "type": "story",
     "timing": "after",
-    "dayMin": 30,
-    "dayMax": 45,
+    "dayMin": 20,
+    "dayMax": 50,
     "conditions": {
       "flagsRequired": [
-        "met_wafu"
+        "met_wafu",
+        "ufo_seen"
       ],
       "flagsForbidden": [
         "wafu_strange"
@@ -1583,8 +1585,8 @@
     "id": "ev_wafu_incident",
     "type": "story",
     "timing": "after",
-    "dayMin": 40,
-    "dayMax": 52,
+    "dayMin": 21,
+    "dayMax": 54,
     "conditions": {
       "flagsRequired": [
         "wafu_strange"
@@ -1607,8 +1609,8 @@
     "type": "story",
     "timing": "before",
     "endsDay": true,
-    "dayMin": 41,
-    "dayMax": 56,
+    "dayMin": 22,
+    "dayMax": 57,
     "conditions": {
       "flagsRequired": [
         "wafu_arrested"
@@ -1630,7 +1632,7 @@
     "id": "ev_wafu_clue",
     "type": "story",
     "place": "outskirts",
-    "dayMin": 41,
+    "dayMin": 22,
     "dayMax": 58,
     "conditions": {
       "flagsRequired": [
@@ -1667,6 +1669,152 @@
     "effects": {
       "setFlags": [
         "wafu_released"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_meet",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 3,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_fly"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_fly_meet",
+    "battle": "en_fly",
+    "effects": {
+      "setFlags": [
+        "met_fly"
+      ],
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_talk",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_fly_talk",
+    "repeatable": true,
+    "effects": {
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 8,
+          "attack": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_star",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 1,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [
+        "fly_star_told"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_fly_star",
+    "effects": {
+      "setFlags": [
+        "fly_star_told"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_ufo_flee",
+    "type": "story",
+    "place": "touge",
+    "weekdays": [
+      "sat"
+    ],
+    "dayMin": 1,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "fly_star_told"
+      ],
+      "flagsForbidden": [
+        "fly_ufo_fled"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_fly_ufo_flee",
+    "effects": {
+      "setFlags": [
+        "fly_ufo_fled"
+      ],
+      "train": [
+        {
+          "exp": 4,
+          "haste": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_ufo_seen",
+    "type": "story",
+    "place": "touge",
+    "weekdays": [
+      "sat"
+    ],
+    "dayMin": 1,
+    "dayMax": 55,
+    "conditions": {
+      "flagsRequired": [
+        "fly_ufo_fled"
+      ],
+      "flagsForbidden": [
+        "ufo_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_fly_ufo_seen",
+    "effects": {
+      "setFlags": [
+        "ufo_seen"
+      ],
+      "train": [
+        {
+          "exp": 6,
+          "cost": 1
+        }
       ]
     }
   }

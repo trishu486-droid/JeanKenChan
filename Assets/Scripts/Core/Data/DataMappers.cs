@@ -153,6 +153,7 @@ namespace JeanKenChan.Core.Data
                 TimeSlot = timeSlotId == null ? (TimeSlot?)null : ParseTimeSlot(timeSlotId, itemPath),
                 Timing = ParseTiming(JsonFields.OptionalString(json, "timing", itemPath), itemPath),
                 EndsDay = JsonFields.OptionalBool(json, "endsDay", itemPath),
+                Weekdays = ParseWeekdays(JsonFields.StringList(json, "weekdays", itemPath), itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
@@ -189,6 +190,26 @@ namespace JeanKenChan.Core.Data
             }
 
             return def;
+        }
+
+        private static readonly string[] WeekdayIds = { "mon", "tue", "wed", "thu", "fri", "sat", "sun" };
+
+        private static IReadOnlyList<int> ParseWeekdays(IReadOnlyList<string> ids, string path)
+        {
+            var list = new List<int>();
+            foreach (var id in ids)
+            {
+                var index = Array.IndexOf(WeekdayIds, id);
+                if (index < 0)
+                {
+                    throw new DataLoadException(
+                        "\"weekdays\" は mon / tue / wed / thu / fri / sat / sun で書きます（\"" + id + "\"）。", path);
+                }
+
+                list.Add(index);
+            }
+
+            return list;
         }
 
         private static EventTiming ParseTiming(string id, string path)

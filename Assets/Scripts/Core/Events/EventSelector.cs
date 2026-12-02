@@ -85,6 +85,20 @@ namespace JeanKenChan.Core.Events
                 return false;
             }
 
+            if (def.Weekdays != null && def.Weekdays.Count > 0)
+            {
+                var matchesWeekday = false;
+                foreach (var weekday in def.Weekdays)
+                {
+                    matchesWeekday |= weekday == calendar.Weekday;
+                }
+
+                if (!matchesWeekday)
+                {
+                    return false;
+                }
+            }
+
             var conditions = def.Conditions;
             if (conditions != null)
             {

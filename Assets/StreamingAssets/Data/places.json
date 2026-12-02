@@ -16,7 +16,7 @@
   },
   {
     "id": "outskirts",
-    "name": "郊外（河原）",
+    "name": "郊外（河原・峠）",
     "gain": {}
   },
   {
@@ -150,6 +150,12 @@
     "forbiddenFlags": [
       "inoue_bad"
     ],
+    "gain": {}
+  },
+  {
+    "id": "touge",
+    "name": "峠",
+    "parent": "outskirts",
     "gain": {}
   }
 ]

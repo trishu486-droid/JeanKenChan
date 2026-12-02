@@ -25,6 +25,7 @@
 | なーちゃん | 向日葵の黄色 | 左手首の病院のリストバンド（本人は「フェスの」と嘘をつく） |
 | 主人公 | ネイビーと黒 | 目が完全に隠れるほど長い前髪（目は絶対に見せない） |
 | しゃる | オレンジ | 使った形跡のないエプロン（料理をしない） |
+| フライ | 赤 | レーシングジャケットと、くるくる回す車のキー |
 | ワフワフさん | くすんだ茶色 | 少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船 |
 | ヤンキー | 赤紫 | きっちり固めたリーゼント |
 | RSPチャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
@@ -320,6 +321,37 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き：`surprised, eyes wide open`
 - あたふた：`flustered and panicking`
 - 寂しい笑顔（お母さんの話）：`a sad smile, looking down`
+
+#### フライ（早瀬 翔（仮）・24）
+
+- 攻略対象外・峠の走り屋（裏ボスに繋がるキーマン）
+- イメージカラー：赤
+- ワンポイント：レーシングジャケットと、くるくる回す車のキー
+- 見た目は仮。ヒロイン時代の女性版のプロンプトは DevTools/OnHold/fly/ にある。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
+
+Full-body standing illustration of an original visual novel character, leaning back against an invisible car with his arms loosely crossed, a car key dangling from one finger, grinning confidently at the viewer.
+
+Character: a cool, good-looking 24-year-old man, the fastest street racer on the city's mountain pass, cocky and loud-mouthed but kind-hearted. Spiky dark red-brown hair swept back, sharp red eyes, and a bold grin showing his teeth. A black racing jacket with red stripes worn open over a white T-shirt, black slim cargo pants, fingerless driving gloves, and chunky black boots. A small silver earring.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- にやり：`a cocky grin`
+- ビビる（UFO）：`terrified, eyes wide, cold sweat`
+- 真顔（見なかったことに）：`a stiff, blank face, sweating, pretending nothing happened`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same swept-back red-brown hair and the black racing jacket with red stripes. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### ワフワフさん（犬飼 善三（中の人）・50）
 
@@ -1141,6 +1173,26 @@ A small underground live stage. A sudden gust from a stage fan blows the twin-ta
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 A hot summer afternoon on the main street of an Akihabara-like electric town. The shabby mascot from the attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand reaches out and is ignored. Heat haze, bright sunlight.
+```
+
+##### 流れ星から全力で逃げる
+
+貼るもの：フライの立ち絵
+
+```
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
+
+Night on a mountain pass overlooking a huge city. A blinding light on the mountaintop slowly descends toward the viewer. In the foreground, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the street racer from the attached image sprint away in a comical panic, arms flailing, sweat flying.
+```
+
+##### 山の上の UFO（見なかったことに）
+
+貼るもの：フライの立ち絵
+
+```
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
+
+The top of a mountain at night. Above the trees floats a silent, glowing disc-shaped UFO, a thin beam of light sweeping slowly over the city lights far below. In the foreground, seen from behind, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the street racer from the attached image stand frozen, then begin to turn away stiffly as if pretending they saw nothing.
 ```
 
 ##### 屋上のワフワフさん（洗脳）

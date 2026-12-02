@@ -677,7 +677,7 @@ namespace JeanKenChan.Tests
         public void ワフワフさんを調べると峠で手がかりが見つかり宇宙人が来る()
         {
             var session = new GameSession(Load());
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "met_wafu", "wafu_strange", "wafu_arrested" })
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "ufo_seen", "met_wafu", "wafu_strange", "wafu_arrested" })
             {
                 session.Progress.Flags.Add(flag);
             }
@@ -717,6 +717,7 @@ namespace JeanKenChan.Tests
             var session = new GameSession(Load());
             session.Progress.Flags.Add("tutorial_done");
             session.Progress.Flags.Add("alien_trace");
+            session.Progress.Flags.Add("ufo_seen");
             session.Progress.SetCalendar(new GameCalendar(null, 59));
             session.ReadyToAct().Visit("boxing_gym");
             var alien = session.EndDay().Event;
@@ -746,6 +747,7 @@ namespace JeanKenChan.Tests
             var session = new GameSession(Load());
             session.Progress.Flags.Add("tutorial_done");
             session.Progress.Flags.Add("met_wafu");
+            session.Progress.Flags.Add("ufo_seen"); // 峠で UFO を見たあとから、ワフワフさんの様子がおかしくなる
             session.Progress.SetCalendar(new GameCalendar(null, 40));
 
             session.ReadyToAct().Visit("boxing_gym");
@@ -784,6 +786,102 @@ namespace JeanKenChan.Tests
             Assert.That(flags.Contains("inoue_resolved"), Is.True, "井上が決心していない");
             Assert.That(flags.Contains("finals_inoue"), Is.True, "決勝の相手が井上になっていない");
             Assert.That(flags.Contains("couple_inoue"), Is.True, "彼女にできていない");
+        }
+
+        [Test]
+        public void 峠でフライと流れ星を追うと土曜の夜にUFOを見る()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("prologue_done");
+            session.Progress.Flags.Add("tutorial_done");
+            session.Progress.SetCalendar(new GameCalendar(null, 9)); // 9日目は火曜
+
+            var meet = session.ReadyToAct().Visit("touge");
+            Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"));
+            Assert.That(meet.BattleEnemyId, Is.EqualTo("en_fly"));
+            session.FinishBattle(meet, true);
+
+            var star = session.ReadyToAct().Visit("touge");
+            Assert.That(star.Event.Id, Is.EqualTo("ev_fly_star"), "2回目で流れ星の話");
+
+            var weekday = session.ReadyToAct().Visit("touge");
+            Assert.That(weekday.Event.Id, Is.EqualTo("ev_fly_talk"), "土曜でなければ何も起きない");
+
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 13)); // 土曜
+            var flee = session.ReadyToAct().Visit("touge");
+            Assert.That(flee.Event.Id, Is.EqualTo("ev_fly_ufo_flee"), "光が現れて全力で逃げる");
+
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 20)); // 次の土曜
+            var seen = session.ReadyToAct().Visit("touge");
+            Assert.That(seen.Event.Id, Is.EqualTo("ev_fly_ufo_seen"), "山の上で本当に UFO を見る");
+            Assert.That(session.Progress.Flags.Contains("ufo_seen"), Is.True);
+
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 27));
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "それ以降は起きない");
+        }
+
+        [Test]
+        public void UFOを見ていなければワフワフさんの様子はおかしくならない()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("tutorial_done");
+            session.Progress.Flags.Add("met_wafu");
+            session.Progress.SetCalendar(new GameCalendar(null, 40));
+
+            session.ReadyToAct().Visit("boxing_gym");
+            var end = session.EndDay();
+
+            Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_strange", Is.True);
+        }
+
+        [Test]
+        public void 曜日の書き間違いは読み込みで分かる()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("events.json", @"[ { ""id"": ""ev"", ""place"": ""gym"", ""weekdays"": [""saturday""] } ]");
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
+
+        [Test]
+        public void 流れ星とワフワフさんの両方を追えば夏休みのうちに宇宙人と戦える()
+        {
+            var session = new GameSession(Load());
+
+            PlayWholeSummer(session, () =>
+            {
+                var flags = session.Progress.Flags;
+                if (!flags.Contains("met_wafu"))
+                {
+                    var town = session.ChooseArea("denkigai");
+                    return town.NeedsSpotChoice ? session.Visit(town.Spots[0].Id) : town.Result;
+                }
+
+                if (!flags.Contains("ufo_seen"))
+                {
+                    var outskirts = session.ChooseArea("outskirts");
+                    return outskirts.NeedsSpotChoice ? session.Visit("touge") : outskirts.Result;
+                }
+
+                if (flags.Contains("wafu_investigate") && !flags.Contains("alien_trace"))
+                {
+                    var clue = session.ChooseArea("outskirts");
+                    return clue.NeedsSpotChoice ? session.Visit("touge") : clue.Result;
+                }
+
+                var training = session.ChooseArea("training");
+                return training.NeedsSpotChoice ? session.Visit("boxing_gym") : training.Result;
+            });
+
+            var done = session.Progress.Flags;
+            Assert.That(done.Contains("ufo_seen"), Is.True, "峠で UFO を見ていない");
+            Assert.That(done.Contains("wafu_arrested"), Is.True, "ワフワフさんの事件が起きていない");
+            Assert.That(done.Contains("alien_trace"), Is.True, "峠で手がかりを見つけていない");
+            Assert.That(done.Contains("alien_done"), Is.True, "宇宙人と戦っていない");
+            Assert.That(done.Contains("wafu_released"), Is.True, "後日談が起きていない");
         }
     }
 }

@@ -77,5 +77,10 @@
   {
     "id": "announcer",
     "name": "実況"
+  },
+  {
+    "id": "fly",
+    "name": "フライ",
+    "fullName": "早瀬 翔（はやせ かける）"
   }
 ]
