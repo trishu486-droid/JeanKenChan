@@ -1347,6 +1347,220 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Wide panoramic background with no text and no characters: a busy district of a big Japanese city on a summer evening, elevated train tracks, a station plaza with a small stage, and the neon glow of an Akihabara-like electric town.
 ```
 
+### 曲（BGM）
+
+- Gemini：下の「コピー」でプロンプト全体を貼って送る。気に入るまで何回か作り直してOK
+- Suno：Custom モードで Instrumental をオンにし、プロンプトを Style of Music に貼る。曲名は Title に
+- 作品名・ゲーム機・作曲者の名前は入れない（弾かれたり、似すぎて問題になるため）
+- できた曲はここ（Claude）に送れば、始まりと終わりを切ってループ用に加工し、ゲームに入れる
+- 勝利・レベルアップなどの数秒のジングルや効果音は、AI より Claude が作る方が合わせやすい（下の「ジングル」）
+
+#### 画面の曲
+
+##### スタート画面（タイトル）（Hoshimi Summer Jamble）
+
+```
+Energetic and nostalgic title theme for a summer-vacation dating sim with rock-paper-scissors battles, bright brass hook and synth lead, driving pop drums, sparkling bells, feels like the first day of summer vacation, a little heroic and a little goofy, major key, 140 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+ゲームの顔になる曲。いちばん耳に残る1曲を選ぶ
+
+##### メニュー画面（Pause and Plan）
+
+```
+Calm, cozy menu theme, soft electric piano and vibraphone, gentle bass, light brushed drums or no drums, relaxed and unobtrusive, easy to listen to for a long time, major key, 96 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+長く聞いても疲れない、控えめな曲
+
+##### 名前入力画面（Who Are You?）
+
+```
+Short, light and curious theme for a name entry screen, plucky pizzicato strings and marimba, bouncy bass, playful and welcoming, like getting ready for a new adventure, major key, 112 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+短いループで十分
+
+#### 日常
+
+##### 日常・朝（部屋で今日の行き先を決める）（Summer Plans in Hoshimi）
+
+```
+Cheerful slice-of-life town theme, summer vacation morning, bright and nostalgic, catchy simple flute melody, vibraphone and electric piano offbeat chords, warm finger bass, light pop drums, gentle strings, major key, 128 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+うまくいった曲のプロンプト。作り直すときもこれをもとにする
+
+##### 1日の終わり（夜のふりかえり）（After Today）
+
+```
+Quiet late-night room theme, warm lo-fi electric piano chords, soft music-box melody, mellow bass, gentle lo-fi drums, crickets-like calm, peaceful and a little wistful, major key, 80 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 夏の終わり（残りわずかの日常）（Three Days Left）
+
+```
+Bittersweet late-summer theme, the same cheerful town feeling but slower and more wistful, solo piano melody with soft strings and acoustic guitar, golden evening light, nostalgic, major key with a few minor chords, 92 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+#### 街と行き先
+
+##### デンキ街（昼）（Electric Town Afternoon）
+
+```
+Lively city theme for a busy electric town full of anime shops and arcades, bouncy synth pop, bright synth lead and electric piano, slap-style bass, upbeat drums, crowded and exciting, major key, 134 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### デンキ街（夜）・裏路地（Neon Alley）
+
+```
+Night city theme with pink and cyan neon, cool city-pop groove, smooth synth pads, electric piano, funky bass, light four-on-the-floor drums, a little mysterious but stylish, 112 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### ゲーセン（りぼん）（High Score Girl）
+
+```
+Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with sampled piano, catchy and precise, feels like chasing a perfect combo, 150 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### コンカフェ（めあ）（Pastel Welcome）
+
+```
+Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, adorable on the surface with a slightly lonely undertone, 118 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### ライブハウス（るん）（Center Stage Starlight）
+
+```
+Sparkling idol-pop instrumental, energetic synth lead, bright guitars, big pop drums, glittering bells, feels like a small underground idol live show, 160 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### ファミレス（井上）（Drink Bar Study）
+
+```
+Laid-back bossa nova style study theme, nylon guitar, soft electric piano, upright bass, brushed drums, cool and a little dry, relaxed afternoon, 100 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 河原（るい）（Riverside Breeze）
+
+```
+Gentle riverside theme, fingerpicked acoustic guitar, soft flute melody, light strings, quiet and honest, warm summer breeze, major key, 88 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 峠（フライ）（Midnight Pass）
+
+```
+Night street-racing theme on a mountain pass, driving rock with synth lead and electric guitar riffs, punchy bass and drums, cool and confident, city lights far below, 150 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 駅前広場（野良試合の前）（Station Plaza）
+
+```
+Busy station plaza theme, cheerful brass and claps, street-performance feeling, light funk bass, inviting and competitive, 126 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### トレーニング（Practice Makes Perfect）
+
+```
+Upbeat training montage theme, punchy brass stabs, pumping bass, steady drums, motivating and a bit comical, major key, 138 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+#### 会話・イベント
+
+##### 会話（通常）（Small Talk）
+
+```
+Light everyday conversation theme, soft acoustic guitar and clarinet, bouncy bass, light percussion, friendly and relaxed, major key, 104 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 会話（しんみり・重い場面）（Unspoken）
+
+```
+Sad and tender theme for heavy emotional scenes, solo piano with soft strings, slow and quiet, minor key, gentle rather than dramatic, 70 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 会話（ドタバタ・ギャグ）（What Just Happened）
+
+```
+Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle accents, goofy and lively, 132 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 怪しい場面（ワフワフさん・UFO）（Something in the Sky）
+
+```
+Mysterious and slightly funny sci-fi theme, theremin-like synth, eerie music box, soft pulsing bass, quiet suspense with a playful twist, minor key, 90 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 夏祭り（Summer Festival Night）
+
+```
+Japanese summer festival theme, shinobue bamboo flute melody, taiko and small drums, shamisen, festive and nostalgic, fireworks feeling, 120 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### 告白・恋人になった瞬間（Just the Two of Us）
+
+```
+Romantic confession theme, warm piano and strings, soft acoustic guitar, gentle and heartfelt, summer evening, major key, 76 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+#### バトル（ジャンブレ）
+
+##### バトル（野良試合）（Jamble Showdown）
+
+```
+Fast and catchy battle theme for a rock-paper-scissors fighting game, synth brass melody, overdriven guitar riffs, driving synth bass, energetic drums, competitive but fun, minor key, 168 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### バトル（駅前ジャンブレカップ）（Station Cup Bracket）
+
+```
+Upbeat tournament battle theme, heroic brass and synth lead, rock guitar, crowd-pumping drums, a step more serious than a street match, 172 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### バトル（RSPトーナメント決勝）（RSP Grand Final）
+
+```
+Epic final battle theme for a grand tournament final, dramatic strings and brass, electric guitar lead, pounding drums and timpani, intense and heroic, minor key that turns hopeful, 176 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### バトル（決勝の相手が井上）（One Last Opponent）
+
+```
+Emotional final duel theme, fast piano arpeggios with strings and electric guitar, driving drums, tense but heartfelt, a rival you care about, minor key, 170 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+##### バトル（裏ボス・宇宙人）（Invader from the Sky）
+
+```
+Bizarre and funny sci-fi boss battle theme, wobbly synths, theremin-like lead, heavy synth bass, fast drums, strange but catchy, alien invasion comedy, 164 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+#### 節目
+
+##### ゲームオーバー（決勝で負け）（Not Over Yet）
+
+```
+Short, quiet game over theme, slow piano with soft strings, disappointed but leaving room for hope, ends softly, 72 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, short piece, instrumental, no vocals
+```
+
+##### エンディング（End of Summer）
+
+```
+Warm and nostalgic ending theme, the end of summer vacation, piano and acoustic guitar with full strings, gentle drums building up, bittersweet and grateful, major key, 96 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, short piece, instrumental, no vocals
+```
+
+ループしない長めの1曲。エンディングの長さに合わせて Extend で伸ばす
+
+#### ジングル・効果音（Claude が作る）
+
+- 勝利：バトルに勝ったとき（2〜3秒のファンファーレ）
+- 敗北：バトルに負けたとき
+- レベルアップ：手のレベルが上がったとき
+- 新しい技・特殊能力：新しく手に入れたとき
+- 日付が進む：日めくりがめくれるとき
+- 決定・キャンセル・カーソル：メニューの操作音
+- じゃんけんの手を出す・あいこ・ヒット：バトルの効果音
+
 ### 仕上げ
 
 #### かわいく直す（どのヒロインでも、同じ会話で）

@@ -920,3 +920,154 @@ SCREEN_TIPS = [
     "文字が崩れるのは気にしない。色・質感・光・配置の雰囲気だけを見る",
     "一度に変えたいことが多いときは、2〜3個ずつに分けて頼む",
 ]
+
+
+# =====================================================================
+# 曲（BGM）のプロンプト。Gemini（音楽生成）と Suno のどちらでも使える
+# =====================================================================
+
+# 全曲に共通の音の方向性（うまくいった「日常・朝」の指定がもと）
+MUSIC_BASE = ("2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and "
+              "slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals")
+
+MUSIC_TIPS = [
+    "Gemini：下の「コピー」でプロンプト全体を貼って送る。気に入るまで何回か作り直してOK",
+    "Suno：Custom モードで Instrumental をオンにし、プロンプトを Style of Music に貼る。曲名は Title に",
+    "作品名・ゲーム機・作曲者の名前は入れない（弾かれたり、似すぎて問題になるため）",
+    "できた曲はここ（Claude）に送れば、始まりと終わりを切ってループ用に加工し、ゲームに入れる",
+    "勝利・レベルアップなどの数秒のジングルや効果音は、AI より Claude が作る方が合わせやすい（下の「ジングル」）",
+]
+
+
+def music(key, title, scene, prompt, bpm=None, loop=True, note=None):
+    return dict(key=key, title=title, scene=scene, prompt=prompt, bpm=bpm, loop=loop, note=note)
+
+
+def music_prompt(mu):
+    tail = []
+    if mu["bpm"]:
+        tail.append(str(mu["bpm"]) + " BPM")
+    tail.append(MUSIC_BASE if mu["loop"] else MUSIC_BASE.replace("loopable background music, ", "short piece, "))
+    return mu["prompt"] + ", " + ", ".join(tail)
+
+
+MUSIC_GROUPS = [
+    ("画面の曲", [
+        music("title", "Hoshimi Summer Jamble", "スタート画面（タイトル）",
+              "Energetic and nostalgic title theme for a summer-vacation dating sim with rock-paper-scissors battles, "
+              "bright brass hook and synth lead, driving pop drums, sparkling bells, feels like the first day of summer "
+              "vacation, a little heroic and a little goofy, major key", bpm=140,
+              note="ゲームの顔になる曲。いちばん耳に残る1曲を選ぶ"),
+        music("menu", "Pause and Plan", "メニュー画面",
+              "Calm, cozy menu theme, soft electric piano and vibraphone, gentle bass, light brushed drums or no drums, "
+              "relaxed and unobtrusive, easy to listen to for a long time, major key", bpm=96,
+              note="長く聞いても疲れない、控えめな曲"),
+        music("name_entry", "Who Are You?", "名前入力画面",
+              "Short, light and curious theme for a name entry screen, plucky pizzicato strings and marimba, bouncy bass, "
+              "playful and welcoming, like getting ready for a new adventure, major key", bpm=112,
+              note="短いループで十分"),
+    ]),
+    ("日常", [
+        music("daily_morning", "Summer Plans in Hoshimi", "日常・朝（部屋で今日の行き先を決める）",
+              "Cheerful slice-of-life town theme, summer vacation morning, bright and nostalgic, catchy simple flute "
+              "melody, vibraphone and electric piano offbeat chords, warm finger bass, light pop drums, gentle strings, "
+              "major key", bpm=128,
+              note="うまくいった曲のプロンプト。作り直すときもこれをもとにする"),
+        music("daily_night", "After Today", "1日の終わり（夜のふりかえり）",
+              "Quiet late-night room theme, warm lo-fi electric piano chords, soft music-box melody, mellow bass, gentle "
+              "lo-fi drums, crickets-like calm, peaceful and a little wistful, major key", bpm=80),
+        music("summer_end", "Three Days Left", "夏の終わり（残りわずかの日常）",
+              "Bittersweet late-summer theme, the same cheerful town feeling but slower and more wistful, solo piano "
+              "melody with soft strings and acoustic guitar, golden evening light, nostalgic, major key with a few minor "
+              "chords", bpm=92),
+    ]),
+    ("街と行き先", [
+        music("denkigai_day", "Electric Town Afternoon", "デンキ街（昼）",
+              "Lively city theme for a busy electric town full of anime shops and arcades, bouncy synth pop, bright synth "
+              "lead and electric piano, slap-style bass, upbeat drums, crowded and exciting, major key", bpm=134),
+        music("denkigai_night", "Neon Alley", "デンキ街（夜）・裏路地",
+              "Night city theme with pink and cyan neon, cool city-pop groove, smooth synth pads, electric piano, funky "
+              "bass, light four-on-the-floor drums, a little mysterious but stylish", bpm=112),
+        music("game_center", "High Score Girl", "ゲーセン（りぼん）",
+              "Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with "
+              "sampled piano, catchy and precise, feels like chasing a perfect combo", bpm=150),
+        music("maid_cafe", "Pastel Welcome", "コンカフェ（めあ）",
+              "Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, "
+              "adorable on the surface with a slightly lonely undertone", bpm=118),
+        music("live_house", "Center Stage Starlight", "ライブハウス（るん）",
+              "Sparkling idol-pop instrumental, energetic synth lead, bright guitars, big pop drums, glittering bells, "
+              "feels like a small underground idol live show", bpm=160),
+        music("family_restaurant", "Drink Bar Study", "ファミレス（井上）",
+              "Laid-back bossa nova style study theme, nylon guitar, soft electric piano, upright bass, brushed drums, "
+              "cool and a little dry, relaxed afternoon", bpm=100),
+        music("riverbank", "Riverside Breeze", "河原（るい）",
+              "Gentle riverside theme, fingerpicked acoustic guitar, soft flute melody, light strings, quiet and honest, "
+              "warm summer breeze, major key", bpm=88),
+        music("touge", "Midnight Pass", "峠（フライ）",
+              "Night street-racing theme on a mountain pass, driving rock with synth lead and electric guitar riffs, "
+              "punchy bass and drums, cool and confident, city lights far below", bpm=150),
+        music("street_square", "Station Plaza", "駅前広場（野良試合の前）",
+              "Busy station plaza theme, cheerful brass and claps, street-performance feeling, light funk bass, "
+              "inviting and competitive", bpm=126),
+        music("training", "Practice Makes Perfect", "トレーニング",
+              "Upbeat training montage theme, punchy brass stabs, pumping bass, steady drums, motivating and a bit "
+              "comical, major key", bpm=138),
+    ]),
+    ("会話・イベント", [
+        music("talk_normal", "Small Talk", "会話（通常）",
+              "Light everyday conversation theme, soft acoustic guitar and clarinet, bouncy bass, light percussion, "
+              "friendly and relaxed, major key", bpm=104),
+        music("talk_sad", "Unspoken", "会話（しんみり・重い場面）",
+              "Sad and tender theme for heavy emotional scenes, solo piano with soft strings, slow and quiet, minor "
+              "key, gentle rather than dramatic", bpm=70),
+        music("talk_comedy", "What Just Happened", "会話（ドタバタ・ギャグ）",
+              "Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle "
+              "accents, goofy and lively", bpm=132),
+        music("mystery", "Something in the Sky", "怪しい場面（ワフワフさん・UFO）",
+              "Mysterious and slightly funny sci-fi theme, theremin-like synth, eerie music box, soft pulsing bass, "
+              "quiet suspense with a playful twist, minor key", bpm=90),
+        music("festival", "Summer Festival Night", "夏祭り",
+              "Japanese summer festival theme, shinobue bamboo flute melody, taiko and small drums, shamisen, "
+              "festive and nostalgic, fireworks feeling", bpm=120),
+        music("romance", "Just the Two of Us", "告白・恋人になった瞬間",
+              "Romantic confession theme, warm piano and strings, soft acoustic guitar, gentle and heartfelt, summer "
+              "evening, major key", bpm=76),
+    ]),
+    ("バトル（ジャンブレ）", [
+        music("battle_normal", "Jamble Showdown", "バトル（野良試合）",
+              "Fast and catchy battle theme for a rock-paper-scissors fighting game, synth brass melody, overdriven "
+              "guitar riffs, driving synth bass, energetic drums, competitive but fun, minor key", bpm=168),
+        music("battle_cup", "Station Cup Bracket", "バトル（駅前ジャンブレカップ）",
+              "Upbeat tournament battle theme, heroic brass and synth lead, rock guitar, crowd-pumping drums, a step "
+              "more serious than a street match", bpm=172),
+        music("battle_finals", "RSP Grand Final", "バトル（RSPトーナメント決勝）",
+              "Epic final battle theme for a grand tournament final, dramatic strings and brass, electric guitar lead, "
+              "pounding drums and timpani, intense and heroic, minor key that turns hopeful", bpm=176),
+        music("battle_inoue", "One Last Opponent", "バトル（決勝の相手が井上）",
+              "Emotional final duel theme, fast piano arpeggios with strings and electric guitar, driving drums, tense "
+              "but heartfelt, a rival you care about, minor key", bpm=170),
+        music("battle_alien", "Invader from the Sky", "バトル（裏ボス・宇宙人）",
+              "Bizarre and funny sci-fi boss battle theme, wobbly synths, theremin-like lead, heavy synth bass, fast "
+              "drums, strange but catchy, alien invasion comedy", bpm=164),
+    ]),
+    ("節目", [
+        music("game_over", "Not Over Yet", "ゲームオーバー（決勝で負け）",
+              "Short, quiet game over theme, slow piano with soft strings, disappointed but leaving room for hope, ends "
+              "softly", bpm=72, loop=False),
+        music("ending", "End of Summer", "エンディング",
+              "Warm and nostalgic ending theme, the end of summer vacation, piano and acoustic guitar with full strings, "
+              "gentle drums building up, bittersweet and grateful, major key", bpm=96, loop=False,
+              note="ループしない長めの1曲。エンディングの長さに合わせて Extend で伸ばす"),
+    ]),
+]
+
+# 数秒のジングル・効果音は Claude がプログラムで作る（AI の音楽生成では短すぎてうまく出ないため）
+JINGLES = [
+    ("勝利", "バトルに勝ったとき（2〜3秒のファンファーレ）"),
+    ("敗北", "バトルに負けたとき"),
+    ("レベルアップ", "手のレベルが上がったとき"),
+    ("新しい技・特殊能力", "新しく手に入れたとき"),
+    ("日付が進む", "日めくりがめくれるとき"),
+    ("決定・キャンセル・カーソル", "メニューの操作音"),
+    ("じゃんけんの手を出す・あいこ・ヒット", "バトルの効果音"),
+]
