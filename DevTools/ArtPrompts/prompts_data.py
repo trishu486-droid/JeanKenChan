@@ -48,26 +48,38 @@ def character_prompt(pose, body, base=False):
 CHARACTERS = [
     dict(
         id="ribbon", name="りぼん", full="蝶野 結", age=20, role="攻略対象・ゲーセン店員の音ゲーマー",
-        color=("シアン", "#12A9C4"), point="手首のサポーターに結んだリボン（名前と、手首の秘密）",
+        color=("シアン", "#12A9C4"), point="髪に結んだシアンのリボンと、大きなヘッドホン（手首のサポーターは、痛めたことが分かってから）",
         pos="her", base=True,
         pose=("facing the viewer with her head tilted slightly, one hand in her hoodie pocket and the other raised in "
               "a small, lazy wave near her face."),
         body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. "
               "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black "
-              "hair with a bright cyan inner color and soft side bangs, a small cyan hair clip. Big, cat-like cyan eyes "
-              "with a relaxed, slightly sleepy look and a faint, teasing smile. Large white headphones with cyan accents "
-              "resting around her neck. A loose, slightly oversized light gray hoodie with cyan drawstrings and a cyan "
-              "lining in the hood, a fitted black skirt, black knee socks, and chunky gray-and-cyan sneakers. A small "
-              "blank staff name tag clipped to the hoodie. A white wrist support on her right wrist with a cyan ribbon "
-              "tied in a bow around it."),
+              "hair with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon "
+              "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
+              "and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, "
+              "resting around her neck. Stylish Japanese street fashion built around a hoodie: a slightly oversized, "
+              "cropped light gray hoodie with a small cyan graphic print on one sleeve, cyan drawstrings and a cyan "
+              "hood lining, layered over a fitted black top; a black pleated mini skirt with a thin cyan trim and a "
+              "slim black belt with a small chain; black knee socks with a cyan line at the top; chunky platform "
+              "sneakers in gray and cyan; a small black crossbody bag. A small blank staff name tag clipped to the "
+              "hoodie. Nothing on her wrists."),
         expressions=[("はにかみ", "a small, shy smile"), ("怒り", "annoyed and angry, with furrowed eyebrows"),
                      ("照れ", "blushing and looking away, embarrassed"), ("驚き", "surprised, eyes wide open")],
         extras=[("かわいく直す（怖い・地味に出たとき、同じ会話で）",
                  "Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter "
                  "eyes with sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light "
                  "blush, glossier hair. Keep her hairstyle, colors, outfit, and pose the same."),
-                ("手首を押さえる（ポーズ違いの差分）",
-                 "Same character, same outfit and art style. She looks exhausted and is holding her right wrist in pain, wincing.")],
+                ("服とヘッドホンだけ直す（気に入った絵を活かすとき、同じ会話で）",
+                 "Keep her face, hair, expression, pose, and art style exactly the same. Change only these: remove the "
+                 "wrist support and bandage completely, nothing on her wrists. Make the headphones much bigger and "
+                 "chunkier, over-ear gaming headphones in white with glowing cyan accents. Make the outfit more "
+                 "fashionable Japanese street style, still built around the hoodie: a slightly cropped oversized gray "
+                 "hoodie with a small cyan graphic on one sleeve, a black pleated mini skirt with a thin cyan trim and "
+                 "a slim belt with a small chain, knee socks with a cyan line, chunky platform sneakers, and a small "
+                 "black crossbody bag. Add a thin cyan ribbon tied in a small bow in her hair."),
+                ("手首を痛めたあと（ルートの後半、同じ会話で）",
+                 "Same character, same outfit and art style. Add a white wrist support on her right wrist with her cyan "
+                 "hair ribbon tied around it in a bow. She looks exhausted and is holding her right wrist in pain, wincing.")],
         chibi=("the same black hair with a cyan inner color, the same hoodie, and the cyan ribbon on her wrist", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
