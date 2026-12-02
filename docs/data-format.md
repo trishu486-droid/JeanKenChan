@@ -124,6 +124,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `parent` | 属するエリアのID。省くとエリアになる（2段まで） |
 | `timeSlots` | 行ける行動枠。省くといつでも |
 | `requiredFlags` | 行けるようになるのに必要なフラグ。出会いで行き先を増やすのに使う |
+| `forbiddenFlags` | このフラグが1つでも立っていたら行けない（活動休止・閉店など） |
 | `dayMin` / `dayMax` | 行ける期間（閉店など） |
 | `trainsHand` | 鍛えられる手。省くと**3つの手すべて**に `attack` / `critical` / `haste` が入る（経験値は入らない） |
 | `gain` | `exp` `attack` `critical` `haste` `cost` |
