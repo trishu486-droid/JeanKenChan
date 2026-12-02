@@ -73,10 +73,6 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **行き先**：`family_restaurant`（ファミレス。デンキ街の中、井上と出会うと行ける）。仮の背景あり
 - **フライ**：ヒロインから外し、**男性のキーマン**（峠の走り屋）にした。峠（`touge`）は最初から行ける。表情 `normal` `smirk` `surprised` `sweat`
 - **敵**：`en_inoue`（決勝の井上）
-- **特殊能力**（新しい仕組み）：デッキに1つだけ、コストを払って装備するパッシブ能力。データは `abilities.json`、装備は `Deck.Ability` と `GameProgress.EquippedAbilityId`、持っているものは `GameProgress.OwnedAbilityIds`
-  - 手に入ったものは `VisitResult.UnlockedAbilities` / `BattleFinish.UnlockedAbilities` に入る。UI で通知を出す
-  - デッキ編成画面に「特殊能力」の枠を1つ足す（コストはウェポンと共通）
-  - 彼女の特典は技から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
 - **イベントの書き方**：`timing`（`"before"` / `"after"`）、`endsDay`、`winDialogueId` / `loseDialogueId`、`weekdays`（起きる曜日）を足した。詳しくは [data-format.md](data-format.md)
 
 ### 6. 本物の絵が入った（通常立ち絵と背景）
@@ -89,6 +85,17 @@ if (!end.HasNextDay) { 夏休みおわり }
   - 新しく増えた名前：`room`（主人公の部屋・日常画面）、`denkigai_night`（デンキ街の夜）、`denkigai_alley`（裏路地。ライブハウスの入口）
   - ほかの行き先はまだ仮画像
 - 元の画像は `Art/Source/`、画面イメージ（タイトル・バトルの見た目の参考）は `Art/Concept/`。どちらも Unity の外に置いてある
+
+### 7. 特殊能力（新しい仕組み）
+
+- デッキに**1つだけ**、コストを払って装備するパッシブ能力。コストはウェポンと同じ上限から払う
+  - データ：`abilities.json`（`AbilityDef`）。装備：`Deck.Ability`（`Deck.TotalCost` に含まれる）
+  - 進行状況：持っているもの `GameProgress.OwnedAbilityIds`、装備中 `GameProgress.EquippedAbilityId`（セーブされる）
+  - おまかせ編成：`DeckBuilder.BuildWithinCost(weapons, capacity, ownedAbilities)` で、入る中でいちばん強いものを付ける
+- 手に入ったものは `VisitResult.UnlockedAbilities` / `BattleFinish.UnlockedAbilities` に入る。**UI で通知を出す**
+- **デッキ編成画面に「特殊能力」の枠を1つ足す**。選んだら `EquippedAbilityId` に入れる
+- バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したときに演出を出すと分かりやすい
+- 彼女の特典は「技」から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
 
 ## 物語で決まったこと（要約）
 
@@ -111,6 +118,8 @@ if (!end.HasNextDay) { 夏休みおわり }
 - Gemini で作った画面は**見た目の参考**。実際の UI は Unity で組む。パーツ（看板ボタン、日めくり、手のカーソル、HP バーの枠など）は別に用意する
 
 ## まだ決めていないこと
+
+- **体力**のような仕組みを入れるか（今はハイブリッドとトレーニング一筋がほぼ同じ強さ）
 
 - **体力**のような仕組み（同じことばかりだと伸びが落ちる）を入れて、ハイブリッドの強さをはっきりさせるか
 - 一周で彼女は1人だけのルールを、井上以外でどう守るか（本命の仕組み）
