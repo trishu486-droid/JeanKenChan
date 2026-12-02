@@ -186,14 +186,14 @@ BACKGROUNDS = [
      "16:9 landscape.",
      "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, "
      "the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。"),
-    ("電気街（昼）", "denkigai",
+    ("デンキ街（昼）", "denkigai",
      "The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, "
      "narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated "
      "railway crossing in the background, a game center entrance with crane game machines on the right, electronics "
      "and hobby shops with goods spilling onto the sidewalk, a narrow back alley leading off to the side. Deep blue sky "
      "with tall summer clouds. No people. Billboards and signs show only colorful abstract shapes and anime-like "
      "silhouettes: no readable text, no logos, no brand names, no real characters. Eye-level camera. 16:9 landscape.", None),
-    ("電気街を夜にする（同じ会話で）", "denkigai_night",
+    ("デンキ街を夜にする（同じ会話で）", "denkigai_night",
      "Turn this exact same street into a summer night. Keep the layout, buildings, and camera angle identical. Every "
      "billboard and sign is now lit: cyan, pink and purple neon, the glowing screens of the game center, light spilling "
      "onto the pavement under a dark blue night sky. Still no people and no readable text.",
@@ -203,7 +203,7 @@ BACKGROUNDS = [
      "pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and "
      "lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. "
      "16:9 landscape.", None),
-    ("電気街の裏路地（夜・めあ／るん）", "denkigai_alley",
+    ("デンキ街の裏路地（夜・めあ／るん）", "denkigai_alley",
      "A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant "
      "buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
      "signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no "
@@ -258,7 +258,7 @@ BACKGROUNDS = [
 ]
 
 FINISHING = [
-    ("合成テスト（夜の電気街と、りぼんの立ち絵を両方貼って）",
+    ("合成テスト（夜のデンキ街と、りぼんの立ち絵を両方貼って）",
      "Place the character from the second image into the first image, standing on the street in front of the game center "
      "entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. "
      "Match the lighting to the scene: cool cyan light from the game center on one side and pink neon on the other. "
@@ -364,19 +364,19 @@ SCREEN_GROUPS = [
     ]),
     ("日常（ぶらつき）", [
         screen("daily_day", "日常・昼（日曜・大会の日）",
-               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" and \"昼\", and a small line \"あと46日\" under it. Right side: four blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"電気街\", \"郊外\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan and pink. The mood: planning the day before heading out.",
+               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" and \"昼\", and a small line \"あと46日\" under it. Right side: four blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"デンキ街\", \"郊外\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan and pink. The mood: planning the day before heading out.",
                attach="日常・夜で気に入った1枚"),
         screen("daily_night", "日常・夜",
-               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page \"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"電気街\", \"郊外\". \"電気街\" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND + ", saying \"電気街、夜の店が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan and pink. The mood: deciding where to go tonight.",
+               "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page \"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", \"デンキ街\", \"郊外\". \"デンキ街\" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND + ", saying \"デンキ街、夜の店が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan and pink. The mood: deciding where to go tonight.",
                attach="前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）",
                note="日常画面は「これからどうするか」を考える場面なので、外ではなく自分の部屋にしている。"),
         screen("daily_end", "日常・夏の終わり（残り3日）",
                "Daily-life menu screen, viewed from inside " + "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people" + ", at dusk near the end of summer: deep orange and purple light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows \"9/26\" with \"月\" and \"夕\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: a speech bubble from " + FRIEND + ", saying \"もうすぐ決勝だな\".",
                attach="日常画面で気に入った1枚",
                note="夏が終わっていく寂しさを、色だけで出せるかを見る。"),
-        screen("spot_select", "行き先を選ぶ（電気街の中・夜）",
+        screen("spot_select", "行き先を選ぶ（デンキ街の中・夜）",
                "Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like "
-               "electric town at night, full of neon billboards, slightly blurred. A header panel \"電気街 — 今夜はどこに行こう？\". "
+               "electric town at night, full of neon billboards, slightly blurred. A header panel \"デンキ街 — 今夜はどこに行こう？\". "
                "Four smaller road-sign style buttons with small icons: \"ゲーセン\", \"コンカフェ\", \"ライブハウス\", "
                "and a grayed-out \"公園 昼だけ\". A back button \"もどる\".",
                attach="日常画面で気に入った1枚"),
@@ -498,7 +498,7 @@ SCREEN_GROUPS = [
                attach="日常画面で気に入った1枚"),
         screen("save", "セーブ・ロード",
                "Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail "
-               "of the place, and text like \"8/14 夜 電気街\" and \"プレイ時間 3:24\".",
+               "of the place, and text like \"8/14 夜 デンキ街\" and \"プレイ時間 3:24\".",
                attach="日常画面で気に入った1枚"),
         screen("settings", "設定",
                "Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and "

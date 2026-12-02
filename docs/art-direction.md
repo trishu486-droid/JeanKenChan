@@ -335,13 +335,13 @@ Anime film background art with realistic lighting and rich detail. The hero's sm
 
 日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。
 
-#### 電気街（昼）
+#### デンキ街（昼）
 
 ```
 Anime film background art with realistic lighting and rich detail. The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated railway crossing in the background, a game center entrance with crane game machines on the right, electronics and hobby shops with goods spilling onto the sidewalk, a narrow back alley leading off to the side. Deep blue sky with tall summer clouds. No people. Billboards and signs show only colorful abstract shapes and anime-like silhouettes: no readable text, no logos, no brand names, no real characters. Eye-level camera. 16:9 landscape.
 ```
 
-#### 電気街を夜にする（同じ会話で）
+#### デンキ街を夜にする（同じ会話で）
 
 ```
 Turn this exact same street into a summer night. Keep the layout, buildings, and camera angle identical. Every billboard and sign is now lit: cyan, pink and purple neon, the glowing screens of the game center, light spilling onto the pavement under a dark blue night sky. Still no people and no readable text.
@@ -355,7 +355,7 @@ Turn this exact same street into a summer night. Keep the layout, buildings, and
 Anime film background art with realistic lighting and rich detail. The plaza in front of a small train station in a Japanese town on a summer afternoon. A paved square with a clock pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
-#### 電気街の裏路地（夜・めあ／るん）
+#### デンキ街の裏路地（夜・めあ／るん）
 
 ```
 Anime film background art with realistic lighting and rich detail. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
@@ -484,7 +484,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日" and "昼", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "電気街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the day before heading out.
+Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a bright summer afternoon with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日" and "昼", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the day before heading out.
 ```
 
 ##### 日常・夜
@@ -496,7 +496,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page "8/14" with "日" and "夜", and "あと46日". Right side: blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "電気街", "郊外". "電気街" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "電気街、夜の店が開いてるぞ". Bottom: "HP 170", "コスト 13", and round affection meters in cyan and pink. The mood: deciding where to go tonight.
+Daily-life menu screen, viewed from inside the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people, on a summer night: lights off except a warm desk lamp, the town at night through the window with the cyan and pink neon glow of the electric town in the distance. Top left: a tear-off day calendar page "8/14" with "日" and "夜", and "あと46日". Right side: blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "デンキ街" glows with neon and is selected; a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from the hero's best friend, a young man with short messy brown hair in an open khaki shirt, saying "デンキ街、夜の店が開いてるぞ". Bottom: "HP 170", "コスト 13", and round affection meters in cyan and pink. The mood: deciding where to go tonight.
 ```
 
 日常画面は「これからどうするか」を考える場面なので、外ではなく自分の部屋にしている。
@@ -515,7 +515,7 @@ Daily-life menu screen, viewed from inside the hero's own small bedroom in a Jap
 
 夏が終わっていく寂しさを、色だけで出せるかを見る。
 
-##### 行き先を選ぶ（電気街の中・夜）
+##### 行き先を選ぶ（デンキ街の中・夜）
 
 貼るもの：日常画面で気に入った1枚
 
@@ -524,7 +524,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like electric town at night, full of neon billboards, slightly blurred. A header panel "電気街 — 今夜はどこに行こう？". Four smaller road-sign style buttons with small icons: "ゲーセン", "コンカフェ", "ライブハウス", and a grayed-out "公園 昼だけ". A back button "もどる".
+Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like electric town at night, full of neon billboards, slightly blurred. A header panel "デンキ街 — 今夜はどこに行こう？". Four smaller road-sign style buttons with small icons: "ゲーセン", "コンカフェ", "ライブハウス", and a grayed-out "公園 昼だけ". A back button "もどる".
 ```
 
 ##### トレーニングの結果
@@ -790,7 +790,7 @@ Match the UI style of the attached screen exactly: the same panel shapes, colors
 
 Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
 
-Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail of the place, and text like "8/14 夜 電気街" and "プレイ時間 3:24".
+Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail of the place, and text like "8/14 夜 デンキ街" and "プレイ時間 3:24".
 ```
 
 ##### 設定
@@ -881,7 +881,7 @@ Wide panoramic background with no text and no characters: a small Japanese town 
 
 ### 仕上げ
 
-#### 合成テスト（夜の電気街と、りぼんの立ち絵を両方貼って）
+#### 合成テスト（夜のデンキ街と、りぼんの立ち絵を両方貼って）
 
 ```
 Place the character from the second image into the first image, standing on the street in front of the game center entrance, full body, at a natural scale. Keep her anime cel-shaded style exactly as it is; do not make her realistic. Match the lighting to the scene: cool cyan light from the game center on one side and pink neon on the other. Slightly blur the background to keep the focus on her. 16:9.

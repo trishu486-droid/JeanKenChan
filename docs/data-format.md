@@ -104,7 +104,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
 
 ```json
-{ "id": "denkigai", "name": "電気街", "timeSlots": ["day", "night"] }
+{ "id": "denkigai", "name": "デンキ街", "timeSlots": ["day", "night"] }
 ```
 
 ```json

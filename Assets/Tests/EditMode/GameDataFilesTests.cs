@@ -103,7 +103,7 @@ namespace JeanKenChan.Tests
             Assert.That(tutorial.Id, Is.EqualTo("ev_tutorial_yankee"));
             EventRunner.Apply(tutorial, progress);
 
-            // 5日目の昼、電気街を選んだ時点でりぼんと出会える
+            // 5日目の昼、デンキ街を選んだ時点でりぼんと出会える
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             var meet = selector.Select("denkigai", progress);
             Assert.That(meet, Is.Not.Null);
@@ -128,7 +128,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
 
-            // 毎回電気街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
+            // 毎回デンキ街に行き、ゲーセンが選べるならゲーセンへ。選択肢は好感度がいちばん上がるものを選ぶ
             while (true)
             {
                 var choice = session.ChooseArea("denkigai");
