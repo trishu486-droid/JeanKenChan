@@ -11,7 +11,7 @@ namespace JeanKenChan.Core.Progress
         /// <summary>夏休みの日数。</summary>
         public int TotalDays { get; set; } = 60;
 
-        /// <summary>じゃけチャン決勝の日。</summary>
+        /// <summary>RSPトーナメント決勝の日。</summary>
         public int FinalsDay { get; set; } = 60;
 
         /// <summary>裏ボス（宇宙人襲来）の発生日。</summary>

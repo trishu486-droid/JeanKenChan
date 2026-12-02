@@ -221,7 +221,7 @@ def build_html():
     )
 
 
-TEMPLATE = """<title>じゃけチャン 絵プロンプト</title>
+TEMPLATE = """<title>ジャンブレ！ 絵プロンプト</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,7 +323,7 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
 
 <div class="wrap">
   <header>
-    <h1>じゃけチャン 絵プロンプト</h1>
+    <h1>ジャンブレ！ 絵プロンプト</h1>
     <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所、画面 {scrcount} 枚。「コピー」を押して、そのまま貼り付けて使う。</p>
   </header>
 

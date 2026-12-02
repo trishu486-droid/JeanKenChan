@@ -20,7 +20,7 @@ namespace JeanKenChan.Prototype
             var random = new XorShiftRandom(seed);
             var session = new GameSession(database);
 
-            Console.WriteLine("=== じゃけチャン（試作版）===");
+            Console.WriteLine("=== ジャンブレ！（試作版）===");
             Console.WriteLine("夏休みは " + session.Calendar.Rules.TotalDays + "日、昼夜で合計 " +
                               session.Calendar.Rules.TotalActions + " 行動。");
             Console.WriteLine("q でいつでもやめられます。");

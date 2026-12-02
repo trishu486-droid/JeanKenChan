@@ -306,7 +306,7 @@ namespace JeanKenChan.Tests
 
             var stalker = session.Visit("live_house");
             Assert.That(stalker.Event.Id, Is.EqualTo("ev_run_stalker"));
-            Assert.That(stalker.BattleEnemyId, Is.EqualTo("en_otaku"), "厄介オタとじゃんけん");
+            Assert.That(stalker.BattleEnemyId, Is.EqualTo("en_otaku"), "厄介オタとジャンブレ");
             session.FinishBattle(stalker, true);
             Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(20));
 
@@ -467,7 +467,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 駅前じゃんけんカップは毎週日曜の昼に開かれる()
+        public void 駅前ジャンブレカップは毎週日曜の昼に開かれる()
         {
             var database = Load();
             var selector = new EventSelector(database.EventList);

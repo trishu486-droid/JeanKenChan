@@ -44,10 +44,10 @@ namespace JeanKenChan.Core.Progress
         /// <summary>曜日の1文字（月〜日）。</summary>
         public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);
 
-        /// <summary>日曜か（駅前じゃんけんカップの日）。</summary>
+        /// <summary>日曜か（駅前ジャンブレカップの日）。</summary>
         public bool IsSunday => Weekday == 6;
 
-        /// <summary>じゃけチャン決勝の日か。</summary>
+        /// <summary>RSPトーナメント決勝の日か。</summary>
         public bool IsFinalsDay => Day == _rules.FinalsDay;
 
         /// <summary>裏ボス（宇宙人）が発生しうる日か。</summary>

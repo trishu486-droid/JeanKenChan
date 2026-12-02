@@ -71,7 +71,7 @@ namespace JeanKenChan.Prototype
             switch (style)
             {
                 case "janken":
-                    return "じゃんけん一筋";
+                    return "ジャンブレ一筋";
                 case "event":
                     return "イベント一筋";
                 case "training":

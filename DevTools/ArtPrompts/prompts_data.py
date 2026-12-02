@@ -112,7 +112,7 @@ CHARACTERS = [
         note="目の下のうっすらしたクマは連勤の伏線。手をポケットに入れているのは、性格を出すためと、AI が苦手な手を隠すため。",
     ),
     dict(
-        id="inoue", name="井上", full="井上 一花", age=20, role="攻略対象・同じ大学のゼミ仲間（元じゃんけん Jr. チャンピオン）",
+        id="inoue", name="井上", full="井上 一花", age=20, role="攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）",
         color=("紺", "#24345E"), point="大きめの黒縁の伊達メガネ（変装）。山場の解決で外す",
         pos="her",
         pose="facing the viewer with a cool, detached posture, one hand holding the strap of a shoulder bag.",
@@ -129,7 +129,7 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・じゃんけん好きの嘘つき",
+        id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・ジャンブレ好きの嘘つき",
         color=("向日葵の黄色", "#F2B705"), point="左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）",
         pos="her",
         pose=("facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if "
@@ -161,7 +161,7 @@ CHARACTERS = [
     ),
     dict(
         id="aki", name="あき", full="秋山 誠", age=20, role="攻略対象外・主人公の幼なじみで相棒（解説役）",
-        color=("カーキ", "#7A7A3A"), point="付箋だらけのボロボロのノート（じゃんけんのデータ帳）",
+        color=("カーキ", "#7A7A3A"), point="付箋だらけのボロボロのノート（ジャンブレのデータ帳）",
         pos="his",
         pose=("facing the viewer in a relaxed pose, raising one hand in a casual greeting, with a notebook tucked under "
               "his other arm."),

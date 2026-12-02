@@ -1,6 +1,6 @@
-# JeanKenChan（じゃけチャン）
+# JeanKenChan（ジャンブレ！）
 
-じゃんけん × 恋愛アドベンチャー。仕様は [docs/game-design.md](docs/game-design.md)。
+ジャンブレ（じゃんけんバトル）× 恋愛アドベンチャー。タイトルは「ジャンブレ！」。仕様は [docs/game-design.md](docs/game-design.md)。
 
 今の状態: **Unity プロジェクト本体はまだ無く、Unity に依存しないゲームロジックとデータだけがある段階。**
 ロジックは `Assets/` 以下の最終的な置き場所に、そのまま入れてある（Unity プロジェクトを作ればそのまま読み込まれる）。

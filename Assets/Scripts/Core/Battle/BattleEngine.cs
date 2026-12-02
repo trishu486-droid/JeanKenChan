@@ -4,7 +4,7 @@ using JeanKenChan.Core.Janken;
 namespace JeanKenChan.Core.Battle
 {
     /// <summary>
-    /// じゃんけんバトルの進行。Unity に依存しないので EditMode テストでそのまま検証できる。
+    /// ジャンブレ（じゃんけんバトル）の進行。Unity に依存しないので EditMode テストでそのまま検証できる。
     ///
     /// 1ターンの流れ:
     ///   1. 双方が「手 × ウェポン種類」を選ぶ

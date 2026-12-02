@@ -94,7 +94,7 @@
   },
   {
     "id": "en_champion",
-    "name": "じゃけチャン王者",
+    "name": "RSPチャンピオン",
     "maxHp": 380,
     "hands": {
       "gu": {
@@ -362,7 +362,7 @@
   },
   {
     "id": "en_street_hustler",
-    "name": "賭けじゃんけんの猛者",
+    "name": "賭けジャンブレの猛者",
     "maxHp": 270,
     "hands": {
       "gu": {
