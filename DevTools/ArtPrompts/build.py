@@ -92,6 +92,20 @@ def build_markdown():
         w("```\n" + full + "\n```\n")
         if note:
             w(note + "\n")
+    w("### 画面イメージ\n")
+    w("仮のタイトル：" + P.TITLE + "。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。\n")
+    for item in P.SCREEN_TIPS:
+        w("- " + item)
+    w("")
+    for group, items in P.SCREEN_GROUPS:
+        w("#### " + group + "\n")
+        for sc in items:
+            w("##### " + sc["title"] + "\n")
+            if sc["attach"]:
+                w("貼るもの：" + sc["attach"] + "\n")
+            w("```\n" + P.screen_prompt(sc) + "\n```\n")
+            if sc["note"]:
+                w(sc["note"] + "\n")
     w("### 仕上げ\n")
     for label, text, note in P.FINISHING:
         w("#### " + label + "\n")
@@ -132,7 +146,7 @@ def build_html():
     for c in P.CHARACTERS:
         nav.append('<a class="chip" href="#' + c["id"] + '"><i style="background:' + c["color"][1] + '"></i>'
                    + esc(c["name"]) + '</a>')
-    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#finish">仕上げ</a>',
+    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#screens">画面</a>', '<a class="chip" href="#finish">仕上げ</a>',
             '<a class="chip" href="#check">見るポイント</a>']
 
     cards = []
@@ -171,6 +185,21 @@ def build_html():
                    + esc(label) + '</h3></div>' + done_box("bg-" + k) + '</header>'
                    + prompt_block("b-" + k, full) + ('<p class="note">' + esc(note) + '</p>' if note else '') + '</section>')
 
+    scr = []
+    nscreens = 0
+    for group, items in P.SCREEN_GROUPS:
+        scr.append('<h3 class="sub">' + esc(group) + '</h3>')
+        for sc in items:
+            nscreens += 1
+            k = "ui-" + sc["key"]
+            attach = ('<p class="how">貼るもの：' + esc(sc["attach"]) + '</p>') if sc["attach"] else \
+                '<p class="how">何も貼らずに送る</p>'
+            scr.append('<section class="card" id="' + k + '"><header class="card-head"><div class="who"><h3>'
+                       + esc(sc["title"]) + '</h3></div>' + done_box(k) + '</header>' + attach
+                       + prompt_block("u-" + sc["key"], P.screen_prompt(sc))
+                       + ('<p class="note">' + esc(sc["note"]) + '</p>' if sc["note"] else '') + '</section>')
+    scrtips = "".join('<li>' + esc(t) + '</li>' for t in P.SCREEN_TIPS)
+
     fin = []
     for i, (label, text, note) in enumerate(P.FINISHING):
         fin.append('<section class="card"><header class="card-head"><div class="who"><h3>' + esc(label)
@@ -186,6 +215,8 @@ def build_html():
         styleref=prompt_block("s-ref", P.STYLE_REF, "見本に合わせる一文（りぼん以外の先頭に入っている）"),
         exp=prompt_block("s-exp", P.expression("her", "a small, shy smile"), "表情差分の型"),
         cards="".join(cards), bgs="".join(bgs), fin="".join(fin), checks=checks, tips=tips,
+        screens="".join(scr), scrtips=scrtips, title=esc(P.TITLE), scrcount=nscreens,
+        uistyle=prompt_block("s-ui", P.UI_STYLE, "画面の共通指定（各プロンプトに入っている）"),
         count=len(P.CHARACTERS), bgcount=len(P.BACKGROUNDS),
     )
 
@@ -224,6 +255,7 @@ body::before {{ content: ""; position: fixed; inset: 0 0 auto; height: env(safe-
 h1, h2, h3, h4 {{ font-family: var(--font-display); text-wrap: balance; margin: 0; }}
 h1 {{ font-size: 1.7rem; line-height: 1.3; }}
 h2 {{ font-size: 1.25rem; }}
+h3.sub {{ margin: 10px 0 0; font-size: 1.05rem; color: var(--muted); }}
 h3 {{ font-size: 1.1rem; }}
 .lede {{ color: var(--muted); margin: 6px 0 0; }}
 nav.jump {{
@@ -292,7 +324,7 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
 <div class="wrap">
   <header>
     <h1>じゃけチャン 絵プロンプト</h1>
-    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所。「コピー」を押して、そのまま貼り付けて使う。</p>
+    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所、画面 {scrcount} 枚。「コピー」を押して、そのまま貼り付けて使う。</p>
   </header>
 
   <nav class="jump" aria-label="ページ内の移動"><div class="chips">{nav}</div></nav>
@@ -319,6 +351,14 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
     <h2>背景</h2>
     <p>人物なし、看板は読める文字・ロゴなし、16:9。昼を作ったら、同じ会話で夜版にする。</p>
     {bgs}
+  </section>
+
+  <section class="group" id="screens">
+    <h2>画面イメージ</h2>
+    <p>ゲーム画面のコンセプト画 {scrcount} 枚分。タイトルは仮で「{title}」にしている。</p>
+    <ul class="plain">{scrtips}</ul>
+    {uistyle}
+    {screens}
   </section>
 
   <section class="group" id="finish">

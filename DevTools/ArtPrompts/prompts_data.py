@@ -282,3 +282,274 @@ TIPS = [
     "製品に使う前に、生成ツールの商用利用の条件を確認する",
     "主人公のプロンプトは、見た目が決まってから足す",
 ]
+
+
+# =====================================================================
+# 画面イメージ（UI のコンセプト画）
+# =====================================================================
+
+# 仮のタイトル。決まったらここだけ直す
+TITLE = "ジャンブレ！"
+
+UI_STYLE = (
+    "Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, "
+    "set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; "
+    "anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft "
+    "shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink "
+    "neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a "
+    "tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the "
+    "selection cursor. Keep on-screen text short. 16:9."
+)
+
+UI_STYLE_REF = (
+    "Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon "
+    "style. Draw the new screen described below."
+)
+
+CG_STYLE = (
+    "Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters "
+    "with clean lineart and flat cel shading. Cinematic composition. 16:9."
+)
+
+FRIEND = "the hero's best friend, a young man with short messy brown hair in an open khaki shirt"
+
+
+def screen(key, title, body, note=None, attach=None, kind="ui", ref=True):
+    return dict(key=key, title=title, body=body, note=note, attach=attach, kind=kind, ref=ref)
+
+
+def screen_prompt(s):
+    if s["kind"] == "cg":
+        return CG_STYLE + "\n\n" + s["body"]
+    if s["kind"] == "art":
+        return s["body"]
+    parts = []
+    if s["ref"]:
+        parts.append(UI_STYLE_REF)
+    parts.append(UI_STYLE)
+    parts.append(s["body"])
+    return "\n\n".join(parts)
+
+
+SCREEN_GROUPS = [
+    ("タイトルとロゴ", [
+        screen("logo", "タイトルロゴ（3案）",
+               "Game logo design only, on a plain white background. The title \"" + TITLE + "\" in bold, energetic "
+               "Japanese lettering, with a stylized hand forming rock, scissors and paper worked into the letters. "
+               "The feel of a retro Japanese hobby anime, but clean and modern. Show three different variations side "
+               "by side.", kind="art",
+               note="タイトルが決まるまでは仮の名前で作る。"),
+        screen("title", "タイトル画面",
+               "Title screen. A wide summer sky at sunset over a small Japanese town with telephone poles and "
+               "power lines. In the center, a bold, playful logo reading \"" + TITLE + "\". Below it, a small "
+               "vertical menu: \"はじめから\", \"つづきから\", \"設定\". In a lower corner, a tear-off calendar page "
+               "reading \"8/1\". Bright, nostalgic and exciting.", ref=False,
+               note="キャラを入れない版。全員の絵が揃ったら、下の「キャラ入り」を使う。"),
+        screen("title_cast", "タイトル画面（キャラ入り）",
+               "Title screen. Place the characters from the attached images in a lively group composition in front "
+               "of a summer evening sky over a small Japanese town, each keeping exactly the look in their image. "
+               "The logo \"" + TITLE + "\" sits above them. A small menu: \"はじめから\", \"つづきから\", \"設定\".",
+               attach="ヒロイン全員の立ち絵（UIの見本はなし）", ref=False),
+    ]),
+    ("日常（ぶらつき）", [
+        screen("daily_day", "日常・昼（日曜・大会の日）",
+               "Daily-life menu screen on a bright summer afternoon. Background: a quiet residential street under a "
+               "blue sky with tall summer clouds. Top left: a tear-off day calendar page showing \"8/14\" with \"日\" "
+               "and \"昼\", and a small line \"あと46日\" under it. Right side: five blue Japanese road direction signs "
+               "as menu buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", and a grayed-out \"繁華街 夜だけ\". "
+               "\"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making the scissors sign "
+               "points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying \"日曜だ。広場で大会やってるぞ\". "
+               "Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small round affection meters in cyan "
+               "and pink.",
+               attach="日常・夜で気に入った1枚"),
+        screen("daily_night", "日常・夜",
+               "Daily-life menu screen on a summer night. Background: a quiet residential street with glowing windows "
+               "and a pink neon glow from a nightlife district in the distance. Top left: a tear-off day calendar page "
+               "\"8/14\" with \"日\" and \"夜\", and \"あと46日\". Right side: blue Japanese road direction signs as menu "
+               "buttons: \"トレーニング\", \"駅前広場\", \"商店街\", \"郊外\", \"繁華街\". \"繁華街\" glows pink and is selected; "
+               "a cartoon hand making the scissors sign points at it. Bottom left: a speech bubble from " + FRIEND +
+               ", saying \"繁華街が開いてるぞ\". Bottom: \"HP 170\", \"コスト 13\", and round affection meters in cyan "
+               "and pink.",
+               attach="前回 Gemini が作った夜の画面（直す前のものでもよい）"),
+        screen("daily_end", "日常・夏の終わり（残り3日）",
+               "Daily-life menu screen at dusk near the end of summer. Background: the same residential street in deep "
+               "orange and purple sunset light, long shadows, a slightly lonely mood. The tear-off calendar page shows "
+               "\"9/26\" with \"月\" and \"夕\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: "
+               "a speech bubble from " + FRIEND + ", saying \"もうすぐ決勝だな\".",
+               attach="日常画面で気に入った1枚",
+               note="夏が終わっていく寂しさを、色だけで出せるかを見る。"),
+        screen("spot_select", "行き先を選ぶ（商店街の中）",
+               "Second-level menu after choosing the shopping street. Background: a Japanese shopping arcade "
+               "(shotengai) on a summer afternoon, slightly blurred. A header panel \"商店街 — 今日はどこに行こう？\". "
+               "Four smaller road-sign style buttons with small icons: \"ゲーセン\", \"公園\", \"ファミレス\", \"駄菓子屋\". "
+               "A back button \"もどる\".",
+               attach="日常画面で気に入った1枚"),
+        screen("training", "トレーニングの結果",
+               "Training result pop-up over a background of an old boxing gym. A burst effect behind big text "
+               "\"グー Lv4！\". A list: \"攻撃 +2\", \"クリティカル +1\", \"最大HP +10\". Below, a card sliding in: "
+               "\"新しい技：ストレート\". A button \"つぎへ\".",
+               attach="日常画面で気に入った1枚"),
+        screen("day_turn", "日付が進む瞬間",
+               "Transition screen: a big tear-off calendar page \"8/14\" being torn off and flying away, revealing "
+               "\"8/15\" underneath, with a summer sky behind and a sense of motion. No other UI.",
+               attach="日常画面で気に入った1枚"),
+    ]),
+    ("会話", [
+        screen("talk", "会話（通常）",
+               "Visual novel dialogue screen at night inside a game center. Background: neon-lit rhythm game machines, "
+               "slightly blurred. The character from the second attached image stands center-right, shown from the "
+               "waist up. Bottom: a wide text window with a cyan name plate \"りぼん\" and the line "
+               "\"……速く叩いてるんじゃない。次に来るのが分かってるだけ。\". Small buttons on the window: \"ログ\", "
+               "\"オート\", \"スキップ\", \"セーブ\".",
+               attach="UIの見本 ＋ りぼんの立ち絵"),
+        screen("talk_choice", "会話（選択肢）",
+               "Visual novel dialogue screen inside a small concept café at night, pastel pink and black interior. The "
+               "character from the second attached image smiles at the viewer. The text window is dimmed, and two large "
+               "choice buttons float in the center: \"……また来たら、勝てるかな\" and \"顔で分かるわけないだろ\". A cartoon "
+               "hand making the scissors sign points at the first choice.",
+               attach="UIの見本 ＋ めあの立ち絵"),
+        screen("talk_heavy", "会話（重い場面）",
+               "Visual novel dialogue screen on a riverbank at sunset, warm orange light and long shadows. The young man "
+               "from the second attached image, wearing a hood, stands looking at the river. The UI is quieter and "
+               "dimmer than usual. Text window with a pastel blue name plate \"るい\" and the line "
+               "\"……その名前、もう呼ばないで。\"",
+               attach="UIの見本 ＋ るいの立ち絵",
+               note="重い場面では、UI も控えめにするとどう見えるかを確かめる。"),
+        screen("backlog", "バックログ（読み返し）",
+               "Backlog screen: a large translucent panel listing previous lines of dialogue, each with the speaker's "
+               "name in their image color (\"りぼん\" cyan, \"あき\" khaki, the hero in white), a scroll bar, and a "
+               "close button \"とじる\".",
+               attach="日常画面で気に入った1枚"),
+    ]),
+    ("バトル（ジャンブレ）", [
+        screen("battle", "バトル（手を選ぶ）",
+               "Battle screen of a rock-paper-scissors fighting game, at night on a shopping street. Left: the hero as a "
+               "chibi character (about 2.5 heads tall) seen from behind at an angle. Right: a chibi delinquent opponent "
+               "with a pompadour, in a fighting stance. Top: two big fighting-game style HP bars, \"HP 100/100\" and "
+               "\"HP 60/60\", with special gauges under them. Center: \"ターン 3\". Bottom: three large buttons \"グー\", "
+               "\"チョキ\", \"パー\" with hand icons; under each, three small technique buttons \"メイン\", \"サブ\", "
+               "\"スペシャル\"; unavailable ones are grayed out with a note \"あと2ターン\". A small memo in a corner from "
+               + FRIEND + ": \"あいつ、最初はグーが多いぞ\".",
+               attach="日常画面で気に入った1枚",
+               note="主人公は後ろ姿にしている（見た目が決まっていないため）。"),
+        screen("battle_hit", "勝った瞬間",
+               "The moment of the throw in a rock-paper-scissors battle: both chibi characters thrust their hands, the "
+               "hero throws paper and the opponent throws rock. A huge comic-style impact effect, big text \"勝ち！\", "
+               "and a damage number \"15\" popping up while the opponent's HP bar drops.",
+               attach="バトル画面で気に入った1枚"),
+        screen("battle_draw", "あいこ",
+               "Both chibi characters throw scissors at the same time. Sparks bounce off between their hands, big text "
+               "\"あいこ！\", and nothing else happens. A tense, comedic beat.",
+               attach="バトル画面で気に入った1枚"),
+        screen("battle_special", "スペシャルのカットイン",
+               "Special move cut-in: a dramatic diagonal panel slashing across the screen shows the character from the "
+               "second attached image with a fierce look, big stylized text \"フルコンボ！\", and rhythm-game notes "
+               "flying, while the battle scene continues dimmed behind it.",
+               attach="バトル画面で気に入った1枚 ＋ りぼんの立ち絵"),
+        screen("battle_win", "勝利の結果",
+               "Battle result screen after a win. Big text \"勝利！\". A rewards list: \"経験値 +3（全部の手）\", "
+               "\"パー 攻撃 +1\", \"ヘイスト +1\", with a badge \"いちばん勝った手：パー\". A button \"つぎへ\".",
+               attach="バトル画面で気に入った1枚"),
+        screen("review", "負けたあと（あきの反省会）",
+               "After a loss: " + FRIEND + " sits across a small table and points at a battered notebook full of sticky "
+               "notes. An overlay panel titled \"あきの反省会\" lists: \"グーに偏りすぎ（14回中9回）\", "
+               "\"満タンのゲージを見逃してスペシャルを2発くらった\", \"王者の一撃は40。今のHPだと4発で終わる\". "
+               "A button \"もう一度挑む\".",
+               attach="UIの見本 ＋ あきの立ち絵"),
+        screen("cup", "駅前ジャンブレカップのトーナメント表",
+               "Tournament bracket for a small Sunday street competition at a station plaza: an 8-player "
+               "single-elimination bracket drawn on a hand-painted banner board, title \"駅前ジャンブレカップ\". The hero's "
+               "path is highlighted in orange: \"1回戦 勝ち\", then \"準決勝\" glowing as the next match.",
+               attach="日常画面で気に入った1枚"),
+        screen("finals", "RSPトーナメント決勝の入場",
+               "The grand final entrance of a big rock-paper-scissors tournament: a large stage with spotlights and a "
+               "packed crowd, sports-broadcast style on-screen graphics: a lower-third banner \"RSPトーナメント 決勝\", the "
+               "hero's side vs \"RSPチャンピオン\", and a small live-stream comment box in a corner from a tiny video "
+               "channel \"しゃるずキッチン\".",
+               attach="バトル画面で気に入った1枚",
+               note="決勝は、テレビのスポーツ中継のような見せ方にしている。"),
+    ]),
+    ("確認・準備の画面", [
+        screen("deck", "デッキ編成",
+               "Deck editing screen: three columns \"グー\", \"チョキ\", \"パー\", each with three slots \"メイン\", "
+               "\"サブ\", \"スペシャル\" holding technique cards that show a name and a cost (\"ジャブ 2\", \"ストレート 5\"). "
+               "A cost gauge at the top \"12 / 13\". A list of owned cards on the right. A button \"おまかせ編成\".",
+               attach="日常画面で気に入った1枚"),
+        screen("status", "ステータス",
+               "Status screen: the hero's stats for each hand in three color-coded columns, for example \"グー Lv4 攻撃 14 "
+               "会心 3 速さ 2\", with bar charts; \"HP 170\" and \"コスト上限 13\" at the top. Tabs: \"ステータス\", "
+               "\"デッキ\", \"図鑑\", \"カレンダー\".",
+               attach="日常画面で気に入った1枚"),
+        screen("diary", "カレンダー（夏休みの絵日記）",
+               "Summer diary screen: a notebook spread on a desk. The left page is an August calendar starting on Monday, "
+               "with Sundays marked by small \"大会\" stickers and a few days decorated with doodles. The right page has "
+               "handwritten entries such as \"8/7 大会、2回戦で負けた。くやしい。\" and \"8/11 ゲーセンの店員が、夜はすごかった。\"",
+               attach="日常画面で気に入った1枚",
+               note="前に作った「絵日記」案を、振り返り用の画面として使う。"),
+        screen("contacts", "知り合い・好感度",
+               "Acquaintances and affection screen: rows for \"りぼん\" (cyan), \"めあ\" (pink) and \"るん\" (pastel blue), "
+               "each with a small portrait icon, a heart-shaped meter in her color, and a short note like \"最近よく会う\". "
+               "People not yet met are shown as \"？？？\".",
+               attach="日常画面で気に入った1枚"),
+        screen("phone", "電話をかける",
+               "Phone call screen over a dark bedroom at night: a large calling card for \"るん\" with a pastel blue icon, "
+               "\"呼び出し中…\", and a gently pulsing ring. Small text: \"留守番電話に切り替わります\". A lonely, waiting "
+               "mood.",
+               attach="日常画面で気に入った1枚"),
+        screen("zukan", "技の図鑑",
+               "Technique collection screen: a grid of collectible technique cards with hand icons and rarity frames; "
+               "undiscovered ones are silhouettes. A detail panel on the right for \"センターピース（チョキ・スペシャル）\".",
+               attach="日常画面で気に入った1枚"),
+        screen("save", "セーブ・ロード",
+               "Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail "
+               "of the place, and text like \"8/14 夜 商店街\" and \"プレイ時間 3:24\".",
+               attach="日常画面で気に入った1枚"),
+        screen("settings", "設定",
+               "Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and "
+               "clean summer-styled panels.",
+               attach="日常画面で気に入った1枚"),
+    ]),
+    ("節目の画面", [
+        screen("weapon_get", "新しい技を手に入れた",
+               "New technique acquired: a glowing card rises into the center with a paper hand icon, the name "
+               "\"フルコンボ\", the type \"スペシャル\", the cost \"9\", and one short line of flavor text.",
+               attach="日常画面で気に入った1枚"),
+        screen("couple", "恋人になった瞬間",
+               "The moment two characters become a couple: the character from the attached image, blushing, under soft "
+               "summer evening light, with an elegant banner \"恋人になった\" and a gentle glow.",
+               kind="cg", attach="その子の立ち絵"),
+        screen("ending", "エンディング",
+               "Ending illustration: a late-summer evening, the hero and the character from the attached image walking "
+               "side by side seen from behind on a riverside path at sunset. Small text at the bottom: \"9/29 — 夏の終わり\".",
+               kind="cg", attach="その子の立ち絵"),
+        screen("game_over", "ゲームオーバー（決勝で負け）",
+               "Game over after losing the grand final: a dim stage with scattered confetti and the crowd leaving. Text "
+               "\"敗北……\". Buttons: \"もう一度挑む（決勝の直前から）\" and \"タイトルへ\". A small speech bubble from "
+               + FRIEND + ": \"まだ終わってねえよ\".",
+               attach="バトル画面で気に入った1枚"),
+    ]),
+    ("ストア用（あとで）", [
+        screen("store_wide", "横長のバナー",
+               "Wide store banner, about twice as wide as it is tall: bright summer key art with the characters from the "
+               "attached images gathered around the logo \"" + TITLE + "\", a summer sky and a small Japanese town behind "
+               "them. Energetic and readable even at a small size.",
+               kind="art", attach="ヒロイン全員の立ち絵 ＋ ロゴ",
+               note="正式なサイズは、出すときに Steam の最新の指定に合わせる。"),
+        screen("store_tall", "縦長のポスター",
+               "Vertical poster, 2:3: the characters from the attached images stacked in a dynamic composition with the "
+               "logo \"" + TITLE + "\" at the top, a summer sunset sky behind them.",
+               kind="art", attach="ヒロイン全員の立ち絵 ＋ ロゴ"),
+        screen("store_bg", "文字なしの横長背景",
+               "Wide panoramic background with no text and no characters: a small Japanese town on a summer evening, "
+               "telephone poles and power lines, a station plaza with a small stage, and a pink neon glow from a "
+               "nightlife district in the distance.",
+               kind="cg"),
+    ]),
+]
+
+SCREEN_TIPS = [
+    "まず「日常・夜」を作り、気に入った1枚を「UIの見本」として保存する。以降は毎回それを貼ってから送る",
+    "キャラが出る画面は、UIの見本とその子の立ち絵の2枚を貼る（2枚目がキャラ）",
+    "文字が崩れるのは気にしない。色・質感・光・配置の雰囲気だけを見る",
+    "一度に変えたいことが多いときは、2〜3個ずつに分けて頼む",
+]
