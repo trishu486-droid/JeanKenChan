@@ -104,3 +104,127 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 
 - 差分は基準を作った会話の中で頼む。崩れてきたら基準の画像を貼り直してから頼む
 - 背景は透明にできないので、立ち絵は単色背景で出して後で切り抜く
+
+---
+
+## 試作用プロンプト（残りの登場キャラ）
+
+年齢は仮（めあ22、るん20、りぼん20、フライ24、しゃる20）。
+
+### 絵柄を揃えるコツ
+
+りぼんの気に入った1枚を「絵柄の見本」として貼り、各プロンプトの先頭にこれを足す。1人ごとに新しい会話で作る。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.
+```
+
+表情差分は、りぼんの ④ と同じ文の最後を入れ替える。
+
+### めあ（ピンク／左手の薬指に絆創膏）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer in a relaxed pose with her hands clasped in front of her.
+
+Character: a 22-year-old woman who works at a concept café. Long black hair with pink tips, tied in low twin tails. Big, bright eyes with soft pink eye makeup, and a sweet smile that looks a little too eager to please. A pastel pink and black café uniform with a frilly white apron and a knee-length skirt, and black platform shoes. A small adhesive bandage wrapped around the ring finger of her left hand.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `surprised, eyes wide open` ／ `sad, on the verge of tears` ／ `a forced, hollow smile with sad eyes`
+
+### るん（パステルの水色／左目の下に泣きぼくろ）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer in a cute idol pose, with one hand making a peace sign near her face.
+
+Character: a 20-year-old underground idol, the center of her group, with a slender, slightly androgynous build. Long pastel light-blue twin tails. Large sparkling eyes and a perfect, practiced idol smile. A small teardrop mole under her left eye. A pastel blue and white idol stage costume with frills and small star motifs, and white knee-high boots.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `surprised, eyes wide open` ／ `a strained smile, as if holding back tears`
+
+### るい（るんの素顔。るんと同じ会話で続けて）
+
+```
+Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and the same teardrop mole under the left eye, so that someone looking closely could tell it is the same person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. Plain solid light gray background, no text. Portrait orientation, 2:3.
+```
+
+確認ポイント: 泣きぼくろと目が残っているか。ぱっと見では気づかず、見比べると分かるくらいが理想。
+
+### フライ（赤／腰に巻いた作業着）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer with a confident, slightly cocky posture and her hands in her pockets.
+
+Character: a 24-year-old woman, the fastest street racer on the local mountain pass, with a tough, tomboyish personality. Short black hair in a wolf cut, sharp eyes, and a bold grin. Faint dark circles under her eyes that she does not bother to hide. A fitted red T-shirt, black cargo pants, and work boots. A gray delivery company work jacket tied around her waist by the sleeves, with no logo or text.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `surprised, caught off guard` ／ `exhausted, eyes half-closed, forcing a smile` ／ `crying with relief, finally letting her guard down`
+
+### しゃる（オレンジ／使った形跡のないエプロン）
+
+```
+Japanese anime-style character illustration. Clean lineart with medium-weight outlines. Flat cel shading with a single shadow tone, no gradients, no painterly texture. Bright, saturated colors. Natural adult proportions, about 6.5 heads tall. Not chibi, not semi-realistic.
+
+Full-body standing illustration of an original visual novel character, facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming herself.
+
+Character: a 20-year-old woman who runs a tiny video channel and is always upbeat. Orange-brown bob haircut with a big hair clip, bright round eyes, and a wide, energetic smile. A casual white T-shirt and denim overalls, with a spotless orange cooking apron on top that looks like it has never been used. Sneakers.
+
+Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+```
+
+表情差分: `surprised, eyes wide open` ／ `flustered and panicking` ／ `a sad smile, looking down`
+
+### 全員を並べて確認
+
+全員の気に入った1枚を貼って:
+
+```
+Line up the characters from all attached images side by side in one image, full body, at the same scale, keeping each one exactly as drawn. Plain light gray background. 16:9.
+```
+
+---
+
+## 背景の試作用プロンプト（各キャラの居場所）
+
+共通の決まり: 人物なし、看板は読める文字・ロゴなし、16:9。昼の絵を作ったら、同じ会話で ② と同じ要領で夜版にする。
+
+### コンカフェ（夜・めあ）
+
+```
+Anime film background art with realistic lighting and rich detail. The inside of a small concept café in a Japanese nightlife district at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+```
+
+### ライブハウス（夜・るん）
+
+```
+Anime film background art with realistic lighting and rich detail. A small underground live music venue in Japan, seen from the audience floor. A low stage with pastel blue and pink stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before the show. No people. No readable text, no logos. 16:9 landscape.
+```
+
+### 河原（昼・るい）
+
+```
+Anime film background art with realistic lighting and rich detail. A wide riverbank in a Japanese town on a hot summer afternoon. A grassy embankment, a calm river, a long concrete bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. 16:9 landscape.
+```
+
+### 峠（夜・フライ）
+
+```
+Anime film background art with realistic lighting and rich detail. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the lights of a small town spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.
+```
+
+### 公園（昼・しゃる）
+
+```
+Anime film background art with realistic lighting and rich detail. A small neighborhood park next to a Japanese shopping street on a bright summer day. A bench under a large tree, a drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No readable text. 16:9 landscape.
+```
