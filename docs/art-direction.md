@@ -92,7 +92,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black hair with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, resting around her neck. Stylish Japanese street fashion built around a hoodie: a slightly oversized, cropped light gray hoodie with a small cyan graphic print on one sleeve, cyan drawstrings and a cyan hood lining, layered over a fitted black top; a black pleated mini skirt with a thin cyan trim and a slim black belt with a small chain; black knee socks with a cyan line at the top; chunky platform sneakers in gray and cyan; a small black crossbody bag. A small blank staff name tag clipped to the hoodie. Nothing on her wrists.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 **かわいく直す（怖い・地味に出たとき、同じ会話で）**
@@ -142,7 +142,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. A small adhesive bandage wrapped all the way around the ring finger of her left hand, right where a wedding ring would be (not on the back of her hand).
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -173,7 +173,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous build. Long, fluffy pastel light-blue twin tails with white star-shaped hair clips and see-through blue ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. A small teardrop mole under her left eye. A stylish pastel blue and white idol stage costume: a frilled top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white lace gloves, and white knee-high boots with blue ribbons. A small microphone-shaped charm on her belt.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 **るい（素顔）— るんと同じ会話で続けて**
@@ -208,7 +208,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather shoulder bag.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 **メガネを外す（山場の解決）**
@@ -244,7 +244,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a cheerful, adorable 20-year-old woman who loves rock-paper-scissors more than anything and is always grinning. Fluffy light brown hair in a messy side ponytail tied with a big yellow scrunchie, with a few sunflower hair clips. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a small fang. Cute summer street fashion: a bright yellow oversized T-shirt with a small rock-paper-scissors hand print, tied at the waist, a denim overall skirt with one strap hanging loose, white socks with yellow lines, and colorful sneakers. A thin white plastic ID wristband, like the ones used in hospitals, on her left wrist. A delicate, fair complexion.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -275,7 +275,7 @@ Full-body standing illustration of an original visual novel character, standing 
 
 Character: a handsome, cool 20-year-old university student, the protagonist of a Japanese dating sim. Quiet and composed; he rarely shows his feelings. Sleek, slightly messy jet-black hair with long, heavy bangs that completely cover his eyes, so his eyes are never visible; a clean, sharp jawline and a calm, neutral mouth with the faintest hint of a smile. Tall and slim. Simple but stylish summer fashion: an open dark navy short-sleeve shirt over a plain white T-shirt, a thin silver chain necklace, black slim-fit pants, and clean white low-top sneakers. A black wristwatch.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 **後ろ姿（バトル・イベントCG用）**
@@ -312,7 +312,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a cheerful, puppy-like 20-year-old man who runs a tiny video channel and is always upbeat. Fluffy orange-brown hair with his bangs pinned back by two colorful hair clips, bright round orange eyes, and a wide, energetic smile. Playful streamer-style street fashion: an oversized white graphic T-shirt, a loose orange overshirt with rolled-up sleeves, baggy denim pants, and colorful high-top sneakers. A spotless orange cooking apron on top that looks like it has never been used, and a small clip-on microphone on the collar.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -335,9 +335,9 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body illustration of an original visual novel character, standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.
 
-Character: an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere between a dog and a bear. Cream-colored fur that has gone a little dull and pilled, floppy ears, big round black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. Not based on any existing mascot or character.
+Character: an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere between a dog and a bear. Clearly old and well-worn: cream-colored fur that has gone dull, matted and pilled, a few visible seams and a small mended patch, slightly faded colors, floppy ears, big round black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little unsettling up close. Not based on any existing mascot or character.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 **子どもに向けるポーズ（同じ会話で）**
@@ -378,9 +378,9 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, standing with a swagger, leaning forward and glaring at the viewer, one fist raised.
 
-Character: a 19-year-old delinquent from the neighborhood, more comical and lovable than scary. A tall, glossy pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, embroidered dark purple school-style jacket worn open over a white undershirt, baggy pants, and sandals.
+Character: a 19-year-old delinquent from the neighborhood, more comical and lovable than scary. A tall, glossy pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, embroidered dark purple school-style jacket with dragon and flower embroidery (pictures only, no kanji or letters) worn open over a white undershirt, baggy pants, and sandals. An original design, not resembling any famous anime or manga character.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -409,7 +409,7 @@ Full-body standing illustration of an original visual novel character, standing 
 
 Character: a handsome 28-year-old reigning rock-paper-scissors champion with an intimidating, quiet presence, like a rival character in a sports anime. Slicked-back dark hair with a few loose strands, sharp narrow golden eyes, a thin scar on his chin. A black track jacket with gold lines, zipped halfway, black pants, and old athletic tape wrapped around his right wrist.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -439,7 +439,7 @@ Full-body illustration of an original visual novel character, floating in the ai
 
 Character: an original, non-humanoid alien shaped like a floating octopus or jellyfish. A big, round, smooth dome head that glows a soft blue-white from inside, with three large black glossy eyes in a row and no mouth. Below the head, many long, wavy, semi-transparent tentacles that fade to violet at the tips. Three of the tentacles end in small, smooth hands: one is clenched as rock, one makes a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its head like a halo. Strange and a little eerie, but also a bit cute and comical, not gross. No human body, no human limbs. Not based on any existing alien character.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
@@ -468,7 +468,7 @@ Full-body standing illustration of an original visual novel character, facing th
 
 Character: a good-natured, good-looking 20-year-old university student, the main character's childhood friend and self-appointed rock-paper-scissors analyst. Short, messy light brown hair with a few strands sticking up, warm amber eyes that droop slightly, and a friendly, easygoing grin. Relaxed but stylish summer outfit: an open khaki short-sleeve camp-collar shirt over a white T-shirt, olive cargo shorts, a canvas tote bag, and sporty sandals. A ballpoint pen tucked behind one ear and a battered notebook stuffed with colorful sticky notes.
 
-Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3.
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:

@@ -20,7 +20,9 @@ BG_STYLE = ("Anime film background art with realistic lighting and rich detail. 
             "2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, "
             "not Showa-era; only places described as old should look old.")
 
-FOOTER = "Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3."
+FOOTER = ("No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos "
+          "(for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. "
+          "Portrait orientation, 2:3.")
 
 GESTURES = {
     "gu": "thrusting {pos} clenched fist forward, as if throwing \"rock\" in rock-paper-scissors",
@@ -229,7 +231,8 @@ CHARACTERS = [
         pos="its",
         pose="standing in a slightly stiff pose, holding a bunch of red balloons in one paw and waving with the other.",
         body=("an original, slightly shabby homemade-looking mascot costume of a round, fluffy creature that is somewhere "
-              "between a dog and a bear. Cream-colored fur that has gone a little dull and pilled, floppy ears, big round "
+              "between a dog and a bear. Clearly old and well-worn: cream-colored fur that has gone dull, matted and pilled, a "
+              "few visible seams and a small mended patch, slightly faded colors, floppy ears, big round "
               "black eyes with a fixed, unreadable stare, and a small red bow tie. It looks cute from far away and a little "
               "unsettling up close. Not based on any existing mascot or character."),
         expressions=[],
@@ -256,8 +259,9 @@ CHARACTERS = [
         pose="standing with a swagger, leaning forward and glaring at the viewer, one fist raised.",
         body=("a 19-year-old delinquent from the neighborhood, more comical and lovable than scary. A tall, glossy "
               "pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, "
-              "embroidered dark purple school-style jacket worn open over a white undershirt, baggy pants, and "
-              "sandals."),
+              "embroidered dark purple school-style jacket with dragon and flower embroidery (pictures only, no "
+              "kanji or letters) worn open over a white undershirt, baggy pants, and sandals. An original design, not "
+              "resembling any famous anime or manga character."),
         expressions=[("負けて悔しい", "frustrated, gritting his teeth, eyes watering a little")],
         extras=[],
         chibi=("the same pompadour, the toothpick, and the open purple jacket", "gu"),
