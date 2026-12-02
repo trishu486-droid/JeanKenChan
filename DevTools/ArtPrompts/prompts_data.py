@@ -1,14 +1,18 @@
 """絵の生成プロンプトの原本。ここを直して build.py を実行すると、仕様書とページの両方に反映される。"""
 
 STYLE = ("Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). "
-         "Cute, attractive, and appealing character design. Large, expressive eyes with detailed, colorful irises and "
-         "bright sparkling highlights, long eyelashes, a small nose and mouth, a soft blush on the cheeks. "
-         "Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly "
-         "texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. "
-         "Not chibi, not semi-realistic.")
+         "Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright "
+         "sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair "
+         "and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads "
+         "tall. Not chibi, not semi-realistic.")
+
+# 性別ごとに足す一文（STYLE のあとに入る）
+HER_STYLE = "Cute and feminine: long eyelashes, a small nose and mouth, a soft blush on the cheeks."
+HIS_STYLE = ("Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural "
+             "eyebrows, no makeup, no blush.")
 
 STYLE_REF = ("Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, "
-             "and way of drawing eyes. Do not copy her face, hair, or outfit; draw the new character described below.")
+             "and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.")
 
 BG_STYLE = "Anime film background art with realistic lighting and rich detail."
 
@@ -33,11 +37,12 @@ def chibi(pos, keep, hand):
             "Same clean lineart and flat cel shading. Plain white background.")
 
 
-def character_prompt(pose, body, base=False):
+def character_prompt(pose, body, base=False, pos="her"):
     parts = []
     if not base:
         parts.append(STYLE_REF)
-    parts.append(STYLE)
+    extra = {"her": HER_STYLE, "his": HIS_STYLE}.get(pos)
+    parts.append(STYLE + (" " + extra if extra else ""))
     parts.append("Full-body standing illustration of an original visual novel character, " + pose)
     parts.append("Character: " + body)
     parts.append(FOOTER)
@@ -189,13 +194,36 @@ CHARACTERS = [
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
     dict(
+        id="hero", name="主人公", full="（名前はプレイヤーが決める）", age=20, role="主人公・振られたばかりの大学生",
+        color=("白とネイビー", "#2E3A59"), point="目が完全に隠れるほど長い前髪（目は絶対に見せない）",
+        pos="his",
+        pose=("facing the viewer, slightly hunched and scratching the back of his head with one hand, with an awkward, "
+              "embarrassed smile."),
+        body=("an ordinary, likable 20-year-old university student, the protagonist of a Japanese dating sim. Messy "
+              "dark brown hair with long, heavy bangs that completely cover his eyes, so his eyes are never visible; "
+              "only his nose, mouth, and a slightly awkward smile can be seen. A slim, average build. A simple but neat "
+              "summer outfit: a white short-sleeve open-collar shirt over a navy T-shirt, beige chino pants, white "
+              "sneakers, and a cheap black wristwatch."),
+        expressions=[("苦笑い", "an awkward, wry smile; his eyes stay hidden by his bangs"),
+                     ("驚き", "surprised, mouth open; his eyes stay hidden by his bangs"),
+                     ("本気（決勝）", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs")],
+        extras=[("後ろ姿（バトル・イベントCG用）",
+                 "Same character, same outfit and art style, seen from behind at a slight angle, standing with his right "
+                 "fist clenched at his side, facing an unseen opponent.")],
+        chibi=("the same messy dark brown hair with bangs covering his eyes and the same white shirt over a navy T-shirt", "gu"),
+        note="ギャルゲーの主人公らしく、目は前髪で隠す。目が見えてしまったら「Make the bangs longer so his eyes are completely hidden.」と送る。ちびキャラがグーなのは「最初は絶対グー」のクセから。",
+    ),
+    dict(
         id="shal", name="しゃる", full="朝倉 灯（ともる）", age=20, role="攻略対象外・主人公の挑戦を撮る配信者",
         color=("オレンジ", "#F07C24"), point="使った形跡のないエプロン（料理をしない）",
         pos="his",
         pose="facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming himself.",
-        body=("a 20-year-old man who runs a tiny video channel and is always upbeat. Messy orange-brown hair with his "
-              "bangs pinned back by a hair clip, bright round eyes, and a wide, energetic smile. A white T-shirt and loose "
-              "denim pants, with a spotless orange cooking apron on top that looks like it has never been used. Sneakers."),
+        body=("a cheerful, puppy-like 20-year-old man who runs a tiny video channel and is always upbeat. Fluffy "
+              "orange-brown hair with his bangs pinned back by two colorful hair clips, bright round orange eyes, and a "
+              "wide, energetic smile. Playful streamer-style street fashion: an oversized white graphic T-shirt, a "
+              "loose orange overshirt with rolled-up sleeves, baggy denim pants, and colorful high-top sneakers. A "
+              "spotless orange cooking apron on top that looks like it has never been used, and a small clip-on "
+              "microphone on the collar."),
         expressions=[("驚き", "surprised, eyes wide open"), ("あたふた", "flustered and panicking"),
                      ("寂しい笑顔（お母さんの話）", "a sad smile, looking down")],
         extras=[],
@@ -233,9 +261,10 @@ CHARACTERS = [
         color=("赤紫", "#8E2C5A"), point="きっちり固めたリーゼント",
         pos="his",
         pose="standing with a swagger, leaning forward and glaring at the viewer, one fist raised.",
-        body=("a 19-year-old delinquent from a small Japanese town, more comical than scary. A tall, glossy pompadour "
-              "hairstyle, thin eyebrows, a toothpick in his mouth. A long, embroidered dark purple school-style jacket "
-              "worn open over a white undershirt, baggy pants, and sandals."),
+        body=("a 19-year-old delinquent from a small Japanese town, more comical and lovable than scary. A tall, glossy "
+              "pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, "
+              "embroidered dark purple school-style jacket worn open over a white undershirt, baggy pants, and "
+              "sandals."),
         expressions=[("負けて悔しい", "frustrated, gritting his teeth, eyes watering a little")],
         extras=[],
         chibi=("the same pompadour, the toothpick, and the open purple jacket", "gu"),
@@ -246,9 +275,10 @@ CHARACTERS = [
         color=("黒と金", "#1E1E1E"), point="黒地に金のラインのジャージ。手首に古いテーピング",
         pos="his",
         pose="standing still with arms crossed, looking down at the viewer with calm, cold confidence.",
-        body=("a 28-year-old reigning rock-paper-scissors champion with an intimidating, quiet presence. Slicked-back "
-              "dark hair with a few loose strands, sharp narrow eyes, a thin scar on his chin. A black track jacket with "
-              "gold lines, zipped halfway, black pants, and old athletic tape wrapped around his right wrist."),
+        body=("a handsome 28-year-old reigning rock-paper-scissors champion with an intimidating, quiet presence, like a "
+              "rival character in a sports anime. Slicked-back dark hair with a few loose strands, sharp narrow golden "
+              "eyes, a thin scar on his chin. A black track jacket with gold lines, zipped halfway, black pants, and "
+              "old athletic tape wrapped around his right wrist."),
         expressions=[("わずかに笑う", "a thin, almost invisible smile"), ("驚き（負けそうになる）", "surprised, eyes slightly widened")],
         extras=[],
         chibi=("the same slicked-back hair and the black-and-gold track jacket", "choki"),
@@ -274,15 +304,17 @@ CHARACTERS = [
         pos="his",
         pose=("facing the viewer in a relaxed pose, raising one hand in a casual greeting, with a notebook tucked under "
               "his other arm."),
-        body=("a 20-year-old university student, the main character's childhood friend and self-appointed "
-              "rock-paper-scissors analyst. Short, messy brown hair, a friendly, easygoing grin, and slightly droopy eyes. "
-              "An open khaki short-sleeve shirt over a white T-shirt, olive cargo shorts, and sandals. A battered notebook "
-              "stuffed with sticky notes."),
+        body=("a good-natured, good-looking 20-year-old university student, the main character's childhood friend and "
+              "self-appointed rock-paper-scissors analyst. Short, messy light brown hair with a few strands sticking up, "
+              "warm amber eyes that droop slightly, and a friendly, easygoing grin. Relaxed but stylish summer outfit: "
+              "an open khaki short-sleeve camp-collar shirt over a white T-shirt, olive cargo shorts, a canvas tote "
+              "bag, and sporty sandals. A ballpoint pen tucked behind one ear and a battered notebook stuffed with "
+              "colorful sticky notes."),
         expressions=[("にやり", "a teasing grin"), ("真面目な顔（解説中）", "serious and focused, as if explaining a strategy"),
                      ("驚き", "surprised, eyes wide open")],
         extras=[],
         chibi=None,
-        note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。",
+        note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
 ]
 
@@ -443,7 +475,8 @@ TITLE = "ジャンブレ！"
 UI_STYLE = (
     "Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, "
     "set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; "
-    "anime-style characters with clean lineart and flat cel shading. UI: modern translucent panels with soft "
+    "attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart "
+    "and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft "
     "shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink "
     "neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a "
     "tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the "
@@ -455,12 +488,18 @@ UI_STYLE_REF = (
     "style. Draw the new screen described below."
 )
 
+HERO = ("the hero (the player character): a young man with messy dark brown hair whose long bangs completely hide "
+        "his eyes, in a white open-collar shirt over a navy T-shirt")
+
 CG_STYLE = (
-    "Anime visual novel event illustration. Anime-film-style background with realistic lighting; characters "
-    "with clean lineart and flat cel shading. Cinematic composition. 16:9."
+    "Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background "
+    "with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and "
+    "cel shading with soft highlights. Whenever the hero appears, draw him as " + HERO + "; never show his eyes. "
+    "Cinematic composition. 16:9."
 )
 
-FRIEND = "the hero's best friend, a young man with short messy brown hair in an open khaki shirt"
+FRIEND = ("the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an "
+          "open khaki shirt")
 
 
 ROOM = "the hero's own small bedroom in a Japanese house: a desk by the window with a notebook, a smartphone and a battered training glove, a bed against the wall, a calendar and a few sticky notes on the wall. No people"
