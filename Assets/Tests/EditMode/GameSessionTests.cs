@@ -423,5 +423,37 @@ namespace JeanKenChan.Tests
                 .Add("events.json", @"[ { ""id"": ""ev"", ""timing"": ""noon"" } ]");
             Assert.That(() => GameDatabaseLoader.Load(unknown), Throws.InstanceOf<DataLoadException>());
         }
+
+        [Test]
+        public void バトルのあとの会話は勝ち負けで変わる()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[
+                  { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"",
+                    ""power"": 10, ""obtain"": { ""type"": ""initial"" } }
+                ]")
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("enemies.json", @"[ { ""id"": ""en_a"", ""name"": ""A"", ""maxHp"": 10, ""deck"": [""wp_gu_jab""] } ]")
+                .Add("events.json", @"[
+                  { ""id"": ""ev_fight"", ""place"": ""gym"", ""battle"": ""en_a"", ""repeatable"": true,
+                    ""winDialogueId"": ""dlg_win"", ""loseDialogueId"": ""dlg_lose"" }
+                ]")
+                .Add("dialogues/dlg_win.json", @"{ ""id"": ""dlg_win"", ""nodes"": [ { ""id"": ""n"", ""text"": ""勝った"" } ] }")
+                .Add("dialogues/dlg_lose.json", @"{ ""id"": ""dlg_lose"", ""nodes"": [ { ""id"": ""n"", ""text"": ""負けた"" } ] }");
+            var session = new GameSession(GameDatabaseLoader.Load(source));
+
+            Assert.That(session.FinishBattle(session.ReadyToAct().Visit("gym"), true).Dialogue.Id, Is.EqualTo("dlg_win"));
+            Assert.That(session.FinishBattle(session.ReadyToAct().Visit("gym"), false).Dialogue.Id, Is.EqualTo("dlg_lose"));
+        }
+
+        [Test]
+        public void バトルの無いイベントにバトルのあとの会話は書けない()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""gym"", ""name"": ""ジム"" } ]")
+                .Add("events.json", @"[ { ""id"": ""ev"", ""place"": ""gym"", ""winDialogueId"": ""dlg_win"" } ]")
+                .Add("dialogues/dlg_win.json", @"{ ""id"": ""dlg_win"", ""nodes"": [ { ""id"": ""n"", ""text"": ""勝った"" } ] }");
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
     }
 }

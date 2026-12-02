@@ -110,6 +110,9 @@ namespace JeanKenChan.Core
 
         /// <summary>この結果で新しく手に入れたウェポン（レベルアップ・賞品の両方）。</summary>
         public IReadOnlyList<WeaponDef> UnlockedWeapons => UnlockedWeaponList;
+
+        /// <summary>バトルのあとに再生する会話（勝ち・負けで別）。無ければ null。</summary>
+        public DialogueDef Dialogue { get; internal set; }
     }
 
     /// <summary>
@@ -324,6 +327,12 @@ namespace JeanKenChan.Core
             }
 
             finish.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+            var afterId = playerWon ? visit.Event.WinDialogueId : visit.Event.LoseDialogueId;
+            if (afterId != null)
+            {
+                finish.Dialogue = Database.Dialogue(afterId);
+            }
+
             return finish;
         }
 

@@ -96,9 +96,17 @@ namespace JeanKenChan.Core.Data
 
             foreach (var def in database.EventList)
             {
-                if (def.DialogueId != null && !database.Dialogues.ContainsKey(def.DialogueId))
+                foreach (var dialogueId in new[] { def.DialogueId, def.WinDialogueId, def.LoseDialogueId })
                 {
-                    errors.Add("イベント " + def.Id + ": 会話 " + def.DialogueId + " がありません。");
+                    if (dialogueId != null && !database.Dialogues.ContainsKey(dialogueId))
+                    {
+                        errors.Add("イベント " + def.Id + ": 会話 " + dialogueId + " がありません。");
+                    }
+                }
+
+                if ((def.WinDialogueId != null || def.LoseDialogueId != null) && !def.HasBattle)
+                {
+                    errors.Add("イベント " + def.Id + ": バトルが無いのに winDialogueId / loseDialogueId があります。");
                 }
 
                 if (def.Place != null && !database.Places.ContainsKey(def.Place))

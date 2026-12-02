@@ -1,0 +1,54 @@
+{
+  "id": "dlg_wafu_epilogue",
+  "nodes": [
+    {
+      "id": "e1",
+      "speaker": null,
+      "text": "夏休み最後の日の夕方。デンキ街の歩行者天国に、見覚えのある着ぐるみが立っていた。"
+    },
+    {
+      "id": "e2",
+      "speaker": null,
+      "text": "少し毛並みが整っている。首の赤い蝶ネクタイは、新しくなっていた。"
+    },
+    {
+      "id": "e3",
+      "speaker": "wafuwafu",
+      "expression": "happy",
+      "text": "ワフワフ〜！ はい、きみにも！ きみにも！"
+    },
+    {
+      "id": "e4",
+      "speaker": null,
+      "text": "子どもたちが歓声を上げて集まっていく。警察の話では、洗脳が解けて、盗んだ部品のことも全部わかったらしい。"
+    },
+    {
+      "id": "e5",
+      "speaker": "player",
+      "text": "……おかえり、ワフワフさん。"
+    },
+    {
+      "id": "e6",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "e7",
+      "speaker": null,
+      "text": "着ぐるみは何も言わずに、赤い風船をひとつ、こっちに突き出した。"
+    },
+    {
+      "id": "e8",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "……大人に配る風船は、ない。……今日だけだ。"
+    },
+    {
+      "id": "e9",
+      "speaker": null,
+      "text": "風船は、思ったより軽かった。",
+      "end": true
+    }
+  ]
+}

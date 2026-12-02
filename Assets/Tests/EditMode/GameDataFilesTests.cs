@@ -270,7 +270,22 @@ namespace JeanKenChan.Tests
             PlayDialogueWithBestChoices(session, result);
             if (result.HasBattle && !result.BattleFinished)
             {
-                session.FinishBattle(result, true);
+                var finish = session.FinishBattle(result, true);
+                if (finish.Dialogue != null)
+                {
+                    var player = session.CreateDialoguePlayer(finish.Dialogue);
+                    while (!player.IsFinished)
+                    {
+                        if (player.IsWaitingForChoice)
+                        {
+                            player.Choose(0);
+                        }
+                        else
+                        {
+                            player.Advance();
+                        }
+                    }
+                }
             }
         }
 
@@ -619,13 +634,12 @@ namespace JeanKenChan.Tests
             Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_inoue"));
             Assert.That(start.SkipsAction, Is.True);
 
-            session.FinishBattle(start.Event, true);
+            var finish = session.FinishBattle(start.Event, true);
             Assert.That(session.Progress.Flags.Contains("couple_inoue"), Is.True);
             Assert.That(session.Progress.OwnedWeaponIds.Contains("wp_gu_yomikiri"), Is.True);
+            Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_confess"), "勝ったあとに告白");
 
-            var end = session.EndDay();
-            Assert.That(end.Event.Event.Id, Is.EqualTo("ev_inoue_confess"));
-            Assert.That(end.HasNextDay, Is.False);
+            Assert.That(session.EndDay().HasNextDay, Is.False);
         }
 
         [Test]
@@ -683,7 +697,34 @@ namespace JeanKenChan.Tests
             session.Progress.SetCalendar(new GameCalendar(null, 59));
             session.BeginDay();
             session.Visit("boxing_gym");
-            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_alien_invasion"));
+            var alien = session.EndDay().Event;
+            Assert.That(alien.Event.Id, Is.EqualTo("ev_alien_invasion"));
+
+            var finish = session.FinishBattle(alien, true);
+            Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_alien_defeated"));
+            Assert.That(session.Progress.Flags.Contains("alien_defeated"), Is.True);
+
+            // 夏休み最後の日の夜、ワフワフさんが釈放されて子どもたちのところに戻ってくる
+            session.BeginDay();
+            var end = session.EndDay();
+            Assert.That(end.Event.Event.Id, Is.EqualTo("ev_wafu_epilogue"));
+            Assert.That(session.Progress.Flags.Contains("wafu_released"), Is.True);
+        }
+
+        [Test]
+        public void 宇宙人に負けるとワフワフさんの後日談は起きない()
+        {
+            var session = new GameSession(Load());
+            session.Progress.Flags.Add("tutorial_done");
+            session.Progress.Flags.Add("alien_trace");
+            session.Progress.SetCalendar(new GameCalendar(null, 59));
+            session.ReadyToAct().Visit("boxing_gym");
+            var alien = session.EndDay().Event;
+            Assert.That(session.FinishBattle(alien, false).Dialogue, Is.Null);
+
+            session.BeginDay();
+            var end = session.EndDay();
+            Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_epilogue", Is.True);
         }
 
         [Test]

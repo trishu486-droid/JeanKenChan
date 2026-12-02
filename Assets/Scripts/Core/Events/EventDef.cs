@@ -91,6 +91,12 @@ namespace JeanKenChan.Core.Events
 
         public string DialogueId { get; set; }
 
+        /// <summary>バトルに勝ったあとに再生する会話。無ければ null。</summary>
+        public string WinDialogueId { get; set; }
+
+        /// <summary>バトルに負けたあとに再生する会話。無ければ null。</summary>
+        public string LoseDialogueId { get; set; }
+
         /// <summary>
         /// このイベントで戦う相手のID。並んでいる順に戦い、負けたらそこで終わる（大会の連戦）。
         /// </summary>

@@ -168,7 +168,13 @@
       "setFlags": [
         "alien_done"
       ]
-    }
+    },
+    "onWin": {
+      "setFlags": [
+        "alien_defeated"
+      ]
+    },
+    "winDialogueId": "dlg_alien_defeated"
   },
   {
     "id": "ev_finals",
@@ -1582,25 +1588,8 @@
       "grantWeapons": [
         "wp_gu_yomikiri"
       ]
-    }
-  },
-  {
-    "id": "ev_inoue_confess",
-    "type": "romance",
-    "heroine": "inoue",
-    "timing": "after",
-    "dayMin": 60,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "couple_inoue"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
     },
-    "priority": 900,
-    "dialogueId": "dlg_inoue_confess",
-    "effects": {}
+    "winDialogueId": "dlg_inoue_confess"
   },
   {
     "id": "ev_wafu_meet",
@@ -1718,6 +1707,27 @@
     "effects": {
       "setFlags": [
         "alien_trace"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_epilogue",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 800,
+    "dialogueId": "dlg_wafu_epilogue",
+    "effects": {
+      "setFlags": [
+        "wafu_released"
       ]
     }
   }

@@ -196,6 +196,10 @@ namespace JeanKenChan.Prototype
 
             var finish = session.FinishBattle(result, won, record.TopHand);
             PrintRewards(finish);
+            if (finish.Dialogue != null)
+            {
+                PlayDialogue(database, session, finish.Dialogue);
+            }
         }
 
         private static void PrintRewards(BattleFinish finish)

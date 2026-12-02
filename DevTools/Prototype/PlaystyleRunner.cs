@@ -168,12 +168,16 @@ namespace JeanKenChan.Prototype
 
         private static void PlayResult(GameDatabase database, GameSession session, VisitResult result, IRandomSource random)
         {
-            PlayDialogue(session, result);
+            PlayDialogue(session, result.Dialogue);
             if (result.HasBattle)
             {
                 var record = new BattleRecord();
                 var won = AutoBattles(database, session.Progress, result.BattleEnemyIds, random, record);
-                session.FinishBattle(result, won, record.TopHand);
+                var finish = session.FinishBattle(result, won, record.TopHand);
+                if (finish.Dialogue != null)
+                {
+                    PlayDialogue(session, finish.Dialogue);
+                }
             }
         }
 
@@ -273,14 +277,14 @@ namespace JeanKenChan.Prototype
         }
 
         /// <summary>会話を最後まで進める。選択肢は好感度がいちばん上がるもの。</summary>
-        private static void PlayDialogue(GameSession session, VisitResult result)
+        private static void PlayDialogue(GameSession session, Core.Dialogue.DialogueDef dialogue)
         {
-            if (!result.HasDialogue)
+            if (dialogue == null)
             {
                 return;
             }
 
-            var player = session.CreateDialoguePlayer(result.Dialogue);
+            var player = session.CreateDialoguePlayer(dialogue);
             while (!player.IsFinished)
             {
                 if (!player.IsWaitingForChoice)

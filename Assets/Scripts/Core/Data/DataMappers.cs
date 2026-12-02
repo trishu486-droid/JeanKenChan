@@ -157,6 +157,8 @@ namespace JeanKenChan.Core.Data
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
+                WinDialogueId = JsonFields.OptionalString(json, "winDialogueId", itemPath),
+                LoseDialogueId = JsonFields.OptionalString(json, "loseDialogueId", itemPath),
                 BattleEnemyIds = BattleSequence(json, itemPath),
                 BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
