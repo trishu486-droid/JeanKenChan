@@ -14,7 +14,9 @@ HIS_STYLE = ("Good-looking in the way male characters in Japanese dating sims ar
 STYLE_REF = ("Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, "
              "and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.")
 
-BG_STYLE = "Anime film background art with realistic lighting and rich detail."
+BG_STYLE = ("Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a "
+            "fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, "
+            "convenience stores, and crowded streets. Never a rural or countryside town.")
 
 FOOTER = "Plain solid light gray background, no scenery, no text. Portrait orientation, 2:3."
 
@@ -264,7 +266,7 @@ CHARACTERS = [
         color=("赤紫", "#8E2C5A"), point="きっちり固めたリーゼント",
         pos="his",
         pose="standing with a swagger, leaning forward and glaring at the viewer, one fist raised.",
-        body=("a 19-year-old delinquent from a small Japanese town, more comical and lovable than scary. A tall, glossy "
+        body=("a 19-year-old delinquent from the neighborhood, more comical and lovable than scary. A tall, glossy "
               "pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, "
               "embroidered dark purple school-style jacket worn open over a white undershirt, baggy pants, and "
               "sandals."),
@@ -326,15 +328,15 @@ CHARACTERS = [
 
 BACKGROUNDS = [
     ("主人公の部屋（昼）", "room",
-     "The small bedroom of a 20-year-old male university student in an ordinary Japanese house on a bright summer "
+     "The small room of a 20-year-old male university student in a one-room apartment on an upper floor in a big Japanese city, on a bright summer "
      "afternoon. A desk by the open window with a laptop, a smartphone, an open notebook, university textbooks, and a "
      "battered training glove; a bed against the wall; a simple black backpack and a pair of headphones; a game "
-     "controller on the floor cushion; a wall calendar and a few sticky notes. Through the window: blue sky, tall "
-     "summer clouds, rooftops and power lines. A curtain moving in the breeze, an electric fan on the floor. It must "
+     "controller on the floor cushion; a wall calendar and a few sticky notes. Through the window: a dense city view of "
+     "apartment buildings, office towers and an elevated train line under a blue sky with tall summer clouds. A curtain moving in the breeze, an electric fan on the floor. It must "
      "look like a young adult's room: no school satchel, no randoseru, no children's items. No people. Posters show "
      "only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.",
      "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: lights off except a desk lamp, "
-     "the town at night through the window with a pink neon glow in the distance.」と送って夜版を作る。"),
+     "the city lights at night through the window with the pink and cyan neon of the electric town in the distance.」と送って夜版を作る。"),
     ("デンキ街（昼）", "denkigai",
      "The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, "
      "narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated "
@@ -348,7 +350,7 @@ BACKGROUNDS = [
      "onto the pavement under a dark blue night sky. Still no people and no readable text.",
      "昼の絵を元に作るので、同じ場所に見えるかがポイント。他の場所も、昼を作ったらこの文を応用して夜版にする。"),
     ("駅前広場（野良試合・日曜は大会）", "street_square",
-     "The plaza in front of a small train station in a Japanese town on a summer afternoon. A paved square with a clock "
+     "The busy plaza in front of a large train station in a big Japanese city on a summer afternoon, surrounded by tall buildings with big screens. A paved square with a clock "
      "pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and "
      "lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. "
      "16:9 landscape.", None),
@@ -366,19 +368,19 @@ BACKGROUNDS = [
      "stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before "
      "the show. No people. No readable text, no logos. 16:9 landscape.", None),
     ("河原（昼・るい）", "riverbank",
-     "A wide riverbank in a Japanese town on a hot summer afternoon. A grassy embankment, a calm river, a long concrete "
+     "A wide riverbank of a big river running through a Japanese city on a hot summer afternoon, the city skyline in the distance. A grassy embankment, a calm river, a long concrete "
      "bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. "
      "16:9 landscape.", None),
     ("峠（夜・フライ）", "touge",
      "A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports "
-     "cars with red tail lights glowing, and the lights of a small town spread out far below. Deep blue night sky with "
+     "cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with "
      "stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.", None),
     ("公園（昼・しゃる）", "park",
      "A small park tucked behind the main street of a Japanese electric town on a bright summer day, tall buildings visible over the trees. A bench under a large tree, a "
      "drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No "
      "readable text. 16:9 landscape.", None),
     ("ファミレス（昼・井上）", "family_restaurant",
-     "The inside of an ordinary family restaurant in a Japanese town on a summer afternoon. Booth seats by a large window, "
+     "The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, "
      "sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. "
      "No people. No readable text, no logos. 16:9 landscape.", None),
     ("駄菓子屋（昼・なーちゃん）", "dagashiya",
@@ -386,11 +388,11 @@ BACKGROUNDS = [
      "cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at "
      "the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.", None),
     ("病院の屋上（夕方・なーちゃんの山場）", "hospital_rooftop",
-     "The rooftop of a hospital in a Japanese town at sunset in late summer. White laundry sheets drying on lines and "
-     "swaying in the wind, a chain-link fence, a bench, and the town spread out below under an orange and purple sky. "
+     "The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and "
+     "swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. "
      "Quiet and bittersweet. No people. No readable text. 16:9 landscape.", None),
     ("ボクシングジム（グー）", "boxing_gym",
-     "A small, old boxing gym in a Japanese town on a summer afternoon. A ring with worn ropes, heavy bags hanging from the "
+     "A small, old boxing gym on the second floor of a building in a busy Japanese city on a summer afternoon. A ring with worn ropes, heavy bags hanging from the "
      "ceiling, sunlight through dusty windows, fans spinning. Gritty but warm. No people. No readable text, no logos. "
      "16:9 landscape.", None),
     ("すもう部屋（パー）", "sumo_dojo",
@@ -402,10 +404,10 @@ BACKGROUNDS = [
      "tables, colorful spools of thread, fabric samples, large scissors on a cutting mat, sunlight through lace curtains. "
      "No people. No readable text. 16:9 landscape.", None),
     ("ジム（コスト）", "gym",
-     "A small modern fitness gym in a Japanese town at night. Treadmills by the window overlooking the street lights, "
+     "A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, "
      "weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.", None),
     ("ラーメン屋（夜・プロローグ）", "ramen",
-     "A small, old ramen shop counter in a Japanese town at night. Steam rising from bowls, a worn wooden counter, "
+     "A small, old ramen shop counter on a back street of a big Japanese city at night. Steam rising from bowls, a worn wooden counter, "
      "paper lanterns, a TV on a high shelf, warm yellow light. Cozy and a little shabby. No people. No readable text, no "
      "logos. 16:9 landscape.", "プロローグで、振られた主人公にあきがラーメンをおごる場所。"),
     ("雑居ビルの屋上（夜・ワフワフさん）", "rooftop",
@@ -421,7 +423,7 @@ BACKGROUNDS = [
      "antenna built from scavenged electronic parts and cables, pointing straight up at the starry sky. A tiny screen at "
      "its base glows. Lonely and mysterious. No people. No readable text other than the glow. 16:9 landscape.", None),
     ("夏祭り（夜・35日目）", "festival",
-     "A small Japanese summer festival at night in a shrine approach. Rows of food stalls with glowing paper lanterns, "
+     "A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, "
      "strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no "
      "logos. 16:9 landscape.", None),
     ("RSPトーナメントの会場（決勝）", "arena",
@@ -499,7 +501,7 @@ TITLE = "ジャンブレ！"
 
 UI_STYLE = (
     "Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, "
-    "set in a small Japanese town during summer vacation. Anime-film-style background with realistic lighting; "
+    "set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; "
     "attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart "
     "and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft "
     "shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink "
@@ -527,7 +529,7 @@ FRIEND = ("the hero's best friend, a friendly young man with messy light brown h
           "open khaki shirt")
 
 
-ROOM = ("the small bedroom of a 20-year-old male university student in a Japanese house: a desk by the window with a "
+ROOM = ("the small room of a 20-year-old male university student in a city apartment: a desk by the window with a "
         "laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a "
         "calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. "
         "No people")
@@ -559,8 +561,8 @@ SCREEN_GROUPS = [
                "by side.", kind="art",
                note="ロゴは何度か作り直して、いちばん読みやすいものを選ぶ。"),
         screen("title", "タイトル画面",
-               "Title screen. A wide summer sky at sunset over Hoshimi, a small Japanese town with telephone poles and "
-               "power lines, and the colorful billboards of an Akihabara-like electric town rising in the distance. In the center, a bold, playful logo reading \"" + TITLE + "\". Below it, a small "
+               "Title screen. A wide summer sky at sunset over Hoshimi, a busy district of a big Japanese city with apartment "
+               "buildings, elevated train tracks, and the colorful billboards of an Akihabara-like electric town. In the center, a bold, playful logo reading \"" + TITLE + "\". Below it, a small "
                "vertical menu: \"はじめから\", \"つづきから\", \"設定\". In a lower corner, a tear-off calendar page "
                "reading \"8/1\". Bright, nostalgic and exciting.", ref=False,
                note="キャラを入れない版。全員の絵が揃ったら、下の「キャラ入り」を使う。"),
@@ -578,7 +580,7 @@ SCREEN_GROUPS = [
                attach="タイトル画面で気に入った1枚 ＋ 主人公の部屋", ref=False),
         screen("title_cast", "タイトル画面（キャラ入り）",
                "Title screen. Place the characters from the attached images in a lively group composition in front "
-               "of a summer evening sky over a small Japanese town, each keeping exactly the look in their image. "
+               "of a summer evening sky over a big Japanese city, each keeping exactly the look in their image. "
                "The logo \"" + TITLE + "\" sits above them. A small menu: \"はじめから\", \"つづきから\", \"設定\".",
                attach="ヒロイン全員の立ち絵（UIの見本はなし）", ref=False),
     ]),
@@ -823,7 +825,7 @@ SCREEN_GROUPS = [
                "base shows the number \"59\".",
                kind="cg"),
         screen("cg_alien", "宇宙人襲来（59日目の夜）",
-               "The night before the grand final. The sky over a small Japanese town glows an impossible blue, and the "
+               "The night before the grand final. The sky over a big Japanese city glows an impossible blue, and the "
                "octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them "
                "ending in rock, scissors and paper hands. The "
                "hero and " + FRIEND + " look up from the street, stunned.",
@@ -866,7 +868,7 @@ SCREEN_GROUPS = [
     ("ストア用（あとで）", [
         screen("store_wide", "横長のバナー",
                "Wide store banner, about twice as wide as it is tall: bright summer key art with the characters from the "
-               "attached images gathered around the logo \"" + TITLE + "\", a summer sky and a small Japanese town behind "
+               "attached images gathered around the logo \"" + TITLE + "\", a summer sky and a big Japanese city behind "
                "them. Energetic and readable even at a small size.",
                kind="art", attach="ヒロイン全員の立ち絵 ＋ ロゴ",
                note="正式なサイズは、出すときに Steam の最新の指定に合わせる。"),
@@ -875,9 +877,9 @@ SCREEN_GROUPS = [
                "logo \"" + TITLE + "\" at the top, a summer sunset sky behind them.",
                kind="art", attach="ヒロイン全員の立ち絵 ＋ ロゴ"),
         screen("store_bg", "文字なしの横長背景",
-               "Wide panoramic background with no text and no characters: a small Japanese town on a summer evening, "
-               "telephone poles and power lines, a station plaza with a small stage, and the neon glow of a busy "
-               "electric town in the distance.",
+               "Wide panoramic background with no text and no characters: a busy district of a big Japanese city on a "
+               "summer evening, elevated train tracks, a station plaza with a small stage, and the neon glow of an "
+               "Akihabara-like electric town.",
                kind="cg"),
     ]),
 ]
