@@ -128,7 +128,7 @@ CHARACTERS = [
     ),
     dict(
         id="mea", name="めあ", full="芦田 愛（旧姓：春日）", age=22, role="攻略対象・コンカフェ嬢",
-        color=("ピンク", "#E85A9B"), point="左手の薬指だけ、いつも絆創膏（指輪の跡を隠している）",
+        color=("ピンク", "#E85A9B"), point="ハートの髪留め（指輪の跡は立ち絵には描かない。店の外で会うイベントで気づく）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
@@ -138,12 +138,11 @@ CHARACTERS = [
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
               "ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart "
-              "hair clip. A small adhesive bandage wrapped all the way around the ring finger of her left hand, right where a wedding ring would be (not on the back of her hand)."),
+              "hair clip. Nothing on her fingers: no rings and no bandages."),
         expressions=[("驚き", "surprised, eyes wide open"), ("泣きそう", "sad, on the verge of tears"),
                      ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
         extras=[],
-        chibi=("the same black twin tails with pink tips and ribbon bows, the same café uniform, and the bandage on her ring finger", "gu"),
-        note="手を胸の前で組ませているのは、薬指の絆創膏が見えるようにするため。",
+        chibi=("the same black twin tails with pink tips and ribbon bows, the same café uniform, and the heart hair clip", "gu"),
     ),
     dict(
         id="run", name="るん", full="月島 瑠偉", age=20, role="攻略対象・地下アイドルのセンター",
@@ -1127,12 +1126,12 @@ HEROINE_POSES = {
         "troubled": "scratching the back of her head, the other hand hanging loosely at her side",
         "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
     },
-    # めあ：甘えんぼのコンカフェ嬢。ハートの仕草と、薬指の絆創膏
+    # めあ：甘えんぼのコンカフェ嬢。ハートの仕草
     "mea": {
         "smile": "making a heart shape with both hands in front of her chest, leaning in",
         "blush": "both hands covering her mouth, twisting her body shyly",
         "angry": "both hands balled into small fists at her sides, leaning forward slightly",
-        "sad": "hugging herself, her right fingers touching the bandage on her left ring finger",
+        "sad": "hugging herself, her right hand gently holding her bare left hand",
         "surprised": "both hands over her mouth, leaning back",
         "serious": "holding an empty serving tray tightly against her chest with both hands",
         "troubled": "pressing the tips of her index fingers together in front of her chest",
@@ -1228,7 +1227,7 @@ KEEP_DETAILS = {
                "with no stains or extra patterns, nothing worn under it at the neck; small blank "
                "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
-            "with white frilly apron and heart pocket; adhesive bandage on her left ring finger"),
+            "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
             "pastel blue idol costume with white lace gloves and white boots"),
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
