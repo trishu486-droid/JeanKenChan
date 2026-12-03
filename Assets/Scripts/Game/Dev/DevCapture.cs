@@ -22,6 +22,8 @@ namespace JeanKenChan.Game.Dev
     ///   数字       … その回数だけ次へ進める（クリックと同じ）
     ///   c&lt;番号&gt;   … 選択肢・メニューを選ぶ（0 始まり）
     ///   w / l      … 戦っている最中なら、勝ち / 負けで決着させる
+    ///   s&lt;手&gt;&lt;技&gt; … バトルで手と技を選ぶ（0 始まり。s02 ＝ グーのスペシャル）
+    ///   go         … バトルで選んでいる技を出す
     /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
     /// 全部撮り終えたら終了する。
     /// </summary>
@@ -88,12 +90,18 @@ namespace JeanKenChan.Game.Dev
             for (var i = 0; i < Steps.Length; i++)
             {
                 var step = Steps[i].Trim();
+                var battle = loop != null ? loop.Battle : null;
                 if (step == "w" || step == "l")
                 {
-                    if (loop != null && loop.Battle != null)
-                    {
-                        loop.Battle.DevFinish(step == "w");
-                    }
+                    battle?.DevFinish(step == "w");
+                }
+                else if (step == "go")
+                {
+                    battle?.Confirm();
+                }
+                else if (step.Length == 3 && step[0] == 's')
+                {
+                    battle?.Select(step[1] - '0', step[2] - '0');
                 }
                 else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {

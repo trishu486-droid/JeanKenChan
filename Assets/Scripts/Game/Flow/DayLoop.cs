@@ -24,7 +24,7 @@ namespace JeanKenChan.Game.Flow
     ///   行動: エリア → 行き先を選ぶ（会話画面のメニュー） → イベントかトレーニング
     ///   夜: EndDay → 行動の後のイベント → 今日のふりかえり → 翌日
     ///
-    /// 画面は会話画面（<see cref="DialogueScreen"/>）と仮のバトル画面（<see cref="BattleDebugScreen"/>）を借りている。
+    /// 画面は会話画面（<see cref="DialogueScreen"/>）とバトル画面（<see cref="BattleScreen"/>）を使う。
     /// 本番のぶらつき画面（主人公の部屋・案内標識・日めくり）ができたら、ここの流れをそちらに移す。
     /// </summary>
     public sealed class DayLoop : MonoBehaviour
@@ -35,7 +35,7 @@ namespace JeanKenChan.Game.Flow
         private DialogueScreen _screen;
 
         [SerializeField]
-        private BattleDebugScreen _battle;
+        private BattleScreen _battle;
 
         [Tooltip("0 なら毎回ちがう。同じ数にすると野良試合の相手やバトルの乱数が毎回同じになる")]
         [SerializeField]
@@ -53,7 +53,7 @@ namespace JeanKenChan.Game.Flow
 
         public DialogueScreen Screen => _screen;
 
-        public BattleDebugScreen Battle => _battle;
+        public BattleScreen Battle => _battle;
 
         public GameSession Session => _session;
 
@@ -251,8 +251,7 @@ namespace JeanKenChan.Game.Flow
                     _database.BuildPlayerFighter(_session.Progress),
                     enemy.Id,
                     _random,
-                    _screen.Art != null ? _screen.Art.Character("player", "normal") : null,
-                    EnemyPortrait(enemy.Id),
+                    background,
                     (w, _) =>
                     {
                         roundWon = w;
@@ -284,18 +283,6 @@ namespace JeanKenChan.Game.Flow
             {
                 yield return PlayDialogue(finish.Dialogue, background);
             }
-        }
-
-        private Texture2D EnemyPortrait(string enemyId)
-        {
-            // 相手のIDは「en_ + キャラID」の約束（en_yankee → yankee）。絵が無ければ四角で代用される
-            if (_screen.Art == null)
-            {
-                return null;
-            }
-
-            var characterId = enemyId.StartsWith("en_") ? enemyId.Substring(3) : enemyId;
-            return _screen.Art.Character(characterId, "normal");
         }
 
         // ---- 特殊能力 ----

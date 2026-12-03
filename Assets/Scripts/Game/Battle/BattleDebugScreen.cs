@@ -12,11 +12,9 @@ using Random = UnityEngine.Random;
 namespace JeanKenChan.Game.Battle
 {
     /// <summary>
-    /// 仮のバトル画面。使い方は2通り:
-    ///   - 空の GameObject にこれを付けて再生すれば、それだけで戦える（Start On Play）
-    ///   - 1日の進行（<see cref="Flow.DayLoop"/>）から <see cref="Begin"/> で呼ばれ、勝ち負けを返す
-    /// Prefab も UI の配置も要らないので、見た目を作る前に「遊んで確かめる」ために使う。
-    /// 本番の UI ができたら、この画面は消してよい（ロジックは Core 側にあるので何も失われない）。
+    /// 確認用の簡易バトル画面（OnGUI）。空の GameObject にこれを付けて再生すれば、それだけで戦える。
+    /// 相手（Enemy Id）や鍛えた量（Train Actions）を変えて、バランスをすぐ試すために使う。
+    /// ゲームの中のバトルは <see cref="BattleScreen"/>（UI Toolkit）。こちらは要らなくなったら消してよい。
     /// </summary>
     public sealed class BattleDebugScreen : MonoBehaviour
     {

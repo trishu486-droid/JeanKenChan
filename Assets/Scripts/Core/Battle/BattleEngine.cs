@@ -382,7 +382,8 @@ namespace JeanKenChan.Core.Battle
             }
         }
 
-        private int GaugeCostOf(WeaponDef weapon)
+        /// <summary>そのスペシャルに要るゲージ（指定が無ければ満タン分）。</summary>
+        public int GaugeCostOf(WeaponDef weapon)
         {
             return weapon.GaugeCost > 0 ? weapon.GaugeCost : _rules.GaugeMax;
         }
