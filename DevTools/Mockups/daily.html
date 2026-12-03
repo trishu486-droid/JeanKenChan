@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>日常のコマンド選択（サンプル）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+/* 1920x1080 固定の画面サンプル。ローカル側の名前入力・メニューのサンプルと同じ見た目（クリーム色の札・太い黒枠・ずらした影）に揃える */
+:root {
+  --ink: #1B1B1F; --cream: #FFF7E6; --paper: #FFFDF7; --yellow: #FFD23F; --red: #F2545B; --blue: #3FA7F5;
+  --gu: #F2545B; --choki: #FFC21A; --pa: #3FA7F5; --green: #39B86B; --muted: #7A746A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rounded 1c", sans-serif; color: var(--ink); background: #222; }
+.screen { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.bg { position: absolute; inset: -20px; background: url("../../Assets/Art/Backgrounds/room.png") center / cover; filter: blur(3px) saturate(1.05); }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,250,235,0) 35%, rgba(255,250,235,0.35) 100%); }
+
+.box { background: var(--cream); border: 5px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); }
+
+/* 左上：日めくり */
+.calendar { position: absolute; left: 70px; top: 56px; width: 250px; transform: rotate(-3deg); overflow: hidden; padding: 0; }
+.calendar .month { background: var(--red); color: #fff; font-weight: 900; font-size: 34px; text-align: center; padding: 6px 0 4px; border-bottom: 5px solid var(--ink); letter-spacing: 0.1em; }
+.calendar .date { font-weight: 900; font-size: 150px; line-height: 1; text-align: center; padding: 12px 0 0; }
+.calendar .dow { text-align: center; font-weight: 900; font-size: 34px; color: var(--red); padding-bottom: 14px; }
+.left-tag { position: absolute; left: 92px; top: 418px; transform: rotate(-3deg); background: var(--yellow); border: 5px solid var(--ink); border-radius: 999px; padding: 6px 26px; font-weight: 900; font-size: 34px; box-shadow: 6px 6px 0 var(--ink); }
+.left-tag small { font-size: 24px; margin-right: 6px; }
+
+/* 右上：メニュー */
+.menu-btn { position: absolute; right: 70px; top: 56px; display: flex; gap: 16px; }
+.menu-btn div { background: var(--paper); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); padding: 10px 22px; font-weight: 800; font-size: 26px; display: flex; align-items: center; gap: 10px; }
+.menu-btn kbd { font-family: inherit; font-size: 18px; background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 8px; }
+
+/* 右：今日の行き先 */
+.panel { position: absolute; right: 70px; top: 128px; width: 820px; }
+.question { display: inline-block; margin-left: 10px; margin-bottom: 20px; transform: rotate(-2deg); padding: 10px 30px; font-weight: 900; font-size: 42px; }
+.question small { display: block; font-size: 20px; color: var(--muted); font-weight: 800; }
+.cmds { display: grid; gap: 16px; }
+.cmd { position: relative; display: flex; align-items: center; gap: 24px; padding: 12px 26px; background: var(--paper); border: 5px solid var(--ink); border-radius: 18px; box-shadow: 7px 7px 0 var(--ink); }
+.cmd .ic { flex: none; width: 78px; height: 78px; border-radius: 50%; border: 5px solid var(--ink); display: grid; place-items: center; }
+.cmd .ic svg { width: 42px; height: 42px; stroke: #fff; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cmd b { font-weight: 900; font-size: 40px; display: block; line-height: 1.15; }
+.cmd span { font-weight: 700; font-size: 20px; color: var(--muted); }
+.cmd.sel { background: var(--yellow); transform: translateX(-26px); }
+.cmd.sel span { color: #6B5300; }
+.badge { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(4deg); background: var(--red); color: #fff; border: 4px solid var(--ink); border-radius: 12px; padding: 6px 18px; font-weight: 900; font-size: 28px; box-shadow: 4px 4px 0 var(--ink); }
+.cursor { position: absolute; left: -96px; top: 50%; transform: translateY(-50%); width: 84px; height: 84px; border-radius: 50%; background: var(--yellow); border: 5px solid var(--ink); display: grid; place-items: center; font-size: 46px; box-shadow: 4px 4px 0 var(--ink); }
+.cmd.small { padding: 8px 26px; }
+.cmd.small .ic { width: 58px; height: 58px; }
+.cmd.small .ic svg { width: 32px; height: 32px; }
+.cmd.small b { font-size: 30px; display: inline; margin-right: 14px; }
+
+/* 左下：あきからのメッセージ */
+.msg { position: absolute; left: 70px; bottom: 210px; display: flex; align-items: flex-end; gap: 18px; }
+.face { flex: none; width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--ink); background: #F3E6C8 url("../../Assets/Art/Characters/aki/aki_normal.png") no-repeat; background-size: 600px auto; background-position: -230px -42px; box-shadow: 5px 5px 0 var(--ink); }
+.bubble { position: relative; width: 640px; padding: 22px 30px; }
+.bubble::before { content: ""; position: absolute; left: -26px; bottom: 34px; border: 14px solid transparent; border-right: 18px solid var(--ink); }
+.bubble .name { font-weight: 800; font-size: 24px; color: #B07A00; display: flex; align-items: center; gap: 10px; }
+.bubble .name i { font-style: normal; font-size: 18px; color: var(--muted); font-weight: 700; }
+.bubble p { font-weight: 800; font-size: 34px; line-height: 1.45; margin-top: 4px; }
+
+/* 下：ステータスの帯 */
+.status { position: absolute; left: 70px; right: 70px; bottom: 40px; height: 112px; display: flex; align-items: center; gap: 34px; padding: 0 34px; }
+.stat { display: grid; gap: 2px; }
+.stat small { font-weight: 800; font-size: 20px; color: var(--muted); }
+.stat b { font-weight: 900; font-size: 40px; line-height: 1; }
+.sep { width: 4px; align-self: stretch; margin: 22px 0; background: var(--ink); opacity: 0.15; border-radius: 2px; }
+.hands { display: flex; gap: 14px; }
+.hand { display: flex; align-items: center; gap: 10px; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 18px 6px 8px; background: var(--paper); font-weight: 900; font-size: 26px; }
+.hand i { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font-style: normal; font-size: 22px; color: #fff; }
+.hearts { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+.heart { position: relative; width: 80px; height: 80px; border-radius: 50%; border: 4px solid var(--ink); background-repeat: no-repeat; background-size: 420px auto; }
+.heart em { position: absolute; right: -10px; bottom: -8px; font-style: normal; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 0 8px; font-weight: 900; font-size: 18px; }
+.hint { position: absolute; right: 80px; bottom: 170px; font-weight: 800; font-size: 22px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.6); display: flex; gap: 10px; align-items: center; }
+.hint kbd { font-family: inherit; background: #fff; color: var(--ink); border-radius: 6px; padding: 0 10px; text-shadow: none; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg"></div>
+
+  <div class="box calendar">
+    <div class="month">8月</div>
+    <div class="date">14</div>
+    <div class="dow">日曜日</div>
+  </div>
+  <div class="left-tag"><small>決勝まで</small>あと46日</div>
+
+  <div class="menu-btn">
+    <div>ステータス</div>
+    <div>デッキ</div>
+    <div>メニュー <kbd>Esc</kbd></div>
+  </div>
+
+  <div class="panel">
+    <div class="box question"><small>今日の行動は1つだけ</small>今日はどこへ行く？</div>
+    <div class="cmds">
+      <div class="cmd">
+        <div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></div>
+        <div><b>トレーニング</b><span>ボクシング・裁縫・すもう・ジム</span></div>
+      </div>
+      <div class="cmd sel">
+        <div class="cursor">✌️</div>
+        <div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg></div>
+        <div><b>駅前広場</b><span>野良試合・駅前ジャンブレカップ</span></div>
+        <div class="badge">大会の日！</div>
+      </div>
+      <div class="cmd">
+        <div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <div><b>デンキ街</b><span>ゲーセン・ファミレス・コンカフェ ほか</span></div>
+      </div>
+      <div class="cmd">
+        <div class="ic" style="background:#8A6A4A"><svg viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 3-4 5 9z"/></svg></div>
+        <div><b>郊外</b><span>河原・峠</span></div>
+      </div>
+      <div class="cmd small">
+        <div class="ic" style="background:#9B6BE0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div><b>電話をかける</b><span>るん</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="msg">
+    <div class="face"></div>
+    <div class="box bubble">
+      <div class="name">あき<i>からのメッセージ</i></div>
+      <p>日曜だ。広場で大会やってるぞ。<br>3人抜けば優勝だ。</p>
+    </div>
+  </div>
+
+  <div class="hint"><kbd>↑</kbd><kbd>↓</kbd>で選ぶ　<kbd>Enter</kbd>で決定</div>
+
+  <div class="box status">
+    <div class="stat"><small>HP</small><b>160</b></div>
+    <div class="stat"><small>コスト</small><b>12</b></div>
+    <div class="sep"></div>
+    <div class="hands">
+      <div class="hand"><i style="background:var(--gu)">グ</i>Lv 4</div>
+      <div class="hand"><i style="background:var(--choki)">チ</i>Lv 2</div>
+      <div class="hand"><i style="background:var(--pa)">パ</i>Lv 3</div>
+    </div>
+    <div class="hearts">
+      <div class="heart" style="background-image:url('../../Assets/Art/Characters/ribbon/ribbon_normal.png');background-position:-172px -50px;background-color:#CDEFF5"><em>42</em></div>
+      <div class="heart" style="background-image:url('../../Assets/Art/Characters/inoue/inoue_normal.png');background-position:-172px -50px;background-color:#DDE3F2"><em>28</em></div>
+      <div class="heart" style="background-image:url('../../Assets/Art/Characters/run/run_normal.png');background-position:-172px -50px;background-color:#DDF0FB"><em>15</em></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
