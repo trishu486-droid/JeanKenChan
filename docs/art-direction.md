@@ -108,6 +108,18 @@ Make her much cuter and more appealing, like the heroine of a popular dating sim
 Keep her face, hair, expression, pose, and art style exactly the same. Change only these: remove the wrist support and bandage completely, nothing on her wrists. Make the headphones much bigger and chunkier, over-ear gaming headphones in white with glowing cyan accents. Make the outfit more fashionable Japanese street style, still built around the hoodie: a slightly cropped oversized gray hoodie with a small cyan graphic on one sleeve, a black pleated mini skirt with a thin cyan trim and a slim belt with a small chain, knee socks with a cyan line, chunky platform sneakers, and a small black crossbody bag. Add a thin cyan ribbon tied in a small bow in her hair.
 ```
 
+**店員の服（ゲーセンの制服・通常の立ち絵を貼って）**
+
+```
+Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
+```
+
+**店員の服：表情（店員の服の絵を貼って、表情の差分と同じ文で）**
+
+```
+店員の服でも表情が要る場面は、店員の服の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。最初は「通常・笑顔・驚き・真剣」の4つくらいで足りる。
+```
+
 **手首を痛めたあと（ルートの後半、同じ会話で）**
 
 ```
