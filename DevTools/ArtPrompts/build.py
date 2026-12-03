@@ -19,7 +19,7 @@ PAGE = HERE / "prompts.html"
 
 def char_main(c):
     return P.character_prompt(c["pose"], c["body"], base=c.get("base", False), pos=c["pos"],
-                              nonhuman=c.get("nonhuman", False))
+                              nonhuman=c.get("nonhuman", False), child=c.get("child", False))
 
 
 # ----------------------------------------------------------------- Markdown

@@ -45,8 +45,8 @@ def expression(pos, text):
                 + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
                 "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
                 "Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms "
-                "complete and connected, gloves and sleeves unchanged. The hands do not grab or hold her hair, and she "
-                "holds nothing that is not already in the attached image. Do not add any new objects, text, logos, "
+                "complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the "
+                "character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, "
                 "symbols, motion lines, or effects. Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
@@ -58,7 +58,10 @@ def chibi(pos, keep, hand):
             "Same clean lineart and flat cel shading. Plain white background.")
 
 
-def character_prompt(pose, body, base=False, pos="her", nonhuman=False):
+CHILD_PROPORTIONS = "Child proportions: a small elementary-school child about 7 years old, about 4.5 heads tall."
+
+
+def character_prompt(pose, body, base=False, pos="her", nonhuman=False, child=False):
     parts = []
     if not base:
         parts.append(STYLE_REF)
@@ -69,7 +72,11 @@ def character_prompt(pose, body, base=False, pos="her", nonhuman=False):
         parts.append("Full-body illustration of an original visual novel character, " + pose)
     else:
         extra = {"her": HER_STYLE, "his": HIS_STYLE}.get(pos)
-        parts.append(STYLE + (" " + extra if extra else ""))
+        style = STYLE
+        if child:
+            # 子どものキャラは、大人の頭身の指定を子どもの頭身に差し替える
+            style = STYLE.replace("Slender, youthful adult proportions, about 6 heads tall.", CHILD_PROPORTIONS)
+        parts.append(style + (" " + extra if extra else ""))
         parts.append("Full-body standing illustration of an original visual novel character, " + pose)
     parts.append("Character: " + body)
     parts.append(FOOTER)
@@ -379,6 +386,41 @@ CHARACTERS = [
         chibi=None,
         note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
+    dict(
+        id="edgar", name="エドガー", full="（電器店の店主）", age=55, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
+        color=("さび色", "#B5562B"), point="額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン",
+        pos="his",
+        pose=("leaning slightly toward the viewer with a sly, mischievous grin, one hand raised with the index finger up as "
+              "if saying \"listen\", the other hand holding a small screwdriver."),
+        body=("a tall, lanky, eccentric foreign man in his mid-50s who runs a cluttered junk electronics shop. He looks "
+              "a little suspicious at first glance but is clearly harmless and lovable. Clearly middle-aged, not young: visible wrinkles, smile lines and crow's feet. Pale skin with a "
+              "slightly ruddy nose, wild curly gray hair sticking out in every direction, a big bushy gray mustache, thick eyebrows, "
+              "and lively light-green eyes. Small round dark-tinted glasses perched low on his nose, and a pair of brass "
+              "workshop goggles with a flip-down magnifying lens pushed up on his forehead. A faded rust-orange "
+              "short-sleeve work shirt with rolled cuffs, a heavy dark brown canvas work apron full of pockets stuffed "
+              "with screwdrivers, pliers and coiled wires, baggy olive work pants, and scuffed brown work boots. A "
+              "few small burn marks and solder stains on the apron. An original character, not resembling any famous "
+              "scientist character from anime, film, or video games."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。",
+    ),
+    dict(
+        id="balloongirl", name="風船の女の子", full="（名前は出さない）", age=7, role="攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）",
+        color=("赤", "#E0413A"), point="赤い風船と、赤いリボンの麦わら帽子",
+        pos="her", child=True,
+        pose="standing with her feet together, holding the string of one red balloon in one hand and making a proud V sign with the other.",
+        body=("an ordinary, cheerful little girl about 7 years old who lives in the neighborhood. Short black hair in a "
+              "simple bob with straight bangs, big round dark-brown eyes, and slightly sunburned cheeks. A straw hat "
+              "with a red ribbon, a plain white short-sleeve T-shirt, a red pinafore skirt with shoulder straps, white "
+              "socks, and red sandals. One red balloon on a white string floats above her. A plain, everyday summer "
+              "look that is easy to remember, not flashy. An original design, not resembling any famous anime character."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="子どもの頭身（約4.5頭身）。名前は行方不明のニュースで初めて出す。",
+    ),
 ]
 
 BACKGROUNDS = [
@@ -526,6 +568,8 @@ STANDING_ORDER = [
     ("fly", "見た目は仮（男性）"),
     ("wafuwafu", "実在のマスコットに似ていないか確かめる"),
     ("alien", "見た目は仮"),
+    ("edgar", ""),
+    ("balloongirl", "子どもの頭身になっているか確かめる"),
 ]
 
 WORKFLOW = [
@@ -1232,6 +1276,20 @@ EXPRESSION_SETS = {
         ("冷や汗（見なかったことに）", "sweat", "a stiff, blank face, cold sweat, pretending nothing happened",
          "standing stiffly with both hands raised slightly, looking away to the side"),
     ],
+    "edgar": [
+        ("得意げ", "proud", "a proud, beaming grin with his chest puffed out",
+         "hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket"),
+        ("落ち込む（ノー…）", "sad", "dismayed and heartbroken, eyebrows drooping, mouth open in a silent \"no\"",
+         "both hands pressed against his cheeks, shoulders slumped"),
+        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the magnifying lens of his goggles flipped down over one eye",
+         "holding the small screwdriver up and examining it closely"),
+    ],
+    "balloongirl": [
+        ("にっこり（勝った）", "smile", "a big, proud smile showing a missing front tooth",
+         "holding the balloon string up high with one hand and waving with the other"),
+        ("さみしい（しぼんだ風船）", "sad", "quiet and lonely, looking down",
+         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching her skirt"),
+    ],
     "shal": [
         ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
         ("驚き", "surprised", "surprised, eyes wide open", "nearly dropping his smartphone, fumbling to catch it"),
@@ -1257,6 +1315,10 @@ KEEP_DETAILS = {
              "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
+    "edgar": ("wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a "
+              "magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools"),
+    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with "
+                    "a red ribbon; white T-shirt; red pinafore skirt; red sandals"),
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
 
