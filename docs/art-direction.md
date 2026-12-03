@@ -116,15 +116,15 @@ Same character, same outfit and art style. Add a white wrist support on her righ
 
 表情差分:
 
-- 笑顔（smile）：`a bright, happy smile`
-- 照れ（blush）：`blushing and looking away, embarrassed`
-- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
-- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
-- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
-- 真剣（serious）：`serious and determined, a focused gaze`
-- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
-- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
-- 疲れ（手首を押さえる）（tired）：`exhausted and holding her right wrist in pain, wincing`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a bright, happy smile. Also change the body pose and hand gestures to match the emotion: leaning forward slightly, one hand raised in a small cheerful wave near her cheek. Plain solid light gray background.`
+- 照れ（blush）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: blushing and looking away, embarrassed. Also change the body pose and hand gestures to match the emotion: shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward. Plain solid light gray background.`
+- 怒り（angry）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: annoyed and angry, with furrowed eyebrows and puffed cheeks. Also change the body pose and hand gestures to match the emotion: both hands on her hips, leaning forward, one foot stamped down. Plain solid light gray background.`
+- 悲しみ（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: sad, eyes downcast, on the verge of tears. Also change the body pose and hand gestures to match the emotion: shoulders slumped, both hands clasped tightly at her chest, head tilted down. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: surprised, eyes wide open, mouth slightly open. Also change the body pose and hand gestures to match the emotion: leaning back a little, both hands raised in front of her chest with fingers spread. Plain solid light gray background.`
+- 真剣（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: serious and determined, a focused gaze. Also change the body pose and hand gestures to match the emotion: standing straight and facing forward, one fist clenched in front of her chest. Plain solid light gray background.`
+- 困り（troubled）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile. Also change the body pose and hand gestures to match the emotion: scratching her cheek with one finger, the other arm hanging awkwardly, head tilted. Plain solid light gray background.`
+- 目を閉じた笑顔（eyesclosed）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a happy smile with eyes closed, cheeks slightly flushed. Also change the body pose and hand gestures to match the emotion: hands clasped behind her back, head tilted happily to one side. Plain solid light gray background.`
+- 疲れ（手首を押さえる）（tired）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: exhausted, wincing in pain. Also change the body pose and hand gestures to match the emotion: hunched slightly, holding her right wrist tightly with her left hand. Plain solid light gray background.`
 
 バトル用ちびキャラ（パー）:
 
@@ -153,15 +153,15 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 笑顔（smile）：`a bright, happy smile`
-- 照れ（blush）：`blushing and looking away, embarrassed`
-- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
-- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
-- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
-- 真剣（serious）：`serious and determined, a focused gaze`
-- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
-- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
-- 作り笑い（forced）：`a forced, hollow smile with sad eyes`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a bright, happy smile. Also change the body pose and hand gestures to match the emotion: leaning forward slightly, one hand raised in a small cheerful wave near her cheek. Plain solid light gray background.`
+- 照れ（blush）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: blushing and looking away, embarrassed. Also change the body pose and hand gestures to match the emotion: shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward. Plain solid light gray background.`
+- 怒り（angry）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: annoyed and angry, with furrowed eyebrows and puffed cheeks. Also change the body pose and hand gestures to match the emotion: both hands on her hips, leaning forward, one foot stamped down. Plain solid light gray background.`
+- 悲しみ（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: sad, eyes downcast, on the verge of tears. Also change the body pose and hand gestures to match the emotion: shoulders slumped, both hands clasped tightly at her chest, head tilted down. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: surprised, eyes wide open, mouth slightly open. Also change the body pose and hand gestures to match the emotion: leaning back a little, both hands raised in front of her chest with fingers spread. Plain solid light gray background.`
+- 真剣（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: serious and determined, a focused gaze. Also change the body pose and hand gestures to match the emotion: standing straight and facing forward, one fist clenched in front of her chest. Plain solid light gray background.`
+- 困り（troubled）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile. Also change the body pose and hand gestures to match the emotion: scratching her cheek with one finger, the other arm hanging awkwardly, head tilted. Plain solid light gray background.`
+- 目を閉じた笑顔（eyesclosed）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a happy smile with eyes closed, cheeks slightly flushed. Also change the body pose and hand gestures to match the emotion: hands clasped behind her back, head tilted happily to one side. Plain solid light gray background.`
+- 作り笑い（forced）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a forced, hollow smile with sad eyes. Also change the body pose and hand gestures to match the emotion: hands clasped stiffly together near her chest in a too-perfect customer-service pose. Plain solid light gray background.`
 
 バトル用ちびキャラ（グー）:
 
@@ -197,38 +197,38 @@ Draw the same person as in this image, as he looks in private. The twin tails we
 **るい：笑顔（rui_smile）**
 
 ```
-Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: a small, gentle smile.
+Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a small, gentle smile. Also change the body pose and hand gestures to match the emotion: hands in his hoodie pocket, head tilted slightly. Plain solid light gray background.
 ```
 
 **るい：照れ（rui_blush）**
 
 ```
-Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: blushing and looking away.
+Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: blushing and looking away. Also change the body pose and hand gestures to match the emotion: pulling the hood forward with one hand to hide his face. Plain solid light gray background.
 ```
 
 **るい：悲しみ（rui_sad）**
 
 ```
-Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: sad, eyes downcast.
+Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: sad, eyes downcast. Also change the body pose and hand gestures to match the emotion: arms wrapped around himself, shoulders hunched. Plain solid light gray background.
 ```
 
 **るい：驚き（rui_surprised）**
 
 ```
-Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: surprised, eyes wide open.
+Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: surprised, eyes wide open. Also change the body pose and hand gestures to match the emotion: hands out of his pocket, taking a half step back. Plain solid light gray background.
 ```
 
 表情差分:
 
-- 笑顔（smile）：`a bright, happy smile`
-- 照れ（blush）：`blushing and looking away, embarrassed`
-- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
-- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
-- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
-- 真剣（serious）：`serious and determined, a focused gaze`
-- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
-- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
-- こらえた笑顔（holding）：`a strained idol smile, as if holding back tears`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a bright, happy smile. Also change the body pose and hand gestures to match the emotion: leaning forward slightly, one hand raised in a small cheerful wave near her cheek. Plain solid light gray background.`
+- 照れ（blush）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: blushing and looking away, embarrassed. Also change the body pose and hand gestures to match the emotion: shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward. Plain solid light gray background.`
+- 怒り（angry）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: annoyed and angry, with furrowed eyebrows and puffed cheeks. Also change the body pose and hand gestures to match the emotion: both hands on her hips, leaning forward, one foot stamped down. Plain solid light gray background.`
+- 悲しみ（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: sad, eyes downcast, on the verge of tears. Also change the body pose and hand gestures to match the emotion: shoulders slumped, both hands clasped tightly at her chest, head tilted down. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: surprised, eyes wide open, mouth slightly open. Also change the body pose and hand gestures to match the emotion: leaning back a little, both hands raised in front of her chest with fingers spread. Plain solid light gray background.`
+- 真剣（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: serious and determined, a focused gaze. Also change the body pose and hand gestures to match the emotion: standing straight and facing forward, one fist clenched in front of her chest. Plain solid light gray background.`
+- 困り（troubled）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile. Also change the body pose and hand gestures to match the emotion: scratching her cheek with one finger, the other arm hanging awkwardly, head tilted. Plain solid light gray background.`
+- 目を閉じた笑顔（eyesclosed）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a happy smile with eyes closed, cheeks slightly flushed. Also change the body pose and hand gestures to match the emotion: hands clasped behind her back, head tilted happily to one side. Plain solid light gray background.`
+- こらえた笑顔（holding）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a strained idol smile, as if holding back tears. Also change the body pose and hand gestures to match the emotion: a half-hearted idol pose, one hand gripping the hem of her skirt. Plain solid light gray background.`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -262,15 +262,15 @@ Same character, same outfit and art style, but she has taken off her glasses. A 
 
 表情差分:
 
-- 笑顔（smile）：`a bright, happy smile`
-- 照れ（blush）：`blushing and looking away, embarrassed`
-- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
-- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
-- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
-- 真剣（serious）：`serious and determined, a focused gaze`
-- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
-- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
-- 冷たい（見透かす）（cold）：`a cool, detached look with a faint knowing smirk`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a bright, happy smile. Also change the body pose and hand gestures to match the emotion: leaning forward slightly, one hand raised in a small cheerful wave near her cheek. Plain solid light gray background.`
+- 照れ（blush）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: blushing and looking away, embarrassed. Also change the body pose and hand gestures to match the emotion: shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward. Plain solid light gray background.`
+- 怒り（angry）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: annoyed and angry, with furrowed eyebrows and puffed cheeks. Also change the body pose and hand gestures to match the emotion: both hands on her hips, leaning forward, one foot stamped down. Plain solid light gray background.`
+- 悲しみ（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: sad, eyes downcast, on the verge of tears. Also change the body pose and hand gestures to match the emotion: shoulders slumped, both hands clasped tightly at her chest, head tilted down. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: surprised, eyes wide open, mouth slightly open. Also change the body pose and hand gestures to match the emotion: leaning back a little, both hands raised in front of her chest with fingers spread. Plain solid light gray background.`
+- 真剣（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: serious and determined, a focused gaze. Also change the body pose and hand gestures to match the emotion: standing straight and facing forward, one fist clenched in front of her chest. Plain solid light gray background.`
+- 困り（troubled）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile. Also change the body pose and hand gestures to match the emotion: scratching her cheek with one finger, the other arm hanging awkwardly, head tilted. Plain solid light gray background.`
+- 目を閉じた笑顔（eyesclosed）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a happy smile with eyes closed, cheeks slightly flushed. Also change the body pose and hand gestures to match the emotion: hands clasped behind her back, head tilted happily to one side. Plain solid light gray background.`
+- 冷たい（見透かす）（cold）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a cool, detached look with a faint knowing smirk. Also change the body pose and hand gestures to match the emotion: arms crossed, one hand pushing up her glasses. Plain solid light gray background.`
 
 バトル用ちびキャラ（グー）:
 
@@ -299,15 +299,15 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 笑顔（smile）：`a bright, happy smile`
-- 照れ（blush）：`blushing and looking away, embarrassed`
-- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
-- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
-- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
-- 真剣（serious）：`serious and determined, a focused gaze`
-- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
-- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
-- 泣き笑い（tearsmile）：`crying, but smiling`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a bright, happy smile. Also change the body pose and hand gestures to match the emotion: leaning forward slightly, one hand raised in a small cheerful wave near her cheek. Plain solid light gray background.`
+- 照れ（blush）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: blushing and looking away, embarrassed. Also change the body pose and hand gestures to match the emotion: shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward. Plain solid light gray background.`
+- 怒り（angry）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: annoyed and angry, with furrowed eyebrows and puffed cheeks. Also change the body pose and hand gestures to match the emotion: both hands on her hips, leaning forward, one foot stamped down. Plain solid light gray background.`
+- 悲しみ（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: sad, eyes downcast, on the verge of tears. Also change the body pose and hand gestures to match the emotion: shoulders slumped, both hands clasped tightly at her chest, head tilted down. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: surprised, eyes wide open, mouth slightly open. Also change the body pose and hand gestures to match the emotion: leaning back a little, both hands raised in front of her chest with fingers spread. Plain solid light gray background.`
+- 真剣（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: serious and determined, a focused gaze. Also change the body pose and hand gestures to match the emotion: standing straight and facing forward, one fist clenched in front of her chest. Plain solid light gray background.`
+- 困り（troubled）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile. Also change the body pose and hand gestures to match the emotion: scratching her cheek with one finger, the other arm hanging awkwardly, head tilted. Plain solid light gray background.`
+- 目を閉じた笑顔（eyesclosed）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: a happy smile with eyes closed, cheeks slightly flushed. Also change the body pose and hand gestures to match the emotion: hands clasped behind her back, head tilted happily to one side. Plain solid light gray background.`
+- 泣き笑い（tearsmile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change her facial expression to: crying, but smiling. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, the other hand making a small peace sign. Plain solid light gray background.`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -367,9 +367,9 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 笑顔（smile）：`a wide, energetic smile`
-- 驚き（surprised）：`surprised, eyes wide open`
-- 寂しい笑顔（sad）：`a sad smile, looking down`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a wide, energetic smile. Also change the body pose and hand gestures to match the emotion: holding his smartphone up as if filming, other hand waving big. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: surprised, eyes wide open. Also change the body pose and hand gestures to match the emotion: nearly dropping his smartphone, fumbling to catch it. Plain solid light gray background.`
+- 寂しい笑顔（sad）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a sad smile, looking down. Also change the body pose and hand gestures to match the emotion: looking down at his smartphone screen, the other hand gripping the edge of his apron. Plain solid light gray background.`
 
 #### フライ（早瀬 翔（仮）・24）
 
@@ -392,9 +392,9 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- ニヤリ（smirk）：`a cocky grin`
-- 驚き（surprised）：`terrified, eyes wide`
-- 冷や汗（見なかったことに）（sweat）：`a stiff, blank face, cold sweat, pretending nothing happened`
+- ニヤリ（smirk）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a cocky grin. Also change the body pose and hand gestures to match the emotion: pointing his thumb at himself proudly, car key dangling from his other hand. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: terrified, eyes wide. Also change the body pose and hand gestures to match the emotion: stepping back with arms flailing, the car key flying from his hand. Plain solid light gray background.`
+- 冷や汗（見なかったことに）（sweat）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a stiff, blank face, cold sweat, pretending nothing happened. Also change the body pose and hand gestures to match the emotion: standing stiffly with both hands raised slightly, looking away to the side. Plain solid light gray background.`
 
 バトル用ちびキャラ（パー）:
 
@@ -544,10 +544,10 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 笑顔（smile）：`a friendly, cheerful smile`
-- ニヤリ（grin）：`a teasing grin`
-- 真剣（解説中）（serious）：`serious and focused, as if explaining a strategy`
-- 驚き（surprised）：`surprised, eyes wide open`
+- 笑顔（smile）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a friendly, cheerful smile. Also change the body pose and hand gestures to match the emotion: giving a thumbs-up, notebook tucked under his other arm. Plain solid light gray background.`
+- ニヤリ（grin）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: a teasing grin. Also change the body pose and hand gestures to match the emotion: one hand on his chin, holding the notebook against his side. Plain solid light gray background.`
+- 真剣（解説中）（serious）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: serious and focused, as if explaining a strategy. Also change the body pose and hand gestures to match the emotion: holding the open notebook toward the viewer and pointing at a page with his pen. Plain solid light gray background.`
+- 驚き（surprised）：`Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at the same size. Change his facial expression to: surprised, eyes wide open. Also change the body pose and hand gestures to match the emotion: jumping back slightly, nearly dropping the notebook, pen flying. Plain solid light gray background.`
 
 ### 背景
 

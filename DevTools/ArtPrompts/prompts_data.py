@@ -33,6 +33,12 @@ HAND_LABEL = {"gu": "グー", "choki": "チョキ", "pa": "パー"}
 
 
 def expression(pos, text):
+    """表情差分のプロンプト。text は「表情」か「表情 || ポーズ」。ポーズがあれば体と手の動きも変える。"""
+    if "||" in text:
+        face, pose = [part.strip() for part in text.split("||", 1)]
+        return ("Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at "
+                "the same size. Change " + pos + " facial expression to: " + face + ". Also change the body pose and "
+                "hand gestures to match the emotion: " + pose + ". Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
 
@@ -1079,38 +1085,54 @@ JINGLES = [
 # =====================================================================
 
 _HEROINE_COMMON = [
-    ("笑顔", "smile", "a bright, happy smile"),
-    ("照れ", "blush", "blushing and looking away, embarrassed"),
-    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks"),
-    ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
-    ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
-    ("真剣", "serious", "serious and determined, a focused gaze"),
-    ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile"),
-    ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed"),
+    ("笑顔", "smile", "a bright, happy smile",
+     "leaning forward slightly, one hand raised in a small cheerful wave near her cheek"),
+    ("照れ", "blush", "blushing and looking away, embarrassed",
+     "shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward"),
+    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks",
+     "both hands on her hips, leaning forward, one foot stamped down"),
+    ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears",
+     "shoulders slumped, both hands clasped tightly at her chest, head tilted down"),
+    ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open",
+     "leaning back a little, both hands raised in front of her chest with fingers spread"),
+    ("真剣", "serious", "serious and determined, a focused gaze",
+     "standing straight and facing forward, one fist clenched in front of her chest"),
+    ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile",
+     "scratching her cheek with one finger, the other arm hanging awkwardly, head tilted"),
+    ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed",
+     "hands clasped behind her back, head tilted happily to one side"),
 ]
 
 EXPRESSION_SETS = {
-    "ribbon": _HEROINE_COMMON + [("疲れ（手首を押さえる）", "tired",
-                                  "exhausted and holding her right wrist in pain, wincing")],
-    "mea": _HEROINE_COMMON + [("作り笑い", "forced", "a forced, hollow smile with sad eyes")],
-    "run": _HEROINE_COMMON + [("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears")],
-    "inoue": _HEROINE_COMMON + [("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk")],
-    "nana": _HEROINE_COMMON + [("泣き笑い", "tearsmile", "crying, but smiling")],
+    "ribbon": _HEROINE_COMMON + [("疲れ（手首を押さえる）", "tired", "exhausted, wincing in pain",
+                                  "hunched slightly, holding her right wrist tightly with her left hand")],
+    "mea": _HEROINE_COMMON + [("作り笑い", "forced", "a forced, hollow smile with sad eyes",
+                               "hands clasped stiffly together near her chest in a too-perfect customer-service pose")],
+    "run": _HEROINE_COMMON + [("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears",
+                               "a half-hearted idol pose, one hand gripping the hem of her skirt")],
+    "inoue": _HEROINE_COMMON + [("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk",
+                                 "arms crossed, one hand pushing up her glasses")],
+    "nana": _HEROINE_COMMON + [("泣き笑い", "tearsmile", "crying, but smiling",
+                                "wiping tears with the back of one hand, the other hand making a small peace sign")],
     "aki": [
-        ("笑顔", "smile", "a friendly, cheerful smile"),
-        ("ニヤリ", "grin", "a teasing grin"),
-        ("真剣（解説中）", "serious", "serious and focused, as if explaining a strategy"),
-        ("驚き", "surprised", "surprised, eyes wide open"),
+        ("笑顔", "smile", "a friendly, cheerful smile", "giving a thumbs-up, notebook tucked under his other arm"),
+        ("ニヤリ", "grin", "a teasing grin", "one hand on his chin, holding the notebook against his side"),
+        ("真剣（解説中）", "serious", "serious and focused, as if explaining a strategy",
+         "holding the open notebook toward the viewer and pointing at a page with his pen"),
+        ("驚き", "surprised", "surprised, eyes wide open",
+         "jumping back slightly, nearly dropping the notebook, pen flying"),
     ],
     "fly": [
-        ("ニヤリ", "smirk", "a cocky grin"),
-        ("驚き", "surprised", "terrified, eyes wide"),
-        ("冷や汗（見なかったことに）", "sweat", "a stiff, blank face, cold sweat, pretending nothing happened"),
+        ("ニヤリ", "smirk", "a cocky grin", "pointing his thumb at himself proudly, car key dangling from his other hand"),
+        ("驚き", "surprised", "terrified, eyes wide", "stepping back with arms flailing, the car key flying from his hand"),
+        ("冷や汗（見なかったことに）", "sweat", "a stiff, blank face, cold sweat, pretending nothing happened",
+         "standing stiffly with both hands raised slightly, looking away to the side"),
     ],
     "shal": [
-        ("笑顔", "smile", "a wide, energetic smile"),
-        ("驚き", "surprised", "surprised, eyes wide open"),
-        ("寂しい笑顔", "sad", "a sad smile, looking down"),
+        ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
+        ("驚き", "surprised", "surprised, eyes wide open", "nearly dropping his smartphone, fumbling to catch it"),
+        ("寂しい笑顔", "sad", "a sad smile, looking down",
+         "looking down at his smartphone screen, the other hand gripping the edge of his apron"),
     ],
 }
 
@@ -1120,13 +1142,15 @@ EXPRESSION_ID = {"hero": "player"}
 for _c in CHARACTERS:
     _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
     if _sid in EXPRESSION_SETS:
-        _c["expressions"] = [(label + "（" + key + "）", text) for label, key, text in EXPRESSION_SETS[_sid]]
+        _c["expressions"] = [(label + "（" + key + "）", face + " || " + pose)
+                             for label, key, face, pose in EXPRESSION_SETS[_sid]]
     elif _c["id"] not in ("wafuwafu",):
         _c["expressions"] = []  # 主要キャラ以外は通常の1枚だけ
     if _c["id"] == "run":
         # るい（素顔）の表情差分。るいの立ち絵を作った会話の続きで作る
-        for _label, _key, _text in [("るい：笑顔", "smile", "a small, gentle smile"),
-                                    ("るい：照れ", "blush", "blushing and looking away"),
-                                    ("るい：悲しみ", "sad", "sad, eyes downcast"),
-                                    ("るい：驚き", "surprised", "surprised, eyes wide open")]:
+        for _label, _key, _text in [
+                ("るい：笑顔", "smile", "a small, gentle smile || hands in his hoodie pocket, head tilted slightly"),
+                ("るい：照れ", "blush", "blushing and looking away || pulling the hood forward with one hand to hide his face"),
+                ("るい：悲しみ", "sad", "sad, eyes downcast || arms wrapped around himself, shoulders hunched"),
+                ("るい：驚き", "surprised", "surprised, eyes wide open || hands out of his pocket, taking a half step back")]:
             _c["extras"] = list(_c["extras"]) + [(_label + "（rui_" + _key + "）", expression("his", _text))]

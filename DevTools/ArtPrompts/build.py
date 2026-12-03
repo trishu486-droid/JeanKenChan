@@ -80,7 +80,7 @@ def build_markdown():
         if c["expressions"]:
             w("表情差分:\n")
         for label, text in c["expressions"]:
-            w("- " + label + "：`" + text + "`")
+            w("- " + label + "：`" + P.expression(c["pos"], text) + "`")
         w("")
         if c["chibi"]:
             keep, hand = c["chibi"]
@@ -184,7 +184,7 @@ def build_html():
         rows = []
         for i, (label, text) in enumerate(c["expressions"]):
             full = P.expression(c["pos"], text)
-            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text) + '</span></div>'
+            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text.replace(" || ", " ／ ")) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
         if rows:
