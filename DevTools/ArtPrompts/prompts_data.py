@@ -168,15 +168,22 @@ CHARACTERS = [
                  "Draw the same person as in the attached image, as he looks in private when he is off duty. The twin "
                  "tails were a wig. Keep exactly the same face shape, the same large sparkling light-blue eyes with "
                  "star-shaped highlights and long lashes, and the same tiny round dark dot-shaped mole below the eye on "
-                 "the left side of the picture, exactly where it is in the attached image. He is a strikingly pretty, "
-                 "androgynous young man, slender and delicate, pretty enough to pass for a girl. His real hair: soft, "
-                 "slightly long black hair with layered strands and bangs falling just over his eyebrows. No makeup. "
-                 "An off-duty idol's disguise: a plain black cap worn low, a black face mask pulled down under his chin, "
+                 "the left side of the picture, exactly where it is in the attached image. He is a pretty, slender young man "
+                 "with a gentle face, but clearly a boy: a slightly sharper jaw, straight eyebrows, flat chest, and "
+                 "squarer shoulders than the idol version. His real hair: short black hair, messy and layered, cut above "
+                 "his collar and not touching his shoulders, with bangs falling just over his eyebrows. No makeup. "
+                 "An off-duty idol's disguise: a plain black baseball cap worn low, a black face mask pulled down under his chin, "
                  "one small silver star stud earring, an oversized charcoal hoodie with pastel light-blue drawstrings over "
-                 "a white T-shirt, slim black pants, and white sneakers with pastel light-blue soles. He stands with his "
+                 "a white T-shirt, loose straight-leg black pants (not leggings), and white sneakers with pastel light-blue soles. He stands with his "
                  "hands in the hoodie's front pocket and his shoulders slightly hunched, with a calm, guarded, slightly "
                  "lonely expression. Full body from the top of the cap to the shoes, nothing cut off. Same art style. "
-                 "No text and no logos anywhere. Plain solid light gray background. Portrait orientation, 2:3.")],
+                 "No text and no logos anywhere. Plain solid light gray background. Portrait orientation, 2:3."),
+                ("るい：女の子に見えたとき（同じ会話で）",
+                 "Good, but he must clearly read as a boy. Keep the same face, eyes, mole, cap, mask, earring, hoodie, "
+                 "pose, and art style. Change only these: cut his hair short, messy and layered, above the collar, not "
+                 "touching his shoulders; make the cap a black baseball cap; make his eyelashes lighter and his eyebrows "
+                 "straighter, with a slightly sharper jaw; give him a flat chest and slightly squarer shoulders; replace "
+                 "the leggings with loose straight-leg black pants. He should look like a pretty boy, not a girl.")],
         chibi=("the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape)", "choki"),
         note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
     ),
@@ -1255,8 +1262,9 @@ KEEP_DETAILS = {
 EXPRESSION_ID = {"hero": "player"}
 
 RUI_KEEP = ("sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the "
-            "left side of the picture; soft slightly long black hair; black cap; black mask pulled down under his chin; "
-            "silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; slim black pants; white sneakers")
+            "left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; "
+            "silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; loose black pants; white sneakers; "
+            "short black hair above the collar; clearly a boy")
 
 for _c in CHARACTERS:
     _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
