@@ -6,6 +6,7 @@ manifest.json の形:
     {"characters": {"ribbon": "path/to/ribbon.jpg", ...},
      "backgrounds": {"denkigai": "path/to/day.jpg", ...},
      "concepts": {"battle": "path/to/battle.jpg", ...},
+     "variants": {"ribbon": {"smile": "path/to/smile.jpg", "staff_normal": "...", "chibi": "..."}},
      "keepEnclosed": []}   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
 
 - 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
@@ -83,6 +84,17 @@ def main(manifest_path):
         dest.parent.mkdir(parents=True, exist_ok=True)
         cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", [])).save(dest, optimize=True)
         print("character", cid, "->", dest.relative_to(ROOT))
+    # 表情差分・服違い・ちびキャラ： {"ribbon": {"smile": "path", "staff_normal": "path", "chibi": "path"}}
+    for cid, variants in manifest.get("variants", {}).items():
+        for name, src in variants.items():
+            src = Path(src)
+            keep = ROOT / "Art" / "Source" / "characters" / (cid + "_" + name + src.suffix.lower())
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, keep)
+            dest = ROOT / "Assets" / "Art" / "Characters" / cid / (cid + "_" + name + ".png")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", [])).save(dest, optimize=True)
+            print("variant", cid, name, "->", dest.relative_to(ROOT))
     for bid, src in manifest.get("backgrounds", {}).items():
         src = Path(src)
         keep = ROOT / "Art" / "Source" / "backgrounds" / (bid + src.suffix.lower())
