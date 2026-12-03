@@ -44,7 +44,9 @@ def expression(pos, text):
                 + ("Keep these details unchanged: " + keep + ". " if keep else "")
                 + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
                 "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
-                "Both feet stay on the ground unless the pose says otherwise. Do not add any new objects, text, logos, "
+                "Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms "
+                "complete and connected, gloves and sleeves unchanged. The hands do not grab or hold her hair, and she "
+                "holds nothing that is not already in the attached image. Do not add any new objects, text, logos, "
                 "symbols, motion lines, or effects. Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
@@ -1137,15 +1139,15 @@ HEROINE_POSES = {
         "troubled": "pressing the tips of her index fingers together in front of her chest",
         "eyesclosed": "palms pressed together beside her cheek, head tilted sweetly",
     },
-    # るん：地下アイドル。マイクとツインテール、アイドルらしい決めポーズ
+    # るん：地下アイドル。アイドルらしい決めポーズ（マイクを手に持たせない・髪を触らせない）
     "run": {
         "smile": "a perfect idol pose, winking and making a finger heart toward the viewer",
-        "blush": "holding a small microphone up to hide the lower half of her face",
+        "blush": "both hands pressed against her flushed cheeks, shoulders raised shyly",
         "angry": "one hand on her hip, pointing at the viewer like scolding a fan",
-        "sad": "holding a microphone low with both hands, shoulders down",
-        "surprised": "one hand over her mouth, the other clutching one of her twin tails",
-        "serious": "gripping a microphone with both hands in a firm stage stance",
-        "troubled": "twirling the end of a twin tail around one finger",
+        "sad": "both arms hanging down, hands loosely clasped in front of her skirt, shoulders drooping",
+        "surprised": "both hands raised in front of her chest with fingers spread, leaning back slightly",
+        "serious": "both hands clasped tightly together in front of her chest, standing straight in a firm stage stance",
+        "troubled": "one hand on her hip, the other index finger touching her cheek, head tilted",
         "eyesclosed": "both arms raised high in a cheerful idol cheer",
     },
     # 井上：クールなゼミ仲間。ノートとメガネ、肩かけバッグ
@@ -1154,7 +1156,7 @@ HEROINE_POSES = {
         "blush": "hiding the lower half of her face behind her notebook",
         "angry": "snapping her notebook shut, arms crossed",
         "sad": "gripping the strap of her shoulder bag tightly with both hands, looking down",
-        "surprised": "her glasses slipping down, one hand catching them",
+        "surprised": "eyes wide behind her glasses, one hand raised to her chest, leaning back slightly",
         "serious": "pushing up her glasses with one finger, a sharp glint on the lenses",
         "troubled": "rubbing the back of her neck, looking off to the side",
         "eyesclosed": "holding her notebook behind her back, head tilted",
@@ -1165,10 +1167,10 @@ HEROINE_POSES = {
         "blush": "rubbing the back of her head, laughing it off",
         "angry": "both fists pushed down by her sides, leaning forward, feet planted firmly",
         "sad": "holding her left wrist with the hospital wristband in her right hand",
-        "surprised": "jumping up with both arms raised",
+        "surprised": "both arms raised in surprise, standing on her toes",
         "serious": "holding out her fist toward the viewer as a challenge, ready to play rock-paper-scissors",
         "troubled": "hands behind her back, rocking on her heels, eyes darting away as if caught in a lie",
-        "eyesclosed": "arms spread wide, spinning happily",
+        "eyesclosed": "arms spread wide, standing happily",
     },
 }
 
@@ -1229,7 +1231,7 @@ KEEP_DETAILS = {
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
-            "pastel blue idol costume with white lace gloves and white boots"),
+            "pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
     "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "

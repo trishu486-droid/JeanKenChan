@@ -1,0 +1,15 @@
+{
+ "characters": {
+  "run": "UPLOADS/3f7919ba-image.jpg"
+ },
+ "variants": {
+  "run": {
+   "smile": "UPLOADS/f05cb661-image.jpg",
+   "angry": "UPLOADS/d5b916c1-image.jpg",
+   "sad": "UPLOADS/2bbcb48e-image.jpg",
+   "serious": "UPLOADS/7fa17cf9-image.jpg",
+   "eyesclosed": "UPLOADS/da3706c4-image.jpg",
+   "holding": "UPLOADS/2dccfad8-image.jpg"
+  }
+ }
+}
