@@ -1,0 +1,17 @@
+{
+ "variants": {
+  "nana": {
+   "smile": "UPLOADS/df84b549-image.jpg",
+   "blush": "UPLOADS/59ba45f4-image.jpg",
+   "angry": "UPLOADS/5fc77484-image.jpg",
+   "sad": "UPLOADS/9bc960c4-image.jpg",
+   "surprised": "UPLOADS/fdfae2ed-image.jpg",
+   "troubled": "UPLOADS/bb0c3ef0-image.jpg",
+   "eyesclosed": "UPLOADS/c3b409e7-image.jpg",
+   "tearsmile": "UPLOADS/4d5e8151-image.jpg"
+  },
+  "inoue": {
+   "noglasses": "UPLOADS/a3d7a0e7-image.jpg"
+  }
+ }
+}
