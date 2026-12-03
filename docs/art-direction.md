@@ -122,6 +122,8 @@ Same character, same outfit and art style. Add a white wrist support on her righ
 - 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
 - 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
 - 真剣（serious）：`serious and determined, a focused gaze`
+- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
+- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
 - 疲れ（手首を押さえる）（tired）：`exhausted and holding her right wrist in pain, wincing`
 
 バトル用ちびキャラ（パー）:
@@ -157,6 +159,8 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
 - 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
 - 真剣（serious）：`serious and determined, a focused gaze`
+- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
+- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
 - 作り笑い（forced）：`a forced, hollow smile with sad eyes`
 
 バトル用ちびキャラ（グー）:
@@ -222,6 +226,8 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 - 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
 - 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
 - 真剣（serious）：`serious and determined, a focused gaze`
+- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
+- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
 - こらえた笑顔（holding）：`a strained idol smile, as if holding back tears`
 
 バトル用ちびキャラ（チョキ）:
@@ -262,6 +268,8 @@ Same character, same outfit and art style, but she has taken off her glasses. A 
 - 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
 - 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
 - 真剣（serious）：`serious and determined, a focused gaze`
+- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
+- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
 - 冷たい（見透かす）（cold）：`a cool, detached look with a faint knowing smirk`
 
 バトル用ちびキャラ（グー）:
@@ -297,6 +305,8 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
 - 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
 - 真剣（serious）：`serious and determined, a focused gaze`
+- 困り（troubled）：`troubled, eyebrows raised in worry, a wry, awkward smile`
+- 目を閉じた笑顔（eyesclosed）：`a happy smile with eyes closed, cheeks slightly flushed`
 - 泣き笑い（tearsmile）：`crying, but smiling`
 
 バトル用ちびキャラ（チョキ）:

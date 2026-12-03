@@ -1085,6 +1085,8 @@ _HEROINE_COMMON = [
     ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
     ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
     ("真剣", "serious", "serious and determined, a focused gaze"),
+    ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile"),
+    ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed"),
 ]
 
 EXPRESSION_SETS = {
