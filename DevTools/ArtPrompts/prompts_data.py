@@ -940,10 +940,25 @@ SCREEN_GROUPS = [
                attach="日常画面で気に入った1枚"),
     ]),
     ("イベントCG（物語の山場）", [
-        screen("cg_prologue", "プロローグ（振られる）",
-               "A young woman seen from behind walking away under a summer evening sky at a small train station, while the "
-               "hero, seen from behind, stands frozen on the platform. Cicadas, long shadows, bittersweet and a little "
-               "comical.", kind="cg", note="元カノの顔は見せない。"),
+        screen("cg_prologue", "プロローグ（雨の中、ひとり佇む）",
+               "Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer "
+               "evening downpour in the electric-town district of Hoshimi, just after being dumped. " + BG_STYLE + "\n\n"
+               "Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the "
+               "air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, "
+               "and the traffic lights glow red. The street is deserted; nobody else is there, only the hero.\n\n"
+               "The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. "
+               "He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; "
+               "his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible "
+               "at all.\n\n"
+               "Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with "
+               "lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture "
+               "simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray "
+               "tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.\n\n"
+               "No text, letters, logos or user interface anywhere. 16:9.",
+               kind="cg", attach="主人公の通常の立ち絵",
+               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はラーメン屋のあき）。"
+                    "元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
+                    "目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。"),
         screen("cg_ramen", "ラーメン屋のあき（プロローグ）",
                "Inside a small ramen shop at night. " + FRIEND[0].upper() + FRIEND[1:] + " sits at the counter grinning "
                "and pushing a bowl of ramen toward the viewer, as if saying \"so, let's enter the tournament\". Warm "

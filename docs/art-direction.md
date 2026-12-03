@@ -1281,15 +1281,25 @@ Settings screen: sliders for text speed, auto speed, music volume and sound effe
 
 #### イベントCG（物語の山場）
 
-##### プロローグ（振られる）
+##### プロローグ（雨の中、ひとり佇む）
+
+貼るもの：主人公の通常の立ち絵
 
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-A young woman seen from behind walking away under a summer evening sky at a small train station, while the hero, seen from behind, stands frozen on the platform. Cicadas, long shadows, bittersweet and a little comical.
+Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer evening downpour in the electric-town district of Hoshimi, just after being dumped. Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old.
+
+Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, and the traffic lights glow red. The street is deserted; nobody else is there, only the hero.
+
+The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible at all.
+
+Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.
+
+No text, letters, logos or user interface anywhere. 16:9.
 ```
 
-元カノの顔は見せない。
+名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はラーメン屋のあき）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。
 
 ##### ラーメン屋のあき（プロローグ）
 
