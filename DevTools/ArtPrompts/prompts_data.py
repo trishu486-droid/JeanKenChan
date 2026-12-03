@@ -945,7 +945,7 @@ SCREEN_GROUPS = [
                "evening downpour in the electric-town district of Hoshimi, just after being dumped. " + BG_STYLE + "\n\n"
                "Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the "
                "air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, "
-               "and the traffic lights glow red. The street is deserted; nobody else is there, only the hero.\n\n"
+               "and the traffic lights glow red. Although this district is usually crowded, the rain has emptied the street: nobody else is there, only the hero.\n\n"
                "The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. "
                "He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; "
                "his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible "
