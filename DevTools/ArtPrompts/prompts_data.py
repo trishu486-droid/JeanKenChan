@@ -80,7 +80,7 @@ CHARACTERS = [
         id="ribbon", name="りぼん", full="蝶野 結", age=20, role="攻略対象・ゲーセン店員の音ゲーマー",
         color=("シアン", "#12A9C4"), point="髪に結んだシアンのリボンと、大きなヘッドホン（手首のサポーターは、痛めたことが分かってから）",
         pos="her", base=True,
-        pose=("facing the viewer with her head tilted slightly, one hand in her hoodie pocket and the other raised in "
+        pose=("facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in "
               "a small, lazy wave near her face."),
         body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. "
               "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black "
@@ -1106,13 +1106,13 @@ _HEROINE_FACES = [
 HEROINE_POSES = {
     # りぼん：クールな音ゲーマー。ヘッドホンとパーカーのポケットを使う
     "ribbon": {
-        "smile": "a lazy little wave near her face, the other hand still in her hoodie pocket",
+        "smile": "a lazy little wave near her face, the other hand resting on the strap of her crossbody bag",
         "blush": "pulling her big headphones up over her ears with both hands, turning her face away",
         "angry": "arms crossed, weight on one leg, both feet on the ground, glaring sideways with a sharp look",
         "sad": "hugging her headphones against her chest, shoulders drooping",
         "surprised": "leaning back a little, both hands raised in front of her chest with fingers spread, one foot stepping back",
         "serious": "putting her headphones on with both hands, ready to play, in game mode",
-        "troubled": "scratching the back of her head, the other hand in her hoodie pocket",
+        "troubled": "scratching the back of her head, the other hand hanging loosely at her side",
         "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
     },
     # めあ：甘えんぼのコンカフェ嬢。ハートの仕草と、薬指の絆創膏
@@ -1212,9 +1212,9 @@ EXPRESSION_SETS = {
 KEEP_DETAILS = {
     "ribbon": ("glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, "
                "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray "
-               "cropped hoodie with cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
+               "cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
                "with no stains or extra patterns, nothing worn under it at the neck; small blank "
-               "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim"),
+               "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; adhesive bandage on her left ring finger"),
     "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
