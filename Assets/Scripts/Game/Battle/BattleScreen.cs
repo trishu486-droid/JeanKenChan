@@ -30,6 +30,9 @@ namespace JeanKenChan.Game.Battle
         private const string FocusedClass = "is-focused";
         private const int LogLines = 9;
 
+        // バトルの絵は「<キャラID>_chibi.png」。無ければ ArtLibrary が通常の立ち絵で代わりに出す
+        private const string ChibiExpression = "chibi";
+
         private static readonly Hand[] Hands = { Hand.Gu, Hand.Choki, Hand.Pa };
         private static readonly WeaponSlot[] Slots = { WeaponSlot.Main, WeaponSlot.Sub, WeaponSlot.Special };
 
@@ -97,7 +100,7 @@ namespace JeanKenChan.Game.Battle
             _state = _engine.Start(player, enemy);
 
             SetImage(_background, _art != null ? _art.Background(backgroundId) : null);
-            SetImage(_playerPortrait, _art != null ? _art.Character("player", "normal") : null);
+            SetImage(_playerPortrait, _art != null ? _art.Character("player", ChibiExpression) : null);
             SetImage(_enemyPortrait, EnemyPortrait(enemyId));
 
             _logLines.Clear();
@@ -471,14 +474,15 @@ namespace JeanKenChan.Game.Battle
 
         private Texture2D EnemyPortrait(string enemyId)
         {
-            // 相手のIDは「en_ + キャラID」の約束（en_yankee → yankee）。絵が無ければ出さない
+            // 相手のIDは「en_ + キャラID」の約束（en_yankee → yankee）。
+            // ちびキャラが無ければ通常の立ち絵、それも無ければ出さない
             if (_art == null || enemyId == null)
             {
                 return null;
             }
 
             var characterId = enemyId.StartsWith("en_", StringComparison.Ordinal) ? enemyId.Substring(3) : enemyId;
-            return _art.Character(characterId, "normal");
+            return _art.Character(characterId, ChibiExpression);
         }
 
         private static string EffectLabel(WeaponEffect effect)

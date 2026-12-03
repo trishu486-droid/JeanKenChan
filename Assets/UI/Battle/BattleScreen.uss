@@ -34,7 +34,7 @@
     background-color: rgba(8, 12, 24, 0.45);
 }
 
-/* ---- 2人（今は全身の立ち絵で代用。ちびキャラができたら差し替える） ---- */
+/* ---- 2人（ちびキャラ。無いキャラは通常の立ち絵で代わりに出す） ---- */
 
 .bt-fighter {
     position: absolute;
@@ -44,8 +44,10 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
+/* ちびキャラは左向きに描かれているので、左に立つ主人公は左右反転して相手のほうを向かせる */
 .bt-fighter--player {
     left: 330px;
+    scale: -1 1;
 }
 
 .bt-fighter--enemy {
