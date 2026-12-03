@@ -1084,36 +1084,101 @@ JINGLES = [
 # 画像は Assets/Art/Characters/<id>/<id>_<名前>.png になる
 # =====================================================================
 
-_HEROINE_COMMON = [
-    ("笑顔", "smile", "a bright, happy smile",
-     "leaning forward slightly, one hand raised in a small cheerful wave near her cheek"),
-    ("照れ", "blush", "blushing and looking away, embarrassed",
-     "shoulders raised, fidgeting with her fingers in front of her chest, knees turned slightly inward"),
-    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks",
-     "both hands on her hips, leaning forward, one foot stamped down"),
-    ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears",
-     "shoulders slumped, both hands clasped tightly at her chest, head tilted down"),
-    ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open",
-     "leaning back a little, both hands raised in front of her chest with fingers spread"),
-    ("真剣", "serious", "serious and determined, a focused gaze",
-     "standing straight and facing forward, one fist clenched in front of her chest"),
-    ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile",
-     "scratching her cheek with one finger, the other arm hanging awkwardly, head tilted"),
-    ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed",
-     "hands clasped behind her back, head tilted happily to one side"),
+# ヒロイン共通の表情（顔）。体と手の動きはヒロインごとに変える（下の HEROINE_POSES）
+_HEROINE_FACES = [
+    ("笑顔", "smile", "a bright, happy smile"),
+    ("照れ", "blush", "blushing and looking away, embarrassed"),
+    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks"),
+    ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
+    ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
+    ("真剣", "serious", "serious and determined, a focused gaze"),
+    ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile"),
+    ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed"),
 ]
 
+HEROINE_POSES = {
+    # りぼん：クールな音ゲーマー。ヘッドホンとパーカーのポケットを使う
+    "ribbon": {
+        "smile": "a lazy little wave near her face, the other hand still in her hoodie pocket",
+        "blush": "pulling her big headphones up over her ears with both hands, turning her face away",
+        "angry": "arms crossed, tapping one foot, glaring sideways",
+        "sad": "hugging her headphones against her chest, shoulders drooping",
+        "surprised": "her headphones slipping off her neck, both hands raised to catch them",
+        "serious": "putting her headphones on with both hands, ready to play, in game mode",
+        "troubled": "scratching the back of her head, the other hand in her hoodie pocket",
+        "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
+    },
+    # めあ：甘えんぼのコンカフェ嬢。ハートの仕草と、薬指の絆創膏
+    "mea": {
+        "smile": "making a heart shape with both hands in front of her chest, leaning in",
+        "blush": "both hands covering her mouth, twisting her body shyly",
+        "angry": "pouting, both hands balled into small fists at her sides, puffing her cheeks",
+        "sad": "hugging herself, her right fingers touching the bandage on her left ring finger",
+        "surprised": "both hands over her mouth, leaning back",
+        "serious": "holding an empty serving tray tightly against her chest with both hands",
+        "troubled": "pressing the tips of her index fingers together in front of her chest",
+        "eyesclosed": "palms pressed together beside her cheek, head tilted sweetly",
+    },
+    # るん：地下アイドル。マイクとツインテール、アイドルらしい決めポーズ
+    "run": {
+        "smile": "a perfect idol pose, winking and making a finger heart toward the viewer",
+        "blush": "holding a small microphone up to hide the lower half of her face",
+        "angry": "one hand on her hip, pointing at the viewer like scolding a fan",
+        "sad": "holding a microphone low with both hands, shoulders down",
+        "surprised": "one hand over her mouth, the other clutching one of her twin tails",
+        "serious": "gripping a microphone with both hands in a firm stage stance",
+        "troubled": "twirling the end of a twin tail around one finger",
+        "eyesclosed": "both arms raised high in a cheerful idol cheer",
+    },
+    # 井上：クールなゼミ仲間。ノートとメガネ、肩かけバッグ
+    "inoue": {
+        "smile": "holding her notebook against her chest, a small, quiet smile",
+        "blush": "hiding the lower half of her face behind her notebook",
+        "angry": "snapping her notebook shut, arms crossed",
+        "sad": "gripping the strap of her shoulder bag tightly with both hands, looking down",
+        "surprised": "her glasses slipping down, one hand catching them",
+        "serious": "pushing up her glasses with one finger, a sharp glint on the lenses",
+        "troubled": "rubbing the back of her neck, looking off to the side",
+        "eyesclosed": "holding her notebook behind her back, head tilted",
+    },
+    # なーちゃん：元気でジャンブレ好きの嘘つき。手で「グー・チョキ・パー」
+    "nana": {
+        "smile": "thrusting a big peace sign (scissors) toward the viewer, leaning forward",
+        "blush": "rubbing the back of her head, laughing it off",
+        "angry": "stomping one foot, both fists pushed down by her sides",
+        "sad": "holding her left wrist with the hospital wristband in her right hand",
+        "surprised": "jumping up with both arms raised",
+        "serious": "holding out her fist toward the viewer as a challenge, ready to play rock-paper-scissors",
+        "troubled": "hands behind her back, rocking on her heels, eyes darting away as if caught in a lie",
+        "eyesclosed": "arms spread wide, spinning happily",
+    },
+}
+
+_HEROINE_SPECIAL = {
+    "ribbon": ("疲れ（手首を押さえる）", "tired", "exhausted, wincing in pain",
+               "hunched slightly, holding her right wrist tightly with her left hand"),
+    "mea": ("作り笑い", "forced", "a forced, hollow smile with sad eyes",
+            "hands clasped stiffly together near her chest in a too-perfect customer-service pose"),
+    "run": ("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears",
+            "a half-hearted idol pose, one hand gripping the hem of her skirt"),
+    "inoue": ("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk",
+              "arms crossed, one hand pushing up her glasses"),
+    "nana": ("泣き笑い", "tearsmile", "crying, but smiling",
+             "wiping tears with the back of one hand, the other hand making a small peace sign"),
+}
+
+
+def _heroine_set(hid):
+    return ([(label, key, face, HEROINE_POSES[hid][key]) for label, key, face in _HEROINE_FACES]
+            + [_HEROINE_SPECIAL[hid]])
+
+
 EXPRESSION_SETS = {
-    "ribbon": _HEROINE_COMMON + [("疲れ（手首を押さえる）", "tired", "exhausted, wincing in pain",
-                                  "hunched slightly, holding her right wrist tightly with her left hand")],
-    "mea": _HEROINE_COMMON + [("作り笑い", "forced", "a forced, hollow smile with sad eyes",
-                               "hands clasped stiffly together near her chest in a too-perfect customer-service pose")],
-    "run": _HEROINE_COMMON + [("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears",
-                               "a half-hearted idol pose, one hand gripping the hem of her skirt")],
-    "inoue": _HEROINE_COMMON + [("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk",
-                                 "arms crossed, one hand pushing up her glasses")],
-    "nana": _HEROINE_COMMON + [("泣き笑い", "tearsmile", "crying, but smiling",
-                                "wiping tears with the back of one hand, the other hand making a small peace sign")],
+    "ribbon": _heroine_set("ribbon"),
+    "mea": _heroine_set("mea"),
+    "run": _heroine_set("run"),
+    "inoue": _heroine_set("inoue"),
+    "nana": _heroine_set("nana"),
     "aki": [
         ("笑顔", "smile", "a friendly, cheerful smile", "giving a thumbs-up, notebook tucked under his other arm"),
         ("ニヤリ", "grin", "a teasing grin", "one hand on his chin, holding the notebook against his side"),
