@@ -79,7 +79,10 @@ if (!end.HasNextDay) { 夏休みおわり }
 
 - **キャラの通常立ち絵**（背景を透明にした PNG、1696×2528）：`Assets/Art/Characters/<id>/<id>_normal.png`
   - ribbon, mea, run, nana, inoue, aki, champion, shal, fly, yankee, player（主人公）, alien, wafuwafu
-  - 表情差分（`_smile` など）はまだ仮画像のまま。全員同じ大きさの画像なので、並べたときの縮尺は揃っている
+  - 表情差分（`_smile` など）は、りぼんとめあは本物に差し替え済み、るんも本物に差し替え済み（井上も表情9つとちびキャラ `inoue_chibi.png` が本物。専用は `inoue_cold.png`（見透かす）。メガネを外した姿 `inoue_noglasses.png` もある。なーちゃんは真剣以外の表情と専用の `nana_tearsmile.png`（泣き笑い）、ちびキャラ `nana_chibi.png` が本物。るいも5枚すべて本物。ちびキャラ `run_chibi.png` もあり。泣きぼくろが涙の形になっていた5枚は、丸い点に描き直し済み。るん専用は `run_holding.png`（こらえた笑顔））（`ribbon_tired.png` だけまだ仮画像。めあは専用の `mea_forced.png`（作り笑い）とちびキャラ `mea_chibi.png` もある）。アキ・フライ・シャル・ワフワフさん（`happy` 子ども向け、`cold` 大人向け、`blank` 洗脳、`sad` 中の人）の差分も本物。ちびキャラは主人公・フライ・チャンピオン・宇宙人・ヤンキーも本物。ほかのキャラはまだ仮画像のまま。全員同じ大きさの画像なので、並べたときの縮尺は揃っている
+  - りぼんの追加画像：`ribbon_chibi.png`（バトル画面用のちびキャラ）、`ribbon_staff_normal.png`（ゲーセン店員の服。服の切り替えの仕組みはまだ無いので、今は使わなくてよい）
+- **表情差分を作るのは主要キャラだけ**（ヒロイン5人は9つ（通常と合わせて10パターン）、あき4つ、フライ・しゃる3つ、るい4つ）。主人公は全身の立ち絵がほぼ出ないので、通常・後ろ姿・ちびキャラだけ。ほかのキャラは通常の1枚だけ
+- **会話で指定された表情の画像が無いときは、`<id>_normal.png` を出す**ように作っておく（脇役の `calm` や `cold` などはこれで済ませる）
 - **背景**（2000×1116 前後）：`Assets/Art/Backgrounds/<id>.png`
   - 行き先と同じ名前：`denkigai`（昼）、`maid_cafe`、`street_square`、`touge`
   - 新しく増えた名前：`room`（主人公の部屋・日常画面）、`denkigai_night`（デンキ街の夜）、`denkigai_alley`（裏路地。ライブハウスの入口）
@@ -96,6 +99,18 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **デッキ編成画面に「特殊能力」の枠を1つ足す**。選んだら `EquippedAbilityId` に入れる
 - バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したときに演出を出すと分かりやすい
 - 彼女の特典は「技」から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
+
+### 8. 曲（BGM）を鳴らす（新しい仕組み）
+
+- 曲は `Assets/Audio/Music/<id>.mp3`。id はプロンプト集（`docs/art-direction.md` の「曲（BGM）」）の曲の id。今は6曲だけで、あとから増える
+- 絵の `ArtLibrary` と同じやり方で、フォルダの曲を id で引ける一覧を自動で作る（曲を足すだけで使えるように）
+- 曲が無い id を頼まれたら、エラーにせず今の曲をそのまま流す（無音にもしない）
+- 同じ曲なら流し直さない。違う曲に変わるときは短くフェード。曲はまるごとループ
+- 今ある曲の割り当て：
+  - タイトル画面 `title`、メニュー画面 `menu`、名前入力 `name_entry`
+  - 1日の始まり（部屋で行き先を選ぶ）`daily_morning`、1日の終わり（夜のふりかえり）`daily_night`
+  - 決勝前の残り3日の日常 `summer_end`（`daily_morning` の代わり）
+- 設定画面に音量があれば、BGM の音量につなぐ
 
 ## 物語で決まったこと（要約）
 

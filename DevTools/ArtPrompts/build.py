@@ -80,7 +80,7 @@ def build_markdown():
         if c["expressions"]:
             w("表情差分:\n")
         for label, text in c["expressions"]:
-            w("- " + label + "：`" + text + "`")
+            w("- " + label + "：`" + P.expression(c["pos"], text) + "`")
         w("")
         if c["chibi"]:
             keep, hand = c["chibi"]
@@ -108,6 +108,21 @@ def build_markdown():
             w("```\n" + P.screen_prompt(sc) + "\n```\n")
             if sc["note"]:
                 w(sc["note"] + "\n")
+    w("### 曲（BGM）\n")
+    for item in P.MUSIC_TIPS:
+        w("- " + item)
+    w("")
+    for group, items in P.MUSIC_GROUPS:
+        w("#### " + group + "\n")
+        for mu in items:
+            w("##### " + mu["scene"] + "（" + mu["title"] + "）\n")
+            w("```\n" + P.music_prompt(mu) + "\n```\n")
+            if mu["note"]:
+                w(mu["note"] + "\n")
+    w("#### ジングル・効果音（Claude が作る）\n")
+    for name, when in P.JINGLES:
+        w("- " + name + "：" + when)
+    w("")
     w("### 仕上げ\n")
     for label, text, note in P.FINISHING:
         w("#### " + label + "\n")
@@ -149,7 +164,7 @@ def build_html():
     for c in P.CHARACTERS:
         nav.append('<a class="chip" href="#' + c["id"] + '"><i style="background:' + c["color"][1] + '"></i>'
                    + esc(c["name"]) + '</a>')
-    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#screens">画面</a>', '<a class="chip" href="#finish">仕上げ</a>',
+    nav += ['<a class="chip" href="#bg">背景</a>', '<a class="chip" href="#screens">画面</a>', '<a class="chip" href="#music">曲</a>', '<a class="chip" href="#finish">仕上げ</a>',
             '<a class="chip" href="#check">見るポイント</a>']
 
     cards = []
@@ -169,7 +184,7 @@ def build_html():
         rows = []
         for i, (label, text) in enumerate(c["expressions"]):
             full = P.expression(c["pos"], text)
-            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text) + '</span></div>'
+            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(" ／ ".join(text.split(" || ")[:2])) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
         if rows:
@@ -204,6 +219,22 @@ def build_html():
                        + ('<p class="note">' + esc(sc["note"]) + '</p>' if sc["note"] else '') + '</section>')
     scrtips = "".join('<li>' + esc(t) + '</li>' for t in P.SCREEN_TIPS)
 
+    mus = []
+    nmusic = 0
+    for group, items in P.MUSIC_GROUPS:
+        mus.append('<h3 class="sub">' + esc(group) + '</h3>')
+        for mu in items:
+            nmusic += 1
+            k = "mu-" + mu["key"]
+            meta = "曲名：" + mu["title"] + ("　／　ループ" if mu["loop"] else "　／　ループしない")
+            mus.append('<section class="card" id="' + k + '"><header class="card-head"><div class="who"><h3>'
+                       + esc(mu["scene"]) + '</h3></div>' + done_box(k) + '</header>'
+                       + '<p class="how">' + esc(meta) + '</p>'
+                       + prompt_block("m-" + mu["key"], P.music_prompt(mu))
+                       + ('<p class="note">' + esc(mu["note"]) + '</p>' if mu["note"] else '') + '</section>')
+    mustips = "".join('<li>' + esc(t) + '</li>' for t in P.MUSIC_TIPS)
+    jingles = "".join('<li><b>' + esc(n) + '</b>：' + esc(w_) + '</li>' for n, w_ in P.JINGLES)
+
     fin = []
     for i, (label, text, note) in enumerate(P.FINISHING):
         fin.append('<section class="card"><header class="card-head"><div class="who"><h3>' + esc(label)
@@ -223,7 +254,8 @@ def build_html():
         styleref=prompt_block("s-ref", P.STYLE_REF, "見本に合わせる一文（りぼん以外の先頭に入っている）"),
         exp=prompt_block("s-exp", P.expression("her", "a small, shy smile"), "表情差分の型"),
         cards="".join(cards), bgs="".join(bgs), fin="".join(fin), checks=checks, tips=tips,
-        screens="".join(scr), scrtips=scrtips, title=esc(P.TITLE), scrcount=nscreens,
+        screens="".join(scr), scrtips=scrtips,
+        music="".join(mus), mustips=mustips, jingles=jingles, muscount=nmusic, title=esc(P.TITLE), scrcount=nscreens,
         uistyle=prompt_block("s-ui", P.UI_STYLE, "画面の共通指定（各プロンプトに入っている）"),
         count=len(P.CHARACTERS), bgcount=len(P.BACKGROUNDS),
     )
@@ -334,7 +366,7 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
 <div class="wrap">
   <header>
     <h1>ジャンブレ！ 絵プロンプト</h1>
-    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所、画面 {scrcount} 枚。「コピー」を押して、そのまま貼り付けて使う。</p>
+    <p class="lede">Gemini で立ち絵・背景を作るためのプロンプト集。キャラ {count} 人、背景 {bgcount} か所、画面 {scrcount} 枚、曲 {muscount} 曲。「コピー」を押して、そのまま貼り付けて使う。</p>
   </header>
 
   <nav class="jump" aria-label="ページ内の移動"><div class="chips">{nav}</div></nav>
@@ -375,6 +407,15 @@ ul.plain {{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }}
     <ul class="plain">{scrtips}</ul>
     {uistyle}
     {screens}
+  </section>
+
+  <section class="group" id="music">
+    <h2>曲（BGM）</h2>
+    <p>Gemini（音楽生成）と Suno のどちらでも使える、{muscount} 曲分のプロンプト。全曲に共通の音の方向性が最後に入っている。</p>
+    <ul class="plain">{mustips}</ul>
+    {music}
+    <h3 class="sub">ジングル・効果音（Claude が作る）</h3>
+    <ul class="plain">{jingles}</ul>
   </section>
 
   <section class="group" id="finish">

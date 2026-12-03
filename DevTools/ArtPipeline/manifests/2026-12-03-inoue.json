@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "inoue": {
+   "smile": "UPLOADS/e328810e-image.jpg",
+   "blush": "UPLOADS/5f10e045-image.jpg",
+   "angry": "UPLOADS/89bcefab-image.jpg",
+   "sad": "UPLOADS/7663a175-image.jpg",
+   "surprised": "UPLOADS/4a143d3b-image.jpg",
+   "serious": "UPLOADS/002ce759-image.jpg",
+   "troubled": "UPLOADS/22d982fc-image.jpg",
+   "eyesclosed": "UPLOADS/9b9622b7-image.jpg",
+   "cold": "UPLOADS/8e2ea492-image.jpg"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "characters": {
+  "mea": "UPLOADS/58a9846d-image.jpg"
+ },
+ "variants": {
+  "mea": {
+   "smile": "UPLOADS/1d23fcd5-image.jpg",
+   "blush": "UPLOADS/db44c188-image.jpg",
+   "angry": "UPLOADS/a9369e05-image.jpg",
+   "sad": "UPLOADS/a9634d1d-image.jpg",
+   "surprised": "UPLOADS/698d7cbf-image.jpg",
+   "serious": "UPLOADS/452b67d8-image.jpg",
+   "troubled": "UPLOADS/b786c3a4-image.jpg",
+   "eyesclosed": "UPLOADS/83793810-image.jpg",
+   "forced": "UPLOADS/731ce4ea-image.jpg",
+   "chibi": "UPLOADS/c111b0c3-image.jpg"
+  }
+ }
+}

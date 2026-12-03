@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "run": {
+   "sad": "UPLOADS/a0fc0b18-image.jpg",
+   "troubled": "UPLOADS/5d32ce19-image.jpg",
+   "surprised": "UPLOADS/a892978a-image.jpg",
+   "blush": "UPLOADS/6220ff5e-image.jpg"
+  }
+ }
+}
