@@ -100,6 +100,18 @@ if (!end.HasNextDay) { 夏休みおわり }
 - バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したときに演出を出すと分かりやすい
 - 彼女の特典は「技」から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
 
+### 8. 曲（BGM）を鳴らす（新しい仕組み）
+
+- 曲は `Assets/Audio/Music/<id>.mp3`。id はプロンプト集（`docs/art-direction.md` の「曲（BGM）」）の曲の id。今は6曲だけで、あとから増える
+- 絵の `ArtLibrary` と同じやり方で、フォルダの曲を id で引ける一覧を自動で作る（曲を足すだけで使えるように）
+- 曲が無い id を頼まれたら、エラーにせず今の曲をそのまま流す（無音にもしない）
+- 同じ曲なら流し直さない。違う曲に変わるときは短くフェード。曲はまるごとループ
+- 今ある曲の割り当て：
+  - タイトル画面 `title`、メニュー画面 `menu`、名前入力 `name_entry`
+  - 1日の始まり（部屋で行き先を選ぶ）`daily_morning`、1日の終わり（夜のふりかえり）`daily_night`
+  - 決勝前の残り3日の日常 `summer_end`（`daily_morning` の代わり）
+- 設定画面に音量があれば、BGM の音量につなぐ
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
@@ -156,7 +168,3 @@ dotnet run --project DevTools/Prototype
 ```bash
 dotnet run --project DevTools/Prototype -- --playstyle all --summers 40
 ```
-
-### 曲（BGM）
-- `Assets/Audio/Music/` に6曲（`title` `menu` `name_entry` `daily_morning` `daily_night` `summer_end`）。ファイル名はプロンプト集の曲の id
-- 曲を鳴らす仕組みはまだ無い。Unity 側で、画面ごとにこの id の曲を流す BGM 再生を作る
