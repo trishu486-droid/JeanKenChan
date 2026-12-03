@@ -4,6 +4,7 @@ using System.Collections;
 using System.IO;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
@@ -24,6 +25,9 @@ namespace JeanKenChan.Game.Dev
     ///   w / l      … 戦っている最中なら、勝ち / 負けで決着させる
     ///   s&lt;手&gt;&lt;技&gt; … バトルで手と技を選ぶ（0 始まり。s02 ＝ グーのスペシャル）
     ///   go         … バトルで選んでいる技を出す
+    ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
+    ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
+    /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、実際に出ている音の大きさ）。
     /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
     /// 全部撮り終えたら終了する。
     /// </summary>
@@ -99,6 +103,16 @@ namespace JeanKenChan.Game.Dev
                 {
                     battle?.Confirm();
                 }
+                else if (step.Length > 1 && step[0] == 'p' && loop != null && loop.Music != null)
+                {
+                    loop.Music.Play(step.Substring(1));
+                }
+                else if (step.Length > 1 && step[0] == 't' &&
+                         float.TryParse(step.Substring(1), System.Globalization.NumberStyles.Float,
+                             System.Globalization.CultureInfo.InvariantCulture, out var seconds))
+                {
+                    yield return new WaitForSecondsRealtime(seconds);
+                }
                 else if (step.Length == 3 && step[0] == 's')
                 {
                     battle?.Select(step[1] - '0', step[2] - '0');
@@ -124,9 +138,43 @@ namespace JeanKenChan.Game.Dev
                 var texture = ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(Folder, "shot_" + i.ToString("00") + ".png"), texture.EncodeToPNG());
                 Destroy(texture);
+                LogMusic(i, step, loop != null ? loop.Music : null);
             }
 
             Application.Quit();
+        }
+
+        private readonly float[] _samples = new float[1024];
+
+        private void LogMusic(int index, string step, MusicPlayer music)
+        {
+            var line = index.ToString("00") + " [" + step + "] ";
+            if (music == null)
+            {
+                line += "MusicPlayer なし";
+            }
+            else
+            {
+                var source = music.CurrentSource;
+                var clip = source != null ? source.clip : null;
+                line += "曲=" + (music.CurrentId ?? "なし") +
+                        " clip=" + (clip != null ? clip.name + "(" + clip.length.ToString("0.0") + "s)" : "なし") +
+                        " playing=" + (source != null && source.isPlaying) +
+                        " time=" + (source != null ? source.time.ToString("0.00") : "-") +
+                        " vol=" + (source != null ? source.volume.ToString("0.00") : "-") +
+                        " loop=" + (source != null && source.loop);
+            }
+
+            // 実際に鳴っている音（全体の出力）の大きさ。0 なら無音
+            AudioListener.GetOutputData(_samples, 0);
+            var sum = 0f;
+            foreach (var sample in _samples)
+            {
+                sum += sample * sample;
+            }
+
+            line += " rms=" + Mathf.Sqrt(sum / _samples.Length).ToString("0.0000");
+            File.AppendAllText(Path.Combine(Folder, "music.log"), line + "\n");
         }
 
         private static IEnumerator Frames(int count)

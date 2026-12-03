@@ -72,9 +72,11 @@ Edit → Project Settings:
 |---|---|
 | Main シーンを作り直す | Main シーンと UI の設定をコードから作り直す（シーンで手を加えた部分は消える） |
 | 絵の一覧を作り直す | `Assets/Art/ArtLibrary.asset` を作り直す。画像を足すと自動で走るので、ふだんは不要 |
+| 曲の一覧を作り直す | `Assets/Audio/MusicLibrary.asset` を作り直す。曲を足すと自動で走るので、ふだんは不要 |
 
 - 絵は `Art/Characters/<キャラID>/<キャラID>_<表情>.png`、`Art/Backgrounds/<行き先ID>.png` の名前で置けば画面に出る。
   表情の絵が無ければ通常顔（`_normal`）で代わりに出す
+- 曲は `Audio/Music/<曲ID>.mp3` の名前で置けば使える（曲ID は `Core/Progress/MusicIds.cs`）。まだ無い曲を頼まれたときは、今の曲がそのまま流れる
 
 ## 6. Git
 

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b761f982cbd3854eaa393c26008f59a, type: 3}
+  m_Name: MusicLibrary
+  m_EditorClassIdentifier: JeanKenChan.Game::JeanKenChan.Game.Audio.MusicLibrary
+  _tracks:
+  - Key: daily_morning
+    Clip: {fileID: 8300000, guid: 4a9e01aa609f9144bad45e5411459fe1, type: 3}
+  - Key: daily_night
+    Clip: {fileID: 8300000, guid: 298361e57fab1eb4faeb907e70578c85, type: 3}
+  - Key: menu
+    Clip: {fileID: 8300000, guid: 9fd23f12cf7df8b409853e5d0b26227d, type: 3}
+  - Key: name_entry
+    Clip: {fileID: 8300000, guid: 813e14d7c0a3cc3459750034577d4c03, type: 3}
+  - Key: summer_end
+    Clip: {fileID: 8300000, guid: 3debf14558381b44f9bfb146b7b99247, type: 3}
+  - Key: title
+    Clip: {fileID: 8300000, guid: c70177e70a02fd244bac56be32115c1e, type: 3}

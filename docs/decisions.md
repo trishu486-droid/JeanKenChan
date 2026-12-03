@@ -323,3 +323,12 @@
   - `daily_night`：Last Save Before Sleep（約80 BPM）
   - `summer_end`：Save Point at Sunset
 - まだループ用の切り出しはしていない（どれも3分前後の1曲まるごと）。鳴らす仕組みは Unity 側で作る
+
+### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）
+- 曲の一覧 `Assets/Audio/MusicLibrary.asset` を、絵の一覧と同じく自動で作る（`Audio/Music` に mp3 / ogg / wav を置くと更新）。曲は長いので読み込みは Streaming にそろえる
+- 流すのは `MusicPlayer`（Main シーンの `MusicPlayer`）。同じ曲なら流し直さない。曲が無い id なら今の曲をそのまま流す。切り替えは 0.8 秒のクロスフェード。曲はまるごとループ
+- 割り当ての決まりは Core の `MusicIds`（テストあり）。1日の始まり（朝のイベントから行き先選び、会話・バトル中も）は `daily_morning`、夜（`EndDay` のあとのイベントとふりかえり）は `daily_night`
+- `summer_end` は決勝の3日前（57〜59日目）から。**決勝の日（60日目）の朝も `summer_end` のまま**にした（決勝の日の曲は、バトルの曲ができたらそちらが受け持つ）。日数は `GameRules.SummerEndDays`
+- タイトル・メニュー・名前入力の画面はまだ無いので、`title` `menu` `name_entry` はまだどこからも流していない（画面を作ったら `MusicPlayer.Play(MusicIds.Title)` などを呼ぶ）
+- 設定画面もまだ無い。音量は `MusicPlayer.Volume`（0〜1、既定 0.8。PlayerPrefs に保存）を用意したので、設定画面ができたらそこにつなぐ
+- いまの曲は1曲まるごとなので、曲の終わり（消えていく部分）からそのまま頭に戻る。ループ用の切り出しをすれば、つなぎ目が自然になる

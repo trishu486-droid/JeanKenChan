@@ -17,6 +17,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>裏ボス（宇宙人襲来）の発生日。</summary>
         public int AlienDay { get; set; } = 59;
 
+        /// <summary>決勝前の「夏の終わり」の日数。この日数ぶん前から、日常の曲が夏の終わりの曲になる。</summary>
+        public int SummerEndDays { get; set; } = 3;
+
         /// <summary>1日あたりの行動回数。標準は1回。2にすると昼・夜の2行動になる（それ以外の値は1として扱う）。</summary>
         public int SlotsPerDay { get; set; } = 1;
 

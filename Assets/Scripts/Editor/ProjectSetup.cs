@@ -1,5 +1,6 @@
 using System;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
@@ -53,6 +54,7 @@ namespace JeanKenChan.EditorTools
         public static void Setup(bool rebuildScene)
         {
             ArtLibraryBuilder.Rebuild();
+            MusicLibraryBuilder.Rebuild();
             EnsurePanelSettings();
             AssetDatabase.SaveAssets();
 
@@ -92,9 +94,10 @@ namespace JeanKenChan.EditorTools
             var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUxmlPath);
             var battleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(BattleUxmlPath);
-            if (art == null || panelSettings == null || uxml == null || battleUxml == null)
+            var music = AssetDatabase.LoadAssetAtPath<MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            if (art == null || panelSettings == null || uxml == null || battleUxml == null || music == null)
             {
-                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / PanelSettings / 会話とバトルの UXML）。");
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話とバトルの UXML）。");
             }
 
             var cameraObject = new GameObject("Main Camera");
@@ -104,6 +107,7 @@ namespace JeanKenChan.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             cameraObject.transform.position = new Vector3(0, 0, -10);
+            cameraObject.AddComponent<AudioListener>();
 
             var eventSystem = new GameObject("EventSystem");
             eventSystem.AddComponent<EventSystem>();
@@ -125,9 +129,13 @@ namespace JeanKenChan.EditorTools
             var battle = battleObject.AddComponent<BattleScreen>();
             SetReference(battle, "_art", art);
 
+            var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
+            SetReference(musicPlayer, "_library", music);
+
             var loop = new GameObject("DayLoop").AddComponent<DayLoop>();
             SetReference(loop, "_screen", screen);
             SetReference(loop, "_battle", battle);
+            SetReference(loop, "_music", musicPlayer);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             Debug.Log("Main シーンを作りました: " + MainScenePath);
