@@ -1109,7 +1109,7 @@ HEROINE_POSES = {
         "blush": "pulling her big headphones up over her ears with both hands, turning her face away",
         "angry": "arms crossed, tapping one foot, glaring sideways",
         "sad": "hugging her headphones against her chest, shoulders drooping",
-        "surprised": "her headphones slipping off her neck, both hands raised to catch them",
+        "surprised": "leaning back a little, both hands raised in front of her chest with fingers spread, one foot stepping back",
         "serious": "putting her headphones on with both hands, ready to play, in game mode",
         "troubled": "scratching the back of her head, the other hand in her hoodie pocket",
         "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
@@ -1210,7 +1210,7 @@ EXPRESSION_SETS = {
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
     "ribbon": ("glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, "
-               "forehead not showing) and a bright cyan inner color; cyan eyes; big white headphones with cyan accents resting around her neck, not on her head; light gray "
+               "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray "
                "cropped hoodie with cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
                "with no stains or extra patterns, nothing worn under it at the neck; small blank "
                "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim"),
