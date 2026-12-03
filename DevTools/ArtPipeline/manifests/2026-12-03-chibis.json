@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "player": {
+   "chibi": "UPLOADS/789b6d6b-image.jpg"
+  },
+  "fly": {
+   "chibi": "UPLOADS/2aa6350d-image.jpg"
+  },
+  "champion": {
+   "chibi": "UPLOADS/4c48654b-image.jpg"
+  },
+  "alien": {
+   "chibi": "UPLOADS/7c86fffb-image.jpg"
+  }
+ },
+ "keepEnclosed": [
+  "player",
+  "fly",
+  "champion",
+  "alien"
+ ]
+}

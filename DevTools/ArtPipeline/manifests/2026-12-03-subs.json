@@ -1,0 +1,26 @@
+{
+ "variants": {
+  "shal": {
+   "smile": "UPLOADS/c25cb1f9-image.jpg",
+   "sad": "UPLOADS/d42788fc-image.jpg",
+   "surprised": "UPLOADS/504a66ac-image.jpg"
+  },
+  "fly": {
+   "smirk": "UPLOADS/2debe86e-image.jpg",
+   "surprised": "UPLOADS/beca38d8-image.jpg",
+   "sweat": "UPLOADS/ebdacd4d-image.jpg"
+  },
+  "aki": {
+   "smile": "UPLOADS/c0d16c0c-image.jpg",
+   "grin": "UPLOADS/0b768ef4-image.jpg",
+   "serious": "UPLOADS/7859f8f2-image.jpg",
+   "surprised": "UPLOADS/5bc35d34-image.jpg"
+  },
+  "wafuwafu": {
+   "happy": "UPLOADS/5b033558-image.jpg",
+   "cold": "UPLOADS/c5cfb01b-image.jpg",
+   "blank": "UPLOADS/6ad8dd6f-image.jpg",
+   "sad": "UPLOADS/d023cadb-image.jpg"
+  }
+ }
+}
