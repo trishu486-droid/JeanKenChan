@@ -509,10 +509,6 @@ BACKGROUNDS = [
     ("ジム（コスト）", "gym",
      "A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, "
      "weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.", None),
-    ("ラーメン屋（夜・プロローグ）", "ramen",
-     "A small, old ramen shop counter on a back street of a big Japanese city at night. Steam rising from bowls, a worn wooden counter, "
-     "paper lanterns, a TV on a high shelf, warm yellow light. Cozy and a little shabby. No people. No readable text, no "
-     "logos. 16:9 landscape.", "プロローグで、振られた主人公にあきがラーメンをおごる場所。"),
     ("雑居ビルの屋上（夜・ワフワフさん）", "rooftop",
      "The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air "
      "conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, "
@@ -956,13 +952,9 @@ SCREEN_GROUPS = [
                "tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.\n\n"
                "No text, letters, logos or user interface anywhere. 16:9.",
                kind="cg", attach="主人公の通常の立ち絵",
-               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はラーメン屋のあき）。"
+               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。"
                     "元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
                     "目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。"),
-        screen("cg_ramen", "ラーメン屋のあき（プロローグ）",
-               "Inside a small ramen shop at night. " + FRIEND[0].upper() + FRIEND[1:] + " sits at the counter grinning "
-               "and pushing a bowl of ramen toward the viewer, as if saying \"so, let's enter the tournament\". Warm "
-               "steam and yellow light.", kind="cg", attach="あきの立ち絵"),
         screen("cg_run_reveal", "るんの正体が明かされる（ライブ）",
                "A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from "
                "the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's "
@@ -990,7 +982,7 @@ SCREEN_GROUPS = [
                "Neon below, eerie silence.",
                kind="cg", attach="ワフワフさんの「洗脳」"),
         screen("cg_wafu_news", "逮捕のニュース",
-               "A small TV screen in a ramen shop showing a news report: a mascot costume being pushed into a police car "
+               "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
                "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
                "around it.",
                kind="cg", attach="ワフワフさんの立ち絵"),

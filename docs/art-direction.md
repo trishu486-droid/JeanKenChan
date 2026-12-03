@@ -765,14 +765,6 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-#### ラーメン屋（夜・プロローグ）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small, old ramen shop counter on a back street of a big Japanese city at night. Steam rising from bowls, a worn wooden counter, paper lanterns, a TV on a high shelf, warm yellow light. Cozy and a little shabby. No people. No readable text, no logos. 16:9 landscape.
-```
-
-プロローグで、振られた主人公にあきがラーメンをおごる場所。
-
 #### 雑居ビルの屋上（夜・ワフワフさん）
 
 ```
@@ -1299,17 +1291,7 @@ Composition: a wide cinematic shot. The hero is small to medium-sized, slightly 
 No text, letters, logos or user interface anywhere. 16:9.
 ```
 
-名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はラーメン屋のあき）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。
-
-##### ラーメン屋のあき（プロローグ）
-
-貼るもの：あきの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-Inside a small ramen shop at night. The hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt sits at the counter grinning and pushing a bowl of ramen toward the viewer, as if saying "so, let's enter the tournament". Warm steam and yellow light.
-```
+名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。
 
 ##### るんの正体が明かされる（ライブ）
 
@@ -1368,7 +1350,7 @@ Late at night on the rooftop of a small building in an electric town, the mascot
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-A small TV screen in a ramen shop showing a news report: a mascot costume being pushed into a police car at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred around it.
+A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred around it.
 ```
 
 ##### 面会室の中の人

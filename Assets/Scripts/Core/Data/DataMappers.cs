@@ -489,6 +489,7 @@ namespace JeanKenChan.Core.Data
                     Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
+                    Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,

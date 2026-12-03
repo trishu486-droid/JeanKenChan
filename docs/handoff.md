@@ -112,6 +112,13 @@ if (!end.HasNextDay) { 夏休みおわり }
   - 決勝前の残り3日の日常 `summer_end`（`daily_morning` の代わり）
 - 設定画面に音量があれば、BGM の音量につなぐ
 
+### 9. プロローグの場面転換（新しい仕組み）
+
+- 会話のノードに `background`（背景のID）が付いたら、**そのノードから背景を切り替える**。書いていなければ前の背景のまま。切り替えは短い暗転かクロスフェード
+- `dlg_prologue` は、雨の場面（`prologue_rain`）→ デンキ街（`denkigai`）と切り替わる。雨の絵はイベントCGで、できたら `Art/Backgrounds/prologue_rain.png` に置く（それまでは仮画像）
+- 元カノ（`ex_girlfriend`）は**立ち絵を出さない**。名前の欄だけ出して、文字を流す
+- `ev_tutorial_yankee` と `dlg_tutorial_yankee` は消した。プロローグの会話の最後にヤンキーに絡まれて、`ev_prologue` のバトル（`en_yankee`）がそのまま始まる
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

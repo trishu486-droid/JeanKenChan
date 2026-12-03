@@ -211,6 +211,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   （読み込み時に検出して止めるようにしてある）
 - `speaker` を省くとナレーション
 - `expression` は立ち絵の表情差分ID（絵が決まるまでは好きな名前でよい）
+- `background` を書くと、**そのノードから背景が切り替わる**（背景のID。`Art/Backgrounds` のファイル名）。書かなければ直前の背景のまま。プロローグのように会話の途中で場面が変わるときに使う
 - 選択肢の `effects` は `events.json` の `effects` と同じ形
 
 ## セーブデータ
