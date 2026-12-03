@@ -155,23 +155,29 @@ CHARACTERS = [
         body=("an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous "
               "build. Long, fluffy pastel light-blue twin tails with white star-shaped hair clips and see-through blue "
               "ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. "
-              "Exactly one tiny, perfectly round dark-brown dot-shaped mole on her upper cheek, just below the outer corner of her left eye: a simple small dot, not a tear, not a teardrop, not a drop shape. No other moles or marks anywhere on her face (none near the mouth). A completely flat chest, no visible bust. A stylish pastel blue and white idol stage costume: a frilled "
+              "Exactly one tiny, perfectly round dark-brown dot-shaped mole on her upper cheek, just below the outer corner of the eye on the left side of the picture as the viewer sees it: a simple small dot, not a tear, not a teardrop, not a drop shape. No other moles or marks anywhere on her face (none near the mouth). A completely flat chest, no visible bust. A stylish pastel blue and white idol stage costume: a frilled "
               "top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white "
               "lace gloves, and white knee-high boots with blue ribbons. A small microphone-shaped charm on her belt."),
         expressions=[("驚き", "surprised, eyes wide open"),
                      ("こらえた笑顔（正体がばれそうな場面）", "a strained smile, as if holding back tears")],
         extras=[("泣きぼくろだけ直す（通常の立ち絵を貼って）",
-                 "Edit only a small area of the attached image: the cheek just below her left eye. Everything else in "
+                 "Edit only a small area of the attached image: the cheek just below the eye on the left side of the picture as the viewer sees it. Everything else in "
                  "the image stays pixel-for-pixel identical. In that small area, replace the mark with one tiny, round, "
                  "dark-brown dot, like a small mole, about the size of the white highlight in her eye."),
-                ("るい（素顔）— るんと同じ会話で続けて",
-                 "Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair "
-                 "is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and "
-                 "the same tiny round dot-shaped mole under the left eye (a simple dot, not a tear), so that someone looking closely could tell it is the same "
-                 "person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his "
-                 "hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. "
-                 "Plain solid light gray background, no text. Portrait orientation, 2:3.")],
-        chibi=("the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below her left eye (a simple small dot, not a tear and not a drop shape)", "choki"),
+                ("るい（素顔）— るんの通常の立ち絵を貼って、新しい会話で",
+                 "Draw the same person as in the attached image, as he looks in private when he is off duty. The twin "
+                 "tails were a wig. Keep exactly the same face shape, the same large sparkling light-blue eyes with "
+                 "star-shaped highlights and long lashes, and the same tiny round dark dot-shaped mole below the eye on "
+                 "the left side of the picture, exactly where it is in the attached image. He is a strikingly pretty, "
+                 "androgynous young man, slender and delicate, pretty enough to pass for a girl. His real hair: soft, "
+                 "slightly long black hair with layered strands and bangs falling just over his eyebrows. No makeup. "
+                 "An off-duty idol's disguise: a plain black cap worn low, a black face mask pulled down under his chin, "
+                 "one small silver star stud earring, an oversized charcoal hoodie with pastel light-blue drawstrings over "
+                 "a white T-shirt, slim black pants, and white sneakers with pastel light-blue soles. He stands with his "
+                 "hands in the hoodie's front pocket and his shoulders slightly hunched, with a calm, guarded, slightly "
+                 "lonely expression. Full body from the top of the cap to the shoes, nothing cut off. Same art style. "
+                 "No text and no logos anywhere. Plain solid light gray background. Portrait orientation, 2:3.")],
+        chibi=("the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape)", "choki"),
         note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
     ),
     dict(
@@ -1234,7 +1240,7 @@ KEEP_DETAILS = {
                "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
-    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of her left eye (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
+    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
             "pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
@@ -1248,6 +1254,10 @@ KEEP_DETAILS = {
 # 立ち絵の id（絵のプロンプトの id）と、ゲームのデータの id の対応
 EXPRESSION_ID = {"hero": "player"}
 
+RUI_KEEP = ("sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the "
+            "left side of the picture; soft slightly long black hair; black cap; black mask pulled down under his chin; "
+            "silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; slim black pants; white sneakers")
+
 for _c in CHARACTERS:
     _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
     if _sid in EXPRESSION_SETS:
@@ -1260,7 +1270,7 @@ for _c in CHARACTERS:
         # るい（素顔）の表情差分。るいの立ち絵を作った会話の続きで作る
         for _label, _key, _text in [
                 ("るい：笑顔", "smile", "a small, gentle smile || hands in his hoodie pocket, head tilted slightly"),
-                ("るい：照れ", "blush", "blushing and looking away || pulling the hood forward with one hand to hide his face"),
+                ("るい：照れ", "blush", "blushing and looking away || pulling the brim of his cap down with one hand to hide his eyes"),
                 ("るい：悲しみ", "sad", "sad, eyes downcast || arms wrapped around himself, shoulders hunched"),
                 ("るい：驚き", "surprised", "surprised, eyes wide open || hands out of his pocket, taking a half step back")]:
-            _c["extras"] = list(_c["extras"]) + [(_label + "（rui_" + _key + "）", expression("his", _text))]
+            _c["extras"] = list(_c["extras"]) + [(_label + "（rui_" + _key + "）", expression("his", _text + " || " + RUI_KEEP))]
