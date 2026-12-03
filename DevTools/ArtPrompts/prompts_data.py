@@ -155,7 +155,7 @@ CHARACTERS = [
         body=("an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous "
               "build. Long, fluffy pastel light-blue twin tails with white star-shaped hair clips and see-through blue "
               "ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. "
-              "A small teardrop mole under her left eye. A stylish pastel blue and white idol stage costume: a frilled "
+              "A tiny round dark beauty mark just below her left eye (a simple small dot, not a tear and not a drop shape). A stylish pastel blue and white idol stage costume: a frilled "
               "top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white "
               "lace gloves, and white knee-high boots with blue ribbons. A small microphone-shaped charm on her belt."),
         expressions=[("驚き", "surprised, eyes wide open"),
@@ -163,11 +163,11 @@ CHARACTERS = [
         extras=[("るい（素顔）— るんと同じ会話で続けて",
                  "Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair "
                  "is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and "
-                 "the same teardrop mole under the left eye, so that someone looking closely could tell it is the same "
+                 "the same tiny round beauty mark under the left eye (a simple dot, not a tear), so that someone looking closely could tell it is the same "
                  "person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his "
                  "hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. "
                  "Plain solid light gray background, no text. Portrait orientation, 2:3.")],
-        chibi=("the same pastel light-blue twin tails, the same idol costume, and the teardrop mole under her left eye", "choki"),
+        chibi=("the same pastel light-blue twin tails, the same idol costume, and a tiny round dark beauty mark just below her left eye (a simple small dot, not a tear and not a drop shape)", "choki"),
         note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
     ),
     dict(
@@ -1230,7 +1230,7 @@ KEEP_DETAILS = {
                "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
-    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
+    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; a tiny round dark beauty mark just below her left eye (a simple small dot, not a tear and not a drop shape); "
             "pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
