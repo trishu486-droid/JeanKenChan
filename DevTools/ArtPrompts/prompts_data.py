@@ -44,7 +44,8 @@ def expression(pos, text):
                 + ("Keep these details unchanged: " + keep + ". " if keep else "")
                 + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
                 "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
-                "Do not add any new objects, logos, symbols, or effects. Plain solid light gray background.")
+                "Both feet stay on the ground unless the pose says otherwise. Do not add any new objects, text, logos, "
+                "symbols, motion lines, or effects. Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
 
@@ -1094,7 +1095,7 @@ JINGLES = [
 _HEROINE_FACES = [
     ("笑顔", "smile", "a bright, happy smile"),
     ("照れ", "blush", "blushing and looking away, embarrassed"),
-    ("怒り", "angry", "annoyed and pouting, with furrowed eyebrows"),
+    ("怒り", "angry", "clearly angry, glaring with sharp eyes, eyebrows drawn together, mouth pressed into a tight frown"),
     ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
     ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
     ("真剣", "serious", "serious and determined, a focused gaze"),
@@ -1107,7 +1108,7 @@ HEROINE_POSES = {
     "ribbon": {
         "smile": "a lazy little wave near her face, the other hand still in her hoodie pocket",
         "blush": "pulling her big headphones up over her ears with both hands, turning her face away",
-        "angry": "arms crossed, tapping one foot, glaring sideways",
+        "angry": "arms crossed, weight on one leg, both feet on the ground, glaring sideways with a sharp look",
         "sad": "hugging her headphones against her chest, shoulders drooping",
         "surprised": "leaning back a little, both hands raised in front of her chest with fingers spread, one foot stepping back",
         "serious": "putting her headphones on with both hands, ready to play, in game mode",
@@ -1118,7 +1119,7 @@ HEROINE_POSES = {
     "mea": {
         "smile": "making a heart shape with both hands in front of her chest, leaning in",
         "blush": "both hands covering her mouth, twisting her body shyly",
-        "angry": "pouting, both hands balled into small fists at her sides, puffing her cheeks",
+        "angry": "both hands balled into small fists at her sides, leaning forward slightly",
         "sad": "hugging herself, her right fingers touching the bandage on her left ring finger",
         "surprised": "both hands over her mouth, leaning back",
         "serious": "holding an empty serving tray tightly against her chest with both hands",
@@ -1151,7 +1152,7 @@ HEROINE_POSES = {
     "nana": {
         "smile": "thrusting a big peace sign (scissors) toward the viewer, leaning forward",
         "blush": "rubbing the back of her head, laughing it off",
-        "angry": "stomping one foot, both fists pushed down by her sides",
+        "angry": "both fists pushed down by her sides, leaning forward, feet planted firmly",
         "sad": "holding her left wrist with the hospital wristband in her right hand",
         "surprised": "jumping up with both arms raised",
         "serious": "holding out her fist toward the viewer as a challenge, ready to play rock-paper-scissors",
