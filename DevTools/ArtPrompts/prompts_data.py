@@ -204,7 +204,9 @@ CHARACTERS = [
                      ("気づかれて身構える", "startled and tense, as if she has been recognized")],
         extras=[("メガネを外す（山場の解決）",
                  "Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, "
-                 "as if facing an opponent at last.")],
+                 "as if facing an opponent at last. Both hands are empty, clenched into loose fists at her sides. Exactly one small "
+                 "leather shoulder bag, worn the same way as in the attached image (never a second bag), and nothing else "
+                 "added.")],
         chibi=("the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses", "gu"),
         note="",
     ),

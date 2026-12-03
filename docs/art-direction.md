@@ -280,7 +280,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 **メガネを外す（山場の解決）**
 
 ```
-Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, as if facing an opponent at last.
+Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, as if facing an opponent at last. Both hands are empty, clenched into loose fists at her sides. Exactly one small leather shoulder bag, worn the same way as in the attached image (never a second bag), and nothing else added.
 ```
 
 表情差分:
