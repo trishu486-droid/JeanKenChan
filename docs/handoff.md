@@ -156,3 +156,7 @@ dotnet run --project DevTools/Prototype
 ```bash
 dotnet run --project DevTools/Prototype -- --playstyle all --summers 40
 ```
+
+### 曲（BGM）
+- `Assets/Audio/Music/` に6曲（`title` `menu` `name_entry` `daily_morning` `daily_night` `summer_end`）。ファイル名はプロンプト集の曲の id
+- 曲を鳴らす仕組みはまだ無い。Unity 側で、画面ごとにこの id の曲を流す BGM 再生を作る

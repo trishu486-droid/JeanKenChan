@@ -298,3 +298,14 @@
 - アキ・フライ・シャルの表情、ワフワフさんの4枚、主人公・フライ・チャンピオン・宇宙人のちびキャラを取り込んだ
 - ワフワフさんは表情が変わらないので、ポーズを差分名に当てた：`happy`＝子ども向け、`cold`＝大人向け、`blank`＝洗脳（目が青く光る）、`sad`＝中の人
 - 取り込んだあとで手で消したもの：`wafuwafu_happy` の下に写り込んだ子ども、`wafuwafu_cold` の画像の端で切れていた風船とひも、`alien_chibi` の床の影
+
+### 曲（BGM）の置き場所（2026-12-03）
+- 曲は `Assets/Audio/Music/<id>.mp3`（id はプロンプト集の曲の id）。Git LFS で管理
+- 最初の6曲を取り込んだ。生成サービスが付けた曲名とテンポから、プロンプト集のどの曲かを当てた
+  - `title`：Three Rounds of Summer（約144 BPM）
+  - `menu`：Save Slot One
+  - `name_entry`：Morning at the Gate（約1分45秒の短い曲）
+  - `daily_morning`：Seven O'Clock Sun
+  - `daily_night`：Last Save Before Sleep（約80 BPM）
+  - `summer_end`：Save Point at Sunset
+- まだループ用の切り出しはしていない（どれも3分前後の1曲まるごと）。鳴らす仕組みは Unity 側で作る
