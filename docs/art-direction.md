@@ -330,12 +330,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 Same character, same outfit and art style, seen from behind at a slight angle, standing with his right fist clenched at his side, facing an unseen opponent.
 ```
 
-表情差分:
-
-- ふっと笑う（smile）：`a small, cool half-smile; his eyes stay hidden by his bangs`
-- 驚き（surprised）：`slightly surprised, lips parted; his eyes stay hidden by his bangs`
-- 本気（serious）：`jaw set and lips pressed together in determination; his eyes stay hidden by his bangs`
-- 照れ（blush）：`a faint blush, looking away; his eyes stay hidden by his bangs`
 
 バトル用ちびキャラ（グー）:
 

@@ -1074,7 +1074,7 @@ JINGLES = [
 
 
 # =====================================================================
-# 表情差分：主人公と主要キャラだけ。名前（smile など）は会話データの expression とそろえる
+# 表情差分：主要キャラだけ（主人公は全身の立ち絵がほぼ出ないので、通常・後ろ姿・ちびキャラだけ）。名前（smile など）は会話データの expression とそろえる
 # 画像は Assets/Art/Characters/<id>/<id>_<名前>.png になる
 # =====================================================================
 
@@ -1094,12 +1094,6 @@ EXPRESSION_SETS = {
     "run": _HEROINE_COMMON + [("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears")],
     "inoue": _HEROINE_COMMON + [("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk")],
     "nana": _HEROINE_COMMON + [("泣き笑い", "tearsmile", "crying, but smiling")],
-    "player": [
-        ("ふっと笑う", "smile", "a small, cool half-smile; his eyes stay hidden by his bangs"),
-        ("驚き", "surprised", "slightly surprised, lips parted; his eyes stay hidden by his bangs"),
-        ("本気", "serious", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs"),
-        ("照れ", "blush", "a faint blush, looking away; his eyes stay hidden by his bangs"),
-    ],
     "aki": [
         ("笑顔", "smile", "a friendly, cheerful smile"),
         ("ニヤリ", "grin", "a teasing grin"),
