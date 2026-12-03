@@ -202,7 +202,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 **泣きぼくろだけ直す（通常の立ち絵を貼って）**
 
 ```
-Edit the attached image. This is a tiny retouch only: do not redraw the character. Keep everything exactly the same: same face, expression, wink, hair, outfit, body shape and completely flat chest, pose, colors, line art, art style, and framing. The only change is the mark under her left eye: it must be exactly one tiny, perfectly round dark-brown dot-shaped mole on the upper cheek, just below the outer corner of the eye, about as small as the highlight in her eye. It is a mole, not a tear, not a teardrop, not a drop shape, and not a sticker. Remove any tear-shaped mark. No other moles or marks anywhere on the face (none near the mouth). Plain solid light gray background.
+Edit only a small area of the attached image: the cheek just below her left eye. Everything else in the image stays pixel-for-pixel identical. In that small area, replace the mark with one tiny, round, dark-brown dot, like a small mole, about the size of the white highlight in her eye.
 ```
 
 **るい（素顔）— るんと同じ会話で続けて**
