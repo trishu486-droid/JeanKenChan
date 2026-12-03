@@ -1,5 +1,6 @@
 using System;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
@@ -23,6 +24,7 @@ namespace JeanKenChan.EditorTools
         public const string PanelSettingsPath = "Assets/UI/PanelSettings.asset";
         public const string ThemePath = "Assets/UI/Theme/RuntimeTheme.tss";
         public const string DialogueUxmlPath = "Assets/UI/Dialogue/DialogueScreen.uxml";
+        public const string BattleUxmlPath = "Assets/UI/Battle/BattleScreen.uxml";
 
         [MenuItem("JeanKenChan/Main シーンを作り直す")]
         public static void RebuildMainSceneFromMenu()
@@ -52,6 +54,7 @@ namespace JeanKenChan.EditorTools
         public static void Setup(bool rebuildScene)
         {
             ArtLibraryBuilder.Rebuild();
+            MusicLibraryBuilder.Rebuild();
             EnsurePanelSettings();
             AssetDatabase.SaveAssets();
 
@@ -90,9 +93,11 @@ namespace JeanKenChan.EditorTools
             var art = AssetDatabase.LoadAssetAtPath<ArtLibrary>(ArtLibraryBuilder.LibraryPath);
             var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUxmlPath);
-            if (art == null || panelSettings == null || uxml == null)
+            var battleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(BattleUxmlPath);
+            var music = AssetDatabase.LoadAssetAtPath<MusicLibrary>(MusicLibraryBuilder.LibraryPath);
+            if (art == null || panelSettings == null || uxml == null || battleUxml == null || music == null)
             {
-                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / PanelSettings / UXML）。");
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話とバトルの UXML）。");
             }
 
             var cameraObject = new GameObject("Main Camera");
@@ -102,6 +107,7 @@ namespace JeanKenChan.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             cameraObject.transform.position = new Vector3(0, 0, -10);
+            cameraObject.AddComponent<AudioListener>();
 
             var eventSystem = new GameObject("EventSystem");
             eventSystem.AddComponent<EventSystem>();
@@ -114,22 +120,25 @@ namespace JeanKenChan.EditorTools
             var screen = uiObject.AddComponent<DialogueScreen>();
             SetReference(screen, "_art", art);
 
-            var battle = new GameObject("BattleScreen").AddComponent<BattleDebugScreen>();
-            SetBool(battle, "_startOnPlay", false);
+            // バトル画面は会話画面の上に重ねる（sortingOrder が大きいほど手前）
+            var battleObject = new GameObject("BattleScreen");
+            var battleDocument = battleObject.AddComponent<UIDocument>();
+            battleDocument.panelSettings = panelSettings;
+            battleDocument.visualTreeAsset = battleUxml;
+            battleDocument.sortingOrder = 10;
+            var battle = battleObject.AddComponent<BattleScreen>();
+            SetReference(battle, "_art", art);
+
+            var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
+            SetReference(musicPlayer, "_library", music);
 
             var loop = new GameObject("DayLoop").AddComponent<DayLoop>();
             SetReference(loop, "_screen", screen);
             SetReference(loop, "_battle", battle);
+            SetReference(loop, "_music", musicPlayer);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             Debug.Log("Main シーンを作りました: " + MainScenePath);
-        }
-
-        private static void SetBool(UnityEngine.Object target, string field, bool value)
-        {
-            var serialized = new SerializedObject(target);
-            serialized.FindProperty(field).boolValue = value;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SetReference(UnityEngine.Object target, string field, UnityEngine.Object value)

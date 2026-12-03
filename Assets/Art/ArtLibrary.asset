@@ -23,12 +23,16 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 18b3ce7e7a0bec34498e9127ed780522, type: 3}
   - Key: aki_surprised
     Texture: {fileID: 2800000, guid: 6275e93dc2a51d040a069ce5d5bb679c, type: 3}
+  - Key: alien_chibi
+    Texture: {fileID: 2800000, guid: 10607b9f6b149c34092b45725c9308b1, type: 3}
   - Key: alien_normal
     Texture: {fileID: 2800000, guid: fe0911207008d9b4fa45ed862b5cd9d7, type: 3}
   - Key: announcer_normal
     Texture: {fileID: 2800000, guid: bed7f16102fc73f4383c20d9ea4fc90e, type: 3}
   - Key: champion_calm
     Texture: {fileID: 2800000, guid: 468cb00583c425b4497f1b35c0a8ceb9, type: 3}
+  - Key: champion_chibi
+    Texture: {fileID: 2800000, guid: ceafecb36a4a47446bbacca4eab90d24, type: 3}
   - Key: champion_normal
     Texture: {fileID: 2800000, guid: ec4c746c739254644b33b0fe9bf179c6, type: 3}
   - Key: clerk_normal
@@ -39,6 +43,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 1bafff9086b120c4bba5d59f73cc8d29, type: 3}
   - Key: ex_girlfriend_normal
     Texture: {fileID: 2800000, guid: 86ec3a067e212374681e156c061bc304, type: 3}
+  - Key: fly_chibi
+    Texture: {fileID: 2800000, guid: 366bb3ed0305e2f48ad8f25af3ecfca6, type: 3}
   - Key: fly_grin
     Texture: {fileID: 2800000, guid: 3cd46d3083943e94696b53125df2480b, type: 3}
   - Key: fly_normal
@@ -53,34 +59,82 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: d02d0ba6b1522b546b756a069e8ac7e1, type: 3}
   - Key: fly_tired
     Texture: {fileID: 2800000, guid: 9b02c3897af52d4449479fa36ac61969, type: 3}
+  - Key: inoue_angry
+    Texture: {fileID: 2800000, guid: 49dbc54f5e652d949856bc844763601a, type: 3}
+  - Key: inoue_blush
+    Texture: {fileID: 2800000, guid: c89c7bac184d6244487ce3af975735fd, type: 3}
+  - Key: inoue_chibi
+    Texture: {fileID: 2800000, guid: 7645635d5b9a35245899a899937a3380, type: 3}
   - Key: inoue_cold
     Texture: {fileID: 2800000, guid: 5c955bbef4844fd449bd69bdfc909021, type: 3}
+  - Key: inoue_eyesclosed
+    Texture: {fileID: 2800000, guid: 920e30b5b95453b4696c6b487776f676, type: 3}
+  - Key: inoue_noglasses
+    Texture: {fileID: 2800000, guid: 4133cdaf78c374348b6832b575a79a47, type: 3}
   - Key: inoue_normal
     Texture: {fileID: 2800000, guid: edf07062c17a5ed4f92a47315f4d5e46, type: 3}
   - Key: inoue_sad
     Texture: {fileID: 2800000, guid: 41e60ee193e4dd1459b45167d18570a2, type: 3}
+  - Key: inoue_serious
+    Texture: {fileID: 2800000, guid: e095d95de39559544be5e0c1dc82ec75, type: 3}
   - Key: inoue_shy
     Texture: {fileID: 2800000, guid: 5933a06d948fb2b458ffac865f42d768, type: 3}
   - Key: inoue_smile
     Texture: {fileID: 2800000, guid: 92bc64fabc159c84a87feb551ba10064, type: 3}
   - Key: inoue_surprised
     Texture: {fileID: 2800000, guid: 1fcfe7d1815501245b39318c3853d523, type: 3}
+  - Key: inoue_troubled
+    Texture: {fileID: 2800000, guid: ac527f7d9065edf40a1a82875942ab95, type: 3}
+  - Key: mea_angry
+    Texture: {fileID: 2800000, guid: 4c2cfc498036a9748a762ebd927e3523, type: 3}
+  - Key: mea_blush
+    Texture: {fileID: 2800000, guid: f4630afbbd6c4aa4688ff8510840040c, type: 3}
+  - Key: mea_chibi
+    Texture: {fileID: 2800000, guid: a07f29371c5480c4db239438843ad221, type: 3}
+  - Key: mea_eyesclosed
+    Texture: {fileID: 2800000, guid: d88ebbff90a032648903aaaacb02defa, type: 3}
+  - Key: mea_forced
+    Texture: {fileID: 2800000, guid: 31b64d33cd7b1e24e9cbdc39b2004927, type: 3}
   - Key: mea_normal
     Texture: {fileID: 2800000, guid: db4c6a3995256244f910f15c23d787a7, type: 3}
   - Key: mea_sad
     Texture: {fileID: 2800000, guid: d6013e19d6c2bbe478a9cbf18511d401, type: 3}
+  - Key: mea_serious
+    Texture: {fileID: 2800000, guid: 63998784ade74104c9e188aeccfc0213, type: 3}
   - Key: mea_smile
     Texture: {fileID: 2800000, guid: c5463fe8f95da6444ba1c114313fd7e3, type: 3}
   - Key: mea_surprised
     Texture: {fileID: 2800000, guid: d3bf79d12f9c5fa4e911906040c9d407, type: 3}
+  - Key: mea_troubled
+    Texture: {fileID: 2800000, guid: 07169280a26c1a04f9fb0bca515d6ad4, type: 3}
+  - Key: nana_angry
+    Texture: {fileID: 2800000, guid: c3dcd445599e50e4898a8dae5ff8a2fa, type: 3}
+  - Key: nana_blush
+    Texture: {fileID: 2800000, guid: a566c3f3758ba2b45b97429e69568faf, type: 3}
+  - Key: nana_chibi
+    Texture: {fileID: 2800000, guid: a7c10974d96d0284c9e18f7b9cb08d86, type: 3}
+  - Key: nana_eyesclosed
+    Texture: {fileID: 2800000, guid: 931f47a5853893f4684a5dd2d3c68e7a, type: 3}
   - Key: nana_normal
     Texture: {fileID: 2800000, guid: 68d753e77caca984b88c2dea3076fe89, type: 3}
+  - Key: nana_sad
+    Texture: {fileID: 2800000, guid: af7305c6a06b2b74e8bfe62f4d178fd2, type: 3}
+  - Key: nana_smile
+    Texture: {fileID: 2800000, guid: dde90e4020ff19841ba1f433dc954e9a, type: 3}
+  - Key: nana_surprised
+    Texture: {fileID: 2800000, guid: f4ee607bb57df8944aba853ddda71fd4, type: 3}
+  - Key: nana_tearsmile
+    Texture: {fileID: 2800000, guid: 346599ffc2f3f244687d8225229265f4, type: 3}
+  - Key: nana_troubled
+    Texture: {fileID: 2800000, guid: 7029520bb4304b7448114dba241e509c, type: 3}
   - Key: otaku_angry
     Texture: {fileID: 2800000, guid: 314df2c3c1986d74eb60ac43d3e13a0f, type: 3}
   - Key: otaku_grin
     Texture: {fileID: 2800000, guid: add4cf07b89f1df4cb9b8ab258a05fc5, type: 3}
   - Key: otaku_normal
     Texture: {fileID: 2800000, guid: 3731ca1dd1b215f4896d571be16feadd, type: 3}
+  - Key: player_chibi
+    Texture: {fileID: 2800000, guid: ac322c5786252db40bcf4b61fda6f100, type: 3}
   - Key: player_normal
     Texture: {fileID: 2800000, guid: b3aa732bc84163d4592a691b302dee74, type: 3}
   - Key: player_shock
@@ -91,6 +145,10 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 3e20aed36c3cd80458c9c021d6d3d7c2, type: 3}
   - Key: ribbon_blush
     Texture: {fileID: 2800000, guid: e0f85269707aa244abad348e2c3ec455, type: 3}
+  - Key: ribbon_chibi
+    Texture: {fileID: 2800000, guid: 11ed01374c0aa0d46bcbddbab6496035, type: 3}
+  - Key: ribbon_eyesclosed
+    Texture: {fileID: 2800000, guid: 39aba812acee65442b756a0b64e33590, type: 3}
   - Key: ribbon_normal
     Texture: {fileID: 2800000, guid: f60dfd923b3cb3841bddb9b4ace85637, type: 3}
   - Key: ribbon_sad
@@ -99,10 +157,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: a1e120de10169174cb2b5ebec6dfc199, type: 3}
   - Key: ribbon_smile
     Texture: {fileID: 2800000, guid: bf4e710a1eaaabb428101a631e3ac3cc, type: 3}
+  - Key: ribbon_staff_normal
+    Texture: {fileID: 2800000, guid: e8fc0adc6d02af14bbe95b029f7ff0d7, type: 3}
   - Key: ribbon_surprised
     Texture: {fileID: 2800000, guid: eb7b9bd49bce05b41bfe269784874aa1, type: 3}
   - Key: ribbon_tired
     Texture: {fileID: 2800000, guid: 429d460ce4bd60f4f82600d7145de6c3, type: 3}
+  - Key: ribbon_troubled
+    Texture: {fileID: 2800000, guid: ea47e525e9285d848a9e974e8ff52441, type: 3}
   - Key: rui_blush
     Texture: {fileID: 2800000, guid: 3a8df3c669aaeb745b26c35c2476cb56, type: 3}
   - Key: rui_normal
@@ -115,14 +177,26 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: b2e712844a1945e49a798063bbd1692e, type: 3}
   - Key: run_angry
     Texture: {fileID: 2800000, guid: dbd257796e932164e990c8a98d1cc1ff, type: 3}
+  - Key: run_blush
+    Texture: {fileID: 2800000, guid: ff34f70fc611e45408ef234e117c653b, type: 3}
+  - Key: run_chibi
+    Texture: {fileID: 2800000, guid: 3393e5ec128170748ba140df7ceabb72, type: 3}
+  - Key: run_eyesclosed
+    Texture: {fileID: 2800000, guid: 757892fa8db6df5429501b71f0a1bb8d, type: 3}
+  - Key: run_holding
+    Texture: {fileID: 2800000, guid: 409da5a6545091b479b010a0469d771e, type: 3}
   - Key: run_normal
     Texture: {fileID: 2800000, guid: b346e3305d0bc374aa0c6790e7a66809, type: 3}
   - Key: run_sad
     Texture: {fileID: 2800000, guid: a456fee6161805c40b8a4201638a5c2d, type: 3}
+  - Key: run_serious
+    Texture: {fileID: 2800000, guid: 03462261154c05f4a8324f67f0aa1666, type: 3}
   - Key: run_smile
     Texture: {fileID: 2800000, guid: 2467a523e5774e348bb5668750334990, type: 3}
   - Key: run_surprised
     Texture: {fileID: 2800000, guid: 98f58c35c421d024994bfc7055ae7637, type: 3}
+  - Key: run_troubled
+    Texture: {fileID: 2800000, guid: 050de2e553af6284ead82bf1507bc0d0, type: 3}
   - Key: shal_normal
     Texture: {fileID: 2800000, guid: 90f1f16ed11b21745a13865817471f86, type: 3}
   - Key: shal_sad
@@ -143,6 +217,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 2d547d02ed50ef643b8eb1c5810d6407, type: 3}
   - Key: yankee_angry
     Texture: {fileID: 2800000, guid: 0ee26be1d4ca626459880fbe87c7fbc5, type: 3}
+  - Key: yankee_chibi
+    Texture: {fileID: 2800000, guid: 5713b0898c13f7e4db74d6384221bd41, type: 3}
   - Key: yankee_grin
     Texture: {fileID: 2800000, guid: 59160c8b99997e244938bcda67757642, type: 3}
   - Key: yankee_normal
