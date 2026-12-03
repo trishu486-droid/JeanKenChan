@@ -35,10 +35,15 @@ HAND_LABEL = {"gu": "グー", "choki": "チョキ", "pa": "パー"}
 def expression(pos, text):
     """表情差分のプロンプト。text は「表情」か「表情 || ポーズ」。ポーズがあれば体と手の動きも変える。"""
     if "||" in text:
-        face, pose = [part.strip() for part in text.split("||", 1)]
-        return ("Keep the same character exactly: same face, hair, outfit, colors, art style, and full-body framing at "
-                "the same size. Change " + pos + " facial expression to: " + face + ". Also change the body pose and "
-                "hand gestures to match the emotion: " + pose + ". Plain solid light gray background.")
+        parts = [part.strip() for part in text.split("||")]
+        face, pose = parts[0], parts[1]
+        keep = parts[2] if len(parts) > 2 else ""
+        return ("Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, "
+                "accessories, colors, art style, body proportions, and full-body framing at the same size. "
+                + ("Keep these details unchanged: " + keep + ". " if keep else "")
+                + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
+                "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
+                "Do not add any new objects, logos, symbols, or effects. Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
 
@@ -1088,7 +1093,7 @@ JINGLES = [
 _HEROINE_FACES = [
     ("笑顔", "smile", "a bright, happy smile"),
     ("照れ", "blush", "blushing and looking away, embarrassed"),
-    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks"),
+    ("怒り", "angry", "annoyed and pouting, with furrowed eyebrows"),
     ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
     ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
     ("真剣", "serious", "serious and determined, a focused gaze"),
@@ -1201,13 +1206,32 @@ EXPRESSION_SETS = {
     ],
 }
 
+# 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
+KEEP_DETAILS = {
+    "ribbon": ("cyan eyes; big white headphones with cyan accents resting around her neck, not on her head; light gray "
+               "cropped hoodie with cyan drawstrings, cyan hood lining and a small cyan print on one sleeve; small blank "
+               "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim"),
+    "mea": ("pink eyes; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
+            "with white frilly apron and heart pocket; adhesive bandage on her left ring finger"),
+    "run": ("light-blue eyes; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
+            "pastel blue idol costume with white lace gloves and white boots"),
+    "inoue": ("deep-blue eyes; black chin-length bob with a navy hairpin; large round black-rimmed glasses; navy "
+              "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
+    "nana": ("amber eyes; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
+             "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
+    "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
+    "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
+    "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
+}
+
 # 立ち絵の id（絵のプロンプトの id）と、ゲームのデータの id の対応
 EXPRESSION_ID = {"hero": "player"}
 
 for _c in CHARACTERS:
     _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
     if _sid in EXPRESSION_SETS:
-        _c["expressions"] = [(label + "（" + key + "）", face + " || " + pose)
+        _keep = KEEP_DETAILS.get(_sid, "")
+        _c["expressions"] = [(label + "（" + key + "）", face + " || " + pose + (" || " + _keep if _keep else ""))
                              for label, key, face, pose in EXPRESSION_SETS[_sid]]
     elif _c["id"] not in ("wafuwafu",):
         _c["expressions"] = []  # 主要キャラ以外は通常の1枚だけ

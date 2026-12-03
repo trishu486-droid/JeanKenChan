@@ -184,7 +184,7 @@ def build_html():
         rows = []
         for i, (label, text) in enumerate(c["expressions"]):
             full = P.expression(c["pos"], text)
-            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(text.replace(" || ", " ／ ")) + '</span></div>'
+            rows.append('<li><div class="ex-text"><b>' + esc(label) + '</b><span>' + esc(" ／ ".join(text.split(" || ")[:2])) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
         if rows:
