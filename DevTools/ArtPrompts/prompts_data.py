@@ -1071,3 +1071,66 @@ JINGLES = [
     ("決定・キャンセル・カーソル", "メニューの操作音"),
     ("じゃんけんの手を出す・あいこ・ヒット", "バトルの効果音"),
 ]
+
+
+# =====================================================================
+# 表情差分：主人公と主要キャラだけ。名前（smile など）は会話データの expression とそろえる
+# 画像は Assets/Art/Characters/<id>/<id>_<名前>.png になる
+# =====================================================================
+
+_HEROINE_COMMON = [
+    ("笑顔", "smile", "a bright, happy smile"),
+    ("照れ", "blush", "blushing and looking away, embarrassed"),
+    ("怒り", "angry", "annoyed and angry, with furrowed eyebrows and puffed cheeks"),
+    ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears"),
+    ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open"),
+    ("真剣", "serious", "serious and determined, a focused gaze"),
+]
+
+EXPRESSION_SETS = {
+    "ribbon": _HEROINE_COMMON + [("疲れ（手首を押さえる）", "tired",
+                                  "exhausted and holding her right wrist in pain, wincing")],
+    "mea": _HEROINE_COMMON + [("作り笑い", "forced", "a forced, hollow smile with sad eyes")],
+    "run": _HEROINE_COMMON + [("こらえた笑顔", "holding", "a strained idol smile, as if holding back tears")],
+    "inoue": _HEROINE_COMMON + [("冷たい（見透かす）", "cold", "a cool, detached look with a faint knowing smirk")],
+    "nana": _HEROINE_COMMON + [("泣き笑い", "tearsmile", "crying, but smiling")],
+    "player": [
+        ("ふっと笑う", "smile", "a small, cool half-smile; his eyes stay hidden by his bangs"),
+        ("驚き", "surprised", "slightly surprised, lips parted; his eyes stay hidden by his bangs"),
+        ("本気", "serious", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs"),
+        ("照れ", "blush", "a faint blush, looking away; his eyes stay hidden by his bangs"),
+    ],
+    "aki": [
+        ("笑顔", "smile", "a friendly, cheerful smile"),
+        ("ニヤリ", "grin", "a teasing grin"),
+        ("真剣（解説中）", "serious", "serious and focused, as if explaining a strategy"),
+        ("驚き", "surprised", "surprised, eyes wide open"),
+    ],
+    "fly": [
+        ("ニヤリ", "smirk", "a cocky grin"),
+        ("驚き", "surprised", "terrified, eyes wide"),
+        ("冷や汗（見なかったことに）", "sweat", "a stiff, blank face, cold sweat, pretending nothing happened"),
+    ],
+    "shal": [
+        ("笑顔", "smile", "a wide, energetic smile"),
+        ("驚き", "surprised", "surprised, eyes wide open"),
+        ("寂しい笑顔", "sad", "a sad smile, looking down"),
+    ],
+}
+
+# 立ち絵の id（絵のプロンプトの id）と、ゲームのデータの id の対応
+EXPRESSION_ID = {"hero": "player"}
+
+for _c in CHARACTERS:
+    _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
+    if _sid in EXPRESSION_SETS:
+        _c["expressions"] = [(label + "（" + key + "）", text) for label, key, text in EXPRESSION_SETS[_sid]]
+    elif _c["id"] not in ("wafuwafu",):
+        _c["expressions"] = []  # 主要キャラ以外は通常の1枚だけ
+    if _c["id"] == "run":
+        # るい（素顔）の表情差分。るいの立ち絵を作った会話の続きで作る
+        for _label, _key, _text in [("るい：笑顔", "smile", "a small, gentle smile"),
+                                    ("るい：照れ", "blush", "blushing and looking away"),
+                                    ("るい：悲しみ", "sad", "sad, eyes downcast"),
+                                    ("るい：驚き", "surprised", "surprised, eyes wide open")]:
+            _c["extras"] = list(_c["extras"]) + [(_label + "（rui_" + _key + "）", expression("his", _text))]

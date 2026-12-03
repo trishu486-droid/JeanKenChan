@@ -116,10 +116,13 @@ Same character, same outfit and art style. Add a white wrist support on her righ
 
 表情差分:
 
-- はにかみ：`a small, shy smile`
-- 怒り：`annoyed and angry, with furrowed eyebrows`
-- 照れ：`blushing and looking away, embarrassed`
-- 驚き：`surprised, eyes wide open`
+- 笑顔（smile）：`a bright, happy smile`
+- 照れ（blush）：`blushing and looking away, embarrassed`
+- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
+- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
+- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
+- 真剣（serious）：`serious and determined, a focused gaze`
+- 疲れ（手首を押さえる）（tired）：`exhausted and holding her right wrist in pain, wincing`
 
 バトル用ちびキャラ（パー）:
 
@@ -148,9 +151,13 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 驚き：`surprised, eyes wide open`
-- 泣きそう：`sad, on the verge of tears`
-- 作り笑い（重い場面）：`a forced, hollow smile with sad eyes`
+- 笑顔（smile）：`a bright, happy smile`
+- 照れ（blush）：`blushing and looking away, embarrassed`
+- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
+- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
+- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
+- 真剣（serious）：`serious and determined, a focused gaze`
+- 作り笑い（forced）：`a forced, hollow smile with sad eyes`
 
 バトル用ちびキャラ（グー）:
 
@@ -183,10 +190,39 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 Draw the same person as in this image, as he looks in private. The twin tails were a wig: his real hair is short, messy black hair. No makeup. Keep exactly the same face shape, the same eyes and eye color, and the same teardrop mole under the left eye, so that someone looking closely could tell it is the same person. He looks like a slender young man in an oversized plain navy hoodie and jeans, standing with his hands in the hoodie pocket, with a calm, slightly lonely expression. Same art style. Plain solid light gray background, no text. Portrait orientation, 2:3.
 ```
 
+**るい：笑顔（rui_smile）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: a small, gentle smile.
+```
+
+**るい：照れ（rui_blush）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: blushing and looking away.
+```
+
+**るい：悲しみ（rui_sad）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: sad, eyes downcast.
+```
+
+**るい：驚き（rui_surprised）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change his facial expression to: surprised, eyes wide open.
+```
+
 表情差分:
 
-- 驚き：`surprised, eyes wide open`
-- こらえた笑顔（正体がばれそうな場面）：`a strained smile, as if holding back tears`
+- 笑顔（smile）：`a bright, happy smile`
+- 照れ（blush）：`blushing and looking away, embarrassed`
+- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
+- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
+- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
+- 真剣（serious）：`serious and determined, a focused gaze`
+- こらえた笑顔（holding）：`a strained idol smile, as if holding back tears`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -220,8 +256,13 @@ Same character, same outfit and art style, but she has taken off her glasses. A 
 
 表情差分:
 
-- 見透かした笑み：`a faint, knowing smirk`
-- 気づかれて身構える：`startled and tense, as if she has been recognized`
+- 笑顔（smile）：`a bright, happy smile`
+- 照れ（blush）：`blushing and looking away, embarrassed`
+- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
+- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
+- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
+- 真剣（serious）：`serious and determined, a focused gaze`
+- 冷たい（見透かす）（cold）：`a cool, detached look with a faint knowing smirk`
 
 バトル用ちびキャラ（グー）:
 
@@ -250,9 +291,13 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 嘘がばれてむくれる：`pouting, caught in a lie`
-- 嘘のない顔：`a quiet, sincere expression without her usual grin`
-- 泣き笑い：`crying, but smiling`
+- 笑顔（smile）：`a bright, happy smile`
+- 照れ（blush）：`blushing and looking away, embarrassed`
+- 怒り（angry）：`annoyed and angry, with furrowed eyebrows and puffed cheeks`
+- 悲しみ（sad）：`sad, eyes downcast, on the verge of tears`
+- 驚き（surprised）：`surprised, eyes wide open, mouth slightly open`
+- 真剣（serious）：`serious and determined, a focused gaze`
+- 泣き笑い（tearsmile）：`crying, but smiling`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -287,10 +332,10 @@ Same character, same outfit and art style, seen from behind at a slight angle, s
 
 表情差分:
 
-- ふっと笑う：`a small, cool half-smile; his eyes stay hidden by his bangs`
-- 驚き：`slightly surprised, lips parted; his eyes stay hidden by his bangs`
-- 本気（決勝）：`jaw set and lips pressed together in determination; his eyes stay hidden by his bangs`
-- 照れ（ヒロインの前だけ）：`a faint blush, looking away; his eyes stay hidden by his bangs`
+- ふっと笑う（smile）：`a small, cool half-smile; his eyes stay hidden by his bangs`
+- 驚き（surprised）：`slightly surprised, lips parted; his eyes stay hidden by his bangs`
+- 本気（serious）：`jaw set and lips pressed together in determination; his eyes stay hidden by his bangs`
+- 照れ（blush）：`a faint blush, looking away; his eyes stay hidden by his bangs`
 
 バトル用ちびキャラ（グー）:
 
@@ -318,9 +363,9 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 驚き：`surprised, eyes wide open`
-- あたふた：`flustered and panicking`
-- 寂しい笑顔（お母さんの話）：`a sad smile, looking down`
+- 笑顔（smile）：`a wide, energetic smile`
+- 驚き（surprised）：`surprised, eyes wide open`
+- 寂しい笑顔（sad）：`a sad smile, looking down`
 
 #### フライ（早瀬 翔（仮）・24）
 
@@ -343,9 +388,9 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- にやり：`a cocky grin`
-- ビビる（UFO）：`terrified, eyes wide, cold sweat`
-- 真顔（見なかったことに）：`a stiff, blank face, sweating, pretending nothing happened`
+- ニヤリ（smirk）：`a cocky grin`
+- 驚き（surprised）：`terrified, eyes wide`
+- 冷や汗（見なかったことに）（sweat）：`a stiff, blank face, cold sweat, pretending nothing happened`
 
 バトル用ちびキャラ（パー）:
 
@@ -415,9 +460,6 @@ Character: a 19-year-old delinquent from the neighborhood, more comical and lova
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-表情差分:
-
-- 負けて悔しい：`frustrated, gritting his teeth, eyes watering a little`
 
 バトル用ちびキャラ（グー）:
 
@@ -444,10 +486,6 @@ Character: a handsome 28-year-old reigning rock-paper-scissors champion with an 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-表情差分:
-
-- わずかに笑う：`a thin, almost invisible smile`
-- 驚き（負けそうになる）：`surprised, eyes slightly widened`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -474,9 +512,6 @@ Character: an original, non-humanoid alien shaped like a floating octopus or jel
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-表情差分:
-
-- 負けて崩れる：`its glow flickering and fading, tentacles drooping limply`
 
 バトル用ちびキャラ（パー）:
 
@@ -505,9 +540,10 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- にやり：`a teasing grin`
-- 真面目な顔（解説中）：`serious and focused, as if explaining a strategy`
-- 驚き：`surprised, eyes wide open`
+- 笑顔（smile）：`a friendly, cheerful smile`
+- ニヤリ（grin）：`a teasing grin`
+- 真剣（解説中）（serious）：`serious and focused, as if explaining a strategy`
+- 驚き（surprised）：`surprised, eyes wide open`
 
 ### 背景
 
