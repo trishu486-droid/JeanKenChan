@@ -39,7 +39,8 @@ def expression(pos, text):
         face, pose = parts[0], parts[1]
         keep = parts[2] if len(parts) > 2 else ""
         return ("Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, "
-                "accessories, colors, art style, body proportions, and full-body framing at the same size. "
+                "accessories, colors, art style, body proportions, and full-body framing at the same size. The "
+                "hairstyle and bangs must stay exactly as in the attached image. "
                 + ("Keep these details unchanged: " + keep + ". " if keep else "")
                 + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
                 "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
@@ -1208,16 +1209,18 @@ EXPRESSION_SETS = {
 
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
-    "ribbon": ("cyan eyes; big white headphones with cyan accents resting around her neck, not on her head; light gray "
-               "cropped hoodie with cyan drawstrings, cyan hood lining and a small cyan print on one sleeve; small blank "
+    "ribbon": ("glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, "
+               "forehead not showing) and a bright cyan inner color; cyan eyes; big white headphones with cyan accents resting around her neck, not on her head; light gray "
+               "cropped hoodie with cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
+               "with no stains or extra patterns, nothing worn under it at the neck; small blank "
                "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim"),
-    "mea": ("pink eyes; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
+    "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; adhesive bandage on her left ring finger"),
-    "run": ("light-blue eyes; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
+    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; teardrop mole under her left eye; "
             "pastel blue idol costume with white lace gloves and white boots"),
-    "inoue": ("deep-blue eyes; black chin-length bob with a navy hairpin; large round black-rimmed glasses; navy "
+    "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
-    "nana": ("amber eyes; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
+    "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
              "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
