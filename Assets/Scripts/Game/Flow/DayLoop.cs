@@ -13,6 +13,7 @@ using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
+using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 
 namespace JeanKenChan.Game.Flow
@@ -39,6 +40,10 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private BattleScreen _battle;
 
+        [Tooltip("アーツとチャームの付け替え（ジャケッチ）の画面")]
+        [SerializeField]
+        private JakecchiScreen _jakecchi;
+
         [Tooltip("未設定なら曲を流さない")]
         [SerializeField]
         private MusicPlayer _music;
@@ -60,6 +65,8 @@ namespace JeanKenChan.Game.Flow
         public DialogueScreen Screen => _screen;
 
         public BattleScreen Battle => _battle;
+
+        public JakecchiScreen Jakecchi => _jakecchi;
 
         public MusicPlayer Music => _music;
 
@@ -162,7 +169,7 @@ namespace JeanKenChan.Game.Flow
                 var areas = _session.AvailablePlaces();
                 var options = areas.Select(a => a.Name).ToList();
                 options.Add("（ステータスを見る）");
-                options.Add("（特殊能力を選ぶ）");
+                options.Add("（ジャケッチ）");
                 yield return Menu(dateLabel + "。今日はどこへ行こう？", options);
 
                 if (_lastChoice == areas.Count)
@@ -173,7 +180,7 @@ namespace JeanKenChan.Game.Flow
 
                 if (_lastChoice == areas.Count + 1)
                 {
-                    yield return ChooseAbility();
+                    yield return OpenJakecchi();
                     continue;
                 }
 
@@ -218,7 +225,7 @@ namespace JeanKenChan.Game.Flow
                 lines.AddRange(TrainingLines(new[] { result.Training }));
             }
 
-            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities));
+            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
             _todayNotes.AddRange(lines);
             yield return Pages(lines);
         }
@@ -233,7 +240,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             var lines = OutcomeLines(result.EventOutcome);
-            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities));
+            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
             if (lines.Count > 0)
             {
                 _screen.SetBackground(background);
@@ -266,7 +273,7 @@ namespace JeanKenChan.Game.Flow
                 _screen.SetScreenVisible(false);
                 _battle.Begin(
                     _database,
-                    _database.BuildPlayerFighter(_session.Progress),
+                    PlayerLoadout.BuildFighter(_database, _session.Progress),
                     enemy.Id,
                     _random,
                     background,
@@ -293,7 +300,7 @@ namespace JeanKenChan.Game.Flow
             var finish = _session.FinishBattle(result, won, record.TopHand);
             var lines = new List<string> { won ? "勝った！" : "負けた……" };
             lines.AddRange(OutcomeLines(finish.Outcome));
-            lines.AddRange(UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities));
+            lines.AddRange(UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
             _todayNotes.AddRange(lines);
             _screen.SetBackground(background);
             yield return Pages(lines);
@@ -304,44 +311,26 @@ namespace JeanKenChan.Game.Flow
             }
         }
 
-        // ---- 特殊能力 ----
+        // ---- ジャケッチ ----
 
-        private IEnumerator ChooseAbility()
+        /// <summary>ジャケッチ（アーツとチャームの付け替え）を開いて、とじるまで待つ。</summary>
+        private IEnumerator OpenJakecchi()
         {
-            var progress = _session.Progress;
-            var owned = progress.OwnedAbilityIds
-                .Select(_database.Ability)
-                .OrderByDescending(a => a.Cost)
-                .ThenBy(a => a.Id, System.StringComparer.Ordinal)
-                .ToList();
-            var current = _database.BuildPlayerDeck(progress).Ability;
-            var prompt = "デッキに付ける特殊能力（1つだけ。コストはウェポンと同じ上限から払う）\n今：" +
-                         (current != null ? current.Name : "なし") +
-                         (progress.EquippedAbilityId == null ? "（おまかせ）" : string.Empty);
-
-            var options = new List<string> { "おまかせ（入る中でいちばん強いもの）" };
-            options.AddRange(owned.Select(a => a.Name + "（コスト" + a.Cost + "）"));
-            options.Add("（やめる）");
-            yield return Menu(prompt, options);
-
-            if (_lastChoice == options.Count - 1)
+            if (_jakecchi == null)
             {
+                yield return Message("ジャケッチの画面がありません（Main シーンを作り直してください）。");
                 yield break;
             }
 
-            progress.EquippedAbilityId = _lastChoice == 0 ? null : owned[_lastChoice - 1].Id;
-            var deck = _database.BuildPlayerDeck(progress);
-            var ability = deck.Ability;
-            var text = ability != null
-                ? "特殊能力「" + ability.Name + "」を付けた。\n" + ability.Description
-                : "特殊能力は付いていない。";
-            var validation = deck.Validate(progress.Stats.CostCapacity);
-            if (!validation.IsValid)
+            var closed = false;
+            _screen.SetScreenVisible(false);
+            _jakecchi.Open(_database, _session.Progress, () => closed = true);
+            while (!closed)
             {
-                text += "\n（デッキに不備：" + string.Join(" / ", validation.Errors) + "）";
+                yield return null;
             }
 
-            yield return Message(text);
+            _screen.SetScreenVisible(true);
         }
 
         // ---- 表示する文 ----
@@ -355,9 +344,9 @@ namespace JeanKenChan.Game.Flow
                 .Select(h => HandLabel(h) + " Lv" + stats[h].Level + "（攻" + stats[h].Attack + " 会" + stats[h].Critical + " 速" + stats[h].Haste + "）");
             lines.Add(string.Join("　", hands));
 
-            var deck = _database.BuildPlayerDeck(progress);
-            lines.Add("最大HP " + stats.MaxHp + "　コスト " + deck.TotalCost + "/" + stats.CostCapacity +
-                      "　特殊能力 " + (deck.Ability != null ? deck.Ability.Name : "なし"));
+            var deck = PlayerLoadout.Build(_database, progress);
+            lines.Add("最大HP " + stats.MaxHp + "　メモリ " + deck.TotalCost + " / " + stats.CostCapacity +
+                      "　チャーム " + (deck.Ability != null ? deck.Ability.Name : "なし"));
 
             var hearts = progress.AffectionUnlocked
                 .OrderBy(id => id, System.StringComparer.Ordinal)
@@ -402,7 +391,7 @@ namespace JeanKenChan.Game.Flow
                 if (t.AttackGained != 0) parts.Add("攻撃+" + t.AttackGained);
                 if (t.CriticalGained != 0) parts.Add("会心+" + t.CriticalGained);
                 if (t.HasteGained != 0) parts.Add("速さ+" + t.HasteGained);
-                if (t.CostGained != 0) parts.Add("コスト上限+" + t.CostGained);
+                if (t.CostGained != 0) parts.Add("メモリ上限+" + t.CostGained);
                 if (parts.Count > 0)
                 {
                     lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts));
@@ -417,17 +406,26 @@ namespace JeanKenChan.Game.Flow
             return lines;
         }
 
-        private static List<string> UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities)
+        /// <summary>
+        /// 手に入れたアーツ・チャームのお知らせ。イベントでもらったアーツ（outcome の GrantedWeaponIds）は、
+        /// アーツチップをもらってその場でジャケッチにかざした、という形で出す（チップは持ち物に残らない）。
+        /// </summary>
+        private static List<string> UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities, EventOutcome outcome)
         {
             var lines = new List<string>();
             foreach (var weapon in weapons)
             {
-                lines.Add("ウェポン「" + weapon.Name + "」を手に入れた！");
+                if (outcome != null && outcome.GrantedWeaponIds.Contains(weapon.Id))
+                {
+                    lines.Add("アーツチップをもらった！　ジャケッチにかざした……");
+                }
+
+                lines.Add(weapon.Name + " を覚えた！");
             }
 
             foreach (var ability in abilities)
             {
-                lines.Add("特殊能力「" + ability.Name + "」を覚えた！　" + ability.Description);
+                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description);
             }
 
             return lines;

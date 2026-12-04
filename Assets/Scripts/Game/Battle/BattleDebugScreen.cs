@@ -6,6 +6,7 @@ using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Data;
+using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -150,7 +151,7 @@ namespace JeanKenChan.Game.Battle
                 AbilityUnlockService.GrantByLevel(_database.AbilityList, progress);
             }
 
-            return _database.BuildPlayerFighter(progress);
+            return PlayerLoadout.BuildFighter(_database, progress);
         }
 
         private void DescribeAbility(Fighter fighter)
@@ -158,7 +159,7 @@ namespace JeanKenChan.Game.Battle
             var ability = fighter.Deck.Ability;
             if (ability != null)
             {
-                _log.Add(fighter.Name + "の特殊能力「" + ability.Name + "」：" + ability.Description);
+                _log.Add(fighter.Name + "のチャーム「" + ability.Name + "」：" + ability.Description);
             }
         }
 
@@ -255,7 +256,7 @@ namespace JeanKenChan.Game.Battle
             GUILayout.Label("ゲージ " + fighter.Gauge);
             if (fighter.Deck.Ability != null)
             {
-                GUILayout.Label("特殊能力：" + fighter.Deck.Ability.Name);
+                GUILayout.Label("チャーム：" + fighter.Deck.Ability.Name);
             }
 
             foreach (var hand in JankenRule.AllHands())

@@ -4,6 +4,7 @@ using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
+using JeanKenChan.Game.Jakecchi;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -25,6 +26,7 @@ namespace JeanKenChan.EditorTools
         public const string ThemePath = "Assets/UI/Theme/RuntimeTheme.tss";
         public const string DialogueUxmlPath = "Assets/UI/Dialogue/DialogueScreen.uxml";
         public const string BattleUxmlPath = "Assets/UI/Battle/BattleScreen.uxml";
+        public const string JakecchiUxmlPath = "Assets/UI/Jakecchi/JakecchiScreen.uxml";
 
         [MenuItem("JeanKenChan/Main シーンを作り直す")]
         public static void RebuildMainSceneFromMenu()
@@ -94,10 +96,11 @@ namespace JeanKenChan.EditorTools
             var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUxmlPath);
             var battleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(BattleUxmlPath);
+            var jakecchiUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(JakecchiUxmlPath);
             var music = AssetDatabase.LoadAssetAtPath<MusicLibrary>(MusicLibraryBuilder.LibraryPath);
-            if (art == null || panelSettings == null || uxml == null || battleUxml == null || music == null)
+            if (art == null || panelSettings == null || uxml == null || battleUxml == null || jakecchiUxml == null || music == null)
             {
-                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話とバトルの UXML）。");
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話・バトル・ジャケッチの UXML）。");
             }
 
             var cameraObject = new GameObject("Main Camera");
@@ -129,12 +132,21 @@ namespace JeanKenChan.EditorTools
             var battle = battleObject.AddComponent<BattleScreen>();
             SetReference(battle, "_art", art);
 
+            // ジャケッチ（アーツとチャームの付け替え）は、会話画面の上に重ねる
+            var jakecchiObject = new GameObject("JakecchiScreen");
+            var jakecchiDocument = jakecchiObject.AddComponent<UIDocument>();
+            jakecchiDocument.panelSettings = panelSettings;
+            jakecchiDocument.visualTreeAsset = jakecchiUxml;
+            jakecchiDocument.sortingOrder = 5;
+            var jakecchi = jakecchiObject.AddComponent<JakecchiScreen>();
+
             var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
             SetReference(musicPlayer, "_library", music);
 
             var loop = new GameObject("DayLoop").AddComponent<DayLoop>();
             SetReference(loop, "_screen", screen);
             SetReference(loop, "_battle", battle);
+            SetReference(loop, "_jakecchi", jakecchi);
             SetReference(loop, "_music", musicPlayer);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);

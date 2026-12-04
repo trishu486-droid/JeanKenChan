@@ -168,11 +168,11 @@
                         <ui:Label name="status-hp" text="" class="bt-summary-value f-bold" />
                     </ui:VisualElement>
                     <ui:VisualElement class="bt-summary-cell bt-summary-cell--wide">
-                        <ui:Label text="特殊能力" class="bt-summary-caption" />
+                        <ui:Label text="チャーム" class="bt-summary-caption" />
                         <ui:Label name="status-ability" text="" class="bt-summary-value" />
                     </ui:VisualElement>
                     <ui:VisualElement class="bt-summary-cell bt-summary-cell--small">
-                        <ui:Label text="デッキのコスト" class="bt-summary-caption" />
+                        <ui:Label text="メモリ" class="bt-summary-caption" />
                         <ui:Label name="status-cost" text="" class="bt-summary-value f-bold" />
                     </ui:VisualElement>
                     <ui:VisualElement class="bt-summary-cell is-last">

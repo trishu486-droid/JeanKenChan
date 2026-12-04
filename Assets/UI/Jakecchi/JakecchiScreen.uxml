@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!--
+        ジャケッチ（アーツとチャームの付け替え）の画面。見た目は仮（1920x1080 の本番レイアウトはあとで決める）。
+        name はスクリプト（JakecchiScreen.cs）が探すので変えないこと。画面の中身（行）はスクリプトが作る。
+
+        真ん中にジャケッチ本体。液晶の中で「手（とチャーム）→ 枠 → アーツの一覧 → 詳細」と進む。
+        液晶の下の赤・黄・青の玉は、グー・チョキ・パー（押すとその手の3つの枠が出る）。
+    -->
+    <Style src="JakecchiScreen.uss" />
+    <ui:VisualElement name="jakecchi" class="jk-screen">
+        <ui:VisualElement name="watch" class="jk-watch">
+            <ui:VisualElement class="jk-side-button" picking-mode="Ignore" />
+            <ui:VisualElement name="display" class="jk-display">
+                <ui:VisualElement name="header" class="jk-header">
+                    <ui:Label name="back" text="◀ もどる" class="jk-back f-bold" />
+                    <ui:Label name="title" text="ジャケッチ" class="jk-title f-head" picking-mode="Ignore" />
+                    <ui:Label name="pill" text="" class="jk-pill f-head" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="body" class="jk-body" />
+                <ui:VisualElement name="footer" class="jk-footer" picking-mode="Ignore">
+                    <ui:Label name="message" text="" class="jk-message f-bold" picking-mode="Ignore" />
+                    <ui:Label name="memory" text="" class="jk-memory f-bold" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="jk-gems">
+                <ui:VisualElement name="gem-gu" class="jk-gem jk-gem--gu" />
+                <ui:VisualElement name="gem-choki" class="jk-gem jk-gem--choki" />
+                <ui:VisualElement name="gem-pa" class="jk-gem jk-gem--pa" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="hint" text="↑↓ で選ぶ　Enter でセット　→ で詳細　Esc でもどる（一覧はホイールでも動かせる）" class="jk-hint f-bold" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

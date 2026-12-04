@@ -117,14 +117,14 @@ namespace JeanKenChan.Core.Battle
             {
                 if (Get(hand, WeaponSlot.Main) == null)
                 {
-                    result.Add(HandId.ToId(hand) + " のメインウェポンが設定されていません。");
+                    result.Add(HandId.ToId(hand) + " のメインアーツがセットされていません。");
                 }
             }
 
             var total = TotalCost;
             if (total > costCapacity)
             {
-                result.Add("コストが上限を超えています（" + total + " / " + costCapacity + "）。");
+                result.Add("メモリが上限を超えています（" + total + " / " + costCapacity + "）。");
             }
 
             return result;

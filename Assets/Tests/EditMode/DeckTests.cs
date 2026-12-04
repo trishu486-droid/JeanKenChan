@@ -47,7 +47,7 @@ namespace JeanKenChan.Tests
 
             Assert.That(deck.Validate(10).IsValid, Is.True);
             Assert.That(deck.Validate(5).IsValid, Is.False);
-            Assert.That(deck.Validate(5).Errors[0], Does.Contain("コスト"));
+            Assert.That(deck.Validate(5).Errors[0], Does.Contain("メモリ"));
         }
     }
 }

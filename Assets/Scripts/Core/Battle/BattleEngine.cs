@@ -50,7 +50,7 @@ namespace JeanKenChan.Core.Battle
             var weapon = fighter.Deck.Get(action.Hand, action.Slot);
             if (weapon == null)
             {
-                return ActionAvailability.Unavailable("ウェポンが設定されていません。");
+                return ActionAvailability.Unavailable("アーツがセットされていません。");
             }
 
             if (fighter.IsHandSealed(action.Hand))
@@ -233,14 +233,14 @@ namespace JeanKenChan.Core.Battle
             if (bonus > 0)
             {
                 damage = damage * (100 + bonus) / 100;
-                result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」！ 威力 +" + bonus + "%");
+                result.LogLines.Add(attacker.Name + "のチャーム「" + attacker.Ability.Name + "」！ 威力 +" + bonus + "%");
                 MarkAbility(result, attacker);
             }
 
             if (defender.Has(AbilityTrigger.LoseGuard))
             {
                 damage = Math.Max(_rules.MinimumDamage, damage * (100 - defender.Ability.Percent) / 100);
-                result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」で、ダメージを減らした。");
+                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」で、ダメージを減らした。");
                 MarkAbility(result, defender);
             }
 
@@ -255,7 +255,7 @@ namespace JeanKenChan.Core.Battle
                     defender.Heal(target - defender.Hp);
                 }
 
-                result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
+                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
                 MarkAbility(result, defender);
             }
             else
@@ -278,7 +278,7 @@ namespace JeanKenChan.Core.Battle
                 if (heal > 0)
                 {
                     attacker.Heal(heal);
-                    result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」で " + heal + " 回復した。");
+                    result.LogLines.Add(attacker.Name + "のチャーム「" + attacker.Ability.Name + "」で " + heal + " 回復した。");
                     MarkAbility(result, attacker);
                 }
             }
@@ -316,7 +316,7 @@ namespace JeanKenChan.Core.Battle
             if (fighter.Has(AbilityTrigger.DrawHeal) && fighter.Hp < fighter.MaxHp)
             {
                 fighter.Heal(fighter.Ability.Amount);
-                result.LogLines.Add(fighter.Name + "の特殊能力「" + fighter.Ability.Name + "」で " + fighter.Ability.Amount + " 回復した。");
+                result.LogLines.Add(fighter.Name + "のチャーム「" + fighter.Ability.Name + "」で " + fighter.Ability.Amount + " 回復した。");
                 MarkAbility(result, fighter);
             }
             else if (fighter.Has(AbilityTrigger.DrawGauge))

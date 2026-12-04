@@ -5,6 +5,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -915,8 +916,8 @@ namespace JeanKenChan.Game.Battle
             _effects.CutIn(
                 player,
                 player ? _playerFace : _enemyFace,
-                fighter.Name + "の特殊能力",
-                ability != null ? ability.Name : "特殊能力",
+                fighter.Name + "のチャーム",
+                ability != null ? ability.Name : "チャーム",
                 ability != null ? ability.Description : null);
             yield return Wait(BattleEffects.CutInSeconds);
         }
@@ -1317,7 +1318,7 @@ namespace JeanKenChan.Game.Battle
                 _detailDamage.text = "-";
                 _detailDamageNote.text = string.Empty;
                 _detailCritical.text = "-";
-                _detailBody.text = "この枠にはウェポンが入っていない。";
+                _detailBody.text = "この枠にはアーツが入っていない。";
                 _detailStatus.text = string.Empty;
                 return;
             }
@@ -1355,7 +1356,7 @@ namespace JeanKenChan.Game.Battle
 
             foreach (var effect in weapon.Effects)
             {
-                lines.Add(EffectLabel(effect));
+                lines.Add(ArtsText.EffectLabel(effect));
             }
 
             return lines;
@@ -1461,7 +1462,7 @@ namespace JeanKenChan.Game.Battle
                     Kind = "ability",
                     Icon = "★",
                     Text = fighter.Ability.Name,
-                    Title = "特殊能力「" + fighter.Ability.Name + "」",
+                    Title = "チャーム「" + fighter.Ability.Name + "」",
                     Body = fighter.Ability.Description,
                 });
             }
@@ -1585,7 +1586,7 @@ namespace JeanKenChan.Game.Battle
                 else
                 {
                     main.Add(MakeLabel(weapon.Name, "bt-weapon-name", "f-bold"));
-                    var meta = "威力 " + weapon.Power + "　コスト " + weapon.Cost;
+                    var meta = "威力 " + weapon.Power + "　メモリ " + weapon.Cost;
                     if (weapon.Cooldown > 0)
                     {
                         meta += "　休み " + weapon.Cooldown;
@@ -1599,7 +1600,7 @@ namespace JeanKenChan.Game.Battle
                     main.Add(MakeLabel(meta, "bt-weapon-meta"));
                     foreach (var effect in weapon.Effects)
                     {
-                        main.Add(MakeLabel(EffectLabel(effect), "bt-weapon-effect"));
+                        main.Add(MakeLabel(ArtsText.EffectLabel(effect), "bt-weapon-effect"));
                     }
                 }
 
@@ -1644,7 +1645,7 @@ namespace JeanKenChan.Game.Battle
             var ability = fighter.Deck.Ability;
             if (ability != null)
             {
-                AddLog(fighter.Name + "の特殊能力「" + ability.Name + "」：" + ability.Description);
+                AddLog(fighter.Name + "のチャーム「" + ability.Name + "」：" + ability.Description);
             }
         }
 
@@ -1681,24 +1682,6 @@ namespace JeanKenChan.Game.Battle
             }
 
             return label;
-        }
-
-        private static string EffectLabel(WeaponEffect effect)
-        {
-            switch (effect.Type)
-            {
-                case WeaponEffectType.AttackBuff:
-                    return "勝つと攻撃力 +" + effect.Amount + "（" + effect.Duration + "ターン）";
-                case WeaponEffectType.SealHand:
-                    var target = effect.TargetHand.HasValue ? "「" + HandLabel(effect.TargetHand.Value) + "」" : "出した手";
-                    return "勝つと相手の" + target + "を " + effect.Duration + " ターン封じる";
-                case WeaponEffectType.GaugeGain:
-                    return "勝つとゲージ +" + effect.Amount;
-                case WeaponEffectType.Heal:
-                    return "勝つと HP を " + effect.Amount + " 回復";
-                default:
-                    return effect.Type.ToString();
-            }
         }
 
         private static string SlotLabel(WeaponSlot slot)

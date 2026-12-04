@@ -9,6 +9,7 @@ using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace JeanKenChan.Game.Dev
 {
@@ -29,9 +30,12 @@ namespace JeanKenChan.Game.Dev
     ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip）
     ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / special / enemy-special / enemy-ability / ko / defeat）。
     ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
+    ///   learn-all  … 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
+    ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / esc）
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
     ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
     /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、実際に出ている音の大きさ）。
+    /// 会話画面に出ている文は text.log に書く。
     /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
     /// 全部撮り終えたら終了する。
     /// </summary>
@@ -133,6 +137,27 @@ namespace JeanKenChan.Game.Dev
                 {
                     battle?.DevOpen(step.Substring(2));
                 }
+                else if (step == "learn-all" && loop != null && loop.Session != null)
+                {
+                    // 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
+                    var database = StreamingAssetsDataSource.LoadDatabase();
+                    foreach (var weapon in database.WeaponList)
+                    {
+                        if (weapon.Obtain != null && weapon.Obtain.Type != "none")
+                        {
+                            loop.Session.Progress.OwnedWeaponIds.Add(weapon.Id);
+                        }
+                    }
+
+                    foreach (var ability in database.AbilityList)
+                    {
+                        loop.Session.Progress.OwnedAbilityIds.Add(ability.Id);
+                    }
+                }
+                else if (step.StartsWith("k:", StringComparison.Ordinal))
+                {
+                    loop?.Jakecchi?.DevKey(step.Substring(2));
+                }
                 else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {
                     screen.Choose(int.Parse(step.Substring(1)));
@@ -155,9 +180,19 @@ namespace JeanKenChan.Game.Dev
                 File.WriteAllBytes(Path.Combine(Folder, "shot_" + i.ToString("00") + ".png"), texture.EncodeToPNG());
                 Destroy(texture);
                 LogMusic(i, step, loop != null ? loop.Music : null);
+                LogText(i, step, screen);
             }
 
             Application.Quit();
+        }
+
+        /// <summary>撮るたびに、会話画面に出ている文を text.log に書く（お知らせの文を確かめる用）。</summary>
+        private void LogText(int index, string step, DialogueScreen screen)
+        {
+            var document = screen != null ? screen.GetComponent<UIDocument>() : null;
+            var message = document != null ? document.rootVisualElement.Q<Label>("message") : null;
+            var text = message != null ? message.text.Replace("\n", " / ") : string.Empty;
+            File.AppendAllText(Path.Combine(Folder, "text.log"), index.ToString("00") + " [" + step + "] " + text + "\n");
         }
 
         private readonly float[] _samples = new float[1024];
