@@ -1,10 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Game.Art;
-using JeanKenChan.Game.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -14,10 +14,20 @@ namespace JeanKenChan.Game.Battle
     /// <summary>
     /// バトル画面（UI Toolkit）。構造は BattleScreen.uxml、見た目は BattleScreen.uss。
     ///
-    /// 操作:
-    ///   左下で手（グー・チョキ・パー）を選ぶと、その右に技（メイン・サブ・スペシャル）が出る。
-    ///   技を選ぶと右下に詳細が出て、「これで勝負！」（または選んでいる技をもう一度クリック）で出す。
-    ///   キーボード: ↑↓で選ぶ、←→で手と技の列を行き来、Enter / Space で勝負。
+    /// 下のメニューは左から「コマンド → 手 → 技 → 技の詳細」。左で選ぶと、その右の列が出てくる
+    /// （まだ選んでいない先の列は出さない）。ターンが終わると、またコマンドから選ぶ。
+    ///   段階 0: コマンド（戦う・ステータス・バトルログ・逃げる）
+    ///   段階 1: 「戦う」を選んだ → 手の列が出る
+    ///   段階 2: 手を選んだ → その手の技の列と、カーソルのある技の詳細が出る。Enter か、技のダブルクリックで勝負
+    /// 操作: ↑↓で選ぶ、→ / Enter / Space で決める（段階 2 の Enter で勝負）、← / Esc / 右クリックで1つ戻る。
+    /// マウスを乗せると、いま選んでいる列のカーソルがそこへ動く（技なら詳細も変わる）。
+    ///
+    /// 上のバーの効果（特殊能力・強化・状態異常）にカーソルを合わせると、説明が出る。
+    /// ステータス・バトルログ・逃げるの確認は、画面の上に重ねて出す。
+    /// 逃げると負け扱い（仮のルール）。大会の試合では逃げられない。
+    ///
+    /// 勝負を決めると、そのターンの演出（<see cref="PlayTurn"/>。部品は <see cref="BattleEffects"/>）が流れる。
+    /// 演出のあいだは操作を受けず、Enter・Space・マウスのボタンを押しているあいだは早送りになる。
     ///
     /// 1日の進行（<see cref="Flow.DayLoop"/>）から <see cref="Begin"/> で呼ばれ、決着したら勝ち負けを返す。
     /// </summary>
@@ -26,15 +36,39 @@ namespace JeanKenChan.Game.Battle
     {
         private const string HiddenClass = "is-hidden";
         private const string SelectedClass = "is-selected";
+        private const string CursorClass = "is-cursor";
         private const string UnavailableClass = "is-unavailable";
-        private const string FocusedClass = "is-focused";
-        private const int LogLines = 9;
+        private const string LastClass = "is-last";
+        private const string EnterClass = "bt-enter";
+        private const string ControlsAwayClass = "bt-controls--away";
+
+        // 演出の早送り（Enter・Space・マウスのボタンを押しているあいだ）
+        private const float FastForwardSpeed = 3f;
+        private const int MaxLogLines = 300;
 
         // バトルの絵は「<キャラID>_chibi.png」。無ければ ArtLibrary が通常の立ち絵で代わりに出す
         private const string ChibiExpression = "chibi";
 
+        // メニューの段階
+        private const int StepCommand = 0;
+        private const int StepHand = 1;
+        private const int StepSlot = 2;
+
+        // 下のメニューの列の並び（技の詳細は、技の列と一緒に出る）
+        private const int DetailColumn = 3;
+
+        // 同じ技をこの秒数のうちに2回押したら、ダブルクリック
+        private const float DoubleClickSeconds = 0.4f;
+
+        // コマンドの並び
+        private const int CommandFight = 0;
+        private const int CommandStatus = 1;
+        private const int CommandLog = 2;
+        private const int CommandFlee = 3;
+
         private static readonly Hand[] Hands = { Hand.Gu, Hand.Choki, Hand.Pa };
         private static readonly WeaponSlot[] Slots = { WeaponSlot.Main, WeaponSlot.Sub, WeaponSlot.Special };
+        private static readonly string[] HandKeys = { "gu", "choki", "pa" };
 
         [SerializeField]
         private ArtLibrary _art;
@@ -43,21 +77,57 @@ namespace JeanKenChan.Game.Battle
         private VisualElement _background;
         private VisualElement _playerPortrait;
         private VisualElement _enemyPortrait;
-        private Label _clash;
+        private VisualElement _controls;
+        private BattleEffects _effects;
+        private Texture2D _playerFace;
+        private Texture2D _enemyFace;
         private Label _turnNumber;
         private FighterView _playerView;
         private FighterView _enemyView;
-        private VisualElement _handsColumn;
-        private VisualElement _slotsColumn;
+        private VisualElement _playerChips;
+        private VisualElement _enemyChips;
+
+        private VisualElement[] _columns;
+        private readonly bool[] _columnShown = new bool[4];
+        private readonly Button[] _commandButtons = new Button[4];
+        private readonly VisualElement[] _commandMarks = new VisualElement[4];
         private readonly Button[] _handButtons = new Button[3];
         private readonly Button[] _slotButtons = new Button[3];
-        private Label _log;
+        private VisualElement _slotsDot;
+        private Label _slotsTitle;
         private Label _detailTitle;
+        private Label _detailSub;
+        private Label _detailPower;
+        private Label _detailDamage;
+        private Label _detailDamageNote;
+        private Label _detailCritical;
         private Label _detailBody;
         private Label _detailStatus;
-        private Button _go;
+        private Label _detailHint;
+        private int _lastSlotClick = -1;
+        private float _lastSlotClickTime;
+
+        private VisualElement _tip;
+        private Label _tipTitle;
+        private Label _tipBody;
+
+        private VisualElement _statusModal;
+        private VisualElement _logModal;
+        private VisualElement _fleeModal;
+        private Button _tabPlayer;
+        private Button _tabEnemy;
+        private Label _statusHp;
+        private Label _statusAbility;
+        private Label _statusCost;
+        private Label _statusEffects;
+        private VisualElement _statusCards;
+        private ScrollView _logList;
+        private Button _fleeCancel;
+        private Button _fleeYes;
+
         private VisualElement _result;
         private Label _resultText;
+        private Label _resultSub;
 
         private BattleEngine _engine;
         private BattleState _state;
@@ -65,9 +135,20 @@ namespace JeanKenChan.Game.Battle
         private BattleRecord _record;
         private Action<bool, BattleRecord> _onFinished;
         private readonly List<string> _logLines = new List<string>();
+        private bool _canFlee;
+        private bool _fled;
+
+        // 勝負の演出を流している最中（そのあいだは操作を受けない）
+        private bool _busy;
+        private float _effectSpeed = 1f;
+
+        private int _step;
+        private int _commandIndex;
         private int _handIndex;
         private int _slotIndex;
-        private bool _slotsFocused;
+        private VisualElement _openModal;
+        private bool _statusShowsEnemy;
+        private int _fleeChoice;
 
         /// <summary>戦っている最中か（決着後、「つづける」を押すまでを含む）。</summary>
         public bool IsActive => _state != null;
@@ -77,6 +158,7 @@ namespace JeanKenChan.Game.Battle
         /// 連戦（大会）のときは、同じ record を渡すと全試合の記録がまとまる。
         /// </summary>
         /// <param name="backgroundId">背景（Art/Backgrounds のファイル名）。null なら背景なし。</param>
+        /// <param name="canFlee">「逃げる」を使えるか。大会の試合では false。逃げると負け扱い。</param>
         public void Begin(
             GameDatabase database,
             Fighter player,
@@ -84,7 +166,8 @@ namespace JeanKenChan.Game.Battle
             IRandomSource random,
             string backgroundId,
             Action<bool, BattleRecord> onFinished,
-            BattleRecord record = null)
+            BattleRecord record = null,
+            bool canFlee = true)
         {
             if (database == null)
             {
@@ -98,25 +181,43 @@ namespace JeanKenChan.Game.Battle
             _enemyStrategy = new SimpleStrategy(random);
             var enemy = database.BuildEnemyFighter(enemyId);
             _state = _engine.Start(player, enemy);
+            _canFlee = canFlee;
+            _fled = false;
 
+            _playerFace = _art != null ? _art.Character("player", ChibiExpression) : null;
+            _enemyFace = EnemyPortrait(enemyId);
             SetImage(_background, _art != null ? _art.Background(backgroundId) : null);
-            SetImage(_playerPortrait, _art != null ? _art.Character("player", ChibiExpression) : null);
-            SetImage(_enemyPortrait, EnemyPortrait(enemyId));
+            SetImage(_playerPortrait, _playerFace);
+            SetImage(_enemyPortrait, _enemyFace);
+            SetVisible(_playerPortrait, true);
+
+            // 前の試合の演出が残っていれば片付ける
+            StopAllCoroutines();
+            _busy = false;
+            _effects.Clear();
+            _controls.RemoveFromClassList(ControlsAwayClass);
 
             _logLines.Clear();
             AddLog(enemy.Name + "が勝負を仕掛けてきた！");
             AddAbilityLog(player);
             AddAbilityLog(enemy);
-            _clash.text = string.Empty;
+            _step = StepCommand;
+            _commandIndex = CommandFight;
             _handIndex = 0;
             _slotIndex = 0;
-            _slotsFocused = false;
+            for (var i = 0; i < _columnShown.Length; i++)
+            {
+                _columnShown[i] = false;
+            }
+
+            HideModals();
+            HideTip();
             SetVisible(_result, false);
             SetVisible(_root, true);
             Refresh();
         }
 
-        /// <summary>手と技を選ぶ（0 始まり。開発用の自動撮影でも使う）。</summary>
+        /// <summary>手と技を選んで、技の詳細まで進める（0 始まり。開発用の自動撮影でも使う）。</summary>
         public void Select(int handIndex, int slotIndex)
         {
             if (_state == null)
@@ -126,14 +227,14 @@ namespace JeanKenChan.Game.Battle
 
             _handIndex = Mathf.Clamp(handIndex, 0, 2);
             _slotIndex = Mathf.Clamp(slotIndex, 0, 2);
-            _slotsFocused = true;
+            _step = StepSlot;
             Refresh();
         }
 
         /// <summary>選んでいる技で勝負する。使えないときは何もしない。</summary>
         public void Confirm()
         {
-            if (_state == null || _state.IsFinished)
+            if (_state == null || _state.IsFinished || _fled || _busy)
             {
                 return;
             }
@@ -144,24 +245,138 @@ namespace JeanKenChan.Game.Battle
                 return;
             }
 
+            var playerHpBefore = _state.Player.Hp;
+            var enemyHpBefore = _state.Enemy.Hp;
             var enemyAction = _enemyStrategy.Choose(_engine, _state, _state.Enemy, _state.Player);
             var result = _engine.ResolveTurn(_state, action, enemyAction);
             _record.Add(result);
 
-            _clash.text = HandLabel(result.PlayerHand) + "　vs　" + HandLabel(result.EnemyHand) + "\n" + OutcomeLabel(result.Outcome);
             AddLog("―― " + result.TurnNumber + "ターン目 ――");
             foreach (var line in result.Log)
             {
                 AddLog(line);
             }
 
-            Refresh();
-            if (_state.IsFinished)
+            // 次のターンは、コマンドを選ぶところから（演出が終わったら出す）
+            _step = StepCommand;
+            _commandIndex = CommandFight;
+            StartCoroutine(PlayTurn(new TurnShow
             {
-                _resultText.text = _state.Status == BattleStatus.PlayerWin ? "勝利！" : "敗北……";
-                _clash.text = string.Empty;
-                SetVisible(_result, true);
+                PlayerHand = result.PlayerHand,
+                EnemyHand = result.EnemyHand,
+                Outcome = result.Outcome,
+                Damage = result.Damage,
+                Critical = result.IsCritical,
+                PlayerSpecial = result.PlayerUsedSpecial,
+                EnemySpecial = result.EnemyUsedSpecial,
+                AttackWeapon = result.AttackWeapon,
+                PlayerAbility = result.PlayerAbilityActivated,
+                EnemyAbility = result.EnemyAbilityActivated,
+                PlayerHpBefore = playerHpBefore,
+                EnemyHpBefore = enemyHpBefore,
+                PlayerHpAfter = result.PlayerHp,
+                EnemyHpAfter = result.EnemyHp,
+                Status = result.Status,
+            }));
+        }
+
+        /// <summary>
+        /// 開発用：勝負の演出だけを流す（バトルの中身は変えない。自動撮影で使う）。
+        /// win（グー）/ slash（チョキ）/ crit / lose / tie（あいこ＋特殊能力）/ special（パーのスペシャル）/ enemy-ability / ko / defeat。
+        /// </summary>
+        public void DevEffect(string name)
+        {
+            if (_state == null || _busy || ResultShown)
+            {
+                return;
             }
+
+            var player = _state.Player;
+            var enemy = _state.Enemy;
+            var show = new TurnShow
+            {
+                IsDev = true,
+                PlayerHand = Hand.Gu,
+                EnemyHand = Hand.Choki,
+                Outcome = JankenOutcome.Win,
+                Damage = 12,
+                PlayerHpBefore = player.Hp,
+                EnemyHpBefore = enemy.Hp,
+                Status = BattleStatus.InProgress,
+            };
+
+            switch (name)
+            {
+                case "slash":
+                    show.PlayerHand = Hand.Choki;
+                    show.EnemyHand = Hand.Pa;
+                    break;
+                case "crit":
+                    show.Damage = 24;
+                    show.Critical = true;
+                    break;
+                case "lose":
+                    show.PlayerHand = Hand.Choki;
+                    show.EnemyHand = Hand.Gu;
+                    show.Outcome = JankenOutcome.Lose;
+                    show.Damage = 10;
+                    break;
+                case "tie":
+                    show.EnemyHand = Hand.Gu;
+                    show.Outcome = JankenOutcome.Draw;
+                    show.Damage = 0;
+                    show.PlayerAbility = true;
+                    show.PlayerHpBefore = Mathf.Min(player.Hp, player.MaxHp - 6);
+                    show.PlayerHpAfter = show.PlayerHpBefore + 6;
+                    break;
+                case "special":
+                    show.PlayerHand = Hand.Pa;
+                    show.EnemyHand = Hand.Gu;
+                    show.Damage = 30;
+                    show.PlayerSpecial = true;
+                    show.AttackWeapon = player.Deck.Get(Hand.Pa, WeaponSlot.Special) ?? player.Deck.Get(Hand.Pa, WeaponSlot.Main);
+                    break;
+                case "enemy-special":
+                    show.PlayerHand = Hand.Pa;
+                    show.EnemyHand = Hand.Choki;
+                    show.Outcome = JankenOutcome.Lose;
+                    show.Damage = 26;
+                    show.EnemySpecial = true;
+                    show.AttackWeapon = enemy.Deck.Get(Hand.Choki, WeaponSlot.Special) ?? enemy.Deck.Get(Hand.Choki, WeaponSlot.Main);
+                    break;
+                case "enemy-ability":
+                    show.PlayerHand = Hand.Choki;
+                    show.EnemyHand = Hand.Gu;
+                    show.Outcome = JankenOutcome.Lose;
+                    show.Damage = 14;
+                    show.EnemyAbility = true;
+                    break;
+                case "ko":
+                    show.Damage = enemy.Hp;
+                    show.Critical = true;
+                    show.Status = BattleStatus.PlayerWin;
+                    break;
+                case "defeat":
+                    show.PlayerHand = Hand.Choki;
+                    show.EnemyHand = Hand.Gu;
+                    show.Outcome = JankenOutcome.Lose;
+                    show.Damage = player.Hp;
+                    show.Status = BattleStatus.EnemyWin;
+                    break;
+            }
+
+            if (name != "tie")
+            {
+                show.PlayerHpAfter = show.Outcome == JankenOutcome.Lose ? Mathf.Max(0, player.Hp - show.Damage) : player.Hp;
+                show.EnemyHpAfter = show.Outcome == JankenOutcome.Win ? Mathf.Max(0, enemy.Hp - show.Damage) : enemy.Hp;
+            }
+            else
+            {
+                show.EnemyHpAfter = enemy.Hp;
+                _playerView.SetHp(show.PlayerHpBefore, player.MaxHp);
+            }
+
+            StartCoroutine(PlayTurn(show));
         }
 
         /// <summary>開発用：その場で決着したことにする（自動撮影で使う）。</summary>
@@ -173,7 +388,60 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
+        /// <summary>開発用：メニューの段階を変える（0 = コマンド、1 = 手、2 = 技と詳細）。</summary>
+        public void DevStep(int step)
+        {
+            if (_state == null)
+            {
+                return;
+            }
+
+            _step = Mathf.Clamp(step, StepCommand, StepSlot);
+            Refresh();
+        }
+
+        /// <summary>
+        /// 開発用：重ねて出す画面などを開く。
+        /// status / status-enemy / log / flee / tip（自分の上のバーの、最初の効果の説明）。
+        /// </summary>
+        public void DevOpen(string what)
+        {
+            if (_state == null)
+            {
+                return;
+            }
+
+            switch (what)
+            {
+                case "status":
+                    RunCommand(CommandStatus);
+                    break;
+                case "status-enemy":
+                    RunCommand(CommandStatus);
+                    ShowStatusTab(true);
+                    break;
+                case "log":
+                    RunCommand(CommandLog);
+                    break;
+                case "flee":
+                    RunCommand(CommandFlee);
+                    break;
+                case "tip":
+                    if (_playerChips.childCount > 0 && _playerChips[0].userData is ChipInfo info)
+                    {
+                        ShowTip(_playerChips[0], info, false);
+                    }
+
+                    break;
+            }
+        }
+
         private BattleAction SelectedAction => new BattleAction(Hands[_handIndex], Slots[_slotIndex]);
+
+        private bool ResultShown => _fled || (_state != null && _state.IsFinished);
+
+        // 演出中と決着後は、メニューの操作を受けない
+        private bool Locked => _busy || ResultShown;
 
         private void OnEnable()
         {
@@ -184,71 +452,585 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
+        // ---- キーボード ----
+
         private void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null || _state == null)
+            if (_busy)
+            {
+                // 演出中は、決定キーかマウスのボタンを押しているあいだ早送り
+                var mouse = Mouse.current;
+                var held = (keyboard != null && (keyboard.enterKey.isPressed || keyboard.spaceKey.isPressed)) ||
+                           (mouse != null && mouse.leftButton.isPressed);
+                _effectSpeed = held ? FastForwardSpeed : 1f;
+            }
+            else
+            {
+                _effectSpeed = 1f;
+            }
+
+            _effects?.Tick(Time.unscaledDeltaTime * _effectSpeed);
+
+            if (keyboard == null || _state == null || _busy)
             {
                 return;
             }
 
             var confirm = keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
                           keyboard.spaceKey.wasPressedThisFrame;
-            if (_state.IsFinished)
+            var cancel = keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame;
+            var up = keyboard.upArrowKey.wasPressedThisFrame;
+            var down = keyboard.downArrowKey.wasPressedThisFrame;
+            var left = keyboard.leftArrowKey.wasPressedThisFrame;
+            var right = keyboard.rightArrowKey.wasPressedThisFrame;
+
+            if (ResultShown)
             {
                 if (confirm)
                 {
-                    Close(_state.Status == BattleStatus.PlayerWin);
+                    Close(!_fled && _state.Status == BattleStatus.PlayerWin);
                 }
 
                 return;
             }
 
-            if (keyboard.upArrowKey.wasPressedThisFrame)
+            if (_openModal == _statusModal)
             {
-                Move(-1);
+                if (confirm || cancel)
+                {
+                    CloseModal();
+                }
+                else if (left || right)
+                {
+                    ShowStatusTab(!_statusShowsEnemy);
+                }
+
+                return;
             }
-            else if (keyboard.downArrowKey.wasPressedThisFrame)
+
+            if (_openModal == _logModal)
             {
-                Move(1);
+                if (confirm || cancel)
+                {
+                    CloseModal();
+                }
+                else if (up || down)
+                {
+                    _logList.scrollOffset += new Vector2(0, up ? -90 : 90);
+                }
+
+                return;
             }
-            else if (keyboard.rightArrowKey.wasPressedThisFrame)
+
+            if (_openModal == _fleeModal)
             {
-                _slotsFocused = true;
-                Refresh();
+                if (cancel)
+                {
+                    CloseModal();
+                }
+                else if (left || right)
+                {
+                    _fleeChoice = 1 - _fleeChoice;
+                    RefreshFleeChoice();
+                }
+                else if (confirm)
+                {
+                    if (_fleeChoice == 1)
+                    {
+                        Flee();
+                    }
+                    else
+                    {
+                        CloseModal();
+                    }
+                }
+
+                return;
             }
-            else if (keyboard.leftArrowKey.wasPressedThisFrame)
+
+            if (up || down)
             {
-                _slotsFocused = false;
-                Refresh();
+                Move(up ? -1 : 1);
+            }
+            else if (right)
+            {
+                if (_step < StepSlot)
+                {
+                    Advance();
+                }
             }
             else if (confirm)
             {
-                if (_slotsFocused)
+                if (_step == StepSlot)
                 {
                     Confirm();
                 }
                 else
                 {
-                    _slotsFocused = true;
-                    Refresh();
+                    Advance();
                 }
+            }
+            else if (left || cancel)
+            {
+                Back();
             }
         }
 
         private void Move(int delta)
         {
-            if (_slotsFocused)
+            switch (_step)
             {
-                _slotIndex = (_slotIndex + delta + 3) % 3;
-            }
-            else
-            {
-                _handIndex = (_handIndex + delta + 3) % 3;
+                case StepCommand:
+                    _commandIndex = (_commandIndex + delta + 4) % 4;
+                    break;
+                case StepHand:
+                    _handIndex = (_handIndex + delta + 3) % 3;
+                    break;
+                default:
+                    _slotIndex = (_slotIndex + delta + 3) % 3;
+                    break;
             }
 
             Refresh();
         }
+
+        /// <summary>今いる列で、カーソルのものを決める。</summary>
+        private void Advance()
+        {
+            switch (_step)
+            {
+                case StepCommand:
+                    RunCommand(_commandIndex);
+                    break;
+                case StepHand:
+                    ChooseHand(_handIndex);
+                    break;
+                case StepSlot:
+                    ChooseSlot(_slotIndex);
+                    break;
+            }
+        }
+
+        /// <summary>1つ前の列に戻る。</summary>
+        private void Back()
+        {
+            if (_step > StepCommand)
+            {
+                _step--;
+                Refresh();
+            }
+        }
+
+        // ---- 選ぶ ----
+
+        private void RunCommand(int command)
+        {
+            _commandIndex = command;
+            switch (command)
+            {
+                case CommandFight:
+                    _step = Math.Max(_step, StepHand);
+                    Refresh();
+                    break;
+                case CommandStatus:
+                    OpenModal(_statusModal);
+                    ShowStatusTab(false);
+                    break;
+                case CommandLog:
+                    OpenModal(_logModal);
+                    RenderLog();
+                    break;
+                case CommandFlee:
+                    if (_canFlee)
+                    {
+                        _fleeChoice = 0;
+                        OpenModal(_fleeModal);
+                        RefreshFleeChoice();
+                    }
+                    else
+                    {
+                        Refresh();
+                    }
+
+                    break;
+            }
+        }
+
+        private void ChooseHand(int index)
+        {
+            // 違う手を選び直したら、技は選び直し（詳細は技を選ぶまで引っ込める）
+            var changed = index != _handIndex || _step < StepSlot;
+            _handIndex = index;
+            if (changed)
+            {
+                _slotIndex = 0;
+                _step = StepSlot;
+            }
+            else
+            {
+                _step = Math.Max(_step, StepSlot);
+            }
+
+            Refresh();
+        }
+
+        private void ChooseSlot(int index)
+        {
+            _slotIndex = index;
+            _step = StepSlot;
+            Refresh();
+        }
+
+        private void Flee()
+        {
+            CloseModal();
+            _fled = true;
+            AddLog(_state.Player.Name + "は逃げ出した！");
+            SetVisible(_playerPortrait, false);
+            _resultText.text = "逃げた……";
+            _resultSub.text = "この勝負は負けになった";
+            SetVisible(_resultSub, true);
+            SetVisible(_result, true);
+        }
+
+        private void Close(bool won)
+        {
+            var callback = _onFinished;
+            var record = _record;
+            _onFinished = null;
+            _state = null;
+            _fled = false;
+            StopAllCoroutines();
+            _busy = false;
+            _effects.Clear();
+            HideModals();
+            HideTip();
+            SetVisible(_root, false);
+            callback?.Invoke(won, record);
+        }
+
+        // ---- 勝負の演出 ----
+
+        /// <summary>
+        /// 1ターンの演出。じゃん・けん・ぽん → 手の札がぶつかる → あいこ／当たり（カットイン・ダメージ）→ 回復 → K.O.。
+        /// バトルの中身はもう決まっていて、ここでは見せるだけ。最後に表示を今の状態にそろえる。
+        /// </summary>
+        private IEnumerator PlayTurn(TurnShow show)
+        {
+            _busy = true;
+            HideTip();
+            _controls.AddToClassList(ControlsAwayClass);
+            yield return Wait(0.25f);
+
+            foreach (var word in new[] { "じゃん", "けん" })
+            {
+                var callout = _effects.Callout(word, "small");
+                yield return Wait(0.26f);
+                callout.RemoveFromHierarchy();
+            }
+
+            var pon = _effects.Callout("ぽん！");
+            yield return Wait(0.24f);
+            pon.RemoveFromHierarchy();
+
+            yield return Clash(show);
+
+            var player = _state.Player;
+            var enemy = _state.Enemy;
+            if (show.Outcome == JankenOutcome.Draw)
+            {
+                var tie = _effects.Callout("あいこ", "tie");
+                yield return Wait(0.6f);
+                _effects.RemoveLater(tie, 0f);
+                yield return Wait(0.25f);
+                if (show.PlayerAbility)
+                {
+                    yield return AbilityCutIn(true);
+                }
+
+                if (show.EnemyAbility)
+                {
+                    yield return AbilityCutIn(false);
+                }
+            }
+            else
+            {
+                var playerAttacks = show.Outcome == JankenOutcome.Win;
+                var attacker = playerAttacks ? player : enemy;
+                var defender = playerAttacks ? enemy : player;
+
+                // 勝った側のスペシャルはカットイン、負けた側のスペシャルは不発
+                if (playerAttacks ? show.PlayerSpecial : show.EnemySpecial)
+                {
+                    var weapon = show.AttackWeapon;
+                    _effects.SpecialCutIn(
+                        playerAttacks,
+                        playerAttacks ? _playerFace : _enemyFace,
+                        HandKeys[HandIndex(playerAttacks ? show.PlayerHand : show.EnemyHand)],
+                        attacker.Name + "のスペシャル",
+                        weapon != null ? weapon.Name : "スペシャル",
+                        weapon != null ? "威力 " + weapon.Power : null);
+                    yield return Wait(BattleEffects.SpecialCutInSeconds);
+                }
+
+                if (playerAttacks ? show.EnemySpecial : show.PlayerSpecial)
+                {
+                    var fizzle = _effects.Callout(defender.Name + "のスペシャルは不発……", "note");
+                    yield return Wait(0.8f);
+                    _effects.RemoveLater(fizzle, 0f);
+                }
+
+                if (playerAttacks ? show.PlayerAbility : show.EnemyAbility)
+                {
+                    yield return AbilityCutIn(playerAttacks);
+                }
+
+                if (playerAttacks ? show.EnemyAbility : show.PlayerAbility)
+                {
+                    yield return AbilityCutIn(!playerAttacks);
+                }
+
+                yield return Hit(show, playerAttacks);
+            }
+
+            yield return Heals(show);
+
+            if (show.Status != BattleStatus.InProgress)
+            {
+                yield return KnockOut(show);
+                yield break;
+            }
+
+            _busy = false;
+            _controls.RemoveFromClassList(ControlsAwayClass);
+            Refresh();
+        }
+
+        /// <summary>出した手の札が両側から飛んできてぶつかる。勝った札は大きく、負けた札は飛ばされる。</summary>
+        private IEnumerator Clash(TurnShow show)
+        {
+            var cx = _effects.CenterX;
+            var left = _effects.HandCard(HandKeys[HandIndex(show.PlayerHand)], false, _state.Player.Name + "・" + HandLabel(show.PlayerHand));
+            var right = _effects.HandCard(HandKeys[HandIndex(show.EnemyHand)], true, _state.Enemy.Name + "・" + HandLabel(show.EnemyHand));
+            _effects.MoveCard(left, cx - 150f, 0.22f);
+            _effects.MoveCard(right, cx + 150f, 0.22f);
+            yield return Wait(0.23f);
+
+            _effects.Burst(cx, 505f, Color.white, 30, 22f);
+            _effects.Shake(false);
+            yield return Wait(0.16f);
+
+            if (show.Outcome == JankenOutcome.Draw)
+            {
+                _effects.MoveCard(left, cx - 260f, 0.22f);
+                _effects.MoveCard(right, cx + 260f, 0.22f);
+                _effects.Burst(cx, 505f, new Color(0.62f, 0.85f, 1f), 50, 16f);
+            }
+            else
+            {
+                var playerWins = show.Outcome == JankenOutcome.Win;
+                var winner = playerWins ? left : right;
+                var loser = playerWins ? right : left;
+                _effects.MoveCard(winner, cx, 0.22f, 1.3f);
+                _effects.MoveCard(loser, playerWins ? cx + 700f : cx - 600f, 0.3f, 0.6f, playerWins ? 140f : -140f, 0f);
+                _effects.Burst(cx, 505f, new Color(1f, 0.9f, 0.5f), 60, 26f);
+            }
+
+            yield return Wait(0.52f);
+            _effects.RemoveLater(left, 0f, 0.3f);
+            _effects.RemoveLater(right, 0f, 0.3f);
+        }
+
+        /// <summary>勝った側が踏み込んで当てる。手ごとのエフェクト、ダメージの数字、HP が減る。</summary>
+        private IEnumerator Hit(TurnShow show, bool playerAttacks)
+        {
+            _effects.Lunge(playerAttacks, show.Critical);
+            yield return Wait(0.14f);
+
+            var x = playerAttacks ? _effects.EnemyX : _effects.PlayerX;
+            var hand = playerAttacks ? show.PlayerHand : show.EnemyHand;
+            _effects.HandHit(HandKeys[HandIndex(hand)], x, playerAttacks ? 1 : -1);
+            _effects.Burst(x, 520f, show.Critical ? new Color(1f, 0.82f, 0.25f) : Color.white, show.Critical ? 90 : 30, show.Critical ? 30f : 20f);
+            _effects.Shake(show.Critical);
+            Label critical = null;
+            if (show.Critical)
+            {
+                _effects.Zoom(true);
+                critical = _effects.Callout("会心！", "crit");
+            }
+
+            _effects.Number(show.Damage.ToString(), x, 330f, show.Critical ? "crit" : null);
+            if (playerAttacks)
+            {
+                _enemyView.SetHp(Mathf.Max(0, show.EnemyHpBefore - show.Damage), _state.Enemy.MaxHp);
+            }
+            else
+            {
+                _playerView.SetHp(Mathf.Max(0, show.PlayerHpBefore - show.Damage), _state.Player.MaxHp);
+            }
+
+            yield return Wait(0.27f + (show.Critical ? 0.7f : 0.45f));
+            if (critical != null)
+            {
+                _effects.Zoom(false);
+                _effects.RemoveLater(critical, 0f);
+            }
+        }
+
+        /// <summary>回復した分を緑の数字で出す（特殊能力・技の効果）。</summary>
+        private IEnumerator Heals(TurnShow show)
+        {
+            var playerTook = show.Outcome == JankenOutcome.Lose ? show.Damage : 0;
+            var enemyTook = show.Outcome == JankenOutcome.Win ? show.Damage : 0;
+            var healed = false;
+            foreach (var isPlayer in new[] { true, false })
+            {
+                var before = (isPlayer ? show.PlayerHpBefore : show.EnemyHpBefore) - (isPlayer ? playerTook : enemyTook);
+                var after = isPlayer ? show.PlayerHpAfter : show.EnemyHpAfter;
+                var amount = after - Mathf.Max(0, before);
+                if (amount <= 0)
+                {
+                    continue;
+                }
+
+                var x = isPlayer ? _effects.PlayerX : _effects.EnemyX;
+                _effects.Number("+" + amount, x, 360f, "heal");
+                _effects.Burst(x, 560f, new Color(0.29f, 0.88f, 0.54f), 40, 10f);
+                var fighter = isPlayer ? _state.Player : _state.Enemy;
+                (isPlayer ? _playerView : _enemyView).SetHp(after, fighter.MaxHp);
+                healed = true;
+            }
+
+            if (healed)
+            {
+                yield return Wait(0.8f);
+            }
+        }
+
+        private IEnumerator AbilityCutIn(bool player)
+        {
+            var fighter = player ? _state.Player : _state.Enemy;
+            var ability = fighter.Deck.Ability;
+            _effects.CutIn(
+                player,
+                player ? _playerFace : _enemyFace,
+                fighter.Name + "の特殊能力",
+                ability != null ? ability.Name : "特殊能力",
+                ability != null ? ability.Description : null);
+            yield return Wait(BattleEffects.CutInSeconds);
+        }
+
+        /// <summary>K.O. → 倒れる → 勝ち負けの表示（勝ったら紙吹雪、負けたら暗くする）。</summary>
+        private IEnumerator KnockOut(TurnShow show)
+        {
+            yield return Wait(0.25f);
+            var ko = _effects.KnockOut();
+            yield return Wait(1.1f);
+
+            var won = show.Status == BattleStatus.PlayerWin;
+            var both = show.Status == BattleStatus.DoubleKnockOut;
+            if (won || both)
+            {
+                _effects.Fall(false);
+            }
+
+            if (!won)
+            {
+                _effects.Fall(true);
+            }
+
+            _effects.RemoveLater(ko, 0f, 0.3f);
+            yield return Wait(0.3f);
+
+            var enemyName = _state.Enemy.Name;
+            _resultText.text = won ? "勝利！" : "敗北……";
+            _resultSub.text = won ? enemyName + "に勝った！" : both ? "相打ちで、勝負は負けになった" : enemyName + "に負けた……";
+            SetVisible(_resultSub, true);
+            SetVisible(_result, true);
+            if (won)
+            {
+                _effects.Confetti();
+            }
+            else
+            {
+                _effects.SetDark(true);
+            }
+
+            if (!show.IsDev)
+            {
+                Refresh();
+            }
+
+            _busy = false;
+        }
+
+        /// <summary>演出の時計で待つ（早送り中は早く終わる）。</summary>
+        private IEnumerator Wait(float seconds)
+        {
+            var end = _effects.Clock + seconds;
+            while (_effects.Clock < end)
+            {
+                yield return null;
+            }
+        }
+
+        private static int HandIndex(Hand hand) => Array.IndexOf(Hands, hand);
+
+        /// <summary>1ターンの演出に要るもの（バトルの結果から作る。開発用の演出確認では作り物）。</summary>
+        private sealed class TurnShow
+        {
+            public bool IsDev;
+            public Hand PlayerHand;
+            public Hand EnemyHand;
+            public JankenOutcome Outcome;
+            public int Damage;
+            public bool Critical;
+            public bool PlayerSpecial;
+            public bool EnemySpecial;
+            public WeaponDef AttackWeapon;
+            public bool PlayerAbility;
+            public bool EnemyAbility;
+            public int PlayerHpBefore;
+            public int EnemyHpBefore;
+            public int PlayerHpAfter;
+            public int EnemyHpAfter;
+            public BattleStatus Status;
+        }
+
+        // ---- 重ねて出す画面 ----
+
+        private void OpenModal(VisualElement modal)
+        {
+            HideModals();
+            HideTip();
+            _openModal = modal;
+            SetVisible(modal, true);
+            Refresh();
+        }
+
+        private void CloseModal()
+        {
+            HideModals();
+            _commandIndex = CommandFight;
+            Refresh();
+        }
+
+        private void HideModals()
+        {
+            _openModal = null;
+            SetVisible(_statusModal, false);
+            SetVisible(_logModal, false);
+            SetVisible(_fleeModal, false);
+        }
+
+        private void RefreshFleeChoice()
+        {
+            _fleeCancel.EnableInClassList(CursorClass, _fleeChoice == 0);
+            _fleeYes.EnableInClassList(CursorClass, _fleeChoice == 1);
+        }
+
+        // ---- 画面の部品をつなぐ ----
 
         private void Bind()
         {
@@ -258,24 +1040,75 @@ namespace JeanKenChan.Game.Battle
                 return;
             }
 
-            JapaneseFont.Apply(root);
             _root = root.Q("battle");
             _background = root.Q("background");
             _playerPortrait = root.Q("player-portrait");
             _enemyPortrait = root.Q("enemy-portrait");
-            _clash = root.Q<Label>("clash");
+            _controls = root.Q("controls");
+            _effects = new BattleEffects(
+                root.Q("world"),
+                root.Q("shade"),
+                root.Q("fx"),
+                root.Q("fx-top"),
+                root.Q("fx-confetti"),
+                _playerPortrait,
+                _enemyPortrait);
             _turnNumber = root.Q<Label>("turn-number");
             _playerView = new FighterView(root, "player");
             _enemyView = new FighterView(root, "enemy");
-            _handsColumn = root.Q("hands");
-            _slotsColumn = root.Q("slots");
-            _log = root.Q<Label>("log");
+            _playerChips = root.Q("player-chips");
+            _enemyChips = root.Q("enemy-chips");
+
+            _columns = new[] { root.Q("commands"), root.Q("hands"), root.Q("slots"), root.Q("detail") };
+            _slotsDot = root.Q("slots-dot");
+            _slotsTitle = root.Q<Label>("slots-title");
             _detailTitle = root.Q<Label>("detail-title");
+            _detailSub = root.Q<Label>("detail-sub");
+            _detailPower = root.Q<Label>("detail-power");
+            _detailDamage = root.Q<Label>("detail-damage");
+            _detailDamageNote = root.Q<Label>("detail-damage-note");
+            _detailCritical = root.Q<Label>("detail-critical");
             _detailBody = root.Q<Label>("detail-body");
             _detailStatus = root.Q<Label>("detail-status");
-            _go = root.Q<Button>("go");
+            _detailHint = root.Q<Label>("detail-hint");
+
+            _tip = root.Q("tip");
+            _tipTitle = root.Q<Label>("tip-title");
+            _tipBody = root.Q<Label>("tip-body");
+
+            _statusModal = root.Q("status-modal");
+            _logModal = root.Q("log-modal");
+            _fleeModal = root.Q("flee-modal");
+            _tabPlayer = root.Q<Button>("tab-player");
+            _tabEnemy = root.Q<Button>("tab-enemy");
+            _statusHp = root.Q<Label>("status-hp");
+            _statusAbility = root.Q<Label>("status-ability");
+            _statusCost = root.Q<Label>("status-cost");
+            _statusEffects = root.Q<Label>("status-effects");
+            _statusCards = root.Q("status-cards");
+            _logList = root.Q<ScrollView>("log-list");
+            _fleeCancel = root.Q<Button>("flee-cancel");
+            _fleeYes = root.Q<Button>("flee-yes");
+
             _result = root.Q("result");
             _resultText = root.Q<Label>("result-text");
+            _resultSub = root.Q<Label>("result-sub");
+
+            string[] commandNames = { "cmd-fight", "cmd-status", "cmd-log", "cmd-flee" };
+            for (var i = 0; i < commandNames.Length; i++)
+            {
+                var index = i;
+                _commandButtons[i] = root.Q<Button>(commandNames[i]);
+                _commandButtons[i].clicked += () => OnCommandClicked(index);
+                _commandButtons[i].RegisterCallback<PointerEnterEvent>(_ => OnHover(StepCommand, index));
+
+                // 選んでいるコマンドの頭に付ける ▶（Dela Gothic One には無い字なので、M PLUS で出す）
+                var mark = new Label("▶") { pickingMode = PickingMode.Ignore };
+                mark.AddToClassList("bt-cmd-mark");
+                mark.AddToClassList("f-bold");
+                _commandButtons[i].Add(mark);
+                _commandMarks[i] = mark;
+            }
 
             string[] handNames = { "hand-gu", "hand-choki", "hand-pa" };
             string[] slotNames = { "slot-main", "slot-sub", "slot-special" };
@@ -284,53 +1117,115 @@ namespace JeanKenChan.Game.Battle
                 var index = i;
                 _handButtons[i] = root.Q<Button>(handNames[i]);
                 _handButtons[i].clicked += () => OnHandClicked(index);
+                _handButtons[i].RegisterCallback<PointerEnterEvent>(_ => OnHover(StepHand, index));
                 _slotButtons[i] = root.Q<Button>(slotNames[i]);
                 _slotButtons[i].clicked += () => OnSlotClicked(index);
+                _slotButtons[i].RegisterCallback<PointerEnterEvent>(_ => OnHover(StepSlot, index));
             }
 
-            _go.clicked += Confirm;
+            _tabPlayer.clicked += () => ShowStatusTab(false);
+            _tabEnemy.clicked += () => ShowStatusTab(true);
+            root.Q<Button>("status-close").clicked += CloseModal;
+            root.Q<Button>("log-close").clicked += CloseModal;
+            _fleeCancel.clicked += CloseModal;
+            _fleeYes.clicked += Flee;
+
+            // 右クリックで1つ前の列に戻る
+            _root.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.button == 1 && _state != null && _openModal == null && !Locked)
+                {
+                    Back();
+                }
+            });
 
             // キーボードはこのスクリプトで受ける。ボタンにフォーカスが残ると Enter で二重に勝負してしまうので、フォーカスさせない
             root.Query<Button>().ForEach(b => b.focusable = false);
 
             root.Q<Button>("result-continue").clicked += () =>
             {
-                if (_state != null && _state.IsFinished)
+                if (_state != null && ResultShown && !_busy)
                 {
-                    Close(_state.Status == BattleStatus.PlayerWin);
+                    Close(!_fled && _state.Status == BattleStatus.PlayerWin);
                 }
             };
         }
 
+        /// <summary>
+        /// マウスを乗せたら、いま選んでいる列のカーソルをそこへ動かす（キーボードのカーソルとマウスで、
+        /// 2つが同時に光らないように）。前の列（もう決めた列）は、乗せても変えない。
+        /// </summary>
+        private void OnHover(int column, int index)
+        {
+            if (_state == null || Locked || _openModal != null || _step != column)
+            {
+                return;
+            }
+
+            switch (column)
+            {
+                case StepCommand:
+                    if (_commandIndex == index)
+                    {
+                        return;
+                    }
+
+                    _commandIndex = index;
+                    break;
+                case StepHand:
+                    if (_handIndex == index)
+                    {
+                        return;
+                    }
+
+                    _handIndex = index;
+                    break;
+                default:
+                    if (_slotIndex == index)
+                    {
+                        return;
+                    }
+
+                    _slotIndex = index;
+                    break;
+            }
+
+            Refresh();
+        }
+
+        private void OnCommandClicked(int index)
+        {
+            if (_state != null && !Locked)
+            {
+                RunCommand(index);
+            }
+        }
+
         private void OnHandClicked(int index)
         {
-            _handIndex = index;
-            _slotsFocused = false;
-            Refresh();
+            if (_state != null && !Locked)
+            {
+                ChooseHand(index);
+            }
         }
 
         private void OnSlotClicked(int index)
         {
-            // 選んでいる技をもう一度押したら勝負
-            if (_slotIndex == index && _slotsFocused)
+            if (_state == null || Locked)
             {
-                Confirm();
                 return;
             }
 
-            _slotIndex = index;
-            _slotsFocused = true;
-            Refresh();
-        }
-
-        private void Close(bool won)
-        {
-            var callback = _onFinished;
-            var record = _record;
-            _onFinished = null;
-            _state = null;
-            SetVisible(_root, false);
-            callback?.Invoke(won, record);
+            // 同じ技をすばやく2回押したら（ダブルクリック）勝負
+            var now = Time.unscaledTime;
+            var isDouble = index == _lastSlotClick && now - _lastSlotClickTime <= DoubleClickSeconds;
+            _lastSlotClick = isDouble ? -1 : index;
+            _lastSlotClickTime = now;
+            ChooseSlot(index);
+            if (isDouble)
+            {
+                Confirm();
+            }
         }
 
         // ---- 表示 ----
@@ -343,16 +1238,47 @@ namespace JeanKenChan.Game.Battle
             _turnNumber.text = (_state.IsFinished ? _state.TurnNumber : _state.TurnNumber + 1).ToString();
             _playerView.Show(player, _engine.Rules.GaugeMax);
             _enemyView.Show(enemy, _engine.Rules.GaugeMax);
+            ShowChips(_playerChips, player, false);
+            ShowChips(_enemyChips, enemy, true);
+
+            // 列を出す・引っ込める。新しく出てきた列は左からすべり込ませる
+            for (var i = 0; i < _columns.Length; i++)
+            {
+                var visible = (i == DetailColumn ? StepSlot : i) <= _step;
+                SetVisible(_columns[i], visible);
+                if (visible && !_columnShown[i])
+                {
+                    SlideIn(_columns[i]);
+                }
+
+                _columnShown[i] = visible;
+            }
+
+            for (var i = 0; i < _commandButtons.Length; i++)
+            {
+                var selected = i == CommandFight && _step > StepCommand;
+                var cursor = _step == StepCommand && i == _commandIndex && _openModal == null;
+                _commandButtons[i].EnableInClassList(SelectedClass, selected);
+                _commandButtons[i].EnableInClassList(CursorClass, cursor);
+                SetVisible(_commandMarks[i], selected || cursor);
+            }
+
+            _commandButtons[CommandFlee].EnableInClassList(UnavailableClass, !_canFlee);
 
             for (var i = 0; i < 3; i++)
             {
                 var hand = Hands[i];
                 var button = _handButtons[i];
-                button.text = HandLabel(hand) + (player.IsHandSealed(hand) ? "（封）" : string.Empty);
-                button.EnableInClassList(SelectedClass, i == _handIndex);
-                button.EnableInClassList(UnavailableClass, !HasAvailableAction(player, hand));
+                button.Q<Label>("name").text = HandLabel(hand);
+                button.Q<Label>("level").text = "Lv " + player.Stats[hand].Level + (player.IsHandSealed(hand) ? " 封" : string.Empty);
+                button.EnableInClassList(SelectedClass, _step >= StepSlot && i == _handIndex);
+                button.EnableInClassList(CursorClass, _step == StepHand && i == _handIndex);
+                button.EnableInClassList(UnavailableClass, !HasAvailableAction(player, Hands[i]));
             }
 
+            _slotsTitle.text = HandLabel(Hands[_handIndex]) + " の技";
+            _slotsDot.EnableInClassList("bt-dot--choki", _handIndex == 1);
+            _slotsDot.EnableInClassList("bt-dot--pa", _handIndex == 2);
             for (var i = 0; i < 3; i++)
             {
                 var action = new BattleAction(Hands[_handIndex], Slots[i]);
@@ -360,15 +1286,20 @@ namespace JeanKenChan.Game.Battle
                 var availability = _engine.CanAct(player, action);
                 var button = _slotButtons[i];
                 button.Q<Label>("weapon").text = weapon != null ? weapon.Name : "（なし）";
-                button.Q<Label>("badge").text = weapon != null ? Badge(player, action, weapon) : string.Empty;
-                button.EnableInClassList(SelectedClass, i == _slotIndex);
+                var badge = weapon != null ? Badge(player, action, weapon) : string.Empty;
+                button.Q<Label>("badge").text = badge;
+                SetVisible(button.Q<Label>("badge"), badge.Length > 0);
+                button.EnableInClassList(SelectedClass, _step == StepSlot && i == _slotIndex);
                 button.EnableInClassList(UnavailableClass, !availability.IsAvailable);
             }
 
-            _handsColumn.EnableInClassList(FocusedClass, !_slotsFocused);
-            _slotsColumn.EnableInClassList(FocusedClass, _slotsFocused);
             ShowDetail(player);
-            _log.text = string.Join("\n", _logLines);
+        }
+
+        private void SlideIn(VisualElement element)
+        {
+            element.AddToClassList(EnterClass);
+            element.schedule.Execute(() => element.RemoveFromClassList(EnterClass)).StartingIn(30);
         }
 
         private void ShowDetail(Fighter player)
@@ -376,31 +1307,43 @@ namespace JeanKenChan.Game.Battle
             var action = SelectedAction;
             var weapon = player.Deck.Get(action.Hand, action.Slot);
             var availability = _engine.CanAct(player, action);
-            _go.SetEnabled(availability.IsAvailable && !_state.IsFinished);
+            SetVisible(_detailHint, availability.IsAvailable && !_state.IsFinished);
+            _detailSub.text = HandLabel(action.Hand) + " / " + SlotLabel(action.Slot);
 
             if (weapon == null)
             {
-                _detailTitle.text = HandLabel(action.Hand) + " / " + SlotLabel(action.Slot);
+                _detailTitle.text = "（なし）";
+                _detailPower.text = "-";
+                _detailDamage.text = "-";
+                _detailDamageNote.text = string.Empty;
+                _detailCritical.text = "-";
                 _detailBody.text = "この枠にはウェポンが入っていない。";
                 _detailStatus.text = string.Empty;
                 return;
             }
 
             var stats = player.Stats[action.Hand];
-            var lines = new List<string>
-            {
-                "威力 " + weapon.Power + "　ダメージの目安 " +
-                DamageCalculator.BaseDamage(weapon, stats, player.AttackBuff) +
-                "　会心率 " + DamageCalculator.CriticalRate(stats, _engine.Rules) + "%",
-            };
+            var buff = player.AttackBuff;
+            _detailTitle.text = weapon.Name;
+            _detailPower.text = weapon.Power.ToString();
+            _detailDamage.text = DamageCalculator.BaseDamage(weapon, stats, buff).ToString();
+            _detailDamageNote.text = buff != 0 ? "攻撃↑ +" + buff : "手の攻撃 +" + stats.Attack;
+            _detailCritical.text = DamageCalculator.CriticalRate(stats, _engine.Rules) + "%";
+            _detailBody.text = string.Join("\n", WeaponLines(weapon, action.Slot));
+            _detailStatus.text = availability.IsAvailable ? string.Empty : availability.Reason;
+        }
 
+        /// <summary>技の使い方（休み・ゲージ）と、勝ったときの効果。</summary>
+        private List<string> WeaponLines(WeaponDef weapon, WeaponSlot slot)
+        {
+            var lines = new List<string>();
             var usage = new List<string>();
             if (weapon.Cooldown > 0)
             {
                 usage.Add("使ったあと " + weapon.Cooldown + " ターン休み");
             }
 
-            if (action.Slot == WeaponSlot.Special)
+            if (slot == WeaponSlot.Special)
             {
                 usage.Add("ゲージ " + _engine.GaugeCostOf(weapon) + " を使う（あいこなら使わない）");
             }
@@ -415,9 +1358,7 @@ namespace JeanKenChan.Game.Battle
                 lines.Add(EffectLabel(effect));
             }
 
-            _detailTitle.text = weapon.Name + "（" + HandLabel(action.Hand) + " / " + SlotLabel(action.Slot) + "）";
-            _detailBody.text = string.Join("\n", lines);
-            _detailStatus.text = availability.IsAvailable ? string.Empty : availability.Reason;
+            return lines;
         }
 
         private string Badge(Fighter fighter, BattleAction action, WeaponDef weapon)
@@ -433,9 +1374,10 @@ namespace JeanKenChan.Game.Battle
                 return "あと" + cooldown + "ターン";
             }
 
-            if (action.Slot == WeaponSlot.Special && fighter.Gauge < _engine.GaugeCostOf(weapon))
+            if (action.Slot == WeaponSlot.Special)
             {
-                return "ゲージ不足";
+                var cost = _engine.GaugeCostOf(weapon);
+                return fighter.Gauge < cost ? "ゲージ " + cost + "（不足）" : "ゲージ " + cost;
             }
 
             return string.Empty;
@@ -454,6 +1396,249 @@ namespace JeanKenChan.Game.Battle
             return false;
         }
 
+        // ---- 上のバーの効果（特殊能力・強化・状態異常）と、その説明 ----
+
+        private sealed class ChipInfo
+        {
+            public string Kind;
+            public string Icon;
+            public string Text;
+            public int Turns;
+            public string Title;
+            public string Body;
+        }
+
+        /// <summary>かかっている効果（特殊能力は含めない）。上のバーとステータスで使う。</summary>
+        private static List<ChipInfo> EffectsOf(Fighter fighter)
+        {
+            var effects = new List<ChipInfo>();
+            if (fighter.AttackBuff != 0)
+            {
+                var text = "攻撃アップ +" + fighter.AttackBuff;
+                effects.Add(new ChipInfo
+                {
+                    Kind = "buff",
+                    Icon = "↑",
+                    Text = text,
+                    Turns = fighter.AttackBuffTurns,
+                    Title = "強化「" + text + "」",
+                    Body = "勝ったときのダメージが +" + fighter.AttackBuff + "。（あと " + fighter.AttackBuffTurns + " ターン）",
+                });
+            }
+
+            foreach (var hand in Hands)
+            {
+                if (!fighter.IsHandSealed(hand))
+                {
+                    continue;
+                }
+
+                var text = HandLabel(hand) + "封じ";
+                var turns = fighter.SealTurnsOf(hand);
+                effects.Add(new ChipInfo
+                {
+                    Kind = "seal",
+                    Icon = "封",
+                    Text = text,
+                    Turns = turns,
+                    Title = "状態異常「" + text + "」",
+                    Body = HandLabel(hand) + "を出せない。（あと " + turns + " ターン）",
+                });
+            }
+
+            return effects;
+        }
+
+        private void ShowChips(VisualElement container, Fighter fighter, bool enemySide)
+        {
+            HideTip();
+            container.Clear();
+            var chips = new List<ChipInfo>();
+            if (fighter.Ability != null)
+            {
+                chips.Add(new ChipInfo
+                {
+                    Kind = "ability",
+                    Icon = "★",
+                    Text = fighter.Ability.Name,
+                    Title = "特殊能力「" + fighter.Ability.Name + "」",
+                    Body = fighter.Ability.Description,
+                });
+            }
+
+            chips.AddRange(EffectsOf(fighter));
+            foreach (var info in chips)
+            {
+                var chip = new VisualElement { userData = info };
+                chip.AddToClassList("bt-chip");
+                chip.AddToClassList("bt-chip--" + info.Kind);
+                chip.Add(MakeLabel(info.Icon, "bt-chip-icon", "f-bold"));
+                chip.Add(MakeLabel(info.Text, "bt-chip-text", "f-bold"));
+                if (info.Turns > 0)
+                {
+                    chip.Add(MakeLabel(info.Turns.ToString(), "bt-chip-turns", "f-bold"));
+                }
+
+                chip.RegisterCallback<PointerEnterEvent>(_ => ShowTip(chip, info, enemySide));
+                chip.RegisterCallback<PointerLeaveEvent>(_ => HideTip());
+                container.Add(chip);
+            }
+        }
+
+        private void ShowTip(VisualElement chip, ChipInfo info, bool alignRight)
+        {
+            _tipTitle.text = info.Title;
+            _tipBody.text = info.Body;
+            var chipBox = chip.worldBound;
+            var rootBox = _root.worldBound;
+            const float tipWidth = 480f;
+            var left = alignRight ? chipBox.xMax - rootBox.xMin - tipWidth : chipBox.xMin - rootBox.xMin;
+            _tip.style.left = Mathf.Max(10f, left);
+            _tip.style.top = chipBox.yMax - rootBox.yMin + 8f;
+            SetVisible(_tip, true);
+        }
+
+        private void HideTip()
+        {
+            if (_tip != null)
+            {
+                SetVisible(_tip, false);
+            }
+        }
+
+        // ---- ステータス ----
+
+        private void ShowStatusTab(bool enemy)
+        {
+            _statusShowsEnemy = enemy;
+            var fighter = enemy ? _state.Enemy : _state.Player;
+            _tabPlayer.text = _state.Player.Name;
+            _tabEnemy.text = _state.Enemy.Name;
+            _tabPlayer.EnableInClassList(SelectedClass, !enemy);
+            _tabEnemy.EnableInClassList(SelectedClass, enemy);
+
+            _statusHp.text = Mathf.Max(0, fighter.Hp) + " / " + fighter.MaxHp;
+            _statusAbility.text = fighter.Ability != null ? fighter.Ability.Name + " — " + fighter.Ability.Description : "なし";
+            _statusCost.text = fighter.Deck.TotalCost + " / " + fighter.Stats.CostCapacity;
+            var effects = EffectsOf(fighter);
+            var effectLines = new List<string>();
+            foreach (var effect in effects)
+            {
+                effectLines.Add(effect.Text + "：" + effect.Body);
+            }
+
+            _statusEffects.text = effectLines.Count > 0 ? string.Join("\n", effectLines) : "なし";
+
+            _statusCards.Clear();
+            for (var i = 0; i < 3; i++)
+            {
+                _statusCards.Add(HandCard(fighter, i));
+            }
+        }
+
+        private VisualElement HandCard(Fighter fighter, int handIndex)
+        {
+            var hand = Hands[handIndex];
+            var stats = fighter.Stats[hand];
+            var card = new VisualElement();
+            card.AddToClassList("bt-card");
+            if (handIndex == 2)
+            {
+                card.AddToClassList(LastClass);
+            }
+
+            var head = new VisualElement();
+            head.AddToClassList("bt-card-head");
+            head.AddToClassList("bt-card-head--" + HandKeys[handIndex]);
+            var icon = new VisualElement();
+            icon.AddToClassList("bt-card-icon");
+            icon.AddToClassList("bt-menu-icon--" + HandKeys[handIndex]);
+            head.Add(icon);
+            head.Add(MakeLabel(HandLabel(hand) + (fighter.IsHandSealed(hand) ? "（封）" : string.Empty), "bt-card-name", "f-head"));
+            head.Add(MakeLabel("Lv " + stats.Level, "bt-card-level", "f-head"));
+            card.Add(head);
+
+            var nums = new VisualElement();
+            nums.AddToClassList("bt-card-nums");
+            nums.Add(CardNumber("攻撃", stats.Attack.ToString(), false));
+            nums.Add(CardNumber("会心率", DamageCalculator.CriticalRate(stats, _engine.Rules) + "%", false));
+            nums.Add(CardNumber("ゲージの溜まり", stats.Haste.ToString(), true));
+            card.Add(nums);
+
+            for (var j = 0; j < Slots.Length; j++)
+            {
+                var weapon = fighter.Deck.Get(hand, Slots[j]);
+                var row = new VisualElement();
+                row.AddToClassList("bt-weapon");
+                if (j == 0)
+                {
+                    row.AddToClassList("bt-weapon--first");
+                }
+
+                row.Add(MakeLabel(SlotLabel(Slots[j]), "bt-weapon-slot"));
+                var main = new VisualElement();
+                main.AddToClassList("bt-weapon-main");
+                if (weapon == null)
+                {
+                    main.Add(MakeLabel("（なし）", "bt-weapon-name", "bt-weapon-name--none", "f-bold"));
+                }
+                else
+                {
+                    main.Add(MakeLabel(weapon.Name, "bt-weapon-name", "f-bold"));
+                    var meta = "威力 " + weapon.Power + "　コスト " + weapon.Cost;
+                    if (weapon.Cooldown > 0)
+                    {
+                        meta += "　休み " + weapon.Cooldown;
+                    }
+
+                    if (Slots[j] == WeaponSlot.Special)
+                    {
+                        meta += "　ゲージ " + _engine.GaugeCostOf(weapon);
+                    }
+
+                    main.Add(MakeLabel(meta, "bt-weapon-meta"));
+                    foreach (var effect in weapon.Effects)
+                    {
+                        main.Add(MakeLabel(EffectLabel(effect), "bt-weapon-effect"));
+                    }
+                }
+
+                row.Add(main);
+                card.Add(row);
+            }
+
+            return card;
+        }
+
+        private static VisualElement CardNumber(string caption, string value, bool last)
+        {
+            var box = new VisualElement();
+            box.AddToClassList("bt-card-num");
+            if (last)
+            {
+                box.AddToClassList(LastClass);
+            }
+
+            box.Add(MakeLabel(caption, "bt-card-num-caption"));
+            box.Add(MakeLabel(value, "bt-card-num-value", "f-head"));
+            return box;
+        }
+
+        // ---- バトルログ ----
+
+        private void RenderLog()
+        {
+            _logList.Clear();
+            foreach (var line in _logLines)
+            {
+                var isTurn = line.StartsWith("――", StringComparison.Ordinal);
+                _logList.Add(isTurn ? MakeLabel(line, "bt-log-line", "bt-log-line--turn") : MakeLabel(line, "bt-log-line"));
+            }
+
+            // いちばん下（最新）まで送る。並べ終わってからでないと高さが決まらないので、少し待つ
+            _logList.schedule.Execute(() => _logList.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(20);
+        }
+
         private void AddAbilityLog(Fighter fighter)
         {
             var ability = fighter.Deck.Ability;
@@ -466,11 +1651,13 @@ namespace JeanKenChan.Game.Battle
         private void AddLog(string line)
         {
             _logLines.Add(line);
-            if (_logLines.Count > LogLines)
+            if (_logLines.Count > MaxLogLines)
             {
-                _logLines.RemoveRange(0, _logLines.Count - LogLines);
+                _logLines.RemoveRange(0, _logLines.Count - MaxLogLines);
             }
         }
+
+        // ---- 小物 ----
 
         private Texture2D EnemyPortrait(string enemyId)
         {
@@ -483,6 +1670,17 @@ namespace JeanKenChan.Game.Battle
 
             var characterId = enemyId.StartsWith("en_", StringComparison.Ordinal) ? enemyId.Substring(3) : enemyId;
             return _art.Character(characterId, ChibiExpression);
+        }
+
+        private static Label MakeLabel(string text, params string[] classes)
+        {
+            var label = new Label(text) { pickingMode = PickingMode.Ignore };
+            foreach (var name in classes)
+            {
+                label.AddToClassList(name);
+            }
+
+            return label;
         }
 
         private static string EffectLabel(WeaponEffect effect)
@@ -500,19 +1698,6 @@ namespace JeanKenChan.Game.Battle
                     return "勝つと HP を " + effect.Amount + " 回復";
                 default:
                     return effect.Type.ToString();
-            }
-        }
-
-        private static string OutcomeLabel(JankenOutcome outcome)
-        {
-            switch (outcome)
-            {
-                case JankenOutcome.Win:
-                    return "勝ち！";
-                case JankenOutcome.Lose:
-                    return "負け……";
-                default:
-                    return "あいこ";
             }
         }
 
@@ -552,52 +1737,51 @@ namespace JeanKenChan.Game.Battle
             element.EnableInClassList(HiddenClass, !visible);
         }
 
-        /// <summary>上の HP・ゲージ・状態の表示（自分と相手で同じ形）。</summary>
+        /// <summary>上の名前・レベル・HP・ゲージの表示（自分と相手で同じ形）。</summary>
         private sealed class FighterView
         {
             private readonly Label _name;
+            private readonly Label _level;
             private readonly VisualElement _hpFill;
+            private readonly VisualElement _hpLag;
             private readonly Label _hpText;
             private readonly VisualElement _gaugeFill;
-            private readonly Label _info;
+            private readonly Label _gaugeText;
 
             public FighterView(VisualElement root, string prefix)
             {
                 _name = root.Q<Label>(prefix + "-name");
+                _level = root.Q<Label>(prefix + "-level");
                 _hpFill = root.Q(prefix + "-hp-fill");
+                _hpLag = root.Q(prefix + "-hp-lag");
                 _hpText = root.Q<Label>(prefix + "-hp-text");
                 _gaugeFill = root.Q(prefix + "-gauge-fill");
-                _info = root.Q<Label>(prefix + "-info");
+                _gaugeText = root.Q<Label>(prefix + "-gauge-text");
             }
 
             public void Show(Fighter fighter, int gaugeMax)
             {
                 _name.text = fighter.Name;
-                var hp = Mathf.Max(0, fighter.Hp);
-                _hpFill.style.width = Length.Percent(fighter.MaxHp > 0 ? 100f * hp / fighter.MaxHp : 0f);
-                _hpText.text = "HP " + hp + " / " + fighter.MaxHp;
-                _gaugeFill.style.width = Length.Percent(gaugeMax > 0 ? Mathf.Min(100f, 100f * fighter.Gauge / gaugeMax) : 0f);
-
-                var parts = new List<string> { "ゲージ " + fighter.Gauge + "/" + gaugeMax };
-                if (fighter.Ability != null)
-                {
-                    parts.Add("特殊能力「" + fighter.Ability.Name + "」");
-                }
-
-                if (fighter.AttackBuff != 0)
-                {
-                    parts.Add("攻撃+" + fighter.AttackBuff + "（あと" + fighter.AttackBuffTurns + "）");
-                }
-
+                var level = 0;
                 foreach (var hand in Hands)
                 {
-                    if (fighter.IsHandSealed(hand))
-                    {
-                        parts.Add(HandLabel(hand) + "封じ（あと" + fighter.SealTurnsOf(hand) + "）");
-                    }
+                    level += fighter.Stats[hand].Level;
                 }
 
-                _info.text = string.Join("　", parts);
+                _level.text = "Lv 合計 " + level;
+                SetHp(fighter.Hp, fighter.MaxHp);
+                _gaugeFill.style.width = Length.Percent(gaugeMax > 0 ? Mathf.Min(100f, 100f * fighter.Gauge / gaugeMax) : 0f);
+                _gaugeText.text = fighter.Gauge + " / " + gaugeMax;
+            }
+
+            /// <summary>HP だけを出す（演出の途中で、当たった瞬間に減らすときにも使う）。減った分は黄色い帯が少し遅れて追いかける。</summary>
+            public void SetHp(int hp, int maxHp)
+            {
+                hp = Mathf.Max(0, hp);
+                var width = Length.Percent(maxHp > 0 ? Mathf.Min(100f, 100f * hp / maxHp) : 0f);
+                _hpFill.style.width = width;
+                _hpLag.style.width = width;
+                _hpText.text = "HP " + hp + " / " + maxHp;
             }
         }
     }

@@ -60,10 +60,13 @@ Edit → Project Settings:
    3. 1日の流れ：朝のイベント → 行き先（エリア → 行き先）を選ぶ → 会話・バトル・トレーニング → 夜のイベント → 今日のふりかえり → 翌日
    - 行き先のメニューの「ステータスを見る」で手のレベルやコスト、「特殊能力を選ぶ」でデッキに付ける特殊能力を変えられる
      （デッキ編成画面ができるまでの代わり。ウェポンはおまかせ編成）
-   - バトルはバトル画面（`BattleScreen`。UI Toolkit）に切り替わる。左下で手 → 技を選び、右下の詳細を見て「これで勝負！」
-     （選んでいる技をもう一度クリックでも出せる。キーボードは ↑↓ で選ぶ、←→ で手と技の列を行き来、Enter / Space で勝負）。決着して「つづける」で戻る
+   - バトルはバトル画面（`BattleScreen`。UI Toolkit）に切り替わる。左下のコマンドで「戦う」→ 出す手 → 技 → 詳細と、選ぶたびに右に列が開く。技を選ぶと右に詳細が出て、
+     Enter か技のダブルクリックで勝負（キーボードは ↑↓ で選ぶ、→ / Enter で次へ、← / Esc / 右クリックで戻る。マウスを乗せても選べる）。決着して「つづける」で戻る
+   - コマンドには「ステータス」（自分と相手）、「バトルログ」、「逃げる」（負けになる。大会では出せない）もある。上の HUD の効果の札は、マウスを乗せると説明が出る
+   - 勝負を決めると演出が流れる（じゃんけん → 手がぶつかる → カットイン・ダメージ → K.O.。相手のカットインは右から、スペシャルは派手なカットイン）。Enter・Space・マウスのボタンを押しているあいだは3倍速
+   - 見た目は `Assets/UI/Battle/BattleScreen.uss`、演出の動きは `Game/Battle/BattleEffects.cs`。フォントは `Assets/Fonts/` の Dela Gothic One と M PLUS Rounded 1c
    - Hierarchy の `DayLoop` の `Seed` を 0 以外にすると、野良試合の相手やバトルの乱数が毎回同じになる
-   - 見た目は `Assets/UI/Dialogue/DialogueScreen.uss`。UI Builder（ダブルクリックで開く）でも調整できる
+   - 会話画面の見た目は `Assets/UI/Dialogue/DialogueScreen.uss`。UI Builder（ダブルクリックで開く）でも調整できる
    - この進行は仮。本番のぶらつき画面（主人公の部屋・案内標識・日めくり）ができたら、流れ（`Game/Flow/DayLoop.cs`）をそちらに移す
 
 ## 5. エディタ拡張（メニュー「JeanKenChan」）
@@ -89,5 +92,5 @@ Edit → Project Settings:
 - Test Runner に EditMode のテストが出てこない → `Assets/Tests/EditMode/JeanKenChan.Tests.EditMode.asmdef` が
   読み込まれているか、Package Manager に **Test Framework** が入っているかを確認する
 - `JeanKenChan.Core` が `UnityEngine` を参照できないのは意図どおり（テストしやすさのため切り離してある）
-- 日本語が □ になる → 今は Windows のフォント（游ゴシック・メイリオ）を借りている（`Game/UI/JapaneseFont.cs`）。製品版ではフォントを同梱する
+- 日本語が □ になる → フォントは同梱の M PLUS Rounded 1c / Dela Gothic One（`Assets/Fonts/`）。新しい画面はテーマ（`Assets/UI/Theme/RuntimeTheme.tss`）で M PLUS になる。それでも □ になる字は、そのフォントに入っていない字（記号など）
 - コマンドでテストを走らせると「プロジェクトが別の Unity で開かれている」と言われる → エディタを閉じてからやる

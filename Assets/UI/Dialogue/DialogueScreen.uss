@@ -1,6 +1,7 @@
 /*
  * 会話画面の見た目（仮）。基準の画面サイズは 1920x1080（PanelSettings で拡大縮小する）。
  * 色や大きさはここを書き換えれば変わる。UI Builder で開いて調整してもよい。
+ * フォントは同梱の M PLUS Rounded 1c（本文 = Medium、名前 = ExtraBold）。-unity-font-style: bold は使わない（字が潰れる）。
  */
 
 /* ---- 画面全体 ---- */
@@ -13,6 +14,7 @@
     bottom: 0;
     background-color: rgb(18, 22, 32);
     overflow: hidden;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-Medium.ttf");
 }
 
 .dlg-background {
@@ -68,7 +70,7 @@
 
 .dlg-name {
     font-size: 34px;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
     color: rgb(12, 18, 30);
     padding: 0;
     margin: 0;

@@ -100,6 +100,7 @@ namespace JeanKenChan.Core.Battle
                 PlayerHand = playerAction.Hand,
                 EnemyHand = enemyAction.Hand,
                 Outcome = outcome,
+                Player = player,
             };
 
             result.LogLines.Add(
@@ -197,6 +198,14 @@ namespace JeanKenChan.Core.Battle
 
             fighter.ConsumeGauge(GaugeCostOf(weapon));
             result.LogLines.Add(fighter.Name + "はスペシャル「" + weapon.Name + "」を発動した！");
+            if (fighter == result.Player)
+            {
+                result.PlayerUsedSpecial = true;
+            }
+            else
+            {
+                result.EnemyUsedSpecial = true;
+            }
         }
 
         private void Attack(
@@ -225,12 +234,14 @@ namespace JeanKenChan.Core.Battle
             {
                 damage = damage * (100 + bonus) / 100;
                 result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」！ 威力 +" + bonus + "%");
+                MarkAbility(result, attacker);
             }
 
             if (defender.Has(AbilityTrigger.LoseGuard))
             {
                 damage = Math.Max(_rules.MinimumDamage, damage * (100 - defender.Ability.Percent) / 100);
                 result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」で、ダメージを減らした。");
+                MarkAbility(result, defender);
             }
 
             if (defender.Has(AbilityTrigger.LastStand) && !defender.LastStandUsed && damage >= defender.Hp)
@@ -245,6 +256,7 @@ namespace JeanKenChan.Core.Battle
                 }
 
                 result.LogLines.Add(defender.Name + "の特殊能力「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
+                MarkAbility(result, defender);
             }
             else
             {
@@ -267,6 +279,7 @@ namespace JeanKenChan.Core.Battle
                 {
                     attacker.Heal(heal);
                     result.LogLines.Add(attacker.Name + "の特殊能力「" + attacker.Ability.Name + "」で " + heal + " 回復した。");
+                    MarkAbility(result, attacker);
                 }
             }
         }
@@ -304,10 +317,25 @@ namespace JeanKenChan.Core.Battle
             {
                 fighter.Heal(fighter.Ability.Amount);
                 result.LogLines.Add(fighter.Name + "の特殊能力「" + fighter.Ability.Name + "」で " + fighter.Ability.Amount + " 回復した。");
+                MarkAbility(result, fighter);
             }
             else if (fighter.Has(AbilityTrigger.DrawGauge))
             {
                 fighter.AddGauge(fighter.Ability.Amount, _rules.GaugeMax);
+                MarkAbility(result, fighter);
+            }
+        }
+
+        /// <summary>このターンに特殊能力が発動したことを、演出のために覚えておく。</summary>
+        private static void MarkAbility(TurnResult result, Fighter fighter)
+        {
+            if (fighter == result.Player)
+            {
+                result.PlayerAbilityActivated = true;
+            }
+            else
+            {
+                result.EnemyAbilityActivated = true;
             }
         }
 

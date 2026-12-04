@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Game.Art;
-using JeanKenChan.Game.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -230,7 +229,6 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
-            JapaneseFont.Apply(root);
             _screen = root.Q("screen");
             _background = root.Q("background");
             _portrait = root.Q("portrait");

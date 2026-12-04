@@ -169,6 +169,31 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void スペシャルを発動したことが結果に出る()
+        {
+            var engine = Engine();
+            var deck = TestFactory.MainOnlyDeck("p");
+            deck.Set(TestFactory.Weapon("p_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: 20));
+            var player = new Fighter("主人公", TestFactory.Stats(), deck);
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            var first = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+            Assert.That(first.PlayerUsedSpecial, Is.False);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Special),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(result.PlayerUsedSpecial, Is.True);
+            Assert.That(result.EnemyUsedSpecial, Is.False);
+        }
+
+        [Test]
         public void あいこならスペシャルのゲージは消費しない()
         {
             var engine = Engine();
@@ -191,6 +216,7 @@ namespace JeanKenChan.Tests
             Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Draw));
             Assert.That(player.Gauge, Is.EqualTo(20));
             Assert.That(result.PlayerSpecialFizzled, Is.False);
+            Assert.That(result.PlayerUsedSpecial, Is.False, "あいこではスペシャルを発動しない");
         }
 
         [Test]

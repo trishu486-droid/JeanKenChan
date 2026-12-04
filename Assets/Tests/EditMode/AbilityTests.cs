@@ -237,5 +237,36 @@ namespace JeanKenChan.Tests
             Assert.That(loaded.OwnedAbilityIds, Does.Contain("ab_hitoiki"));
             Assert.That(loaded.EquippedAbilityId, Is.EqualTo("ab_hitoiki"));
         }
+
+        [Test]
+        public void 発動した特殊能力がどちらのものか結果に出る()
+        {
+            var engine = Engine();
+            var player = With(Ability(AbilityTrigger.LoseGuard, percent: 25));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 40));
+            var state = engine.Start(player, enemy);
+
+            var guarded = engine.ResolveTurn(state, Choki, Gu); // 負けて、ダメージを減らす
+            Assert.That(guarded.PlayerAbilityActivated, Is.True);
+            Assert.That(guarded.EnemyAbilityActivated, Is.False);
+
+            var won = engine.ResolveTurn(state, Gu, Choki); // 勝ったときは発動しない
+            Assert.That(won.PlayerAbilityActivated, Is.False);
+            Assert.That(won.EnemyAbilityActivated, Is.False);
+        }
+
+        [Test]
+        public void 相手の特殊能力が発動したことも結果に出る()
+        {
+            var engine = Engine();
+            var player = TestFactory.Fighter("主人公", TestFactory.MainOnlyDeck("p", power: 20));
+            var enemy = With(Ability(AbilityTrigger.DrawGauge, amount: 15));
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(state, Gu, Gu);
+
+            Assert.That(result.EnemyAbilityActivated, Is.True);
+            Assert.That(result.PlayerAbilityActivated, Is.False);
+        }
     }
 }

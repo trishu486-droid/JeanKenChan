@@ -1,6 +1,13 @@
 /*
- * バトル画面の見た目（仮）。基準の画面サイズは 1920x1080。
- * 色は会話画面に合わせた紺とシアン。HP は自分が青、相手が赤。手の色はグー＝赤、チョキ＝黄、パー＝青。
+ * バトル画面の見た目。基準の画面サイズは 1920x1080。
+ * 方向性は「マンガ・ステッカー風」（DevTools/Mockups/battle の A 案）:
+ *   クリーム色の透けない地・太い黒フチ・ずらした黒い影・少し傾ける・色は少なめ。
+ *   UI Toolkit には box-shadow が無いので、影は「右と下のフチを太くする」ことで出している。
+ * フォント: 見出し・数字・ボタン = Dela Gothic One（f-head）、本文 = M PLUS Rounded 1c Medium、
+ *   本文の太字 = M PLUS Rounded 1c ExtraBold（f-bold）。Dela は太さが1種類しかないので、
+ *   -unity-font-style: bold は使わない（無理に太らせると字が潰れる）。
+ * 色: 墨 = rgb(23,23,31)、地 = rgb(255,247,227)、選んでいる = 黄 rgb(255,210,63)、
+ *   HP は自分が青・相手が赤、手の色はグー＝赤、チョキ＝黄、パー＝青。
  */
 
 /* ---- 画面全体 ---- */
@@ -13,25 +20,58 @@
     bottom: 0;
     overflow: hidden;
     background-color: rgb(12, 16, 28);
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-Medium.ttf");
+    color: rgb(23, 23, 31);
 }
 
-.bt-background {
+.f-head {
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+}
+
+.f-bold {
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+}
+
+/* 部品ごとのクラス（後ろに書く）で余白を付けられるよう、強さはテーマと同じ1クラスにする */
+.unity-label {
+    margin: 0;
+    padding: 0;
+}
+
+/* 背景と2人と演出をまとめた層。画面を揺らすときはこれを動かす */
+.bt-world {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
+}
+
+/* 揺らしても端が見えないよう、背景は少し大きめに敷く */
+.bt-background {
+    position: absolute;
+    left: -40px;
+    top: -40px;
+    right: -40px;
+    bottom: -40px;
     -unity-background-scale-mode: scale-and-crop;
 }
 
-/* 背景を少し暗くして、文字とキャラを見やすくする */
+/* 背景の上下だけ少し暗くして、パネルと文字を見やすくする */
 .bt-shade {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(8, 12, 24, 0.45);
+    background-color: rgba(0, 0, 0, 0.12);
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+/* カットインのあいだと、負けたとき */
+.bt-shade--dark {
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 /* ---- 2人（ちびキャラ。無いキャラは通常の立ち絵で代わりに出す） ---- */
@@ -54,22 +94,66 @@
     right: 330px;
 }
 
-/* 出した手と勝ち負け（2人のあいだ） */
-.bt-clash {
-    position: absolute;
-    top: 330px;
-    left: 660px;
-    width: 600px;
-    font-size: 52px;
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-    color: rgb(255, 255, 255);
-    -unity-text-outline-width: 2px;
-    -unity-text-outline-color: rgb(12, 18, 30);
-    white-space: normal;
+/* ---- パネル共通：クリーム色の地・太い黒フチ・右下に影 ---- */
+
+.bt-panel {
+    background-color: rgb(255, 247, 227);
+    border-color: rgb(23, 23, 31);
+    border-left-width: 5px;
+    border-top-width: 5px;
+    border-right-width: 14px;
+    border-bottom-width: 14px;
+    border-radius: 8px;
+    transition-property: translate, opacity;
+    transition-duration: 0.24s;
+    transition-timing-function: ease-out-cubic;
 }
 
-/* ---- 上：HP・ゲージ・ターン ---- */
+/* 新しく出てきた列は、左からすべり込ませる（スクリプトが一瞬だけ付けて外す） */
+.bt-enter {
+    translate: -28px 0;
+    opacity: 0;
+}
+
+/* ---- ボタン共通：白い地・黒フチ・右下に影。選んでいるものは黄色 ---- */
+
+.bt-btn {
+    margin: 0;
+    padding: 0;
+    color: rgb(23, 23, 31);
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(23, 23, 31);
+    border-left-width: 4px;
+    border-top-width: 4px;
+    border-right-width: 8px;
+    border-bottom-width: 8px;
+    border-radius: 8px;
+}
+
+.bt-btn:hover,
+.bt-btn.is-cursor {
+    background-color: rgb(255, 238, 170);
+    border-color: rgb(23, 23, 31);
+}
+
+.bt-btn:hover:active {
+    background-color: rgb(255, 225, 120);
+    border-color: rgb(23, 23, 31);
+}
+
+.bt-btn.is-selected {
+    background-color: rgb(255, 210, 63);
+    border-right-width: 10px;
+    border-bottom-width: 10px;
+    translate: -2px -2px;
+}
+
+/* 今は使えない（待ち時間・封じ・ゲージ不足・大会中の逃げる） */
+.bt-btn.is-unavailable {
+    opacity: 0.45;
+}
+
+/* ---- 上：HP・ゲージ・効果・ターン ---- */
 
 .bt-top {
     position: absolute;
@@ -81,31 +165,44 @@
     align-items: flex-start;
 }
 
-.bt-status {
+.bt-hud {
     width: 760px;
-    padding: 12px 22px 14px 22px;
-    background-color: rgba(12, 18, 30, 0.86);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 16px;
+    padding: 12px 22px 12px 22px;
+    border-top-width: 14px;
 }
 
-.bt-status--enemy {
-    border-color: rgb(235, 80, 110);
+.bt-hud--player {
+    border-top-color: rgb(47, 155, 255);
+    rotate: -0.6deg;
 }
 
-.bt-name {
-    font-size: 30px;
-    -unity-font-style: bold;
-    color: rgb(245, 248, 255);
-    margin: 0 0 6px 0;
-    padding: 0;
+.bt-hud--enemy {
+    border-top-color: rgb(255, 77, 94);
+    rotate: 0.6deg;
+}
+
+.bt-hud-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.bt-hud-name {
+    font-size: 34px;
+}
+
+.bt-hud-level {
+    font-size: 24px;
+    color: rgb(74, 70, 64);
 }
 
 .bt-hp-bar {
-    height: 40px;
-    background-color: rgb(30, 36, 52);
-    border-radius: 20px;
+    height: 46px;
+    margin-top: 8px;
+    background-color: rgb(255, 255, 255);
+    border-width: 4px;
+    border-color: rgb(23, 23, 31);
+    border-radius: 6px;
     overflow: hidden;
 }
 
@@ -115,15 +212,39 @@
     top: 0;
     bottom: 0;
     width: 100%;
-    border-radius: 20px;
+    transition-property: width;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+/* 減った HP は、少し遅れて黄色い帯が追いかける */
+.bt-hp-lag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(255, 214, 90);
+    transition-property: width;
+    transition-duration: 0.5s;
+    transition-delay: 0.35s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.bt-hp-lag--enemy {
+    left: auto;
+    right: 0;
 }
 
 .bt-hp-fill--player {
-    background-color: rgb(40, 170, 255);
+    background-color: rgb(47, 155, 255);
 }
 
+/* 相手の HP は右から減る */
 .bt-hp-fill--enemy {
-    background-color: rgb(235, 70, 90);
+    left: auto;
+    right: 0;
+    background-color: rgb(255, 77, 94);
 }
 
 .bt-hp-text {
@@ -133,20 +254,19 @@
     top: 0;
     bottom: 0;
     font-size: 28px;
-    -unity-font-style: bold;
     -unity-text-align: middle-center;
     color: rgb(255, 255, 255);
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgb(12, 18, 30);
-    margin: 0;
-    padding: 0;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(23, 23, 31);
 }
 
 .bt-gauge-bar {
-    height: 14px;
-    margin-top: 8px;
-    background-color: rgb(30, 36, 52);
-    border-radius: 7px;
+    height: 18px;
+    margin-top: 10px;
+    background-color: rgb(255, 255, 255);
+    border-width: 3px;
+    border-color: rgb(23, 23, 31);
+    border-radius: 4px;
     overflow: hidden;
 }
 
@@ -156,246 +276,663 @@
     top: 0;
     bottom: 0;
     width: 0;
-    background-color: rgb(255, 205, 40);
-    border-radius: 7px;
+    background-color: rgb(255, 183, 3);
+    transition-property: width;
+    transition-duration: 0.4s;
 }
 
-.bt-info {
+.bt-gauge-fill--enemy {
+    left: auto;
+    right: 0;
+}
+
+.bt-gauge-label {
+    font-size: 20px;
+    color: rgb(74, 70, 64);
+    margin-top: 4px;
+}
+
+/* かかっている効果（特殊能力・強化・状態異常）。カーソルを合わせると説明が出る */
+.bt-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 46px;
+    margin-top: 8px;
+}
+
+.bt-chips--enemy {
+    justify-content: flex-end;
+}
+
+.bt-chip {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    margin: 0 10px 0 0;
+    padding: 0 10px 0 6px;
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(23, 23, 31);
+    border-left-width: 3px;
+    border-top-width: 3px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+    border-radius: 6px;
+}
+
+.bt-chips--enemy .bt-chip {
+    margin: 0 0 0 10px;
+}
+
+.bt-chip:hover {
+    background-color: rgb(255, 238, 170);
+}
+
+.bt-chip-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 14px;
+    font-size: 17px;
+    -unity-text-align: middle-center;
+    background-color: rgb(255, 210, 63);
+    color: rgb(58, 37, 0);
+}
+
+.bt-chip--buff .bt-chip-icon {
+    background-color: rgb(255, 159, 67);
+}
+
+.bt-chip--seal .bt-chip-icon {
+    background-color: rgb(176, 140, 255);
+    color: rgb(28, 11, 64);
+}
+
+.bt-chip-text {
+    font-size: 22px;
+}
+
+.bt-chip-turns {
+    width: 30px;
+    height: 30px;
+    margin-left: 8px;
+    border-radius: 15px;
+    font-size: 19px;
+    -unity-text-align: middle-center;
+    background-color: rgb(23, 23, 31);
+    color: rgb(255, 255, 255);
+}
+
+.bt-tip {
+    position: absolute;
+    width: 480px;
+    padding: 12px 16px;
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(23, 23, 31);
+    border-left-width: 4px;
+    border-top-width: 4px;
+    border-right-width: 10px;
+    border-bottom-width: 10px;
+    border-radius: 6px;
+}
+
+.bt-tip-title {
+    font-size: 22px;
+    color: rgb(196, 81, 15);
+    margin-bottom: 4px;
+}
+
+.bt-tip-body {
     font-size: 24px;
-    color: rgb(200, 210, 230);
-    margin: 8px 0 0 0;
-    padding: 0;
     white-space: normal;
 }
 
 .bt-turn {
-    width: 170px;
-    padding: 10px 0;
+    width: 200px;
+    padding: 6px 0 10px 0;
     align-items: center;
-    background-color: rgba(12, 18, 30, 0.86);
-    border-width: 3px;
-    border-color: rgba(255, 255, 255, 0.35);
-    border-radius: 16px;
+    background-color: rgb(255, 210, 63);
+    rotate: -3deg;
 }
 
 .bt-turn-caption {
-    font-size: 26px;
-    color: rgb(200, 210, 230);
-    margin: 0;
-    padding: 0;
+    font-size: 24px;
+    color: rgb(74, 70, 64);
 }
 
 .bt-turn-number {
-    font-size: 64px;
-    -unity-font-style: bold;
-    color: rgb(255, 255, 255);
-    margin: 0;
-    padding: 0;
+    font-size: 76px;
 }
 
-/* ---- 左下：手 → 技 ---- */
+/* ---- 下：コマンド → 手 → 技 → 技の詳細 ---- */
 
-.bt-command {
+.bt-controls {
     position: absolute;
     left: 40px;
-    bottom: 40px;
+    right: 40px;
+    bottom: 30px;
+    height: 392px;
+    flex-direction: row;
+    transition-property: translate, opacity;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+/* 勝負の演出のあいだは、下のメニューを引っ込める */
+.bt-controls--away {
+    translate: 0 160px;
+    opacity: 0;
+}
+
+.bt-column {
+    flex-shrink: 0;
+    padding: 16px 16px 4px 16px;
+    margin-right: 20px;
+}
+
+.bt-commands {
+    width: 270px;
+    rotate: -0.8deg;
+}
+
+.bt-hands {
+    width: 340px;
+}
+
+.bt-slots {
+    width: 400px;
+    rotate: 0.5deg;
+}
+
+.bt-column-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.bt-column-title {
+    font-size: 20px;
+    color: rgb(74, 70, 64);
+    margin: -4px 0 8px 4px;
+}
+
+.bt-dot {
+    width: 14px;
+    height: 14px;
+    margin: -4px 0 8px 4px;
+    border-radius: 7px;
+    background-color: rgb(229, 72, 77);
+}
+
+.bt-dot--choki {
+    background-color: rgb(245, 197, 24);
+}
+
+.bt-dot--pa {
+    background-color: rgb(59, 140, 240);
+}
+
+/* コマンド */
+.bt-cmd {
+    flex-grow: 1;
+    margin-bottom: 12px;
+    padding-left: 40px;
+    padding-right: 6px;
+    font-size: 28px;
+    -unity-text-align: middle-left;
+}
+
+.bt-cmd--flee {
+    color: rgb(200, 40, 58);
+}
+
+/* 選んでいるコマンドの頭の ▶（スクリプトが各ボタンに入れて、出し入れする） */
+.bt-cmd-mark {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    font-size: 22px;
+    -unity-text-align: middle-left;
+}
+
+/* 手 */
+.bt-hand {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 14px 0 10px;
+    border-left-width: 12px;
+}
+
+.bt-hand--gu {
+    border-left-color: rgb(229, 72, 77);
+}
+
+.bt-hand--choki {
+    border-left-color: rgb(245, 197, 24);
+}
+
+.bt-hand--pa {
+    border-left-color: rgb(59, 140, 240);
+}
+
+.bt-hand.is-selected {
+    translate: 6px -2px;
+}
+
+.bt-hand-icon,
+.bt-card-icon {
+    width: 60px;
+    height: 60px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* 攻撃の演出で使う、派手な手の絵 */
+.bt-icon--gu {
+    background-image: url("/Assets/Art/UI/hand_gu.png");
+}
+
+.bt-icon--choki {
+    background-image: url("/Assets/Art/UI/hand_choki.png");
+}
+
+.bt-icon--pa {
+    background-image: url("/Assets/Art/UI/hand_pa.png");
+}
+
+/* メニューとステータスで使う、落ち着いた手のアイコン（色の丸＋線画。元は DevTools/Mockups/battle/hand-icons.html の B 案） */
+.bt-menu-icon--gu {
+    background-image: url("/Assets/Art/UI/hand_icon_gu.png");
+}
+
+.bt-menu-icon--choki {
+    background-image: url("/Assets/Art/UI/hand_icon_choki.png");
+}
+
+.bt-menu-icon--pa {
+    background-image: url("/Assets/Art/UI/hand_icon_pa.png");
+}
+
+.bt-hand-name {
+    flex-grow: 1;
+    margin-left: 10px;
+    font-size: 34px;
+}
+
+.bt-hand-level {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 20px;
+    background-color: rgba(0, 0, 0, 0.07);
+}
+
+/* 技 */
+.bt-slot {
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.bt-slot-caption {
+    font-size: 18px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-slot-weapon {
+    font-size: 30px;
+}
+
+.bt-slot-badge {
+    font-size: 17px;
+    color: rgb(196, 81, 15);
+}
+
+/* 技の詳細 */
+.bt-detail {
+    flex-grow: 1;
+    padding: 18px 24px;
+    rotate: -0.4deg;
+}
+
+.bt-detail-head {
     flex-direction: row;
     align-items: flex-end;
 }
 
-.bt-column {
-    padding: 14px;
-    background-color: rgba(12, 18, 30, 0.86);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 18px;
-}
-
-.bt-slots {
-    margin-left: 14px;
-}
-
-.bt-hand {
-    width: 250px;
-    height: 96px;
-    margin: 6px 0;
-    font-size: 40px;
-    -unity-font-style: bold;
-    color: rgb(245, 248, 255);
-    background-color: rgb(30, 40, 60);
-    border-width: 3px;
-    border-left-width: 14px;
-    border-color: rgb(70, 84, 110);
-    border-radius: 48px;
-    -unity-text-align: middle-center;
-}
-
-#hand-gu {
-    border-left-color: rgb(235, 80, 80);
-}
-
-#hand-choki {
-    border-left-color: rgb(245, 200, 40);
-}
-
-#hand-pa {
-    border-left-color: rgb(60, 150, 255);
-}
-
-.bt-slot {
-    width: 420px;
-    height: 96px;
-    margin: 6px 0;
-    padding: 6px 24px;
-    flex-direction: column;
-    justify-content: center;
-    background-color: rgb(30, 40, 60);
-    border-width: 3px;
-    border-color: rgb(70, 84, 110);
-    border-radius: 18px;
-}
-
-.bt-slot-caption {
-    font-size: 22px;
-    color: rgb(160, 200, 220);
-    margin: 0;
-    padding: 0;
-}
-
-.bt-slot-weapon {
-    font-size: 34px;
-    -unity-font-style: bold;
-    color: rgb(245, 248, 255);
-    margin: 0;
-    padding: 0;
-}
-
-.bt-slot-badge {
-    position: absolute;
-    right: 18px;
-    top: 8px;
-    font-size: 22px;
-    -unity-font-style: bold;
-    color: rgb(255, 110, 110);
-    margin: 0;
-    padding: 0;
-}
-
-/* 選んでいるもの */
-.bt-hand.is-selected,
-.bt-slot.is-selected {
-    background-color: rgb(0, 120, 140);
-    border-color: rgb(0, 220, 240);
-}
-
-/* キーボードで今いる列（選んでいるものの縁を明るく） */
-.bt-column.is-focused {
-    border-color: rgb(120, 240, 255);
-}
-
-/* 今は使えない（待ち時間・封じ・ゲージ不足） */
-.bt-hand.is-unavailable,
-.bt-slot.is-unavailable {
-    background-color: rgb(44, 48, 58);
-}
-
-.bt-slot.is-unavailable .bt-slot-weapon,
-.bt-hand.is-unavailable {
-    color: rgb(130, 136, 150);
-}
-
-.bt-slot.is-unavailable.is-selected {
-    background-color: rgb(60, 70, 86);
-}
-
-.bt-hand:hover,
-.bt-slot:hover {
-    border-color: rgb(0, 220, 240);
-}
-
-/* ---- 中央下：ログ ---- */
-
-.bt-log-panel {
-    position: absolute;
-    left: 800px;
-    right: 700px;
-    bottom: 40px;
-    height: 340px;
-    padding: 16px 20px;
-    background-color: rgba(12, 18, 30, 0.75);
-    border-width: 2px;
-    border-color: rgba(255, 255, 255, 0.25);
-    border-radius: 16px;
-    overflow: hidden;
-    justify-content: flex-end;
-}
-
-.bt-log {
-    font-size: 22px;
-    color: rgb(220, 228, 240);
-    white-space: normal;
-    margin: 0;
-    padding: 0;
-}
-
-/* ---- 右下：技の詳細 ---- */
-
-.bt-detail {
-    position: absolute;
-    right: 40px;
-    bottom: 40px;
-    width: 640px;
-    height: 340px;
-    padding: 20px 28px;
-    background-color: rgba(12, 18, 30, 0.9);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 18px;
-}
-
 .bt-detail-title {
-    font-size: 36px;
-    -unity-font-style: bold;
-    color: rgb(255, 255, 255);
-    margin: 0 0 8px 0;
-    padding: 0;
+    font-size: 38px;
+}
+
+.bt-detail-sub {
+    margin-left: 12px;
+    margin-bottom: 4px;
+    font-size: 22px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-stats {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.bt-stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 14px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.bt-stat.is-last {
+    margin-right: 0;
+}
+
+.bt-stat-caption {
+    font-size: 18px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-stat-line {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.bt-stat-value {
+    font-size: 34px;
+}
+
+.bt-stat-note {
+    margin: 0 0 6px 8px;
+    font-size: 19px;
+    color: rgb(196, 81, 15);
 }
 
 .bt-detail-body {
     flex-grow: 1;
-    font-size: 26px;
-    color: rgb(220, 228, 240);
+    margin-top: 8px;
+    font-size: 22px;
+    color: rgb(74, 70, 64);
     white-space: normal;
-    margin: 0;
-    padding: 0;
 }
 
 .bt-detail-status {
-    font-size: 24px;
-    color: rgb(255, 120, 120);
+    margin-bottom: 6px;
+    font-size: 22px;
+    color: rgb(200, 40, 58);
     white-space: normal;
-    margin: 0 0 8px 0;
-    padding: 0;
 }
 
-.bt-go {
+/* 勝負の仕方の案内（技の詳細の下）。使えない技のときは出さない */
+.bt-detail-hint {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: rgb(23, 23, 31);
+    background-color: rgb(255, 210, 63);
+}
+
+/* ---- 重ねて出す画面（ステータス・バトルログ・逃げるの確認） ---- */
+
+.bt-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(12, 10, 8, 0.6);
+}
+
+.bt-sheet {
+    width: 1500px;
+    padding: 30px 40px;
+}
+
+.bt-sheet--small {
+    width: 1100px;
+}
+
+.bt-sheet-head {
+    flex-direction: row;
+    align-items: center;
+}
+
+.bt-sheet-title {
+    font-size: 46px;
+    margin-right: 36px;
+}
+
+.bt-tab {
     height: 64px;
-    margin: 0;
+    margin-right: 12px;
+    padding: 0 34px;
+    font-size: 28px;
+}
+
+.bt-tab--player.is-selected {
+    background-color: rgb(159, 211, 255);
+}
+
+.bt-tab--enemy.is-selected {
+    background-color: rgb(255, 176, 184);
+}
+
+.bt-summary {
+    flex-direction: row;
+    margin-top: 20px;
+    padding: 14px 18px;
+    background-color: rgb(255, 255, 255);
+    border-width: 3px;
+    border-color: rgb(23, 23, 31);
+    border-radius: 8px;
+}
+
+.bt-summary-cell {
+    flex-grow: 3;
+    flex-basis: 0;
+    margin-right: 20px;
+}
+
+.bt-summary-cell--small {
+    flex-grow: 1;
+}
+
+/* 特殊能力は説明文が長いので広めに */
+.bt-summary-cell--wide {
+    flex-grow: 5;
+}
+
+.bt-summary-cell.is-last {
+    margin-right: 0;
+}
+
+.bt-summary-caption {
+    font-size: 18px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-summary-value {
+    font-size: 24px;
+    white-space: normal;
+}
+
+.bt-cards {
+    flex-direction: row;
+    margin-top: 20px;
+}
+
+.bt-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 22px;
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(23, 23, 31);
+    border-left-width: 4px;
+    border-top-width: 4px;
+    border-right-width: 9px;
+    border-bottom-width: 9px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bt-card.is-last {
+    margin-right: 0;
+}
+
+.bt-card-head {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 16px;
+    border-bottom-width: 4px;
+    border-color: rgb(23, 23, 31);
+}
+
+.bt-card-head--gu {
+    background-color: rgb(244, 167, 170);
+}
+
+.bt-card-head--choki {
+    background-color: rgb(250, 228, 150);
+}
+
+.bt-card-head--pa {
+    background-color: rgb(167, 202, 247);
+}
+
+.bt-card-name {
+    flex-grow: 1;
+    margin-left: 12px;
+    font-size: 36px;
+}
+
+.bt-card-level {
     font-size: 32px;
-    -unity-font-style: bold;
-    color: rgb(12, 18, 30);
-    background-color: rgb(0, 200, 225);
-    border-width: 0;
-    border-radius: 32px;
 }
 
-.bt-go:hover {
-    background-color: rgb(90, 230, 250);
+.bt-card-nums {
+    flex-direction: row;
+    padding: 10px 14px 4px 14px;
 }
 
-.bt-go:disabled {
-    background-color: rgb(70, 80, 96);
-    color: rgb(140, 148, 160);
+.bt-card-num {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+    margin-right: 8px;
+    padding: 4px 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.bt-card-num.is-last {
+    margin-right: 0;
+}
+
+.bt-card-num-caption {
+    font-size: 16px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-card-num-value {
+    font-size: 28px;
+}
+
+.bt-weapon {
+    flex-direction: row;
+    margin: 0 14px;
+    padding: 10px 0;
+    border-top-width: 2px;
+    border-color: rgb(210, 204, 190);
+}
+
+.bt-weapon--first {
+    border-top-width: 0;
+}
+
+.bt-weapon-slot {
+    width: 92px;
+    flex-shrink: 0;
+    font-size: 17px;
+    color: rgb(74, 70, 64);
+    margin-top: 6px;
+}
+
+.bt-weapon-main {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.bt-weapon-name {
+    font-size: 26px;
+}
+
+.bt-weapon-name--none {
+    color: rgb(163, 157, 144);
+}
+
+.bt-weapon-meta {
+    font-size: 19px;
+    color: rgb(74, 70, 64);
+}
+
+.bt-weapon-effect {
+    font-size: 18px;
+    color: rgb(74, 70, 64);
+    white-space: normal;
+}
+
+.bt-close {
+    align-self: center;
+    height: 72px;
+    margin-top: 24px;
+    padding: 0 70px;
+    font-size: 30px;
+    background-color: rgb(255, 210, 63);
+}
+
+.bt-close--ghost {
+    background-color: rgb(255, 255, 255);
+    margin-right: 24px;
+}
+
+.bt-log-list {
+    height: 620px;
+    margin-top: 16px;
+}
+
+.bt-log-line {
+    font-size: 26px;
+    color: rgb(74, 70, 64);
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.bt-log-line--turn {
+    margin-top: 10px;
+    color: rgb(163, 157, 144);
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+}
+
+.bt-confirm {
+    width: 900px;
+    align-items: center;
+}
+
+.bt-confirm-text {
+    margin-top: 16px;
+    font-size: 28px;
+    color: rgb(74, 70, 64);
+    white-space: normal;
+}
+
+.bt-confirm-row {
+    flex-direction: row;
 }
 
 /* ---- 決着 ---- */
@@ -408,20 +945,502 @@
     bottom: 0;
     justify-content: center;
     align-items: center;
-    background-color: rgba(8, 12, 24, 0.7);
+    background-color: rgba(12, 10, 8, 0.55);
 }
 
 .bt-result-text {
-    font-size: 120px;
-    -unity-font-style: bold;
+    font-size: 160px;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(23, 23, 31);
+}
+
+.bt-result-sub {
+    margin-top: 6px;
+    padding: 6px 40px;
+    border-radius: 30px;
+    font-size: 36px;
     color: rgb(255, 255, 255);
-    -unity-text-outline-width: 3px;
-    -unity-text-outline-color: rgb(0, 160, 190);
-    margin: 0 0 40px 0;
+    background-color: rgba(0, 0, 0, 0.55);
 }
 
 .bt-result-button {
+    margin-top: 40px;
     width: 360px;
+}
+
+/* ---- 演出（BattleEffects.cs が部品を作って動かす。見本は DevTools/Mockups/battle の「演出」） ---- */
+
+.bt-fx {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* じゃん・けん・ぽん、あいこ、会心！ など、まんなかに出る大きな文字 */
+.bt-callout {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 330px;
+    font-size: 150px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(16, 35, 58);
+    text-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+}
+
+.bt-callout--small {
+    top: 380px;
+    font-size: 96px;
+}
+
+.bt-callout--tie {
+    color: rgb(233, 243, 255);
+}
+
+.bt-callout--crit {
+    top: 200px;
+    font-size: 120px;
+    rotate: -6deg;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-color: rgb(90, 42, 0);
+}
+
+.bt-callout--note {
+    top: 420px;
+    font-size: 64px;
+    color: rgb(220, 226, 236);
+}
+
+/* ダメージ・回復の数字 */
+.bt-number {
+    position: absolute;
+    width: 600px;
+    font-size: 110px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 7px;
+    -unity-text-outline-color: rgb(58, 7, 16);
+}
+
+.bt-number--crit {
+    font-size: 160px;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-color: rgb(90, 42, 0);
+}
+
+.bt-number--heal {
+    font-size: 90px;
+    color: rgb(73, 224, 138);
+    -unity-text-outline-color: rgb(7, 58, 28);
+}
+
+/* 出した手の札（ぶつかり合い） */
+.bt-hand-card {
+    position: absolute;
+    top: 340px;
+    width: 320px;
+    height: 320px;
+    align-items: center;
+}
+
+.bt-hand-card-image {
+    width: 320px;
+    height: 320px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-hand-card-image--enemy {
+    scale: -1 1;
+}
+
+.bt-hand-card-caption {
+    position: absolute;
+    bottom: -44px;
+    padding: 2px 18px;
+    border-radius: 20px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+}
+
+/* グー：衝撃の輪 */
+.bt-ring {
+    position: absolute;
+    top: 400px;
+    width: 240px;
+    height: 240px;
+    border-radius: 120px;
+    border-width: 18px;
+    border-color: rgba(255, 255, 255, 0.95);
+}
+
+/* チョキ：切り口（光る帯＋芯） */
+.bt-slash {
+    position: absolute;
+    top: 505px;
+    width: 600px;
+    height: 36px;
+    border-radius: 18px;
+    background-color: rgba(255, 230, 120, 0.45);
+    justify-content: center;
+}
+
+.bt-slash-core {
+    height: 14px;
+    margin: 0 30px;
+    border-radius: 7px;
+    background-color: rgb(255, 250, 220);
+}
+
+/* パー：大きな手形 */
+.bt-palm {
+    position: absolute;
+    top: 300px;
+    width: 340px;
+    height: 340px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(200, 225, 255);
+}
+
+/* 火花と紙吹雪（位置と色はスクリプトで決める） */
+.bt-spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+}
+
+.bt-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* 特殊能力・スペシャルのカットイン（左から入って右へ抜ける斜めの帯） */
+.bt-cutin {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 330px;
+    height: 260px;
+    rotate: -4deg;
+    overflow: hidden;
+    background-color: rgba(10, 16, 30, 0.96);
+    border-top-width: 6px;
+    border-bottom-width: 6px;
+    border-color: rgb(255, 210, 63);
+}
+
+.bt-cutin--enemy {
+    border-color: rgb(255, 77, 94);
+}
+
+.bt-cutin-lines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2700px;
+    flex-direction: row;
+}
+
+.bt-cutin-line {
+    width: 2px;
+    margin-right: 38px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 帯の傾きを打ち消して、中身はまっすぐに見せる */
+.bt-cutin-inner {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    rotate: 4deg;
+}
+
+.bt-cutin-halo {
+    position: absolute;
+}
+
+.bt-cutin-halo--outer {
+    left: 250px;
+    top: -110px;
+    width: 480px;
+    height: 480px;
+    border-radius: 240px;
+    background-color: rgba(255, 210, 63, 0.22);
+}
+
+.bt-cutin-halo--middle {
+    left: 310px;
+    top: -50px;
+    width: 360px;
+    height: 360px;
+    border-radius: 180px;
+    background-color: rgba(255, 210, 63, 0.35);
+}
+
+.bt-cutin-halo--inner {
+    left: 370px;
+    top: 10px;
+    width: 240px;
+    height: 240px;
+    border-radius: 120px;
+    background-color: rgba(255, 236, 170, 0.8);
+}
+
+.bt-cutin--enemy .bt-cutin-halo--outer,
+.bt-cutin--enemy .bt-cutin-halo--middle {
+    background-color: rgba(255, 77, 94, 0.3);
+}
+
+.bt-cutin--enemy .bt-cutin-halo--inner {
+    background-color: rgba(255, 200, 205, 0.8);
+}
+
+/* 顔：ちびキャラの絵の上のほうを大きく切り抜く */
+.bt-cutin-face {
+    position: absolute;
+    left: 280px;
+    top: -40px;
+    width: 420px;
+    height: 400px;
+    background-size: 150% auto;
+    background-position-x: center;
+    background-position-y: top 14%;
+    background-repeat: no-repeat;
+}
+
+.bt-cutin-face--flip {
+    scale: -1 1;
+}
+
+.bt-cutin-text {
+    position: absolute;
+    left: 760px;
+    top: 34px;
+}
+
+.bt-cutin-caption {
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: rgb(255, 210, 63);
+}
+
+.bt-cutin--enemy .bt-cutin-caption {
+    color: rgb(255, 139, 150);
+}
+
+.bt-cutin-title {
+    font-size: 104px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(0, 0, 0, 0.6);
+}
+
+.bt-cutin-description {
+    font-size: 32px;
+    color: rgb(216, 228, 240);
+}
+
+/* 相手のカットインは右から入るので、帯の傾き・顔・文字の並びを左右反対にする */
+.bt-cutin--enemy {
+    rotate: 4deg;
+}
+
+.bt-cutin--enemy .bt-cutin-inner {
+    rotate: -4deg;
+}
+
+.bt-cutin--enemy .bt-cutin-halo--outer {
+    left: auto;
+    right: 250px;
+}
+
+.bt-cutin--enemy .bt-cutin-halo--middle {
+    left: auto;
+    right: 310px;
+}
+
+.bt-cutin--enemy .bt-cutin-halo--inner {
+    left: auto;
+    right: 370px;
+}
+
+.bt-cutin--enemy .bt-cutin-face {
+    left: auto;
+    right: 280px;
+}
+
+.bt-cutin--enemy .bt-cutin-text {
+    left: auto;
+    right: 760px;
+    align-items: flex-end;
+}
+
+.bt-cutin--enemy .bt-cutin-text > Label {
+    -unity-text-align: upper-right;
+}
+
+/* スペシャルのカットイン（特殊能力より派手）：太い帯・大きな顔・金色の技名・出した手の絵・奥を流れる「SPECIAL」 */
+.bt-special-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(5, 8, 16, 0.7);
+}
+
+.bt-flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(255, 255, 255);
+}
+
+.bt-cutin--special {
+    top: 250px;
+    height: 480px;
+    border-top-width: 12px;
+    border-bottom-width: 12px;
+    background-color: rgba(12, 10, 26, 0.97);
+}
+
+.bt-cutin--special .bt-cutin-line {
+    width: 4px;
+    background-color: rgba(255, 210, 63, 0.16);
+}
+
+.bt-special-watermark {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    font-size: 240px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.07);
+}
+
+.bt-cutin--special .bt-cutin-halo--outer {
+    left: 170px;
+    top: -60px;
+    width: 660px;
+    height: 660px;
+    border-radius: 330px;
+}
+
+.bt-cutin--special .bt-cutin-halo--middle {
+    left: 250px;
+    top: 20px;
+    width: 500px;
+    height: 500px;
+    border-radius: 250px;
+}
+
+.bt-cutin--special .bt-cutin-halo--inner {
+    left: 330px;
+    top: 100px;
+    width: 340px;
+    height: 340px;
+    border-radius: 170px;
+}
+
+.bt-cutin--special .bt-cutin-face {
+    left: 190px;
+    top: -20px;
+    width: 620px;
+    height: 560px;
+}
+
+.bt-special-hand {
+    position: absolute;
+    left: 1700px;
+    top: 60px;
+    width: 340px;
+    height: 340px;
+    rotate: 10deg;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-cutin--special .bt-cutin-text {
+    left: 860px;
+    top: 80px;
+}
+
+.bt-cutin--special .bt-cutin-caption {
+    font-size: 42px;
+}
+
+.bt-cutin--special .bt-cutin-title {
+    font-size: 150px;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-width: 5px;
+    -unity-text-outline-color: rgb(23, 23, 31);
+}
+
+.bt-cutin--special .bt-cutin-description {
+    font-size: 38px;
+}
+
+/* 相手のスペシャルは左右反対 */
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-line {
+    background-color: rgba(255, 77, 94, 0.2);
+}
+
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-halo--outer {
+    left: auto;
+    right: 170px;
+}
+
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-halo--middle {
+    left: auto;
+    right: 250px;
+}
+
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-halo--inner {
+    left: auto;
+    right: 330px;
+}
+
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-face {
+    left: auto;
+    right: 190px;
+}
+
+.bt-cutin--enemy .bt-special-hand {
+    left: auto;
+    right: 1700px;
+    rotate: -10deg;
+}
+
+.bt-cutin--enemy.bt-cutin--special .bt-cutin-text {
+    left: auto;
+    right: 860px;
+}
+
+/* K.O. */
+.bt-ko {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 280px;
+    font-size: 300px;
+    rotate: -6deg;
+    -unity-text-align: middle-center;
+    color: rgb(255, 59, 79);
+    -unity-text-outline-width: 10px;
+    -unity-text-outline-color: rgb(255, 255, 255);
+    text-shadow: 0 0 40px rgba(255, 60, 80, 0.8);
 }
 
 /* ---- 共通 ---- */

@@ -25,6 +25,10 @@ namespace JeanKenChan.Game.Dev
     ///   w / l      … 戦っている最中なら、勝ち / 負けで決着させる
     ///   s&lt;手&gt;&lt;技&gt; … バトルで手と技を選ぶ（0 始まり。s02 ＝ グーのスペシャル）
     ///   go         … バトルで選んでいる技を出す
+    ///   m&lt;段階&gt;   … バトルの下のメニューを、その段階まで開く（0 = コマンドだけ … 3 = 技の詳細まで）
+    ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip）
+    ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / special / enemy-special / enemy-ability / ko / defeat）。
+    ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
     ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
     /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、実際に出ている音の大きさ）。
@@ -116,6 +120,18 @@ namespace JeanKenChan.Game.Dev
                 else if (step.Length == 3 && step[0] == 's')
                 {
                     battle?.Select(step[1] - '0', step[2] - '0');
+                }
+                else if (step.Length == 2 && step[0] == 'm' && char.IsDigit(step[1]))
+                {
+                    battle?.DevStep(step[1] - '0');
+                }
+                else if (step.StartsWith("fx:", StringComparison.Ordinal))
+                {
+                    battle?.DevEffect(step.Substring(3));
+                }
+                else if (step.StartsWith("o:", StringComparison.Ordinal))
+                {
+                    battle?.DevOpen(step.Substring(2));
                 }
                 else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {

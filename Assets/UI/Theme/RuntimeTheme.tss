@@ -1,2 +1,7 @@
 @import url("unity-theme://default");
 VisualElement {}
+
+/* どの画面も、ふだんの字は同梱の M PLUS Rounded 1c（Medium）。見出しなどは画面ごとの USS で差し替える */
+:root {
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-Medium.ttf");
+}

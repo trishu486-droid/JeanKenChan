@@ -275,7 +275,8 @@ namespace JeanKenChan.Game.Flow
                         roundWon = w;
                         finished = true;
                     },
-                    record);
+                    record,
+                    canFlee: enemies.Count == 1); // 大会（連戦）の試合では逃げられない
                 while (!finished)
                 {
                     yield return null;

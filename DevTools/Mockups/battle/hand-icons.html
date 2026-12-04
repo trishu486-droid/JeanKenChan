@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>出す手のアイコン案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+  /*
+   * 下のメニュー「出す手」のアイコンを、もっと落ち着いたものにする案。
+   * 攻撃の演出（手がぶつかる・当たる）は今の派手な絵のまま。ここはメニューの小さなアイコンだけ。
+   * 手の形は SVG で描いている（決まったら PNG に書き出して Unity に入れる）。
+   * ?only=gu などで、手の絵だけを透明な背景で出せる（書き出し用）。
+   */
+  * { box-sizing: border-box; font-synthesis: none; }
+  :root { --ink: #17171f; --paper: #fff7e3; --sel: #ffd23f; --gu: #ff4d5e; --choki: #ffb703; --pa: #2f9bff; }
+  body { margin: 0; padding: 36px; background: #2a3242; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 500; color: var(--ink); }
+  h1 { margin: 0 0 6px; font-family: "Dela Gothic One"; font-weight: 400; color: #fff; font-size: 34px; }
+  p.lead { margin: 0 0 26px; color: #c9d2e0; font-size: 18px; }
+  .row { display: flex; gap: 30px; flex-wrap: wrap; }
+  .opt { width: 380px; }
+  .opt h2 { margin: 0 0 12px; font-family: "Dela Gothic One"; font-weight: 400; font-size: 26px; color: #fff; }
+  .opt h2 small { display: block; font-family: "M PLUS Rounded 1c"; font-weight: 500; font-size: 16px; color: #c9d2e0; margin-top: 4px; }
+  /* Unity のパネル（マンガ・ステッカー）をまねる */
+  .panel { background: var(--paper); border: 5px solid var(--ink); border-right-width: 14px; border-bottom-width: 14px; border-radius: 12px; padding: 16px 16px 6px; rotate: -0.4deg; }
+  .panel .title { font-weight: 800; font-size: 20px; margin-bottom: 8px; }
+  .hand { position: relative; display: flex; align-items: center; gap: 14px; height: 88px; margin-bottom: 14px; padding: 0 14px 0 20px;
+    background: #fff; border: 4px solid var(--ink); border-right-width: 8px; border-bottom-width: 8px; border-radius: 10px; }
+  .hand::before { content: ""; position: absolute; left: -4px; top: -4px; bottom: -8px; width: 10px; border-radius: 8px 0 0 8px; background: var(--c); }
+  .hand.cursor { background: #ffeeaa; }
+  .hand.sel { background: var(--sel); translate: 6px 0; }
+  .hand .ico { width: 60px; height: 60px; flex: none; display: grid; place-items: center; }
+  .hand .ico svg { width: 60px; height: 60px; display: block; }
+  .hand .nm { font-family: "Dela Gothic One"; font-size: 34px; }
+  .hand .lv { margin-left: auto; font-weight: 800; font-size: 20px; padding: 2px 10px; border-radius: 12px; background: rgba(23,23,31,0.08); }
+  .gu { --c: var(--gu); } .choki { --c: var(--choki); } .pa { --c: var(--pa); }
+
+  /* 手の形の描き方：同じ形を「太い黒」→「細い白」の順に重ねると、ふち取りした線画になる */
+  .f { fill: none; stroke: var(--fc); stroke-width: var(--fw); stroke-linecap: round; }
+  .b { fill: var(--bc); stroke: var(--bc); stroke-width: var(--bw); stroke-linejoin: round; }
+  .d { fill: none; stroke: var(--dc, transparent); stroke-width: 3.2; stroke-linecap: round; }
+  .p-out  { --fc: var(--ink); --fw: 25; --bc: var(--ink); --bw: 9; }
+  .p-fill { --fc: #fff; --fw: 15; --bc: #fff; --bw: 0; --dc: var(--ink); }
+  .p-sil  { --fc: var(--ink); --fw: 16; --bc: var(--ink); --bw: 1; --dc: var(--paper); }
+
+  /* 丸の地 */
+  .disc { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--ink); background: var(--c); display: grid; place-items: center; }
+  .disc svg { width: 46px !important; height: 46px !important; }
+  .letter { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--ink); background: var(--c); display: grid; place-items: center;
+    font-family: "Dela Gothic One"; font-size: 28px; color: #fff; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+  .none .ico { display: none; }
+
+  /* 書き出し用：手の絵だけ */
+  body.only { background: transparent; padding: 0; }
+  body.only > *:not(#export) { display: none; }
+  #export { display: none; }
+  body.only #export { display: block; }
+  #export svg { width: 256px; height: 256px; display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- グー：握りこぶし（4本の指の背と、前に回した親指） -->
+    <g id="gu">
+      <rect class="b" x="22" y="40" width="56" height="46" rx="16" />
+      <circle class="b" cx="31" cy="38" r="9" />
+      <circle class="b" cx="44" cy="35" r="9.5" />
+      <circle class="b" cx="57" cy="35" r="9.5" />
+      <circle class="b" cx="69" cy="39" r="8.5" />
+      <line class="f" x1="30" y1="62" x2="56" y2="58" />
+      <path class="d" d="M37.5 36 V48 M50.5 34 V48 M63.5 36 V48" />
+    </g>
+    <!-- チョキ：人さし指と中指を立てる。ほかの指と親指は握る -->
+    <g id="choki">
+      <rect class="b" x="26" y="50" width="50" height="38" rx="15" />
+      <line class="f" x1="42" y1="52" x2="32" y2="16" />
+      <line class="f" x1="56" y1="52" x2="64" y2="14" />
+      <circle class="b" cx="68" cy="52" r="8" />
+      <line class="f" x1="30" y1="70" x2="54" y2="66" />
+      <path class="d" d="M49 54 V60" />
+    </g>
+    <!-- パー：5本の指を開く -->
+    <g id="pa">
+      <rect class="b" x="28" y="50" width="44" height="38" rx="16" />
+      <line class="f" x1="38" y1="52" x2="33" y2="18" />
+      <line class="f" x1="50" y1="50" x2="50" y2="12" />
+      <line class="f" x1="62" y1="52" x2="67" y2="18" />
+      <line class="f" x1="70" y1="60" x2="82" y2="34" />
+      <line class="f" x1="30" y1="68" x2="14" y2="50" />
+    </g>
+    <!-- ふち取りした線画（白い手に黒い線） -->
+    <g id="line-gu"><use href="#gu" class="p-out" /><use href="#gu" class="p-fill" /></g>
+    <g id="line-choki"><use href="#choki" class="p-out" /><use href="#choki" class="p-fill" /></g>
+    <g id="line-pa"><use href="#pa" class="p-out" /><use href="#pa" class="p-fill" /></g>
+    <!-- B. 色の丸＋線画（Unity の下のメニューで使う。?only=disc-gu で書き出す） -->
+    <g id="disc-gu"><circle cx="50" cy="50" r="45" fill="#ff4d5e" stroke="#17171f" stroke-width="7" /><g transform="translate(15 14) scale(0.7)"><use href="#line-gu" /></g></g>
+    <g id="disc-choki"><circle cx="50" cy="50" r="45" fill="#ffb703" stroke="#17171f" stroke-width="7" /><g transform="translate(15 14) scale(0.7)"><use href="#line-choki" /></g></g>
+    <g id="disc-pa"><circle cx="50" cy="50" r="45" fill="#2f9bff" stroke="#17171f" stroke-width="7" /><g transform="translate(15 14) scale(0.7)"><use href="#line-pa" /></g></g>
+    <!-- 黒一色のシルエット -->
+    <g id="sil-gu"><use href="#gu" class="p-sil" /></g>
+    <g id="sil-choki"><use href="#choki" class="p-sil" /></g>
+    <g id="sil-pa"><use href="#pa" class="p-sil" /></g>
+  </defs>
+</svg>
+
+<h1>「出す手」のアイコン案</h1>
+<p class="lead">左はいまの絵。A〜D は落ち着かせた案（チョキにカーソル、グーは選んだあと、の見え方）。攻撃の演出の絵はそのまま。</p>
+
+<div class="row" id="options"></div>
+
+<div id="export"></div>
+
+<script>
+  const HANDS = [['gu', 'グー', 'グ'], ['choki', 'チョキ', 'チ'], ['pa', 'パー', 'パ']];
+  const svg = (id, size = 60) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}"><use href="#${id}" /></svg>`;
+  const OPTIONS = [
+    ['いまの絵', '派手で、ごちゃごちゃして見える', (h) => `<img src="img/hand_${h}.png" style="width:68px;height:68px;margin:-6px">`],
+    ['A. 線画', '白い手を黒い線でふち取り。パネルの見た目にそろう', (h) => svg('line-' + h)],
+    ['B. 色の丸＋線画', '手の色の丸の上に線画。色で手が分かる', (h) => `<span class="disc">${svg('line-' + h, 46)}</span>`],
+    ['C. シルエット', '黒一色。いちばん静か', (h) => svg('sil-' + h)],
+    ['D. 色の丸＋一文字', '絵を使わず「グ・チ・パ」', (h, ch) => `<span class="letter">${ch}</span>`],
+  ];
+  const row = document.getElementById('options');
+  for (const [name, note, icon] of OPTIONS) {
+    const hands = HANDS.map(([h, nm, ch], i) =>
+      `<div class="hand ${h} ${i === 0 ? 'sel' : i === 1 ? 'cursor' : ''}"><span class="ico">${icon(h, ch)}</span><span class="nm">${nm}</span><span class="lv">Lv 1</span></div>`).join('');
+    row.insertAdjacentHTML('beforeend', `<div class="opt"><h2>${name}<small>${note}</small></h2><div class="panel"><div class="title">出す手</div>${hands}</div></div>`);
+  }
+
+  // ?only=line-gu のように、手の絵1つだけを透明な背景で出す（PNG に書き出す用）
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) {
+    document.body.classList.add('only');
+    document.getElementById('export').innerHTML = svg(only, 256);
+  }
+</script>
+</body>
+</html>

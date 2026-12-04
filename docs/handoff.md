@@ -97,7 +97,7 @@ if (!end.HasNextDay) { 夏休みおわり }
   - おまかせ編成：`DeckBuilder.BuildWithinCost(weapons, capacity, ownedAbilities)` で、入る中でいちばん強いものを付ける
 - 手に入ったものは `VisitResult.UnlockedAbilities` / `BattleFinish.UnlockedAbilities` に入る。**UI で通知を出す**
 - **デッキ編成画面に「特殊能力」の枠を1つ足す**。選んだら `EquippedAbilityId` に入れる
-- バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したときに演出を出すと分かりやすい
+- バトル中の発動は `BattleEngine` がやる（ログに「〇〇の特殊能力「倍返し」！」と出る）。発動したターンは `TurnResult.PlayerAbilityActivated` などが立ち、バトル画面がカットインを出す
 - 彼女の特典は「技」から特殊能力に変わった（`wp_pa_fullcombo` などの技は削除）
 
 ### 8. 曲（BGM）を鳴らす（新しい仕組み）
@@ -144,6 +144,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 6. 本物の絵：全身の立ち絵に合わせて、会話画面の立ち絵の位置と大きさ、主人公の顔アイコンの切り抜きを直した
 7. 特殊能力：手に入れたらお知らせを出す。デッキ編成画面の代わりに、行き先メニューの「特殊能力を選ぶ」で付け替えられる。バトル画面に装備中の特殊能力と、発動のログを出す
 8. 曲（BGM）：曲の一覧（`Assets/Audio/MusicLibrary.asset`）を自動で作り、`MusicPlayer` で流す。仮の1日進行で朝 `daily_morning`（決勝の3日前から `summer_end`）、夜 `daily_night` が鳴る。タイトル・メニュー・名前入力・設定の画面はまだ無いので、`title` `menu` `name_entry` と音量はつなぎ先待ち（`MusicPlayer.Volume` は用意済み）。詳しくは decisions.md の「曲（BGM）の鳴らし方」
+9. バトル画面（2026-12-04）：マンガ・ステッカー風の見た目、選ぶと次が開くメニュー、効果の札（マウスを乗せると説明）、ステータス・バトルログ・逃げるを入れた。フォント（Dela Gothic One / M PLUS Rounded 1c）は `Assets/Fonts/` に同梱し、会話画面なども同じフォントにした。演出（手のぶつかり、ダメージの数字、特殊能力のカットイン、派手なスペシャルのカットイン、K.O.）も入れた。勝負は技を選んで Enter かダブルクリック。メニューの手のアイコンは落ち着いたもの（色の丸＋線画）。詳しくは decisions.md の「バトル画面の見た目と操作」「バトル画面の演出」。**効果音はまだ**
 
 ## まだ決めていないこと
 

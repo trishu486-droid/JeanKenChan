@@ -49,6 +49,24 @@ namespace JeanKenChan.Core.Battle
 
         public BattleStatus Status { get; internal set; }
 
+        /// <summary>
+        /// このターンに主人公の特殊能力が発動したか（演出のカットインの目印）。
+        /// いつも効いている能力（会心率アップ）と、バトルの最初に効く能力（ゲージが溜まった状態で始まる）は含まない。
+        /// </summary>
+        public bool PlayerAbilityActivated { get; internal set; }
+
+        /// <summary>このターンに相手の特殊能力が発動したか。</summary>
+        public bool EnemyAbilityActivated { get; internal set; }
+
+        /// <summary>主人公がスペシャルウェポンを発動したか（あいこでは発動しない）。</summary>
+        public bool PlayerUsedSpecial { get; internal set; }
+
+        /// <summary>相手がスペシャルウェポンを発動したか。</summary>
+        public bool EnemyUsedSpecial { get; internal set; }
+
+        /// <summary>どちらが主人公かを見分けるため（エンジンの中だけで使う）。</summary>
+        internal Fighter Player;
+
         internal readonly List<string> LogLines = new List<string>();
 
         /// <summary>演出・デバッグ用の日本語ログ。</summary>
