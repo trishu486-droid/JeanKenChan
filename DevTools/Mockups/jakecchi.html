@@ -5,7 +5,7 @@
 <title>ジャケッチのデザイン案</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap">
 <style>
-/* ジャンケンウォッチ（略してジャケッチ）のデザイン案。本体の正面・色違い・画面の中身3つ。
+/* ジャンケンウォッチ（略してジャケッチ）のデザイン案。本体の正面・色違い・画面の中身3つ。画面の下（あご）に赤・黄・青の玉。
    Apple Watch に寄せないため：横の丸いつまみ無し（平たいボタン1つ）、ロゴ無し、輪のグラフや蜂の巣の画面は使わない */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 1600px; padding: 40px 50px 56px; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif;
@@ -111,17 +111,16 @@ h2 small { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-size: 16px; 
   </defs>
 </svg>
 <h1>ジャケッチ<small>ジャンケンウォッチ（デザイン案）</small></h1>
-<p class="lede">液晶の付いた四角い時計に、ジャケッチだけの目印（3色の玉・3色の光のライン・チャーム）を足した形。</p>
+<p class="lede">液晶の付いた四角い時計に、ジャケッチだけの目印（画面の下の3色の玉・チャーム）を足した形。</p>
 
 <div class="top">
   <svg id="hero" viewBox="0 0 600 1000" width="600" height="1000"></svg>
   <div>
     <div class="pts">
       <div><i>1</i><p><b>角の丸い四角の液晶</b><span>横の丸いつまみは付けない。右側に平たいボタンが1つだけ。</span></p></div>
-      <div><i>2</i><p><b>画面の下に3色の光のライン</b><span>赤・黄・青の短い光。遠くから見てもジャケッチと分かる目印。</span></p></div>
-      <div><i>3</i><p><b>ベルトに赤・黄・青の玉</b><span>付け根のすぐ下の金属プレートにはめ込む。手のレベルが上がると、その手の玉が強く光る。</span></p></div>
-      <div><i>4</i><p><b>チャームはプレートの端の輪に</b><span>1つだけぶら下げられる。スペシャルチャームに進化すると光る。</span></p></div>
-      <div><i>5</i><p><b>ベルトは黒いナイロン</b><span>前に選んだリストバンドの素材。留め具は普通の尾錠（ピンを穴に通す）。</span></p></div>
+      <div><i>2</i><p><b>画面の下に赤・黄・青の玉</b><span>ボタンではなく、本体のあごにはめ込んだ石。手のレベルが高いほど強く光る（この絵はグー＞チョキ＞パー）。本物のスマートウォッチには無い部分なので、見分けの目印にもなる。</span></p></div>
+      <div><i>3</i><p><b>チャームはベルトの留め輪に</b><span>1つだけぶら下げられる。スペシャルチャームに進化すると光る。</span></p></div>
+      <div><i>4</i><p><b>ベルトは黒いナイロン</b><span>前に選んだリストバンドの素材。留め具は普通の尾錠（ピンを穴に通す）。</span></p></div>
     </div>
     <h2>色違い<small>あとで着せ替えのごほうびにもできる</small></h2>
     <div class="vars">
@@ -269,20 +268,24 @@ function watch(o) {
   s += `<rect x="${L - 16}" y="900" width="${BW + 32}" height="74" rx="24" fill="none" stroke="${INK}" stroke-width="24"/><rect x="${L - 16}" y="900" width="${BW + 32}" height="74" rx="24" fill="none" stroke="${trim}" stroke-width="14"/>`;
   s += `<rect x="294" y="872" width="12" height="70" rx="6" fill="${trim}" stroke="${INK}" stroke-width="3"/>`;
   // 本体
-  const CW = 340, CH = 400, CX = 300 - CW / 2, CY = 196;
+  const CW = 340, CH = 456, CX = 300 - CW / 2, CY = 176;
   s += `<rect x="${CX + CW - 10}" y="${CY + 140}" width="22" height="70" rx="7" fill="${caseFill}" stroke="${INK}" stroke-width="4"/>`;
   s += `<rect x="${CX}" y="${CY}" width="${CW}" height="${CH}" rx="88" fill="${caseFill}" stroke="${INK}" stroke-width="6"/><rect x="${CX}" y="${CY}" width="${CW}" height="${CH}" rx="88" fill="url(#hairline)"/>`;
   s += `<rect x="${CX + 7}" y="${CY + 7}" width="${CW - 14}" height="${CH - 14}" rx="82" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>`;
-  s += `<rect x="${CX + 20}" y="${CY + 20}" width="${CW - 40}" height="${CH - 40}" rx="68" fill="#020203" stroke="${INK}" stroke-width="3"/>`;
+  s += `<rect x="${CX + 20}" y="${CY + 20}" width="${CW - 40}" height="360" rx="68" fill="#020203" stroke="${INK}" stroke-width="3"/>`;
   s += `<g transform="translate(${CX + 22} ${CY + 22})" clip-path="url(#scr)">${o.screen ? screen(o.screen) : `<rect width="296" height="356" fill="#06070A"/>`}</g>`;
   s += `<path d="M${CX + 30} ${CY + 70} Q${CX + 120} ${CY + 30} ${CX + 220} ${CY + 30} L${CX + 40} ${CY + 200} Z" fill="#fff" opacity="0.06"/>`;
-  // 3色の光のライン（画面の下のふち）
-  [["#E8424A", -44], ["#FFC21A", 0], ["#3FA7F5", 44]].forEach(([c, dx]) => s += `<rect x="${300 + dx - 15}" y="${CY + CH - 13}" width="30" height="5" rx="2.5" fill="${c}"/><rect x="${300 + dx - 15}" y="${CY + CH - 13}" width="30" height="5" rx="2.5" fill="${c}" filter="url(#glow)" opacity="0.8"/>`);
-  // 玉のプレートとチャーム
-  s += `<rect x="190" y="628" width="220" height="60" rx="18" fill="${trim}" stroke="${INK}" stroke-width="5"/><rect x="190" y="628" width="220" height="60" rx="18" fill="url(#hairline)"/>`;
-  [["gu", 240], ["choki", 300], ["pa", 360]].forEach(([h, x]) => s += `<circle cx="${x}" cy="658" r="21" fill="url(#steelV)" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="658" r="16" fill="url(#g-${h})" stroke="${INK}" stroke-width="2.5"/><ellipse cx="${x - 5}" cy="652" rx="5" ry="3.5" fill="#fff" opacity="0.75"/>`);
-  s += `<circle cx="420" cy="672" r="10" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="420" cy="672" r="10" fill="none" stroke="${trim}" stroke-width="4.5"/>`;
-  s += `<g transform="translate(446 760) scale(0.6) rotate(-10)">${charm}</g>`;
+  // 画面の下（あご）に、赤・黄・青の玉。ボタンではなく、はめ込んだ石。レベルが高い手ほど強く光る
+  const gy = CY + CH - 38;
+  [["gu", -58, 1], ["choki", 0, 0.6], ["pa", 58, 0.3]].forEach(([h, dx, glow]) => {
+    const x = 300 + dx;
+    s += `<circle cx="${x}" cy="${gy}" r="22" fill="${HC[h]}" opacity="${glow * 0.55}" filter="url(#glow)"/>`;
+    s += `<circle cx="${x}" cy="${gy}" r="18" fill="url(#steelV)" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${gy}" r="13.5" fill="url(#g-${h})" stroke="${INK}" stroke-width="2.5"/><ellipse cx="${x - 4.5}" cy="${gy - 5}" rx="4.5" ry="3" fill="#fff" opacity="0.8"/>`;
+  });
+  // ベルトの留め輪と、そこにぶら下げるチャーム
+  s += `<rect x="${L - 8}" y="690" width="${BW + 16}" height="30" rx="10" fill="${trim}" stroke="${INK}" stroke-width="5"/><rect x="${L - 8}" y="690" width="${BW + 16}" height="30" rx="10" fill="url(#hairline)"/>`;
+  s += `<circle cx="${L + BW + 18}" cy="705" r="10" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="${L + BW + 18}" cy="705" r="10" fill="none" stroke="${trim}" stroke-width="4.5"/>`;
+  s += `<g transform="translate(${L + BW + 44} 794) scale(0.6) rotate(-10)">${charm}</g>`;
   return s;
 }
 document.getElementById("hero").innerHTML = watch({ case: "steel", band: "nylon", screen: "home" });
