@@ -111,10 +111,10 @@ p.lede { font-weight: 800; font-size: 18px; color: #A9ADB8; margin-top: 8px; }
   <div class="arrow">▶</div>
   <figure><svg id="f3" viewBox="0 0 380 500" width="350" height="460"></svg><figcaption><b><i>3</i>一覧から選ぶ</b><span>覚えたメインアーツが縦スクロールで並ぶ。選んで決定するとセットされる。右の「詳細」で中身を見られる</span></figcaption></figure>
   <div class="arrow">▶</div>
-  <figure><svg id="f4" viewBox="0 0 380 500" width="350" height="460"></svg><figcaption><b><i>4</i>詳細</b><span>威力・重さ・効果・覚え方。ここから「セットする」もできる</span></figcaption></figure>
+  <figure><svg id="f4" viewBox="0 0 380 500" width="350" height="460"></svg><figcaption><b><i>4</i>詳細</b><span>威力・メモリ・効果・覚え方。ここから「セットする」もできる</span></figcaption></figure>
 </div>
 <div class="notes">
-  <div><b>重さが足りないとき</b>一覧で、セットすると上限を超えるアーツは暗くして「重さオーバー」と出す。</div>
+  <div><b>メモリが足りないとき</b>一覧で、セットすると上限を超えるアーツは暗くして「メモリ不足」と出す。</div>
   <div><b>まだ覚えていないアーツ</b>一覧には出さない（図鑑のほうで「？？？」として見せる）。</div>
   <div><b>PC での操作</b>マウスならクリックとホイール。キーボードなら ↑↓ で選んで Enter で決定、詳細は → キー、戻るは Esc。</div>
 </div>
@@ -210,7 +210,7 @@ function screen(kind) {
       s += `<rect x="18" y="${y}" width="260" height="72" rx="16" fill="${sel ? "#2A2410" : "#161922"}" stroke="${sel ? "#FFD23F" : "#3A3F4C"}" stroke-width="${sel ? 4 : 2}"/>`;
       s += `<g transform="translate(54 ${y + 36}) scale(0.26)"><circle r="92" fill="url(#r-${rank})" stroke="${INK}" stroke-width="6"/><circle r="66" fill="${INK}"/><circle r="62" fill="url(#e-gu)"/>${hand("gu", "scale(0.85)")}</g>`;
       s += T(88, y + 28, lab, 13, "#A9ADB8", "M PLUS Rounded 1c") + T(88, y + 56, name, 22, "#fff");
-      s += T(266, y + 56, "重さ" + w, 14, "#A9ADB8", "M PLUS Rounded 1c", "end");
+      s += T(266, y + 56, "メモリ" + w, 14, "#A9ADB8", "M PLUS Rounded 1c", "end");
     });
     s += T(148, 340, "◀ ▶ で手を切りかえ", 14, "#6E7480", "M PLUS Rounded 1c", "middle");
   }
@@ -248,7 +248,7 @@ function scr(kind) {
       s += icon(54, y + 36, 0.26, rank) + T(88, y + 28, lab, 13, "#A9ADB8", "M PLUS Rounded 1c") + T(88, y + 56, name, 22, "#fff");
       s += T(262, y + 44, "›", 26, sel ? "#FFD23F" : "#6E7480", "Dela Gothic One", "end");
     });
-    s += T(148, 342, "重さ 46 / 48", 14, "#A9ADB8", "M PLUS Rounded 1c", "middle");
+    s += T(148, 342, "メモリ 46 / 48", 14, "#A9ADB8", "M PLUS Rounded 1c", "middle");
   }
   if (kind === "list") {
     s += back("グー") + tag(150, 30, 120, "メインアーツ", HC.gu);
@@ -257,7 +257,7 @@ function scr(kind) {
       s += `<g opacity="${over ? 0.45 : 1}">`;
       s += `<rect x="16" y="${y}" width="250" height="52" rx="14" fill="${sel ? "#2A2410" : "#161922"}" stroke="${sel ? "#FFD23F" : "#3A3F4C"}" stroke-width="${sel ? 4 : 2}"/>`;
       s += icon(42, y + 26, 0.18, rank) + T(64, y + 24, name, 17, "#fff");
-      s += T(64, y + 43, over ? "重さオーバー" : "重さ" + w, 12, over ? "#FF9A8A" : "#A9ADB8", "M PLUS Rounded 1c");
+      s += T(64, y + 43, over ? "メモリ不足" : "メモリ" + w, 12, over ? "#FF9A8A" : "#A9ADB8", "M PLUS Rounded 1c");
       if (on) s += `<rect x="134" y="${y + 31}" width="50" height="17" rx="5" fill="#2FA65A"/>` + T(159, y + 44, "セット中", 10.5, "#fff", "M PLUS Rounded 1c", "middle");
       s += `<rect x="198" y="${y + 12}" width="58" height="28" rx="9" fill="#2A2E38" stroke="${sel ? "#FFD23F" : "#5A6070"}" stroke-width="2"/>` + T(227, y + 31, "詳細", 14, "#fff", "M PLUS Rounded 1c", "middle");
       s += `</g>`;
@@ -269,7 +269,7 @@ function scr(kind) {
     s += icon(148, 104, 0.42, "bronze");
     s += T(148, 182, "フック", 30, "#fff", "Dela Gothic One", "middle");
     s += tag(78, 194, 140, "グー・メインアーツ", HC.gu);
-    [["威力", "14"], ["重さ", "3"]].forEach(([k, v], i) => {
+    [["威力", "14"], ["メモリ", "3"]].forEach(([k, v], i) => {
       const x = 34 + i * 118;
       s += `<rect x="${x}" y="236" width="108" height="44" rx="10" fill="#161922" stroke="#3A3F4C" stroke-width="2"/>` + T(x + 12, 254, k, 12, "#A9ADB8", "M PLUS Rounded 1c") + T(x + 96, 272, v, 22, "#fff", "Dela Gothic One", "end");
     });
