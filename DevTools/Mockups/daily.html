@@ -20,8 +20,8 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
 .card { background: var(--cream); border: 5px solid var(--ink); border-radius: 10px; box-shadow: 7px 7px 0 var(--ink); }
 .label { font-family: var(--head); font-size: 20px; letter-spacing: 0.02em; }
 
-/* 上：日付と体力（バトルのHPの札と同じ形） */
-.hud { position: absolute; left: 40px; top: 32px; width: 620px; padding: 16px 24px 18px; border-top: 12px solid var(--blue); }
+/* 上：日付と残り日数（バトルのHPの札と同じ形） */
+.hud { position: absolute; left: 40px; top: 32px; width: 560px; padding: 16px 24px 18px; border-top: 12px solid var(--blue); }
 .hud-top { display: flex; align-items: baseline; gap: 18px; }
 .hud-date { font-family: var(--head); font-size: 46px; line-height: 1; }
 .hud-date small { font-size: 26px; color: var(--red); margin-left: 4px; }
@@ -75,6 +75,9 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
 
 .hint { position: absolute; right: 44px; top: 118px; font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.7); display: flex; gap: 8px; align-items: center; }
 .hint kbd { font-family: inherit; background: #fff; color: var(--ink); border-radius: 6px; padding: 0 8px; text-shadow: none; }
+
+.badge-n { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--red); border: 3px solid var(--ink); color: #fff; font-family: "M PLUS Rounded 1c"; font-weight: 900; font-size: 15px; display: grid; place-items: center; }
+.desc { font-weight: 700; font-size: 20px; line-height: 1.6; color: #3A3630; }
 </style>
 </head>
 <body>
@@ -86,14 +89,9 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
       <div class="hud-date">8/14<small>日</small></div>
       <div class="hud-left">決勝まで あと46日</div>
     </div>
-    <div class="st">
-      <div class="st-row"><span>体力</span><span>ゲーセンに行くと +10</span></div>
-      <div class="st-bar"><i style="width:62%"></i><u style="left:62%;width:10%"></u><b>62 / 100</b></div>
-    </div>
   </div>
 
   <div class="top-right">
-    <div class="chip lime">LIME<em>1</em></div>
     <div class="chip">好感度</div>
     <div class="chip">メニュー</div>
   </div>
@@ -103,7 +101,7 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
     <div class="card col c1">
       <div class="label"><i></i>今日は？</div>
       <div class="item open">出かける</div>
-      <div class="item">休む<span class="delta plus">+40</span></div>
+      <div class="item">LIME<span class="badge-n">1</span></div>
       <div class="item">ステータス</div>
       <div class="item">デッキ</div>
       <div class="item">セーブ</div>
@@ -112,29 +110,28 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
     <!-- 2列目：エリア -->
     <div class="card col c2">
       <div class="label"><i></i>どこへ？</div>
-      <div class="item">トレーニング<span class="delta minus">−20</span></div>
-      <div class="item">駅前広場 <span class="tag">大会</span><span class="delta minus">−15</span></div>
-      <div class="item open">デンキ街<span class="delta plus">+10</span></div>
-      <div class="item">郊外<span class="delta plus">+10</span></div>
+      <div class="item">トレーニング</div>
+      <div class="item">駅前広場 <span class="tag">大会</span></div>
+      <div class="item open">デンキ街</div>
+      <div class="item">郊外</div>
       <div class="item">電話をかける</div>
     </div>
 
     <!-- 3列目：デンキ街の中の行き先 -->
     <div class="card col c3">
       <div class="label"><i></i>デンキ街の</div>
-      <div class="item sel">ゲーセン<span class="who"><span class="heart">♥42</span><span class="face" style="background-image:url('../../Assets/Art/Characters/ribbon/ribbon_normal.png');background-color:#CDEFF5"></span></span></div>
-      <div class="item">ファミレス<span class="who"><span class="heart">♥28</span><span class="face" style="background-image:url('../../Assets/Art/Characters/inoue/inoue_normal.png');background-color:#DDE3F2"></span></span></div>
-      <div class="item">ライブハウス<span class="who"><span class="heart">♥15</span><span class="face" style="background-image:url('../../Assets/Art/Characters/run/run_normal.png');background-color:#DDF0FB"></span></span></div>
-      <div class="item">公園<span class="who"><span class="face" style="background-image:url('../../Assets/Art/Characters/shal/shal_normal.png');background-color:#FDE3C8"></span></span></div>
+      <div class="item sel">ゲーセン</div>
+      <div class="item">ファミレス</div>
+      <div class="item">ライブハウス</div>
+      <div class="item">公園</div>
       <div class="item dim">？？？<small>まだ知らない場所</small></div>
     </div>
 
     <!-- 4列目：説明 -->
     <div class="card info">
       <h3>ゲーセン</h3>
-      <div class="line"><b>いる人</b><span class="face" style="background-image:url('../../Assets/Art/Characters/ribbon/ribbon_normal.png');background-color:#CDEFF5"></span><span>りぼん<br><span class="heart">♥ 42</span></span></div>
+      <p class="desc">音ゲーとクレーンゲームの並ぶ、デンキ街のゲーセン。夜になると、筐体の前に人だかりができる。</p>
       <div class="line"><b>伸びる</b><div class="gain"><span class="pa">パー</span><span>速さ</span></div></div>
-      <div class="line"><b>体力</b><span class="plus" style="font-weight:900;font-size:24px">+10</span></div>
       <div class="go">ここに行く</div>
     </div>
   </div>
