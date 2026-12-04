@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
 <style>
 /* 1920x1080 固定。左上＝リストバンド（横に広げた図）、左下＝メダル・チャームボックス、右＝選んだメダルの詳しい情報。
-   バンドの見た目は、Gemini で出した黒ナイロン＋銀の金具＋3つの石の案に合わせて描き直したもの */
+   バンドの見た目は、Gemini で出した黒ナイロン＋銀の金具の案に合わせて描き直し、穴を9つにしたもの */
 :root {
   --ink: #1B1B1F; --cream: #FFF7E6; --paper: #FFFDF7; --yellow: #FFD23F; --red: #E8424A; --blue: #3FA7F5; --muted: #7A746A;
   --head: "Dela Gothic One", "M PLUS Rounded 1c", sans-serif;
@@ -167,7 +167,7 @@ body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rou
   <div class="top-right"><div class="chip">戻る</div></div>
 
   <div class="card bandcard">
-    <div class="ttl"><i></i>いまのリストバンド<small>石を選ぶと、その手のメダルが下に出る</small></div>
+    <div class="ttl"><i></i>いまのリストバンド<small>穴を選んで、下のボックスからメダルをはめる</small></div>
     <div class="stage"><svg id="band" viewBox="0 0 1172 382" width="1172" height="382"></svg></div>
   </div>
 
@@ -254,50 +254,44 @@ const charm = `<g fill="${INK}" stroke="${INK}" stroke-width="30" stroke-linejoi
   <circle r="14" fill="#3ED6E6" stroke="${INK}" stroke-width="5"/>
   <path d="M-56 -14 C-52 -26 -40 -30 -30 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`;
 
-// ---- 左上：バンド（横に広げた図） ----
+// ---- 左上：バンド（横に広げた図）。穴は9つ：グー・チョキ・パーを金具で3つずつに区切る ----
 const band = document.getElementById("band");
 const add = (x) => band.insertAdjacentHTML("beforeend", x);
-const BY = 26, BH = 112;  // バンドの上端と高さ
+const BY = 84, BH = 164, CY = BY + BH / 2;  // バンドの上端・高さ・穴の高さ
+const HAND = { gu: ["グー", "#E8424A"], choki: ["チョキ", "#FFC21A"], pa: ["パー", "#3FA7F5"] };
 // 本体（黒ナイロン）
-add(`<rect x="70" y="${BY}" width="1000" height="${BH}" rx="12" fill="url(#weave)" stroke="${INK}" stroke-width="5"/>`);
-add(`<rect x="70" y="${BY}" width="1000" height="${BH}" rx="12" fill="url(#nylonShade)"/>`);
-// 銀の縁取り
-add(`<path d="M82 ${BY + 8} H1058 M82 ${BY + BH - 8} H1058" stroke="${INK}" stroke-width="9"/><path d="M82 ${BY + 8} H1058 M82 ${BY + BH - 8} H1058" stroke="url(#steelV)" stroke-width="5"/>`);
-add(`<path d="M90 ${BY + 20} H1050 M90 ${BY + BH - 20} H1050" stroke="#3A3E47" stroke-width="2" stroke-dasharray="6 5"/>`);
-// 左端：Dカン＋留め具、右端：先の金具
-add(`<rect x="22" y="${BY - 12}" width="56" height="${BH + 24}" rx="16" fill="none" stroke="${INK}" stroke-width="18"/><rect x="22" y="${BY - 12}" width="56" height="${BH + 24}" rx="16" fill="none" stroke="url(#steel)" stroke-width="10"/>`);
-add(`<rect x="1060" y="${BY - 4}" width="40" height="${BH + 8}" rx="8" fill="url(#steel)" stroke="${INK}" stroke-width="5"/><rect x="1072" y="${BY + 46}" width="16" height="6" rx="3" fill="${INK}" opacity="0.6"/>`);
-// 金具（2本）
-[352, 708].forEach(x => add(`<rect x="${x}" y="${BY - 10}" width="44" height="${BH + 20}" rx="8" fill="url(#steel)" stroke="${INK}" stroke-width="5"/><path d="M${x + 6} ${BY - 2} V${BY + BH + 2}" stroke="#fff" stroke-opacity="0.6" stroke-width="2"/>`));
-// 3つの石
-const STONES = [["gu", 466], ["choki", 552], ["pa", 638]];
-STONES.forEach(([h, x], i) => {
-  const sel = h === "choki";
-  if (sel) add(`<circle cx="${x}" cy="${BY + BH / 2}" r="34" fill="none" stroke="#FFD23F" stroke-width="5"/>`);
-  add(`<circle cx="${x}" cy="${BY + BH / 2}" r="24" fill="url(#steelV)" stroke="${INK}" stroke-width="4"/><circle cx="${x}" cy="${BY + BH / 2}" r="17" fill="url(#g-${h})" stroke="${INK}" stroke-width="3"/><ellipse cx="${x - 6}" cy="${BY + BH / 2 - 7}" rx="6" ry="4" fill="#fff" opacity="0.7"/>`);
-});
-// 石からメダル枠へ線
-const GX = [160, 485, 810], HAND = { gu: ["グー", "#E8424A"], choki: ["チョキ", "#FFC21A"], pa: ["パー", "#3FA7F5"] };
-STONES.forEach(([h, x], i) => add(`<path d="M${x} ${BY + BH / 2 + 26} V${BY + BH + 22} L${GX[i]} ${BY + BH + 48} V${BY + BH + 58}" fill="none" stroke="${HAND[h][1]}" stroke-width="4" stroke-dasharray="${h === "choki" ? "0" : "8 6"}"/>`));
-// 手ごとのメダル枠
+add(`<rect x="60" y="${BY}" width="1020" height="${BH}" rx="14" fill="url(#weave)" stroke="${INK}" stroke-width="5"/>`);
+add(`<rect x="60" y="${BY}" width="1020" height="${BH}" rx="14" fill="url(#nylonShade)"/>`);
+// 銀の縁取りとステッチ
+add(`<path d="M72 ${BY + 9} H1068 M72 ${BY + BH - 9} H1068" stroke="${INK}" stroke-width="9"/><path d="M72 ${BY + 9} H1068 M72 ${BY + BH - 9} H1068" stroke="url(#steelV)" stroke-width="5"/>`);
+add(`<path d="M80 ${BY + 22} H1060 M80 ${BY + BH - 22} H1060" stroke="#4A4F59" stroke-width="2" stroke-dasharray="6 5"/>`);
+// 左端：Dカン、右端：先の金具
+add(`<rect x="14" y="${BY - 14}" width="58" height="${BH + 28}" rx="18" fill="none" stroke="${INK}" stroke-width="18"/><rect x="14" y="${BY - 14}" width="58" height="${BH + 28}" rx="18" fill="none" stroke="url(#steel)" stroke-width="10"/>`);
+add(`<rect x="1068" y="${BY - 6}" width="44" height="${BH + 12}" rx="9" fill="url(#steel)" stroke="${INK}" stroke-width="5"/><rect x="1082" y="${CY - 3}" width="16" height="6" rx="3" fill="${INK}" opacity="0.6"/>`);
+// 手のまとまりを区切る金具
+[384, 720].forEach(x => add(`<rect x="${x}" y="${BY - 12}" width="36" height="${BH + 24}" rx="8" fill="url(#steel)" stroke="${INK}" stroke-width="5"/><path d="M${x + 6} ${BY - 4} V${BY + BH + 4}" stroke="#fff" stroke-opacity="0.6" stroke-width="2"/>`));
 const EQUIP = { gu: ["wp_gu_jab", "wp_gu_straight", "wp_gu_knuckle"], choki: ["wp_choki_cut", "wp_choki_bind", "wp_choki_scissors"], pa: ["wp_pa_push", null, "wp_pa_yorikiri"] };
-["gu", "choki", "pa"].forEach((h, i) => {
-  const gx = GX[i], top = BY + BH + 58;
-  add(`<g transform="translate(${gx} ${top + 18})"><rect x="-60" y="-18" width="120" height="36" rx="18" fill="${HAND[h][1]}" stroke="${INK}" stroke-width="4"/><text y="8" text-anchor="middle" font-family="Dela Gothic One" font-size="20" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${HAND[h][0]}</text></g>`);
+const G0 = [94, 430, 766];
+["gu", "choki", "pa"].forEach((h, g) => {
+  const gx = G0[g] + 140, [name, color] = HAND[h];
+  // 名札と、まとまりの下の手の色の線
+  add(`<g transform="translate(${gx} 40)"><rect x="-62" y="-19" width="124" height="38" rx="19" fill="${color}" stroke="${INK}" stroke-width="4"/><text y="8" text-anchor="middle" font-family="Dela Gothic One" font-size="21" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${name}</text></g>`);
+  add(`<path d="M${G0[g] + 10} ${BY + BH - 22} H${G0[g] + 270}" stroke="${color}" stroke-width="3"/>`);
   ["メイン", "サブ", "スペシャル"].forEach((lab, r) => {
-    const cx = gx + (r - 1) * 104, cy = top + 98, id = EQUIP[h][r];
-    const sel = id === "wp_choki_bind";
-    add(`<circle cx="${cx}" cy="${cy}" r="46" fill="#0C0E12" stroke="${sel ? "#FFD23F" : "#4A505C"}" stroke-width="${sel ? 6 : 3}" ${id ? "" : `stroke-dasharray="6 6"`}/>`);
-    if (id) add(`<g transform="translate(${cx} ${cy}) scale(0.44)">${medal(id)}</g>`);
-    else add(`<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-family="Dela Gothic One" font-size="22" fill="#4A505C">あき</text>`);
-    add(`<text x="${cx}" y="${cy + 70}" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="${sel ? "#FFD23F" : "#A9ADB8"}">${lab}</text>`);
+    const cx = G0[g] + 44 + r * 96, id = EQUIP[h][r], sel = id === "wp_choki_bind";
+    // 金属の穴（ベゼル）
+    add(`<circle cx="${cx}" cy="${CY}" r="47" fill="url(#steelV)" stroke="${INK}" stroke-width="4"/><circle cx="${cx}" cy="${CY}" r="41" fill="#0C0E12" stroke="${INK}" stroke-width="2"/>`);
+    if (id) add(`<g transform="translate(${cx} ${CY}) scale(0.43)">${medal(id)}</g>`);
+    else add(`<circle cx="${cx}" cy="${CY}" r="30" fill="none" stroke="#4A505C" stroke-width="3" stroke-dasharray="6 6"/><text x="${cx}" y="${CY + 7}" text-anchor="middle" font-family="Dela Gothic One" font-size="18" fill="#5C6270">あき</text>`);
+    if (sel) add(`<circle cx="${cx}" cy="${CY}" r="53" fill="none" stroke="#FFD23F" stroke-width="6"/>`);
+    add(`<text x="${cx}" y="${BY + BH + 34}" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="${sel ? "#FFD23F" : "#A9ADB8"}">${lab}</text>`);
   });
 });
 // チャーム：右端の金具からぶら下げる
-add(`<path d="M1080 ${BY + BH + 4} V${BY + BH + 40}" stroke="url(#steelV)" stroke-width="6"/><circle cx="1080" cy="${BY + BH + 46}" r="9" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="1080" cy="${BY + BH + 46}" r="9" fill="none" stroke="url(#steelV)" stroke-width="4"/>`);
-add(`<g transform="translate(1080 ${BY + BH + 132}) scale(0.62)">${charm}</g>`);
-add(`<text x="1080" y="${BY + BH + 206}" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="#A9ADB8">チャーム</text>`);
-add(`<text x="1080" y="${BY + BH + 226}" text-anchor="middle" font-family="Dela Gothic One" font-size="16" fill="#3ED6E6">フルコンボ</text>`);
+add(`<path d="M1090 ${BY + BH + 6} V${BY + BH + 26}" stroke="url(#steelV)" stroke-width="6"/><circle cx="1090" cy="${BY + BH + 32}" r="8" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="1090" cy="${BY + BH + 32}" r="8" fill="none" stroke="url(#steelV)" stroke-width="4"/>`);
+add(`<g transform="translate(1110 ${BY + BH + 86}) scale(0.46) rotate(-8)">${charm}</g>`);
+add(`<text x="1010" y="${BY + BH + 80}" text-anchor="end" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="#A9ADB8">チャーム</text>`);
+add(`<text x="1010" y="${BY + BH + 102}" text-anchor="end" font-family="Dela Gothic One" font-size="17" fill="#3ED6E6">フルコンボ</text>`);
 
 // ---- 左下：ボックス ----
 const tray = document.getElementById("tray");
