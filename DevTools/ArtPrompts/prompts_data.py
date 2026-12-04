@@ -45,8 +45,8 @@ def expression(pos, text):
                 + "Change only " + pos + " facial expression to: " + face + ", with a clean face and no extra lines or "
                 "marks on it. Also change the body pose and hand gestures to match the emotion: " + pose + ". "
                 "Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms "
-                "complete and connected, gloves and sleeves unchanged. The hands do not grab or hold her hair, and she "
-                "holds nothing that is not already in the attached image. Do not add any new objects, text, logos, "
+                "complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the "
+                "character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, "
                 "symbols, motion lines, or effects. Plain solid light gray background.")
     return ("Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, "
             "and art style. Only change " + pos + " facial expression to: " + text + ".")
@@ -58,7 +58,10 @@ def chibi(pos, keep, hand):
             "Same clean lineart and flat cel shading. Plain white background.")
 
 
-def character_prompt(pose, body, base=False, pos="her", nonhuman=False):
+CHILD_PROPORTIONS = "Child proportions: a small elementary-school child about 7 years old, about 4.5 heads tall."
+
+
+def character_prompt(pose, body, base=False, pos="her", nonhuman=False, child=False):
     parts = []
     if not base:
         parts.append(STYLE_REF)
@@ -69,7 +72,11 @@ def character_prompt(pose, body, base=False, pos="her", nonhuman=False):
         parts.append("Full-body illustration of an original visual novel character, " + pose)
     else:
         extra = {"her": HER_STYLE, "his": HIS_STYLE}.get(pos)
-        parts.append(STYLE + (" " + extra if extra else ""))
+        style = STYLE
+        if child:
+            # 子どものキャラは、大人の頭身の指定を子どもの頭身に差し替える
+            style = STYLE.replace("Slender, youthful adult proportions, about 6 heads tall.", CHILD_PROPORTIONS)
+        parts.append(style + (" " + extra if extra else ""))
         parts.append("Full-body standing illustration of an original visual novel character, " + pose)
     parts.append("Character: " + body)
     parts.append(FOOTER)
@@ -379,6 +386,41 @@ CHARACTERS = [
         chibi=None,
         note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
+    dict(
+        id="edgar", name="エドガー", full="（電器店の店主）", age=55, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
+        color=("さび色", "#B5562B"), point="額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン",
+        pos="his",
+        pose=("leaning slightly toward the viewer with a sly, mischievous grin, one hand raised with the index finger up as "
+              "if saying \"listen\", the other hand holding a small screwdriver."),
+        body=("a tall, lanky, eccentric foreign man in his mid-50s who runs a cluttered junk electronics shop. He looks "
+              "a little suspicious at first glance but is clearly harmless and lovable. Clearly middle-aged, not young: visible wrinkles, smile lines and crow's feet. Pale skin with a "
+              "slightly ruddy nose, wild curly gray hair sticking out in every direction, a big bushy gray mustache, thick eyebrows, "
+              "and lively light-green eyes. Small round dark-tinted glasses perched low on his nose, and a pair of brass "
+              "workshop goggles with a flip-down magnifying lens pushed up on his forehead. A faded rust-orange "
+              "short-sleeve work shirt with rolled cuffs, a heavy dark brown canvas work apron full of pockets stuffed "
+              "with screwdrivers, pliers and coiled wires, baggy olive work pants, and scuffed brown work boots. A "
+              "few small burn marks and solder stains on the apron. An original character, not resembling any famous "
+              "scientist character from anime, film, or video games."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。",
+    ),
+    dict(
+        id="balloongirl", name="風船の女の子", full="（名前は出さない）", age=7, role="攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）",
+        color=("赤", "#E0413A"), point="赤い風船と、赤いリボンの麦わら帽子",
+        pos="her", child=True,
+        pose="standing with her feet together, holding the string of one red balloon in one hand and making a proud V sign with the other.",
+        body=("an ordinary, cheerful little girl about 7 years old who lives in the neighborhood. Short black hair in a "
+              "simple bob with straight bangs, big round dark-brown eyes, and slightly sunburned cheeks. A straw hat "
+              "with a red ribbon, a plain white short-sleeve T-shirt, a red pinafore skirt with shoulder straps, white "
+              "socks, and red sandals. One red balloon on a white string floats above her. A plain, everyday summer "
+              "look that is easy to remember, not flashy. An original design, not resembling any famous anime character."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="子どもの頭身（約4.5頭身）。名前は行方不明のニュースで初めて出す。",
+    ),
 ]
 
 BACKGROUNDS = [
@@ -467,10 +509,6 @@ BACKGROUNDS = [
     ("ジム（コスト）", "gym",
      "A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, "
      "weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.", None),
-    ("ラーメン屋（夜・プロローグ）", "ramen",
-     "A small, old ramen shop counter on a back street of a big Japanese city at night. Steam rising from bowls, a worn wooden counter, "
-     "paper lanterns, a TV on a high shelf, warm yellow light. Cozy and a little shabby. No people. No readable text, no "
-     "logos. 16:9 landscape.", "プロローグで、振られた主人公にあきがラーメンをおごる場所。"),
     ("雑居ビルの屋上（夜・ワフワフさん）", "rooftop",
      "The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air "
      "conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, "
@@ -526,6 +564,8 @@ STANDING_ORDER = [
     ("fly", "見た目は仮（男性）"),
     ("wafuwafu", "実在のマスコットに似ていないか確かめる"),
     ("alien", "見た目は仮"),
+    ("edgar", ""),
+    ("balloongirl", "子どもの頭身になっているか確かめる"),
 ]
 
 WORKFLOW = [
@@ -613,6 +653,52 @@ def screen_prompt(s):
     parts.append(s["body"])
     return "\n\n".join(parts)
 
+
+KEY_CAST = (
+    "Attached are the standing illustrations of five characters, in this order: the girl with headphones and cyan "
+    "inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
+    "light-blue twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the "
+    "light-brown side ponytail (Nana). Draw these exact five characters: the same faces, hair, eye colors, outfits "
+    "and accessories, in the same anime art style as the attached images. Do not add or remove any accessories.")
+
+KEY_POSES = (
+    "Each girl has a pose that fits her personality: Ribbon, cool and a little smug, flashing a V sign with her "
+    "headphones around her neck; Mea, sweet and clingy, making a heart shape with both hands; Run, a sparkling idol, "
+    "winking and pointing at the viewer; Inoue, standing slightly apart at the edge of the group, holding her notebook "
+    "to her chest with a small, reserved smile; Nana, bursting with energy, jumping with one fist raised high like "
+    "\"rock\" in rock-paper-scissors.")
+
+KEY_RULES = (
+    "No text, letters, numbers, logos, signs with writing, user interface, buttons or frames anywhere in the image. "
+    "No other people in the foreground; a few tiny, blurred passersby in the far distance are fine. 16:9 landscape.")
+
+# タイトルとメニューのための書き下ろしの背景（キャラ入り）。ページでは「背景」に出す
+KEY_ART = [
+        screen("key_title", "タイトル画面の背景（キャラ入り）",
+               KEY_CAST + "\n\n"
+               "Create a key visual illustration that will be used as the background of the game's title screen. "
+               "Scene: " + BG_STYLE + " The first afternoon of summer vacation in the Akihabara-like electric town "
+               "of Hoshimi, seen from a pedestrian overpass above the busy main street. Behind it, an elevated train "
+               "line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above "
+               "everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong "
+               "sunlight.\n\n"
+               "Composition: the upper-middle third of the picture is open sky with nothing important in it, because "
+               "the game logo will be placed there later. The five girls stand together on the overpass in the lower "
+               "half, centered, shown from the knees up, close together like friends on the first day of summer "
+               "vacation. " + KEY_POSES + "\n\n" + KEY_RULES,
+               attach="ヒロイン5人の通常の立ち絵（りぼん・めあ・るん・井上・なーちゃんの順）", kind="art",
+               note="使い回しではない、タイトル専用の1枚。るんは「るん（アイドル）」の姿で入れる（るいは正体のネタバレになるので出さない）。主人公はプレイヤー自身なので入れない。"),
+        screen("key_menu", "メニュー画面の背景（キャラ入り）",
+               "Using the same scene, lighting, art style and the same five characters as the previous image, make a "
+               "new version for the game's main menu screen.\n\n"
+               "Composition: the left 40% of the picture must be calm and simple, because menu buttons will be placed "
+               "on top of it: just soft, slightly out-of-focus sky and distant buildings, low detail and low contrast, "
+               "no characters and nothing eye-catching there. The five girls are grouped on the right 60% of the "
+               "picture, shown from the knees up, keeping the same looks and similar poses as before, now turned "
+               "slightly toward the left as if looking at the menu.\n\n" + KEY_RULES,
+               attach="なし（タイトルの背景を作った会話の続きで送る）", kind="art",
+               note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。"),
+]
 
 SCREEN_GROUPS = [
     ("タイトルとロゴ", [
@@ -850,14 +936,25 @@ SCREEN_GROUPS = [
                attach="日常画面で気に入った1枚"),
     ]),
     ("イベントCG（物語の山場）", [
-        screen("cg_prologue", "プロローグ（振られる）",
-               "A young woman seen from behind walking away under a summer evening sky at a small train station, while the "
-               "hero, seen from behind, stands frozen on the platform. Cicadas, long shadows, bittersweet and a little "
-               "comical.", kind="cg", note="元カノの顔は見せない。"),
-        screen("cg_ramen", "ラーメン屋のあき（プロローグ）",
-               "Inside a small ramen shop at night. " + FRIEND[0].upper() + FRIEND[1:] + " sits at the counter grinning "
-               "and pushing a bowl of ramen toward the viewer, as if saying \"so, let's enter the tournament\". Warm "
-               "steam and yellow light.", kind="cg", attach="あきの立ち絵"),
+        screen("cg_prologue", "プロローグ（雨の中、ひとり佇む）",
+               "Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer "
+               "evening downpour in the electric-town district of Hoshimi, just after being dumped. " + BG_STYLE + "\n\n"
+               "Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the "
+               "air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, "
+               "and the traffic lights glow red. Although this district is usually crowded, the rain has emptied the street: nobody else is there, only the hero.\n\n"
+               "The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. "
+               "He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; "
+               "his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible "
+               "at all.\n\n"
+               "Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with "
+               "lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture "
+               "simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray "
+               "tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.\n\n"
+               "No text, letters, logos or user interface anywhere. 16:9.",
+               kind="cg", attach="主人公の通常の立ち絵",
+               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。"
+                    "元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
+                    "目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。"),
         screen("cg_run_reveal", "るんの正体が明かされる（ライブ）",
                "A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from "
                "the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's "
@@ -885,7 +982,7 @@ SCREEN_GROUPS = [
                "Neon below, eerie silence.",
                kind="cg", attach="ワフワフさんの「洗脳」"),
         screen("cg_wafu_news", "逮捕のニュース",
-               "A small TV screen in a ramen shop showing a news report: a mascot costume being pushed into a police car "
+               "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
                "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
                "around it.",
                kind="cg", attach="ワフワフさんの立ち絵"),
@@ -1232,6 +1329,20 @@ EXPRESSION_SETS = {
         ("冷や汗（見なかったことに）", "sweat", "a stiff, blank face, cold sweat, pretending nothing happened",
          "standing stiffly with both hands raised slightly, looking away to the side"),
     ],
+    "edgar": [
+        ("得意げ", "proud", "a proud, beaming grin with his chest puffed out",
+         "hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket"),
+        ("落ち込む（ノー…）", "sad", "dismayed and heartbroken, eyebrows drooping, mouth open in a silent \"no\"",
+         "both hands pressed against his cheeks, shoulders slumped"),
+        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the magnifying lens of his goggles flipped down over one eye",
+         "holding the small screwdriver up and examining it closely"),
+    ],
+    "balloongirl": [
+        ("にっこり（勝った）", "smile", "a big, proud smile showing a missing front tooth",
+         "holding the balloon string up high with one hand and waving with the other"),
+        ("さみしい（しぼんだ風船）", "sad", "quiet and lonely, looking down",
+         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching her skirt"),
+    ],
     "shal": [
         ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
         ("驚き", "surprised", "surprised, eyes wide open", "nearly dropping his smartphone, fumbling to catch it"),
@@ -1257,6 +1368,10 @@ KEEP_DETAILS = {
              "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
+    "edgar": ("wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a "
+              "magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools"),
+    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with "
+                    "a red ribbon; white T-shirt; red pinafore skirt; red sandals"),
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
 

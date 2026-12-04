@@ -14,32 +14,10 @@
     },
     "priority": 1000,
     "dialogueId": "dlg_prologue",
-    "effects": {
-      "setFlags": [
-        "prologue_done"
-      ]
-    }
-  },
-  {
-    "id": "ev_tutorial_yankee",
-    "type": "story",
-    "place": null,
-    "dayMin": 1,
-    "dayMax": 2,
-    "conditions": {
-      "flagsRequired": [
-        "prologue_done"
-      ],
-      "flagsForbidden": [
-        "tutorial_done"
-      ],
-      "affectionMin": null
-    },
-    "priority": 900,
-    "dialogueId": "dlg_tutorial_yankee",
     "battle": "en_yankee",
     "effects": {
       "setFlags": [
+        "prologue_done",
         "tutorial_done"
       ]
     }

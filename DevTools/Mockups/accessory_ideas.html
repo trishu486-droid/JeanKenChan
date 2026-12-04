@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アクセサリー5案（サンプル）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap">
+<style>
+/* 「手ごとに真ん中のメダル＋まわりに技3つ＋チャーム1つ」をどんな物に載せるかの5案と、今のリストバンド案の見比べ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1600px; padding: 40px 44px 48px; color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; background: #15171F; }
+h1 { font-family: "Dela Gothic One"; font-weight: 400; font-size: 40px; }
+p.lede { font-weight: 800; font-size: 18px; color: #A9ADB8; margin-top: 8px; }
+.grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.p { background: radial-gradient(ellipse 500px 260px at 50% 45%, #2A2F3B, #1B1E26); border: 3px solid #3A3F4C; border-radius: 16px; padding: 16px 20px 18px; }
+.p h2 { font-family: "Dela Gothic One"; font-weight: 400; font-size: 26px; display: flex; align-items: center; gap: 12px; }
+.p h2 span { width: 40px; height: 40px; border-radius: 50%; background: #FFD23F; color: #1B1B1F; display: grid; place-items: center; font-size: 22px; border: 3px solid #1B1B1F; }
+.p.now h2 span { background: #A9ADB8; }
+.p svg { display: block; margin: 8px auto 4px; width: 100%; height: auto; }
+.p p { font-weight: 800; font-size: 16px; line-height: 1.65; color: #D4D7DE; }
+.p p b { color: #7FE08E; margin-right: 6px; }
+.p p i { font-style: normal; color: #FF9A8A; margin-right: 6px; font-weight: 900; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- メダルの金属：つや消し寄りのヘアライン -->
+    <linearGradient id="m-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B88E"/><stop offset="0.3" stop-color="#B7743F"/><stop offset="0.55" stop-color="#7A4626"/><stop offset="0.8" stop-color="#C98B58"/><stop offset="1" stop-color="#5E3419"/></linearGradient>
+    <linearGradient id="m-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.3" stop-color="#B8C0CA"/><stop offset="0.55" stop-color="#6E7783"/><stop offset="0.8" stop-color="#D6DCE3"/><stop offset="1" stop-color="#555D68"/></linearGradient>
+    <linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E7A6"/><stop offset="0.3" stop-color="#D9AE45"/><stop offset="0.55" stop-color="#8E6517"/><stop offset="0.8" stop-color="#E8C766"/><stop offset="1" stop-color="#6E4E0E"/></linearGradient>
+    <linearGradient id="r-bronze" href="#m-bronze" x1="1" y1="1" x2="0" y2="0"/>
+    <linearGradient id="r-silver" href="#m-silver" x1="1" y1="1" x2="0" y2="0"/>
+    <linearGradient id="r-gold" href="#m-gold" x1="1" y1="1" x2="0" y2="0"/>
+    <pattern id="hairline" width="200" height="3" patternUnits="userSpaceOnUse"><rect width="200" height="1" fill="#fff" opacity="0.08"/></pattern>
+    <!-- 七宝の色：原色より落ち着いた色 -->
+    <radialGradient id="e-gu" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#D95660"/><stop offset="0.6" stop-color="#A8303A"/><stop offset="1" stop-color="#5E141C"/></radialGradient>
+    <radialGradient id="e-choki" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#F0C25A"/><stop offset="0.6" stop-color="#C98A12"/><stop offset="1" stop-color="#7A4F04"/></radialGradient>
+    <radialGradient id="e-pa" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#6FA8DD"/><stop offset="0.6" stop-color="#2F6BAA"/><stop offset="1" stop-color="#163B66"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9DEE8"/></linearGradient>
+    <clipPath id="field"><circle r="62"/></clipPath>
+    <clipPath id="chipfield"><circle r="54"/></clipPath>
+    <!-- 手の形：塗りなしの形だけ。黒い太線→白で重ねて、外側だけに縁取りが出るようにする -->
+    <g id="h-gu" transform="rotate(-10) translate(0 6)">
+      <rect x="-35" y="-22" width="70" height="58" rx="20"/>
+      <rect x="-35" y="-42" width="18" height="38" rx="9"/>
+      <rect x="-17.5" y="-45" width="18" height="40" rx="9"/>
+      <rect x="0" y="-44" width="18" height="40" rx="9"/>
+      <rect x="17" y="-39" width="18" height="36" rx="9"/>
+    </g>
+    <g id="h-gu-d" transform="rotate(-10) translate(0 6)" fill="none" stroke="#1B1B1F" stroke-linecap="round">
+      <path d="M-17.5 -36 v26 M0 -38 v28 M17.2 -34 v24" stroke-width="4"/>
+      <rect x="-40" y="-4" width="54" height="19" rx="9.5" fill="url(#skin)" stroke-width="5"/>
+      <path d="M2 1 h6" stroke-width="3" opacity="0.45"/>
+    </g>
+
+    <g id="h-choki" transform="rotate(-6) translate(2 8)">
+      <rect x="-28" y="-6" width="56" height="48" rx="19"/>
+      <rect x="-26" y="-62" width="17" height="64" rx="8.5" transform="rotate(-13 -17 0)"/>
+      <rect x="-6" y="-66" width="17" height="68" rx="8.5" transform="rotate(9 2 0)"/>
+      <rect x="8" y="-14" width="15" height="22" rx="7.5"/>
+      <rect x="19" y="-9" width="13" height="20" rx="6.5"/>
+    </g>
+    <g id="h-choki-d" transform="rotate(-6) translate(2 8)" fill="none" stroke="#1B1B1F" stroke-linecap="round">
+      <path d="M20 -8 v10" stroke-width="3.5"/>
+      <rect x="-33" y="8" width="44" height="18" rx="9" fill="url(#skin)" stroke-width="5" transform="rotate(-8 -11 17)"/>
+    </g>
+
+    <g id="h-pa" transform="rotate(4) translate(8 8)">
+      <rect x="-27" y="-10" width="54" height="50" rx="21"/>
+      <rect x="-27" y="-52" width="14" height="50" rx="7" transform="rotate(-11 -20 -4)"/>
+      <rect x="-12" y="-62" width="14" height="60" rx="7" transform="rotate(-3 -5 -4)"/>
+      <rect x="3" y="-58" width="14" height="56" rx="7" transform="rotate(6 10 -4)"/>
+      <rect x="16" y="-44" width="13" height="42" rx="6.5" transform="rotate(16 22 -4)"/>
+      <rect x="-58" y="2" width="38" height="15" rx="7.5" transform="rotate(-38 -24 10)"/>
+    </g>
+    <g id="h-pa-d" transform="rotate(4) translate(8 8)" fill="none" stroke="#1B1B1F" stroke-linecap="round">
+      <path d="M-11 -2 v-6 M3 -2 v-7 M16 -1 v-5" stroke-width="3" opacity="0.35"/>
+    </g>
+
+    <!-- チャーム（りぼん）の形 -->
+    <g id="bow">
+      <path d="M0 0 C-30 -44 -76 -34 -68 0 C-76 34 -30 44 0 0 Z"/>
+      <path d="M0 0 C30 -44 76 -34 68 0 C76 34 30 44 0 0 Z"/>
+      <path d="M-7 6 L-30 62 L-12 55 L-4 70 Z M7 6 L30 62 L12 55 L4 70 Z"/>
+      <circle r="15"/>
+    </g>
+
+    <!-- バンド -->
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#2A2E36"/><rect width="4" height="4" fill="#3A3F49"/><rect x="4" y="4" width="4" height="4" fill="#3A3F49"/><rect y="3.4" width="8" height="1.2" fill="#15171C" opacity="0.6"/></pattern>
+    <linearGradient id="nylonShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929C"/><stop offset="0.25" stop-color="#E8EBEF"/><stop offset="0.55" stop-color="#9AA2AC"/><stop offset="0.8" stop-color="#D3D8DE"/><stop offset="1" stop-color="#6E7680"/></linearGradient>
+    <linearGradient id="steelV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EBEF"/><stop offset="0.5" stop-color="#9AA2AC"/><stop offset="1" stop-color="#6E7680"/></linearGradient>
+    <radialGradient id="g-gu" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F08A92"/><stop offset="0.45" stop-color="#9E2632"/><stop offset="1" stop-color="#4A0C14"/></radialGradient>
+    <radialGradient id="g-choki" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE7A0"/><stop offset="0.45" stop-color="#D59B1E"/><stop offset="1" stop-color="#6E4504"/></radialGradient>
+    <radialGradient id="g-pa" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#B9D6F2"/><stop offset="0.45" stop-color="#4C7DB0"/><stop offset="1" stop-color="#1B3456"/></radialGradient>
+  </defs>
+</svg>
+<h1>アクセサリー5案</h1>
+<p class="lede">どれも中身は同じ：手ごとに「真ん中のメダル＋まわりに技3つ」、それとチャーム1つ。載せる物だけ変えた見比べ。</p>
+<div class="grid">
+  <div class="p"><h2><span>1</span>クロノグラフの腕時計</h2><svg id="p1" viewBox="0 0 720 400" width="720" height="400"></svg>
+    <p><b>◎</b>小さな文字盤3つ＝手。本物の時計にある形で、いちばん大人っぽい。</p><p><i>△</i>小さいので、着けた絵では細かいところが見えない。</p></div>
+  <div class="p"><h2><span>2</span>指輪を3つ</h2><svg id="p2" viewBox="0 0 720 400" width="720" height="400"></svg>
+    <p><b>◎</b>手で戦う競技にいちばん合う。チョキを出すと指輪が光る、などの決めの絵が作れる。</p><p><i>△</i>ゴツくすると怖い人っぽい。チャームは小指の指輪に。</p></div>
+  <div class="p"><h2><span>3</span>チェーン＋プレート3枚</h2><svg id="p3" viewBox="0 0 720 400" width="720" height="400"></svg>
+    <p><b>◎</b>すっきりしていて、街で着けている人がいる見た目。チャームをぶら下げても自然。</p><p><i>△</i>丸いまとまりを、四角いプレートに並べ直す必要がある。</p></div>
+  <div class="p"><h2><span>4</span>ミサンガ</h2><svg id="p4" viewBox="0 0 720 400" width="720" height="400"></svg>
+    <p><b>◎</b>「願いがかなうと切れる」を話に使える。チャーム＝ヒロインが編んだ水色の紐。</p><p><i>△</i>飾りを丸い玉にすると数珠になる。平たい板にする。真ん中のメダルは置き場がない。</p></div>
+  <div class="p"><h2><span>5</span>スマホのアプリ</h2><svg id="p5" viewBox="0 0 720 400" width="720" height="400"></svg>
+    <p><b>◎</b>今どき自然。LIME と画面の雰囲気がそろう。宇宙人の電波の話につなげやすい。</p><p><i>△</i>手で持つ物がないので、集める手ざわりが弱い。チャームはスマホのストラップ。</p></div>
+  <div class="p now"><h2><span>今</span>リストバンド（今の案）</h2><svg id="p6" viewBox="0 0 1500 400" width="720" height="192"></svg>
+    <p><b>◎</b>腕に巻くので絵に出しやすい。仕組みもそのまま。</p><p><i>△</i>まとまり3つがやや大きく、ゴツく見えやすい。</p></div>
+</div>
+
+<script>
+const INK = "#1B1B1F";
+const MEDALS = [
+  ["wp_gu_jab", "gu", "bronze", "ジャブ"], ["wp_gu_straight", "gu", "silver", "ストレート"], ["wp_gu_knuckle", "gu", "gold", "鉄拳制裁"],
+  ["wp_choki_cut", "choki", "bronze", "カット"], ["wp_choki_bind", "choki", "silver", "しばり縫い"], ["wp_choki_scissors", "choki", "gold", "大裁断"],
+  ["wp_pa_push", "pa", "bronze", "てつっぱり"], ["wp_pa_harite", "pa", "silver", "はりて"], ["wp_pa_yorikiri", "pa", "gold", "寄り切り"],
+];
+const byId = Object.fromEntries(MEDALS.map(m => [m[0], m]));
+
+// 白い絵に黒い縁取りを付ける：同じ形を「黒の太線」→「白」の順に重ねる
+const outl = (shape, w = 10) => `<g fill="${INK}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${shape}</g><g fill="url(#skin)" stroke="none">${shape}</g>`;
+const line = (d, w = 6) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hand = (h, t) => `<g transform="${t}"><use href="#h-${h}" fill="${INK}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><use href="#h-${h}" fill="url(#skin)"/><use href="#h-${h}-d"/></g>`;
+const scissors = (t) => `<g transform="${t}">
+  ${outl(`<path d="M-3 8 L13 -58 L21 -54 L7 10 Z"/><path d="M3 8 L-13 -58 L-21 -54 L-7 10 Z"/>`, 9)}
+  ${line("M-4 8 L-16 26", 7)}${line("M4 8 L16 26", 7)}
+  <circle cx="-18" cy="36" r="12" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="-18" cy="36" r="12" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cx="18" cy="36" r="12" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="18" cy="36" r="12" fill="none" stroke="#fff" stroke-width="6"/>
+  <circle cy="4" r="4.5" fill="${INK}"/></g>`;
+
+// 技ごとの絵（中心 0,0・色面の半径 62 に収める）
+const MOTIF = {
+  wp_gu_jab: () => line("M-56 -16 h20 M-60 2 h24 M-54 20 h18", 5) + hand("gu", "translate(12 0) scale(0.74)"),
+  wp_gu_straight: () => `<path d="M-62 -22 L-4 -12 L-4 -4 Z M-66 0 L-4 -2 L-4 6 Z M-60 22 L-4 8 L-4 14 Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` + hand("gu", "translate(20 0) scale(0.7)"),
+  wp_gu_knuckle: () => `<polygon points="${Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, r = i % 2 ? 34 : 60; return (Math.cos(a) * r).toFixed(1) + "," + (Math.sin(a) * r).toFixed(1); }).join(" ")}" fill="#FFE27A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` + hand("gu", "scale(0.72)"),
+  wp_choki_cut: () => scissors("translate(0 6) rotate(-12) scale(0.9)"),
+  wp_choki_bind: () => `<path d="M-50 30 q12 -14 24 0 q12 14 24 0 q12 -14 24 0 q12 14 24 0" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-50 30 q12 -14 24 0 q12 14 24 0 q12 -14 24 0 q12 14 24 0" fill="none" stroke="#FFE27A" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>`
+    + line("M-38 46 L40 -44", 7) + `<ellipse cx="34" cy="-37" rx="2.5" ry="6" transform="rotate(41 34 -37)" fill="${INK}"/>`
+    + `<path d="M36 -40 C62 -20 40 6 22 -2" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M36 -40 C62 -20 40 6 22 -2" fill="none" stroke="#FFE27A" stroke-width="3" stroke-linecap="round"/>`,
+  wp_choki_scissors: () => `<path d="M-60 34 L54 -40 L60 -30 L-52 42 Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round" opacity="0.95"/>` + scissors("translate(-2 4) rotate(28) scale(1.02)"),
+  wp_pa_push: () => line("M-58 -18 h16 M-62 0 h20 M-58 18 h16", 5) + hand("pa", "translate(10 0) scale(0.74)"),
+  wp_pa_harite: () => hand("pa", "translate(-8 2) rotate(-24) scale(0.74)") + line("M36 -34 q14 34 0 68", 5) + line("M50 -22 q8 22 0 44", 4),
+  wp_pa_yorikiri: () => `<circle r="54" fill="none" stroke="${INK}" stroke-width="14"/><circle r="54" fill="none" stroke="#E9DFC4" stroke-width="8" stroke-dasharray="20 6"/>` + hand("pa", "translate(4 2) scale(0.66)") + line("M-48 52 l10 -8 M-36 56 l10 -8", 3),
+};
+
+function medal(id) {
+  const [, h, rank] = byId[id];
+  const n = { bronze: 1, silver: 2, gold: 3 }[rank];
+  let s = `<circle r="92" fill="url(#r-${rank})" stroke="${INK}" stroke-width="5"/>`;
+  s += `<circle r="92" fill="url(#hairline)"/>`;
+  s += `<circle r="80" fill="url(#m-${rank})" stroke="${INK}" stroke-width="2.5"/>`;
+  s += `<circle r="80" fill="url(#hairline)"/>`;
+  if (rank === "gold") s += Array.from({ length: 24 }, (_, i) => `<rect x="-1.4" y="-91" width="2.8" height="9" fill="${INK}" opacity="0.35" transform="rotate(${i * 15})"/>`).join("");
+  for (let k = 0; k < n; k++) { const a = Math.PI / 2 + (k - (n - 1) / 2) * 0.2; s += `<circle cx="${(Math.cos(a) * 86).toFixed(1)}" cy="${(Math.sin(a) * 86).toFixed(1)}" r="3.6" fill="${INK}" opacity="0.7"/>`; }
+  s += `<circle r="66" fill="${INK}"/><circle r="62" fill="url(#e-${h})"/>`;
+  s += `<circle r="55" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2"/>`;
+  s += `<g clip-path="url(#field)">${MOTIF[id]()}</g>`;
+  s += `<path d="M-58 -22 A 62 62 0 0 1 22 -58 A 70 70 0 0 0 -58 -22 Z" fill="#fff" opacity="0.28"/>`;
+  return s;
+}
+const medalSvg = (id, cls = "") => `<svg viewBox="-100 -100 200 200" class="${cls}">${medal(id)}</svg>`;
+
+// チャーム（りぼん）
+const charm = `<g fill="${INK}" stroke="${INK}" stroke-width="30" stroke-linejoin="round"><path d="M0 0 C-30 -44 -76 -34 -68 0 C-76 34 -30 44 0 0 Z M0 0 C30 -44 76 -34 68 0 C76 34 30 44 0 0 Z M-7 6 L-30 62 L-12 55 L-4 70 Z M7 6 L30 62 L12 55 L4 70 Z"/><circle cy="-62" r="10"/></g>
+  <g fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"><path d="M0 0 C-30 -44 -76 -34 -68 0 C-76 34 -30 44 0 0 Z M0 0 C30 -44 76 -34 68 0 C76 34 30 44 0 0 Z M-7 6 L-30 62 L-12 55 L-4 70 Z M7 6 L30 62 L12 55 L4 70 Z"/><circle cy="-62" r="6"/></g>
+  <circle cy="-66" r="4.5" fill="#2A2E38"/>
+  <path d="M0 0 C-30 -44 -76 -34 -68 0 C-76 34 -30 44 0 0 Z M0 0 C30 -44 76 -34 68 0 C76 34 30 44 0 0 Z" fill="#25C6D8" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-7 6 L-30 62 L-12 55 L-4 70 Z M7 6 L30 62 L12 55 L4 70 Z" fill="#159CAD" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+  <circle r="14" fill="#3ED6E6" stroke="${INK}" stroke-width="5"/>
+  <path d="M-56 -14 C-52 -26 -40 -30 -30 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`;
+
+
+// 技のチップ（六角形・中心 0,0・半径 30）
+function hex(r) { return Array.from({ length: 6 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return (Math.cos(a) * r).toFixed(1) + "," + (Math.sin(a) * r).toFixed(1); }).join(" "); }
+function chip(id) {
+  const [, h, rank] = byId[id];
+  return `<polygon points="${hex(30)}" fill="url(#r-${rank})" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="${hex(30)}" fill="url(#hairline)"/>
+    <polygon points="${hex(23)}" fill="url(#e-${h})" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+    <g transform="scale(0.38)" clip-path="url(#chipfield)">${MOTIF[id]()}</g>
+    <path d="M-17 -10 L0 -20 L10 -14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>`;
+}
+// 真ん中のメダル（手の印だけ）
+function core(h, rank) {
+  return `<circle r="92" fill="url(#r-${rank})" stroke="${INK}" stroke-width="5"/><circle r="92" fill="url(#hairline)"/>
+    <circle r="80" fill="url(#m-${rank})" stroke="${INK}" stroke-width="2.5"/>
+    ${rank === "gold" ? Array.from({ length: 24 }, (_, i) => `<rect x="-1.4" y="-91" width="2.8" height="9" fill="${INK}" opacity="0.35" transform="rotate(${i * 15})"/>`).join("") : ""}
+    <circle r="66" fill="${INK}"/><circle r="62" fill="url(#e-${h})"/>
+    <circle r="55" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2"/>
+    ${hand(h, "scale(0.9)")}
+    <path d="M-58 -22 A 62 62 0 0 1 22 -58 A 70 70 0 0 0 -58 -22 Z" fill="#fff" opacity="0.28"/>`;
+}
+// まとまり1つ：台座＋真ん中のメダル＋まわりの3枠（上＝スペシャル、左下＝メイン、右下＝サブ）
+const POS = { special: -90, main: 150, sub: 30 };
+function cluster(h, rank, chips, selSlot) {
+  let s = `<circle r="100" fill="url(#steelV)" stroke="${INK}" stroke-width="5"/><circle r="100" fill="url(#hairline)"/>
+    <circle r="91" fill="#14161C" stroke="${INK}" stroke-width="3"/>`;
+  Object.entries(POS).forEach(([slot, deg]) => {
+    const a = deg * Math.PI / 180, x = Math.cos(a) * 66, y = Math.sin(a) * 66, id = chips[slot];
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(0.82)">`;
+    s += `<polygon points="${hex(33)}" fill="#07080B" stroke="#4A505C" stroke-width="3" ${id ? "" : `stroke-dasharray="5 5"`} stroke-linejoin="round"/>`;
+    if (id) s += chip(id);
+    if (slot === selSlot) s += `<polygon points="${hex(40)}" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linejoin="round"/>`;
+    s += `</g>`;
+  });
+  s += `<g transform="scale(0.43)">${core(h, rank)}</g>`;
+  return s;
+}
+const SET = {
+  gu: { main: "wp_gu_jab", sub: "wp_gu_straight", special: "wp_gu_knuckle" },
+  choki: { main: "wp_choki_cut", sub: "wp_choki_bind", special: "wp_choki_scissors" },
+  pa: { main: "wp_pa_push", sub: null, special: "wp_pa_yorikiri" },
+};
+
+
+const P = (id) => (x) => document.getElementById(id).insertAdjacentHTML("beforeend", x);
+const ring = (cx, cy, r, w = 6) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="${w + 5}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#steelV)" stroke-width="${w}"/>`;
+const charmAt = (x, y, s, rot = -8) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})">${charm}</g>`;
+const RANK = { gu: "gold", choki: "silver", pa: "bronze" };
+
+// 1. クロノグラフ
+{ const a = P("p1");
+  a(`<rect x="290" y="-10" width="140" height="70" fill="url(#weave)" stroke="${INK}" stroke-width="5"/><rect x="290" y="340" width="140" height="70" fill="url(#weave)" stroke="${INK}" stroke-width="5"/>`);
+  a(`<rect x="532" y="186" width="26" height="28" rx="5" fill="url(#steel)" stroke="${INK}" stroke-width="4"/>`);
+  a(`<circle cx="360" cy="200" r="172" fill="url(#steelV)" stroke="${INK}" stroke-width="6"/><circle cx="360" cy="200" r="172" fill="url(#hairline)"/>`);
+  a(`<circle cx="360" cy="200" r="152" fill="#0E1014" stroke="${INK}" stroke-width="4"/>`);
+  for (let i = 0; i < 60; i++) { const big = i % 5 === 0; a(`<rect x="358.5" y="${big ? 52 : 52}" width="${big ? 4 : 1.6}" height="${big ? 14 : 7}" fill="#fff" opacity="${big ? 0.85 : 0.4}" transform="rotate(${i * 6} 360 200)"/>`); }
+  [["choki", -90], ["gu", 150], ["pa", 30]].forEach(([h, deg]) => {
+    const r = deg * Math.PI / 180, x = 360 + Math.cos(r) * 70, y = 200 + Math.sin(r) * 70;
+    a(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(0.47)">${cluster(h, RANK[h], SET[h])}</g>`);
+  });
+  a(`<path d="M360 200 L318 150" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M360 200 L318 150" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
+  a(`<path d="M360 200 L452 140" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M360 200 L452 140" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`);
+  a(`<path d="M360 200 L360 330" stroke="#E8424A" stroke-width="2"/><circle cx="360" cy="200" r="7" fill="url(#steelV)" stroke="${INK}" stroke-width="2.5"/>`);
+  a(ring(470, 368, 9, 4) + charmAt(505, 352, 0.32));
+}
+
+// 2. 指輪3つ
+{ const a = P("p2");
+  [["gu", 140, "人差し指"], ["choki", 360, "中指"], ["pa", 580, "薬指"]].forEach(([h, cx, f]) => {
+    a(`<ellipse cx="${cx}" cy="250" rx="74" ry="88" fill="none" stroke="${INK}" stroke-width="30"/><ellipse cx="${cx}" cy="250" rx="74" ry="88" fill="none" stroke="url(#steelV)" stroke-width="20"/><ellipse cx="${cx}" cy="250" rx="74" ry="88" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="40 300"/>`);
+    a(`<g transform="translate(${cx} 150) scale(0.66)">${cluster(h, RANK[h], SET[h])}</g>`);
+    a(`<text x="${cx}" y="378" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="900" font-size="17" fill="#A9ADB8">${f}</text>`);
+  });
+}
+
+// 3. チェーン＋プレート3枚
+{ const a = P("p3");
+  for (let x = 4; x < 716; x += 24) { const v = Math.round(x / 24) % 2; a(`<ellipse cx="${x}" cy="200" rx="15" ry="${v ? 4 : 9}" fill="none" stroke="${INK}" stroke-width="8"/><ellipse cx="${x}" cy="200" rx="15" ry="${v ? 4 : 9}" fill="none" stroke="url(#steelV)" stroke-width="4"/>`); }
+  [["gu", 125], ["choki", 360], ["pa", 595]].forEach(([h, px]) => {
+    a(`<rect x="${px - 110}" y="146" width="220" height="108" rx="18" fill="url(#steelV)" stroke="${INK}" stroke-width="5"/><rect x="${px - 110}" y="146" width="220" height="108" rx="18" fill="url(#hairline)"/>`);
+    a(`<rect x="${px - 100}" y="156" width="200" height="88" rx="12" fill="#12141A" stroke="${INK}" stroke-width="2"/>`);
+    a(`<g transform="translate(${px - 58} 200) scale(0.38)">${core(h, RANK[h])}</g>`);
+    ["main", "sub", "special"].forEach((s, i) => {
+      const id = SET[h][s], x = px + 4 + i * 40;
+      a(`<g transform="translate(${x} 200) scale(0.56)"><polygon points="${hex(33)}" fill="#07080B" stroke="#4A505C" stroke-width="3" stroke-linejoin="round" ${id ? "" : `stroke-dasharray="5 5"`}/>${id ? chip(id) : ""}</g>`);
+    });
+  });
+  a(ring(477, 218, 8, 4) + charmAt(477, 300, 0.36, 0));
+}
+
+// 4. ミサンガ
+{ const a = P("p4");
+  const cords = [["#A8303A", 0, 16], ["#C98A12", 2.09, 16], ["#2F6BAA", 4.19, 16], ["#25C6D8", 1.0, 9]];
+  const pts = (ph, amp) => Array.from({ length: 59 }, (_, i) => { const x = 70 + i * 10; return `${x},${(200 + amp * Math.sin(x / 20 + ph)).toFixed(1)}`; }).join(" ");
+  cords.forEach(([c, ph, amp]) => a(`<polyline points="${pts(ph, amp)}" fill="none" stroke="${INK}" stroke-width="${amp > 10 ? 15 : 10}" stroke-linecap="round" stroke-linejoin="round"/>`));
+  cords.forEach(([c, ph, amp]) => a(`<polyline points="${pts(ph, amp)}" fill="none" stroke="${c}" stroke-width="${amp > 10 ? 9 : 5}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts(ph, amp)}" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="3 5"/>`));
+  [[56, -1], [664, 1]].forEach(([x, d]) => {
+    a(`<circle cx="${x}" cy="200" r="18" fill="#3A2A22" stroke="${INK}" stroke-width="4"/><path d="M${x - 10} 192 q10 8 20 0 M${x - 10} 206 q10 -8 20 0" stroke="#7A5A48" stroke-width="3" fill="none"/>`);
+    [-26, -12, 0, 12, 26].forEach((dy, i) => a(`<path d="M${x + d * 14} 200 Q${x + d * 34} ${200 + dy} ${x + d * 52} ${200 + dy * 1.6}" fill="none" stroke="${["#A8303A", "#C98A12", "#2F6BAA", "#25C6D8", "#A8303A"][i]}" stroke-width="4" stroke-linecap="round"/>`));
+  });
+  [["gu", 160], ["choki", 360], ["pa", 560]].forEach(([h, gx]) => ["main", "sub", "special"].forEach((s, i) => {
+    const id = SET[h][s], x = gx + (i - 1) * 50;
+    a(`<g transform="translate(${x} 200) scale(0.62)"><polygon points="${hex(33)}" fill="#07080B" stroke="#4A505C" stroke-width="3" stroke-linejoin="round" ${id ? "" : `stroke-dasharray="5 5"`}/>${id ? chip(id) : ""}</g>`);
+  }));
+  a(`<text x="360" y="300" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="900" font-size="17" fill="#3ED6E6">水色の細い紐 ＝ ヒロインが編んでくれたチャーム</text>`);
+}
+
+// 5. スマホのアプリ
+{ const a = P("p5");
+  a(`<rect x="240" y="8" width="230" height="384" rx="34" fill="#15171C" stroke="${INK}" stroke-width="6"/><rect x="240" y="8" width="230" height="384" rx="34" fill="none" stroke="#5A6070" stroke-width="2"/>`);
+  a(`<rect x="254" y="36" width="202" height="330" rx="16" fill="#FFF7E6"/>`);
+  a(`<rect x="254" y="36" width="202" height="44" rx="16" fill="#FFD23F"/><rect x="254" y="60" width="202" height="20" fill="#FFD23F"/><text x="355" y="66" text-anchor="middle" font-family="Dela Gothic One" font-size="20" fill="${INK}">ジャンブレ</text>`);
+  a(`<rect x="330" y="18" width="50" height="10" rx="5" fill="#0A0B0E"/>`);
+  [["gu", 128, "グー"], ["choki", 208, "チョキ"], ["pa", 288, "パー"]].forEach(([h, y, n]) => {
+    a(`<rect x="264" y="${y - 34}" width="182" height="68" rx="12" fill="#FFFDF7" stroke="${INK}" stroke-width="3"/>`);
+    a(`<g transform="translate(300 ${y}) scale(0.29)">${cluster(h, RANK[h], SET[h])}</g>`);
+    a(`<text x="342" y="${y - 6}" font-family="Dela Gothic One" font-size="17" fill="${INK}">${n}</text><rect x="342" y="${y + 4}" width="90" height="8" rx="4" fill="#E9E1CF"/><rect x="342" y="${y + 4}" width="${{ gu: 80, choki: 60, pa: 40 }[h]}" height="8" rx="4" fill="#F08A1C"/>`);
+  });
+  a(`<circle cx="355" cy="350" r="5" fill="#C9C2B2"/><circle cx="335" cy="350" r="5" fill="#C9C2B2"/><circle cx="375" cy="350" r="5" fill="#F08A1C"/>`);
+  a(`<path d="M470 330 C495 330 500 312 520 312" fill="none" stroke="#25C6D8" stroke-width="4"/>` + charmAt(540, 340, 0.34, -12));
+  a(`<g transform="translate(520 70)"><rect x="0" y="0" width="190" height="96" rx="14" fill="#FFFDF7" stroke="${INK}" stroke-width="4"/><path d="M22 96 L10 118 L42 96 Z" fill="#FFFDF7" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="92" width="26" height="8" fill="#FFFDF7"/>
+    <text x="16" y="30" font-family="Dela Gothic One" font-size="15" fill="#E8424A">お知らせ</text>
+    <text x="16" y="56" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="${INK}">新しい電波に</text>
+    <text x="16" y="78" font-family="M PLUS Rounded 1c" font-weight="900" font-size="15" fill="${INK}">対応しました……？</text></g>`);
+}
+
+// 今のリストバンド
+{
+// ---- バンド ----
+const band = document.getElementById("p6");
+const add = (x) => band.insertAdjacentHTML("beforeend", x);
+const BY = 100, BH = 130, CY = BY + BH / 2;
+add(`<rect x="70" y="${BY}" width="1340" height="${BH}" rx="14" fill="url(#weave)" stroke="${INK}" stroke-width="5"/>`);
+add(`<rect x="70" y="${BY}" width="1340" height="${BH}" rx="14" fill="url(#nylonShade)"/>`);
+add(`<path d="M82 ${BY + 9} H1398 M82 ${BY + BH - 9} H1398" stroke="${INK}" stroke-width="9"/><path d="M82 ${BY + 9} H1398 M82 ${BY + BH - 9} H1398" stroke="url(#steelV)" stroke-width="5"/>`);
+add(`<path d="M90 ${BY + 22} H1390 M90 ${BY + BH - 22} H1390" stroke="#4A4F59" stroke-width="2" stroke-dasharray="6 5"/>`);
+add(`<rect x="22" y="${BY - 14}" width="60" height="${BH + 28}" rx="18" fill="none" stroke="${INK}" stroke-width="18"/><rect x="22" y="${BY - 14}" width="60" height="${BH + 28}" rx="18" fill="none" stroke="url(#steel)" stroke-width="10"/>`);
+add(`<rect x="1398" y="${BY - 4}" width="44" height="${BH + 8}" rx="9" fill="url(#steel)" stroke="${INK}" stroke-width="5"/>`);
+[555, 945].forEach(x => add(`<rect x="${x - 18}" y="${BY - 10}" width="36" height="${BH + 20}" rx="8" fill="url(#steel)" stroke="${INK}" stroke-width="5"/>`));
+const HAND = { gu: ["グー", "#E8424A"], choki: ["チョキ", "#FFC21A"], pa: ["パー", "#3FA7F5"] };
+[["gu", 330, "gold"], ["choki", 750, "silver"], ["pa", 1170, "bronze"]].forEach(([h, x, rank]) => {
+  add(`<g transform="translate(${x} ${CY})">${cluster(h, rank, SET[h], h === "choki" ? "sub" : null)}</g>`);
+  add(`<g transform="translate(${x} 30)"><rect x="-58" y="-18" width="116" height="36" rx="18" fill="${HAND[h][1]}" stroke="${INK}" stroke-width="4"/><text y="8" text-anchor="middle" font-family="Dela Gothic One" font-size="20" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${HAND[h][0]}</text></g>`);
+});
+add(`<path d="M1420 ${BY + BH + 4} V${BY + BH + 22}" stroke="url(#steelV)" stroke-width="6"/><circle cx="1420" cy="${BY + BH + 28}" r="8" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="1420" cy="${BY + BH + 28}" r="8" fill="none" stroke="url(#steelV)" stroke-width="4"/>`);
+add(`<g transform="translate(1432 ${BY + BH + 72}) scale(0.4) rotate(-8)">${charm}</g>`);
+
+
+}
+</script>
+</body>
+</html>

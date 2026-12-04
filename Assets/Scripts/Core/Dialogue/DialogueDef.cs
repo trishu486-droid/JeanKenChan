@@ -29,6 +29,12 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>立ち絵の表情差分ID。</summary>
         public string Expression { get; set; }
 
+        /// <summary>
+        /// このノードから背景を切り替える（背景のID）。null なら直前の背景のまま。
+        /// プロローグのように、1本の会話の途中で場面が変わるときに使う。
+        /// </summary>
+        public string Background { get; set; }
+
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 

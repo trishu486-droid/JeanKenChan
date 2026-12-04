@@ -2,6 +2,7 @@ using System.IO;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Progress;
 using NUnit.Framework;
@@ -98,10 +99,9 @@ namespace JeanKenChan.Tests
             Assert.That(prologue.Id, Is.EqualTo("ev_prologue"));
             EventRunner.Apply(prologue, progress);
 
-            var tutorial = selector.Select(null, progress);
-            Assert.That(tutorial, Is.Not.Null, "プロローグのあとに続くイベントが無い");
-            Assert.That(tutorial.Id, Is.EqualTo("ev_tutorial_yankee"));
-            EventRunner.Apply(tutorial, progress);
+            // プロローグの最後にヤンキーに絡まれて、そのままチュートリアルのバトルになる
+            Assert.That(prologue.BattleEnemyId, Is.EqualTo("en_yankee"));
+            Assert.That(progress.Flags, Does.Contain("tutorial_done"));
 
             // 5日目、デンキ街を選んだ時点でりぼんと出会える（井上とはもう会っている）
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
@@ -120,7 +120,7 @@ namespace JeanKenChan.Tests
         {
             var database = Load();
 
-            Assert.That(database.Events["ev_tutorial_yankee"].BattleEnemyId, Is.EqualTo("en_yankee"));
+            Assert.That(database.Events["ev_prologue"].BattleEnemyId, Is.EqualTo("en_yankee"));
             Assert.That(database.Events["ev_alien_invasion"].BattleEnemyId, Is.EqualTo("en_alien"));
         }
 
@@ -882,6 +882,16 @@ namespace JeanKenChan.Tests
             Assert.That(done.Contains("alien_trace"), Is.True, "峠で手がかりを見つけていない");
             Assert.That(done.Contains("alien_done"), Is.True, "宇宙人と戦っていない");
             Assert.That(done.Contains("wafu_released"), Is.True, "後日談が起きていない");
+        }
+
+        [Test]
+        public void プロローグは雨の場面からデンキ街に背景が切り替わる()
+        {
+            var database = Load();
+            var prologue = database.Dialogues["dlg_prologue"];
+
+            Assert.That(prologue.Nodes[0].Background, Is.EqualTo("prologue_rain"));
+            Assert.That(prologue.Nodes, Has.Some.Matches<DialogueNode>(node => node.Background == "denkigai"));
         }
     }
 }

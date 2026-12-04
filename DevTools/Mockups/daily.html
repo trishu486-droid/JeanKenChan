@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>日常のコマンド選択（サンプル）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap">
+<style>
+/* 1920x1080 固定の画面サンプル。バトル画面のサンプル（マンガ・ステッカー風、Dela Gothic One + M PLUS Rounded）に揃える。
+   コマンドは左から「やること → エリア → 行き先 → 説明」と、選ぶと右に次の札が開く */
+:root {
+  --ink: #1B1B1F; --cream: #FFF7E6; --paper: #FFFDF7; --yellow: #FFD23F; --red: #E8424A; --blue: #3FA7F5;
+  --green: #2FA65A; --muted: #7A746A;
+  --head: "Dela Gothic One", "M PLUS Rounded 1c", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; font-family: "M PLUS Rounded 1c", sans-serif; color: var(--ink); background: #222; }
+.screen { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.bg { position: absolute; inset: -12px; background: url("../../Assets/Art/Backgrounds/room.png") center / cover; filter: blur(1.5px); }
+
+.card { background: var(--cream); border: 5px solid var(--ink); border-radius: 10px; box-shadow: 7px 7px 0 var(--ink); }
+.label { font-family: var(--head); font-size: 20px; letter-spacing: 0.02em; }
+
+/* 上：日付と残り日数（バトルのHPの札と同じ形） */
+.hud { position: absolute; left: 40px; top: 32px; width: 560px; padding: 16px 24px 18px; border-top: 12px solid var(--blue); }
+.hud-top { display: flex; align-items: baseline; gap: 18px; }
+.hud-date { font-family: var(--head); font-size: 46px; line-height: 1; }
+.hud-date small { font-size: 26px; color: var(--red); margin-left: 4px; }
+.hud-left { margin-left: auto; font-family: var(--head); font-size: 24px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 999px; padding: 2px 16px; }
+.st { margin-top: 14px; }
+.st-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; color: var(--muted); }
+.st-bar { position: relative; height: 30px; margin-top: 4px; border: 4px solid var(--ink); border-radius: 6px; background: #E9E1CF; overflow: hidden; }
+.st-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); }
+.st-bar u { position: absolute; top: 0; bottom: 0; background: #7DDB9C; }
+.st-bar b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--head); font-size: 18px; color: #fff; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+
+/* 右上：ショートカット */
+.top-right { position: absolute; right: 40px; top: 32px; display: flex; gap: 14px; }
+.chip { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--paper); border: 4px solid var(--ink); border-radius: 10px; box-shadow: 5px 5px 0 var(--ink); font-family: var(--head); font-size: 22px; }
+.chip.lime { background: #3BC46B; color: #fff; }
+.chip em { position: absolute; right: -12px; top: -12px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); border: 3px solid var(--ink); color: #fff; font-style: normal; font-size: 16px; display: grid; place-items: center; }
+
+/* 下：札が左から開いていく */
+.row { position: absolute; left: 40px; bottom: 40px; display: flex; align-items: flex-end; gap: 18px; }
+.col { padding: 14px 14px 16px; display: grid; gap: 10px; align-content: start; }
+.col > .label { padding: 0 4px 2px; display: flex; align-items: center; gap: 8px; }
+.col > .label i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+.item { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--paper); border: 4px solid var(--ink); border-radius: 8px; font-family: var(--head); font-size: 24px; line-height: 1.1; }
+.item.sel { background: var(--yellow); }
+.item.sel::before { content: "▶"; font-size: 16px; margin-right: -4px; }
+.item.open { background: #FFE88A; }
+.item small { display: block; font-family: "M PLUS Rounded 1c"; font-weight: 800; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.item.dim { opacity: 0.45; }
+.item .delta { margin-left: auto; font-family: "M PLUS Rounded 1c"; font-weight: 900; font-size: 18px; padding: 1px 8px; border: 3px solid var(--ink); border-radius: 6px; background: var(--paper); }
+.minus { color: #D93A41; }
+.plus { color: #1F8F4A; }
+.tag { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-size: 15px; color: #fff; background: var(--red); border: 3px solid var(--ink); border-radius: 6px; padding: 0 6px; transform: rotate(4deg); }
+
+.c1 { width: 250px; }
+.c2 { width: 360px; }
+.c3 { width: 430px; }
+.face { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--ink); background-repeat: no-repeat; background-size: 273px auto; background-position: -112px -33px; }
+.who { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.heart { font-family: "M PLUS Rounded 1c"; font-weight: 900; font-size: 16px; color: #E0457B; }
+
+/* 説明の札 */
+.info { width: 470px; padding: 18px 22px 20px; display: grid; gap: 12px; }
+.info h3 { font-family: var(--head); font-size: 34px; font-weight: 400; }
+.info .line { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
+.info .line b { flex: none; width: 92px; font-family: var(--head); font-weight: 400; font-size: 17px; color: var(--muted); }
+.info .face { width: 64px; height: 64px; background-size: 336px auto; background-position: -138px -40px; }
+.gain { display: flex; gap: 8px; flex-wrap: wrap; }
+.gain span { font-weight: 900; font-size: 18px; border: 3px solid var(--ink); border-radius: 999px; padding: 1px 12px; background: var(--paper); }
+.gain .pa { background: var(--blue); color: #fff; }
+.go { margin-top: 4px; text-align: center; font-family: var(--head); font-size: 28px; background: var(--red); color: #fff; border: 4px solid var(--ink); border-radius: 10px; padding: 10px; box-shadow: 5px 5px 0 var(--ink); }
+
+.hint { position: absolute; right: 44px; top: 118px; font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.7); display: flex; gap: 8px; align-items: center; }
+.hint kbd { font-family: inherit; background: #fff; color: var(--ink); border-radius: 6px; padding: 0 8px; text-shadow: none; }
+
+.badge-n { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--red); border: 3px solid var(--ink); color: #fff; font-family: "M PLUS Rounded 1c"; font-weight: 900; font-size: 15px; display: grid; place-items: center; }
+.desc { font-weight: 700; font-size: 20px; line-height: 1.6; color: #3A3630; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg"></div>
+
+  <div class="card hud">
+    <div class="hud-top">
+      <div class="hud-date">8/14<small>日</small></div>
+      <div class="hud-left">決勝まで あと46日</div>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <div class="chip">好感度</div>
+    <div class="chip">メニュー</div>
+  </div>
+
+  <div class="row">
+    <!-- 1列目：今日やること -->
+    <div class="card col c1">
+      <div class="label"><i></i>今日は？</div>
+      <div class="item open">出かける</div>
+      <div class="item">LIME<span class="badge-n">1</span></div>
+      <div class="item">ステータス</div>
+      <div class="item">デッキ</div>
+      <div class="item">セーブ</div>
+    </div>
+
+    <!-- 2列目：エリア -->
+    <div class="card col c2">
+      <div class="label"><i></i>どこへ？</div>
+      <div class="item">トレーニング</div>
+      <div class="item">駅前広場 <span class="tag">大会</span></div>
+      <div class="item open">デンキ街</div>
+      <div class="item">郊外</div>
+      <div class="item">電話をかける</div>
+    </div>
+
+    <!-- 3列目：デンキ街の中の行き先 -->
+    <div class="card col c3">
+      <div class="label"><i></i>デンキ街の</div>
+      <div class="item sel">ゲーセン</div>
+      <div class="item">ファミレス</div>
+      <div class="item">ライブハウス</div>
+      <div class="item">公園</div>
+      <div class="item dim">？？？<small>まだ知らない場所</small></div>
+    </div>
+
+    <!-- 4列目：説明 -->
+    <div class="card info">
+      <h3>ゲーセン</h3>
+      <p class="desc">音ゲーとクレーンゲームの並ぶ、デンキ街のゲーセン。夜になると、筐体の前に人だかりができる。</p>
+      <div class="line"><b>伸びる</b><div class="gain"><span class="pa">パー</span><span>速さ</span></div></div>
+      <div class="go">ここに行く</div>
+    </div>
+  </div>
+
+  <div class="hint"><kbd>↑</kbd><kbd>↓</kbd>で選ぶ <kbd>→</kbd><kbd>Enter</kbd>で開く <kbd>←</kbd>で戻る</div>
+</div>
+</body>
+</html>
