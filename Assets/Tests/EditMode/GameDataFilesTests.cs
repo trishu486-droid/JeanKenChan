@@ -856,7 +856,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void メイド喫茶で張り込んでたぬきに勝つと次の日に面会する()
         {
-            var session = SessionWith(26, "met_wafu", "wafu_second", "knows_wafu_cafe", "knows_maid_cafe",
+            var session = SessionWith(26, "met_wafu", "wafu_second", "knows_wafu_cafe",
                 "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi");
 
             var girl = session.ReadyToAct().ChooseArea("denkigai");
@@ -864,7 +864,7 @@ namespace JeanKenChan.Tests
 
             var stakeout = session.ReadyToAct().Visit("maid_cafe");
             Assert.That(stakeout.Event.Id, Is.EqualTo("ev_tanuki_stakeout"));
-            Assert.That(stakeout.BattleEnemyId, Is.EqualTo("en_tanuki"));
+            Assert.That(stakeout.BattleEnemyId, Is.EqualTo("en_wafuwafu"));
             Assert.That(session.FinishBattle(stakeout, false).Dialogue.Id, Is.EqualTo("dlg_tanuki_lose"));
 
             var again = session.ReadyToAct().Visit("maid_cafe");

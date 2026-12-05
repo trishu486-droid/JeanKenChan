@@ -590,8 +590,7 @@
     "dialogueId": "dlg_wafu_third",
     "effects": {
       "setFlags": [
-        "knows_wafu_cafe",
-        "knows_maid_cafe"
+        "knows_wafu_cafe"
       ]
     }
   },
@@ -637,7 +636,7 @@
     },
     "priority": 120,
     "dialogueId": "dlg_tanuki_stakeout",
-    "battle": "en_tanuki",
+    "battle": "en_wafuwafu",
     "winDialogueId": "dlg_tanuki_win",
     "loseDialogueId": "dlg_tanuki_lose",
     "onWin": {
@@ -1171,8 +1170,7 @@
     "dialogueId": "dlg_mea_meet",
     "effects": {
       "setFlags": [
-        "met_mea",
-        "knows_maid_cafe"
+        "met_mea"
       ],
       "unlockAffectionMeter": "mea",
       "train": [

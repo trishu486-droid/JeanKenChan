@@ -94,9 +94,6 @@
     "id": "maid_cafe",
     "name": "コンカフェ",
     "parent": "denkigai",
-    "requiredFlags": [
-      "knows_maid_cafe"
-    ],
     "gain": {}
   },
   {
