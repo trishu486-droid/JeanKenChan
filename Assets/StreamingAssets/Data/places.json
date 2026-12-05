@@ -95,7 +95,16 @@
     "name": "コンカフェ",
     "parent": "denkigai",
     "requiredFlags": [
-      "met_mea"
+      "knows_maid_cafe"
+    ],
+    "gain": {}
+  },
+  {
+    "id": "junk_shop",
+    "name": "ジャンク屋",
+    "parent": "denkigai",
+    "requiredFlags": [
+      "aki_check_told"
     ],
     "gain": {}
   },

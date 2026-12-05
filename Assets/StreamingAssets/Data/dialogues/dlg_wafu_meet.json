@@ -3,40 +3,44 @@
   "nodes": [
     {
       "id": "w1",
-      "speaker": null,
-      "text": "真夏のデンキ街。この暑さの中、たぬきのような着ぐるみが、子どもたちに風船を配っている。"
+      "text": "真夏のデンキ街。この暑さの中、たぬきのような着ぐるみが、子どもたちに風船を配っている。",
+      "background": "denkigai"
     },
     {
       "id": "w2",
       "speaker": "wafuwafu",
       "expression": "happy",
-      "text": "ワフワフ〜！ はい、きみにも！ きみにも！ アメもあるよ〜！"
+      "text": "ワフワフ〜！　はい、きみにも！　きみにも！　アメもあるよ〜！"
     },
     {
       "id": "w3",
-      "speaker": null,
-      "text": "子どもたちは大喜びだ。少し古びた毛並みから、汗の匂いがする。"
+      "text": "風船の女の子が、着ぐるみとじゃんけんをして勝った。"
     },
     {
       "id": "w4",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "……また君か。強いな。"
+    },
+    {
+      "id": "w5",
       "speaker": "player",
       "text": "あの、俺にもひとつ……"
     },
     {
-      "id": "w5",
+      "id": "w6",
       "speaker": "wafuwafu",
       "expression": "normal",
       "text": "……。"
     },
     {
-      "id": "w6",
+      "id": "w7",
       "speaker": "wafuwafu",
       "expression": "cold",
       "text": "……大人に配る風船は、ない。"
     },
     {
-      "id": "w7",
-      "speaker": null,
+      "id": "w8",
       "text": "低い声だった。着ぐるみはくるりと背を向けて、また子どもたちに手を振りはじめた。",
       "end": true
     }

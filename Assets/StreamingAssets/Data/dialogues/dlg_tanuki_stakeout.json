@@ -1,0 +1,50 @@
+{
+  "id": "dlg_tanuki_stakeout",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "『コンカフェ ぱすてる』の窓ぎわの席で、オムライスを食べながら張り込んだ。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "s2",
+      "text": "夜。小柄なおじさんがひとりで入ってきて、オムライスを食べて、出ていった。……たぬきの人だ。"
+    },
+    {
+      "id": "s3",
+      "text": "後をつけると、おじさんは路地裏で着ぐるみを着て、電器店の裏口にしゃがみこんだ。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "s4",
+      "text": "着ぐるみの目が、青く光っている。"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "……何してるんですか。"
+    },
+    {
+      "id": "s6",
+      "speaker": "wafuwafu",
+      "expression": "blank",
+      "text": "……ハイ。……ブヒンヲ、アツメル。"
+    },
+    {
+      "id": "s7",
+      "speaker": "player",
+      "text": "やめてください。ワフワフさん！"
+    },
+    {
+      "id": "s8",
+      "text": "着ぐるみがこっちを向いた。腕のジャケッチが、勝手に光り出す。"
+    },
+    {
+      "id": "s9",
+      "speaker": "wafuwafu",
+      "expression": "blank",
+      "text": "……ジャマヲ、スルナ。",
+      "end": true
+    }
+  ]
+}

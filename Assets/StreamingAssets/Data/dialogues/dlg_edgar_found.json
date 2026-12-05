@@ -1,0 +1,91 @@
+{
+  "id": "dlg_edgar_found",
+  "nodes": [
+    {
+      "id": "f1",
+      "text": "エドガーの店。机の上に、ジャケッチの中身が広げてあった。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "f2",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "来たネ。これ、見て。"
+    },
+    {
+      "id": "f3",
+      "text": "基板のすみに、米粒くらいの部品がついている。"
+    },
+    {
+      "id": "f4",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "この部品、ジャケッチの設計図に無いヨ。誰のジャケッチにも入ってる。君のにも。"
+    },
+    {
+      "id": "f5",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "盗まれた部品の一覧と、並べてみたネ。泥棒が作ってたのは、この部品の信号を受ける物。"
+    },
+    {
+      "id": "f6",
+      "speaker": "player",
+      "text": "信号って……何を送ってるんですか。"
+    },
+    {
+      "id": "f7",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "手の動き。グーか、チョキか、パーか。出す前の、筋肉の動きから分かるヨ。"
+    },
+    {
+      "id": "f8",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "……送ってるのは、みんなの時計。"
+    },
+    {
+      "id": "f9",
+      "text": "腕のジャケッチが、急に重く感じた。"
+    },
+    {
+      "id": "f10",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "受ける物は、どこか高い所に組んであるはずネ。電波、高い所が好きだから。"
+    },
+    {
+      "id": "f11",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "それと、これ。"
+    },
+    {
+      "id": "f12",
+      "text": "エドガーが出したのは、ジャケッチにかぶせるカバーだった。……じゃんけんロボの顔の形をしている。"
+    },
+    {
+      "id": "f13",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "信号、これで止まるヨ。あの子の顔、使った。だから効く。"
+    },
+    {
+      "id": "f14",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "f15",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "笑う、ダメ。ちゃんと効くヨ。"
+    },
+    {
+      "id": "f16",
+      "text": "ロボの顔のカバーを手に入れた。",
+      "end": true
+    }
+  ]
+}

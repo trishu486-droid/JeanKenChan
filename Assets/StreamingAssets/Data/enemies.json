@@ -366,5 +366,56 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_tanuki",
+    "name": "たぬきの着ぐるみ",
+    "maxHp": 180,
+    "hands": {
+      "gu": {
+        "level": 5
+      },
+      "choki": {
+        "level": 4
+      },
+      "pa": {
+        "level": 5
+      }
+    },
+    "critical": 10,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_koyama",
+    "name": "小山 昴",
+    "maxHp": 360,
+    "hands": {
+      "gu": {
+        "level": 9
+      },
+      "choki": {
+        "level": 9
+      },
+      "pa": {
+        "level": 9
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]

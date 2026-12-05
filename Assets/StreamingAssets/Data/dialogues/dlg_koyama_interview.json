@@ -1,0 +1,38 @@
+{
+  "id": "dlg_koyama_interview",
+  "nodes": [
+    {
+      "id": "i1",
+      "text": "デンキ街の大きな画面で、決勝の特集が流れていた。",
+      "background": "denkigai"
+    },
+    {
+      "id": "i2",
+      "speaker": "announcer",
+      "text": "『大会の公式ウォッチ、ジャケッチを作る星見電機の、小山 昴社長にお話を伺います』"
+    },
+    {
+      "id": "i3",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "ジャケッチは、皆さんの手をつなぐ時計です。決勝の日には、もっと良くなりますよ。"
+    },
+    {
+      "id": "i4",
+      "speaker": "announcer",
+      "text": "『お休みの日は、何を？』"
+    },
+    {
+      "id": "i5",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "星を見ています。土曜の夜は、今でも峠に。"
+    },
+    {
+      "id": "i6",
+      "speaker": "player",
+      "text": "へえ。社長なのに、地味な趣味だな。",
+      "end": true
+    }
+  ]
+}

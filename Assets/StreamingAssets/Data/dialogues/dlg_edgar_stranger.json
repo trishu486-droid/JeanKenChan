@@ -1,0 +1,15 @@
+{
+  "id": "dlg_edgar_stranger",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "裏通りのジャンク屋は、シャッターが下りていた。『しばらく休業します』の張り紙。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "s2",
+      "text": "ノックしても、誰も出てこなかった。",
+      "end": true
+    }
+  ]
+}

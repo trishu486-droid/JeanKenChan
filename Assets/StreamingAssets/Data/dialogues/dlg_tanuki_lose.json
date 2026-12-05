@@ -1,0 +1,20 @@
+{
+  "id": "dlg_tanuki_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "text": "気づいたときには、着ぐるみは路地の奥へ消えていた。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "l2",
+      "speaker": "player",
+      "text": "……くそ。"
+    },
+    {
+      "id": "l3",
+      "text": "まだ間に合うかもしれない。また『ぱすてる』で張ろう。",
+      "end": true
+    }
+  ]
+}

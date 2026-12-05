@@ -1,0 +1,35 @@
+{
+  "id": "dlg_end_normal",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "夏休みが終わった。",
+      "background": "denkigai"
+    },
+    {
+      "id": "e2",
+      "text": "デンキ街の大きな画面に、新しいチャンピオンが映っている。……俺だ。"
+    },
+    {
+      "id": "e3",
+      "speaker": "player",
+      "expression": "smile",
+      "text": "皆さん、ジャケッチの一斉アップデート、もう済ませましたか？　これで、みんなもっと強くなれますよ。"
+    },
+    {
+      "id": "e4",
+      "text": "画面の中の俺は、とてもいい笑顔だった。"
+    },
+    {
+      "id": "e5",
+      "speaker": "announcer",
+      "text": "『チャンピオン、最後にひとことお願いします』"
+    },
+    {
+      "id": "e6",
+      "speaker": "player",
+      "text": "……ハイ。",
+      "end": true
+    }
+  ]
+}

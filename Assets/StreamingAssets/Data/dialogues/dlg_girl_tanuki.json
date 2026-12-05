@@ -1,0 +1,36 @@
+{
+  "id": "dlg_girl_tanuki",
+  "nodes": [
+    {
+      "id": "g1",
+      "text": "デンキ街。いつもたぬきが立っている場所に、誰もいない。",
+      "background": "denkigai"
+    },
+    {
+      "id": "g2",
+      "text": "風船の女の子が、ひとりで立っていた。"
+    },
+    {
+      "id": "g3",
+      "speaker": "girl",
+      "expression": "sad",
+      "text": "ねえ。最近たぬきさん、いないの。"
+    },
+    {
+      "id": "g4",
+      "speaker": "girl",
+      "expression": "sad",
+      "text": "じゃんけん、したいのに。"
+    },
+    {
+      "id": "g5",
+      "speaker": "player",
+      "text": "……そっか。"
+    },
+    {
+      "id": "g6",
+      "text": "茶色くて、丸くて、しっぽのある着ぐるみ。……休憩は、裏の『コンカフェ ぱすてる』。",
+      "end": true
+    }
+  ]
+}

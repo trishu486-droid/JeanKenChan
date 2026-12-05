@@ -1,0 +1,21 @@
+{
+  "id": "dlg_theft_news",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "夜のニュース。",
+      "background": "room"
+    },
+    {
+      "id": "n2",
+      "speaker": "announcer",
+      "text": "『デンキ街の電器店で、アンテナや無線の部品が盗まれる事件が続いています。被害は5店に……』"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "物騒だなぁ。",
+      "end": true
+    }
+  ]
+}

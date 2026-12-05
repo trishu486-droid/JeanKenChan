@@ -1,0 +1,21 @@
+{
+  "id": "dlg_edgar_wait",
+  "nodes": [
+    {
+      "id": "w1",
+      "text": "エドガーの店。机の上に、分解されたジャケッチがいくつも並んでいる。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "w2",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "まだネ。もうちょっと。……このふた、固いヨ。"
+    },
+    {
+      "id": "w3",
+      "text": "邪魔をしないように、そっと店を出た。",
+      "end": true
+    }
+  ]
+}

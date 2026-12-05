@@ -21,7 +21,7 @@ namespace JeanKenChan.Tests
             Assert.That(calendar.Advance(), Is.True);
             Assert.That(calendar.Day, Is.EqualTo(2));
             Assert.That(calendar.Slot, Is.EqualTo(TimeSlot.Day));
-            Assert.That(calendar.ToString(), Is.EqualTo("2日目（火）"));
+            Assert.That(calendar.ToString(), Is.EqualTo("2日目（金）"));
         }
 
         [Test]
@@ -85,12 +85,12 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 日付は8月1日の月曜から数える()
+        public void 日付は8月1日の木曜から数える()
         {
-            Assert.That(new GameCalendar().DateLabel, Is.EqualTo("8/1（月）"));
-            Assert.That(new GameCalendar(GameRules.Default, 14).DateLabel, Is.EqualTo("8/14（日）"));
-            Assert.That(new GameCalendar(GameRules.Default, 32).DateLabel, Is.EqualTo("9/1（木）"));
-            Assert.That(new GameCalendar(GameRules.Default, 60).DateLabel, Is.EqualTo("9/29（木）"));
+            Assert.That(new GameCalendar().DateLabel, Is.EqualTo("8/1（木）"));
+            Assert.That(new GameCalendar(GameRules.Default, 14).DateLabel, Is.EqualTo("8/14（水）"));
+            Assert.That(new GameCalendar(GameRules.Default, 32).DateLabel, Is.EqualTo("9/1（日）"));
+            Assert.That(new GameCalendar(GameRules.Default, 60).DateLabel, Is.EqualTo("9/29（日）"));
         }
 
         [Test]
