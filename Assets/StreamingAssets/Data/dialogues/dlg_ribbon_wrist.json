@@ -65,7 +65,10 @@
             "train": [
               {
                 "hand": "pa",
-                "haste": 3
+                "exp": 6
+              },
+              {
+                "critical": 2
               }
             ]
           }

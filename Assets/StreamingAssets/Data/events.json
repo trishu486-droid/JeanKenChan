@@ -102,7 +102,7 @@
       "train": [
         {
           "hand": "pa",
-          "haste": 2
+          "exp": 4
         }
       ]
     }
@@ -265,8 +265,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 4,
-          "haste": 3
+          "exp": 4
         }
       ]
     }
@@ -297,9 +296,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 8,
-          "attack": 4,
-          "haste": 4
+          "exp": 12
         }
       ]
     }
@@ -411,9 +408,8 @@
       },
       "train": [
         {
-          "exp": 5,
-          "cost": 3,
-          "attack": 8
+          "exp": 13,
+          "cost": 3
         }
       ],
       "grantAbilities": [
@@ -528,8 +524,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 8,
-          "attack": 4,
+          "exp": 12,
           "critical": 4
         }
       ]
@@ -588,10 +583,8 @@
       "train": [
         {
           "hand": "choki",
-          "exp": 8,
-          "attack": 4,
-          "critical": 2,
-          "haste": 2
+          "exp": 12,
+          "critical": 2
         }
       ]
     }
@@ -815,9 +808,8 @@
       },
       "train": [
         {
-          "exp": 5,
-          "cost": 3,
-          "attack": 8
+          "exp": 13,
+          "cost": 3
         }
       ],
       "grantAbilities": [
@@ -851,9 +843,7 @@
       "train": [
         {
           "hand": "choki",
-          "exp": 8,
-          "attack": 4,
-          "haste": 2
+          "exp": 12
         }
       ]
     }
@@ -883,13 +873,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -930,13 +918,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -977,13 +963,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -1026,13 +1010,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1074,13 +1057,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ]
     },
@@ -1119,13 +1101,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1167,13 +1148,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ]
     },
@@ -1212,13 +1192,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1260,13 +1239,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ]
     },
@@ -1305,13 +1283,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1353,13 +1330,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ]
     },
@@ -1424,8 +1400,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 8,
-          "attack": 4,
+          "exp": 12,
           "critical": 2
         }
       ]
@@ -1741,8 +1716,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 8,
-          "attack": 4
+          "exp": 12
         }
       ]
     }
@@ -1801,8 +1775,7 @@
       ],
       "train": [
         {
-          "exp": 4,
-          "haste": 3
+          "exp": 4
         }
       ],
       "grantAbilities": [
