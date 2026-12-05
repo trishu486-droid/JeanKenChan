@@ -458,7 +458,7 @@ namespace JeanKenChan.Tests
                 else
                 {
                     area = "training";
-                    spot = "boxing_gym";
+                    spot = "gym_bench";
                 }
 
                 var choice = session.ChooseArea(area);
@@ -493,7 +493,7 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(44, TimeSlot.Day, 60, "met_run", "run_stalker_done", "run_contact", "run_revealed");
 
-            session.ReadyToAct().Visit("boxing_gym");
+            session.ReadyToAct().Visit("gym_bench");
             var outside = session.EndDay().Event;
             Assert.That(outside.Event.Id, Is.EqualTo("ev_run_outside"));
             var player = session.CreateDialoguePlayer(outside.Dialogue);
@@ -505,7 +505,7 @@ namespace JeanKenChan.Tests
             player.Choose(1); // 「男でも女でも、関係ないって」
 
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.True);
-            session.ReadyToAct().Visit("boxing_gym");
+            session.ReadyToAct().Visit("gym_bench");
             var bad = session.EndDay().Event;
             Assert.That(bad.Event.Id, Is.EqualTo("ev_run_bad"));
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False, "電話番号はもう使われていない");
@@ -749,7 +749,7 @@ namespace JeanKenChan.Tests
             Assert.That(guide.DayMax, Is.EqualTo(2));
         }
 
-        private const string GymSpot = "boxing_gym";
+        private const string GymSpot = "gym_bench";
 
         private static bool IsSaturday(GameSession session) => session.Progress.Calendar.Weekday == 5;
 

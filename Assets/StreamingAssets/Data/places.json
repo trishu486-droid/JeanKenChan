@@ -1,7 +1,7 @@
 [
   {
     "id": "training",
-    "name": "トレーニング",
+    "name": "ジム",
     "gain": {}
   },
   {
@@ -31,8 +31,8 @@
     "gain": {}
   },
   {
-    "id": "boxing_gym",
-    "name": "ボクシングジム",
+    "id": "gym_bench",
+    "name": "ベンチプレス",
     "parent": "training",
     "trainsHand": "gu",
     "gain": {
@@ -41,8 +41,8 @@
     }
   },
   {
-    "id": "sewing_class",
-    "name": "裁縫・手芸教室",
+    "id": "gym_sandbag",
+    "name": "サンドバッグ",
     "parent": "training",
     "trainsHand": "choki",
     "gain": {
@@ -51,8 +51,8 @@
     }
   },
   {
-    "id": "sumo_dojo",
-    "name": "すもう部屋",
+    "id": "gym_sparring",
+    "name": "スパーリング",
     "parent": "training",
     "trainsHand": "pa",
     "gain": {
@@ -61,8 +61,8 @@
     }
   },
   {
-    "id": "gym",
-    "name": "ジム",
+    "id": "gym_running",
+    "name": "ランニング",
     "parent": "training",
     "gain": {
       "cost": 2

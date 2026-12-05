@@ -137,7 +137,7 @@ namespace JeanKenChan.Game.Battle
             progress.AutoDeck = true; // 試し用のバトルは、持っているアーツをおまかせで付けて戦う
 
             var rotation = new List<PlaceDef>();
-            foreach (var id in new[] { "boxing_gym", "sewing_class", "sumo_dojo", "gym" })
+            foreach (var id in new[] { "gym_bench", "gym_sandbag", "gym_sparring", "gym_running" })
             {
                 if (_database.Places.TryGetValue(id, out var place))
                 {
