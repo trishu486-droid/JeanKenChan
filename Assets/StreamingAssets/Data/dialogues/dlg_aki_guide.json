@@ -98,7 +98,7 @@
       "id": "a17",
       "speaker": "aki",
       "expression": "grin",
-      "text": "困ったら LIME しろ。じゃあな。",
+      "text": "困ったら LIME しろ。じゃあな、{player}。",
       "end": true
     }
   ]

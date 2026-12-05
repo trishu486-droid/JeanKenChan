@@ -887,7 +887,8 @@
         "finals_done"
       ]
     },
-    "endsDay": true
+    "endsDay": true,
+    "gameOverOnLose": true
   },
   {
     "id": "ev_ribbon_meet",
@@ -2207,7 +2208,8 @@
         "ab_yomikiri"
       ]
     },
-    "winDialogueId": "dlg_inoue_confess"
+    "winDialogueId": "dlg_inoue_confess",
+    "gameOverOnLose": true
   },
   {
     "id": "ev_wafu_meet",
