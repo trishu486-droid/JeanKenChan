@@ -134,6 +134,7 @@ namespace JeanKenChan.Game.Battle
             var progress = new GameProgress();
             WeaponUnlockService.GrantInitial(_database.WeaponList, progress);
             AbilityUnlockService.GrantInitial(_database.AbilityList, progress);
+            progress.AutoDeck = true; // 試し用のバトルは、持っているアーツをおまかせで付けて戦う
 
             var rotation = new List<PlaceDef>();
             foreach (var id in new[] { "boxing_gym", "sewing_class", "sumo_dojo", "gym" })

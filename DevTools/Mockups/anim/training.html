@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  ジムの練習の演出の見本（ランニング）。小さな窓の中で主人公が走り、背景が昼 → 夕方 → 夜に移る。
+  文の欄に「・・・」が伸びて、最後に伸びたものを1行ずつ出す。
+  ?t=1.25 のように時刻（秒）を付けると、その瞬間で止めた絵になる（動画のコマを撮る用）。付けなければ繰り返し動く。
+-->
+<html lang="ja"><head><meta charset="utf-8"><title>練習の演出（ランニング）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.bg { background-image: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/room.png'); }
+#dim { position: absolute; inset: 0; background: rgba(10, 10, 16, .72); }
+#win { left: 330px; top: 120px; width: 1260px; height: 560px; --sl: 64px; }
+#scene { position: absolute; inset: 0; background-image: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/street_square.png');
+  background-size: 2400px auto; background-repeat: no-repeat; }
+#eve, #night { position: absolute; inset: 0; }
+#eve { background: linear-gradient(rgba(255, 120, 40, .55), rgba(255, 90, 60, .25)); mix-blend-mode: multiply; }
+#night { background: linear-gradient(rgba(10, 16, 60, .82), rgba(20, 20, 50, .6)); }
+#sun, #moon { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 5px solid var(--ink); }
+#sun { background: #ffb347; }
+#moon { background: #fff4dc; box-shadow: inset -22px -6px 0 #d9cfae; }
+.speed { position: absolute; height: 6px; background: rgba(255, 255, 255, .85); border-radius: 3px; }
+#hero { position: absolute; height: 470px; left: 470px; bottom: -40px; transform-origin: 50% 100%; }
+#shadow { position: absolute; left: 520px; bottom: 14px; width: 230px; height: 34px; border-radius: 50%; background: rgba(0, 0, 0, .35); }
+#tag { left: 290px; top: 84px; width: 430px; height: 86px; --sl: 22px; --f: #ff4d5e; }
+#tag .fill { display: flex; align-items: center; gap: 16px; padding-left: 30px; }
+#tag img { width: 60px; height: 60px; }
+#tag span { font-family: Dela; font-size: 44px; }
+#text { left: 250px; top: 720px; width: 1420px; height: 290px; --sl: 52px; }
+#text .in { position: absolute; left: 90px; top: 40px; }
+#line0 { font-size: 36px; }
+#dots { letter-spacing: 2px; color: #cfc6b4; }
+#res { margin-top: 22px; }
+#res .ln { font-size: 38px; }
+#res .ln img { width: 54px; height: 54px; }
+#res .ln .num { font-size: 44px; }
+#skip { position: absolute; right: 290px; bottom: 96px; font-size: 22px; color: #a89f8e; }
+</style></head><body>
+<div class="bg"></div><div id="dim"></div>
+<div id="win" class="box"><div class="edge"></div><div class="fill">
+  <div id="scene"></div><div id="eve"></div><div id="night"></div>
+  <div id="sun"></div><div id="moon"></div>
+  <div id="speeds"></div>
+  <div id="shadow"></div>
+  <img id="hero" src="file:///C:/claude/JeanKenChan/Assets/Art/Characters/player/player_chibi.png">
+</div></div>
+<div id="tag" class="box"><div class="edge"></div><div class="fill">
+  <img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_goout.png"><span>ランニング</span></div></div>
+<div id="text" class="box"><div class="edge"></div><div class="fill"><div class="in">
+  <div id="line0">ランニングをした<span id="dots"></span></div>
+  <div id="res"><div class="ln up" id="r1"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_jakecchi.png"><span><span class="name">メモリの上限</span>が</span><span class="num">▲2</span><span class="tail">上がった</span></div></div>
+</div></div></div>
+<div id="skip">決定キーで飛ばせる</div>
+<script>
+const T = 4.4;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const SPEEDS = [[60, 220, 0.0], [150, 160, 0.35], [250, 260, 0.7], [330, 140, 0.15], [420, 200, 0.5], [480, 120, 0.85]];
+$('speeds').innerHTML = SPEEDS.map((s, i) => `<div class="speed" id="sp${i}" style="top:${s[0]}px;width:${s[1]}px"></div>`).join('');
+
+function render(t) {
+  // 窓と札が入ってくる
+  const inA = ease(seg(t, 0, 0.35));
+  $('win').style.transform = `translateX(${(1 - inA) * 1400}px)`;
+  $('tag').style.transform = `translateX(${(1 - ease(seg(t, 0.1, 0.42))) * -900}px)`;
+  $('text').style.opacity = seg(t, 0.15, 0.4);
+
+  // 走る（背景が流れる・体がはずむ・スピード線）
+  const run = clamp(t, 0, 3.0);
+  $('scene').style.backgroundPosition = `${-run * 330}px 55%`;
+  const bob = Math.abs(Math.sin(run * Math.PI * 3.2));
+  $('hero').style.transform = `translateY(${-bob * 22}px) rotate(${4 + bob * 2}deg) scaleY(${1 - (1 - bob) * 0.03})`;
+  $('shadow').style.transform = `scaleX(${1 - bob * 0.25})`;
+  SPEEDS.forEach((s, i) => {
+    const p = ((run * 1.6 + s[2]) % 1);
+    const el = $('sp' + i);
+    el.style.left = (1300 - p * 1700) + 'px';
+    el.style.opacity = t < 3.0 ? 0.9 : Math.max(0, 0.9 - (t - 3.0) * 3);
+  });
+
+  // 時間がたつ：昼 → 夕方 → 夜。太陽が沈んで、月が上がる
+  const eve = seg(t, 0.5, 1.5) - seg(t, 1.9, 2.6) * 0.6;
+  $('eve').style.opacity = clamp(eve);
+  $('night').style.opacity = seg(t, 1.7, 2.6);
+  const sunP = seg(t, 0.3, 2.0);
+  $('sun').style.left = (160 + sunP * 1000) + 'px';
+  $('sun').style.top = (30 + Math.pow(sunP, 2) * 130) + 'px';
+  $('sun').style.opacity = 1 - seg(t, 1.8, 2.1);
+  const moonP = seg(t, 2.0, 3.2);
+  $('moon').style.left = (150 + moonP * 160) + 'px';
+  $('moon').style.top = (180 - ease(moonP) * 150) + 'px';
+  $('moon').style.opacity = seg(t, 2.0, 2.3);
+
+  // 「・・・」が伸びる
+  const n = Math.floor(clamp((t - 0.5) / 0.22, 0, 11));
+  $('dots').textContent = '・'.repeat(n);
+
+  // 伸びたものを1行ずつ
+  const r = seg(t, 3.0, 3.25);
+  $('r1').style.opacity = r;
+  $('r1').style.transform = `translateX(${(1 - ease(r)) * 60}px) scale(${1 + (1 - r) * 0.15})`;
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has('t')) {
+  render(parseFloat(q.get('t')));
+} else {
+  const start = performance.now();
+  (function loop(now) { render(((now - start) / 1000) % (T + 0.8)); requestAnimationFrame(loop); })(start);
+}
+</script>
+</body></html>

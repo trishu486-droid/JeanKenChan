@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  日付が変わるときの演出の見本。夜の部屋で前の日の日付がめくれて落ち、部屋が朝になり、
+  新しい日付が「ドン」と出て、左上（日常の画面の日付の場所）に収まって、日常の画面になる。
+  ?t=1.25 のように時刻（秒）を付けると、その瞬間で止めた絵になる。付けなければ繰り返し動く。
+-->
+<html lang="ja"><head><meta charset="utf-8"><title>日付が変わるときの演出</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.bg { background-image: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/room.png'); }
+#night { position: absolute; inset: 0; background: rgba(8, 12, 40, .78); }
+#lamp { position: absolute; inset: 0; background: radial-gradient(circle at 78% 62%, rgba(255, 190, 110, .35), transparent 30%); }
+#dawn { position: absolute; inset: 0; background: linear-gradient(rgba(255, 150, 70, .45), rgba(255, 200, 140, .15)); mix-blend-mode: multiply; }
+#flash { position: absolute; inset: 0; background: #fff4dc; }
+#daily { position: absolute; inset: 0; background: url('file:///C:/claude/JeanKenChan/docs/mockups/daily_unity.png') center/cover; }
+.date { position: absolute; left: 70px; top: 34px; display: flex; align-items: flex-start; transform-origin: 160px 80px; }
+.date .d { font-family: Dela; font-size: 128px; line-height: 1.15; color: #fff;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 7px 7px 0 var(--ink); }
+.date .w { width: 76px; height: 64px; margin: 30px 0 0 28px; background: #ff4d5e; position: relative;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); filter: drop-shadow(5px 5px 0 var(--ink)); }
+.date .w span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: Dela; font-size: 40px; color: #fff; }
+#rays { position: absolute; left: 960px; top: 470px; }
+.ray { position: absolute; left: 0; top: -5px; height: 10px; background: var(--ink); transform-origin: 0 50%; border-radius: 5px; }
+#morning { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font-family: Dela; font-size: 54px; color: #fff;
+  -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ink); }
+</style></head><body>
+<div class="bg"></div><div id="dawn"></div><div id="night"></div><div id="lamp"></div>
+<div id="rays"></div>
+<div id="old" class="date"><div class="d">8/2</div><div class="w"><span>火</span></div></div>
+<div id="new" class="date"><div class="d">8/3</div><div class="w"><span>水</span></div></div>
+<div id="morning">朝になった</div>
+<div id="flash"></div>
+<div id="daily"></div>
+<script>
+const T = 3.4;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeIn = x => x * x * x;
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+// 画面のまんなかに大きく出すときの位置（左上の日付の位置からの移動）
+const CX = 960 - 230, CY = 440 - 110, BIG = 2.1;
+const RAYS = 14;
+$('rays').innerHTML = Array.from({ length: RAYS }, (_, i) => `<div class="ray" id="ray${i}"></div>`).join('');
+
+function render(t) {
+  // 夜 → 明け方 → 朝
+  $('night').style.opacity = 1 - seg(t, 0.75, 1.6);
+  $('lamp').style.opacity = 1 - seg(t, 0.6, 1.1);
+  $('dawn').style.opacity = seg(t, 0.7, 1.2) - seg(t, 1.5, 2.2);
+
+  // 前の日：まんなかに大きく出ていて、めくれて落ちる
+  const f = easeIn(seg(t, 0.45, 1.05));
+  $('old').style.transform = `translate(${CX + f * 120}px, ${CY + f * 520}px) rotate(${-f * 28}deg) scale(${BIG})`;
+  $('old').style.opacity = 1 - seg(t, 0.8, 1.05);
+
+  // 新しい日：大きく飛びこんでくる（ドン）
+  const p = easeOut(seg(t, 1.0, 1.3));
+  const m = easeInOut(seg(t, 1.95, 2.55));
+  const s = (BIG * 1.5 - BIG * 0.5 * p) * (1 - m) + 1 * m;
+  $('new').style.opacity = seg(t, 1.0, 1.08);
+  $('new').style.transform = `translate(${CX * (1 - m)}px, ${CY * (1 - m)}px) scale(${s})`;
+
+  // 「ドン」の線
+  const r = seg(t, 1.12, 1.5);
+  for (let i = 0; i < RAYS; i++) {
+    const a = i / RAYS * 360 + 8;
+    const el = $('ray' + i);
+    el.style.width = (60 + 80 * Math.sin(r * Math.PI)) + 'px';
+    el.style.transform = `rotate(${a}deg) translateX(${330 + r * 160}px)`;
+    el.style.opacity = r > 0 && r < 1 ? 1 : 0;
+  }
+
+  // 白く光ってから朝になる（一瞬だけ）
+  $('flash').style.opacity = 0.75 * (seg(t, 1.0, 1.06) - seg(t, 1.06, 1.35));
+  $('morning').style.opacity = seg(t, 1.35, 1.55) - seg(t, 1.85, 2.0);
+
+  // 日常の画面に切りかわる
+  $('daily').style.opacity = seg(t, 2.55, 2.85);
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has('t')) {
+  render(parseFloat(q.get('t')));
+} else {
+  const start = performance.now();
+  (function loop(now) { render(((now - start) / 1000) % (T + 0.6)); requestAnimationFrame(loop); })(start);
+}
+</script>
+</body></html>

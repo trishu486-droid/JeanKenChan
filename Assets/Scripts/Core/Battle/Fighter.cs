@@ -53,6 +53,21 @@ namespace JeanKenChan.Core.Battle
         /// <summary>「倒れるはずのダメージを耐える」特殊能力を、このバトルでもう使ったか。</summary>
         public bool LastStandUsed { get; internal set; }
 
+        /// <summary>
+        /// その手・その枠で使うアーツ。メインアーツの枠が空なら素手（<see cref="WeaponDef.BareHand"/>）で戦う。
+        /// サブとスペシャルは、セットしていなければ null（使えない）。
+        /// </summary>
+        public WeaponDef WeaponFor(Hand hand, WeaponSlot slot)
+        {
+            var weapon = Deck.Get(hand, slot);
+            if (weapon == null && slot == WeaponSlot.Main)
+            {
+                return WeaponDef.BareHand(hand);
+            }
+
+            return weapon;
+        }
+
         /// <summary>その種類の特殊能力を装備しているか。</summary>
         public bool Has(AbilityTrigger trigger)
         {

@@ -37,6 +37,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>デッキに入れているウェポンID。</summary>
         public List<string> DeckWeaponIds { get; } = new List<string>();
 
+        /// <summary>
+        /// ジャケッチを「おまかせ」にしているか（持っているアーツから自動で組む）。
+        /// はじめから始めたときは false で、何もセットしていない（アーツなしで始める。2026-12-06）。
+        /// </summary>
+        public bool AutoDeck { get; set; }
+
         /// <summary>持っている特殊能力のID。</summary>
         public HashSet<string> OwnedAbilityIds { get; } = new HashSet<string>(StringComparer.Ordinal);
 
@@ -45,6 +51,12 @@ namespace JeanKenChan.Core.Progress
 
         /// <summary>図鑑に登録済みのウェポンID。</summary>
         public HashSet<string> ZukanWeaponIds { get; } = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>主人公の名前（名前入力で決めたもの。決めていなければ null）。画面に出すときは <see cref="PlayerDisplayName"/>。</summary>
+        public string PlayerName { get; set; }
+
+        /// <summary>画面に出す主人公の名前。決めていなければ「主人公」。</summary>
+        public string PlayerDisplayName => PlayerNames.Display(PlayerName);
 
         public int AffectionOf(string heroineId)
         {

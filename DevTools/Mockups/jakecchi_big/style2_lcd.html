@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 方向2 液晶ガジェット風</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  :root { --lcd: #8ff5e4; --dim: #5fbdb2; --ghost: rgba(143,245,228,.08); --amber: #ffbf4d; --red: #ff5f6d; }
+  body { background: #0a0c10; }
+  .tag { z-index: 9; color: #5d636e; left: 80px; top: 20px; font-size: 20px; }
+
+  /* 本体（金属のふち） */
+  .bezel {
+    position: absolute; inset: 12px; border-radius: 70px;
+    background: linear-gradient(160deg, #e8ebf0 0%, #9aa1ad 35%, #c9ced6 60%, #7c838f 100%);
+    box-shadow: inset 0 0 0 6px #17171f, inset 0 3px 2px 6px rgba(255,255,255,.5);
+  }
+  .bezel::after { /* ヘアライン */
+    content: ""; position: absolute; inset: 0; border-radius: 70px; opacity: .25;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px);
+  }
+  .engrave { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-family: "Dela"; font-size: 20px; letter-spacing: 12px; color: #5d636e; text-shadow: 0 1px 0 rgba(255,255,255,.7); z-index: 2; }
+
+  /* 液晶 */
+  .lcd {
+    position: absolute; left: 44px; right: 44px; top: 56px; bottom: 110px; border-radius: 46px;
+    background: radial-gradient(ellipse at 50% 40%, #10272b 0%, #081316 70%, #050b0d 100%);
+    box-shadow: inset 0 0 0 6px #17171f, inset 0 0 60px rgba(0,0,0,.9);
+    overflow: hidden; color: var(--lcd); font-family: "MRB";
+  }
+  .lcd::before { /* ドットのすじ */
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 1px, transparent 1px 4px);
+  }
+  .lcd::after { /* ガラスの映りこみ */
+    content: ""; position: absolute; left: -10%; top: -60%; width: 70%; height: 140%; z-index: 6; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.07), rgba(255,255,255,0) 60%); transform: rotate(-12deg);
+  }
+  .glow { text-shadow: 0 0 6px rgba(143,245,228,.75), 0 0 18px rgba(143,245,228,.35); }
+  .mono { font-family: Consolas, "MRB", monospace; font-weight: bold; }
+
+  /* 上のステータスバー */
+  .status { position: absolute; left: 56px; right: 56px; top: 26px; height: 120px; display: flex; align-items: center; border-bottom: 3px dashed var(--dim); }
+  .status .t { font-family: "Dela"; font-size: 54px; letter-spacing: 4px; }
+  .status .t small { font-family: "MRB"; font-size: 22px; color: var(--dim); letter-spacing: 2px; margin-left: 18px; }
+  .status .sp { flex: 1; }
+  .status .clock { font-size: 26px; color: var(--dim); margin-right: 40px; }
+  .mem { text-align: right; }
+  .mem .cap { font-size: 22px; letter-spacing: 6px; color: var(--dim); }
+  .seg { position: relative; display: inline-block; font-size: 70px; line-height: 1; letter-spacing: 2px; }
+  .seg .ghost { position: absolute; right: 0; top: 0; color: var(--ghost); text-shadow: none; }
+  .cells { display: flex; gap: 4px; margin-top: 10px; }
+  .cell { width: 9px; height: 26px; background: var(--ghost); border: 1px solid #16403d; }
+  .cell.on { background: var(--lcd); box-shadow: 0 0 6px rgba(143,245,228,.8); border-color: var(--lcd); }
+  .cell.free { background: var(--amber); box-shadow: 0 0 6px rgba(255,191,77,.8); border-color: var(--amber); }
+
+  /* 3つの列（箱にせず、細い線で分ける） */
+  .col { position: absolute; top: 172px; bottom: 26px; }
+  .c1 { left: 56px; width: 600px; }
+  .c2 { left: 700px; width: 600px; border-left: 3px dashed var(--dim); padding-left: 36px; }
+  .c3 { left: 1342px; right: 56px; border-left: 3px dashed var(--dim); padding-left: 36px; }
+  .head { font-size: 22px; letter-spacing: 4px; color: var(--dim); margin-bottom: 14px; white-space: nowrap; }
+  .head b { color: var(--lcd); font-weight: normal; }
+
+  .tabs { display: flex; gap: 10px; margin-bottom: 22px; }
+  .tab { flex: 1; height: 74px; border: 3px solid var(--dim); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: "Dela"; font-size: 28px; color: var(--dim); }
+  .tab .lv { font-family: Consolas, monospace; font-weight: bold; font-size: 24px; }
+  .tab.on { background: var(--lcd); color: #062024; border-color: var(--lcd); box-shadow: 0 0 18px rgba(143,245,228,.55); }
+  .ic { width: 44px; height: 44px; flex-shrink: 0; filter: grayscale(1) brightness(1.7) sepia(1) hue-rotate(125deg) saturate(3) drop-shadow(0 0 4px rgba(143,245,228,.7)); }
+  .tab.on .ic, .sel .ic { filter: grayscale(1) brightness(.25); }
+
+  .slot { height: 116px; display: flex; align-items: center; gap: 20px; padding: 0 22px; margin-bottom: 12px; border-radius: 12px; border: 3px solid transparent; }
+  .slot .no { font-size: 22px; color: var(--dim); width: 34px; }
+  .slot .k { font-size: 22px; letter-spacing: 3px; color: var(--dim); }
+  .slot .nm { font-family: "Dela"; font-size: 44px; line-height: 1.15; }
+  .slot .grow { flex: 1; }
+  .slot .m { font-size: 30px; }
+  .sel { background: var(--lcd); color: #062024; box-shadow: 0 0 22px rgba(143,245,228,.5); }
+  .sel .k, .sel .no { color: #0f4a48; }
+  .sel .nm, .sel .m { text-shadow: none; }
+  .slot.charm { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; border: 3px dashed var(--dim); }
+  .chip { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--lcd); box-shadow: 0 0 8px rgba(143,245,228,.7), inset 0 0 8px rgba(143,245,228,.7); }
+
+  .row { height: 96px; display: flex; align-items: center; gap: 18px; padding: 0 20px; margin-bottom: 10px; border-radius: 12px; border: 3px solid #16403d; }
+  .row .nm { font-family: "Dela"; font-size: 38px; line-height: 1.1; }
+  .row .s { font-size: 22px; color: var(--dim); }
+  .row .grow { flex: 1; }
+  .row .on { font-size: 20px; border: 2px solid var(--lcd); border-radius: 6px; padding: 2px 10px; letter-spacing: 2px; }
+  .row.cur { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 14px rgba(255,191,77,.45), inset 0 0 14px rgba(255,191,77,.25); }
+  .row.cur .nm { text-shadow: 0 0 8px rgba(255,191,77,.8); }
+  .row.cur .ic { filter: grayscale(1) brightness(1.7) sepia(1) hue-rotate(-15deg) saturate(4) drop-shadow(0 0 4px rgba(255,191,77,.8)); }
+  .row.cur::before { content: "▶"; position: absolute; margin-left: -46px; font-size: 26px; }
+  .row.dim { opacity: .38; }
+  .row.dim .s { color: var(--red); }
+  .scroll { position: absolute; right: -14px; top: 40px; width: 6px; height: 360px; background: var(--dim); border-radius: 3px; }
+  .scroll::after { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 170px; background: var(--lcd); border-radius: 3px; }
+
+  .big { width: 120px; height: 120px; margin: 0 auto; border: 4px solid var(--lcd); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(143,245,228,.5), inset 0 0 20px rgba(143,245,228,.3); }
+  .big .ic { width: 70px; height: 70px; }
+  .c3 { text-align: center; }
+  .dn { font-family: "Dela"; font-size: 60px; margin-top: 6px; line-height: 1.2; }
+  .pill { display: inline-block; border: 3px solid var(--lcd); font-size: 22px; letter-spacing: 3px; border-radius: 8px; padding: 2px 16px; margin-top: 6px; font-family: "MRB"; }
+  .stats { display: flex; justify-content: center; gap: 40px; margin: 16px 0 10px; }
+  .stat .k { font-size: 20px; letter-spacing: 4px; color: var(--dim); }
+  .stat .v { position: relative; font-size: 56px; line-height: 1; }
+  .stat .v .ghost { position: absolute; right: 0; top: 0; color: var(--ghost); text-shadow: none; }
+  .eff { font-size: 26px; line-height: 1.45; color: var(--amber); text-shadow: 0 0 8px rgba(255,191,77,.6); }
+  .how { font-size: 22px; color: var(--dim); margin-top: 8px; }
+  .after { position: absolute; left: 36px; right: 0; bottom: 112px; font-size: 24px; white-space: nowrap; }
+  .after b { color: var(--amber); font-weight: normal; }
+  .set { position: absolute; left: 36px; right: 0; bottom: 6px; height: 90px; border-radius: 14px; background: var(--amber); color: #2a1a00; font-family: "Dela"; font-size: 38px; letter-spacing: 6px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 26px rgba(255,191,77,.6); }
+
+  /* 下：本体の玉（グー・チョキ・パー）と案内 */
+  .bottom { position: absolute; left: 0; right: 0; bottom: 22px; height: 76px; display: flex; align-items: center; justify-content: center; gap: 40px; z-index: 3; }
+  .gem { width: 62px; height: 62px; border-radius: 50%; border: 5px solid #17171f; box-shadow: inset 0 -8px 12px rgba(0,0,0,.4), inset 0 8px 10px rgba(255,255,255,.45), 0 2px 0 rgba(255,255,255,.6); }
+  .gem.gu { background: #d62838; box-shadow: 0 0 0 4px #ffd23f, inset 0 -8px 12px rgba(0,0,0,.4), inset 0 8px 10px rgba(255,255,255,.45); }
+  .gem.choki { background: #e6aa14; }
+  .gem.pa { background: #286edc; }
+  .keys { position: absolute; right: 90px; font-size: 22px; color: #3b414c; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+  .keys.l { right: auto; left: 90px; }
+  .grill { position: absolute; left: 50%; margin-left: 200px; display: grid; grid-template-columns: repeat(6, 8px); gap: 7px; }
+  .grill i { width: 8px; height: 8px; border-radius: 50%; background: #3b414c; }
+</style>
+</head>
+<body>
+  <div class="tag">方向2　液晶ガジェット風</div>
+  <div class="bezel"></div>
+  <div class="engrave">JANKEN WATCH</div>
+
+  <div class="lcd">
+    <div class="status glow">
+      <div class="t">ジャケッチ<small>アーツとチャームのセット</small></div>
+      <div class="sp"></div>
+      <div class="clock mono">8/14 18:42</div>
+      <div class="mem">
+        <div class="cap">MEMORY　メモリ</div>
+        <div class="seg mono"><span class="ghost">88/88</span>46/48</div>
+        <div class="cells">
+          <!-- 48マス：使用46（うち2は空く予定） -->
+          <i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i>
+          <i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i>
+          <i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i>
+          <i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell free"></i><i class="cell free"></i><i class="cell"></i><i class="cell"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col c1 glow">
+      <div class="head">HAND　手</div>
+      <div class="tabs">
+        <div class="tab on"><div class="ic icon gu"></div>グー<span class="lv">12</span></div>
+        <div class="tab"><div class="ic icon choki"></div>チョキ<span class="lv">8</span></div>
+        <div class="tab"><div class="ic icon pa"></div>パー<span class="lv">5</span></div>
+      </div>
+      <div class="slot"><div class="no mono">01</div><div class="ic icon gu"></div><div class="grow"><div class="k">メインアーツ</div><div class="nm">ジャブ</div></div><div class="m mono">M2</div></div>
+      <div class="slot sel"><div class="no mono">02</div><div class="ic icon gu"></div><div class="grow"><div class="k">サブアーツ</div><div class="nm">ストレート</div></div><div class="m mono">M5</div></div>
+      <div class="slot"><div class="no mono">03</div><div class="ic icon gu"></div><div class="grow"><div class="k">スペシャルアーツ</div><div class="nm">鉄拳制裁</div></div><div class="m mono">M8</div></div>
+      <div class="slot charm"><div class="no mono">CH</div><div class="chip"></div><div class="grow"><div class="k">チャーム</div><div class="nm">フルコンボ</div></div><div class="m mono">M6</div></div>
+    </div>
+
+    <div class="col c2 glow">
+      <div class="head">LIST　<b>グー／サブアーツ</b>　覚えたもの 5</div>
+      <div class="row"><div class="ic icon gu"></div><div class="grow"><div class="nm">ストレート</div><div class="s mono">MEM 5　POW 12</div></div><span class="on">SET</span></div>
+      <div class="row cur"><div class="ic icon gu"></div><div class="grow"><div class="nm">フック</div><div class="s mono">MEM 3　POW 14</div></div></div>
+      <div class="row"><div class="ic icon gu"></div><div class="grow"><div class="nm">アッパー</div><div class="s mono">MEM 4　POW 16</div></div></div>
+      <div class="row"><div class="ic icon gu"></div><div class="grow"><div class="nm">頭突き</div><div class="s mono">MEM 3　POW 13</div></div></div>
+      <div class="row dim"><div class="ic icon gu"></div><div class="grow"><div class="nm">ボディブロー</div><div class="s">メモリ不足（MEM 8）</div></div></div>
+      <div class="scroll"></div>
+    </div>
+
+    <div class="col c3 glow">
+      <div class="head">DETAIL　詳細</div>
+      <div class="big"><div class="ic icon gu"></div></div>
+      <div class="dn">フック</div>
+      <div class="pill">グー・サブアーツ</div>
+      <div class="stats">
+        <div class="stat"><div class="k">威力</div><div class="v mono"><span class="ghost">88</span>14</div></div>
+        <div class="stat"><div class="k">メモリ</div><div class="v mono"><span class="ghost">88</span>03</div></div>
+      </div>
+      <div class="eff">あいこの次に勝つと<br>威力 +20%</div>
+      <div class="how">覚え方：グー Lv4</div>
+      <div class="after">セットすると メモリ 46 → <b class="mono">44</b> / 48</div>
+      <div class="set">セットする</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="keys l">↑↓ 選ぶ　Enter セット　Esc もどる</div>
+    <div class="gem gu"></div><div class="gem choki"></div><div class="gem pa"></div>
+    <div class="keys">Q / E 手を切りかえ（玉を押しても）</div>
+  </div>
+</body>
+</html>

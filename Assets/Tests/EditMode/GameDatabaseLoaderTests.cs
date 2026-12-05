@@ -22,7 +22,7 @@ namespace JeanKenChan.Tests
                   { ""id"": ""gym"", ""name"": ""ジム"", ""timeSlots"": [""day"", ""night""],
                     ""gain"": { ""cost"": 1 } },
                   { ""id"": ""boxing_gym"", ""name"": ""ボクシングジム"", ""trainsHand"": ""gu"",
-                    ""gain"": { ""exp"": 6, ""attack"": 2 } }
+                    ""gain"": { ""exp"": 6, ""critical"": 2 } }
                 ]")
                 .Add("events.json", @"[
                   { ""id"": ""ev_a"", ""type"": ""romance"", ""heroine"": ""heroine1"", ""place"": ""gym"",
@@ -34,7 +34,7 @@ namespace JeanKenChan.Tests
                 ]")
                 .Add("enemies.json", @"[
                   { ""id"": ""en_yankee"", ""name"": ""ヤンキー"", ""maxHp"": 60,
-                    ""hands"": { ""gu"": { ""attack"": 2 } }, ""deck"": [""wp_gu_jab""] }
+                    ""hands"": { ""gu"": { ""level"": 2 } }, ""critical"": 15, ""deck"": [""wp_gu_jab""] }
                 ]")
                 .Add("dialogues/dlg_a.json", @"{
                   ""id"": ""dlg_a"",
@@ -76,8 +76,29 @@ namespace JeanKenChan.Tests
 
             Assert.That(fighter.Name, Is.EqualTo("ヤンキー"));
             Assert.That(fighter.MaxHp, Is.EqualTo(60));
-            Assert.That(fighter.Stats[Hand.Gu].Attack, Is.EqualTo(2));
+            Assert.That(fighter.Stats[Hand.Gu].Level, Is.EqualTo(2));
+            Assert.That(fighter.Stats[Hand.Gu].Attack, Is.EqualTo(6));
+            Assert.That(fighter.Stats.Critical, Is.EqualTo(15));
             Assert.That(fighter.Deck.Get(Hand.Gu, WeaponSlot.Main).Id, Is.EqualTo("wp_gu_jab"));
+        }
+
+        [Test]
+        public void 古い形の対戦相手は攻撃力からレベルに読みかえる()
+        {
+            var source = new MemoryDataSource()
+                .Add("weapons.json", @"[ { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"", ""power"": 10 } ]")
+                .Add("enemies.json", @"[
+                  { ""id"": ""en_old"", ""name"": ""古い"",
+                    ""hands"": { ""gu"": { ""attack"": 9, ""critical"": 10, ""haste"": 30 }, ""pa"": { ""attack"": 1, ""critical"": 25 } },
+                    ""deck"": [""wp_gu_jab""] }
+                ]");
+            var database = GameDatabaseLoader.Load(source);
+
+            var fighter = database.BuildEnemyFighter("en_old");
+
+            Assert.That(fighter.Stats[Hand.Gu].Level, Is.EqualTo(3), "攻撃力9 → レベル3（攻撃力9）");
+            Assert.That(fighter.Stats[Hand.Pa].Level, Is.EqualTo(1), "レベルは1より下にしない");
+            Assert.That(fighter.Stats.Critical, Is.EqualTo(25), "会心は手ごとのいちばん高い値");
         }
 
         [Test]

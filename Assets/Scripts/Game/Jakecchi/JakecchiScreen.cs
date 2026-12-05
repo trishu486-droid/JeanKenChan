@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
@@ -11,16 +12,19 @@ using UnityEngine.UIElements;
 namespace JeanKenChan.Game.Jakecchi
 {
     /// <summary>
-    /// ジャケッチ（アーツとチャームの付け替え）の画面。見た目は仮。
+    /// ジャケッチ（アーツとチャームの付け替え）の画面。案B「横長の設定画面」を、ななめに切ったカードの見た目で描く。
     ///
-    /// 流れ（docs/decisions.md の「ジャケッチでアーツをセットする流れ」）:
-    ///   1. 手を選ぶ（液晶の行か、下の赤・黄・青の玉）。チャームもここから
-    ///   2. その手のメインアーツ・サブアーツ・スペシャルアーツが出る → 枠を選ぶ
-    ///   3. 覚えたアーツの一覧（縦スクロール）。選ぶとセットされる。行の右に「詳細」
-    ///      メモリの上限を超えるものは暗くして「メモリ不足」。まだ覚えていないものは出さない
-    ///   4. 詳細：威力・メモリ・効果・覚え方。ここからも「セットする」
-    /// 操作: クリック・ホイール。キーは ↑↓ で選ぶ、Enter でセット、→ で詳細、Esc（← / 右クリック）でもどる。
-    /// 組み合わせの扱いは <see cref="PlayerLoadout"/>。
+    /// 1画面に3つの列を並べる（見本: docs/mockups/jakecchi_pc.png、元は DevTools/Mockups/jakecchi_big/style6_slots.html）:
+    ///   左   … 手のタブ（グー・チョキ・パー）と、その手のメインアーツ・サブアーツ・スペシャルアーツの枠、チャーム
+    ///           枠の種類で見た目を変える：メイン＝青緑（線1本）、サブ＝青（線2本）、スペシャル＝紫〜ピンク（線3本・しま模様・光るふち）
+    ///   真ん中 … 左で選んだ枠に入る、覚えたアーツの一覧（チャームなら持っているチャーム）。縦スクロール
+    ///           メモリの上限を超えるものは暗くして「メモリ不足」。まだ覚えていないものは出さない
+    ///   右   … 選んでいるものの詳細（手の大きな絵が主役。威力・メモリ・効果・覚え方、セットしたらメモリがいくつになるか）
+    /// 操作:
+    ///   左の列で ↑↓ で枠を選び、Enter か → で一覧へ。一覧で ↑↓ で選び、Enter でセット（左の列にもどる）
+    ///   Esc（← / Backspace / 右クリック）でもどる。左の列でもどると、画面をとじる
+    ///   Q / E で手を切りかえ、R でおまかせに戻す。マウスならクリックとホイール
+    /// ななめの形は <see cref="JkShape"/> が描く。組み合わせの扱いは <see cref="PlayerLoadout"/>。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class JakecchiScreen : MonoBehaviour
@@ -29,61 +33,69 @@ namespace JeanKenChan.Game.Jakecchi
         private const string CursorClass = "is-cursor";
         private const string DisabledClass = "is-disabled";
         private const string SelectedClass = "is-selected";
+        private const int CharmIndex = 3;
 
         private static readonly Hand[] Hands = { Hand.Gu, Hand.Choki, Hand.Pa };
         private static readonly string[] HandKeys = { "gu", "choki", "pa" };
+        private static readonly string[] SlotIcons = { "arts_main", "arts_sub", "arts_special" };
         private static readonly WeaponSlot[] Slots = { WeaponSlot.Main, WeaponSlot.Sub, WeaponSlot.Special };
 
-        private enum Page
-        {
-            Home,
-            Slots,
-            Arts,
-            Charms,
-            Detail,
-        }
+        // ---- 色（枠の種類ごと：0 メイン、1 サブ、2 スペシャル、3 チャーム） ----
+        private static readonly Color Navy = Rgba(8, 30, 36, 0.88f);
+        private static readonly Color Navy2 = Rgba(12, 40, 47, 0.82f);
+        private static readonly Color Cyan = Rgba(143, 245, 228);
+        private static readonly Color Amber = Rgba(255, 191, 77);
+        private static readonly Color Up = Rgba(255, 162, 58);
+        private static readonly Color Down = Rgba(90, 169, 255);
+        private static readonly Color[] BlockA = { Rgba(18, 120, 107), Rgba(31, 111, 196), Rgba(176, 75, 255), Rgba(215, 154, 44) };
+        private static readonly Color[] BlockB = { Rgba(11, 82, 73), Rgba(20, 74, 138), Rgba(255, 79, 184), Rgba(154, 101, 18) };
+        private static readonly Color[] CursorA = { Rgba(15, 111, 99), Rgba(22, 80, 140, 0.95f), Rgba(106, 31, 138), Rgba(122, 82, 18) };
+        private static readonly Color[] CursorB = { Rgba(31, 174, 154), Rgba(28, 110, 190, 0.85f), Rgba(179, 51, 143), Rgba(184, 128, 31) };
+        private static readonly Color[] PillA = { Rgba(18, 120, 107), Rgba(31, 111, 196), Rgba(176, 75, 255), Rgba(215, 154, 44) };
+        private static readonly Color[] PillB = { Rgba(34, 194, 173), Rgba(58, 155, 255), Rgba(255, 79, 184), Rgba(255, 191, 77) };
+        private static readonly Color[] SlotText = { Rgba(127, 216, 200), Rgba(140, 198, 255), Rgba(255, 155, 224), Rgba(255, 217, 138) };
 
-        /// <summary>行1つ。選ぶ（クリック・Enter）と Activate、→ か「詳細」で Detail。</summary>
+        /// <summary>一覧の行1つ。Weapon と Charm がどちらも null なら「はずす」。</summary>
         private sealed class Row
         {
-            public string Icon;
-            public string Caption;
-            public string Title;
-            public string Note;
-            public string Badge;
-            public string Right;
-            public bool Disabled;
-            public Action Activate;
-            public Action Detail;
-            public VisualElement Element;
+            public WeaponDef Weapon;
+            public AbilityDef Charm;
+            public bool IsCurrent;
+            public bool Fits;
+            public JkShape Element;
+
+            public bool IsRemove => Weapon == null && Charm == null;
         }
 
         private VisualElement _root;
-        private Label _back;
-        private Label _title;
-        private Label _pill;
-        private VisualElement _body;
+        private Label _mode;
         private Label _message;
         private Label _memory;
-        private readonly VisualElement[] _gems = new VisualElement[3];
+        private Label _capacity;
+        private Label _critical;
+        private JkCells _cells;
+        private VisualElement _slots;
+        private VisualElement _listHeadText;
+        private JkShape _listHead;
+        private ScrollView _list;
+        private JkScrollBar _scrollBar;
+        private VisualElement _detail;
+        private VisualElement _keys;
+        private VisualElement _keysRight;
+        private readonly JkShape[] _tabs = new JkShape[3];
+        private readonly Label[] _levels = new Label[3];
+        private readonly VisualElement[] _tabArts = new VisualElement[3];
+        private readonly JkShape[] _slotCards = new JkShape[4];
 
         private GameDatabase _database;
         private GameProgress _progress;
         private Action _onClosed;
 
-        private Page _page;
         private Hand _hand;
-        private WeaponSlot _slot;
+        private int _leftCursor;
+        private bool _listFocused;
         private readonly List<Row> _rows = new List<Row>();
-        private ScrollView _scroll;
-        private int _cursor;
-
-        // 詳細を開く前の一覧（もどる先）と、そこでのカーソル
-        private Page _listPage;
         private int _listCursor;
-        private Action _detailSet;
-        private bool _detailCanSet;
-        private VisualElement _setButton;
 
         public bool IsOpen => _database != null;
 
@@ -104,8 +116,11 @@ namespace JeanKenChan.Game.Jakecchi
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _onClosed = onClosed;
             _message.text = string.Empty;
+            _hand = Hand.Gu;
+            _leftCursor = 0;
+            _listFocused = false;
             SetVisible(_root, true);
-            ShowHome(0);
+            RefreshAll(-1);
         }
 
         public void Close()
@@ -123,7 +138,7 @@ namespace JeanKenChan.Game.Jakecchi
             onClosed?.Invoke();
         }
 
-        /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / esc）。</summary>
+        /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / left / esc / q / e / r）。</summary>
         public void DevKey(string key)
         {
             if (!IsOpen)
@@ -143,10 +158,20 @@ namespace JeanKenChan.Game.Jakecchi
                     Confirm();
                     break;
                 case "right":
-                    OpenDetailAtCursor();
+                    Right();
                     break;
+                case "left":
                 case "esc":
                     Back();
+                    break;
+                case "q":
+                    SwitchHand(-1);
+                    break;
+                case "e":
+                    SwitchHand(1);
+                    break;
+                case "r":
+                    ResetToAuto();
                     break;
             }
         }
@@ -174,513 +199,566 @@ namespace JeanKenChan.Game.Jakecchi
             }
             else if (keyboard.rightArrowKey.wasPressedThisFrame)
             {
-                OpenDetailAtCursor();
+                Right();
             }
             else if (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame ||
                      keyboard.leftArrowKey.wasPressedThisFrame)
             {
                 Back();
             }
-        }
-
-        // ---- ページ ----
-
-        private void ShowHome(int cursor)
-        {
-            _page = Page.Home;
-            SetHeader(false, "ジャケッチ", null, null);
-            var deck = Deck();
-            var rows = new List<Row>();
-            for (var i = 0; i < Hands.Length; i++)
+            else if (keyboard.qKey.wasPressedThisFrame)
             {
-                var hand = Hands[i];
-                var main = deck.Get(hand, WeaponSlot.Main);
-                rows.Add(new Row
-                {
-                    Icon = "jk-icon--" + HandKeys[i],
-                    Caption = "メイン " + (main != null ? main.Name : "（なし）"),
-                    Title = ArtsText.HandLabel(hand),
-                    Right = "Lv" + _progress.Stats[hand].Level,
-                    Activate = () => ShowSlots(hand, 0),
-                });
+                SwitchHand(-1);
             }
-
-            rows.Add(new Row
+            else if (keyboard.eKey.wasPressedThisFrame)
             {
-                Icon = "jk-icon--charm",
-                Caption = "チャーム",
-                Title = deck.Ability != null ? deck.Ability.Name : "（なし）",
-                Activate = () => ShowCharms(),
-            });
-
-            if (PlayerLoadout.IsManual(_progress))
-            {
-                rows.Add(new Row
-                {
-                    Icon = "jk-icon--none",
-                    Caption = "選んだ組み合わせを消して、入る中でいちばん強いものにする",
-                    Title = "おまかせに戻す",
-                    Activate = () =>
-                    {
-                        PlayerLoadout.ResetToAuto(_progress);
-                        _message.text = "おまかせに戻した";
-                        ShowHome(_cursor);
-                    },
-                });
+                SwitchHand(1);
             }
-
-            rows.Add(new Row { Icon = "jk-icon--none", Caption = PlayerLoadout.IsManual(_progress) ? string.Empty : "いまは おまかせ", Title = "とじる", Activate = Close });
-            Fill(rows, true, cursor);
-        }
-
-        private void ShowSlots(Hand hand, int cursor)
-        {
-            _page = Page.Slots;
-            _hand = hand;
-            SetHeader(true, null, ArtsText.HandLabel(hand), "jk-pill--" + HandKeys[HandIndex(hand)]);
-            var deck = Deck();
-            var rows = new List<Row>();
-            foreach (var slot in Slots)
+            else if (keyboard.rKey.wasPressedThisFrame)
             {
-                var weapon = deck.Get(hand, slot);
-                rows.Add(new Row
-                {
-                    Icon = weapon != null ? "jk-icon--" + HandKeys[HandIndex(hand)] : "jk-icon--none",
-                    Caption = ArtsText.SlotLabel(slot),
-                    Title = weapon != null ? weapon.Name : "（なし）",
-                    Badge = null,
-                    Right = (weapon != null ? "メモリ" + weapon.Cost + "　" : string.Empty) + "›",
-                    Activate = () => ShowArts(slot, -1),
-                });
+                ResetToAuto();
             }
-
-            Fill(rows, false, cursor);
-        }
-
-        private void ShowArts(WeaponSlot slot, int cursor)
-        {
-            _page = Page.Arts;
-            _slot = slot;
-            var handKey = HandKeys[HandIndex(_hand)];
-            SetHeader(true, null, ArtsText.SlotLabel(slot), "jk-pill--" + handKey);
-            _back.text = "◀ " + ArtsText.HandLabel(_hand);
-
-            var current = Deck().Get(_hand, slot);
-            var rows = new List<Row>();
-            var currentIndex = 0;
-            if (slot != WeaponSlot.Main)
-            {
-                rows.Add(new Row
-                {
-                    Icon = "jk-icon--none",
-                    Title = "（はずす）",
-                    Caption = "この枠を空ける",
-                    Badge = current == null ? "空き" : null,
-                    Activate = () => SetArt(null),
-                });
-            }
-
-            var arts = PlayerLoadout.LearnedArts(_database, _progress, _hand, slot);
-            foreach (var weapon in arts)
-            {
-                var isCurrent = current != null && current.Id == weapon.Id;
-                if (isCurrent)
-                {
-                    currentIndex = rows.Count;
-                }
-
-                var fits = isCurrent || PlayerLoadout.FitsArt(_database, _progress, _hand, slot, weapon);
-                rows.Add(new Row
-                {
-                    Icon = "jk-icon--" + handKey,
-                    Title = weapon.Name,
-                    Caption = "メモリ" + weapon.Cost + "　威力 " + weapon.Power,
-                    Note = fits ? null : "メモリ不足",
-                    Badge = isCurrent ? "セット中" : null,
-                    Disabled = !fits,
-                    Activate = () => SetArt(weapon),
-                    Detail = () => ShowArtDetail(weapon),
-                });
-            }
-
-            Fill(rows, true, cursor >= 0 ? cursor : currentIndex);
-            if (arts.Count == 0)
-            {
-                _scroll.Add(MakeLabel("まだ覚えた" + ArtsText.SlotLabel(slot) + "がない", "jk-empty"));
-            }
-        }
-
-        private void ShowCharms(int cursor = -1)
-        {
-            _page = Page.Charms;
-            SetHeader(true, null, "チャーム", "jk-pill--charm");
-            var current = Deck().Ability;
-            var rows = new List<Row>
-            {
-                new Row
-                {
-                    Icon = "jk-icon--none",
-                    Title = "（はずす）",
-                    Caption = "チャームを付けない",
-                    Badge = current == null ? "空き" : null,
-                    Activate = () => SetCharm(null),
-                },
-            };
-            var currentIndex = 0;
-            var charms = PlayerLoadout.OwnedCharms(_database, _progress);
-            foreach (var charm in charms)
-            {
-                var isCurrent = current != null && current.Id == charm.Id;
-                if (isCurrent)
-                {
-                    currentIndex = rows.Count;
-                }
-
-                var fits = isCurrent || PlayerLoadout.FitsCharm(_database, _progress, charm);
-                rows.Add(new Row
-                {
-                    Icon = "jk-icon--charm",
-                    Title = charm.Name,
-                    Caption = "メモリ" + charm.Cost,
-                    Note = fits ? null : "メモリ不足",
-                    Badge = isCurrent ? "付けている" : null,
-                    Disabled = !fits,
-                    Activate = () => SetCharm(charm),
-                    Detail = () => ShowCharmDetail(charm),
-                });
-            }
-
-            Fill(rows, true, cursor >= 0 ? cursor : currentIndex);
-            if (charms.Count == 0)
-            {
-                _scroll.Add(MakeLabel("まだチャームを持っていない", "jk-empty"));
-            }
-        }
-
-        private void ShowArtDetail(WeaponDef weapon)
-        {
-            var current = Deck().Get(_hand, _slot);
-            var isCurrent = current != null && current.Id == weapon.Id;
-            var fits = isCurrent || PlayerLoadout.FitsArt(_database, _progress, _hand, _slot, weapon);
-            OpenDetail(
-                "jk-icon--" + HandKeys[HandIndex(_hand)],
-                weapon.Name,
-                ArtsText.HandLabel(_hand) + "・" + ArtsText.SlotLabel(_slot),
-                "jk-pill--" + HandKeys[HandIndex(_hand)],
-                new[] { ("威力", weapon.Power.ToString()), ("メモリ", weapon.Cost.ToString()) },
-                ArtsText.ArtEffects(weapon),
-                "覚え方：" + ArtsText.ArtObtain(weapon),
-                isCurrent ? "セット中" : fits ? "セットする" : "メモリ不足",
-                !isCurrent && fits,
-                () => SetArt(weapon));
-        }
-
-        private void ShowCharmDetail(AbilityDef charm)
-        {
-            var current = Deck().Ability;
-            var isCurrent = current != null && current.Id == charm.Id;
-            var fits = isCurrent || PlayerLoadout.FitsCharm(_database, _progress, charm);
-            OpenDetail(
-                "jk-icon--charm",
-                charm.Name,
-                "チャーム",
-                "jk-pill--charm",
-                new[] { ("メモリ", charm.Cost.ToString()) },
-                charm.Description,
-                "手に入れ方：" + ArtsText.CharmObtain(charm),
-                isCurrent ? "付けている" : fits ? "付ける" : "メモリ不足",
-                !isCurrent && fits,
-                () => SetCharm(charm));
-        }
-
-        private void OpenDetail(
-            string icon,
-            string name,
-            string pill,
-            string pillClass,
-            (string caption, string value)[] stats,
-            string effect,
-            string obtain,
-            string buttonText,
-            bool canSet,
-            Action set)
-        {
-            _listPage = _page;
-            _listCursor = _cursor;
-            _page = Page.Detail;
-            _detailSet = set;
-            _detailCanSet = canSet;
-            SetHeader(true, null, pill, pillClass);
-            _back.text = "◀ 一覧";
-            ClearBody();
-
-            var detail = new VisualElement();
-            detail.AddToClassList("jk-detail");
-            var iconElement = new VisualElement { pickingMode = PickingMode.Ignore };
-            iconElement.AddToClassList("jk-detail-icon");
-            iconElement.AddToClassList(icon);
-            detail.Add(iconElement);
-            detail.Add(MakeLabel(name, "jk-detail-name", "f-head"));
-
-            var statRow = new VisualElement();
-            statRow.AddToClassList("jk-detail-stats");
-            foreach (var (caption, value) in stats)
-            {
-                var box = new VisualElement();
-                box.AddToClassList("jk-stat");
-                box.Add(MakeLabel(caption, "jk-stat-caption", "f-bold"));
-                box.Add(MakeLabel(value, "jk-stat-value", "f-head"));
-                statRow.Add(box);
-            }
-
-            detail.Add(statRow);
-            detail.Add(MakeLabel(effect, "jk-detail-effect", "f-bold"));
-            detail.Add(MakeLabel(obtain, "jk-detail-obtain"));
-
-            _setButton = MakeLabel(buttonText, "jk-set-button", "f-head");
-            _setButton.pickingMode = PickingMode.Position;
-            _setButton.AddToClassList(CursorClass);
-            _setButton.EnableInClassList(DisabledClass, !canSet);
-            _setButton.RegisterCallback<ClickEvent>(_ => Confirm());
-            detail.Add(_setButton);
-            _body.Add(detail);
-        }
-
-        // ---- 付け替え ----
-
-        private void SetArt(WeaponDef weapon)
-        {
-            if (weapon != null && !PlayerLoadout.FitsArt(_database, _progress, _hand, _slot, weapon))
-            {
-                _message.text = "メモリ不足";
-                return;
-            }
-
-            PlayerLoadout.SetArt(_database, _progress, _hand, _slot, weapon);
-            _message.text = weapon != null ? weapon.Name + " をセットした" : ArtsText.SlotLabel(_slot) + "をはずした";
-            ShowSlots(_hand, Array.IndexOf(Slots, _slot));
-        }
-
-        private void SetCharm(AbilityDef charm)
-        {
-            if (charm != null && !PlayerLoadout.FitsCharm(_database, _progress, charm))
-            {
-                _message.text = "メモリ不足";
-                return;
-            }
-
-            PlayerLoadout.SetCharm(_database, _progress, charm);
-            _message.text = charm != null ? "チャーム「" + charm.Name + "」を付けた" : "チャームをはずした";
-            ShowHome(3);
         }
 
         // ---- 操作 ----
 
+        private bool CharmSelected => _leftCursor == CharmIndex;
+
+        private WeaponSlot Slot => Slots[Math.Min(_leftCursor, Slots.Length - 1)];
+
         private void MoveCursor(int delta)
         {
-            if (_page == Page.Detail || _rows.Count == 0)
+            if (_listFocused)
             {
-                return;
-            }
-
-            SetCursor((_cursor + delta + _rows.Count) % _rows.Count);
-        }
-
-        private void Confirm()
-        {
-            if (_page == Page.Detail)
-            {
-                if (_detailCanSet)
+                if (_rows.Count > 0)
                 {
-                    _detailSet?.Invoke();
+                    SetListCursor((_listCursor + delta + _rows.Count) % _rows.Count);
                 }
 
                 return;
             }
 
-            if (_cursor < 0 || _cursor >= _rows.Count)
-            {
-                return;
-            }
-
-            var row = _rows[_cursor];
-            if (row.Disabled)
-            {
-                _message.text = "メモリ不足";
-                return;
-            }
-
-            row.Activate?.Invoke();
+            SelectLeft((_leftCursor + delta + _slotCards.Length) % _slotCards.Length);
         }
 
-        private void OpenDetailAtCursor()
+        private void Confirm()
         {
-            if (_page == Page.Detail || _cursor < 0 || _cursor >= _rows.Count)
+            if (!_listFocused)
             {
+                FocusList();
                 return;
             }
 
-            var row = _rows[_cursor];
-            if (row.Detail != null)
+            if (_listCursor >= 0 && _listCursor < _rows.Count)
             {
-                row.Detail();
+                Apply(_rows[_listCursor]);
             }
-            else if (_page == Page.Home || _page == Page.Slots)
+        }
+
+        private void Right()
+        {
+            if (!_listFocused)
             {
-                // 手や枠の行では、→ は「次へ」と同じ
-                row.Activate?.Invoke();
+                FocusList();
             }
         }
 
         private void Back()
         {
-            switch (_page)
+            if (_listFocused)
             {
-                case Page.Home:
-                    Close();
-                    break;
-                case Page.Slots:
-                    ShowHome(HandIndex(_hand));
-                    break;
-                case Page.Arts:
-                    ShowSlots(_hand, Array.IndexOf(Slots, _slot));
-                    break;
-                case Page.Charms:
-                    ShowHome(3);
-                    break;
-                case Page.Detail:
-                    if (_listPage == Page.Charms)
-                    {
-                        ShowCharms(_listCursor);
-                    }
-                    else
-                    {
-                        ShowArts(_slot, _listCursor);
-                    }
-
-                    break;
+                _listFocused = false;
+                RefreshAll(-1);
             }
+            else
+            {
+                Close();
+            }
+        }
+
+        private void SelectLeft(int index)
+        {
+            _leftCursor = index;
+            _listFocused = false;
+            RefreshAll(-1);
+        }
+
+        private void SelectHand(Hand hand)
+        {
+            _hand = hand;
+            if (CharmSelected)
+            {
+                // チャームは手に関係ないので、手を切りかえたらメインアーツの枠にする
+                _leftCursor = 0;
+            }
+
+            _listFocused = false;
+            RefreshAll(-1);
+        }
+
+        private void SwitchHand(int delta)
+        {
+            var index = (HandIndex(_hand) + delta + Hands.Length) % Hands.Length;
+            SelectHand(Hands[index]);
+        }
+
+        private void FocusList()
+        {
+            if (_rows.Count == 0)
+            {
+                _message.text = CharmSelected ? "まだチャームを持っていない" : "まだ覚えた" + ArtsText.SlotLabel(Slot) + "がない";
+                return;
+            }
+
+            _listFocused = true;
+            RefreshAll(-1);
+        }
+
+        private void Apply(Row row)
+        {
+            if (row.IsCurrent)
+            {
+                // もうセットしているものを選んだら、何も変えずに左の列へもどる
+                _listFocused = false;
+                RefreshAll(-1);
+                return;
+            }
+
+            if (!row.Fits)
+            {
+                _message.text = "メモリ不足";
+                return;
+            }
+
+            if (CharmSelected)
+            {
+                PlayerLoadout.SetCharm(_database, _progress, row.Charm);
+                _message.text = row.Charm != null ? "チャーム「" + row.Charm.Name + "」を付けた" : "チャームをはずした";
+            }
+            else
+            {
+                PlayerLoadout.SetArt(_database, _progress, _hand, Slot, row.Weapon);
+                _message.text = row.Weapon != null && !row.Weapon.IsBareHand
+                    ? row.Weapon.Name + " をセットした"
+                    : ArtsText.SlotLabel(Slot) + "をはずした";
+            }
+
+            _listFocused = false;
+            RefreshAll(-1);
+        }
+
+        private void ResetToAuto()
+        {
+            if (!PlayerLoadout.IsManual(_progress))
+            {
+                return;
+            }
+
+            PlayerLoadout.ResetToAuto(_progress);
+            _message.text = "おまかせにした";
+            _listFocused = false;
+            RefreshAll(-1);
         }
 
         // ---- 画面を組む ----
 
         private Deck Deck() => PlayerLoadout.Build(_database, _progress);
 
-        private void SetHeader(bool showBack, string title, string pill, string pillClass)
-        {
-            SetVisible(_back, showBack);
-            _back.text = "◀ もどる";
-            _title.text = title ?? string.Empty;
-            SetVisible(_pill, pill != null);
-            _pill.text = pill ?? string.Empty;
-            foreach (var name in new[] { "jk-pill--gu", "jk-pill--choki", "jk-pill--pa", "jk-pill--charm" })
-            {
-                _pill.EnableInClassList(name, name == pillClass);
-            }
+        /// <summary>左の列で選んでいる枠の種類（0 メイン、1 サブ、2 スペシャル、3 チャーム）。</summary>
+        private int Kind => _leftCursor;
 
-            for (var i = 0; i < _gems.Length; i++)
-            {
-                _gems[i].EnableInClassList(SelectedClass, _page != Page.Home && _page != Page.Charms &&
-                                                          !(_page == Page.Detail && _listPage == Page.Charms) && Hands[i] == _hand);
-            }
-
-            UpdateMemory();
-        }
-
-        private void UpdateMemory()
+        /// <summary>ぜんぶ作り直す。listCursor が負なら、一覧のカーソルはセットしているものに合わせる。</summary>
+        private void RefreshAll(int listCursor)
         {
             var deck = Deck();
-            var capacity = _progress.Stats.CostCapacity;
-            _memory.text = "メモリ " + deck.TotalCost + " / " + capacity;
-            _memory.EnableInClassList("is-over", deck.TotalCost > capacity);
+            var manual = PlayerLoadout.IsManual(_progress);
+            _mode.text = "アーツとチャームをセットする" + (manual ? string.Empty : "　いまは おまかせ");
+
+            for (var i = 0; i < Hands.Length; i++)
+            {
+                var selected = Hands[i] == _hand;
+                _tabs[i].EnableInClassList(SelectedClass, selected);
+                _tabs[i].FillA = selected ? Rgba(15, 133, 119) : Navy;
+                _tabs[i].FillB = selected ? Rgba(34, 191, 169) : Navy;
+                _tabs[i].Glow = selected ? WithAlpha(Cyan, 0.35f) : Color.clear;
+                _tabs[i].GlowSize = selected ? 18 : 0;
+                _tabs[i].Redraw();
+                _tabArts[i].style.display = selected ? DisplayStyle.Flex : DisplayStyle.None;
+                var handStats = _progress.Stats[Hands[i]];
+                _levels[i].text = "Lv" + handStats.Level + " 攻撃力" + handStats.Attack;
+            }
+
+            BuildSlots(deck);
+            BuildList(deck, listCursor);
+            RefreshDetail();
+            RefreshFocus();
         }
 
-        private void ClearBody()
+        /// <summary>左と真ん中のどちらを操作しているかで変わるもの（左のカーソルの光り方、キーの案内）。</summary>
+        private void RefreshFocus()
         {
-            _body.Clear();
+            for (var i = 0; i < _slotCards.Length; i++)
+            {
+                StyleCard(_slotCards[i], i, i == _leftCursor);
+            }
+
+            var manual = _progress != null && PlayerLoadout.IsManual(_progress);
+            _keys.Clear();
+            _keysRight.Clear();
+            if (_listFocused)
+            {
+                _keys.Add(MakeKeyItem(new[] { "↑↓" }, "選ぶ"));
+                _keys.Add(MakeKeyItem(new[] { "ENTER" }, CharmSelected ? "付ける" : "セット"));
+                _keys.Add(MakeKeyItem(new[] { "ESC", "←" }, "枠にもどる", Back));
+                _keys.Add(MakeKeyItem(new[] { "ホイール" }, "一覧を動かす"));
+                _keysRight.Add(MakeKeyItem(Array.Empty<string>(), "とじる", Close));
+            }
+            else
+            {
+                _keys.Add(MakeKeyItem(new[] { "↑↓" }, "枠を選ぶ"));
+                _keys.Add(MakeKeyItem(new[] { "ENTER", "→" }, "一覧へ"));
+                _keys.Add(MakeKeyItem(new[] { "Q", "E" }, "手を切りかえ"));
+                if (manual)
+                {
+                    _keys.Add(MakeKeyItem(new[] { "R" }, "おまかせ", ResetToAuto));
+                }
+
+                _keysRight.Add(MakeKeyItem(new[] { "ESC" }, "とじる", Close));
+            }
+        }
+
+        private void BuildSlots(Deck deck)
+        {
+            _slots.Clear();
+            // 枠の絵は、どの手かではなく枠の格（流れ星。ButtonIcons.uss）。空の枠はうすく出す
+            for (var i = 0; i < Slots.Length; i++)
+            {
+                var weapon = deck.Get(_hand, Slots[i]);
+                var shown = weapon ?? (Slots[i] == WeaponSlot.Main ? WeaponDef.BareHand(_hand) : null);
+                _slotCards[i] = MakeSlotCard(
+                    i,
+                    "jk-icon--" + SlotIcons[i],
+                    ArtsText.SlotLabel(Slots[i]),
+                    shown != null ? shown.Name : string.Empty,
+                    shown != null ? "ダメージ " + DamageOf(shown) : null,
+                    weapon == null);
+            }
+
+            var charm = deck.Ability;
+            _slotCards[CharmIndex] = MakeSlotCard(
+                CharmIndex,
+                charm != null ? "jk-icon--charm" : "jk-icon--none",
+                "チャーム",
+                charm != null ? charm.Name : string.Empty,
+                charm != null ? "メモリ " + charm.Cost : null);
+        }
+
+        private JkShape MakeSlotCard(int index, string icon, string caption, string name, string memory, bool dimIcon = false)
+        {
+            const float Block = 118f;
+            var card = new JkShape { BlockWidth = Block, BlockA = BlockA[index], BlockB = BlockB[index], BlockStripes = index == 2 };
+            card.AddToClassList("jk-card");
+            card.AddToClassList(index == 0 ? "jk-card--main" : index == 1 ? "jk-card--sub" : index == 2 ? "jk-card--special" : "jk-card--charm");
+
+            var height = index == 2 ? 118f : 100f;
+            var shiftAtMiddle = height / 2f * card.Slant;
+
+            // 色のブロックの真ん中にアイコン
+            var iconSize = index == CharmIndex ? 52f : 62f;
+            var iconElement = MakeIcon("jk-card-icon", icon);
+            iconElement.style.width = iconSize;
+            iconElement.style.height = iconSize;
+            iconElement.style.left = shiftAtMiddle + Block / 2f - iconSize / 2f;
+            if (dimIcon)
+            {
+                iconElement.style.opacity = 0.35f;
+            }
+
+            iconElement.style.top = (height - iconSize) / 2f;
+            card.Add(iconElement);
+
+            // ブロックの右上に、枠の種類の線（メイン1本・サブ2本・スペシャル3本）
+            if (index < Slots.Length)
+            {
+                var marks = index + 1;
+                var rank = new VisualElement { pickingMode = PickingMode.Ignore };
+                rank.AddToClassList("jk-rank");
+                var blockRightAtMarks = Block + (height - 18f) * card.Slant;
+                rank.style.left = blockRightAtMarks - 12f - (14f + (marks - 1) * 12f);
+                for (var m = 0; m < marks; m++)
+                {
+                    var mark = new JkShape { FillA = new Color(1, 1, 1, 0.9f), FillB = new Color(1, 1, 1, 0.9f), pickingMode = PickingMode.Ignore };
+                    mark.AddToClassList("jk-rank-mark");
+                    if (m == 0)
+                    {
+                        mark.style.marginLeft = 0;
+                    }
+
+                    rank.Add(mark);
+                }
+
+                card.Add(rank);
+            }
+
+            var body = new VisualElement { pickingMode = PickingMode.Ignore };
+            body.AddToClassList("jk-card-body");
+            body.style.left = shiftAtMiddle + Block + 26f;
+            body.style.right = 30f;
+            var texts = new VisualElement { pickingMode = PickingMode.Ignore };
+            texts.AddToClassList("jk-card-texts");
+            texts.Add(MakeLabel(name, "jk-card-name", "f-head"));
+            texts.Add(MakeLabel(caption, "jk-card-caption", "f-bold"));
+            body.Add(texts);
+            if (memory != null)
+            {
+                body.Add(MakeLabel(memory, "jk-card-memory", "f-bold"));
+            }
+
+            card.Add(body);
+
+            card.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (evt.button != 0)
+                {
+                    return;
+                }
+
+                // クリックした枠の一覧へ
+                _leftCursor = index;
+                _listFocused = false;
+                RefreshAll(-1);
+                FocusList();
+            });
+            _slots.Add(card);
+            return card;
+        }
+
+        /// <summary>枠のカードの色。選んでいる枠は、枠の色の塗りに水色のふち。一覧を操作しているあいだは光を弱める。</summary>
+        private void StyleCard(JkShape card, int index, bool cursor)
+        {
+            if (card == null)
+            {
+                return;
+            }
+
+            card.EnableInClassList(CursorClass, cursor);
+            if (cursor)
+            {
+                card.FillA = CursorA[index];
+                card.FillB = CursorB[index];
+                card.Border = _listFocused ? WithAlpha(Cyan, 0.6f) : Cyan;
+                card.BorderWidth = 3;
+                card.Glow = _listFocused ? Color.clear : WithAlpha(Cyan, 0.45f);
+                card.GlowSize = _listFocused ? 0 : 30;
+            }
+            else if (index == 2)
+            {
+                card.FillA = Rgba(60, 14, 70, 0.92f);
+                card.FillB = Rgba(20, 16, 44, 0.92f);
+                card.Border = Rgba(255, 79, 184, 0.55f);
+                card.BorderWidth = 2;
+                card.Glow = Rgba(176, 75, 255, 0.35f);
+                card.GlowSize = 26;
+            }
+            else
+            {
+                card.FillA = Navy;
+                card.FillB = Navy;
+                card.Border = Color.clear;
+                card.BorderWidth = 0;
+                card.Glow = Color.clear;
+                card.GlowSize = 0;
+            }
+
+            card.Redraw();
+        }
+
+        private void BuildList(Deck deck, int cursor)
+        {
+            _list.Clear();
             _rows.Clear();
-            _scroll = null;
-            _setButton = null;
-        }
+            var currentIndex = 0;
+            string iconClass;
 
-        private void Fill(List<Row> rows, bool scroll, int cursor)
-        {
-            ClearBody();
-            VisualElement container = _body;
-            if (scroll)
+            if (CharmSelected)
             {
-                _scroll = new ScrollView(ScrollViewMode.Vertical);
-                _scroll.AddToClassList("jk-scroll");
-                _scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-                _body.Add(_scroll);
-                container = _scroll;
+                iconClass = "jk-icon--charm";
+                var current = deck.Ability;
+                _rows.Add(new Row { IsCurrent = current == null, Fits = true });
+                foreach (var charm in PlayerLoadout.OwnedCharms(_database, _progress))
+                {
+                    var isCurrent = current != null && current.Id == charm.Id;
+                    if (isCurrent)
+                    {
+                        currentIndex = _rows.Count;
+                    }
+
+                    _rows.Add(new Row
+                    {
+                        Charm = charm,
+                        IsCurrent = isCurrent,
+                        Fits = isCurrent || PlayerLoadout.FitsCharm(_database, _progress, charm),
+                    });
+                }
+            }
+            else
+            {
+                var slot = Slot;
+                iconClass = "jk-icon--" + HandKeys[HandIndex(_hand)];
+                var current = deck.Get(_hand, slot);
+                if (slot != WeaponSlot.Main)
+                {
+                    _rows.Add(new Row { IsCurrent = current == null, Fits = true });
+                }
+                else
+                {
+                    // メインアーツを付けない＝素手
+                    _rows.Add(new Row { Weapon = WeaponDef.BareHand(_hand), IsCurrent = current == null, Fits = true });
+                }
+
+                foreach (var weapon in PlayerLoadout.LearnedArts(_database, _progress, _hand, slot))
+                {
+                    var isCurrent = current != null && current.Id == weapon.Id;
+                    if (isCurrent)
+                    {
+                        currentIndex = _rows.Count;
+                    }
+
+                    _rows.Add(new Row
+                    {
+                        Weapon = weapon,
+                        IsCurrent = isCurrent,
+                        Fits = isCurrent || PlayerLoadout.FitsArt(_database, _progress, _hand, slot, weapon),
+                    });
+                }
             }
 
-            foreach (var row in rows)
+            for (var i = 0; i < _rows.Count; i++)
             {
-                var index = _rows.Count;
-                _rows.Add(row);
-                row.Element = BuildRow(row, index);
-                container.Add(row.Element);
+                _rows[i].Element = BuildRow(_rows[i], i, iconClass);
+                _list.Add(_rows[i].Element);
             }
 
-            SetCursor(Mathf.Clamp(cursor, 0, Math.Max(0, rows.Count - 1)));
+            // 「はずす」しかないときは、覚えたものがないと書く
+            var learned = _rows.Count(r => r.Charm != null || (r.Weapon != null && !r.Weapon.IsBareHand));
+            if (learned == 0)
+            {
+                _list.Add(MakeLabel(
+                    CharmSelected ? "まだチャームを持っていない" : "まだ覚えた" + ArtsText.SlotLabel(Slot) + "がない",
+                    "jk-empty", "f-bold"));
+            }
+
+            BuildListHead(learned);
+            _listCursor = Mathf.Clamp(cursor >= 0 ? cursor : currentIndex, 0, Math.Max(0, _rows.Count - 1));
+            UpdateListCursor(true);
+            _list.schedule.Execute(UpdateScrollBar);
         }
 
-        private VisualElement BuildRow(Row row, int index)
+        /// <summary>一覧の見出し：「グー サブアーツ　覚えたもの 5」。左の細い線は枠の色。</summary>
+        private void BuildListHead(int learned)
         {
-            var element = new VisualElement();
+            _listHeadText.Clear();
+            _listHead.Accent = PillB[Kind];
+            _listHead.Redraw();
+            if (CharmSelected)
+            {
+                var slotName = MakeLabel("チャーム", "f-bold");
+                slotName.style.color = SlotText[Kind];
+                _listHeadText.Add(slotName);
+                _listHeadText.Add(MakeLabel("　持っているもの " + learned, "f-bold"));
+                return;
+            }
+
+            var hand = MakeLabel(ArtsText.HandLabel(_hand), "f-bold");
+            hand.style.color = Cyan;
+            _listHeadText.Add(hand);
+            var slot = MakeLabel(ArtsText.SlotLabel(Slot), "f-bold");
+            slot.style.color = SlotText[Kind];
+            _listHeadText.Add(slot);
+            _listHeadText.Add(MakeLabel("　覚えたもの " + learned, "f-bold"));
+        }
+
+        private JkShape BuildRow(Row row, int index, string iconClass)
+        {
+            var element = new JkShape();
             element.AddToClassList("jk-row");
-            element.EnableInClassList(DisabledClass, row.Disabled);
+            element.EnableInClassList(DisabledClass, !row.Fits);
 
-            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList("jk-row-icon");
-            if (row.Icon != null)
-            {
-                icon.AddToClassList(row.Icon);
-            }
-
-            element.Add(icon);
+            var body = new VisualElement { pickingMode = PickingMode.Ignore };
+            body.AddToClassList("jk-row-body");
+            body.Add(MakeIcon("jk-row-icon", row.IsRemove ? "jk-icon--none" : iconClass));
 
             var texts = new VisualElement { pickingMode = PickingMode.Ignore };
             texts.AddToClassList("jk-row-texts");
-            if (!string.IsNullOrEmpty(row.Caption))
+            string title;
+            string sub;
+            if (row.Weapon != null)
             {
-                texts.Add(MakeLabel(row.Caption, "jk-row-caption", "f-bold"));
+                title = row.Weapon.Name;
+                sub = "メモリ " + row.Weapon.Cost + "　威力 " + row.Weapon.Power;
+            }
+            else if (row.Charm != null)
+            {
+                title = row.Charm.Name;
+                sub = "メモリ " + row.Charm.Cost;
+            }
+            else
+            {
+                title = "はずす";
+                sub = CharmSelected ? "チャームを付けない" : "この枠を空ける";
             }
 
-            texts.Add(MakeLabel(row.Title, "jk-row-title", "f-head"));
-            element.Add(texts);
-
-            if (!string.IsNullOrEmpty(row.Note))
+            if (!row.Fits)
             {
-                element.Add(MakeLabel(row.Note, "jk-row-note", "f-bold"));
+                sub += "　メモリ不足";
             }
 
-            if (!string.IsNullOrEmpty(row.Badge))
+            texts.Add(MakeLabel(title, "jk-row-title", "f-head"));
+            var subLabel = MakeLabel(sub, "jk-row-sub", "f-bold");
+            subLabel.EnableInClassList("is-short", !row.Fits);
+            texts.Add(subLabel);
+            body.Add(texts);
+
+            if (row.IsCurrent)
             {
-                element.Add(MakeLabel(row.Badge, "jk-badge", "f-bold"));
+                var badge = new JkShape { FillA = Amber, FillB = Amber, pickingMode = PickingMode.Ignore };
+                badge.AddToClassList("jk-badge");
+                badge.Add(MakeLabel(row.IsRemove ? "空き" : CharmSelected ? "付けている" : "セット中", "f-bold"));
+                body.Add(badge);
             }
 
-            if (!string.IsNullOrEmpty(row.Right))
+            if (row.Weapon != null)
             {
-                element.Add(MakeLabel(row.Right, "jk-row-right", "f-head"));
-            }
-
-            if (row.Detail != null)
-            {
-                var detail = MakeLabel("詳細", "jk-detail-button", "f-bold");
-                detail.pickingMode = PickingMode.Position;
-                detail.RegisterCallback<ClickEvent>(evt =>
+                // 右にダメージ。今セットしているものより上ならオレンジの ▲、下なら青の ▼
+                var damage = DamageOf(row.Weapon);
+                var right = new VisualElement { pickingMode = PickingMode.Ignore };
+                right.AddToClassList("jk-row-damage");
+                right.Add(MakeLabel(damage.ToString(), "jk-row-damage-value", "f-head"));
+                var current = CurrentDamage();
+                if (!row.IsCurrent && current.HasValue && damage != current.Value)
                 {
-                    evt.StopPropagation();
-                    SetCursor(index);
-                    row.Detail();
-                });
-                element.Add(detail);
+                    var diff = MakeLabel((damage > current.Value ? "▲" : "▼") + Math.Abs(damage - current.Value), "jk-row-damage-diff", "f-head");
+                    diff.style.color = damage > current.Value ? Up : Down;
+                    right.Add(diff);
+                }
+
+                body.Add(right);
             }
 
-            element.RegisterCallback<PointerEnterEvent>(_ => SetCursor(index, false));
+            element.Add(body);
+            StyleRow(element, false);
+
+            element.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                // マウスを乗せた行の詳細を右に出す
+                if (!_listFocused)
+                {
+                    _listFocused = true;
+                    RefreshFocus();
+                }
+
+                SetListCursor(index, false);
+            });
             element.RegisterCallback<ClickEvent>(evt =>
             {
                 if (evt.button != 0)
@@ -688,33 +766,381 @@ namespace JeanKenChan.Game.Jakecchi
                     return;
                 }
 
-                SetCursor(index, false);
-                Confirm();
+                _listFocused = true;
+                SetListCursor(index, false);
+                Apply(row);
             });
             return element;
         }
 
-        private void SetCursor(int index, bool scrollTo = true)
+        /// <summary>一覧の行の色。カーソルの行は明るい水色の地に濃い字、左に琥珀色の線。</summary>
+        private static void StyleRow(JkShape element, bool cursor)
         {
-            if (_rows.Count == 0)
+            element.EnableInClassList(CursorClass, cursor);
+            element.FillA = cursor ? Rgba(214, 255, 247) : Navy2;
+            element.FillB = element.FillA;
+            element.Glow = cursor ? WithAlpha(Cyan, 0.45f) : Color.clear;
+            element.GlowSize = cursor ? 22 : 0;
+            element.Accent = cursor ? Amber : Color.clear;
+            element.AccentWidth = cursor ? 8 : 0;
+            element.Redraw();
+        }
+
+        private void SetListCursor(int index, bool scrollTo = true)
+        {
+            _listCursor = index;
+            UpdateListCursor(scrollTo);
+            RefreshDetail();
+        }
+
+        private void UpdateListCursor(bool scrollTo)
+        {
+            for (var i = 0; i < _rows.Count; i++)
             {
-                _cursor = 0;
+                var cursor = _listFocused && i == _listCursor;
+                if (_rows[i].Element.ClassListContains(CursorClass) != cursor || i == _listCursor)
+                {
+                    StyleRow(_rows[i].Element, cursor);
+                }
+            }
+
+            if (scrollTo && _listCursor >= 0 && _listCursor < _rows.Count)
+            {
+                var target = _rows[_listCursor].Element;
+
+                // 作ったばかりの行は大きさがまだ決まっていないので、並びが決まってから動かす
+                _list.schedule.Execute(() =>
+                {
+                    _list.ScrollTo(target);
+                    UpdateScrollBar();
+                });
+            }
+        }
+
+        /// <summary>一覧のスクロールの印。ぜんぶ見えているときは出さない。</summary>
+        private void UpdateScrollBar()
+        {
+            var viewport = _list.contentViewport.layout.height;
+            var content = _list.contentContainer.layout.height;
+            if (float.IsNaN(viewport) || float.IsNaN(content) || content <= viewport + 1f)
+            {
+                _scrollBar.style.display = DisplayStyle.None;
                 return;
             }
 
-            _cursor = index;
-            for (var i = 0; i < _rows.Count; i++)
+            _scrollBar.style.display = DisplayStyle.Flex;
+            _scrollBar.Size = viewport / content;
+            _scrollBar.Start = _list.scrollOffset.y / content;
+            _scrollBar.Redraw();
+        }
+
+        /// <summary>右の列。一覧を選んでいるあいだはカーソルの行、左の列ではいま入っているもの。</summary>
+        private void RefreshDetail()
+        {
+            _detail.Clear();
+            var deck = Deck();
+            var capacity = _progress.Stats.CostCapacity;
+            var total = deck.TotalCost;
+            int? after = null;
+
+            Row row = null;
+            if (_listFocused && _listCursor >= 0 && _listCursor < _rows.Count)
             {
-                _rows[i].Element.EnableInClassList(CursorClass, i == _cursor);
+                row = _rows[_listCursor];
             }
 
-            if (scrollTo && _scroll != null)
+            WeaponDef weapon;
+            AbilityDef charm;
+            if (row != null)
             {
-                var target = _rows[_cursor].Element;
-
-                // 作ったばかりの行は大きさがまだ決まっていないので、並びが決まってから動かす
-                _scroll.schedule.Execute(() => _scroll.ScrollTo(target));
+                weapon = row.Weapon;
+                charm = row.Charm;
+                if (!row.IsCurrent)
+                {
+                    var old = CharmSelected
+                        ? (deck.Ability != null ? deck.Ability.Cost : 0)
+                        : (deck.Get(_hand, Slot)?.Cost ?? 0);
+                    var cost = weapon != null ? weapon.Cost : charm != null ? charm.Cost : 0;
+                    after = total - old + cost;
+                }
             }
+            else
+            {
+                weapon = CharmSelected ? null : deck.Get(_hand, Slot);
+                charm = CharmSelected ? deck.Ability : null;
+            }
+
+            var handKey = HandKeys[HandIndex(_hand)];
+            var pillText = CharmSelected ? "チャーム" : ArtsText.HandLabel(_hand) + "・" + ArtsText.SlotLabel(Slot);
+            if (weapon == null && row == null && !CharmSelected && Slot == WeaponSlot.Main)
+            {
+                weapon = WeaponDef.BareHand(_hand);
+            }
+
+            if (weapon != null)
+            {
+                _detail.Add(MakeIcon("jk-hero", "jk-art--" + handKey));
+                var name = MakeLabel(weapon.Name, "jk-dname", "f-head");
+                name.EnableInClassList("jk-dname--special", Slot == WeaponSlot.Special);
+                _detail.Add(name);
+                _detail.Add(MakePill(pillText));
+                _detail.Add(MakeStats(("威力", weapon.Power.ToString()), ("メモリ", weapon.Cost.ToString())));
+                var current = CurrentDamage();
+                _detail.Add(MakeDamage(row != null && !row.IsCurrent ? current : null, DamageOf(weapon)));
+                if (weapon.IsBareHand)
+                {
+                    _detail.Add(MakeLabel("メインアーツが空いた手は素手で戦う", "jk-effect", "f-bold"));
+                }
+                else
+                {
+                    _detail.Add(MakeLabel(ArtsText.ArtEffects(weapon), "jk-effect", "f-bold"));
+                    _detail.Add(MakeLabel("覚え方：" + ArtsText.ArtObtain(weapon), "jk-obtain", "f-bold"));
+                }
+            }
+            else if (charm != null)
+            {
+                _detail.Add(MakeIcon("jk-hero-charm"));
+                _detail.Add(MakeLabel(charm.Name, "jk-dname", "f-head"));
+                _detail.Add(MakePill(pillText));
+                _detail.Add(MakeStats(("メモリ", charm.Cost.ToString())));
+                _detail.Add(MakeLabel(charm.Description, "jk-effect", "f-bold"));
+                _detail.Add(MakeLabel("手に入れ方：" + ArtsText.CharmObtain(charm), "jk-obtain", "f-bold"));
+            }
+            else
+            {
+                _detail.Add(MakeIcon("jk-hero-none"));
+                _detail.Add(MakeLabel(row != null ? "はずす" : CharmSelected ? "チャーム" : ArtsText.SlotLabel(Slot), "jk-dname", "f-head"));
+                _detail.Add(MakePill(pillText));
+                _detail.Add(MakeLabel(
+                    row != null ? (CharmSelected ? "チャームを付けない" : "この枠を空けて、メモリを空ける") : "まだ何も入っていない",
+                    "jk-effect", "f-bold"));
+            }
+
+            if (row != null && after.HasValue)
+            {
+                var afterLabel = MakeLabel(
+                    (CharmSelected && row.Charm != null ? "付けると" : row.IsRemove ? "はずすと" : "セットすると")
+                    + " メモリ " + total + " → " + after.Value + " / " + capacity,
+                    "jk-after", "f-bold");
+                afterLabel.EnableInClassList("is-over", after.Value > capacity);
+                _detail.Add(afterLabel);
+            }
+            else
+            {
+                _detail.Add(MakeSpacer());
+            }
+
+            if (row != null)
+            {
+                var text = row.IsCurrent ? (row.IsRemove ? "空いている" : CharmSelected ? "付けている" : "セット中")
+                    : !row.Fits ? "メモリ不足"
+                    : row.IsRemove ? "はずす"
+                    : CharmSelected ? "付ける" : "セットする";
+                var target = row;
+                _detail.Add(MakeSetButton(text, !row.IsCurrent && row.Fits, () =>
+                {
+                    if (!target.IsCurrent)
+                    {
+                        Apply(target);
+                    }
+                }));
+            }
+            else
+            {
+                _detail.Add(MakeSetButton(CharmSelected ? "チャームを選ぶ" : "アーツを選ぶ", true, FocusList));
+            }
+
+            UpdateMemory(total, after, capacity);
+            UpdateCritical(deck, row);
+        }
+
+        /// <summary>このアーツで勝ったときのダメージ（威力 ＋ 手の攻撃力）。</summary>
+        private int DamageOf(WeaponDef weapon)
+        {
+            return DamageCalculator.BaseDamage(weapon, _progress.Stats[weapon.Hand], 0);
+        }
+
+        /// <summary>今この枠に入っているもののダメージ。メインが空なら素手。サブ・スペシャルが空なら null（比べない）。</summary>
+        private int? CurrentDamage()
+        {
+            if (CharmSelected)
+            {
+                return null;
+            }
+
+            var current = Deck().Get(_hand, Slot) ?? (Slot == WeaponSlot.Main ? WeaponDef.BareHand(_hand) : null);
+            return current != null ? DamageOf(current) : (int?)null;
+        }
+
+        /// <summary>詳細のダメージの欄。before があれば「25 → 31」と比べて、上がるならオレンジ、下がるなら青。</summary>
+        private VisualElement MakeDamage(int? before, int damage)
+        {
+            var box = new JkShape { FillA = Rgba(6, 22, 26, 0.75f), FillB = Rgba(6, 22, 26, 0.75f), pickingMode = PickingMode.Ignore };
+            box.AddToClassList("jk-damage");
+            var inner = new VisualElement { pickingMode = PickingMode.Ignore };
+            inner.AddToClassList("jk-damage-in");
+            inner.Add(MakeLabel("ダメージ", "jk-stat-caption", "f-bold"));
+            var values = new VisualElement { pickingMode = PickingMode.Ignore };
+            values.AddToClassList("jk-damage-values");
+            if (before.HasValue && before.Value != damage)
+            {
+                values.Add(MakeLabel(before.Value.ToString(), "jk-stat-value", "f-head"));
+                values.Add(MakeLabel("→", "jk-damage-arrow", "f-head"));
+                var after = MakeLabel(damage.ToString(), "jk-stat-value", "f-head");
+                after.style.color = damage > before.Value ? Up : Down;
+                values.Add(after);
+            }
+            else
+            {
+                values.Add(MakeLabel(damage.ToString(), "jk-stat-value", "f-head"));
+            }
+
+            inner.Add(values);
+            box.Add(inner);
+            return box;
+        }
+
+        /// <summary>メモリの横の会心率。会心が上がるチャームを選んでいるときは「20% → 30%」と比べる。</summary>
+        private void UpdateCritical(Deck deck, Row row)
+        {
+            if (_critical == null)
+            {
+                return;
+            }
+
+            var now = CriticalWith(deck.Ability);
+            var text = "会心 " + now + "%";
+            _critical.style.color = StyleKeyword.Null;
+            if (CharmSelected && row != null && !row.IsCurrent)
+            {
+                var next = CriticalWith(row.Charm);
+                if (next != now)
+                {
+                    text += " → " + next + "%";
+                    _critical.style.color = next > now ? Up : Down;
+                }
+            }
+
+            _critical.text = text;
+        }
+
+        private int CriticalWith(AbilityDef charm)
+        {
+            var rate = DamageCalculator.CriticalRate(_progress.Stats);
+            if (charm != null && charm.Trigger == AbilityTrigger.CriticalUp)
+            {
+                rate = Math.Min(100, rate + charm.Amount);
+            }
+
+            return rate;
+        }
+
+        private void UpdateMemory(int total, int? after, int capacity)
+        {
+            _memory.text = total.ToString();
+            _memory.EnableInClassList("is-over", total > capacity);
+            _capacity.text = " / " + capacity;
+
+            // マス目：今のメモリ。セットしたら空く分は琥珀色、増える分は赤
+            _cells.Count = Math.Max(1, capacity);
+            _cells.Used = total;
+            _cells.After = after ?? -1;
+            _cells.style.width = Mathf.Min(520f, _cells.Count * 11f + 3f);
+            _cells.Redraw();
+        }
+
+        private VisualElement MakePill(string text)
+        {
+            var pill = new JkShape { FillA = PillA[Kind], FillB = PillB[Kind], pickingMode = PickingMode.Ignore };
+            pill.AddToClassList("jk-pill");
+            pill.Add(MakeLabel(text, "f-bold"));
+            return pill;
+        }
+
+        private VisualElement MakeSetButton(string text, bool enabled, Action onClick)
+        {
+            var button = new JkShape
+            {
+                VerticalFill = true,
+                FillA = enabled ? Rgba(255, 215, 122) : Rgba(60, 80, 84, 0.85f),
+                FillB = enabled ? Rgba(255, 174, 53) : Rgba(40, 58, 62, 0.85f),
+                Glow = enabled ? WithAlpha(Amber, 0.5f) : Color.clear,
+                GlowSize = enabled ? 30 : 0,
+            };
+            button.AddToClassList("jk-set");
+            button.EnableInClassList(DisabledClass, !enabled);
+            button.Add(MakeLabel(text, "f-head"));
+            button.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (evt.button == 0)
+                {
+                    onClick();
+                }
+            });
+            return button;
+        }
+
+        private VisualElement MakeStats(params (string caption, string value)[] stats)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList("jk-stats");
+            foreach (var (caption, value) in stats)
+            {
+                var box = new JkShape { FillA = Rgba(6, 22, 26, 0.75f), FillB = Rgba(6, 22, 26, 0.75f), pickingMode = PickingMode.Ignore };
+                box.AddToClassList("jk-stat");
+                var inner = new VisualElement { pickingMode = PickingMode.Ignore };
+                inner.AddToClassList("jk-stat-in");
+                inner.Add(MakeLabel(caption, "jk-stat-caption", "f-bold"));
+                inner.Add(MakeLabel(value, "jk-stat-value", "f-head"));
+                box.Add(inner);
+                row.Add(box);
+            }
+
+            return row;
+        }
+
+        /// <summary>キーの案内1つ（キーの形＋言葉）。onClick があればクリックでも同じことをする。</summary>
+        private static VisualElement MakeKeyItem(string[] keys, string text, Action onClick = null)
+        {
+            var item = new VisualElement { pickingMode = onClick != null ? PickingMode.Position : PickingMode.Ignore };
+            item.AddToClassList("jk-keyitem");
+            foreach (var key in keys)
+            {
+                item.Add(MakeLabel(key, "jk-keycap", "f-bold"));
+            }
+
+            item.Add(MakeLabel(text, "jk-keytext", "f-bold"));
+            if (onClick != null)
+            {
+                item.AddToClassList("is-button");
+                item.RegisterCallback<ClickEvent>(evt =>
+                {
+                    if (evt.button == 0)
+                    {
+                        onClick();
+                    }
+                });
+            }
+
+            return item;
+        }
+
+        private static VisualElement MakeSpacer()
+        {
+            var spacer = new VisualElement { pickingMode = PickingMode.Ignore };
+            spacer.AddToClassList("jk-spacer");
+            return spacer;
+        }
+
+        private static VisualElement MakeIcon(params string[] classes)
+        {
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            foreach (var name in classes)
+            {
+                icon.AddToClassList(name);
+            }
+
+            return icon;
         }
 
         private void Bind()
@@ -724,28 +1150,83 @@ namespace JeanKenChan.Game.Jakecchi
                 return;
             }
 
-            var document = GetComponent<UIDocument>();
-            var root = document.rootVisualElement;
+            var root = GetComponent<UIDocument>().rootVisualElement;
             _root = root.Q<VisualElement>("jakecchi");
-            _back = root.Q<Label>("back");
-            _title = root.Q<Label>("title");
-            _pill = root.Q<Label>("pill");
-            _body = root.Q<VisualElement>("body");
+            _mode = root.Q<Label>("mode");
             _message = root.Q<Label>("message");
             _memory = root.Q<Label>("memory");
-            _back.RegisterCallback<ClickEvent>(_ => Back());
+            _capacity = root.Q<Label>("capacity");
+            _critical = root.Q<Label>("critical");
+            _slots = root.Q<VisualElement>("slots");
+            _list = root.Q<ScrollView>("list");
+            _detail = root.Q<VisualElement>("detail");
+            _keys = root.Q<VisualElement>("keys");
+            _keysRight = root.Q<VisualElement>("keys-right");
+
+            // 背景（いちばん下）
+            var backdrop = new JkBackdrop();
+            backdrop.style.position = Position.Absolute;
+            backdrop.style.left = 0;
+            backdrop.style.top = 0;
+            backdrop.style.right = 0;
+            backdrop.style.bottom = 0;
+            _root.Insert(0, backdrop);
+
+            // メモリのマス目
+            _cells = new JkCells { pickingMode = PickingMode.Ignore };
+            _cells.style.position = Position.Absolute;
+            _cells.style.right = 0;
+            _cells.style.top = 0;
+            _cells.style.height = 22;
+            root.Q<VisualElement>("cells-holder").Add(_cells);
+
+            // 手のタブ
+            var tabs = root.Q<VisualElement>("tabs");
             for (var i = 0; i < Hands.Length; i++)
             {
                 var hand = Hands[i];
-                _gems[i] = root.Q<VisualElement>("gem-" + HandKeys[i]);
-                _gems[i].RegisterCallback<ClickEvent>(_ =>
+                var tab = new JkShape { FillA = Navy, FillB = Navy };
+                tab.AddToClassList("jk-tab");
+                _tabArts[i] = MakeIcon("jk-tab-art", "jk-art--" + HandKeys[i]);
+                tab.Add(_tabArts[i]);
+                tab.Add(MakeIcon("jk-tab-icon", "jk-icon--" + HandKeys[i]));
+                var texts = new VisualElement { pickingMode = PickingMode.Ignore };
+                texts.Add(MakeLabel(ArtsText.HandLabel(hand), "jk-tab-name", "f-bold"));
+                _levels[i] = MakeLabel(string.Empty, "jk-tab-lv", "f-bold");
+                texts.Add(_levels[i]);
+                tab.Add(texts);
+                tab.RegisterCallback<ClickEvent>(evt =>
                 {
-                    if (IsOpen)
+                    if (evt.button == 0 && IsOpen)
                     {
-                        ShowSlots(hand, 0);
+                        SelectHand(hand);
                     }
                 });
+                _tabs[i] = tab;
+                tabs.Add(tab);
             }
+
+            // 一覧の見出し
+            _listHead = new JkShape { FillA = Rgba(6, 22, 26, 0.7f), FillB = Rgba(6, 22, 26, 0.7f), AccentWidth = 8, pickingMode = PickingMode.Ignore };
+            _listHeadText = new VisualElement { pickingMode = PickingMode.Ignore };
+            _listHeadText.AddToClassList("jk-listhead-text");
+            _listHead.Add(_listHeadText);
+            root.Q<VisualElement>("listhead-holder").Add(_listHead);
+
+            // 一覧（光が切れないように、中に少しすき間をあける）
+            _list.contentContainer.style.paddingLeft = 14;
+            _list.contentContainer.style.paddingTop = 10;
+            _list.contentContainer.style.paddingBottom = 24;
+            _list.verticalScroller.valueChanged += _ => UpdateScrollBar();
+            _list.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => UpdateScrollBar());
+
+            _scrollBar = new JkScrollBar();
+            _scrollBar.style.position = Position.Absolute;
+            _scrollBar.style.left = 0;
+            _scrollBar.style.top = 0;
+            _scrollBar.style.right = 0;
+            _scrollBar.style.bottom = 0;
+            root.Q<VisualElement>("scroll-holder").Add(_scrollBar);
 
             _root.RegisterCallback<PointerDownEvent>(evt =>
             {
@@ -757,6 +1238,14 @@ namespace JeanKenChan.Game.Jakecchi
         }
 
         private static int HandIndex(Hand hand) => Array.IndexOf(Hands, hand);
+
+        private static Color Rgba(int r, int g, int b, float a = 1f) => new Color(r / 255f, g / 255f, b / 255f, a);
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            color.a = alpha;
+            return color;
+        }
 
         private static Label MakeLabel(string text, params string[] classes)
         {

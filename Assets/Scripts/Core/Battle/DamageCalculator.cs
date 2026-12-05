@@ -42,8 +42,8 @@ namespace JeanKenChan.Core.Battle
             return Math.Max(rules.MinimumDamage, damage);
         }
 
-        /// <summary>クリティカル率（%）。上限で頭打ちにする。</summary>
-        public static int CriticalRate(HandStats stats, BattleRules rules = null)
+        /// <summary>クリティカル率（%）。手ごとではなく戦う人全体の値。上限で頭打ちにする。</summary>
+        public static int CriticalRate(FighterStats stats, BattleRules rules = null)
         {
             if (stats == null)
             {
@@ -54,17 +54,28 @@ namespace JeanKenChan.Core.Battle
             return Math.Max(0, Math.Min(rules.CriticalRateCap, stats.Critical));
         }
 
-        /// <summary>じゃんけんに勝ったときのゲージ上昇量。ヘイストで増える。</summary>
-        public static int GaugeGainOnWin(HandStats stats, BattleRules rules = null)
+        /// <summary>バトル中の会心率（%）。全体の会心に、会心が上がるチャームの分を足す。</summary>
+        public static int CriticalRateOf(Fighter fighter, BattleRules rules = null)
         {
-            if (stats == null)
+            if (fighter == null)
             {
-                throw new ArgumentNullException(nameof(stats));
+                throw new ArgumentNullException(nameof(fighter));
             }
 
+            var rate = CriticalRate(fighter.Stats, rules);
+            if (fighter.Has(AbilityTrigger.CriticalUp))
+            {
+                rate = Math.Min(100, rate + fighter.Ability.Amount);
+            }
+
+            return rate;
+        }
+
+        /// <summary>じゃんけんに勝ったときのゲージ上昇量。誰でも同じ（ヘイストは 2026-12-06 に無くした）。</summary>
+        public static int GaugeGainOnWin(BattleRules rules = null)
+        {
             rules = rules ?? BattleRules.Default;
-            var multiplierPercent = 100 + Math.Max(0, stats.Haste) * rules.HasteGaugePercentPerPoint / 100;
-            return rules.GaugeGainOnWin * multiplierPercent / 100;
+            return rules.GaugeGainOnWin;
         }
     }
 }

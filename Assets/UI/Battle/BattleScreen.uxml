@@ -4,10 +4,12 @@
         name はスクリプト（BattleScreen.cs）が探すので変えないこと。class は自由に変えてよい。
 
         配置: 上に HP・ゲージ・かかっている効果、中央に2人。
-        下は左から「コマンド → 手 → 技 → 技の詳細」。左で選ぶと、その右の列が出てくる。
+        下は左から「コマンド → 出す手 → アーツ → アーツの詳細」。左で選ぶと、その右の列が出てくる。
+        見た目は町の中の色（マンガのインク）。ななめのカード・ずらした影・手の大きな絵は BattleSkin.cs が足す（見本: docs/mockups/world_battle.png）。
         ステータス・バトルログ・逃げるの確認は、画面の上に重ねて出す。
     -->
     <Style src="BattleScreen.uss" />
+    <Style src="../Common/ButtonIcons.uss" />
     <ui:VisualElement name="battle" class="bt-screen">
         <!-- 背景と2人と演出（揺らすときは、この world ごと動かす） -->
         <ui:VisualElement name="world" class="bt-world" picking-mode="Ignore">
@@ -31,12 +33,12 @@
                     <ui:VisualElement name="player-hp-fill" class="bt-hp-fill bt-hp-fill--player" picking-mode="Ignore" />
                     <ui:Label name="player-hp-text" text="HP 100 / 100" class="bt-hp-text f-head" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement class="bt-gauge-bar" picking-mode="Ignore">
-                    <ui:VisualElement name="player-gauge-fill" class="bt-gauge-fill" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement class="bt-hud-row" picking-mode="Ignore">
-                    <ui:Label text="スペシャルゲージ" class="bt-gauge-label" picking-mode="Ignore" />
-                    <ui:Label name="player-gauge-text" text="0 / 100" class="bt-gauge-label" picking-mode="Ignore" />
+                <ui:VisualElement class="bt-gauge-row" picking-mode="Ignore">
+                    <ui:Label text="スペシャル" class="bt-gauge-label f-bold" picking-mode="Ignore" />
+                    <ui:VisualElement class="bt-gauge-bar" picking-mode="Ignore">
+                        <ui:VisualElement name="player-gauge-fill" class="bt-gauge-fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="player-gauge-text" text="0 / 100" class="bt-gauge-label f-bold" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="player-chips" class="bt-chips" picking-mode="Ignore" />
             </ui:VisualElement>
@@ -56,12 +58,12 @@
                     <ui:VisualElement name="enemy-hp-fill" class="bt-hp-fill bt-hp-fill--enemy" picking-mode="Ignore" />
                     <ui:Label name="enemy-hp-text" text="HP 60 / 60" class="bt-hp-text f-head" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement class="bt-gauge-bar" picking-mode="Ignore">
-                    <ui:VisualElement name="enemy-gauge-fill" class="bt-gauge-fill bt-gauge-fill--enemy" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement class="bt-hud-row" picking-mode="Ignore">
-                    <ui:Label name="enemy-gauge-text" text="0 / 100" class="bt-gauge-label" picking-mode="Ignore" />
-                    <ui:Label text="スペシャルゲージ" class="bt-gauge-label" picking-mode="Ignore" />
+                <ui:VisualElement class="bt-gauge-row bt-gauge-row--enemy" picking-mode="Ignore">
+                    <ui:Label text="スペシャル" class="bt-gauge-label f-bold" picking-mode="Ignore" />
+                    <ui:VisualElement class="bt-gauge-bar" picking-mode="Ignore">
+                        <ui:VisualElement name="enemy-gauge-fill" class="bt-gauge-fill bt-gauge-fill--enemy" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="enemy-gauge-text" text="0 / 100" class="bt-gauge-label f-bold" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="enemy-chips" class="bt-chips bt-chips--enemy" picking-mode="Ignore" />
             </ui:VisualElement>
@@ -70,14 +72,29 @@
         <!-- 下：左から コマンド → 手 → 技 → 技の詳細。まだ選んでいない先の列は出さない -->
         <ui:VisualElement name="controls" class="bt-controls">
             <ui:VisualElement name="commands" class="bt-panel bt-column bt-commands">
-                <ui:Button name="cmd-fight" text="戦う" class="bt-btn bt-cmd f-head" />
-                <ui:Button name="cmd-status" text="ステータス" class="bt-btn bt-cmd f-head" />
-                <ui:Button name="cmd-log" text="バトルログ" class="bt-btn bt-cmd f-head" />
-                <ui:Button name="cmd-flee" text="逃げる" class="bt-btn bt-cmd bt-cmd--flee f-head" />
+                <ui:VisualElement class="bt-column-title-row" picking-mode="Ignore">
+                    <ui:VisualElement class="bt-dot" picking-mode="Ignore" />
+                    <ui:Label text="コマンド" class="bt-column-title f-head" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="cmd-fight" class="bt-btn bt-cmd">
+                    <ui:Label text="戦う" class="bt-cmd-text f-head" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="cmd-status" class="bt-btn bt-cmd">
+                    <ui:Label text="ステータス" class="bt-cmd-text f-head" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="cmd-log" class="bt-btn bt-cmd">
+                    <ui:Label text="バトルログ" class="bt-cmd-text f-head" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="cmd-flee" class="bt-btn bt-cmd bt-cmd--flee">
+                    <ui:Label text="逃げる" class="bt-cmd-text f-head" picking-mode="Ignore" />
+                </ui:Button>
             </ui:VisualElement>
 
             <ui:VisualElement name="hands" class="bt-panel bt-column bt-hands">
-                <ui:Label text="出す手" class="bt-column-title f-bold" picking-mode="Ignore" />
+                <ui:VisualElement class="bt-column-title-row" picking-mode="Ignore">
+                    <ui:VisualElement class="bt-dot" picking-mode="Ignore" />
+                    <ui:Label text="出す手" class="bt-column-title f-head" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:Button name="hand-gu" class="bt-btn bt-hand bt-hand--gu">
                     <ui:VisualElement class="bt-hand-icon bt-menu-icon--gu" picking-mode="Ignore" />
                     <ui:Label name="name" text="グー" class="bt-hand-name f-head" picking-mode="Ignore" />
@@ -98,51 +115,66 @@
             <ui:VisualElement name="slots" class="bt-panel bt-column bt-slots">
                 <ui:VisualElement class="bt-column-title-row" picking-mode="Ignore">
                     <ui:VisualElement name="slots-dot" class="bt-dot" picking-mode="Ignore" />
-                    <ui:Label name="slots-title" text="グー の技" class="bt-column-title f-bold" picking-mode="Ignore" />
+                    <ui:Label name="slots-title" text="グーのアーツ" class="bt-column-title f-head" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:Button name="slot-main" class="bt-btn bt-slot">
-                    <ui:Label name="caption" text="メイン" class="bt-slot-caption" picking-mode="Ignore" />
-                    <ui:Label name="weapon" text="ジャブ" class="bt-slot-weapon f-head" picking-mode="Ignore" />
-                    <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                <ui:Button name="slot-main" class="bt-btn bt-slot bt-slot--main">
+                    <ui:VisualElement class="bt-slot-texts" picking-mode="Ignore">
+                        <ui:Label name="weapon" text="" class="bt-slot-weapon f-head" picking-mode="Ignore" />
+                        <ui:Label name="caption" text="メインアーツ" class="bt-slot-caption f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bt-slot-right" picking-mode="Ignore">
+                        <ui:Label name="power" text="" class="bt-slot-power f-bold" picking-mode="Ignore" />
+                        <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:Button>
-                <ui:Button name="slot-sub" class="bt-btn bt-slot">
-                    <ui:Label name="caption" text="サブ" class="bt-slot-caption" picking-mode="Ignore" />
-                    <ui:Label name="weapon" text="" class="bt-slot-weapon f-head" picking-mode="Ignore" />
-                    <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                <ui:Button name="slot-sub" class="bt-btn bt-slot bt-slot--sub">
+                    <ui:VisualElement class="bt-slot-texts" picking-mode="Ignore">
+                        <ui:Label name="weapon" text="" class="bt-slot-weapon f-head" picking-mode="Ignore" />
+                        <ui:Label name="caption" text="サブアーツ" class="bt-slot-caption f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bt-slot-right" picking-mode="Ignore">
+                        <ui:Label name="power" text="" class="bt-slot-power f-bold" picking-mode="Ignore" />
+                        <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:Button>
-                <ui:Button name="slot-special" class="bt-btn bt-slot">
-                    <ui:Label name="caption" text="スペシャル" class="bt-slot-caption" picking-mode="Ignore" />
-                    <ui:Label name="weapon" text="" class="bt-slot-weapon f-head" picking-mode="Ignore" />
-                    <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                <ui:Button name="slot-special" class="bt-btn bt-slot bt-slot--special">
+                    <ui:VisualElement class="bt-slot-texts" picking-mode="Ignore">
+                        <ui:Label name="weapon" text="" class="bt-slot-weapon f-head" picking-mode="Ignore" />
+                        <ui:Label name="caption" text="スペシャルアーツ" class="bt-slot-caption f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bt-slot-right" picking-mode="Ignore">
+                        <ui:Label name="power" text="" class="bt-slot-power f-bold" picking-mode="Ignore" />
+                        <ui:Label name="badge" text="" class="bt-slot-badge f-bold" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:Button>
             </ui:VisualElement>
 
+            <!-- アーツの詳細：左に手の大きな絵、右に名前・枠・数・効果、下に「勝負！」 -->
             <ui:VisualElement name="detail" class="bt-panel bt-detail">
-                <ui:VisualElement class="bt-detail-head" picking-mode="Ignore">
-                    <ui:Label name="detail-title" text="ジャブ" class="bt-detail-title f-head" picking-mode="Ignore" />
-                    <ui:Label name="detail-sub" text="グー / メイン" class="bt-detail-sub f-bold" picking-mode="Ignore" />
+                <ui:VisualElement name="detail-art" class="bt-detail-art bt-icon--gu" picking-mode="Ignore" />
+                <ui:Label name="detail-title" text="ジャブ" class="bt-detail-title f-head" picking-mode="Ignore" />
+                <ui:VisualElement name="detail-pill" class="bt-detail-pill" picking-mode="Ignore">
+                    <ui:Label name="detail-sub" text="グー・メインアーツ" class="bt-detail-sub f-bold" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement class="bt-stats" picking-mode="Ignore">
-                    <ui:VisualElement class="bt-stat" picking-mode="Ignore">
-                        <ui:Label text="威力" class="bt-stat-caption" picking-mode="Ignore" />
-                        <ui:Label name="detail-power" text="10" class="bt-stat-value f-head" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <ui:VisualElement class="bt-stat" picking-mode="Ignore">
-                        <ui:Label text="ダメージの目安" class="bt-stat-caption" picking-mode="Ignore" />
+                    <ui:VisualElement class="bt-stat bt-stat--wide is-last" picking-mode="Ignore">
+                        <ui:Label text="ダメージ" class="bt-stat-caption f-bold" picking-mode="Ignore" />
                         <ui:VisualElement class="bt-stat-line" picking-mode="Ignore">
                             <ui:Label name="detail-damage" text="16" class="bt-stat-value f-head" picking-mode="Ignore" />
-                            <ui:Label name="detail-damage-note" text="手の攻撃 +6" class="bt-stat-note f-bold" picking-mode="Ignore" />
+                            <ui:Label name="detail-damage-note" text="" class="bt-stat-note f-bold" picking-mode="Ignore" />
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="bt-stat is-last" picking-mode="Ignore">
-                        <ui:Label text="会心率" class="bt-stat-caption" picking-mode="Ignore" />
-                        <ui:Label name="detail-critical" text="8%" class="bt-stat-value f-head" picking-mode="Ignore" />
-                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label name="detail-body" text="" class="bt-detail-body" picking-mode="Ignore" />
+                <ui:Label name="detail-body" text="" class="bt-detail-body f-bold" picking-mode="Ignore" />
                 <ui:Label name="detail-status" text="" class="bt-detail-status f-bold" picking-mode="Ignore" />
-                <ui:Label name="detail-hint" text="Enter か ダブルクリックで勝負！" class="bt-detail-hint f-bold" picking-mode="Ignore" />
+                <ui:VisualElement name="detail-go" class="bt-detail-go" picking-mode="Ignore">
+                    <ui:Label name="detail-hint" text="勝負！" class="bt-detail-hint f-head" picking-mode="Ignore" />
+                    <ui:Label text="ENTER" class="bt-detail-key f-bold" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:VisualElement>
+
+            <!-- キーの案内 -->
+            <ui:VisualElement name="keys" class="bt-keys" picking-mode="Ignore" />
         </ui:VisualElement>
 
         <!-- 演出の上の層（カットイン・K.O.）。HP の上に重なる -->
@@ -174,6 +206,10 @@
                     <ui:VisualElement class="bt-summary-cell bt-summary-cell--small">
                         <ui:Label text="メモリ" class="bt-summary-caption" />
                         <ui:Label name="status-cost" text="" class="bt-summary-value f-bold" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bt-summary-cell bt-summary-cell--small">
+                        <ui:Label text="会心" class="bt-summary-caption" />
+                        <ui:Label name="status-critical" text="" class="bt-summary-value f-bold" />
                     </ui:VisualElement>
                     <ui:VisualElement class="bt-summary-cell is-last">
                         <ui:Label text="かかっている効果" class="bt-summary-caption" />
@@ -209,7 +245,9 @@
         <!-- 決着 -->
         <ui:VisualElement name="result" class="bt-result">
             <ui:Label name="result-text" text="勝利！" class="bt-result-text f-head" />
-            <ui:Label name="result-sub" text="" class="bt-result-sub f-bold" />
+            <ui:VisualElement name="result-sub-plate" class="bt-result-plate">
+                <ui:Label name="result-sub" text="" class="bt-result-sub f-bold" />
+            </ui:VisualElement>
             <ui:Button name="result-continue" text="つづける" class="bt-btn bt-close bt-result-button f-head" />
         </ui:VisualElement>
 

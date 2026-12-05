@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 大きく 案B</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .top { position: absolute; left: 40px; right: 40px; top: 70px; height: 96px; display: flex; align-items: center; }
+  .title { font-family: "Dela"; font-size: 58px; }
+  .title small { font-size: 26px; color: #a0acc0; margin-left: 18px; font-family: "MRB"; }
+  .top .sp { flex: 1; }
+  .gauge { width: 560px; }
+  .gauge .lbl { display: flex; justify-content: space-between; font-size: 30px; margin-bottom: 8px; }
+  .gauge .lbl b { font-family: "Dela"; font-weight: normal; font-size: 36px; }
+  .bar { height: 26px; border-radius: 13px; background: #283042; border: 4px solid #17171f; overflow: hidden; display: flex; }
+  .bar .used { width: 87.5%; background: linear-gradient(#ffe27a, #ffb703); }
+  .bar .plus { width: 0; }
+  .bar .minus { width: 4.2%; background: #8a6b14; }
+
+  .col { position: absolute; top: 190px; bottom: 90px; }
+  .panel { background: #1a2030; border: 6px solid #17171f; border-radius: 40px; padding: 26px; height: 100%; display: flex; flex-direction: column; }
+  .ptitle { font-size: 30px; color: #a0acc0; margin: 0 0 16px 6px; }
+
+  /* 左：手のタブ＋枠 */
+  .c1 { left: 40px; width: 640px; }
+  .tabs { display: flex; gap: 14px; margin-bottom: 22px; }
+  .tab {
+    flex: 1; height: 112px; border-radius: 26px; border: 5px solid #3a4256; background: #1c2232;
+    display: flex; align-items: center; padding: 0 10px; gap: 8px;
+  }
+  .tab .icon { width: 56px; height: 56px; }
+  .tab .t { font-family: "Dela"; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+  .tab .lv { font-size: 24px; color: var(--hand); }
+  .tab.on { border-color: var(--hand); background: color-mix(in srgb, var(--hand) 22%, #1c2232); }
+  .slot {
+    height: 134px; border-radius: 28px; border: 5px solid #3a4256; background: #1c2232;
+    display: flex; align-items: center; padding: 0 26px; gap: 22px; margin-bottom: 16px;
+  }
+  .slot .cap { font-size: 26px; color: #a0acc0; }
+  .slot .nm { font-family: "Dela"; font-size: 46px; line-height: 1.15; }
+  .slot .grow { flex: 1; }
+  .slot .m { font-size: 30px; color: #ffd23f; }
+  .slot.cur { border-color: #ffd23f; background: #3a3212; }
+  .slot.charm { margin-top: auto; margin-bottom: 0; }
+  .slot.charm .nm { color: #7fe9ef; }
+
+  /* 真ん中：一覧 */
+  .c2 { left: 712px; width: 640px; }
+  .list { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow: hidden; position: relative; padding-right: 22px; }
+  .row {
+    height: 108px; flex-shrink: 0; border-radius: 26px; border: 5px solid #3a4256; background: #1c2232;
+    display: flex; align-items: center; padding: 0 22px; gap: 20px;
+  }
+  .row .icon { width: 56px; height: 56px; }
+  .row .grow { flex: 1; }
+  .row .nm { font-family: "Dela"; font-size: 40px; line-height: 1.15; }
+  .row .s { font-size: 24px; color: #a0acc0; }
+  .row.cur { border-color: #ffd23f; background: #3a3212; }
+  .row.dim { opacity: .45; }
+  .scroll { position: absolute; right: 0; top: 0; width: 10px; height: 62%; border-radius: 5px; background: #5a6478; }
+
+  /* 右：詳細 */
+  .c3 { left: 1384px; width: 496px; }
+  .c3 .panel { align-items: center; text-align: center; }
+  .big { width: 130px; height: 130px; margin-top: 10px; }
+  .dn { font-family: "Dela"; font-size: 62px; margin: 8px 0 10px; }
+  .c3 .pill { font-size: 26px; background: var(--hand); }
+  .stats { display: flex; gap: 16px; margin: 24px 0 18px; }
+  .stat { width: 200px; border-radius: 20px; border: 4px solid #3a4256; background: #1c2232; padding: 8px 18px; text-align: left; }
+  .stat .k { font-size: 22px; color: #a0acc0; }
+  .stat .v { font-family: "Dela"; font-size: 50px; text-align: right; }
+  .eff { font-size: 30px; color: #ffd23f; line-height: 1.45; }
+  .how { font-size: 24px; color: #c8d2e2; margin-top: 12px; }
+  .after { font-size: 26px; color: #c8d2e2; margin-top: auto; margin-bottom: 14px; }
+  .after b { color: #49e08a; font-weight: normal; }
+  .set {
+    width: 100%; height: 96px; border-radius: 48px; background: #ff4d5e; border: 6px solid #ffd23f;
+    font-family: "Dela"; font-size: 40px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .hint { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 26px; color: #c8d2e2; }
+</style>
+</head>
+<body>
+  <div class="tag">案B　横長の設定画面（ぜんぶ1画面に出す）</div>
+
+  <div class="top">
+    <div class="title">ジャケッチ<small>アーツとチャームのセット</small></div>
+    <div class="sp"></div>
+    <div class="gauge">
+      <div class="lbl"><span>メモリ</span><b>46 / 48</b></div>
+      <div class="bar"><div class="used"></div><div class="minus"></div></div>
+    </div>
+  </div>
+
+  <!-- 左：手と枠 -->
+  <div class="col c1"><div class="panel">
+    <div class="tabs">
+      <div class="tab on c-gu"><div class="icon gu"></div><div><div class="t">グー</div><div class="lv">Lv12</div></div></div>
+      <div class="tab c-choki"><div class="icon choki"></div><div><div class="t">チョキ</div><div class="lv">Lv8</div></div></div>
+      <div class="tab c-pa"><div class="icon pa"></div><div><div class="t">パー</div><div class="lv">Lv5</div></div></div>
+    </div>
+    <div class="slot"><div class="icon gu"></div><div class="grow"><div class="cap">メインアーツ</div><div class="nm">ジャブ</div></div><div class="m">メモリ 2</div></div>
+    <div class="slot cur"><div class="icon gu"></div><div class="grow"><div class="cap">サブアーツ</div><div class="nm">ストレート</div></div><div class="m">メモリ 5</div></div>
+    <div class="slot"><div class="icon gu"></div><div class="grow"><div class="cap">スペシャルアーツ</div><div class="nm">鉄拳制裁</div></div><div class="m">メモリ 8</div></div>
+    <div class="slot charm"><div class="icon charm"></div><div class="grow"><div class="cap">チャーム</div><div class="nm">フルコンボ</div></div><div class="m">メモリ 6</div></div>
+  </div></div>
+
+  <!-- 真ん中：覚えたアーツの一覧 -->
+  <div class="col c2"><div class="panel">
+    <div class="ptitle">グーのサブアーツ（覚えたもの）</div>
+    <div class="list">
+      <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">ストレート</div><div class="s">メモリ 5　威力 12</div></div><span class="badge">セット中</span></div>
+      <div class="row cur"><div class="icon gu"></div><div class="grow"><div class="nm">フック</div><div class="s">メモリ 3　威力 14</div></div></div>
+      <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">アッパー</div><div class="s">メモリ 4　威力 16</div></div></div>
+      <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">頭突き</div><div class="s">メモリ 3　威力 13</div></div></div>
+      <div class="row dim"><div class="icon gu"></div><div class="grow"><div class="nm">ボディブロー</div><div class="s short">メモリ 8　メモリ不足</div></div></div>
+      <div class="row dim"><div class="icon gu"></div><div class="grow"><div class="nm">カウンター</div><div class="s short">メモリ 9　メモリ不足</div></div></div>
+      <div class="scroll"></div>
+    </div>
+  </div></div>
+
+  <!-- 右：選んでいるアーツの詳細（いつも出ている） -->
+  <div class="col c3"><div class="panel c-gu">
+    <div class="icon gu big"></div>
+    <div class="dn">フック</div>
+    <div class="pill">グー・サブアーツ</div>
+    <div class="stats">
+      <div class="stat"><div class="k">威力</div><div class="v">14</div></div>
+      <div class="stat"><div class="k">メモリ</div><div class="v">3</div></div>
+    </div>
+    <div class="eff">あいこの次に勝つと<br>威力 +20%</div>
+    <div class="how">覚え方：グー Lv4</div>
+    <div class="after">セットすると メモリ 46 → <b>44</b> / 48</div>
+    <div class="set">セットする</div>
+  </div></div>
+
+  <div class="hint">←→ 列を移る　↑↓ 選ぶ　Enter セット　Q / E で手を切りかえ　Esc もどる</div>
+</body>
+</html>

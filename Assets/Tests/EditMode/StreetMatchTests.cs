@@ -30,10 +30,10 @@ namespace JeanKenChan.Tests
                 .Add("events.json", @"[
                   { ""id"": ""ev_match"", ""place"": ""square"", ""priority"": 5, ""repeatable"": true,
                     ""battlePool"": [""en_a"", ""en_b"", ""en_c""],
-                    ""onWin"": { ""train"": [ { ""exp"": 3, ""haste"": 1 }, { ""hand"": ""top"", ""attack"": 2 } ] },
+                    ""onWin"": { ""train"": [ { ""exp"": 3, ""critical"": 1 }, { ""hand"": ""top"", ""exp"": 2 } ] },
                     ""onLose"": { ""train"": { ""exp"": 1 } } },
                   { ""id"": ""ev_talk"", ""place"": ""bench"", ""priority"": 5, ""repeatable"": true,
-                    ""effects"": { ""train"": { ""hand"": ""pa"", ""exp"": 4, ""haste"": 2 } } },
+                    ""effects"": { ""train"": { ""hand"": ""pa"", ""exp"": 4, ""critical"": 2 } } },
                   { ""id"": ""ev_cup"", ""place"": ""square"", ""dayMin"": 7, ""dayMax"": 7, ""priority"": 100,
                     ""battles"": [""en_a"", ""en_b"", ""en_c""],
                     ""onWin"": { ""setFlags"": [""cup_won""], ""train"": { ""exp"": 10, ""cost"": 1 },
@@ -79,23 +79,24 @@ namespace JeanKenChan.Tests
             foreach (var hand in JankenRule.AllHands())
             {
                 Assert.That(session.Progress.Stats[hand].Exp, Is.EqualTo(3));
-                Assert.That(session.Progress.Stats[hand].Haste, Is.EqualTo(1));
             }
+
+            Assert.That(session.Progress.Stats.Critical, Is.EqualTo(1), "会心は全体に1回だけ入る");
 
             Assert.That(finish.Outcome.TrainingResults.Count, Is.EqualTo(3));
         }
 
         [Test]
-        public void いちばん勝った手の攻撃力だけが上がる()
+        public void いちばん勝った手にだけ上乗せの経験値が入る()
         {
             var session = new GameSession(Database());
             var result = session.ReadyToAct().ChooseArea("square").Result;
 
             session.FinishBattle(result, true, Hand.Choki);
 
-            Assert.That(session.Progress.Stats[Hand.Choki].Attack, Is.EqualTo(2));
-            Assert.That(session.Progress.Stats[Hand.Gu].Attack, Is.EqualTo(0));
-            Assert.That(session.Progress.Stats[Hand.Pa].Attack, Is.EqualTo(0));
+            Assert.That(session.Progress.Stats[Hand.Choki].Exp, Is.EqualTo(5));
+            Assert.That(session.Progress.Stats[Hand.Gu].Exp, Is.EqualTo(3));
+            Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(3));
         }
 
         [Test]
@@ -108,7 +109,7 @@ namespace JeanKenChan.Tests
 
             foreach (var hand in JankenRule.AllHands())
             {
-                Assert.That(session.Progress.Stats[hand].Attack, Is.EqualTo(0));
+                Assert.That(session.Progress.Stats[hand].Exp, Is.EqualTo(3));
             }
         }
 
@@ -120,7 +121,7 @@ namespace JeanKenChan.Tests
             session.ReadyToAct().ChooseArea("bench");
 
             Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(4));
-            Assert.That(session.Progress.Stats[Hand.Pa].Haste, Is.EqualTo(2));
+            Assert.That(session.Progress.Stats.Critical, Is.EqualTo(2));
             Assert.That(session.Progress.Stats[Hand.Gu].Exp, Is.EqualTo(0));
         }
 
@@ -159,7 +160,7 @@ namespace JeanKenChan.Tests
             session.FinishBattle(result, false);
 
             Assert.That(session.Progress.Stats[Hand.Pa].Exp, Is.EqualTo(1));
-            Assert.That(session.Progress.Stats[Hand.Pa].Haste, Is.EqualTo(0));
+            Assert.That(session.Progress.Stats.Critical, Is.EqualTo(0));
         }
 
         [Test]
@@ -231,6 +232,16 @@ namespace JeanKenChan.Tests
             Assert.That(new GameCalendar(null, 7).WeekdayLabel, Is.EqualTo("日"));
             Assert.That(new GameCalendar(null, 7).IsSunday, Is.True);
             Assert.That(new GameCalendar(null, 8).WeekdayLabel, Is.EqualTo("月"));
+        }
+
+        [Test]
+        public void 一日目を木曜にすると宇宙人の日が土曜で決勝が日曜になる()
+        {
+            var rules = new GameRules { StartWeekday = 3 };
+            Assert.That(new GameCalendar(rules, 1).WeekdayLabel, Is.EqualTo("木"));
+            Assert.That(new GameCalendar(rules, 4).IsSunday, Is.True);
+            Assert.That(new GameCalendar(rules, 59).WeekdayLabel, Is.EqualTo("土"), "宇宙人の日は土曜");
+            Assert.That(new GameCalendar(rules, 60).IsSunday, Is.True, "決勝は日曜");
         }
     }
 }

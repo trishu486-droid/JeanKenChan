@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- ダメージの見せ方（ドラクエ風）：手の札に攻撃力、アーツに威力とダメージ、選ぶときは矢印で比べる。静止画 -->
+<html lang="ja"><head><meta charset="utf-8"><title>ダメージの見せ方（ドラクエ風）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+body { background: #071c1e; }
+h1 { position: absolute; left: 60px; top: 24px; margin: 0; font-family: Dela; font-weight: normal; font-size: 44px; }
+h1::before { content: ''; display: inline-block; width: 16px; height: 36px; background: #ff4d5e; transform: skewX(-12deg); margin-right: 16px; }
+.lead { position: absolute; left: 64px; top: 92px; font-size: 23px; color: #e6dcc8; }
+.lead b { color: var(--up); font-weight: normal; font-family: Dela; }
+.sec { position: absolute; font-family: Dela; font-size: 26px; color: #fff; }
+.sec small { font-family: Rounded; font-size: 20px; color: #cfc6b4; margin-left: 10px; }
+
+/* ---------- ジャケッチ（ガジェットの色） ---------- */
+.jk { position: absolute; left: 40px; top: 180px; width: 1840px; height: 560px; overflow: hidden;
+  background: radial-gradient(circle at 60% 40%, #164a48, #0a2a2c 70%); border: 3px solid #1d5c58; }
+.jk::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(160, 255, 235, .08) 1.5px, transparent 1.6px); background-size: 14px 14px; }
+.jk * { position: relative; }
+.mint { color: #c8fff4; }
+.jlbl { font-size: 19px; color: #8fc7bd; }
+.slant { clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+
+.tabs { position: absolute; left: 36px; top: 34px; display: flex; gap: 10px; }
+.tab { width: 236px; white-space: nowrap; height: 96px; background: #0c2f31; display: flex; align-items: center; gap: 10px; padding-left: 18px; box-sizing: border-box; }
+.tab.on { background: #1a8f80; }
+.tab img { width: 46px; height: 46px; }
+.tab .t1 { font-family: Dela; font-size: 28px; color: #e9fffb; line-height: 1.1; }
+.tab .t2 { font-size: 19px; color: #bfeee6; }
+.tab .t2 b { font-family: Dela; font-weight: normal; color: #fff; font-size: 21px; }
+.callout { position: absolute; left: 36px; top: 140px; width: 710px; font-size: 19px; color: #ffcf9a; }
+
+.slot { position: absolute; left: 36px; top: 190px; width: 700px; height: 104px; background: #1a8f80; display: flex; align-items: center; padding-left: 34px; gap: 22px; box-sizing: border-box;
+  box-shadow: 0 0 0 4px #7ff3e0; }
+.slot .n { font-family: Dela; font-size: 38px; color: #fff; }
+.slot .k { font-size: 19px; color: #d4fff7; }
+.slot .r { margin-left: auto; margin-right: 40px; text-align: right; }
+.slot2 { top: 312px; background: #0c2f31; box-shadow: none; opacity: .75; }
+.slot3 { top: 434px; background: #2a1736; box-shadow: none; opacity: .75; }
+
+.list { position: absolute; left: 780px; top: 34px; width: 560px; }
+.lhead { background: #0c2f31; padding: 10px 26px; font-family: Dela; font-size: 22px; color: #c8fff4; margin-bottom: 14px; }
+.row { height: 92px; background: #0c2f31; margin-bottom: 12px; display: flex; align-items: center; padding: 0 30px; gap: 18px; box-sizing: border-box; }
+.row.cur { background: #12403f; box-shadow: 0 0 0 4px #7ff3e0; }
+.row .nm { font-family: Dela; font-size: 30px; color: #e9fffb; line-height: 1.1; }
+.row .mm { font-size: 18px; color: #8fc7bd; }
+.row .dmg { margin-left: auto; text-align: right; }
+.row .dmg .v { font-family: Dela; font-size: 30px; color: #e9fffb; }
+.row .dmg .d { font-family: Dela; font-size: 22px; margin-left: 6px; }
+.badge { background: #ffb347; color: #3a2400; font-size: 17px; padding: 2px 10px; }
+
+.detail { position: absolute; left: 1380px; top: 10px; width: 430px; text-align: center; }
+.detail img { width: 190px; height: 190px; object-fit: contain; }
+.detail .nm { font-family: Dela; font-size: 60px; color: #c8fff4; line-height: 1; margin-top: -6px; }
+.detail .tg { display: inline-block; background: #1fae9a; color: #fff; font-size: 19px; padding: 3px 16px; margin-top: 8px; }
+.cells { display: flex; gap: 10px; margin-top: 16px; text-align: left; }
+.cell { flex: 1; background: rgba(0, 0, 0, .3); padding: 8px 14px; }
+.cell .v { font-family: Dela; font-size: 34px; color: #e9fffb; line-height: 1.2; }
+.cmp { margin-top: 10px; background: rgba(0, 0, 0, .3); padding: 10px 14px; text-align: left; }
+.cmp .v { font-family: Dela; font-size: 40px; color: #e9fffb; }
+.cmp .arrow { font-family: Dela; font-size: 30px; color: #8fc7bd; margin: 0 10px; }
+.cmp .up { color: var(--up); }
+
+/* ---------- バトル（町の中の色） ---------- */
+.bt { position: absolute; left: 40px; top: 790px; width: 900px; height: 260px; }
+.bt .in { position: absolute; inset: 0; display: flex; align-items: center; gap: 26px; padding-left: 60px; }
+.bt img { width: 180px; height: 180px; object-fit: contain; }
+.bt .nm { font-family: Dela; font-size: 54px; line-height: 1; }
+.bt .tg { display: inline-block; margin-top: 10px; padding: 3px 14px; background: #1fae9a; font-size: 19px; color: #fff; }
+.bcell { background: #26232f; padding: 8px 18px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.bcell .lbl { font-size: 19px; color: #a89f8e; }
+.bcell .v { font-family: Dela; font-size: 52px; line-height: 1.1; }
+.notes { position: absolute; left: 1000px; top: 800px; width: 860px; font-size: 22px; line-height: 1.65; color: #e6dcc8; }
+.notes b { font-family: Dela; font-weight: normal; }
+</style></head><body>
+<h1>ダメージの見せ方（ドラクエ風）</h1>
+<div class="lead">手の札に <b>攻撃力</b>（レベル×3）、アーツに <b>威力</b>。ダメージ ＝ 威力 ＋ 攻撃力。選ぶときは今のものと矢印で比べる（例：グー Lv5、会心率20%。「フック」は例のアーツ）</div>
+
+<div class="sec" style="left:44px;top:140px">ジャケッチ<small>メインアーツを選んでいるところ</small></div>
+<div class="jk">
+  <div class="tabs">
+    <div class="tab slant on"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><div><div class="t1">グー</div><div class="t2">Lv5　攻撃力 <b>15</b></div></div></div>
+    <div class="tab slant"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_choki.png"><div><div class="t1">チョキ</div><div class="t2">Lv2　攻撃力 <b>6</b></div></div></div>
+    <div class="tab slant"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_pa.png"><div><div class="t1">パー</div><div class="t2">Lv1　攻撃力 <b>3</b></div></div></div>
+  </div>
+  <div class="callout">↑ 攻撃力はレベルで決まる、手のもの（ドラクエの「ちから」の位置）</div>
+  <div class="slot slant"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_arts_main.png" style="width:64px;height:64px">
+    <div><div class="n">ジャブ</div><div class="k">メインアーツ</div></div>
+    <div class="r"><div class="jlbl">ダメージ</div><div style="font-family:Dela;font-size:34px;color:#fff">25</div></div></div>
+  <div class="slot slot2 slant"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_arts_sub.png" style="width:64px;height:64px">
+    <div><div class="n" style="font-size:32px">ストレート</div><div class="k">サブアーツ</div></div>
+    <div class="r"><div class="jlbl">ダメージ</div><div style="font-family:Dela;font-size:30px;color:#fff">41</div></div></div>
+  <div class="slot slot3 slant"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_arts_special.png" style="width:64px;height:64px">
+    <div><div class="k" style="font-size:24px">スペシャルアーツ</div></div></div>
+
+  <div class="list">
+    <div class="lhead slant">グー メインアーツ　覚えたもの 3</div>
+    <div class="row slant"><div><div class="nm">素手</div><div class="mm">メモリ 0　威力 0</div></div>
+      <div class="dmg"><span class="v">15</span><span class="d" style="color:var(--down)">▼10</span></div></div>
+    <div class="row slant"><div><div class="nm">ジャブ</div><div class="mm">メモリ 2　威力 10</div></div>
+      <div class="dmg"><span class="badge">セット中</span>　<span class="v">25</span></div></div>
+    <div class="row cur slant"><div><div class="nm">フック</div><div class="mm">メモリ 3　威力 16</div></div>
+      <div class="dmg"><span class="v">31</span><span class="d" style="color:var(--up)">▲6</span></div></div>
+  </div>
+
+  <div class="detail">
+    <img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png">
+    <div class="nm">フック</div>
+    <div class="tg">グー・メインアーツ</div>
+    <div class="cells">
+      <div class="cell"><div class="jlbl">威力</div><div class="v">16</div></div>
+      <div class="cell"><div class="jlbl">メモリ</div><div class="v">3</div></div>
+    </div>
+    <div class="cmp"><div class="jlbl">ダメージ</div>
+      <span class="v">25</span><span class="arrow">→</span><span class="v up">31</span></div>
+  </div>
+</div>
+
+<div class="sec" style="left:44px;top:752px">バトル<small>詳細は「ダメージ」だけ</small></div>
+<div class="bt box" style="--sl:34px"><div class="edge"></div><div class="fill"></div>
+  <div class="in">
+    <img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png">
+    <div><div class="nm">ジャブ</div><div class="tg">グー・メインアーツ</div></div>
+    <div class="bcell"><div class="lbl">ダメージ</div><div class="v">25</div></div>
+    <div class="bcell"><div class="lbl">会心率</div><div class="v" style="font-size:40px">20%</div></div>
+  </div>
+</div>
+<div class="notes">
+  <b>見るところ</b><br>
+  ・<b>手の札</b>：「Lv5　攻撃力 15」。レベルが上がると攻撃力が3ずつ増える<br>
+  ・<b>一覧</b>：行の右にダメージ。今セットしているものより上なら<span style="color:var(--up)">▲オレンジ</span>、下なら<span style="color:var(--down)">▼青</span><br>
+  ・<b>詳細</b>：威力とメモリ、「25 → 31」の比べ<br>
+  ・<b>バトル</b>：選んだアーツのダメージと会心率だけ
+</div>
+</body></html>

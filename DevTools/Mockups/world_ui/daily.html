@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>日常のコマンド（ジャケッチと同じ形の決まり）</title>
+<link rel="stylesheet" href="world.css">
+<style>
+  .bg { position: absolute; inset: -14px; background: url("../../../Assets/Art/Backgrounds/room.png") center/cover; filter: blur(2px) saturate(1.05); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,16,.35) 0%, rgba(10,10,16,0) 22%, rgba(10,10,16,0) 38%, rgba(10,10,16,.78) 70%, rgba(10,10,16,.9) 100%); }
+  .tag { z-index: 20; color: rgba(255,255,255,.85); top: 10px; font-size: 20px; text-shadow: 2px 2px 0 #000; }
+
+  /* 左上：日付 */
+  .date { position: absolute; left: 70px; top: 44px; font-size: 128px; }
+  .dow { position: absolute; left: 470px; top: 62px; font-family: "Dela"; font-size: 34px; padding: 6px 16px; background: var(--red); color: #fff; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .left { position: absolute; left: 86px; top: 196px; height: 54px; padding: 0 26px; display: flex; align-items: center; background: var(--yellow); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); font-size: 26px; }
+  .left b { font-family: "Dela"; font-weight: normal; font-size: 34px; margin: 0 6px; }
+
+  /* 右上：好感度・メニュー */
+  .tr { position: absolute; right: 70px; top: 50px; display: flex; gap: 18px; }
+  .tr .c { height: 64px; width: 200px; }
+  .tr .c .body { justify-content: center; }
+  .tr .c .nm { font-size: 24px; }
+
+  /* 下：列 */
+  .col { position: absolute; top: 520px; }
+  .col1 { left: 76px; width: 290px; }
+  .col2 { left: 418px; width: 370px; }
+  .col3 { left: 840px; width: 390px; }
+  .col .c { height: 74px; margin-bottom: 12px; }
+  .col1 .c .blk { width: 16px; background: var(--red); }
+  .thumb { width: 104px; background-size: cover; background-position: center; border-right: 4px solid var(--ink); }
+  .thumb .un { position: absolute; inset: 0 -12px; background: inherit; }
+  .badge { min-width: 34px; height: 34px; border-radius: 17px; background: var(--red); color: #fff; font-family: "Dela"; font-size: 20px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--ink); }
+
+  /* 右：行き先の詳細（絵が主役） */
+  .detail { position: absolute; left: 1290px; top: 450px; width: 570px; height: 530px; }
+  .photo { position: absolute; left: 0; top: 0; width: 570px; height: 300px; border: 5px solid var(--ink); box-shadow: 8px 8px 0 rgba(0,0,0,.6); overflow: hidden; background: #222; }
+  .photo .img { position: absolute; inset: 0 -40px; background: url("../../../Assets/Art/Backgrounds/maid_cafe.png") center/cover; }
+  .dname { position: absolute; left: 20px; top: 232px; font-size: 76px; }
+  .area { position: absolute; right: 18px; top: 18px; }
+  .area .chip { background: var(--ink); font-size: 20px; }
+  .desc { position: absolute; left: 0; top: 336px; width: 570px; font-size: 22px; line-height: 1.6; color: var(--cream); text-shadow: 2px 2px 0 var(--ink); }
+  .grow-row { position: absolute; left: 0; top: 418px; display: flex; gap: 10px; align-items: center; font-size: 20px; color: var(--text2); }
+  .grow-row .chip { font-size: 18px; }
+  .chip.pa { background: var(--pa); }
+  .chip.spd { background: var(--cream); color: var(--ink); }
+  .letter { width: 104px; background: #34303f; border-right: 4px solid var(--ink); font-family: "Dela"; font-size: 34px; color: var(--cream); }
+  .c.cur .letter, .c.path .letter { background: #3c3649; }
+  .detail .go { position: absolute; left: 0; right: 0; top: 438px; height: 76px; }
+  .detail .go .in { font-size: 36px; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <div class="tag">日常のコマンド（ジャケッチと同じ形の決まり・町の中の色）</div>
+
+  <div class="big date">8/14</div>
+  <div class="dow sk"><div class="un">日</div></div>
+  <div class="left sk"><div class="un">決勝まで あと<b>46</b>日</div></div>
+
+  <div class="tr">
+    <div class="c sk"><div class="body"><div class="in un" style="justify-content:center"><div class="nm">好感度</div></div></div></div>
+    <div class="c sk"><div class="body"><div class="in un" style="justify-content:center"><div class="nm">メニュー</div></div></div></div>
+  </div>
+
+  <div class="col col1">
+    <div class="colhead">今日は？</div>
+    <div class="c path sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">出かける</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="grow"><div class="nm">LIME</div></div><div class="badge">1</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">ステータス</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">ジャケッチ</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">セーブ</div></div></div></div>
+  </div>
+
+  <div class="col col2">
+    <div class="colhead">どこへ？</div>
+    <div class="c sk"><div class="blk letter"><span class="un">ト</span></div><div class="body"><div class="in un"><div class="nm">トレーニング</div></div></div></div>
+    <div class="c sk"><div class="blk thumb" style="background-image:url('../../../Assets/Art/Backgrounds/street_square.png')"></div><div class="body"><div class="in un"><div class="grow"><div class="nm">駅前広場</div></div><span class="chip">大会</span></div></div></div>
+    <div class="c path sk"><div class="blk thumb" style="background-image:url('../../../Assets/Art/Backgrounds/denkigai.png')"></div><div class="body"><div class="in un"><div class="nm">デンキ街</div></div></div></div>
+    <div class="c sk"><div class="blk thumb" style="background-image:url('../../../Assets/Art/Backgrounds/touge.png')"></div><div class="body"><div class="in un"><div class="nm">郊外</div></div></div></div>
+    <div class="c sk"><div class="blk letter"><span class="un">電</span></div><div class="body"><div class="in un"><div class="nm">電話をかける</div></div></div></div>
+  </div>
+
+  <div class="col col3">
+    <div class="colhead">デンキ街の</div>
+    <div class="c sk"><div class="blk letter"><span class="un">ゲ</span></div><div class="body"><div class="in un"><div class="nm">ゲーセン</div></div></div></div>
+    <div class="c sk"><div class="blk letter"><span class="un">公</span></div><div class="body"><div class="in un"><div class="nm">公園</div></div></div></div>
+    <div class="c cur sk"><div class="blk thumb" style="background-image:url('../../../Assets/Art/Backgrounds/maid_cafe.png')"></div><div class="body"><div class="in un"><div class="nm">コンカフェ</div></div></div></div>
+    <div class="c sk"><div class="blk letter"><span class="un">ラ</span></div><div class="body"><div class="in un"><div class="nm">ライブハウス</div></div></div></div>
+    <div class="c dim sk"><div class="blk thumb" style="background:#2a2833"></div><div class="body"><div class="in un"><div class="grow"><div class="nm">？？？</div><div class="s">まだ知らない場所</div></div></div></div></div>
+  </div>
+
+  <div class="detail">
+    <div class="photo sk"><div class="img un"></div></div>
+    <div class="area"><span class="chip">デンキ街</span></div>
+    <div class="big dname">コンカフェ</div>
+    <div class="desc">デンキ街の通りにあるコンカフェ。<br>（説明の文はまだ無いので、仮の文）</div>
+    <div class="go sk"><div class="in un">ここに行く</div></div>
+  </div>
+
+  <div class="keys" style="left: 70px;"><span><span class="key">↑↓</span>選ぶ</span><span><span class="key">ENTER</span><span class="key">→</span>決める</span><span><span class="key">ESC</span><span class="key">←</span>もどる</span></div>
+</body>
+</html>

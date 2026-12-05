@@ -14,8 +14,11 @@ namespace JeanKenChan.Core.Battle
 
         public int MaxHp { get; set; } = 100;
 
-        /// <summary>手ごとの攻撃力・クリティカル・ヘイスト。</summary>
+        /// <summary>手ごとのレベル（攻撃力はレベルで決まる）。</summary>
         public IReadOnlyDictionary<Hand, HandStats> Hands { get; set; } = new Dictionary<Hand, HandStats>();
+
+        /// <summary>会心率（%）。手ごとではなく全体で1つ。</summary>
+        public int Critical { get; set; }
 
         /// <summary>デッキに入れるウェポンID。</summary>
         public IReadOnlyList<string> DeckWeaponIds { get; set; } = Array.Empty<string>();
@@ -28,7 +31,7 @@ namespace JeanKenChan.Core.Battle
 
         public FighterStats ToStats()
         {
-            var stats = new FighterStats { MaxHp = MaxHp };
+            var stats = new FighterStats { MaxHp = MaxHp, Critical = Critical };
             if (Hands == null)
             {
                 return stats;
@@ -38,9 +41,6 @@ namespace JeanKenChan.Core.Battle
             {
                 var target = stats[pair.Key];
                 target.Level = pair.Value.Level;
-                target.Attack = pair.Value.Attack;
-                target.Critical = pair.Value.Critical;
-                target.Haste = pair.Value.Haste;
             }
 
             return stats;

@@ -33,7 +33,7 @@ Edit → Project Settings:
 - Editor → **Version Control → Mode: Visible Meta Files**（済）
 - Editor → **Asset Serialization → Mode: Force Text**（済）
 - Player → Product Name: `JeanKenChan`（済）
-- Player → **Company Name: `DefaultCompany` のまま**（要確認。`Application.persistentDataPath` に使われるので、セーブデータを作り始める前に決める）
+- Player → **Company Name: `syaruskitchen`**（2026-12-05 に決めた。`Application.persistentDataPath` に使われる）
 
 ## 4. 動作確認
 

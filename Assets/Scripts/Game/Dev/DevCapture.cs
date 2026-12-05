@@ -26,16 +26,22 @@ namespace JeanKenChan.Game.Dev
     ///   w / l      … 戦っている最中なら、勝ち / 負けで決着させる
     ///   s&lt;手&gt;&lt;技&gt; … バトルで手と技を選ぶ（0 始まり。s02 ＝ グーのスペシャル）
     ///   go         … バトルで選んでいる技を出す
+    ///   anyloss    … このあと、どのバトルで負けてもゲームオーバーにする（ゲームオーバーと反省会を確かめる用）
     ///   m&lt;段階&gt;   … バトルの下のメニューを、その段階まで開く（0 = コマンドだけ … 3 = 技の詳細まで）
-    ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip）
+    ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip / result）
     ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / special / enemy-special / enemy-ability / ko / defeat）。
     ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
     ///   learn-all  … 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
-    ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / esc）
+    ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / left / esc / q / e / r）
+    ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc）
+    ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
+    ///   name:&lt;文字&gt; … 名前入力の欄に文字を入れたことにする
+    /// タイトルは、-jkc-title を付けたときだけ出す（付けなければ、セーブがあればつづきから・無ければはじめから、で始まる）。
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
     ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
     /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、実際に出ている音の大きさ）。
     /// 会話画面に出ている文は text.log に書く。
+    /// セーブは撮影のフォルダの saves に分けて置く（ふだんのセーブは使わない）。-jkc-saves &lt;フォルダ&gt; を付けると、そのフォルダのセーブを使う。
     /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
     /// 全部撮り終えたら終了する。
     /// </summary>
@@ -107,6 +113,10 @@ namespace JeanKenChan.Game.Dev
                 {
                     battle?.DevFinish(step == "w");
                 }
+                else if (step == "anyloss" && loop != null)
+                {
+                    loop.DevAnyLossIsGameOver = true;
+                }
                 else if (step == "go")
                 {
                     battle?.Confirm();
@@ -153,6 +163,18 @@ namespace JeanKenChan.Game.Dev
                     {
                         loop.Session.Progress.OwnedAbilityIds.Add(ability.Id);
                     }
+                }
+                else if (step.StartsWith("d:", StringComparison.Ordinal))
+                {
+                    loop?.Daily?.DevKey(step.Substring(2));
+                }
+                else if (step.StartsWith("ti:", StringComparison.Ordinal))
+                {
+                    loop?.Title?.DevKey(step.Substring(3));
+                }
+                else if (step.StartsWith("name:", StringComparison.Ordinal))
+                {
+                    loop?.Title?.DevName(step.Substring(5));
                 }
                 else if (step.StartsWith("k:", StringComparison.Ordinal))
                 {

@@ -1,8 +1,8 @@
 namespace JeanKenChan.Core.Training
 {
     /// <summary>
-    /// 手ごとのステータス。レベルはメインステータス（グー・チョキ・パー）、
-    /// 攻撃力・クリティカル・ヘイストはトレーニングで伸びるサブステータス。
+    /// 手ごとのステータス。持つのはレベルと経験値だけ（2026-12-06 にステータスを減らした）。
+    /// 攻撃力はレベルで決まる（<see cref="LevelCurve.AttackPerLevel"/>）。会心は手ごとではなく <see cref="FighterStats.Critical"/>。
     /// </summary>
     public sealed class HandStats
     {
@@ -11,14 +11,8 @@ namespace JeanKenChan.Core.Training
         /// <summary>次のレベルまでに溜めた経験値。</summary>
         public int Exp { get; set; }
 
-        /// <summary>この手で勝ったときのダメージに乗る値。</summary>
-        public int Attack { get; set; }
-
-        /// <summary>この手で勝ったときのクリティカル率（%相当の素の値）。</summary>
-        public int Critical { get; set; }
-
-        /// <summary>この手で勝ったときのスペシャルゲージ上昇量に乗る値。</summary>
-        public int Haste { get; set; }
+        /// <summary>この手で勝ったときのダメージに乗る値（レベル × <see cref="LevelCurve.AttackPerLevel"/>）。</summary>
+        public int Attack => Level * LevelCurve.AttackPerLevel;
 
         public HandStats Clone()
         {
@@ -26,9 +20,6 @@ namespace JeanKenChan.Core.Training
             {
                 Level = Level,
                 Exp = Exp,
-                Attack = Attack,
-                Critical = Critical,
-                Haste = Haste,
             };
         }
     }

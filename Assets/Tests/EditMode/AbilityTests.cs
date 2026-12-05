@@ -24,7 +24,8 @@ namespace JeanKenChan.Tests
 
         private static Fighter With(AbilityDef ability, int maxHp = 100)
         {
-            var deck = TestFactory.MainOnlyDeck("p", power: 20);
+            // Lv1 の攻撃力 3 を足して、ちょうど 20 ダメージになる威力
+            var deck = TestFactory.MainOnlyDeck("p", power: 17);
             deck.Ability = ability;
             return new Fighter("主人公", TestFactory.Stats(maxHp), deck);
         }
@@ -49,7 +50,7 @@ namespace JeanKenChan.Tests
         {
             var engine = Engine();
             var player = With(Ability(AbilityTrigger.DrawHeal, amount: 6));
-            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 20));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 17));
             var state = engine.Start(player, enemy);
 
             engine.ResolveTurn(state, Choki, Gu); // 負けて 20 ダメージ
@@ -116,7 +117,7 @@ namespace JeanKenChan.Tests
         {
             var engine = Engine();
             var player = With(Ability(AbilityTrigger.LowHpPower, amount: 30, percent: 40));
-            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 75));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 72));
             var state = engine.Start(player, enemy);
 
             Assert.That(engine.ResolveTurn(state, Gu, Choki).Damage, Is.EqualTo(20));
@@ -145,7 +146,7 @@ namespace JeanKenChan.Tests
         {
             var engine = Engine();
             var player = With(Ability(AbilityTrigger.WinHeal, amount: 5, percent: 50));
-            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 30));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 27));
             var state = engine.Start(player, enemy);
 
             engine.ResolveTurn(state, Choki, Gu); // 30 ダメージで 70
@@ -159,7 +160,7 @@ namespace JeanKenChan.Tests
         {
             var engine = Engine();
             var player = With(Ability(AbilityTrigger.LoseGuard, percent: 25));
-            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 40));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 37));
             var state = engine.Start(player, enemy);
 
             Assert.That(engine.ResolveTurn(state, Choki, Gu).Damage, Is.EqualTo(30));

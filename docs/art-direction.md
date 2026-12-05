@@ -464,7 +464,7 @@ Same costume, same art style. Change only the pose: turned half away with arms c
 Same costume, same art style. Change only this: it stands perfectly still, arms hanging, and its big eyes glow a faint eerie blue.
 ```
 
-**中の人（事情聴取）**
+**中の人（面会。2026-12-05 から事情聴取ではなく面会）**
 
 ```
 The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. Same anime art style.
@@ -579,7 +579,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）
 - イメージカラー：さび色
 - ワンポイント：額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン
-- どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。
+- どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。対抗手段の「じゃんけんロボの顔の形のジャケッチのカバー」（ダサいけど本当に効く）は、あとで別に作る（前の電波よけヘルメットは 2026-12-05 にやめた）。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -601,10 +601,10 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 #### 風船の女の子（（名前は出さない）・7）
 
-- 攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）
+- 攻略対象外・ワフワフさんに一度も負けない子。捕まったたぬきを待っている（誘拐の話は 2026-12-05 にやめた）
 - イメージカラー：赤
 - ワンポイント：赤い風船と、赤いリボンの麦わら帽子
-- 子どもの頭身（約4.5頭身）。名前は行方不明のニュースで初めて出す。
+- 子どもの頭身（約4.5頭身）。名前は出さない。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -767,11 +767,15 @@ Anime film background art with realistic lighting and rich detail. The story is 
 
 #### 雑居ビルの屋上（夜・ワフワフさん）
 
+（2026-12-05 に屋上の場面をやめたので、今は使わない）
+
 ```
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, strange blue light high above. Quiet and eerie. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-#### 警察署の面会室（ワフワフさんの事情聴取）
+#### 留置所の面会室（ワフワフさんとの面会）
+
+（2026-12-05 から、事情聴取ではなく、主人公が女の子にせがまれて面会に行く場面。警察署は行き先にしない）
 
 ```
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A plain visiting room in a small Japanese police station. A glass partition with a small speaking grille, a metal chair on each side, fluorescent lights, pale green walls. Cold and quiet. No people. No readable text. 16:9 landscape.
@@ -1325,6 +1329,8 @@ Night on a mountain pass overlooking a huge city. A blinding light on the mounta
 
 ##### 山の上の UFO（見なかったことに）
 
+（2026-12-05 に峠のイベントを組み直したので、今は使わない。峠の3回目は、上の「光が降りてきて逃げる」の絵に、別の方向へ逃げるスーツのおじさん（小山）を足す）
+
 貼るもの：フライの立ち絵
 
 ```
@@ -1334,6 +1340,8 @@ The top of a mountain at night. Above the trees floats a silent, glowing disc-sh
 ```
 
 ##### 屋上のワフワフさん（洗脳）
+
+（2026-12-05 にやめた。代わりに「たぬきの視点」：無言で目を青く光らせて電気屋に盗みに入る場面）
 
 貼るもの：ワフワフさんの「洗脳」
 
@@ -1368,17 +1376,17 @@ A plain police visiting room. Behind a glass partition sits the tired man from t
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its base shows the number "59".
+Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked, half-finished homemade antenna built from stolen electronic parts, pointing at the starry sky. Loose wires dangle from it; it is clearly unfinished.
 ```
 
-##### 宇宙人襲来（59日目の夜）
+##### 宇宙人襲来（59日目の夜、峠）
 
-貼るもの：宇宙人の立ち絵 ＋ あきの立ち絵
+貼るもの：宇宙人の立ち絵（小山の絵ができたら、小山の立ち絵も）
 
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-The night before the grand final. The sky over a big Japanese city glows an impossible blue, and the octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them ending in rock, scissors and paper hands. The hero and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt look up from the street, stunned.
+The night before the grand final, at the summit of a mountain pass above a big Japanese city. The starry sky glows an impossible blue, and the octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them ending in rock, scissors and paper hands. In the foreground a middle-aged man in a rumpled business suit lies collapsed on the grass. The hero stands alone between him and the alien, looking up, his smartwatch fitted with a goofy robot-face cover.
 ```
 
 ##### 決勝に井上が上がってくる

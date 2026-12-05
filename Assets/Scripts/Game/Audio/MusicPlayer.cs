@@ -36,7 +36,7 @@ namespace JeanKenChan.Game.Audio
         /// <summary>今流している曲（フェードで消えていく曲は含まない）。</summary>
         public AudioSource CurrentSource => _sources[_active];
 
-        /// <summary>曲の音量（0〜1）。変えると保存される。</summary>
+        /// <summary>曲の音量（0〜1）。変えると保存される（タイトルの「設定」で変える）。</summary>
         public float Volume
         {
             get
@@ -51,8 +51,14 @@ namespace JeanKenChan.Game.Audio
             set
             {
                 _volume = Mathf.Clamp01(value);
-                PlayerPrefs.SetFloat(VolumeKey, _volume);
-                PlayerPrefs.Save();
+
+                // 開発ビルドの自動撮影（-jkc-capture）では、ふだんの設定を変えないように保存しない
+                if (!(Debug.isDebugBuild && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-jkc-capture") >= 0))
+                {
+                    PlayerPrefs.SetFloat(VolumeKey, _volume);
+                    PlayerPrefs.Save();
+                }
+
                 ApplyVolumes();
             }
         }

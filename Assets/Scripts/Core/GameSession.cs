@@ -201,6 +201,16 @@ namespace JeanKenChan.Core
         }
 
         /// <summary>
+        /// セーブデータから再開するときに使う。朝のイベントはセーブする前に済んでいるので、
+        /// <see cref="BeginDay"/> を呼ばずに、その日の行き先選びから始める。
+        /// </summary>
+        public void ResumeAtAction()
+        {
+            RequirePhase(DayPhase.BeforeAction, "ResumeAtAction");
+            Phase = DayPhase.Action;
+        }
+
+        /// <summary>
         /// 1日を終える。行動の後に起きるイベントがあれば起こし、翌日へ進む。
         /// </summary>
         public DayEnd EndDay()

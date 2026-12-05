@@ -44,8 +44,8 @@ namespace JeanKenChan.Core.Progress
 
         private int SlotsPerDay => _rules.SlotsPerDay >= 2 ? 2 : 1;
 
-        /// <summary>曜日。1日目を月曜として 0=月 … 6=日。</summary>
-        public int Weekday => (Day - 1) % 7;
+        /// <summary>曜日。0=月 … 6=日。1日目の曜日は <see cref="GameRules.StartWeekday"/>。</summary>
+        public int Weekday => (Day - 1 + _rules.StartWeekday % 7 + 7) % 7;
 
         /// <summary>曜日の1文字（月〜日）。</summary>
         public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);

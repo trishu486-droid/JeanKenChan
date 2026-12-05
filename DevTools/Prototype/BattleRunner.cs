@@ -174,10 +174,10 @@ namespace JeanKenChan.Prototype
             foreach (var hand in JankenRule.AllHands())
             {
                 var stats = fighter.Stats[hand];
-                parts.Add(Ui.HandLabel(hand) + " Lv" + stats.Level + "/攻" + stats.Attack + "/会" + stats.Critical +
-                          "/速" + stats.Haste);
+                parts.Add(Ui.HandLabel(hand) + " Lv" + stats.Level + "/攻" + stats.Attack);
             }
 
+            parts.Add("会心 " + fighter.Stats.Critical + "%");
             parts.Add("コスト " + fighter.Deck.TotalCost + "/" + fighter.Stats.CostCapacity);
             return string.Join("  ", parts);
         }

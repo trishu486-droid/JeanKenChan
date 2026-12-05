@@ -44,14 +44,13 @@ namespace JeanKenChan.Tests
             return deck;
         }
 
-        public static FighterStats Stats(int maxHp = 100, int attack = 0, int critical = 0, int haste = 0)
+        /// <summary>3つの手を同じレベルにしたステータス。攻撃力はレベル × 3。会心は全体で1つ。</summary>
+        public static FighterStats Stats(int maxHp = 100, int level = 1, int critical = 0)
         {
-            var stats = new FighterStats { MaxHp = maxHp };
+            var stats = new FighterStats { MaxHp = maxHp, Critical = critical };
             foreach (var hand in JankenRule.AllHands())
             {
-                stats[hand].Attack = attack;
-                stats[hand].Critical = critical;
-                stats[hand].Haste = haste;
+                stats[hand].Level = level;
             }
 
             return stats;
@@ -61,11 +60,10 @@ namespace JeanKenChan.Tests
             string name,
             Deck deck = null,
             int maxHp = 100,
-            int attack = 0,
-            int critical = 0,
-            int haste = 0)
+            int level = 1,
+            int critical = 0)
         {
-            return new Fighter(name, Stats(maxHp, attack, critical, haste), deck ?? MainOnlyDeck(name));
+            return new Fighter(name, Stats(maxHp, level, critical), deck ?? MainOnlyDeck(name));
         }
 
         /// <summary>クリティカルが出ない乱数（NextInt は常に 99 相当）。</summary>

@@ -2,9 +2,11 @@ using System;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
+using JeanKenChan.Game.Daily;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Flow;
 using JeanKenChan.Game.Jakecchi;
+using JeanKenChan.Game.Title;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -27,6 +29,8 @@ namespace JeanKenChan.EditorTools
         public const string DialogueUxmlPath = "Assets/UI/Dialogue/DialogueScreen.uxml";
         public const string BattleUxmlPath = "Assets/UI/Battle/BattleScreen.uxml";
         public const string JakecchiUxmlPath = "Assets/UI/Jakecchi/JakecchiScreen.uxml";
+        public const string DailyUxmlPath = "Assets/UI/Daily/DailyScreen.uxml";
+        public const string TitleUxmlPath = "Assets/UI/Title/TitleScreen.uxml";
 
         [MenuItem("JeanKenChan/Main シーンを作り直す")]
         public static void RebuildMainSceneFromMenu()
@@ -97,10 +101,12 @@ namespace JeanKenChan.EditorTools
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUxmlPath);
             var battleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(BattleUxmlPath);
             var jakecchiUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(JakecchiUxmlPath);
+            var dailyUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DailyUxmlPath);
+            var titleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(TitleUxmlPath);
             var music = AssetDatabase.LoadAssetAtPath<MusicLibrary>(MusicLibraryBuilder.LibraryPath);
-            if (art == null || panelSettings == null || uxml == null || battleUxml == null || jakecchiUxml == null || music == null)
+            if (art == null || panelSettings == null || uxml == null || battleUxml == null || jakecchiUxml == null || dailyUxml == null || titleUxml == null || music == null)
             {
-                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話・バトル・ジャケッチの UXML）。");
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話・日常・バトル・ジャケッチ・タイトルの UXML）。");
             }
 
             var cameraObject = new GameObject("Main Camera");
@@ -140,6 +146,24 @@ namespace JeanKenChan.EditorTools
             jakecchiDocument.sortingOrder = 5;
             var jakecchi = jakecchiObject.AddComponent<JakecchiScreen>();
 
+            // 日常の画面（朝に今日は何をするか決める）は、会話画面の上・ジャケッチの下に重ねる
+            var dailyObject = new GameObject("DailyScreen");
+            var dailyDocument = dailyObject.AddComponent<UIDocument>();
+            dailyDocument.panelSettings = panelSettings;
+            dailyDocument.visualTreeAsset = dailyUxml;
+            dailyDocument.sortingOrder = 4;
+            var daily = dailyObject.AddComponent<DailyScreen>();
+            SetReference(daily, "_art", art);
+
+            // タイトル（メニュー・名前入力）は、いちばん手前に重ねる
+            var titleObject = new GameObject("TitleScreen");
+            var titleDocument = titleObject.AddComponent<UIDocument>();
+            titleDocument.panelSettings = panelSettings;
+            titleDocument.visualTreeAsset = titleUxml;
+            titleDocument.sortingOrder = 30;
+            var title = titleObject.AddComponent<TitleScreen>();
+            SetReference(title, "_art", art);
+
             var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
             SetReference(musicPlayer, "_library", music);
 
@@ -147,6 +171,8 @@ namespace JeanKenChan.EditorTools
             SetReference(loop, "_screen", screen);
             SetReference(loop, "_battle", battle);
             SetReference(loop, "_jakecchi", jakecchi);
+            SetReference(loop, "_daily", daily);
+            SetReference(loop, "_title", title);
             SetReference(loop, "_music", musicPlayer);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);

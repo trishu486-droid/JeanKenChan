@@ -11,18 +11,17 @@ namespace JeanKenChan.Game.Jakecchi
     /// <summary>
     /// 主人公のジャケッチ（中のデータでは「デッキ」）に入っているアーツとチャーム。
     ///
-    /// Core の仕組みは変えずに、Unity 側で「自分で選んだ組み合わせ」を扱う。
-    /// - ジャケッチで何もいじっていないあいだは、今までどおりおまかせ（<see cref="GameDatabase.BuildPlayerDeck"/>）
-    /// - ジャケッチで1つでも付け替えたら、そのときのおまかせの組み合わせを写して、以後は選んだとおりにする。
-    ///   選んだアーツは <see cref="GameProgress.DeckWeaponIds"/>、チャームは <see cref="GameProgress.EquippedAbilityId"/> に入れる（どちらもセーブされる）
-    /// - 「おまかせに戻す」で、選んだ組み合わせを消す
+    /// - はじめから始めたときは、何もセットしていない（アーツなしで始める。2026-12-06）。メインアーツの枠が空の手は素手で戦う
+    /// - 選んだアーツは <see cref="GameProgress.DeckWeaponIds"/>、チャームは <see cref="GameProgress.EquippedAbilityId"/> に入れる（どちらもセーブされる）
+    /// - 「おまかせ」（<see cref="GameProgress.AutoDeck"/>）にすると、持っているものから自動で組む（<see cref="GameDatabase.BuildPlayerDeck"/>）。
+    ///   おまかせのあいだに1つでも付け替えたら、そのときのおまかせの組み合わせを写して、以後は選んだとおりにする
     /// </summary>
     public static class PlayerLoadout
     {
         /// <summary>選んだ組み合わせを使っているか（false ならおまかせ）。</summary>
         public static bool IsManual(GameProgress progress)
         {
-            return progress.DeckWeaponIds.Count > 0;
+            return !progress.AutoDeck;
         }
 
         /// <summary>今のジャケッチの中身。</summary>
@@ -50,10 +49,10 @@ namespace JeanKenChan.Game.Jakecchi
             return deck;
         }
 
-        /// <summary>今のジャケッチで戦う主人公。</summary>
-        public static Fighter BuildFighter(GameDatabase database, GameProgress progress, string name = "主人公")
+        /// <summary>今のジャケッチで戦う主人公。name を省くと、名前入力で決めた名前（無ければ「主人公」）。</summary>
+        public static Fighter BuildFighter(GameDatabase database, GameProgress progress, string name = null)
         {
-            return new Fighter(name, progress.Stats, Build(database, progress));
+            return new Fighter(name ?? progress.PlayerDisplayName, progress.Stats, Build(database, progress));
         }
 
         /// <summary>覚えているアーツのうち、その手・その枠に入るもの（メモリの大きい順）。</summary>
@@ -94,12 +93,12 @@ namespace JeanKenChan.Game.Jakecchi
             return total <= progress.Stats.CostCapacity;
         }
 
-        /// <summary>アーツをセットする。weapon が null なら、その枠をはずす（メインアーツははずせない）。</summary>
+        /// <summary>アーツをセットする。weapon が null なら、その枠をはずす（メインアーツをはずした手は素手で戦う）。</summary>
         public static void SetArt(GameDatabase database, GameProgress progress, Hand hand, WeaponSlot slot, WeaponDef weapon)
         {
-            if (weapon == null && slot == WeaponSlot.Main)
+            if (weapon != null && weapon.IsBareHand)
             {
-                throw new InvalidOperationException("メインアーツははずせません。");
+                weapon = null;
             }
 
             var deck = MakeManual(database, progress);
@@ -123,11 +122,12 @@ namespace JeanKenChan.Game.Jakecchi
             Save(progress, deck);
         }
 
-        /// <summary>おまかせに戻す（選んだ組み合わせを消す）。</summary>
+        /// <summary>おまかせにする（選んだ組み合わせを消して、持っているものから自動で組む）。</summary>
         public static void ResetToAuto(GameProgress progress)
         {
             progress.DeckWeaponIds.Clear();
             progress.EquippedAbilityId = null;
+            progress.AutoDeck = true;
         }
 
         private static Deck MakeManual(GameDatabase database, GameProgress progress)
@@ -141,6 +141,7 @@ namespace JeanKenChan.Game.Jakecchi
             progress.DeckWeaponIds.Clear();
             progress.DeckWeaponIds.AddRange(deck.All().Select(w => w.Id));
             progress.EquippedAbilityId = deck.Ability?.Id;
+            progress.AutoDeck = false;
         }
     }
 }

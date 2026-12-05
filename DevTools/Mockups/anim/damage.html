@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- アーツの詳細で「もとの威力」と「レベルを足したダメージ」をどう見せるかの見本（3案）。静止画 -->
+<html lang="ja"><head><meta charset="utf-8"><title>アーツのダメージの見せ方</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.bg { background-image: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/room.png'); }
+.dim { position: absolute; inset: 0; background: rgba(10, 10, 16, .68); }
+h1 { position: absolute; left: 70px; top: 30px; margin: 0; font-family: Dela; font-weight: normal; font-size: 50px; }
+h1::before { content: ''; display: inline-block; width: 18px; height: 40px; background: #ff4d5e; transform: skewX(-12deg); margin-right: 18px; }
+.lead { position: absolute; left: 74px; top: 108px; font-size: 25px; color: #e6dcc8; }
+.lead b { color: var(--up); }
+
+.opt { position: absolute; top: 170px; width: 590px; }
+.opt .title { font-family: Dela; font-size: 32px; margin: 0 0 12px 14px; }
+.opt .title small { font-family: Rounded; font-size: 21px; color: #cfc6b4; margin-left: 10px; }
+.card { position: relative; height: 470px; }
+.card .in { position: absolute; inset: 0; padding: 26px 40px 0 52px; }
+
+/* アーツの見出し（バトルの詳細と同じ並び） */
+.head { display: flex; align-items: center; gap: 18px; }
+.head img { width: 120px; height: 120px; object-fit: contain; }
+.head .nm { font-family: Dela; font-size: 58px; line-height: 1; }
+.head .tag { display: inline-block; margin-top: 10px; padding: 3px 16px; background: #1fae9a; font-size: 21px; color: #fff;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+
+.lbl { font-size: 20px; color: #a89f8e; }
+.cell { background: #26232f; padding: 8px 14px 6px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.val { font-family: Dela; font-size: 40px; line-height: 1.15; }
+.lv { color: var(--up); }
+.sub { margin-top: 18px; display: flex; gap: 12px; }
+.sub .cell { flex: 1; }
+.sub .val { font-size: 30px; }
+
+/* 案A：式で並べる */
+.eq { margin-top: 26px; display: flex; align-items: stretch; gap: 8px; }
+.eq .op { font-family: Dela; font-size: 34px; align-self: center; color: #cfc6b4; }
+.eq .cell { min-width: 0; }
+.eq .big { background: #3a2230; }
+.eq .big .val { font-size: 52px; }
+
+/* 案B：大きい数字＋小さい内訳 */
+.bigrow { margin-top: 22px; display: flex; align-items: flex-end; gap: 22px; }
+.bigrow .dmg .val { font-size: 96px; line-height: .95; }
+.bigrow .break { white-space: nowrap; font-size: 25px; line-height: 1.5; padding-bottom: 8px; }
+.bigrow .break b { font-family: Dela; font-weight: normal; font-size: 30px; }
+
+/* 案C：棒で見せる */
+.barwrap { margin-top: 26px; }
+.bar { position: relative; height: 46px; margin-top: 8px; }
+.bar .seg { position: absolute; top: 0; bottom: 0; }
+.bar .base { background: var(--cream); }
+.bar .add { background: var(--up); }
+.bar .crit { border: 3px dashed #a89f8e; border-left: none; box-sizing: border-box; }
+.bar .num { position: absolute; top: -4px; font-family: Dela; font-size: 40px; }
+.legend { margin-top: 14px; display: flex; gap: 22px; font-size: 21px; color: #cfc6b4; }
+.legend i { display: inline-block; width: 22px; height: 16px; margin-right: 8px; vertical-align: -1px; }
+
+.note { position: absolute; left: 52px; right: 44px; bottom: 24px; font-size: 20px; color: #a89f8e; line-height: 1.45; }
+
+/* ジャケッチの見た目（下の段） */
+.jk { position: absolute; left: 50px; top: 760px; width: 1100px; height: 280px; }
+.jk .title { font-family: Dela; font-size: 28px; margin: 0 0 10px 12px; }
+.jk .panel { position: relative; height: 230px; background: linear-gradient(135deg, #0f3b3a, #0a2a2c); border: 3px solid #1d5c58;
+  clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+.jk .panel .in { position: absolute; inset: 0; padding: 22px 60px; white-space: nowrap; display: flex; align-items: center; gap: 36px; color: #d9fff6; }
+.jk .nm { font-family: Dela; font-size: 60px; color: #c8fff4; }
+.jk .tag { display: inline-block; padding: 3px 16px; background: #1fae9a; font-size: 21px; color: #fff; margin-top: 6px; }
+.jk .cell { background: rgba(0, 0, 0, .28); }
+.jk .lbl { color: #8fc7bd; }
+.rest { position: absolute; left: 1200px; top: 800px; width: 670px; font-size: 23px; line-height: 1.6; color: #e6dcc8; }
+.rest b { font-family: Dela; font-weight: normal; }
+</style></head><body>
+<div class="bg"></div><div class="dim"></div>
+<h1>アーツのダメージの見せ方（3案）</h1>
+<div class="lead">例：グー <b>Lv5</b> で「ジャブ」（威力10）。ダメージ ＝ 威力 ＋ レベル×3 ＝ 10 ＋ <b>15</b> ＝ 25。会心のときは 37。<b>レベルから足された分はオレンジ</b>で見せる</div>
+
+<!-- 案A -->
+<div class="opt" style="left:50px">
+  <div class="title">A　式で並べる<small>足し算をそのまま見せる</small></div>
+  <div class="card box" style="--sl:34px"><div class="edge"></div><div class="fill"></div>
+    <div class="in">
+      <div class="head"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png">
+        <div><div class="nm">ジャブ</div><div class="tag">グー・メインアーツ</div></div></div>
+      <div class="eq">
+        <div class="cell"><div class="lbl">威力</div><div class="val">10</div></div>
+        <div class="op">＋</div>
+        <div class="cell"><div class="lbl">グー Lv5 ×3</div><div class="val lv">15</div></div>
+        <div class="op">＝</div>
+        <div class="cell big"><div class="lbl">ダメージ</div><div class="val">25</div></div>
+      </div>
+      <div class="sub">
+        <div class="cell"><div class="lbl">会心のとき</div><div class="val">37</div></div>
+        <div class="cell"><div class="lbl">会心率</div><div class="val">20%</div></div>
+      </div>
+    </div>
+    <div class="note">いちばん正確。ただ数字が5つ並ぶので、パッと見でどれが大事かは分かりにくい</div>
+  </div>
+</div>
+
+<!-- 案B -->
+<div class="opt" style="left:665px">
+  <div class="title">B　大きな数字＋内訳<small>おすすめ</small></div>
+  <div class="card box" style="--sl:34px"><div class="edge"></div><div class="fill"></div>
+    <div class="in">
+      <div class="head"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png">
+        <div><div class="nm">ジャブ</div><div class="tag">グー・メインアーツ</div></div></div>
+      <div class="bigrow">
+        <div class="dmg"><div class="lbl">ダメージ</div><div class="val">25</div></div>
+        <div class="break">威力 <b>10</b><br><span class="lv">＋ レベル分 <b>15</b></span></div>
+      </div>
+      <div class="sub">
+        <div class="cell"><div class="lbl">会心のとき</div><div class="val">37</div></div>
+        <div class="cell"><div class="lbl">会心率</div><div class="val">20%</div></div>
+      </div>
+    </div>
+    <div class="note">まず「25 入る」が目に入り、気になる人だけ横の内訳を見る。レベルが上がるとオレンジの数字だけ増える</div>
+  </div>
+</div>
+
+<!-- 案C -->
+<div class="opt" style="left:1280px">
+  <div class="title">C　棒で見せる<small>数字の割合を絵で</small></div>
+  <div class="card box" style="--sl:34px"><div class="edge"></div><div class="fill"></div>
+    <div class="in">
+      <div class="head"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png">
+        <div><div class="nm">ジャブ</div><div class="tag">グー・メインアーツ</div></div></div>
+      <div class="barwrap">
+        <div class="lbl">ダメージ</div>
+        <div class="bar">
+          <!-- 1ダメージ = 8px（37 で 296px） -->
+          <div class="seg base" style="left:0;width:80px"></div>
+          <div class="seg add" style="left:80px;width:120px"></div>
+          <div class="seg crit" style="left:200px;width:96px"></div>
+          <div class="num" style="left:312px">25</div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--cream)"></i>威力 10</span>
+          <span><i style="background:var(--up)"></i>レベル分 15</span>
+          <span><i style="border:3px dashed #a89f8e;box-sizing:border-box"></i>会心 37</span>
+        </div>
+      </div>
+      <div class="sub" style="margin-top:10px">
+        <div class="cell"><div class="lbl">会心率</div><div class="val">20%</div></div>
+        <div class="cell" style="visibility:hidden"></div>
+      </div>
+    </div>
+    <div class="note">育ったのが一目で分かる。ただ威力60のスペシャルだと棒が長くなり、幅をそろえる工夫が要る</div>
+  </div>
+</div>
+
+<!-- ジャケッチの詳細（Bの場合） -->
+<div class="jk">
+  <div class="title">ジャケッチの詳細では（B の場合）</div>
+  <div class="panel"><div class="in">
+    <img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_gu.png" style="width:170px;height:170px;object-fit:contain">
+    <div><div class="nm">ジャブ</div><div class="tag">グー・メインアーツ</div></div>
+    <div class="bigrow" style="margin-top:0">
+      <div class="dmg"><div class="lbl">ダメージ</div><div class="val" style="color:#c8fff4">25</div></div>
+      <div class="break">威力 <b>10</b><br><span class="lv">＋ レベル分 <b>15</b></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="cell"><div class="lbl">会心のとき</div><div class="val" style="font-size:28px">37</div></div>
+      <div class="cell"><div class="lbl">メモリ</div><div class="val" style="font-size:28px">2</div></div>
+    </div>
+  </div></div>
+</div>
+<div class="rest">
+  <b>どれも共通</b><br>
+  ・もとの威力はクリーム色、レベルから足された分は<span style="color:var(--up)">オレンジ</span><br>
+  ・覚えたてのアーツ一覧（ジャケッチの真ん中の列）は、今の「威力 10」を「ダメージ 25」に変える<br>
+  ・会心のときの数字は小さく横に
+</div>
+</body></html>

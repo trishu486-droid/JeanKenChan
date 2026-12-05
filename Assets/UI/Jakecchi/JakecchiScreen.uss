@@ -1,8 +1,11 @@
 /*
- * ジャケッチ（アーツとチャームの付け替え）の見た目。仮（本番のレイアウトはあとで決める）。
- * デザインの見本: docs/mockups/jakecchi.png（時計）、docs/mockups/jakecchi_flow.png（操作の流れ）
- * 色: 墨 = rgb(23,23,31)、選んでいる = 黄 rgb(255,210,63)、手の色はグー＝赤、チョキ＝黄、パー＝青。
+ * ジャケッチ（アーツとチャームの付け替え）の見た目。
+ * 見本: docs/mockups/jakecchi_pc.png（元は DevTools/Mockups/jakecchi_big/style6_slots.html）
+ * 形：ななめに切ったカード（左に色のブロック）、大きな見出し、主役の手の絵、キーの形の案内。ななめの形はスクリプト（JkShape）が描く
+ * 色：地は濃い青緑、水色 rgb(143,245,228)＝選んでいる・光るもの、琥珀色 rgb(255,191,77)＝押すもの・チャーム
+ *     枠の種類：メイン＝青緑（線1本）、サブ＝青（線2本）、スペシャル＝紫〜ピンク（線3本）
  * 太字は ExtraBold のフォント（f-bold）、見出しは Dela Gothic One（f-head）。-unity-font-style: bold は使わない。
+ * 位置は 1920x1080 の見本に合わせて、絶対位置で置く。
  */
 
 .f-head {
@@ -19,143 +22,606 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: rgb(20, 24, 34);
-    align-items: center;
-    justify-content: center;
+    background-color: rgb(6, 21, 26);
+    color: rgb(234, 255, 251);
 }
 
 .jk-screen.is-hidden {
     display: none;
 }
 
-/* 本体（四角い時計） */
-.jk-watch {
-    width: 1040px;
-    height: 920px;
-    padding: 44px 44px 0 44px;
-    border-radius: 150px;
-    border-width: 10px;
-    border-color: rgb(23, 23, 31);
-    background-color: rgb(190, 196, 206);
-    align-items: center;
+.jk-screen Label {
+    margin: 0;
+    padding: 0;
 }
 
-.jk-side-button {
+/* ---- 上：見出しとメモリ ---- */
+.jk-title {
     position: absolute;
-    right: -26px;
-    top: 260px;
-    width: 18px;
-    height: 120px;
-    border-radius: 8px;
-    background-color: rgb(150, 156, 168);
-    border-width: 4px;
-    border-color: rgb(23, 23, 31);
+    left: 70px;
+    top: 30px;
+    font-size: 120px;
+    color: rgb(201, 255, 245);
+    text-shadow: 0 0 18px rgba(143, 245, 228, 0.45);
 }
 
-/* 液晶 */
-.jk-display {
-    width: 100%;
-    height: 700px;
-    padding: 34px 50px 26px 50px;
-    border-radius: 110px;
-    border-width: 8px;
-    border-color: rgb(23, 23, 31);
-    background-color: rgb(14, 18, 30);
-    overflow: hidden;
+.jk-subtitle {
+    position: absolute;
+    left: 82px;
+    top: 176px;
+    font-size: 30px;
+    color: rgb(255, 191, 77);
 }
 
-.jk-header {
+.jk-message {
+    position: absolute;
+    left: 760px;
+    top: 200px;
+    font-size: 26px;
+    color: rgb(143, 245, 228);
+}
+
+.jk-memtitle {
+    position: absolute;
+    right: 70px;
+    top: 34px;
+    font-size: 96px;
+    color: rgb(201, 255, 245);
+    text-shadow: 0 0 18px rgba(143, 245, 228, 0.45);
+}
+
+.jk-memnum {
+    position: absolute;
+    right: 74px;
+    top: 140px;
     flex-direction: row;
-    flex-shrink: 0;
+    align-items: flex-end;
+}
+
+.jk-screen .jk-memnum-caption {
+    font-size: 28px;
+    color: rgb(205, 247, 240);
+    margin: 0 8px 6px 0;
+}
+
+.jk-memnum-value {
+    font-size: 46px;
+    color: rgb(234, 255, 251);
+}
+
+.jk-memnum-value.is-over {
+    color: rgb(255, 120, 130);
+}
+
+.jk-cells {
+    position: absolute;
+    right: 74px;
+    top: 202px;
+    width: 520px;
+    height: 22px;
+}
+
+/* 会心率（全体で1つ）。メモリの数の左。チャームで変わるときは「20% → 30%」 */
+.jk-critical {
+    position: absolute;
+    right: 360px;
+    top: 146px;
+    font-size: 34px;
+    color: rgb(234, 255, 251);
+    white-space: nowrap;
+}
+
+/* ---- 左：手のタブと枠 ---- */
+.jk-tabs {
+    position: absolute;
+    left: 80px;
+    top: 262px;
+    flex-direction: row;
+}
+
+.jk-tab {
+    width: 212px;
+    height: 86px;
+    margin-right: 10px;
+    overflow: hidden;
+    flex-direction: row;
     align-items: center;
-    height: 70px;
+    padding-left: 26px;
+}
+
+.jk-tab-icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.jk-tab-name {
+    font-size: 28px;
+    white-space: nowrap;
+    text-shadow: 0 2px 6px rgba(0, 30, 30, 0.7);
+}
+
+.jk-tab-lv {
+    font-size: 18px;
+    white-space: nowrap;
+    color: rgb(127, 194, 184);
+}
+
+.jk-tab.is-selected .jk-tab-lv {
+    color: rgb(214, 255, 248);
+}
+
+.jk-tab-art {
+    position: absolute;
+    right: -84px;
+    top: -22px;
+    width: 120px;
+    height: 120px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.55;
+}
+
+.jk-cards {
+    position: absolute;
+    left: 80px;
+    top: 372px;
+    width: 580px;
+}
+
+.jk-card {
+    height: 100px;
     margin-bottom: 14px;
 }
 
-.jk-back {
-    font-size: 30px;
-    color: rgb(200, 210, 226);
-    padding: 4px 10px;
+.jk-card--special {
+    height: 118px;
 }
 
-.jk-back:hover {
-    color: rgb(255, 210, 63);
+.jk-card--charm {
+    margin-top: 56px;
 }
 
-.jk-title {
-    font-size: 40px;
-    color: rgb(255, 255, 255);
-    flex-grow: 1;
-    -unity-text-align: middle-center;
+.jk-card-icon {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.jk-pill {
-    font-size: 26px;
-    color: rgb(255, 255, 255);
-    padding: 4px 22px;
-    border-radius: 30px;
-    background-color: rgb(80, 90, 110);
-}
-
-.jk-pill--gu {
-    background-color: rgb(255, 77, 94);
-}
-
-.jk-pill--choki {
-    background-color: rgb(255, 183, 3);
-    color: rgb(23, 23, 31);
-}
-
-.jk-pill--pa {
-    background-color: rgb(47, 155, 255);
-}
-
-.jk-pill--charm {
-    background-color: rgb(32, 190, 200);
-    color: rgb(23, 23, 31);
-}
-
-.jk-body {
-    flex-grow: 1;
-}
-
-.jk-scroll {
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-height: 0;
-}
-
-/* 行 */
-.jk-row {
+.jk-card-body {
+    position: absolute;
+    top: 0;
+    bottom: 0;
     flex-direction: row;
     align-items: center;
+}
+
+.jk-card-texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.jk-card-name {
+    font-size: 36px;
+    white-space: nowrap;
+}
+
+.jk-card-caption {
+    font-size: 21px;
+    color: rgb(127, 194, 184);
+}
+
+.jk-screen .jk-card-memory {
+    font-size: 24px;
+    color: rgb(127, 194, 184);
+    margin-left: 10px;
+}
+
+.jk-card--main .jk-card-caption {
+    color: rgb(127, 216, 200);
+}
+
+.jk-card--special .jk-card-name {
+    color: rgb(255, 155, 224);
+    font-size: 40px;
+    text-shadow: 0 0 10px rgba(255, 79, 184, 0.5);
+}
+
+.jk-card--special .jk-card-caption {
+    color: rgb(232, 166, 255);
+}
+
+.jk-card--special .jk-card-memory {
+    color: rgb(255, 179, 230);
+}
+
+.jk-card.is-cursor .jk-card-caption,
+.jk-card.is-cursor .jk-card-memory {
+    color: rgb(220, 255, 249);
+}
+
+.jk-card--special.is-cursor .jk-card-name {
+    color: rgb(255, 225, 245);
+}
+
+/* 線の本数（メイン1・サブ2・スペシャル3） */
+.jk-rank {
+    position: absolute;
+    top: 8px;
+    flex-direction: row;
+}
+
+.jk-rank-mark {
+    width: 14px;
+    height: 20px;
+    margin-left: -2px;
+}
+
+/* ---- 真ん中：一覧 ---- */
+.jk-listhead {
+    position: absolute;
+    left: 760px;
+    top: 262px;
+    height: 52px;
+}
+
+.jk-listhead-text {
+    height: 52px;
+    padding: 0 30px 0 34px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.jk-listhead-text Label {
+    font-size: 24px;
+    color: rgb(205, 247, 240);
+    margin-right: 6px;
+    white-space: nowrap;
+}
+
+.jk-list {
+    position: absolute;
+    left: 746px;
+    top: 324px;
+    width: 560px;
+    height: 660px;
+}
+
+.jk-row {
+    width: 520px;
     height: 84px;
     margin-bottom: 10px;
-    padding: 0 18px 0 16px;
-    border-radius: 20px;
-    border-width: 4px;
-    border-color: rgb(58, 66, 86);
-    background-color: rgb(28, 34, 50);
     flex-shrink: 0;
 }
 
-.jk-row.is-cursor {
-    border-color: rgb(255, 210, 63);
-    background-color: rgb(58, 50, 18);
-}
-
 .jk-row.is-disabled {
-    opacity: 0.45;
+    opacity: 0.5;
 }
 
 .jk-row-icon {
-    width: 56px;
-    height: 56px;
-    margin-right: 18px;
+    width: 46px;
+    height: 46px;
+    margin-right: 16px;
     flex-shrink: 0;
     -unity-background-scale-mode: scale-to-fit;
 }
 
+.jk-row-body {
+    position: absolute;
+    left: 34px;
+    right: 30px;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: center;
+}
+
+.jk-row-texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.jk-row-title {
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.jk-row-sub {
+    font-size: 19px;
+    color: rgb(127, 194, 184);
+}
+
+/* 行の右のダメージと、今のものとの差（▲オレンジ・▼青） */
+.jk-row-damage {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 14px;
+    min-width: 110px;
+    justify-content: flex-end;
+}
+
+.jk-row-damage-value {
+    font-size: 30px;
+    color: rgb(234, 255, 251);
+}
+
+.jk-row-damage-diff {
+    font-size: 20px;
+    margin-left: 6px;
+}
+
+.jk-row.is-cursor .jk-row-damage-value {
+    color: rgb(6, 32, 36);
+}
+
+.jk-row-sub.is-short {
+    color: rgb(255, 138, 149);
+}
+
+.jk-row.is-cursor .jk-row-title {
+    color: rgb(6, 32, 36);
+}
+
+.jk-row.is-cursor .jk-row-sub {
+    color: rgb(47, 111, 106);
+}
+
+.jk-row.is-cursor .jk-row-sub.is-short {
+    color: rgb(200, 40, 60);
+}
+
+.jk-badge {
+    height: 34px;
+    width: 110px;
+    margin-left: 10px;
+    justify-content: center;
+}
+
+.jk-badge Label {
+    font-size: 18px;
+    color: rgb(42, 26, 0);
+    -unity-text-align: middle-center;
+}
+
+.jk-screen .jk-empty {
+    font-size: 26px;
+    color: rgb(127, 194, 184);
+    margin: 60px 0 0 20px;
+    white-space: normal;
+}
+
+.jk-scrolltrack {
+    position: absolute;
+    left: 1300px;
+    top: 334px;
+    width: 121px;
+    height: 460px;
+}
+
+/* ---- 右：詳細 ---- */
+.jk-detail {
+    position: absolute;
+    left: 1360px;
+    top: 232px;
+    width: 490px;
+    height: 776px;
+    align-items: center;
+}
+
+.jk-hero {
+    width: 440px;
+    height: 280px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.jk-hero-charm {
+    width: 220px;
+    height: 220px;
+    margin: 36px 0 44px 0;
+    border-radius: 110px;
+    border-width: 10px;
+    border-color: rgba(255, 255, 255, 0.85);
+    background-color: rgb(255, 217, 138);
+}
+
+.jk-hero-none {
+    width: 220px;
+    height: 220px;
+    margin: 36px 0 44px 0;
+    border-radius: 110px;
+    border-width: 8px;
+    border-color: rgba(143, 245, 228, 0.35);
+}
+
+.jk-screen .jk-dname {
+    font-size: 80px;
+    margin-top: -30px;
+    color: rgb(234, 255, 251);
+    text-shadow: 0 0 22px rgba(143, 245, 228, 0.45);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.jk-pill {
+    height: 42px;
+    width: 280px;
+    margin-top: 4px;
+    justify-content: center;
+}
+
+.jk-pill Label {
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
+
+.jk-stats {
+    flex-direction: row;
+    margin-top: 14px;
+}
+
+.jk-stat {
+    width: 200px;
+    height: 72px;
+    margin: 0 8px;
+}
+
+.jk-stat-in {
+    position: absolute;
+    left: 26px;
+    right: 18px;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jk-stat-caption {
+    font-size: 20px;
+    color: rgb(127, 194, 184);
+}
+
+.jk-stat-value {
+    font-size: 42px;
+}
+
+/* 詳細のダメージ：威力とメモリの下に横長で。比べるときは「25 → 31」 */
+.jk-damage {
+    width: 416px;
+    height: 72px;
+    margin-top: 10px;
+}
+
+.jk-damage-in {
+    position: absolute;
+    left: 26px;
+    right: 24px;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jk-damage-values {
+    flex-direction: row;
+    align-items: center;
+}
+
+.jk-damage-arrow {
+    font-size: 28px;
+    color: rgb(127, 194, 184);
+    margin: 0 12px;
+}
+
+.jk-screen .jk-effect {
+    margin-top: 14px;
+    font-size: 26px;
+    color: rgb(255, 191, 77);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 480px;
+}
+
+.jk-screen .jk-obtain {
+    margin-top: 4px;
+    font-size: 20px;
+    color: rgb(127, 194, 184);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 480px;
+}
+
+.jk-screen .jk-after {
+    margin-top: auto;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: rgb(205, 247, 240);
+}
+
+.jk-after.is-over {
+    color: rgb(255, 120, 130);
+}
+
+.jk-spacer {
+    margin-top: auto;
+}
+
+.jk-set {
+    width: 440px;
+    height: 76px;
+    flex-shrink: 0;
+    justify-content: center;
+}
+
+.jk-set Label {
+    font-size: 36px;
+    color: rgb(42, 22, 0);
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+}
+
+.jk-set.is-disabled Label {
+    color: rgb(150, 170, 172);
+}
+
+.jk-screen .jk-dname--special {
+    color: rgb(255, 209, 241);
+    text-shadow: 0 0 22px rgba(255, 79, 184, 0.55);
+}
+
+/* ---- 下：キーの案内 ---- */
+.jk-keys {
+    position: absolute;
+    left: 70px;
+    bottom: 30px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.jk-keys--right {
+    left: auto;
+    right: 70px;
+}
+
+.jk-keyitem {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 28px;
+}
+
+.jk-keys--right .jk-keyitem {
+    margin-right: 0;
+    margin-left: 28px;
+}
+
+.jk-screen .jk-keycap {
+    font-size: 18px;
+    padding: 4px 10px;
+    margin-right: 8px;
+    background-color: rgba(4, 16, 18, 0.9);
+    border-width: 1px;
+    border-color: rgba(143, 245, 228, 0.4);
+    color: rgb(255, 255, 255);
+}
+
+.jk-keytext {
+    font-size: 24px;
+    color: rgb(234, 255, 251);
+}
+
+.jk-keyitem.is-button:hover .jk-keytext {
+    color: rgb(255, 191, 77);
+}
+
+.jk-keyitem.is-button:hover .jk-keycap {
+    border-color: rgb(255, 191, 77);
+}
+
+/* ---- 手の絵 ---- */
 .jk-icon--gu {
     background-image: url("/Assets/Art/UI/hand_icon_gu.png");
 }
@@ -168,229 +634,28 @@
     background-image: url("/Assets/Art/UI/hand_icon_pa.png");
 }
 
+/* チャームの玉（絵がまだ無いので丸） */
 .jk-icon--charm {
-    border-radius: 31px;
-    background-color: rgb(32, 190, 200);
+    border-radius: 999px;
+    background-color: rgb(255, 217, 138);
     border-width: 4px;
-    border-color: rgb(23, 23, 31);
+    border-color: rgba(255, 255, 255, 0.85);
 }
 
 .jk-icon--none {
-    border-radius: 31px;
+    border-radius: 999px;
     border-width: 4px;
-    border-color: rgb(90, 100, 120);
+    border-color: rgba(143, 245, 228, 0.35);
 }
 
-.jk-row-texts {
-    flex-grow: 1;
-    flex-shrink: 1;
-    justify-content: center;
+.jk-art--gu {
+    background-image: url("/Assets/Art/UI/hand_gu.png");
 }
 
-.jk-row-caption {
-    font-size: 20px;
-    color: rgb(160, 172, 192);
-    margin: 0;
-    padding: 0;
+.jk-art--choki {
+    background-image: url("/Assets/Art/UI/hand_choki.png");
 }
 
-.jk-row-title {
-    font-size: 30px;
-    color: rgb(255, 255, 255);
-    margin: 0;
-    padding: 0;
-}
-
-.jk-row-note {
-    font-size: 22px;
-    color: rgb(255, 120, 130);
-    margin-left: 10px;
-}
-
-.jk-badge {
-    font-size: 20px;
-    color: rgb(23, 23, 31);
-    padding: 2px 14px;
-    margin-left: 10px;
-    border-radius: 14px;
-    background-color: rgb(73, 224, 138);
-}
-
-.jk-row-right {
-    font-size: 28px;
-    color: rgb(255, 210, 63);
-    margin-left: 12px;
-}
-
-.jk-detail-button {
-    font-size: 22px;
-    margin-left: 14px;
-    padding: 6px 18px;
-    border-radius: 14px;
-    border-width: 3px;
-    border-color: rgb(200, 210, 226);
-    background-color: rgb(40, 48, 66);
-    color: rgb(240, 244, 250);
-}
-
-.jk-detail-button:hover {
-    border-color: rgb(255, 210, 63);
-    color: rgb(255, 210, 63);
-}
-
-.jk-empty {
-    font-size: 28px;
-    color: rgb(160, 172, 192);
-    -unity-text-align: middle-center;
-    margin-top: 80px;
-}
-
-/* 詳細 */
-.jk-detail {
-    flex-grow: 1;
-    align-items: center;
-}
-
-.jk-detail-icon {
-    width: 110px;
-    height: 110px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.jk-detail-icon.jk-icon--charm,
-.jk-detail-icon.jk-icon--none {
-    border-radius: 55px;
-}
-
-.jk-detail-name {
-    font-size: 56px;
-    color: rgb(255, 255, 255);
-    margin: 6px 0 4px 0;
-}
-
-.jk-detail-stats {
-    flex-direction: row;
-    margin: 10px 0 8px 0;
-}
-
-.jk-stat {
-    width: 210px;
-    margin: 0 10px;
-    padding: 6px 16px;
-    border-radius: 16px;
-    border-width: 3px;
-    border-color: rgb(58, 66, 86);
-    background-color: rgb(28, 34, 50);
-}
-
-.jk-stat-caption {
-    font-size: 20px;
-    color: rgb(160, 172, 192);
-}
-
-.jk-stat-value {
-    font-size: 40px;
-    color: rgb(255, 255, 255);
-    -unity-text-align: middle-right;
-}
-
-.jk-detail-effect {
-    font-size: 26px;
-    color: rgb(255, 210, 63);
-    -unity-text-align: middle-center;
-    white-space: normal;
-    max-width: 800px;
-}
-
-.jk-detail-obtain {
-    font-size: 22px;
-    color: rgb(200, 210, 226);
-    margin-top: 6px;
-}
-
-.jk-set-button {
-    margin-top: auto;
-    width: 400px;
-    height: 70px;
-    font-size: 30px;
-    color: rgb(255, 255, 255);
-    -unity-text-align: middle-center;
-    border-radius: 35px;
-    border-width: 4px;
-    border-color: rgb(255, 77, 94);
-    background-color: rgb(255, 77, 94);
-}
-
-.jk-set-button.is-cursor {
-    border-color: rgb(255, 210, 63);
-}
-
-.jk-set-button.is-disabled {
-    background-color: rgb(70, 76, 92);
-    border-color: rgb(70, 76, 92);
-    color: rgb(170, 176, 190);
-}
-
-/* 液晶の下の行（メモリとお知らせ） */
-.jk-footer {
-    flex-direction: row;
-    flex-shrink: 0;
-    align-items: center;
-    height: 46px;
-    margin-top: 8px;
-}
-
-.jk-message {
-    flex-grow: 1;
-    font-size: 24px;
-    color: rgb(73, 224, 138);
-}
-
-.jk-memory {
-    font-size: 26px;
-    color: rgb(220, 228, 240);
-}
-
-.jk-memory.is-over {
-    color: rgb(255, 120, 130);
-}
-
-/* 液晶の下の赤・黄・青の玉（グー・チョキ・パー） */
-.jk-gems {
-    flex-direction: row;
-    justify-content: center;
-    margin-top: 40px;
-}
-
-.jk-gem {
-    width: 92px;
-    height: 92px;
-    margin: 0 26px;
-    border-radius: 46px;
-    border-width: 6px;
-    border-color: rgb(23, 23, 31);
-}
-
-.jk-gem:hover,
-.jk-gem.is-selected {
-    border-color: rgb(255, 210, 63);
-}
-
-.jk-gem--gu {
-    background-color: rgb(214, 40, 56);
-}
-
-.jk-gem--choki {
-    background-color: rgb(230, 170, 20);
-}
-
-.jk-gem--pa {
-    background-color: rgb(40, 110, 220);
-}
-
-.jk-hint {
-    position: absolute;
-    bottom: 24px;
-    font-size: 24px;
-    color: rgb(200, 210, 226);
+.jk-art--pa {
+    background-image: url("/Assets/Art/UI/hand_pa.png");
 }

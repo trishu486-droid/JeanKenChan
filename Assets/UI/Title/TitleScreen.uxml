@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!--
+        タイトル → メニュー → ストーリー（つづきから／はじめから）→ 名前入力、の画面。
+        name はスクリプト（Game/Title/TitleScreen.cs）が探すので変えないこと。
+        ロゴ・メニューのタイル・ストーリー・設定・確認・名前入力の中身は、スクリプトが作る（USS では要素をななめにできないため）。
+        タイトルの絵とロゴは仮（町の背景に、文字で組んだロゴ）。
+    -->
+    <Style src="TitleScreen.uss" />
+    <Style src="../Common/ButtonIcons.uss" />
+    <ui:VisualElement name="title" class="tt-screen">
+        <ui:VisualElement name="background" class="tt-bg" picking-mode="Ignore" />
+        <ui:VisualElement name="dim" class="tt-dim" picking-mode="Ignore" />
+        <ui:VisualElement name="calendar" class="tt-calendar" picking-mode="Ignore" />
+        <ui:VisualElement name="logo" class="tt-logo" picking-mode="Ignore" />
+        <ui:VisualElement name="press" class="tt-press" picking-mode="Ignore" />
+
+        <ui:VisualElement name="grid" class="tt-grid" picking-mode="Ignore" />
+        <ui:VisualElement name="name-screen" class="tt-name-screen" />
+        <ui:VisualElement name="keys" class="tt-keys" picking-mode="Ignore" />
+        <ui:Label text="© syaruskitchen" class="tt-credit f-bold" picking-mode="Ignore" />
+
+        <ui:VisualElement name="modal" class="tt-modal" />
+    </ui:VisualElement>
+</ui:UXML>

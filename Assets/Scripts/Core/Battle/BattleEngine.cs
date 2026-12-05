@@ -47,7 +47,7 @@ namespace JeanKenChan.Core.Battle
                 throw new ArgumentNullException(nameof(fighter));
             }
 
-            var weapon = fighter.Deck.Get(action.Hand, action.Slot);
+            var weapon = fighter.WeaponFor(action.Hand, action.Slot);
             if (weapon == null)
             {
                 return ActionAvailability.Unavailable("アーツがセットされていません。");
@@ -90,8 +90,8 @@ namespace JeanKenChan.Core.Battle
 
             var player = state.Player;
             var enemy = state.Enemy;
-            var playerWeapon = player.Deck.Get(playerAction.Hand, playerAction.Slot);
-            var enemyWeapon = enemy.Deck.Get(enemyAction.Hand, enemyAction.Slot);
+            var playerWeapon = player.WeaponFor(playerAction.Hand, playerAction.Slot);
+            var enemyWeapon = enemy.WeaponFor(enemyAction.Hand, enemyAction.Slot);
             var outcome = JankenRule.Resolve(playerAction.Hand, enemyAction.Hand);
 
             var result = new TurnResult
@@ -218,11 +218,7 @@ namespace JeanKenChan.Core.Battle
             bool isFirstTurn)
         {
             var stats = attacker.Stats[attackerAction.Hand];
-            var critRate = DamageCalculator.CriticalRate(stats, _rules);
-            if (attacker.Has(AbilityTrigger.CriticalUp))
-            {
-                critRate = Math.Min(100, critRate + attacker.Ability.Amount);
-            }
+            var critRate = DamageCalculator.CriticalRateOf(attacker, _rules);
 
             var forcedCritical = attacker.Has(AbilityTrigger.AfterDraw) && attacker.Ability.Amount > 0 &&
                                  attacker.LastOutcome == JankenOutcome.Draw;
@@ -399,7 +395,7 @@ namespace JeanKenChan.Core.Battle
             switch (outcome)
             {
                 case JankenOutcome.Win:
-                    fighter.AddGauge(DamageCalculator.GaugeGainOnWin(fighter.Stats[hand], _rules), _rules.GaugeMax);
+                    fighter.AddGauge(DamageCalculator.GaugeGainOnWin(_rules), _rules.GaugeMax);
                     break;
                 case JankenOutcome.Draw:
                     fighter.AddGauge(_rules.GaugeGainOnDraw, _rules.GaugeMax);

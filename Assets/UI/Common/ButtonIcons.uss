@@ -1,0 +1,105 @@
+/* ボタンのアイコンの絵（ButtonIcons.cs）。使う画面の UXML で読み込む。 */
+.jk-icon {
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.jk-icon--story {
+    background-image: url("/Assets/Art/UI/Icons/icon_story.png");
+}
+
+.jk-icon--zukan {
+    background-image: url("/Assets/Art/UI/Icons/icon_zukan.png");
+}
+
+.jk-icon--netbattle {
+    background-image: url("/Assets/Art/UI/Icons/icon_netbattle.png");
+}
+
+.jk-icon--settings {
+    background-image: url("/Assets/Art/UI/Icons/icon_settings.png");
+}
+
+.jk-icon--quit {
+    background-image: url("/Assets/Art/UI/Icons/icon_quit.png");
+}
+
+.jk-icon--continue {
+    background-image: url("/Assets/Art/UI/Icons/icon_continue.png");
+}
+
+.jk-icon--newgame {
+    background-image: url("/Assets/Art/UI/Icons/icon_newgame.png");
+}
+
+.jk-icon--cancel {
+    background-image: url("/Assets/Art/UI/Icons/icon_cancel.png");
+}
+
+.jk-icon--volume {
+    background-image: url("/Assets/Art/UI/Icons/icon_volume.png");
+}
+
+.jk-icon--display {
+    background-image: url("/Assets/Art/UI/Icons/icon_display.png");
+}
+
+.jk-icon--back {
+    background-image: url("/Assets/Art/UI/Icons/icon_back.png");
+}
+
+.jk-icon--erase {
+    background-image: url("/Assets/Art/UI/Icons/icon_erase.png");
+}
+
+.jk-icon--ok {
+    background-image: url("/Assets/Art/UI/Icons/icon_ok.png");
+}
+
+.jk-icon--goout {
+    background-image: url("/Assets/Art/UI/Icons/icon_goout.png");
+}
+
+.jk-icon--jakecchi {
+    background-image: url("/Assets/Art/UI/Icons/icon_jakecchi.png");
+}
+
+.jk-icon--status {
+    background-image: url("/Assets/Art/UI/Icons/icon_status.png");
+}
+
+.jk-icon--affection {
+    background-image: url("/Assets/Art/UI/Icons/icon_affection.png");
+}
+
+.jk-icon--lime {
+    background-image: url("/Assets/Art/UI/Icons/icon_lime.png");
+}
+
+.jk-icon--save {
+    background-image: url("/Assets/Art/UI/Icons/icon_save.png");
+}
+
+.jk-icon--fight {
+    background-image: url("/Assets/Art/UI/Icons/icon_fight.png");
+}
+
+.jk-icon--log {
+    background-image: url("/Assets/Art/UI/Icons/icon_log.png");
+}
+
+.jk-icon--flee {
+    background-image: url("/Assets/Art/UI/Icons/icon_flee.png");
+}
+
+/* アーツの枠（メイン・サブ・スペシャル）。流れ星の数と尾で、枠の格の違いを見せる */
+.jk-icon--arts_main {
+    background-image: url("/Assets/Art/UI/Icons/icon_arts_main.png");
+}
+
+.jk-icon--arts_sub {
+    background-image: url("/Assets/Art/UI/Icons/icon_arts_sub.png");
+}
+
+.jk-icon--arts_special {
+    background-image: url("/Assets/Art/UI/Icons/icon_arts_special.png");
+}

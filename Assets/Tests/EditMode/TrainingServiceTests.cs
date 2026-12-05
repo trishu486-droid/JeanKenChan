@@ -14,22 +14,35 @@ namespace JeanKenChan.Tests
                 Id = "boxing_gym",
                 Name = "ボクシングジム",
                 TrainsHand = Hand.Gu,
-                Gain = new TrainingGain { Exp = exp, Attack = 2, Critical = 1 },
+                Gain = new TrainingGain { Exp = exp, Critical = 1 },
             };
         }
 
         [Test]
-        public void サブステータスが上がる()
+        public void 鍛えた手に経験値が入り会心は全体に入る()
         {
             var progress = new GameProgress();
 
             var result = TrainingService.Train(progress, Boxing());
 
-            Assert.That(progress.Stats[Hand.Gu].Attack, Is.EqualTo(2));
-            Assert.That(progress.Stats[Hand.Gu].Critical, Is.EqualTo(1));
-            Assert.That(progress.Stats[Hand.Choki].Attack, Is.EqualTo(0), "鍛えた手だけが伸びる");
-            Assert.That(result.LeveledUp, Is.False);
             Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(6));
+            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(0), "鍛えた手だけが伸びる");
+            Assert.That(progress.Stats.Critical, Is.EqualTo(1));
+            Assert.That(result.CriticalGained, Is.EqualTo(1));
+            Assert.That(result.LeveledUp, Is.False);
+        }
+
+        [Test]
+        public void レベルが上がると攻撃力も上がる()
+        {
+            var progress = new GameProgress();
+            Assert.That(progress.Stats[Hand.Gu].Attack, Is.EqualTo(3));
+
+            TrainingService.Train(progress, Boxing());
+            TrainingService.Train(progress, Boxing());
+
+            Assert.That(progress.Stats[Hand.Gu].Level, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Gu].Attack, Is.EqualTo(6));
         }
 
         [Test]
@@ -85,17 +98,17 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 手を問わない練習は3つの手すべてに効く()
+        public void 手を問わない練習では経験値は入らない()
         {
             var progress = new GameProgress();
-            var arcade = new PlaceDef { Id = "game_center", Name = "ゲーセン", Gain = new TrainingGain { Haste = 2 } };
+            var arcade = new PlaceDef { Id = "game_center", Name = "ゲーセン", Gain = new TrainingGain { Exp = 5, Critical = 2 } };
 
             TrainingService.Train(progress, arcade);
 
-            Assert.That(progress.Stats[Hand.Gu].Haste, Is.EqualTo(2));
-            Assert.That(progress.Stats[Hand.Choki].Haste, Is.EqualTo(2));
-            Assert.That(progress.Stats[Hand.Pa].Haste, Is.EqualTo(2));
-            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(0), "手を問わない練習では経験値は入らない");
+            Assert.That(progress.Stats.Critical, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(0));
+            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(0));
+            Assert.That(progress.Stats[Hand.Pa].Exp, Is.EqualTo(0));
         }
 
         [Test]

@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
+using JeanKenChan.Core.Progress;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -17,14 +19,29 @@ namespace JeanKenChan.Game.Dialogue
     ///   - 会話（<see cref="Play"/>）
     ///   - お知らせの文（<see cref="ShowSystemMessage"/>）
     ///   - 会話の選択肢と同じ見た目のメニュー（<see cref="ShowMenu"/>。行き先選びなどに使う）
+    ///   - ゲームオーバーの表示（<see cref="ShowGameOver"/>）
     ///
     /// 操作: クリック / Space / Enter で次へ。選択肢はクリックか数字キー（1〜9）。
+    ///
+    /// 見た目は町の中の画面（日常・バトル）と同じマンガのインク：墨色のななめの板に太い黒のふちと右下の影、文字はクリーム色。
+    /// ななめの形は USS では出せないので、<see cref="JkShape"/> を部品の下に敷く（<see cref="Skin"/>）。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class DialogueScreen : MonoBehaviour
     {
         private const string HiddenClass = "is-hidden";
         private const string NarrationClass = "is-narration";
+        private const string BackClass = "dlg-back";
+        private const string HoverClass = "is-hover";
+        private const float Slant = 0.2126f; // tan(12°)。日常・バトルのカードと同じ
+        private const float Gentle = 0.06f; // 大きな板はゆるく
+
+        private static readonly Color Ink = Rgba(21, 20, 27);
+        private static readonly Color CardFill = Rgba(26, 24, 34, 0.94f);
+        private static readonly Color Cream = Rgba(255, 244, 220);
+        private static readonly Color Yellow = Rgba(255, 210, 63);
+        private static readonly Color Red = Rgba(255, 77, 94);
+        private static readonly Color Shadow = Rgba(0, 0, 0, 0.55f);
 
         [SerializeField]
         private ArtLibrary _art;
@@ -41,6 +58,8 @@ namespace JeanKenChan.Game.Dialogue
         private VisualElement _choices;
         private VisualElement _hud;
         private Label _hudText;
+        private VisualElement _gameOver;
+        private Label _gameOverSub;
 
         private GameDatabase _database;
         private DialoguePlayer _player;
@@ -83,6 +102,9 @@ namespace JeanKenChan.Game.Dialogue
         }
 
         /// <summary>左上の日付などを出す。null なら隠す。</summary>
+        /// <summary>主人公の名前（名前入力で決めたもの。null なら「主人公」）。名前の札と、文の中の {player} に使う。</summary>
+        public string PlayerName { get; set; }
+
         public void SetHud(string text)
         {
             Bind();
@@ -105,6 +127,26 @@ namespace JeanKenChan.Game.Dialogue
             _onSystemMessageClicked = onClick;
             ShowPlainWindow(text);
             SetVisible(_nextIndicator, onClick != null);
+        }
+
+        /// <summary>
+        /// 画面いっぱいに「GAME OVER」を出す。クリック（Space / Enter）されたら消して onClick を呼ぶ。
+        /// </summary>
+        public void ShowGameOver(string sub, Action onClick)
+        {
+            Bind();
+            ResetState();
+            SetVisible(_window, false);
+            SetVisible(_choices, false);
+            SetVisible(_portrait, false);
+            SetVisible(_hud, false);
+            _gameOverSub.text = sub ?? string.Empty;
+            SetVisible(_gameOver, true);
+            _onSystemMessageClicked = () =>
+            {
+                SetVisible(_gameOver, false);
+                onClick?.Invoke();
+            };
         }
 
         /// <summary>
@@ -242,6 +284,7 @@ namespace JeanKenChan.Game.Dialogue
             _hud = root.Q("hud");
             _hudText = root.Q<Label>("hud-text");
 
+            Skin();
             _screen.RegisterCallback<PointerDownEvent>(OnPointerDown);
             SetVisible(_portrait, false);
             SetVisible(_face, false);
@@ -323,7 +366,8 @@ namespace JeanKenChan.Game.Dialogue
         {
             SetVisible(_window, true);
 
-            var name = _database.SpeakerName(_stage.SpeakerId);
+            // 主人公のセリフは、名前入力で決めた名前で出す
+            var name = _stage.SpeakerId == DialogueStage.PlayerId ? PlayerNames.Display(PlayerName) : _database.SpeakerName(_stage.SpeakerId);
             _speakerName.text = name ?? string.Empty;
             SetVisible(_namePlate, !string.IsNullOrEmpty(name));
             _window.EnableInClassList(NarrationClass, _stage.IsNarration);
@@ -334,7 +378,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_face, face != null);
             _face.style.backgroundImage = face != null ? new StyleBackground(face) : StyleKeyword.None;
 
-            _message.text = node.Text ?? string.Empty;
+            _message.text = PlayerNames.Fill(node.Text, PlayerName) ?? string.Empty;
             SetVisible(_nextIndicator, !node.HasChoices);
         }
 
@@ -350,7 +394,7 @@ namespace JeanKenChan.Game.Dialogue
             var texts = new List<string>();
             foreach (var choice in node.Choices)
             {
-                texts.Add(choice.Text);
+                texts.Add(PlayerNames.Fill(choice.Text, PlayerName));
             }
 
             FillChoices(texts);
@@ -363,14 +407,97 @@ namespace JeanKenChan.Game.Dialogue
             for (var i = 0; i < texts.Count; i++)
             {
                 var index = i;
-                var button = new Button(() => Choose(index))
-                {
-                    text = (i + 1) + ". " + texts[i],
-                };
+                var button = new Button(() => Choose(index));
                 button.AddToClassList("dlg-choice");
+                var back = Back(button, CardFill, 4, new Vector2(7, 7), Shadow, Slant);
+                back.BlockWidth = 76;
+                back.BlockA = back.BlockB = Red;
+                back.DividerWidth = 4;
+                back.Divider = Ink;
+
+                var number = new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore };
+                number.AddToClassList("dlg-choice-number");
+                button.Add(number);
+                var label = new Label(texts[i]) { pickingMode = PickingMode.Ignore };
+                label.AddToClassList("dlg-choice-text");
+                button.Add(label);
+
+                // マウスを乗せたものを黄色にする（選ぶのはクリックか数字キー）
+                button.RegisterCallback<PointerEnterEvent>(_ => PaintChoice(button, back, true));
+                button.RegisterCallback<PointerLeaveEvent>(_ => PaintChoice(button, back, false));
                 _choices.Add(button);
             }
         }
+
+        private static void PaintChoice(VisualElement button, JkShape back, bool hover)
+        {
+            back.FillA = back.FillB = hover ? Yellow : CardFill;
+            back.ShadowColor = hover ? Ink : Shadow;
+            back.Redraw();
+            button.EnableInClassList(HoverClass, hover);
+        }
+
+        /// <summary>メッセージウィンドウ・名前の札・日付の札の下に、ななめの地を敷く。</summary>
+        private void Skin()
+        {
+            if (_window.Q(className: BackClass) != null)
+            {
+                return;
+            }
+
+            Back(_window, CardFill, 5, new Vector2(10, 10), Shadow, Gentle);
+
+            var plate = Back(_namePlate, Cream, 4, new Vector2(6, 6), Ink, Slant);
+            plate.BlockWidth = 16;
+            plate.BlockA = plate.BlockB = Red;
+
+            var hud = Back(_hud, CardFill, 4, new Vector2(6, 6), Shadow, Slant);
+            hud.BlockWidth = 16;
+            hud.BlockA = hud.BlockB = Red;
+
+            // ゲームオーバー：画面を暗くして、横いっぱいの墨色の帯に赤い大きな文字
+            _gameOver = new VisualElement { name = "game-over", pickingMode = PickingMode.Ignore };
+            _gameOver.AddToClassList("dlg-gameover");
+            var band = new JkShape
+            {
+                Slant = Gentle,
+                FillA = Rgba(21, 20, 27, 0.94f),
+                FillB = Rgba(21, 20, 27, 0.94f),
+                pickingMode = PickingMode.Ignore,
+            };
+            band.AddToClassList("dlg-gameover-band");
+            _gameOver.Add(band);
+            var title = new Label("GAME OVER") { pickingMode = PickingMode.Ignore };
+            title.AddToClassList("dlg-gameover-title");
+            _gameOver.Add(title);
+            _gameOverSub = new Label { pickingMode = PickingMode.Ignore };
+            _gameOverSub.AddToClassList("dlg-gameover-sub");
+            _gameOver.Add(_gameOverSub);
+            _screen.Add(_gameOver);
+            SetVisible(_gameOver, false);
+        }
+
+        /// <summary>部品の中のいちばん下に、ぴったりの大きさのななめの地を敷く。</summary>
+        private static JkShape Back(VisualElement host, Color fill, float border, Vector2 shadowOffset, Color shadow, float slant)
+        {
+            var shape = new JkShape
+            {
+                Slant = slant,
+                FillA = fill,
+                FillB = fill,
+                Border = border > 0 ? Ink : Color.clear,
+                BorderWidth = border,
+                ShadowOffset = shadowOffset,
+                ShadowColor = shadow,
+                pickingMode = PickingMode.Ignore,
+            };
+            shape.AddToClassList(BackClass);
+            host.style.overflow = Overflow.Visible;
+            host.Insert(0, shape);
+            return shape;
+        }
+
+        private static Color Rgba(int r, int g, int b, float a = 1f) => new Color(r / 255f, g / 255f, b / 255f, a);
 
         private static void SetVisible(VisualElement element, bool visible)
         {

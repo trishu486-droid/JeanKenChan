@@ -20,7 +20,7 @@ namespace JeanKenChan.Tests
                 ]")
                 .Add("places.json", @"[
                   { ""id"": ""boxing_gym"", ""name"": ""ボクシングジム"", ""trainsHand"": ""gu"",
-                    ""timeSlots"": [""day""], ""gain"": { ""exp"": 6, ""attack"": 2 } },
+                    ""timeSlots"": [""day""], ""gain"": { ""exp"": 6, ""critical"": 2 } },
                   { ""id"": ""convenience_store"", ""name"": ""コンビニ"", ""gain"": {} }
                 ]")
                 .Add("events.json", @"[
@@ -59,7 +59,8 @@ namespace JeanKenChan.Tests
 
             Assert.That(result.Event, Is.Null);
             Assert.That(result.Training, Is.Not.Null);
-            Assert.That(session.Progress.Stats[Hand.Gu].Attack, Is.EqualTo(2));
+            Assert.That(session.Progress.Stats[Hand.Gu].Exp, Is.EqualTo(6));
+            Assert.That(session.Progress.Stats.Critical, Is.EqualTo(2));
             Assert.That(session.Phase, Is.EqualTo(DayPhase.AfterAction), "その日の行動は終わり");
             Assert.That(session.Calendar.Day, Is.EqualTo(1), "日付は EndDay で進む");
         }
@@ -187,7 +188,7 @@ namespace JeanKenChan.Tests
                   { ""id"": ""town"", ""name"": ""商店街"" },
                   { ""id"": ""night_town"", ""name"": ""繁華街"" },
                   { ""id"": ""arcade"", ""name"": ""ゲーセン"", ""parent"": ""town"",
-                    ""requiredFlags"": [""met_girl""], ""dayMax"": 3, ""gain"": { ""haste"": 2 } },
+                    ""requiredFlags"": [""met_girl""], ""dayMax"": 3, ""gain"": { ""critical"": 2 } },
                   { ""id"": ""bakery"", ""name"": ""パン屋"", ""parent"": ""town"" },
                   { ""id"": ""live"", ""name"": ""ライブハウス"", ""parent"": ""night_town"",
                     ""forbiddenFlags"": [""hiatus""] }

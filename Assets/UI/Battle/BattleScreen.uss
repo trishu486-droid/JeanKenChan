@@ -430,7 +430,7 @@
 }
 
 .bt-commands {
-    width: 270px;
+    width: 292px;
     rotate: -0.8deg;
 }
 
@@ -1447,4 +1447,814 @@
 
 .is-hidden {
     display: none;
+}
+
+/* =====================================================================
+ * 町の中の色（マンガのインク）の見た目（2026-12-05）。ここより上の決まりを上書きする。
+ * 見本: docs/mockups/world_battle.png（元は DevTools/Mockups/world_ui/battle.html）
+ * 形はジャケッチの画面と同じ決まり：ななめのカード（左に色のブロック）、大きな見出し、手の大きな絵、キーの案内。
+ * 墨色のカードに太い黒のふちと右下にずらした影、文字はクリーム色。黄色＝いま選んでいる、クリーム色＝道すじ、赤＝勝負！。
+ * ななめの地・影・ブロック・線の本数は BattleSkin.cs が描く（USS ではななめにできないため）。
+ * 重ねて出す画面（ステータス・バトルログ・逃げる・決着）は、まだ前のクリーム色のまま。
+ * ===================================================================== */
+
+/* 背景の上下を暗くする影（BattleSkin が絵を入れる） */
+.bt-ink-shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* 部品の下に敷くななめの地 */
+.bt-ink-back,
+.bt-detail-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* ---- 上：名前と HP の札、ターン ---- */
+.bt-top {
+    left: 50px;
+    right: 50px;
+    top: 34px;
+}
+
+.bt-top .bt-panel {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    rotate: 0;
+}
+
+.bt-top .bt-hud {
+    width: 720px;
+    padding: 16px 40px 16px 58px;
+}
+
+.bt-top .bt-hud-name {
+    font-size: 34px;
+    color: rgb(255, 244, 220);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+}
+
+.bt-top .bt-hud-level {
+    font-size: 20px;
+    color: rgb(185, 178, 198);
+}
+
+.bt-top .bt-hp-bar {
+    height: 32px;
+    margin-top: 8px;
+    background-color: rgb(12, 11, 16);
+    border-width: 3px;
+    border-color: rgb(21, 20, 27);
+    border-radius: 0;
+}
+
+.bt-top .bt-hp-text {
+    font-size: 19px;
+    -unity-text-outline-width: 2px;
+}
+
+.bt-gauge-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.bt-gauge-row--enemy {
+    flex-direction: row-reverse;
+}
+
+.bt-top .bt-gauge-bar {
+    flex-grow: 1;
+    height: 12px;
+    margin: 0 12px;
+    background-color: rgb(12, 11, 16);
+    border-width: 2px;
+    border-color: rgb(21, 20, 27);
+    border-radius: 0;
+}
+
+.bt-top .bt-gauge-fill {
+    background-color: rgb(255, 210, 63);
+}
+
+.bt-top .bt-gauge-label {
+    margin: 0;
+    font-size: 16px;
+    color: rgb(185, 178, 198);
+}
+
+/* かかっている効果の札は、名前の札の下に出す */
+.bt-top .bt-chips {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 100%;
+    margin-top: 14px;
+    min-height: 0;
+}
+
+.bt-top .bt-turn {
+    width: 160px;
+    height: 150px;
+    padding: 0;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.bt-top .bt-turn-caption {
+    font-size: 20px;
+    margin-top: 10px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+.bt-top .bt-turn-number {
+    font-size: 84px;
+    margin-top: -16px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+/* ---- 下：コマンド → 出す手 → アーツ → アーツの詳細 ---- */
+.bt-controls {
+    left: 0;
+    right: 0;
+    top: 600px;
+    bottom: 0;
+    height: auto;
+}
+
+.bt-controls .bt-panel {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    rotate: 0;
+}
+
+.bt-controls .bt-column {
+    position: absolute;
+    top: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.bt-controls .bt-commands {
+    left: 76px;
+    width: 250px;
+}
+
+.bt-controls .bt-hands {
+    left: 372px;
+    width: 300px;
+}
+
+.bt-controls .bt-slots {
+    left: 718px;
+    width: 420px;
+}
+
+.bt-controls .bt-column-title-row {
+    height: 34px;
+    margin: 0 0 10px 8px;
+}
+
+.bt-controls .bt-column-title {
+    margin: 0;
+    font-size: 24px;
+    color: rgb(255, 244, 220);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+}
+
+.bt-controls .bt-dot {
+    width: 16px;
+    height: 14px;
+    margin: 0 10px 0 0;
+    border-radius: 0;
+    background-color: rgb(255, 77, 94);
+}
+
+/* カード共通：地はスクリプトが描くので、ボタン自身は透明 */
+.bt-controls .bt-btn,
+.bt-controls .bt-btn:hover,
+.bt-controls .bt-btn:hover:active,
+.bt-controls .bt-btn.is-cursor,
+.bt-controls .bt-btn.is-selected {
+    height: 72px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin: 0 0 10px 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    translate: 0 0;
+    color: rgb(255, 244, 220);
+}
+
+.bt-controls .bt-btn .unity-label {
+    color: rgb(255, 244, 220);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .unity-label,
+.bt-controls .bt-btn.bt-ink-path .unity-label {
+    color: rgb(21, 20, 27);
+}
+
+/* 選んでいるカードの左の ▶ */
+.bt-controls .bt-ink-arrow {
+    position: absolute;
+    left: -42px;
+    top: 0;
+    bottom: 0;
+    font-size: 30px;
+    -unity-text-align: middle-left;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+}
+
+.bt-controls .bt-btn .bt-ink-arrow {
+    color: rgb(255, 210, 63);
+}
+
+.bt-controls .bt-cmd-mark {
+    display: none;
+}
+
+/* コマンド */
+.bt-cmd-text {
+    position: absolute;
+    left: 44px;
+    top: 0;
+    bottom: 0;
+    font-size: 28px;
+    -unity-text-align: middle-left;
+}
+
+/* 出す手 */
+.bt-controls .bt-hand {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 24px 0 0;
+}
+
+.bt-controls .bt-hand-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 42px 0 29px;
+}
+
+.bt-controls .bt-hand-name {
+    margin: 0;
+    font-size: 30px;
+}
+
+.bt-controls .bt-hand-level {
+    padding: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 22px;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+}
+
+.bt-controls .bt-btn .bt-hand-level {
+    color: rgb(185, 178, 198);
+}
+
+/* アーツ */
+.bt-controls .bt-slot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 22px 0 128px;
+}
+
+.bt-slot-icon {
+    position: absolute;
+    left: 32px;
+    top: 11px;
+    width: 50px;
+    height: 50px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-rank {
+    position: absolute;
+    top: 6px;
+    flex-direction: row;
+}
+
+.bt-rank-mark {
+    width: 11px;
+    height: 18px;
+    margin-right: -1px;
+}
+
+.bt-slot-texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.bt-slot-right {
+    align-items: flex-end;
+}
+
+.bt-controls .bt-slot-weapon {
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.bt-controls .bt-btn .bt-slot-caption,
+.bt-controls .bt-btn .bt-slot-power {
+    font-size: 18px;
+    color: rgb(185, 178, 198);
+    white-space: nowrap;
+}
+
+.bt-controls .bt-btn .bt-slot-power {
+    font-size: 20px;
+}
+
+.bt-controls .bt-btn .bt-slot-badge {
+    font-size: 16px;
+    color: rgb(255, 150, 110);
+    white-space: nowrap;
+}
+
+.bt-controls .bt-slot--special .bt-slot-weapon {
+    color: rgb(255, 209, 241);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-caption,
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-power,
+.bt-controls .bt-btn.bt-ink-path .bt-hand-level {
+    color: rgb(93, 74, 0);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-badge {
+    color: rgb(180, 50, 30);
+}
+
+.bt-controls .bt-slot--special.bt-ink-cursor .bt-slot-weapon {
+    color: rgb(21, 20, 27);
+    -unity-text-outline-width: 0;
+}
+
+/* アーツの詳細：左に手の大きな絵、右に名前・枠・数・効果、下に「勝負！」 */
+.bt-controls .bt-detail {
+    position: absolute;
+    left: 1188px;
+    top: 0;
+    width: 680px;
+    height: 400px;
+    padding: 0;
+}
+
+.bt-detail-card {
+    top: 40px;
+}
+
+.bt-detail-art {
+    position: absolute;
+    left: -10px;
+    top: -40px;
+    width: 270px;
+    height: 270px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-controls .bt-detail-title {
+    position: absolute;
+    left: 250px;
+    top: 56px;
+    font-size: 58px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 6px 6px 0 rgb(21, 20, 27);
+    white-space: nowrap;
+}
+
+.bt-detail-pill {
+    position: absolute;
+    left: 262px;
+    top: 134px;
+    height: 34px;
+    padding: 0 22px 0 18px;
+    justify-content: center;
+}
+
+.bt-controls .bt-detail-sub {
+    margin: 0;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-stats {
+    position: absolute;
+    left: 262px;
+    top: 180px;
+    margin: 0;
+}
+
+.bt-controls .bt-stat {
+    height: 64px;
+    margin: 0 12px 0 0;
+    padding: 4px 14px 4px 18px;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-grow: 0;
+    flex-basis: auto;
+}
+
+.bt-stat--small {
+    width: 104px;
+}
+
+.bt-stat--wide {
+    width: 178px;
+}
+
+.bt-controls .bt-stat.is-last {
+    margin-right: 0;
+}
+
+.bt-controls .bt-stat-caption {
+    font-size: 15px;
+    color: rgb(185, 178, 198);
+}
+
+.bt-controls .bt-stat-value {
+    font-size: 30px;
+    color: rgb(255, 244, 220);
+}
+
+.bt-controls .bt-stat-note {
+    margin: 0 0 5px 8px;
+    font-size: 15px;
+    color: rgb(255, 162, 58);
+}
+
+.bt-controls .bt-detail-body {
+    position: absolute;
+    left: 262px;
+    top: 252px;
+    width: 400px;
+    margin: 0;
+    font-size: 17px;
+    color: rgb(255, 210, 63);
+    white-space: normal;
+}
+
+.bt-controls .bt-detail-status {
+    position: absolute;
+    left: 60px;
+    right: 30px;
+    top: 318px;
+    margin: 0;
+    font-size: 24px;
+    color: rgb(255, 120, 130);
+    -unity-text-align: middle-center;
+    text-shadow: 2px 2px 0 rgb(21, 20, 27);
+}
+
+.bt-detail-go {
+    position: absolute;
+    left: 50px;
+    right: 20px;
+    top: 304px;
+    height: 80px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.bt-detail-go.is-hidden {
+    display: none;
+}
+
+.bt-controls .bt-detail-hint {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 42px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+}
+
+.bt-controls .bt-detail-hint.is-hidden {
+    display: flex;
+}
+
+.bt-controls .bt-detail-key {
+    margin-left: 18px;
+    padding: 3px 10px;
+    font-size: 17px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(21, 20, 27);
+    border-width: 2px;
+    border-color: rgba(255, 244, 220, 0.7);
+    letter-spacing: 3px;
+}
+
+/* ---- キーの案内 ---- */
+.bt-keys {
+    position: absolute;
+    left: 70px;
+    top: 420px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.bt-keyitem {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 26px;
+}
+
+.bt-controls .bt-keycap {
+    font-size: 17px;
+    padding: 3px 10px;
+    margin-right: 8px;
+    background-color: rgb(21, 20, 27);
+    border-width: 2px;
+    border-color: rgba(255, 244, 220, 0.7);
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-keytext {
+    font-size: 22px;
+    color: rgb(255, 244, 220);
+    text-shadow: 2px 2px 0 rgb(21, 20, 27);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .bt-ink-arrow {
+    color: rgb(255, 210, 63);
+}
+
+/* ==== 重ねて出す画面・効果の説明・決着（町の中の色） ====
+ * 地の板・ボタン・タブ・カードの形は BattleSkin.cs が JkShape で敷く。ここでは前のクリーム色の地とフチを消して、文字の色を変える。
+ * ボタンの文字は子の Label（.bt-btn-text）に移してある（ボタン自身の文字は敷いた地に隠れるため）。
+ */
+.bt-modal {
+    background-color: rgba(10, 10, 16, 0.74);
+}
+
+.bt-modal .bt-panel {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(255, 244, 220);
+}
+
+.bt-modal .bt-sheet {
+    padding: 36px 56px 40px 70px;
+}
+
+.bt-modal .bt-sheet-title {
+    font-size: 54px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 5px 5px 0 rgb(21, 20, 27);
+}
+
+.bt-modal .bt-btn,
+.bt-modal .bt-btn:hover,
+.bt-modal .bt-btn:hover:active,
+.bt-modal .bt-btn.is-selected,
+.bt-result .bt-btn,
+.bt-result .bt-btn:hover,
+.bt-result .bt-btn:hover:active {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    translate: 0 0;
+}
+
+.bt-btn-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-text-align: middle-center;
+}
+
+/* タブ：選んでいない＝墨色にクリーム色の字、選んでいる＝黄色に墨色の字 */
+.bt-modal .bt-tab {
+    height: 64px;
+    min-width: 200px;
+    margin-right: 22px;
+    padding: 0 40px 0 50px;
+}
+
+.bt-modal .bt-tab .bt-btn-text {
+    left: 14px;
+    color: rgb(255, 244, 220);
+}
+
+.bt-modal .bt-tab.bt-ink-cursor .bt-btn-text {
+    color: rgb(21, 20, 27);
+}
+
+/* 「とじる」「逃げる」など押すボタン＝赤、「やめる」＝墨色 */
+.bt-modal .bt-close,
+.bt-result .bt-close {
+    height: 76px;
+    margin-top: 30px;
+    padding: 0 80px;
+}
+
+.bt-close .bt-btn-text {
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+    letter-spacing: 4px;
+}
+
+.bt-close--ghost .bt-btn-text {
+    color: rgb(255, 244, 220);
+}
+
+.bt-modal .bt-close:hover {
+    translate: 4px 0;
+}
+
+/* ステータス：HP・チャーム・メモリ・効果の帯 */
+.bt-modal .bt-summary {
+    margin-top: 24px;
+    padding: 16px 26px 16px 30px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+}
+
+.bt-modal .bt-summary-caption {
+    font-size: 18px;
+    color: rgb(185, 178, 198);
+}
+
+.bt-modal .bt-summary-value {
+    color: rgb(255, 244, 220);
+}
+
+/* ステータス：手のカード（中の色の札が手の色） */
+.bt-modal .bt-cards {
+    margin-top: 26px;
+}
+
+.bt-modal .bt-card {
+    margin-right: 30px;
+    padding-bottom: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.bt-modal .bt-card.is-last {
+    margin-right: 0;
+}
+
+.bt-modal .bt-card-head {
+    margin: 14px 18px 4px 22px;
+    padding: 6px 22px 6px 18px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.bt-modal .bt-card-name,
+.bt-modal .bt-card-level {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 3px 3px 0 rgb(21, 20, 27);
+}
+
+.bt-modal .bt-card-nums {
+    padding: 10px 18px 4px 20px;
+}
+
+.bt-modal .bt-card-num {
+    margin-right: 10px;
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+}
+
+.bt-modal .bt-card-num.is-last {
+    margin-right: 0;
+}
+
+.bt-modal .bt-card-num-caption {
+    color: rgb(185, 178, 198);
+}
+
+.bt-modal .bt-card-num-value {
+    color: rgb(255, 255, 255);
+}
+
+.bt-modal .bt-weapon {
+    margin: 0 18px 0 20px;
+    border-color: rgba(255, 244, 220, 0.16);
+}
+
+.bt-modal .bt-weapon-slot,
+.bt-modal .bt-weapon-meta,
+.bt-modal .bt-weapon-effect {
+    color: rgb(185, 178, 198);
+}
+
+.bt-modal .bt-weapon-name {
+    color: rgb(255, 244, 220);
+}
+
+.bt-modal .bt-weapon-name--none {
+    color: rgb(107, 98, 116);
+}
+
+/* バトルログ：ターンの見出しは黄色 */
+.bt-modal .bt-log-line {
+    color: rgb(255, 244, 220);
+}
+
+.bt-modal .bt-log-line--turn {
+    color: rgb(255, 210, 63);
+}
+
+/* 逃げるの確認 */
+.bt-modal .bt-confirm-text {
+    color: rgb(255, 244, 220);
+}
+
+/* 効果の説明（上の札にマウスを乗せたとき） */
+.bt-tip {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    padding: 14px 22px 16px 26px;
+}
+
+.bt-tip-title {
+    color: rgb(255, 210, 63);
+}
+
+.bt-tip-body {
+    color: rgb(255, 244, 220);
+}
+
+/* 決着：横いっぱいの墨色の帯に大きな文字、下にクリーム色の札、赤い「つづける」 */
+.bt-result {
+    background-color: rgba(10, 10, 16, 0.5);
+}
+
+.bt-result-band {
+    position: absolute;
+    left: -80px;
+    right: -80px;
+    top: 300px;
+    height: 480px;
+}
+
+.bt-result-text {
+    font-size: 170px;
+    color: rgb(255, 210, 63);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 10px 10px 0 rgb(21, 20, 27);
+}
+
+.bt-result-plate {
+    margin-top: 6px;
+    padding: 8px 50px 8px 56px;
+}
+
+.bt-result .bt-result-sub {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    font-size: 36px;
+    color: rgb(21, 20, 27);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.bt-result .bt-result-button {
+    margin-top: 40px;
+    width: 380px;
 }

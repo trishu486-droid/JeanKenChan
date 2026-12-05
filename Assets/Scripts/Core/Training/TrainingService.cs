@@ -18,11 +18,8 @@ namespace JeanKenChan.Core.Training
 
         public int NewLevel { get; internal set; }
 
-        public int AttackGained { get; internal set; }
-
+        /// <summary>会心率（全体）の上昇値。</summary>
         public int CriticalGained { get; internal set; }
-
-        public int HasteGained { get; internal set; }
 
         public int CostGained { get; internal set; }
 
@@ -54,45 +51,25 @@ namespace JeanKenChan.Core.Training
                 Hand = place.TrainsHand,
                 ExpGained = gain.Exp,
                 CostGained = gain.Cost,
+                CriticalGained = gain.Critical,
             };
 
-            if (gain.Cost != 0)
-            {
-                progress.Stats.CostCapacity += gain.Cost;
-            }
-
+            progress.Stats.CostCapacity += gain.Cost;
+            progress.Stats.Critical += gain.Critical;
             if (!place.TrainsHand.HasValue)
             {
-                // 手を問わない練習（ゲーセンでの反射神経など）は3つの手すべてに効く。経験値は入らない
-                foreach (var hand in JankenRule.AllHands())
-                {
-                    var all = progress.Stats[hand];
-                    all.Attack += gain.Attack;
-                    all.Critical += gain.Critical;
-                    all.Haste += gain.Haste;
-                }
-
-                result.AttackGained = gain.Attack;
-                result.CriticalGained = gain.Critical;
-                result.HasteGained = gain.Haste;
+                // 手を問わない練習（ジムのランニングなど）。経験値は入らない
+                result.ExpGained = 0;
                 return result;
             }
-
-            var stats = progress.Stats[place.TrainsHand.Value];
-            stats.Attack += gain.Attack;
-            stats.Critical += gain.Critical;
-            stats.Haste += gain.Haste;
-            result.AttackGained = gain.Attack;
-            result.CriticalGained = gain.Critical;
-            result.HasteGained = gain.Haste;
 
             GainExp(progress, place.TrainsHand.Value, gain.Exp, result);
             return result;
         }
 
         /// <summary>
-        /// 3つの手すべてに経験値とステータスを入れる（野良試合や大会のごほうび）。
-        /// 手ごとの結果を返す。コストは1回だけ上がる。
+        /// 3つの手すべてに経験値を入れる（野良試合や大会のごほうび）。
+        /// 手ごとの結果を返す。コストと会心は1回だけ上がる（最初の手の結果に入れる）。
         /// </summary>
         public static List<TrainingResult> ApplyToAllHands(GameProgress progress, TrainingGain gain)
         {
@@ -108,21 +85,15 @@ namespace JeanKenChan.Core.Training
             }
 
             progress.Stats.CostCapacity += gain.Cost;
+            progress.Stats.Critical += gain.Critical;
             var first = true;
             foreach (var hand in JankenRule.AllHands())
             {
-                var stats = progress.Stats[hand];
-                stats.Attack += gain.Attack;
-                stats.Critical += gain.Critical;
-                stats.Haste += gain.Haste;
-
                 var result = new TrainingResult
                 {
                     Hand = hand,
                     ExpGained = gain.Exp,
-                    AttackGained = gain.Attack,
-                    CriticalGained = gain.Critical,
-                    HasteGained = gain.Haste,
+                    CriticalGained = first ? gain.Critical : 0,
                     CostGained = first ? gain.Cost : 0,
                 };
                 first = false;
@@ -133,7 +104,7 @@ namespace JeanKenChan.Core.Training
             return results;
         }
 
-        /// <summary>1つの手に経験値とステータスを入れる。コストも上がる。</summary>
+        /// <summary>1つの手に経験値を入れる。コストと会心も上がる。</summary>
         public static TrainingResult ApplyToHand(GameProgress progress, Hand hand, TrainingGain gain)
         {
             if (progress == null)
@@ -143,18 +114,12 @@ namespace JeanKenChan.Core.Training
 
             gain = gain ?? new TrainingGain();
             progress.Stats.CostCapacity += gain.Cost;
-            var stats = progress.Stats[hand];
-            stats.Attack += gain.Attack;
-            stats.Critical += gain.Critical;
-            stats.Haste += gain.Haste;
-
+            progress.Stats.Critical += gain.Critical;
             var result = new TrainingResult
             {
                 Hand = hand,
                 ExpGained = gain.Exp,
-                AttackGained = gain.Attack,
                 CriticalGained = gain.Critical,
-                HasteGained = gain.Haste,
                 CostGained = gain.Cost,
             };
             GainExp(progress, hand, gain.Exp, result);

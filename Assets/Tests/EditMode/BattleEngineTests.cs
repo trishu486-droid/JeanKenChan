@@ -17,7 +17,7 @@ namespace JeanKenChan.Tests
         public void 勝った側だけがダメージを与える()
         {
             var engine = Engine();
-            var player = TestFactory.Fighter("主人公", attack: 5);
+            var player = TestFactory.Fighter("主人公", level: 2);
             var enemy = TestFactory.Fighter("ヤンキー");
             var state = engine.Start(player, enemy);
 
@@ -27,8 +27,8 @@ namespace JeanKenChan.Tests
                 new BattleAction(Hand.Choki, WeaponSlot.Main));
 
             Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Win));
-            Assert.That(result.Damage, Is.EqualTo(15));
-            Assert.That(enemy.Hp, Is.EqualTo(85));
+            Assert.That(result.Damage, Is.EqualTo(16)); // 威力10 ＋ Lv2 × 3
+            Assert.That(enemy.Hp, Is.EqualTo(84));
             Assert.That(player.Hp, Is.EqualTo(100));
         }
 
@@ -37,7 +37,7 @@ namespace JeanKenChan.Tests
         {
             var engine = Engine();
             var player = TestFactory.Fighter("主人公");
-            var enemy = TestFactory.Fighter("ヤンキー", attack: 10);
+            var enemy = TestFactory.Fighter("ヤンキー", level: 4);
             var state = engine.Start(player, enemy);
 
             var result = engine.ResolveTurn(
@@ -46,8 +46,8 @@ namespace JeanKenChan.Tests
                 new BattleAction(Hand.Pa, WeaponSlot.Main));
 
             Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Lose));
-            Assert.That(result.Damage, Is.EqualTo(20));
-            Assert.That(player.Hp, Is.EqualTo(80));
+            Assert.That(result.Damage, Is.EqualTo(22)); // 威力10 ＋ Lv4 × 3
+            Assert.That(player.Hp, Is.EqualTo(78));
             Assert.That(enemy.Hp, Is.EqualTo(100));
         }
 
@@ -75,7 +75,7 @@ namespace JeanKenChan.Tests
         public void 勝つとゲージが溜まる()
         {
             var engine = Engine();
-            var player = TestFactory.Fighter("主人公", haste: 50);
+            var player = TestFactory.Fighter("主人公");
             var enemy = TestFactory.Fighter("ヤンキー");
             var state = engine.Start(player, enemy);
 
@@ -84,7 +84,7 @@ namespace JeanKenChan.Tests
                 new BattleAction(Hand.Gu, WeaponSlot.Main),
                 new BattleAction(Hand.Choki, WeaponSlot.Main));
 
-            Assert.That(player.Gauge, Is.EqualTo(30)); // ヘイスト 50 で 1.5 倍
+            Assert.That(player.Gauge, Is.EqualTo(20)); // 誰でも同じだけ溜まる
             Assert.That(enemy.Gauge, Is.EqualTo(0));
         }
 
@@ -92,7 +92,7 @@ namespace JeanKenChan.Tests
         public void クリティカルが乗る()
         {
             var engine = Engine(TestFactory.AlwaysCritical());
-            var player = TestFactory.Fighter("主人公", attack: 10, critical: 50);
+            var player = TestFactory.Fighter("主人公", level: 4, critical: 50);
             var enemy = TestFactory.Fighter("ヤンキー");
             var state = engine.Start(player, enemy);
 
@@ -102,7 +102,7 @@ namespace JeanKenChan.Tests
                 new BattleAction(Hand.Choki, WeaponSlot.Main));
 
             Assert.That(result.IsCritical, Is.True);
-            Assert.That(result.Damage, Is.EqualTo(30));
+            Assert.That(result.Damage, Is.EqualTo(33)); // (10 ＋ 12) × 1.5
         }
 
         [Test]
@@ -165,7 +165,7 @@ namespace JeanKenChan.Tests
 
             Assert.That(result.PlayerSpecialFizzled, Is.True);
             Assert.That(player.Gauge, Is.EqualTo(0));
-            Assert.That(enemy.Hp, Is.EqualTo(90), "不発なのでスペシャルのダメージは入らない");
+            Assert.That(enemy.Hp, Is.EqualTo(87), "最初の1勝の 13 だけ。不発なのでスペシャルのダメージは入らない");
         }
 
         [Test]
@@ -259,7 +259,7 @@ namespace JeanKenChan.Tests
         public void HPが0になると決着する()
         {
             var engine = Engine();
-            var player = TestFactory.Fighter("主人公", attack: 90);
+            var player = TestFactory.Fighter("主人公", level: 30);
             var enemy = TestFactory.Fighter("ヤンキー", maxHp: 30);
             var state = engine.Start(player, enemy);
 
@@ -360,6 +360,27 @@ namespace JeanKenChan.Tests
                 var action = strategy.Choose(engine, state, enemy, player);
                 Assert.That(engine.CanAct(enemy, action).IsAvailable, Is.True);
             }
+        }
+
+        [Test]
+        public void メインアーツが空の手は素手で戦える()
+        {
+            var engine = Engine();
+            var player = new Fighter("主人公", TestFactory.Stats(), new Deck());
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            Assert.That(engine.CanAct(player, new BattleAction(Hand.Gu, WeaponSlot.Main)).IsAvailable, Is.True);
+            Assert.That(engine.CanAct(player, new BattleAction(Hand.Gu, WeaponSlot.Sub)).IsAvailable, Is.False, "サブはセットしないと使えない");
+            Assert.That(engine.CanAct(player, new BattleAction(Hand.Gu, WeaponSlot.Special)).IsAvailable, Is.False);
+
+            var result = engine.ResolveTurn(
+                state,
+                new BattleAction(Hand.Gu, WeaponSlot.Main),
+                new BattleAction(Hand.Choki, WeaponSlot.Main));
+
+            Assert.That(result.AttackWeapon.Name, Is.EqualTo("素手"));
+            Assert.That(result.Damage, Is.EqualTo(3), "威力0 ＋ Lv1 × 3");
         }
     }
 }

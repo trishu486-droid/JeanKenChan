@@ -363,9 +363,7 @@ namespace JeanKenChan.Core.Data
             return new TrainingGain
             {
                 Exp = JsonFields.OptionalInt(json, "exp", path),
-                Attack = JsonFields.OptionalInt(json, "attack", path),
                 Critical = JsonFields.OptionalInt(json, "critical", path),
-                Haste = JsonFields.OptionalInt(json, "haste", path),
                 Cost = JsonFields.OptionalInt(json, "cost", path),
             };
         }
@@ -376,18 +374,23 @@ namespace JeanKenChan.Core.Data
             var itemPath = path + " [" + id + "]";
             var hands = new Dictionary<Hand, HandStats>();
             var handsJson = JsonFields.ObjectMember(json, "hands", itemPath);
+            var oldCritical = 0;
             if (handsJson != null)
             {
                 foreach (var pair in handsJson.Members)
                 {
                     var hand = ParseHand(pair.Key, itemPath, "hands");
-                    hands[hand] = new HandStats
+                    var level = JsonFields.OptionalInt(pair.Value, "level", itemPath, 0);
+                    if (level <= 0)
                     {
-                        Level = JsonFields.OptionalInt(pair.Value, "level", itemPath, 1),
-                        Attack = JsonFields.OptionalInt(pair.Value, "attack", itemPath),
-                        Critical = JsonFields.OptionalInt(pair.Value, "critical", itemPath),
-                        Haste = JsonFields.OptionalInt(pair.Value, "haste", itemPath),
-                    };
+                        // 古い形（手ごとの attack だけ）のデータは、同じくらいのダメージになるレベルに直して読む。
+                        // スマホ側でレベルの形に直したら、この読みかえは要らなくなる
+                        var attack = JsonFields.OptionalInt(pair.Value, "attack", itemPath);
+                        level = Math.Max(1, (attack + LevelCurve.AttackPerLevel / 2) / LevelCurve.AttackPerLevel);
+                    }
+
+                    hands[hand] = new HandStats { Level = level };
+                    oldCritical = Math.Max(oldCritical, JsonFields.OptionalInt(pair.Value, "critical", itemPath));
                 }
             }
 
@@ -397,6 +400,8 @@ namespace JeanKenChan.Core.Data
                 Name = JsonFields.RequiredString(json, "name", itemPath),
                 MaxHp = JsonFields.OptionalInt(json, "maxHp", itemPath, 100),
                 Hands = hands,
+                // 会心は全体で1つ。古い形（手ごとの critical）なら、いちばん高い手の値を使う
+                Critical = JsonFields.OptionalInt(json, "critical", itemPath, oldCritical),
                 DeckWeaponIds = JsonFields.StringList(json, "deck", itemPath),
                 Strategy = JsonFields.OptionalString(json, "strategy", itemPath, "simple"),
                 AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
@@ -431,9 +436,7 @@ namespace JeanKenChan.Core.Data
                     : new TrainingGain
                     {
                         Exp = JsonFields.OptionalInt(gainJson, "exp", itemPath),
-                        Attack = JsonFields.OptionalInt(gainJson, "attack", itemPath),
                         Critical = JsonFields.OptionalInt(gainJson, "critical", itemPath),
-                        Haste = JsonFields.OptionalInt(gainJson, "haste", itemPath),
                         Cost = JsonFields.OptionalInt(gainJson, "cost", itemPath),
                     },
             };

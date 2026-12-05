@@ -1,0 +1,760 @@
+/*
+ * タイトル・メニュー・名前入力の画面の見た目。
+ * 形と色は日常の画面（Daily/DailyScreen.uss）と同じ決まり：
+ *   墨色のカードに太い黒のふちと右下にずらした影、文字はクリーム色。
+ *   黄色＝いま選んでいるもの、クリーム色＝前の列で選んだもの、赤＝押すボタンと見出しの印。
+ * ななめの形はスクリプト（JkShape）が描く。ロゴとカレンダーは仮（本物の絵ができたら差し替える）。
+ * 太字は ExtraBold のフォント（f-bold）、見出しは Dela Gothic One（f-head）。
+ * Label の margin / padding は .tt-screen Label で 0 にしているので、margin を付けるときは .tt-screen を前に付ける。
+ */
+
+.f-head {
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+}
+
+.f-bold {
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+}
+
+.tt-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(21, 20, 27);
+    color: rgb(255, 244, 220);
+    overflow: hidden;
+}
+
+.tt-screen Label {
+    margin: 0;
+    padding: 0;
+}
+
+.tt-bg {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    right: -14px;
+    bottom: -14px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.tt-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* メニューから先は、背景を暗くしてカードを読みやすくする */
+.tt-dim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 10, 16, 0.5);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.tt-dim.is-on {
+    opacity: 1;
+}
+
+/* 名前入力では、文字表を読みやすくするため背景をもっと暗くする */
+.tt-dim.is-deep {
+    background-color: rgba(10, 10, 16, 0.8);
+}
+
+/* ---- ロゴ（仮） ---- */
+.tt-logo {
+    position: absolute;
+    left: 150px;
+    top: 160px;
+    width: 1300px;
+    height: 420px;
+    transform-origin: left top;
+    rotate: -4deg;
+    transition-property: scale, translate;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out-cubic;
+}
+
+/* メニューから先は、左上に小さく */
+.tt-logo.is-small {
+    scale: 0.36 0.36;
+    translate: -104px -108px;
+}
+
+.tt-logo-band {
+    position: absolute;
+    left: 0;
+    top: 110px;
+    width: 1250px;
+    height: 230px;
+}
+
+.tt-logo-text {
+    position: absolute;
+    left: 74px;
+    top: 110px;
+    height: 230px;
+    font-size: 180px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 10px 10px 0 rgb(21, 20, 27);
+    white-space: nowrap;
+}
+
+.tt-logo-stripe {
+    position: absolute;
+    left: 110px;
+    top: 330px;
+    width: 720px;
+    height: 66px;
+    justify-content: center;
+}
+
+.tt-logo-sub {
+    font-size: 32px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.tt-logo-hand {
+    position: absolute;
+    top: -6px;
+    width: 124px;
+    height: 124px;
+    justify-content: center;
+    align-items: center;
+}
+
+.tt-logo-hand--gu {
+    left: 800px;
+    rotate: -8deg;
+}
+
+.tt-logo-hand--choki {
+    left: 950px;
+    top: -26px;
+    rotate: 5deg;
+}
+
+.tt-logo-hand--pa {
+    left: 1100px;
+    rotate: -3deg;
+}
+
+.tt-logo-hand-icon {
+    width: 92px;
+    height: 92px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tt-hand-gu {
+    background-image: url("/Assets/Art/UI/hand_icon_gu.png");
+}
+
+.tt-hand-choki {
+    background-image: url("/Assets/Art/UI/hand_icon_choki.png");
+}
+
+.tt-hand-pa {
+    background-image: url("/Assets/Art/UI/hand_icon_pa.png");
+}
+
+/* ---- めくりカレンダー（仮） ---- */
+.tt-calendar {
+    position: absolute;
+    right: 170px;
+    top: 120px;
+    width: 210px;
+    height: 250px;
+    rotate: 6deg;
+}
+
+.tt-calendar-page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+}
+
+.tt-calendar-top {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    right: 5px;
+    height: 62px;
+    background-color: rgb(255, 77, 94);
+    border-bottom-width: 5px;
+    border-color: rgb(21, 20, 27);
+    justify-content: center;
+}
+
+.tt-calendar-top Label {
+    font-size: 34px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+}
+
+.tt-calendar-day {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    height: 120px;
+    font-size: 104px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+.tt-calendar-dow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    font-size: 22px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+/* ---- ボタンを押してね ---- */
+.tt-press {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 120px;
+    align-items: center;
+}
+
+.tt-press-band {
+    width: 720px;
+    height: 116px;
+    justify-content: center;
+}
+
+.tt-press-texts {
+    align-items: center;
+}
+
+.tt-press-text {
+    font-size: 46px;
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-center;
+}
+
+.tt-screen .tt-press-sub {
+    font-size: 18px;
+    color: rgb(255, 210, 63);
+    letter-spacing: 8px;
+    margin-top: 4px;
+}
+
+.tt-credit {
+    position: absolute;
+    right: 40px;
+    bottom: 26px;
+    font-size: 18px;
+    color: rgba(255, 244, 220, 0.8);
+    text-shadow: 2px 2px 0 rgb(21, 20, 27);
+}
+
+/* ---- メニュー：大きなタイル（横3つ×縦2段） ---- */
+.tt-grid {
+    position: absolute;
+    left: 112px;
+    top: 300px;
+    width: 1710px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.tt-slot {
+    width: 568px;
+    height: 290px;
+}
+
+.tt-tile {
+    flex-shrink: 0;
+}
+
+/* 左にアイコンのブロックがあるので、文字の入る幅を取るため少し広い */
+.tt-tile--menu {
+    width: 526px;
+    height: 250px;
+}
+
+.tt-tile-body {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 28px;
+    justify-content: center;
+}
+
+.tt-tile-name {
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 5px 5px 0 rgb(21, 20, 27);
+    white-space: nowrap;
+}
+
+.tt-screen .tt-tile-sub {
+    margin-top: 2px;
+    font-size: 24px;
+    color: rgb(185, 178, 198);
+    white-space: nowrap;
+}
+
+.tt-screen .tt-tile-desc {
+    margin-top: 14px;
+    font-size: 21px;
+    color: rgb(255, 244, 220);
+    white-space: normal;
+}
+
+.tt-tile.is-cursor .tt-tile-name,
+.tt-tile.is-path .tt-tile-name {
+    color: rgb(21, 20, 27);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.tt-tile.is-cursor .tt-tile-sub {
+    color: rgb(93, 74, 0);
+}
+
+.tt-tile.is-path .tt-tile-sub {
+    color: rgb(107, 98, 116);
+}
+
+.tt-tile.is-cursor .tt-tile-desc,
+.tt-tile.is-path .tt-tile-desc {
+    color: rgb(21, 20, 27);
+}
+
+.tt-tile.is-disabled .tt-tile-name {
+    color: rgb(120, 113, 132);
+}
+
+.tt-tile.is-disabled .tt-tile-sub,
+.tt-tile.is-disabled .tt-tile-desc {
+    color: rgb(104, 98, 116);
+}
+
+.tt-tile.is-disabled.is-cursor .tt-tile-name {
+    color: rgb(110, 92, 30);
+}
+
+.tt-tile.is-disabled.is-cursor .tt-tile-sub,
+.tt-tile.is-disabled.is-cursor .tt-tile-desc {
+    color: rgb(130, 108, 40);
+}
+
+.tt-tile .tt-badge {
+    position: absolute;
+    top: 22px;
+    right: 34px;
+}
+
+/* ストーリーのシートの中のタイル */
+.tt-story {
+    width: 1160px;
+}
+
+.tt-story-row {
+    flex-direction: row;
+    margin-top: 30px;
+}
+
+.tt-tile--story {
+    width: 490px;
+    height: 230px;
+    margin-right: 40px;
+}
+
+.tt-tile--story .tt-tile-name {
+    font-size: 48px;
+}
+
+/* 設定のシート */
+.tt-settings {
+    width: 900px;
+}
+
+.tt-settings-list {
+    margin-top: 28px;
+    padding-left: 44px;
+}
+
+/* ---- 細長いカード（設定の行） ---- */
+.tt-colhead-mark {
+    width: 16px;
+    height: 14px;
+    margin-right: 10px;
+}
+
+.tt-card {
+    height: 74px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.tt-card-body {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: center;
+}
+
+.tt-card-texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.tt-card-name {
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.tt-card-sub {
+    font-size: 18px;
+    color: rgb(185, 178, 198);
+    white-space: nowrap;
+}
+
+.tt-card.is-path .tt-card-name,
+.tt-card.is-cursor .tt-card-name {
+    color: rgb(21, 20, 27);
+}
+
+.tt-card.is-path .tt-card-sub {
+    color: rgb(107, 98, 116);
+}
+
+.tt-card.is-cursor .tt-card-sub {
+    color: rgb(93, 74, 0);
+}
+
+.tt-card.is-disabled .tt-card-name {
+    color: rgb(120, 113, 132);
+}
+
+.tt-card.is-disabled .tt-card-sub {
+    color: rgb(96, 90, 106);
+}
+
+.tt-card.is-disabled.is-cursor .tt-card-name {
+    color: rgb(110, 92, 30);
+}
+
+.tt-card.is-disabled.is-cursor .tt-card-sub {
+    color: rgb(130, 108, 40);
+}
+
+.tt-badge {
+    height: 30px;
+    padding: 0 14px 0 12px;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tt-badge Label {
+    font-size: 16px;
+    color: rgb(255, 244, 220);
+    white-space: nowrap;
+}
+
+.tt-arrow {
+    position: absolute;
+    left: -40px;
+    top: 21px;
+    width: 30px;
+    height: 32px;
+}
+
+/* 設定の値（◀ ■■■□□ ▶） */
+.tt-value {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tt-screen .tt-step {
+    font-size: 24px;
+    color: rgb(255, 210, 63);
+    padding: 6px 10px;
+}
+
+.tt-card.is-cursor .tt-step {
+    color: rgb(21, 20, 27);
+}
+
+.tt-value-text {
+    font-size: 22px;
+    color: rgb(255, 244, 220);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.tt-card.is-cursor .tt-value-text {
+    color: rgb(21, 20, 27);
+}
+
+/* ---- 下：キーの案内 ---- */
+.tt-keys {
+    position: absolute;
+    left: 70px;
+    bottom: 26px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.tt-keyitem {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 26px;
+}
+
+.tt-screen .tt-keycap {
+    font-size: 17px;
+    padding: 3px 10px;
+    margin-right: 8px;
+    background-color: rgb(21, 20, 27);
+    border-width: 2px;
+    border-color: rgba(255, 244, 220, 0.7);
+    color: rgb(255, 255, 255);
+}
+
+.tt-keytext {
+    font-size: 22px;
+    color: rgb(255, 244, 220);
+    text-shadow: 2px 2px 0 rgb(21, 20, 27);
+}
+
+/* ---- 確認・名前入力 ---- */
+.tt-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(8, 8, 12, 0.6);
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+.tt-sheet {
+    width: 1060px;
+    padding: 44px 70px 52px 76px;
+}
+
+.tt-sheet-head {
+    flex-direction: row;
+    align-items: center;
+    height: 54px;
+}
+
+.tt-sheet-head .tt-colhead-mark {
+    width: 22px;
+    height: 20px;
+    margin-right: 14px;
+}
+
+.tt-sheet-head Label {
+    font-size: 42px;
+    color: rgb(255, 244, 220);
+    text-shadow: 4px 4px 0 rgb(21, 20, 27);
+    white-space: nowrap;
+}
+
+.tt-screen .tt-sheet-text {
+    margin-top: 20px;
+    font-size: 26px;
+    color: rgb(255, 244, 220);
+    white-space: normal;
+}
+
+.tt-sheet-buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 38px;
+}
+
+.tt-sheet-button {
+    width: 330px;
+    height: 84px;
+    margin-left: 28px;
+    justify-content: center;
+}
+
+.tt-sheet-button Label {
+    font-size: 36px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    letter-spacing: 3px;
+}
+
+.tt-sheet-button.is-cursor Label {
+    color: rgb(21, 20, 27);
+    -unity-text-outline-width: 0;
+}
+
+/* ---- 名前入力（画面が切りかわって、文字の表から選ぶ） ---- */
+.tt-name-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+}
+
+.tt-name-head {
+    position: absolute;
+    left: 100px;
+    top: 44px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.tt-name-head-mark {
+    width: 24px;
+    height: 22px;
+    margin-right: 16px;
+}
+
+.tt-name-head Label {
+    font-size: 46px;
+    color: rgb(255, 244, 220);
+    text-shadow: 4px 4px 0 rgb(21, 20, 27);
+}
+
+.tt-name-slots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 118px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.tt-name-slot {
+    width: 118px;
+    height: 118px;
+    margin: 0 10px;
+    justify-content: center;
+}
+
+.tt-name-letter {
+    font-size: 72px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+.tt-name-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 262px;
+    font-size: 24px;
+    color: rgb(255, 244, 220);
+    text-shadow: 2px 2px 0 rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+.tt-name-panel {
+    position: absolute;
+    left: 322px;
+    top: 318px;
+    width: 1276px;
+    padding: 36px 0 32px 0;
+    align-items: center;
+}
+
+.tt-name-row {
+    flex-direction: row;
+    height: 72px;
+}
+
+.tt-screen .tt-name-row--command {
+    margin-top: 16px;
+}
+
+.tt-name-gap {
+    width: 36px;
+}
+
+.tt-name-cell {
+    width: 100px;
+    height: 60px;
+    margin: 0 6px;
+    justify-content: center;
+}
+
+.tt-name-command {
+    width: 212px;
+    height: 62px;
+    margin: 0 6px;
+    justify-content: center;
+}
+
+.tt-name-cell-text {
+    font-size: 36px;
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-center;
+}
+
+/* 濁点・半濁点はフォントの字が小さく上に寄っているので、大きくして真ん中に寄せる */
+.tt-screen .tt-name-cell-text--daku,
+.tt-screen .tt-name-cell-text--handaku {
+    font-size: 64px;
+    scale: 2.2 2.2;
+}
+
+.tt-screen .tt-name-cell-text--daku {
+    translate: 13px 48px;
+}
+
+.tt-screen .tt-name-cell-text--handaku {
+    translate: -31px 48px;
+}
+
+.tt-name-command-text {
+    font-size: 28px;
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-center;
+}
+
+.is-cursor > .tt-name-cell-text,
+.is-cursor > .tt-name-command-text,
+.is-path > .tt-name-command-text {
+    color: rgb(21, 20, 27);
+}
+
+.is-primary > .tt-name-command-text {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+}

@@ -11,9 +11,12 @@ using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
+using JeanKenChan.Game.Daily;
 using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Jakecchi;
+using JeanKenChan.Game.Save;
+using JeanKenChan.Game.Title;
 using UnityEngine;
 
 namespace JeanKenChan.Game.Flow
@@ -22,13 +25,20 @@ namespace JeanKenChan.Game.Flow
     /// 仮の1日の進行。夏休みを最初から最後まで通して遊べるようにする。
     ///
     /// 1日の流れ（<see cref="GameSession"/> の順番どおり）:
-    ///   朝: BeginDay → 行動の前のイベント（あれば会話・バトル）
-    ///   行動: エリア → 行き先を選ぶ（会話画面のメニュー） → イベントかトレーニング
-    ///   夜: EndDay → 行動の後のイベント → 今日のふりかえり → 翌日
+    ///   朝: BeginDay → 朝の強制イベント（あれば会話・バトル）
+    ///   行動: 日常の画面（<see cref="DailyScreen"/>）でエリア → 行き先を選ぶ → イベントかトレーニング。
+    ///         ジャケッチ・ステータス・好感度・LIME（あきのヒント）・セーブは行動を使わない
+    ///   夜: EndDay → 夜の強制イベント → 翌日（今日のふりかえりは出さない）
+    ///
+    /// 始めるときはタイトル（<see cref="TitleScreen"/>）：メニュー → ストーリー → つづきから／はじめから（名前を決める）。
+    /// 夏休みが終わったら、タイトルにもどる。
+    /// セーブは1つだけ（日常の画面の「セーブ」）。つづきからは、セーブした日の行き先選びから始める（朝のイベントはもう済んでいる）。
+    /// RSPトーナメントで負けたらゲームオーバー → 反省会 → 最後のセーブから。2回目からデスペナ（<see cref="DeathPenalty"/>）。
+    /// セーブせずに終わらせたら（ブチ切り）、次に始めたときにあきに煽られる（<see cref="PlayRecord"/>）。
     /// 曲は朝に daily_morning（決勝の3日前からは summer_end）、夜に daily_night（<see cref="MusicIds"/>）。
     ///
-    /// 画面は会話画面（<see cref="DialogueScreen"/>）とバトル画面（<see cref="BattleScreen"/>）を使う。
-    /// 本番のぶらつき画面（主人公の部屋・案内標識・日めくり）ができたら、ここの流れをそちらに移す。
+    /// 画面は会話画面（<see cref="DialogueScreen"/>）、日常の画面（<see cref="DailyScreen"/>）、バトル画面（<see cref="BattleScreen"/>）を使う。
+    /// 日常の画面が無いとき（古い Main シーン）は、前のように会話画面のメニューで選ぶ。
     /// </summary>
     public sealed class DayLoop : MonoBehaviour
     {
@@ -40,9 +50,17 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private BattleScreen _battle;
 
+        [Tooltip("朝に今日は何をするか決める画面。未設定なら会話画面のメニューで選ぶ")]
+        [SerializeField]
+        private DailyScreen _daily;
+
         [Tooltip("アーツとチャームの付け替え（ジャケッチ）の画面")]
         [SerializeField]
         private JakecchiScreen _jakecchi;
+
+        [Tooltip("タイトル・メニュー・名前入力の画面。未設定ならタイトルを出さずに始める（セーブがあればつづきから）")]
+        [SerializeField]
+        private TitleScreen _title;
 
         [Tooltip("未設定なら曲を流さない")]
         [SerializeField]
@@ -59,8 +77,24 @@ namespace JeanKenChan.Game.Flow
         private GameDatabase _database;
         private GameSession _session;
         private IRandomSource _random;
-        private readonly List<string> _todayNotes = new List<string>();
         private int _lastChoice;
+
+        /// <summary>セーブは1つだけ。</summary>
+        private const int SaveSlot = 1;
+
+        /// <summary>負けたらゲームオーバーになるイベント（RSPトーナメント）。仮：データに目印ができたらそちらを見る。</summary>
+        private static readonly HashSet<string> GameOverEventIds = new HashSet<string> { "ev_finals", "ev_finals_inoue" };
+
+        private SaveFileRepository _saves;
+        private PlayRecord _record;
+
+        /// <summary>セーブから始めた日。朝のイベントを飛ばして行き先選びから。</summary>
+        private bool _resumeAtAction;
+
+        /// <summary>ゲームオーバーになった。<see cref="Summer"/> を抜けて反省会へ。</summary>
+        private bool _gameOver;
+
+        private string _gameOverEnemyName;
 
         public DialogueScreen Screen => _screen;
 
@@ -68,9 +102,16 @@ namespace JeanKenChan.Game.Flow
 
         public JakecchiScreen Jakecchi => _jakecchi;
 
+        public DailyScreen Daily => _daily;
+
+        public TitleScreen Title => _title;
+
         public MusicPlayer Music => _music;
 
         public GameSession Session => _session;
+
+        /// <summary>開発用：どのバトルで負けてもゲームオーバーにする（自動撮影でゲームオーバーを確かめる）。</summary>
+        public bool DevAnyLossIsGameOver { get; set; }
 
         private void Start()
         {
@@ -107,15 +148,218 @@ namespace JeanKenChan.Game.Flow
 
         private IEnumerator Run()
         {
+            var directory = SaveDirectory();
+            _saves = new SaveFileRepository(directory);
+            _record = new PlayRecord(directory);
+            _random = new XorShiftRandom(_seed == 0 ? Random.Range(1, int.MaxValue) : _seed);
+
             while (true)
             {
-                _random = new XorShiftRandom(_seed == 0 ? Random.Range(1, int.MaxValue) : _seed);
-                _session = new GameSession(_database, null, _random);
-                yield return Summer();
+                // 前回、セーブせずに終わらせたか（新しく始める前に見ておく）
+                var quitWithoutSaving = _record.HasUnsavedProgress;
+                TitleChoice choice = null;
+                yield return ShowTitle(c => choice = c);
+                var continued = choice.Kind == TitleChoiceKind.Continue && TryLoad();
+                if (!continued)
+                {
+                    NewGame(choice.PlayerName);
+                }
+
+                if (quitWithoutSaving)
+                {
+                    _screen.SetHud(null);
+                    yield return PlayDialogue(Talks.QuitTaunt(continued, _random), _roomBackgroundId);
+                }
+
+                while (true)
+                {
+                    yield return Summer();
+                    if (!_gameOver)
+                    {
+                        break;
+                    }
+
+                    yield return GameOver();
+                }
 
                 _screen.SetHud(null);
                 _screen.SetBackground(_roomBackgroundId);
-                yield return Message("夏休みが終わった。\n" + StatusSummary() + "\n（クリックで最初から）");
+                yield return Message("夏休みが終わった。\n" + StatusSummary() + "\n（クリックでタイトルへ）");
+                _record.FinishRun();
+            }
+        }
+
+        /// <summary>タイトルを出して、つづきから／はじめからが決まるまで待つ。</summary>
+        private IEnumerator ShowTitle(System.Action<TitleChoice> chosen)
+        {
+            var save = ReadSaveInfo();
+            if (_title == null || SkipTitleForCapture())
+            {
+                chosen(new TitleChoice { Kind = save != null ? TitleChoiceKind.Continue : TitleChoiceKind.NewGame });
+                yield break;
+            }
+
+            TitleChoice choice = null;
+            _screen.SetHud(null);
+            _screen.SetScreenVisible(false);
+            _title.Open(save, _music, c => choice = c);
+            while (choice == null)
+            {
+                yield return null;
+            }
+
+            _title.Hide();
+            _screen.SetScreenVisible(true);
+            chosen(choice);
+        }
+
+        /// <summary>「つづきから」に出すセーブのあらまし。セーブが無い・読めないなら null。</summary>
+        private TitleSaveInfo ReadSaveInfo()
+        {
+            if (!_saves.Exists(SaveSlot))
+            {
+                return null;
+            }
+
+            try
+            {
+                var progress = _saves.Load(SaveSlot);
+                var levels = JankenRule.AllHands().Select(h => HandLabel(h) + progress.Stats[h].Level);
+                return new TitleSaveInfo
+                {
+                    DateLabel = progress.Calendar.DateLabel,
+                    PlayerName = progress.PlayerDisplayName,
+                    Summary = "Lv " + string.Join("　", levels), // 例: Lv グー3　チョキ2　パー1（タイルの幅に1行で入るように短く）
+                };
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogError("セーブデータを読めませんでした: " + exception.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 開発ビルドの自動撮影では、-jkc-title を付けないかぎりタイトルを飛ばす（前からの撮影の手順をそのまま使えるように）。
+        /// 飛ばしたときは、セーブがあればつづきから、無ければ名前なしではじめから。
+        /// </summary>
+        private static bool SkipTitleForCapture()
+        {
+            if (!Debug.isDebugBuild)
+            {
+                return false;
+            }
+
+            var args = System.Environment.GetCommandLineArgs();
+            return System.Array.IndexOf(args, "-jkc-capture") >= 0 && System.Array.IndexOf(args, "-jkc-title") < 0;
+        }
+
+        /// <summary>
+        /// セーブと record.json の置き場所。開発ビルドの自動撮影（-jkc-capture）のときは、撮影のフォルダの中に分ける
+        /// （ふだんのセーブを使わない・壊さない。-jkc-saves で場所を指定すれば、撮影どうしでセーブを引き継げる）。
+        /// </summary>
+        private static string SaveDirectory()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            string capture = null;
+            for (var i = 0; i < args.Length - 1; i++)
+            {
+                if (args[i] == "-jkc-saves")
+                {
+                    return args[i + 1];
+                }
+
+                if (args[i] == "-jkc-capture")
+                {
+                    capture = args[i + 1];
+                }
+            }
+
+            return capture != null
+                ? System.IO.Path.Combine(capture, "saves")
+                : System.IO.Path.Combine(Application.persistentDataPath, "Saves");
+        }
+
+        /// <param name="playerName">名前入力で決めた名前（null なら「主人公」）。</param>
+        private void NewGame(string playerName)
+        {
+            _session = new GameSession(_database, null, _random);
+            _session.Progress.PlayerName = playerName;
+            _screen.PlayerName = playerName;
+            _resumeAtAction = false;
+            _record.StartNewGame();
+        }
+
+        /// <summary>セーブから始める。読めなければ false（はじめからにする）。</summary>
+        private bool TryLoad()
+        {
+            try
+            {
+                var progress = _saves.Load(SaveSlot);
+                _session = new GameSession(_database, progress, _random);
+                _session.ResumeAtAction();
+                _screen.PlayerName = progress.PlayerName;
+                _resumeAtAction = true;
+                _record.MarkSaved();
+                return true;
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogError("セーブデータを読めませんでした: " + exception.Message);
+                return false;
+            }
+        }
+
+        private void SaveGame()
+        {
+            _saves.Save(SaveSlot, _session.Progress);
+            _record.MarkSaved();
+        }
+
+        // ---- ゲームオーバー ----
+
+        /// <summary>ゲームオーバー → 最後のセーブを読む（無ければはじめから） → 反省会 → デスペナ。</summary>
+        private IEnumerator GameOver()
+        {
+            _gameOver = false;
+            _record.AddGameOver();
+            var count = _record.GameOverCount;
+            var lostProgress = _session.Progress;
+
+            _screen.SetHud(null);
+            _screen.SetBackground(_roomBackgroundId);
+            var shown = false;
+            _screen.ShowGameOver("RSPトーナメント敗退", () => shown = true);
+            while (!shown)
+            {
+                yield return null;
+            }
+
+            // 「はじめから」にしても前の周回のセーブは残っているので、この周回のセーブがあるときだけ戻る
+            var hasSave = _saves.Exists(SaveSlot) && _record.HasRunSave;
+            yield return PlayDialogue(Talks.Review(_database, lostProgress, _gameOverEnemyName, count, hasSave), _roomBackgroundId);
+
+            if (hasSave && TryLoad())
+            {
+                var lines = DeathPenalty.Apply(_database, _session.Progress, count);
+                if (lines.Count > 0)
+                {
+                    // ペナルティはセーブにも書いておく（やめて読み直せば元どおり、にならないように）
+                    SaveGame();
+                    lines.Insert(0, "ペナルティ：");
+                    yield return Pages(lines);
+                }
+            }
+            else
+            {
+                var gameOvers = count;
+                NewGame(lostProgress.PlayerName);
+
+                // はじめからでも、この周回のゲームオーバーの回数は引き継ぐ
+                for (var i = 0; i < gameOvers; i++)
+                {
+                    _record.AddGameOver();
+                }
             }
         }
 
@@ -125,34 +369,54 @@ namespace JeanKenChan.Game.Flow
         {
             while (true)
             {
-                _todayNotes.Clear();
                 var calendar = _session.Calendar;
                 var dateLabel = calendar.DateLabel;
-                _screen.SetHud(dateLabel + "　あと" + calendar.DaysLeft + "日");
+                _screen.SetHud(dateLabel);
                 PlayMusic(MusicIds.Morning(calendar));
 
-                var start = _session.BeginDay();
-                if (start.Event != null)
+                if (_resumeAtAction)
                 {
-                    yield return PlayEvent(start.Event, _roomBackgroundId);
+                    // セーブから始めた日：朝のイベントはもう済んでいる
+                    _resumeAtAction = false;
+                    yield return TakeAction(dateLabel);
+                }
+                else
+                {
+                    var start = _session.BeginDay();
+                    _record.MarkUnsaved();
+                    if (start.Event != null)
+                    {
+                        yield return PlayEvent(start.Event, _roomBackgroundId);
+                    }
+
+                    if (_gameOver)
+                    {
+                        yield break;
+                    }
+
+                    if (!start.SkipsAction)
+                    {
+                        yield return TakeAction(dateLabel);
+                    }
                 }
 
-                if (!start.SkipsAction)
+                if (_gameOver)
                 {
-                    yield return TakeAction(dateLabel);
+                    yield break;
                 }
 
                 PlayMusic(MusicIds.Night(calendar));
                 var end = _session.EndDay();
+                _record.MarkUnsaved();
                 if (end.Event != null)
                 {
                     yield return PlayEvent(end.Event, _roomBackgroundId);
                 }
 
-                _screen.SetBackground(_roomBackgroundId);
-                var review = new List<string> { dateLabel + "　今日のふりかえり" };
-                review.AddRange(_todayNotes.Count > 0 ? _todayNotes : new List<string> { "特に何もなかった。" });
-                yield return Pages(review);
+                if (_gameOver)
+                {
+                    yield break;
+                }
 
                 if (!end.HasNextDay)
                 {
@@ -162,6 +426,72 @@ namespace JeanKenChan.Game.Flow
         }
 
         private IEnumerator TakeAction(string dateLabel)
+        {
+            if (_daily == null)
+            {
+                yield return TakeActionWithMenu(dateLabel);
+                yield break;
+            }
+
+            var first = true;
+            while (true)
+            {
+                DailyChoice chosen = null;
+                _screen.SetScreenVisible(false);
+                _daily.Open(_session, _roomBackgroundId, first, c => chosen = c);
+                first = false;
+                while (chosen == null)
+                {
+                    yield return null;
+                }
+
+                _daily.Hide();
+                _screen.SetScreenVisible(true);
+                switch (chosen.Kind)
+                {
+                    case DailyChoiceKind.Status:
+                        _screen.SetBackground(_roomBackgroundId);
+                        yield return Message(StatusSummary());
+                        continue;
+                    case DailyChoiceKind.Jakecchi:
+                        yield return OpenJakecchi();
+                        continue;
+                    case DailyChoiceKind.Affection:
+                        _screen.SetBackground(_roomBackgroundId);
+                        yield return Message(AffectionSummary());
+                        continue;
+                    case DailyChoiceKind.Lime:
+                        yield return PlayDialogue(Talks.LimeHint(_session, _random), _roomBackgroundId);
+                        continue;
+                    case DailyChoiceKind.Save:
+                        _screen.SetBackground(_roomBackgroundId);
+                        SaveGame();
+                        yield return Message("セーブした。（" + dateLabel + "）");
+                        continue;
+                }
+
+                // エリアでイベントが起きるときや、行き先が無いときは、エリアを選んだところで1行動が終わる
+                var area = chosen.Area;
+                _record.MarkUnsaved();
+                var choice = _session.ChooseArea(area.Id);
+                if (!choice.NeedsSpotChoice)
+                {
+                    yield return PlayVisit(choice.Result, area);
+                    yield break;
+                }
+
+                if (chosen.Kind != DailyChoiceKind.Spot)
+                {
+                    continue;
+                }
+
+                yield return PlayVisit(_session.Visit(chosen.Spot.Id), chosen.Spot);
+                yield break;
+            }
+        }
+
+        /// <summary>日常の画面が無いときの選び方（会話画面のメニュー）。</summary>
+        private IEnumerator TakeActionWithMenu(string dateLabel)
         {
             while (true)
             {
@@ -213,7 +543,6 @@ namespace JeanKenChan.Game.Flow
             var background = BackgroundOf(place);
             if (result.Event != null)
             {
-                _todayNotes.Add(place.Name);
                 yield return PlayEvent(result, background);
                 yield break;
             }
@@ -226,7 +555,6 @@ namespace JeanKenChan.Game.Flow
             }
 
             lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
-            _todayNotes.AddRange(lines);
             yield return Pages(lines);
         }
 
@@ -244,8 +572,7 @@ namespace JeanKenChan.Game.Flow
             if (lines.Count > 0)
             {
                 _screen.SetBackground(background);
-                _todayNotes.AddRange(lines);
-                yield return Pages(lines);
+                    yield return Pages(lines);
             }
 
             if (result.HasBattle)
@@ -298,10 +625,14 @@ namespace JeanKenChan.Game.Flow
             }
 
             var finish = _session.FinishBattle(result, won, record.TopHand);
+            if (!won && result.Event != null && (GameOverEventIds.Contains(result.Event.Id) || DevAnyLossIsGameOver))
+            {
+                _gameOver = true;
+                _gameOverEnemyName = _database.Enemy(enemies[enemies.Count - 1]).Name;
+            }
             var lines = new List<string> { won ? "勝った！" : "負けた……" };
             lines.AddRange(OutcomeLines(finish.Outcome));
             lines.AddRange(UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
-            _todayNotes.AddRange(lines);
             _screen.SetBackground(background);
             yield return Pages(lines);
 
@@ -341,11 +672,11 @@ namespace JeanKenChan.Game.Flow
             var stats = progress.Stats;
             var lines = new List<string>();
             var hands = JankenRule.AllHands()
-                .Select(h => HandLabel(h) + " Lv" + stats[h].Level + "（攻" + stats[h].Attack + " 会" + stats[h].Critical + " 速" + stats[h].Haste + "）");
+                .Select(h => HandLabel(h) + " Lv" + stats[h].Level + " 攻撃力 " + stats[h].Attack);
             lines.Add(string.Join("　", hands));
 
             var deck = PlayerLoadout.Build(_database, progress);
-            lines.Add("最大HP " + stats.MaxHp + "　メモリ " + deck.TotalCost + " / " + stats.CostCapacity +
+            lines.Add("最大HP " + stats.MaxHp + "　メモリ " + deck.TotalCost + " / " + stats.CostCapacity + "　会心 " + stats.Critical + "%" +
                       "　チャーム " + (deck.Ability != null ? deck.Ability.Name : "なし"));
 
             var hearts = progress.AffectionUnlocked
@@ -358,6 +689,23 @@ namespace JeanKenChan.Game.Flow
             }
 
             return string.Join("\n", lines);
+        }
+
+        /// <summary>知り合った子の好感度（仮。画面ができるまでは文で出す）。</summary>
+        private string AffectionSummary()
+        {
+            var progress = _session.Progress;
+            var max = progress.Calendar.Rules.AffectionMax;
+            var lines = progress.AffectionUnlocked
+                .OrderBy(id => id, System.StringComparer.Ordinal)
+                .Select(id =>
+                {
+                    var value = progress.AffectionOf(id);
+                    var filled = Mathf.Clamp(Mathf.RoundToInt(value * 10f / max), 0, 10);
+                    return (_database.SpeakerName(id) ?? id) + "　" + new string('♥', filled) + new string('♡', 10 - filled) + "　" + value;
+                })
+                .ToList();
+            return lines.Count > 0 ? "好感度\n" + string.Join("\n", lines) : "まだ、好感度が分かる相手はいない。";
         }
 
         private List<string> OutcomeLines(EventOutcome outcome)
@@ -388,9 +736,7 @@ namespace JeanKenChan.Game.Flow
             {
                 var parts = new List<string>();
                 if (t.ExpGained != 0) parts.Add("経験値+" + t.ExpGained);
-                if (t.AttackGained != 0) parts.Add("攻撃+" + t.AttackGained);
                 if (t.CriticalGained != 0) parts.Add("会心+" + t.CriticalGained);
-                if (t.HasteGained != 0) parts.Add("速さ+" + t.HasteGained);
                 if (t.CostGained != 0) parts.Add("メモリ上限+" + t.CostGained);
                 if (parts.Count > 0)
                 {
@@ -399,7 +745,7 @@ namespace JeanKenChan.Game.Flow
 
                 if (t.LeveledUp && t.Hand.HasValue)
                 {
-                    lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！（最大HP +" + t.MaxHpGained + "）");
+                    lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained);
                 }
             }
 

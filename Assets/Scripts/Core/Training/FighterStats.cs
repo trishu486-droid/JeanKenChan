@@ -21,6 +21,9 @@ namespace JeanKenChan.Core.Training
 
         public int MaxHp { get; set; } = 100;
 
+        /// <summary>会心率（%）。手ごとではなく、どの手で勝っても同じ。</summary>
+        public int Critical { get; set; }
+
         public HandStats this[Hand hand]
         {
             get
@@ -36,7 +39,7 @@ namespace JeanKenChan.Core.Training
 
         public FighterStats Clone()
         {
-            var clone = new FighterStats { CostCapacity = CostCapacity, MaxHp = MaxHp };
+            var clone = new FighterStats { CostCapacity = CostCapacity, MaxHp = MaxHp, Critical = Critical };
             foreach (var hand in JankenRule.AllHands())
             {
                 clone._hands[hand] = this[hand].Clone();

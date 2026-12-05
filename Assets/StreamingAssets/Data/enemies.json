@@ -2,7 +2,7 @@
   {
     "id": "en_yankee",
     "name": "ヤンキー",
-    "maxHp": 60,
+    "maxHp": 10,
     "hands": {
       "gu": {
         "level": 1,

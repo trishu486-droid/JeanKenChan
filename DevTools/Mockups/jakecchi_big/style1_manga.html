@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 方向1 マンガのコマ風</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body {
+    background-color: #f3eee2;
+    background-image:
+      radial-gradient(circle, rgba(0,0,0,.13) 1.6px, transparent 1.8px);
+    background-size: 9px 9px;
+    color: #111;
+  }
+  /* 紙のむら */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.75), transparent 60%),
+                radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.6), transparent 55%);
+  }
+  .tag { color: #e63946; z-index: 5; }
+  .ink { font-family: "Dela"; }
+
+  .title {
+    position: absolute; left: 40px; top: 62px; font-family: "Dela"; font-size: 86px; color: #111;
+    transform: rotate(-3deg); text-shadow: 7px 7px 0 #e63946; letter-spacing: 2px;
+  }
+  .title small { font-family: "MRB"; font-size: 26px; color: #111; background: #fff; border: 4px solid #111; padding: 2px 14px; margin-left: 16px; vertical-align: middle; text-shadow: none; }
+
+  /* メモリ：トーンを貼ったゲージ */
+  .gauge { position: absolute; right: 50px; top: 66px; width: 600px; }
+  .gauge .row1 { display: flex; justify-content: space-between; align-items: flex-end; }
+  .gauge .cap { font-family: "Dela"; font-size: 34px; }
+  .gauge .num { font-family: "Dela"; font-size: 64px; line-height: 1; }
+  .gauge .num span { font-size: 36px; }
+  .bar { margin-top: 8px; height: 40px; border: 6px solid #111; background: #fff; transform: skewX(-12deg); position: relative; box-shadow: 6px 6px 0 #111; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 87.5%;
+    background: repeating-linear-gradient(-45deg, #111 0 6px, #fff 6px 12px); }
+  .bar .free { position: absolute; left: 87.5%; top: 0; bottom: 0; width: 4.2%; background: #e63946; }
+
+  /* コマ */
+  .koma { position: absolute; top: 214px; bottom: 96px; z-index: 1; }
+  .k1 { left: 40px; width: 650px; }
+  .k2 { left: 680px; width: 660px; }
+  .k3 { left: 1330px; width: 550px; clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%); }
+  .frames { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .frames.under { z-index: 0; }
+  .frames.over { z-index: 3; pointer-events: none; }
+  .koma-inner { position: absolute; inset: 0; padding: 26px 30px; }
+
+  /* 左：タブと枠 */
+  .tabs { display: flex; gap: 12px; margin-bottom: 20px; }
+  .tab { flex: 1; height: 100px; border: 5px solid #111; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #fff; }
+  .tab .icon { width: 54px; height: 54px; filter: grayscale(1) contrast(1.6); }
+  .tab .t { font-family: "Dela"; font-size: 28px; line-height: 1.05; white-space: nowrap; }
+  .tab .lv { font-family: "Dela"; font-size: 22px; }
+  .tab.on { background: #111; color: #fff; transform: rotate(-2deg) translateY(-4px); box-shadow: 6px 6px 0 #e63946; }
+  .tab.on .icon { filter: none; }
+
+  .slot { height: 120px; border: 5px solid #111; margin-bottom: 14px; display: flex; align-items: center; padding: 0 22px; gap: 20px; background: #fff; position: relative; }
+  .slot .icon { width: 60px; height: 60px; filter: grayscale(1) contrast(1.6); }
+  .slot .cap { font-size: 22px; background: #111; color: #fff; display: inline-block; padding: 0 10px; }
+  .slot .nm { font-family: "Dela"; font-size: 46px; line-height: 1.15; }
+  .slot .grow { flex: 1; }
+  .slot .m { font-family: "Dela"; font-size: 28px; }
+  .slot.cur { background: #111; color: #fff; transform: rotate(-1.2deg) scale(1.03); box-shadow: 8px 8px 0 #e63946; z-index: 2; }
+  .slot.cur .cap { background: #e63946; }
+  .slot.cur .icon { filter: none; }
+  .slot.cur::after { content: "選択中！"; position: absolute; right: 30px; top: -30px; font-family: "Dela"; font-size: 24px; color: #e63946; transform: rotate(8deg); -webkit-text-stroke: 1px #111; }
+  .slot.charm { position: absolute; left: 30px; right: 70px; bottom: 26px; margin: 0; }
+  .slot.charm .ico-charm { width: 60px; height: 60px; border-radius: 50%; border: 5px solid #111; background: radial-gradient(circle, #111 2px, transparent 2.5px) 0 0/8px 8px, #fff; }
+
+  /* 真ん中：一覧 */
+  .k2 .koma-inner { padding-left: 60px; padding-right: 62px; }
+  .lt { font-family: "Dela"; font-size: 30px; margin-bottom: 14px; }
+  .lt b { background: #e63946; color: #fff; padding: 0 12px; font-weight: normal; }
+  .row { height: 100px; border: 5px solid #111; margin-bottom: 12px; display: flex; align-items: center; gap: 18px; padding: 0 20px; background: #fff; position: relative; }
+  .row .icon { width: 52px; height: 52px; filter: grayscale(1) contrast(1.6); }
+  .row .nm { font-family: "Dela"; font-size: 38px; line-height: 1.1; }
+  .row .s { font-size: 22px; }
+  .row .grow { flex: 1; }
+  .row .stamp { font-family: "Dela"; font-size: 22px; border: 4px solid #e63946; color: #e63946; padding: 2px 10px; transform: rotate(-8deg); }
+  .row.cur { background: #111; color: #fff; transform: translateX(14px) rotate(.8deg); box-shadow: -8px 8px 0 #e63946; }
+  .row.cur .icon { filter: none; }
+  .row.dim { color: #777; border-color: #777;
+    background: radial-gradient(circle, rgba(0,0,0,.28) 1.5px, transparent 1.8px) 0 0/7px 7px, #fff; }
+  .row.dim .s { color: #e63946; }
+  .row.dim .nm { text-decoration: line-through 4px #e63946; }
+
+  /* 右：詳細。集中線 */
+  .k3 .koma-inner { padding-left: 60px; text-align: center; overflow: hidden; }
+  .speed { position: absolute; left: 50%; top: 116px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px;
+    background: repeating-conic-gradient(from 0deg, #111 0deg 1.2deg, transparent 1.2deg 6deg);
+    -webkit-mask: radial-gradient(circle, transparent 120px, #000 125px, #000 300px, transparent 420px);
+    opacity: .9; }
+  .burst { position: relative; width: 180px; height: 180px; margin: 0 auto; background: #fff;
+    clip-path: polygon(50% 0, 61% 30%, 95% 18%, 72% 45%, 100% 62%, 66% 66%, 72% 100%, 50% 76%, 26% 100%, 32% 68%, 0 62%, 28% 45%, 6% 18%, 40% 30%);
+    display: flex; align-items: center; justify-content: center; }
+  .burst .icon { width: 92px; height: 92px; }
+  .dn { position: relative; font-family: "Dela"; font-size: 74px; line-height: 1; margin-top: 0; color: #fff; -webkit-text-stroke: 3px #111; paint-order: stroke fill;
+    text-shadow: 6px 6px 0 #111; transform: rotate(-3deg); }
+  .tagline { position: relative; display: inline-block; margin-top: 10px; font-family: "Dela"; font-size: 24px; background: #111; color: #fff; padding: 4px 18px; transform: skewX(-12deg); }
+  .stats { position: relative; display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+  .stat { width: 170px; border: 5px solid #111; background: #fff; padding: 4px 14px; text-align: left; }
+  .stat .k { font-size: 20px; }
+  .stat .v { font-family: "Dela"; font-size: 40px; text-align: right; line-height: 1.1; }
+  .bubble { position: relative; margin: 30px 20px 0; border: 5px solid #111; border-radius: 60px; background: #fff; padding: 14px 24px; font-family: "Dela"; font-size: 26px; line-height: 1.4; }
+  .bubble::after { content: ""; position: absolute; left: 70px; top: -38px; border: 18px solid transparent; border-bottom: 30px solid #111; transform: skewX(20deg); }
+  .how { position: relative; font-size: 22px; margin-top: 8px; background: #fff; display: inline-block; padding: 0 10px; }
+  .after { position: absolute; left: 60px; right: 20px; bottom: 128px; font-size: 24px; background: #fff; padding: 2px 0; }
+  .after b { font-family: "Dela"; color: #e63946; font-size: 30px; font-weight: normal; }
+  .set { position: absolute; left: 80px; right: 40px; bottom: 26px; height: 86px; background: #e63946; border: 6px solid #111; box-shadow: 8px 8px 0 #111;
+    font-family: "Dela"; font-size: 42px; color: #fff; -webkit-text-stroke: 2px #111; paint-order: stroke fill; display: flex; align-items: center; justify-content: center; transform: rotate(-2deg); }
+
+  .sfx { position: absolute; font-family: "Dela"; color: #fff; -webkit-text-stroke: 4px #111; paint-order: stroke fill; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 26px; }
+  .hint b { font-family: "Dela"; font-weight: normal; background: #111; color: #fff; padding: 0 8px; margin: 0 4px; }
+</style>
+</head>
+<body>
+  <div class="tag">方向1　マンガのコマ風</div>
+  <div class="title">ジャケッチ<small>アーツとチャームのセット</small></div>
+  <div class="gauge">
+    <div class="row1"><div class="cap">メモリ</div><div class="num">46<span> / 48</span></div></div>
+    <div class="bar"><div class="fill"></div><div class="free"></div></div>
+  </div>
+
+  <svg class="frames under" viewBox="0 0 1920 1080"><g fill="#fff"><polygon points="40,214 690,214 650,984 40,984"/><polygon points="720,214 1340,214 1300,984 680,984"/><polygon points="1370,214 1880,214 1880,984 1330,984"/></g></svg>
+  <div class="koma k1"><div class="koma-inner">
+    <div class="tabs">
+      <div class="tab on"><div class="icon gu"></div><div><div class="t">グー</div><div class="lv">Lv12</div></div></div>
+      <div class="tab"><div class="icon choki"></div><div><div class="t">チョキ</div><div class="lv">Lv8</div></div></div>
+      <div class="tab"><div class="icon pa"></div><div><div class="t">パー</div><div class="lv">Lv5</div></div></div>
+    </div>
+    <div class="slot"><div class="icon gu"></div><div class="grow"><div class="cap">メインアーツ</div><div class="nm">ジャブ</div></div><div class="m">メモリ2</div></div>
+    <div class="slot cur"><div class="icon gu"></div><div class="grow"><div class="cap">サブアーツ</div><div class="nm">ストレート</div></div><div class="m">メモリ5</div></div>
+    <div class="slot"><div class="icon gu"></div><div class="grow"><div class="cap">スペシャルアーツ</div><div class="nm">鉄拳制裁</div></div><div class="m">メモリ8</div></div>
+    <div class="slot charm"><div class="ico-charm"></div><div class="grow"><div class="cap">チャーム</div><div class="nm">フルコンボ</div></div><div class="m">メモリ6</div></div>
+  </div></div>
+
+  <div class="koma k2"><div class="koma-inner">
+    <div class="lt"><b>グー</b> のサブアーツ</div>
+    <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">ストレート</div><div class="s">メモリ5　威力12</div></div><span class="stamp">セット中</span></div>
+    <div class="row cur"><div class="icon gu"></div><div class="grow"><div class="nm">フック</div><div class="s">メモリ3　威力14</div></div></div>
+    <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">アッパー</div><div class="s">メモリ4　威力16</div></div></div>
+    <div class="row"><div class="icon gu"></div><div class="grow"><div class="nm">頭突き</div><div class="s">メモリ3　威力13</div></div></div>
+    <div class="row dim"><div class="icon gu"></div><div class="grow"><div class="nm">ボディブロー</div><div class="s">メモリ8　メモリ不足</div></div></div>
+  </div></div>
+
+  <div class="koma k3"><div class="koma-inner">
+    <div class="speed"></div>
+    <div class="burst"><div class="icon gu"></div></div>
+    <div class="dn">フック</div>
+    <div class="tagline">グー・サブアーツ</div>
+    <div class="stats">
+      <div class="stat"><div class="k">威力</div><div class="v">14</div></div>
+      <div class="stat"><div class="k">メモリ</div><div class="v">3</div></div>
+    </div>
+    <div class="bubble">あいこの次に勝つと<br>威力 +20%！</div>
+    <div class="how">覚え方：グー Lv4</div>
+    <div class="after">セットすると メモリ 46 → <b>44</b> / 48</div>
+    <div class="set">セットする！</div>
+  </div></div>
+  <svg class="frames over" viewBox="0 0 1920 1080"><g fill="none" stroke="#111" stroke-width="8"><polygon points="40,214 690,214 650,984 40,984"/><polygon points="720,214 1340,214 1300,984 680,984"/><polygon points="1370,214 1880,214 1880,984 1330,984"/></g></svg>
+
+  <div class="sfx" style="left: 905px; top: 150px; font-size: 46px; transform: rotate(-6deg);">ジャキーン</div>
+
+  <div class="hint"><b>↑↓</b>選ぶ　<b>Enter</b>セット　<b>Q / E</b>手を切りかえ　<b>Esc</b>もどる</div>
+</body>
+</html>

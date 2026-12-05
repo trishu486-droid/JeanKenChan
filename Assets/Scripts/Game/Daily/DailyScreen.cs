@@ -1,0 +1,901 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core;
+using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Training;
+using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Jakecchi;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace JeanKenChan.Game.Daily
+{
+    /// <summary>日常の画面で選んだもの。</summary>
+    public enum DailyChoiceKind
+    {
+        Status,
+        Jakecchi,
+
+        /// <summary>LIME であきに電話する（アドバイス。行動は使わない）。</summary>
+        Lime,
+
+        /// <summary>知り合った子の好感度を見る。</summary>
+        Affection,
+
+        /// <summary>セーブする。</summary>
+        Save,
+
+        /// <summary>エリアそのもの（中の行き先を選ばずに行く。行き先が無いエリアや、エリアでイベントが起きるとき）。</summary>
+        Area,
+
+        /// <summary>エリアの中の行き先。</summary>
+        Spot,
+    }
+
+    public sealed class DailyChoice
+    {
+        public DailyChoiceKind Kind;
+        public PlaceDef Area;
+        public PlaceDef Spot;
+    }
+
+    /// <summary>
+    /// 日常の画面（朝に、今日は何をするか決める）。見本: docs/mockups/world_daily.png（元は DevTools/Mockups/world_ui/daily.html）。
+    ///
+    /// 形はジャケッチの画面と同じ決まり（ななめのカード、左に色のブロック、大きな見出し、主役の絵、キーの案内）で、色は町の中用（マンガのインク）。
+    ///   左上 … 大きな日付と曜日、決勝まであと何日
+    ///   下   … 列が3つ。今日は？（出かける・ジャケッチ・ステータス・好感度・LIME・セーブ）→ どこへ？（エリア）→ エリアの中の行き先
+    ///           出かける以外は行動を使わない（選ぶと DayLoop がその画面や会話を出して、またここに戻る）
+    ///           いま選んでいるものは黄色、前の列で選んだもの（道すじ）はクリーム色
+    ///   右下 … 選んでいる行き先の詳細（場所の絵が主役。鍛えられる手や上がるもの）と、決めるボタン
+    /// 操作: ↑↓ で選ぶ、Enter（→）で次の列へ／決める、Esc（← / 右クリック）で前の列へ。マウスはクリック（乗せると選ぶ）
+    /// エリアでイベントが起きるとき（<see cref="GameSession.PeekEvent"/>）は、中の行き先は出さずにエリアごと選ぶ（前と同じ流れ）。
+    /// 選んだものは <see cref="DailyChoice"/> で返す。実際に行くのは呼んだ側（DayLoop）。
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class DailyScreen : MonoBehaviour
+    {
+        private const float Slant = 0.2126f; // tan(12°)
+        private const string HiddenClass = "is-hidden";
+
+        private static readonly Color Ink = Rgba(21, 20, 27);
+        private static readonly Color Card = Rgba(26, 24, 34, 0.92f);
+        private static readonly Color Cream = Rgba(255, 244, 220);
+        private static readonly Color Yellow = Rgba(255, 210, 63);
+        private static readonly Color Red = Rgba(255, 77, 94);
+        private static readonly Color LetterBlock = Rgba(52, 48, 63);
+        private static readonly Color LetterBlockLit = Rgba(60, 54, 73);
+        private static readonly Color Shadow = Rgba(0, 0, 0, 0.55f);
+
+        private static readonly string[] TopItems = { "出かける", "ジャケッチ", "ステータス", "好感度", "LIME", "セーブ" };
+        private static readonly string[] TopSubs = { null, "アーツとチャーム", "手のレベル・メモリ", "知り合った子", "あきに電話", "ここまでを記録" };
+
+        /// <summary>「出かける」以外の項目で選ぶもの（TopItems と同じ並び。0 番の出かけるは使わない）。</summary>
+        private static readonly DailyChoiceKind[] TopKinds =
+        {
+            DailyChoiceKind.Area, DailyChoiceKind.Jakecchi, DailyChoiceKind.Status, DailyChoiceKind.Affection, DailyChoiceKind.Lime, DailyChoiceKind.Save,
+        };
+
+        private static readonly string[] TopDescs =
+        {
+            null,
+            "ジャケッチを開いて、アーツとチャームをセットする。",
+            "手のレベル・メモリ・チャームを見る。",
+            "知り合った子の好感度を見る。",
+            "LIME であきに電話する。どこかで何かあれば、うわさ程度に教えてくれる。行動は使わない。",
+            "ここまでをセーブする。ゲームオーバーになったら、最後にセーブしたところからやり直し。",
+        };
+
+        /// <summary>1列目の絵（ButtonIcons）。</summary>
+        private static readonly string[] TopIcons = { "goout", "jakecchi", "status", "affection", "lime", "save" };
+
+        private static readonly string[] TopButtons = { null, "開く", "見る", "見る", "電話する", "セーブする" };
+
+        [SerializeField]
+        private ArtLibrary _art;
+
+        private VisualElement _root;
+        private VisualElement _background;
+        private Label _date;
+        private JkShape _dow;
+        private Label _dowLabel;
+        private VisualElement _leftHolder;
+        private VisualElement _columns;
+        private VisualElement _detail;
+        private VisualElement _keys;
+
+        private GameSession _session;
+        private Action<DailyChoice> _onChosen;
+        private readonly List<PlaceDef> _areas = new List<PlaceDef>();
+        private readonly List<List<PlaceDef>> _spots = new List<List<PlaceDef>>();
+
+        /// <summary>操作している列（0 今日は？、1 どこへ？、2 行き先）。</summary>
+        private int _focus;
+
+        private readonly int[] _cursor = new int[3];
+
+        /// <summary>
+        /// 最後にマウスがあった位置。画面を作り直すと、止まっているマウスの下に新しいカードが来て「乗せた」ことになるので、
+        /// マウスが実際に動いたときだけ、乗せたカードを選ぶ。
+        /// </summary>
+        private Vector2? _lastPointer;
+
+        /// <summary>いま届いているマウスの動きが、本当に動いたものか（画面全体で先に決める）。</summary>
+        private bool _pointerMoved;
+
+        public bool IsOpen => _session != null;
+
+        private void OnEnable()
+        {
+            Bind();
+            if (!IsOpen)
+            {
+                SetVisible(false);
+            }
+        }
+
+        /// <summary>
+        /// 画面を開く。選んだら onChosen を呼ぶ（画面は開いたまま。とじるのは <see cref="Hide"/>）。
+        /// resetCursor が false なら、前に開いたときのカーソルの位置から始める（ステータスやジャケッチから戻ったとき）。
+        /// </summary>
+        public void Open(GameSession session, string backgroundId, bool resetCursor, Action<DailyChoice> onChosen)
+        {
+            Bind();
+            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _onChosen = onChosen;
+
+            _areas.Clear();
+            _spots.Clear();
+            foreach (var area in session.AvailablePlaces())
+            {
+                _areas.Add(area);
+
+                // エリアでイベントが起きるときは、選んだらすぐ起きるので、中の行き先は出さない
+                _spots.Add(session.PeekEvent(area.Id) == null ? session.AvailableSpots(area.Id) : new List<PlaceDef>());
+            }
+
+            if (resetCursor)
+            {
+                _focus = 0;
+                Array.Clear(_cursor, 0, _cursor.Length);
+            }
+            else
+            {
+                _focus = 0;
+            }
+
+            _lastPointer = null;
+            var texture = _art != null ? _art.Background(backgroundId) : null;
+            _background.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
+            BuildHeader();
+            SetVisible(true);
+            Refresh();
+        }
+
+        public void Hide()
+        {
+            _session = null;
+            _onChosen = null;
+            SetVisible(false);
+        }
+
+        /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / left / esc）。</summary>
+        public void DevKey(string key)
+        {
+            if (!IsOpen)
+            {
+                return;
+            }
+
+            switch (key)
+            {
+                case "up":
+                    Move(-1);
+                    break;
+                case "down":
+                    Move(1);
+                    break;
+                case "enter":
+                case "right":
+                    Confirm();
+                    break;
+                case "left":
+                case "esc":
+                    Back();
+                    break;
+            }
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (!IsOpen || keyboard == null)
+            {
+                return;
+            }
+
+            if (keyboard.upArrowKey.wasPressedThisFrame)
+            {
+                Move(-1);
+            }
+            else if (keyboard.downArrowKey.wasPressedThisFrame)
+            {
+                Move(1);
+            }
+            else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
+                     keyboard.spaceKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame)
+            {
+                Confirm();
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame ||
+                     keyboard.leftArrowKey.wasPressedThisFrame)
+            {
+                Back();
+            }
+        }
+
+        // ---- 操作 ----
+
+        private bool GoingOut => _cursor[0] == 0;
+
+        private PlaceDef CurrentArea => _areas.Count > 0 ? _areas[Mathf.Clamp(_cursor[1], 0, _areas.Count - 1)] : null;
+
+        private List<PlaceDef> CurrentSpots => _areas.Count > 0 ? _spots[Mathf.Clamp(_cursor[1], 0, _areas.Count - 1)] : new List<PlaceDef>();
+
+        private int CountOf(int column)
+        {
+            switch (column)
+            {
+                case 0:
+                    return TopItems.Length;
+                case 1:
+                    return _areas.Count;
+                default:
+                    return CurrentSpots.Count;
+            }
+        }
+
+        private void Move(int delta)
+        {
+            var count = CountOf(_focus);
+            if (count == 0)
+            {
+                return;
+            }
+
+            _cursor[_focus] = (_cursor[_focus] + delta + count) % count;
+            if (_focus < 2)
+            {
+                // 前の列を動かしたら、次の列は上から
+                for (var i = _focus + 1; i < _cursor.Length; i++)
+                {
+                    _cursor[i] = 0;
+                }
+            }
+
+            Refresh();
+        }
+
+        private void Confirm()
+        {
+            switch (_focus)
+            {
+                case 0:
+                    if (!GoingOut)
+                    {
+                        Choose(new DailyChoice { Kind = TopKinds[_cursor[0]] });
+                    }
+                    else if (_areas.Count > 0)
+                    {
+                        _focus = 1;
+                        Refresh();
+                    }
+
+                    break;
+                case 1:
+                    if (CurrentSpots.Count > 0)
+                    {
+                        _focus = 2;
+                        _cursor[2] = Mathf.Clamp(_cursor[2], 0, CurrentSpots.Count - 1);
+                        Refresh();
+                    }
+                    else if (CurrentArea != null)
+                    {
+                        Choose(new DailyChoice { Kind = DailyChoiceKind.Area, Area = CurrentArea });
+                    }
+
+                    break;
+                default:
+                    if (CurrentSpots.Count > 0)
+                    {
+                        Choose(new DailyChoice { Kind = DailyChoiceKind.Spot, Area = CurrentArea, Spot = CurrentSpots[_cursor[2]] });
+                    }
+
+                    break;
+            }
+        }
+
+        private void Back()
+        {
+            if (_focus > 0)
+            {
+                _focus--;
+                Refresh();
+            }
+        }
+
+        /// <summary>マウスが前の位置から動いたか。はじめての位置は覚えるだけ。</summary>
+        private bool PointerMoved(Vector2 position)
+        {
+            var last = _lastPointer;
+            _lastPointer = position;
+            return last.HasValue && (position - last.Value).sqrMagnitude > 1f;
+        }
+
+        private void Choose(DailyChoice choice)
+        {
+            var onChosen = _onChosen;
+            _onChosen = null;
+            onChosen?.Invoke(choice);
+        }
+
+        /// <summary>マウス：カードに乗せたら、その列のそのカードを選ぶ。</summary>
+        private void Point(int column, int index)
+        {
+            if (_focus == column && _cursor[column] == index)
+            {
+                return;
+            }
+
+            if (column < 2 && _cursor[column] != index)
+            {
+                for (var i = column + 1; i < _cursor.Length; i++)
+                {
+                    _cursor[i] = 0;
+                }
+            }
+
+            _focus = column;
+            _cursor[column] = index;
+            Refresh();
+        }
+
+        // ---- 画面を組む ----
+
+        private void BuildHeader()
+        {
+            var calendar = _session.Calendar;
+            _date.text = calendar.Month + "/" + calendar.DayOfMonth;
+            _dowLabel.text = calendar.WeekdayLabel;
+
+            // 「決勝まであと何日」は出さない（2026-12-05。決勝の日は最初に伝えて、あとはカレンダーで見る）。決勝の当日だけ札を出す
+            _leftHolder.Clear();
+            if (calendar.Day != calendar.Rules.FinalsDay)
+            {
+                return;
+            }
+
+            var box = InkShape(Yellow, 4, new Vector2(6, 6), Ink);
+            var text = new VisualElement { pickingMode = PickingMode.Ignore };
+            text.AddToClassList("dl-left-text");
+            text.Add(MakeLabel("今日は 決勝", "f-head"));
+            box.Add(text);
+            _leftHolder.Add(box);
+        }
+
+        private void Refresh()
+        {
+            _columns.Clear();
+
+            // 今日は？
+            var column1 = MakeColumn("dl-col1", "今日は？");
+            for (var i = 0; i < TopItems.Length; i++)
+            {
+                column1.Add(MakeCard(0, i, TopItems[i], TopSubs[i], null, null, true, TopIcons[i]));
+            }
+
+            // どこへ？
+            if (GoingOut && _areas.Count > 0)
+            {
+                var column2 = MakeColumn("dl-col2", "どこへ？");
+                for (var i = 0; i < _areas.Count; i++)
+                {
+                    var area = _areas[i];
+                    column2.Add(MakeCard(1, i, ShortName(area.Name), SubName(area.Name), _art != null ? _art.Background(area.Id) : null, area.Name, false));
+                }
+
+                // エリアの中の行き先
+                var spots = CurrentSpots;
+                if (spots.Count > 0)
+                {
+                    var column3 = MakeColumn("dl-col3", ShortName(CurrentArea.Name) + "の");
+                    for (var i = 0; i < spots.Count; i++)
+                    {
+                        var spot = spots[i];
+                        column3.Add(MakeCard(2, i, ShortName(spot.Name), SubName(spot.Name) ?? TrainsText(spot), _art != null ? _art.Background(spot.Id) : null, spot.Name, false));
+                    }
+                }
+            }
+
+            BuildDetail();
+            BuildKeys();
+        }
+
+        private VisualElement MakeColumn(string className, string title)
+        {
+            var column = new VisualElement();
+            column.AddToClassList("dl-col");
+            column.AddToClassList(className);
+            var head = new VisualElement { pickingMode = PickingMode.Ignore };
+            head.AddToClassList("dl-colhead");
+            var mark = new JkShape { Slant = Slant, FillA = Red, FillB = Red, pickingMode = PickingMode.Ignore };
+            mark.AddToClassList("dl-colhead-mark");
+            head.Add(mark);
+            head.Add(MakeLabel(title, "f-head"));
+            column.Add(head);
+            _columns.Add(column);
+            return column;
+        }
+
+        /// <summary>カード1枚。plain なら左に種類の色のブロックと絵（ButtonIcons。icon が無ければ細い赤のブロック）、そうでなければ場所の絵（無ければ頭の1文字）。</summary>
+        private JkShape MakeCard(int column, int index, string name, string sub, Texture2D image, string letterSource, bool plain, string icon = null)
+        {
+            var cursor = _focus == column && _cursor[column] == index;
+            var path = _focus > column && _cursor[column] == index;
+            var card = new JkShape { Slant = Slant, Border = Ink, BorderWidth = 4 };
+            card.AddToClassList("dl-card");
+            card.EnableInClassList("dl-card--small", column == 0);
+            card.EnableInClassList("is-cursor", cursor);
+            card.EnableInClassList("is-path", path);
+            card.FillA = card.FillB = cursor ? Yellow : path ? Cream : Card;
+            card.ShadowColor = cursor ? Ink : Shadow;
+            card.ShadowOffset = cursor ? new Vector2(8, 8) : new Vector2(6, 6);
+            if (cursor)
+            {
+                card.style.translate = new Translate(14, 0);
+            }
+
+            // 1列目は項目が多いので低いカード（USS の .dl-card--small と合わせる）
+            var Height = column == 0 ? 62f : 74f;
+            var shiftAtMiddle = (Height - 8) / 2f * Slant;
+            float block;
+            if (plain && icon != null)
+            {
+                block = ButtonIcons.Attach(card, icon, 62, 48);
+            }
+            else if (plain)
+            {
+                block = 16;
+                card.BlockWidth = block;
+                card.BlockA = card.BlockB = Red;
+            }
+            else
+            {
+                block = 104;
+                card.BlockWidth = block;
+                card.DividerWidth = 4;
+                card.Divider = Ink;
+                if (image != null)
+                {
+                    card.BlockImage = image;
+                }
+                else
+                {
+                    card.BlockA = card.BlockB = cursor || path ? LetterBlockLit : LetterBlock;
+                    var letter = MakeLabel(string.IsNullOrEmpty(letterSource) ? "?" : letterSource.Substring(0, 1), "dl-card-letter", "f-head");
+                    letter.style.left = 4 + shiftAtMiddle;
+                    letter.style.width = block;
+                    card.Add(letter);
+                }
+
+                block += 4;
+            }
+
+            var body = new VisualElement { pickingMode = PickingMode.Ignore };
+            body.AddToClassList("dl-card-body");
+            body.style.left = 4 + shiftAtMiddle + block + 20;
+            body.style.right = 24;
+            var texts = new VisualElement { pickingMode = PickingMode.Ignore };
+            texts.AddToClassList("dl-card-texts");
+            texts.Add(MakeLabel(name, "dl-card-name", "f-head"));
+            if (!string.IsNullOrEmpty(sub))
+            {
+                texts.Add(MakeLabel(sub, "dl-card-sub", "f-bold"));
+            }
+
+            body.Add(texts);
+            card.Add(body);
+
+            if (cursor)
+            {
+                var arrow = new InkArrow();
+                arrow.AddToClassList("dl-arrow");
+                card.Add(arrow);
+            }
+
+            card.RegisterCallback<PointerMoveEvent>(_ =>
+            {
+                if (IsOpen && _pointerMoved)
+                {
+                    Point(column, index);
+                }
+            });
+            card.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (evt.button == 0 && IsOpen)
+                {
+                    Point(column, index);
+                    Confirm();
+                }
+            });
+            return card;
+        }
+
+        /// <summary>右下の詳細。いちばん奥の列で選んでいるもの。</summary>
+        private void BuildDetail()
+        {
+            _detail.Clear();
+            string name;
+            string area = null;
+            Texture2D photo = null;
+            string letter;
+            string button;
+            var chips = new List<(string text, Color color, bool light)>();
+            string desc = null;
+            string icon = null;
+
+            if (!GoingOut)
+            {
+                name = TopItems[_cursor[0]];
+                letter = name.Substring(0, 1);
+                desc = TopDescs[_cursor[0]];
+                button = TopButtons[_cursor[0]];
+                icon = TopIcons[_cursor[0]];
+            }
+            else
+            {
+                var place = _focus >= 2 && CurrentSpots.Count > 0 ? CurrentSpots[_cursor[2]] : CurrentArea;
+                if (place == null)
+                {
+                    return;
+                }
+
+                name = ShortName(place.Name);
+                letter = name.Substring(0, 1);
+                photo = _art != null ? (_art.Background(place.Id) ?? _art.Background(place.Parent)) : null;
+                if (!place.IsArea && CurrentArea != null)
+                {
+                    area = ShortName(CurrentArea.Name);
+                }
+
+                var subName = SubName(place.Name);
+                if (subName != null)
+                {
+                    chips.Add((subName, Cream, true));
+                }
+
+                if (place.TrainsHand.HasValue)
+                {
+                    chips.Add((HandLabel(place.TrainsHand.Value) + "を鍛える", HandColor(place.TrainsHand.Value), false));
+                }
+
+                foreach (var gain in GainTexts(place.Gain))
+                {
+                    chips.Add((gain, Ink, false));
+                }
+
+                var spotCount = place.IsArea ? _spots[_areas.IndexOf(place)].Count : 0;
+                if (place.IsArea && spotCount > 0)
+                {
+                    chips.Add(("行き先 " + spotCount + "か所", Ink, false));
+                    button = "行き先を選ぶ";
+                }
+                else
+                {
+                    button = "ここに行く";
+                }
+            }
+
+            // 場所の絵（ななめ、太いふち、ずらした影）
+            var frame = new JkShape
+            {
+                Slant = Slant,
+                Border = Ink,
+                BorderWidth = 5,
+                FillA = Rgba(34, 32, 42),
+                FillB = Rgba(34, 32, 42),
+                ShadowColor = Rgba(0, 0, 0, 0.6f),
+                ShadowOffset = new Vector2(8, 8),
+                pickingMode = PickingMode.Ignore,
+            };
+            frame.AddToClassList("dl-photo");
+            if (photo != null)
+            {
+                frame.BlockImage = photo;
+                frame.BlockWidth = 600 - 10 - (300 - 10) * Slant;
+            }
+            else if (icon != null)
+            {
+                // 1列目の項目は、種類の色に大きな絵
+                frame.FillA = frame.FillB = ButtonIcons.ColorOf(icon);
+                var big = ButtonIcons.MakeIcon(icon);
+                big.AddToClassList("dl-photo-icon");
+                frame.Add(big);
+            }
+            else
+            {
+                frame.Add(MakeLabel(letter, "dl-photo-letter", "f-head"));
+            }
+
+            _detail.Add(frame);
+
+            if (area != null)
+            {
+                var chip = InkShape(Ink, 0, Vector2.zero, Color.clear);
+                chip.AddToClassList("dl-area-chip");
+                chip.Add(MakeLabel(area, "f-bold"));
+                _detail.Add(chip);
+            }
+
+            _detail.Add(MakeLabel(name, "dl-dname", "f-head"));
+
+            var descRow = new VisualElement { pickingMode = PickingMode.Ignore };
+            descRow.AddToClassList("dl-desc");
+            foreach (var (text, color, light) in chips)
+            {
+                var chip = InkShape(color, 3, Vector2.zero, Color.clear);
+                chip.AddToClassList("dl-chip");
+                chip.EnableInClassList("is-light", light);
+                chip.Add(MakeLabel(text, "f-bold"));
+                descRow.Add(chip);
+            }
+
+            if (desc != null)
+            {
+                descRow.Add(MakeLabel(desc, "dl-desc-text", "f-bold"));
+            }
+
+            _detail.Add(descRow);
+
+            var go = InkShape(Red, 5, new Vector2(7, 7), Ink);
+            go.pickingMode = PickingMode.Position;
+            go.AddToClassList("dl-go");
+            go.Add(MakeLabel(button, "f-head"));
+            go.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (evt.button == 0 && IsOpen)
+                {
+                    Confirm();
+                }
+            });
+            _detail.Add(go);
+        }
+
+        private void BuildKeys()
+        {
+            _keys.Clear();
+            _keys.Add(MakeKeyItem(new[] { "↑↓" }, "選ぶ"));
+            _keys.Add(MakeKeyItem(new[] { "ENTER", "→" }, "決める"));
+            if (_focus > 0)
+            {
+                _keys.Add(MakeKeyItem(new[] { "ESC", "←" }, "もどる"));
+            }
+        }
+
+        private static VisualElement MakeKeyItem(string[] keys, string text)
+        {
+            var item = new VisualElement { pickingMode = PickingMode.Ignore };
+            item.AddToClassList("dl-keyitem");
+            foreach (var key in keys)
+            {
+                item.Add(MakeLabel(key, "dl-keycap", "f-bold"));
+            }
+
+            item.Add(MakeLabel(text, "dl-keytext", "f-bold"));
+            return item;
+        }
+
+        // ---- 文 ----
+
+        /// <summary>「駅前広場（野良試合）」→「駅前広場」。</summary>
+        private static string ShortName(string name)
+        {
+            var index = name.IndexOf('（');
+            return index > 0 ? name.Substring(0, index) : name;
+        }
+
+        /// <summary>「駅前広場（野良試合）」→「野良試合」。かっこが無ければ null。</summary>
+        private static string SubName(string name)
+        {
+            var open = name.IndexOf('（');
+            var close = name.LastIndexOf('）');
+            return open > 0 && close > open ? name.Substring(open + 1, close - open - 1) : null;
+        }
+
+        private static string TrainsText(PlaceDef place)
+        {
+            return place.TrainsHand.HasValue ? HandLabel(place.TrainsHand.Value) + "を鍛える" : null;
+        }
+
+        private static IEnumerable<string> GainTexts(TrainingGain gain)
+        {
+            if (gain == null)
+            {
+                yield break;
+            }
+
+            if (gain.Exp != 0) yield return "経験値 +" + gain.Exp;
+            if (gain.Critical != 0) yield return "会心 +" + gain.Critical;
+            if (gain.Cost != 0) yield return "メモリ上限 +" + gain.Cost;
+        }
+
+        private static string HandLabel(Hand hand)
+        {
+            switch (hand)
+            {
+                case Hand.Gu:
+                    return "グー";
+                case Hand.Choki:
+                    return "チョキ";
+                default:
+                    return "パー";
+            }
+        }
+
+        private static Color HandColor(Hand hand)
+        {
+            switch (hand)
+            {
+                case Hand.Gu:
+                    return Rgba(255, 77, 94);
+                case Hand.Choki:
+                    return Rgba(230, 160, 0);
+                default:
+                    return Rgba(47, 155, 255);
+            }
+        }
+
+        // ---- 部品 ----
+
+        private void Bind()
+        {
+            if (_root != null)
+            {
+                return;
+            }
+
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            _root = root.Q<VisualElement>("daily");
+            _background = root.Q<VisualElement>("background");
+            _date = root.Q<Label>("date");
+            _leftHolder = root.Q<VisualElement>("left-holder");
+            _columns = root.Q<VisualElement>("columns");
+            _detail = root.Q<VisualElement>("detail");
+            _keys = root.Q<VisualElement>("keys");
+
+            var shade = new VisualElement { pickingMode = PickingMode.Ignore };
+            shade.AddToClassList("dl-fill");
+            shade.style.backgroundImage = new StyleBackground(MakeShadeTexture());
+            _root.Insert(_root.IndexOf(_background) + 1, shade);
+
+            _dow = InkShape(Red, 4, new Vector2(5, 5), Ink);
+            _dow.style.position = Position.Absolute;
+            _dow.style.left = 0;
+            _dow.style.top = 0;
+            _dow.style.right = 0;
+            _dow.style.bottom = 0;
+            _dow.style.justifyContent = Justify.Center;
+            _dowLabel = MakeLabel(string.Empty, "f-head");
+            _dowLabel.style.fontSize = 34;
+            _dowLabel.style.color = Color.white;
+            _dowLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _dow.Add(_dowLabel);
+            root.Q<VisualElement>("dow-holder").Add(_dow);
+
+            _root.RegisterCallback<PointerMoveEvent>(evt => _pointerMoved = PointerMoved(evt.position), TrickleDown.TrickleDown);
+            _root.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.button == 1 && IsOpen)
+                {
+                    Back();
+                }
+            });
+        }
+
+        private static JkShape InkShape(Color fill, float border, Vector2 shadowOffset, Color shadow)
+        {
+            return new JkShape
+            {
+                Slant = Slant,
+                FillA = fill,
+                FillB = fill,
+                Border = border > 0 ? Ink : Color.clear,
+                BorderWidth = border,
+                ShadowOffset = shadowOffset,
+                ShadowColor = shadow,
+                pickingMode = PickingMode.Ignore,
+            };
+        }
+
+        private void SetVisible(bool visible)
+        {
+            _root.EnableInClassList(HiddenClass, !visible);
+            _root.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private static Color Rgba(int r, int g, int b, float a = 1f) => new Color(r / 255f, g / 255f, b / 255f, a);
+
+        private static Label MakeLabel(string text, params string[] classes)
+        {
+            var label = new Label(text) { pickingMode = PickingMode.Ignore };
+            foreach (var name in classes)
+            {
+                label.AddToClassList(name);
+            }
+
+            return label;
+        }
+
+        /// <summary>背景の上にかける影の絵（縦1列。上を少し暗く、下の列のあたりをしっかり暗く）。画面いっぱいに伸ばして使う。</summary>
+        private static Texture2D MakeShadeTexture()
+        {
+            (float at, float alpha)[] stops = { (0f, 0.35f), (0.22f, 0f), (0.38f, 0f), (0.70f, 0.78f), (1f, 0.9f) };
+            const int Size = 256;
+            var texture = new Texture2D(1, Size, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+                hideFlags = HideFlags.DontSave,
+            };
+            for (var y = 0; y < Size; y++)
+            {
+                // テクスチャの y は下から。上からの位置に直す
+                var t = 1f - (float)y / (Size - 1);
+                var alpha = stops[stops.Length - 1].alpha;
+                for (var i = 0; i < stops.Length - 1; i++)
+                {
+                    if (t <= stops[i + 1].at)
+                    {
+                        alpha = Mathf.Lerp(stops[i].alpha, stops[i + 1].alpha, Mathf.InverseLerp(stops[i].at, stops[i + 1].at, t));
+                        break;
+                    }
+                }
+
+                texture.SetPixel(0, y, new Color(10 / 255f, 10 / 255f, 16 / 255f, alpha));
+            }
+
+            texture.Apply();
+            return texture;
+        }
+
+        /// <summary>選んでいるカードの左の「▶」（黄色に墨のふちと影）。</summary>
+        private sealed class InkArrow : JkShape
+        {
+            public InkArrow()
+            {
+                pickingMode = PickingMode.Ignore;
+            }
+
+            protected override void Draw(float width, float height)
+            {
+                Triangle(new Vector2(3, 3), width, height, Ink, 0);
+                Triangle(Vector2.zero, width, height, Ink, 0);
+                Triangle(Vector2.zero, width, height, Yellow, 4);
+            }
+
+            protected override void DrawOverlay(float width, float height)
+            {
+            }
+
+            private void Triangle(Vector2 offset, float width, float height, Color color, float inset)
+            {
+                var top = new Vector2(inset * 0.8f, inset * 1.4f) + offset;
+                var tip = new Vector2(width - inset * 1.6f, height / 2f) + offset;
+                var bottom = new Vector2(inset * 0.8f, height - inset * 1.4f) + offset;
+                Quad(top, tip, bottom, bottom, color, color, color, color);
+            }
+        }
+    }
+}

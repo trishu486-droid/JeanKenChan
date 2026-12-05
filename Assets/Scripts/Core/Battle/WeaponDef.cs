@@ -47,6 +47,40 @@ namespace JeanKenChan.Core.Battle
 
         public WeaponObtain Obtain { get; set; }
 
+        /// <summary>素手のアーツの ID の頭。</summary>
+        public const string BareHandIdPrefix = "bare_";
+
+        private static readonly Dictionary<Hand, WeaponDef> BareHands = new Dictionary<Hand, WeaponDef>();
+
+        /// <summary>この ID が素手のアーツか。</summary>
+        public bool IsBareHand => Id != null && Id.StartsWith(BareHandIdPrefix, StringComparison.Ordinal);
+
+        /// <summary>
+        /// 素手。メインアーツの枠が空の手で戦うときに使う（2026-12-06）。威力0・メモリ0なので、ダメージは攻撃力（レベル × 3）だけ。
+        /// weapons.json には無く、覚えるものでもない。
+        /// </summary>
+        public static WeaponDef BareHand(Hand hand)
+        {
+            lock (BareHands)
+            {
+                if (!BareHands.TryGetValue(hand, out var weapon))
+                {
+                    weapon = new WeaponDef
+                    {
+                        Id = BareHandIdPrefix + HandId.ToId(hand),
+                        Hand = hand,
+                        Slot = WeaponSlot.Main,
+                        Name = "素手",
+                        Cost = 0,
+                        Power = 0,
+                    };
+                    BareHands[hand] = weapon;
+                }
+
+                return weapon;
+            }
+        }
+
         public override string ToString()
         {
             return Name + "(" + Id + ")";

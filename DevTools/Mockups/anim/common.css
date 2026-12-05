@@ -1,0 +1,29 @@
+/* 見本の動画・静止画で共通の見た目（町の中：マンガのインク）。1920x1080 で作る */
+@font-face { font-family: Dela; src: url('file:///C:/claude/JeanKenChan/Assets/Fonts/DelaGothicOne-Regular.ttf'); }
+@font-face { font-family: Rounded; src: url('file:///C:/claude/JeanKenChan/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf'); }
+:root { --ink: #15141b; --cream: #fff4dc; --yellow: #ffd23f; --up: #ffa23a; --down: #5aa9ff; --card: #1a1822; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: Rounded, sans-serif; color: var(--cream); }
+.abs { position: absolute; }
+.bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+
+/* ななめの箱：黒いふち＋中の色＋右下の影 */
+.box { position: absolute; filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, .55)); --sl: 40px; --f: var(--card); }
+.box > .edge { position: absolute; inset: 0; background: var(--ink);
+  clip-path: polygon(var(--sl) 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); }
+.box > .fill { position: absolute; inset: 5px; background: var(--f); overflow: hidden;
+  clip-path: polygon(calc(var(--sl) - 2px) 0, 100% 0, calc(100% - var(--sl) + 2px) 100%, 0 100%); }
+
+/* 上がった・下がったの行 */
+.ln { display: flex; align-items: center; gap: 10px; font-size: 30px; line-height: 1.25; white-space: nowrap; }
+.ln img { width: 42px; height: 42px; object-fit: contain; flex: none; }
+.ln .what { color: var(--cream); }
+.ln.up .name, .ln.up .num { color: var(--up); }
+.ln.down .name, .ln.down .num { color: var(--down); }
+.ln .num { font-family: Dela; font-size: 34px; margin: 0 4px; }
+.ln > span:first-of-type { color: var(--cream); }
+.ln .tail { color: var(--cream); }
+.ln.down .tail { color: var(--down); }
+/* レベルアップは赤い札（黄色は「いま選んでいるもの」の色なので使わない） */
+.lvup { display: inline-flex; align-items: center; gap: 12px; font-family: Dela; font-size: 32px; color: var(--cream);
+  background: #ff4d5e; padding: 2px 22px 4px; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }

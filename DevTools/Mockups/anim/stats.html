@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- 能力・好感度が上がった／下がったときの表示の見本（ジム・イベント・デートで同じ書き方）。静止画 -->
+<html lang="ja"><head><meta charset="utf-8"><title>上がった・下がったの表示</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.bg { background-image: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/room.png'); }
+.dim { position: absolute; inset: 0; background: rgba(10, 10, 16, .62); }
+h1 { position: absolute; left: 70px; top: 34px; margin: 0; font-family: Dela; font-weight: normal; font-size: 52px; }
+h1::before { content: ''; display: inline-block; width: 18px; height: 40px; background: #ff4d5e; transform: skewX(-12deg); margin-right: 18px; }
+.rule { position: absolute; left: 74px; top: 118px; font-size: 26px; color: #e6dcc8; display: flex; gap: 34px; }
+.rule b { font-family: Dela; font-weight: normal; }
+.col { position: absolute; top: 200px; width: 590px; }
+.col .title { font-family: Dela; font-size: 34px; margin: 0 0 14px 12px; }
+.col .title small { font-family: Rounded; font-size: 22px; color: #cfc6b4; margin-left: 10px; }
+.panel { position: relative; height: 560px; }
+.panel .lines { position: absolute; left: 44px; top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.panel .head { font-size: 28px; color: #cfc6b4; margin-bottom: 6px; }
+.note { position: absolute; left: 50px; bottom: 34px; right: 40px; font-size: 22px; color: #a89f8e; line-height: 1.4; }
+</style></head><body>
+<div class="bg"></div><div class="dim"></div>
+<h1>上がった・下がったの表示</h1>
+<div class="rule">
+  <span><b style="color:var(--up)">▲ 上がった＝オレンジ</b></span>
+  <span><b style="color:var(--down)">▼ 下がった＝青</b></span>
+  <span>1行に1つ。ジム・イベント・デートで同じ書き方</span>
+</div>
+
+<div class="col" style="left:50px">
+  <div class="title">ジム<small>ベンチプレス</small></div>
+  <div class="panel box" style="--sl:34px;width:590px"><div class="edge"></div><div class="fill"></div>
+    <div class="lines">
+      <div class="head">ベンチプレスをした</div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><span><span class="name">グーの経験値</span>が</span><span class="num">▲9</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><span><span class="name">グーの攻撃力</span>が</span><span class="num">▲3</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><span><span class="name">グーの会心</span>が</span><span class="num">▲1</span><span class="tail">上がった</span></div>
+      <div style="margin-top:10px"><span class="lvup">グーが Lv 4 になった！</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><span><span class="name">最大 HP</span>が</span><span class="num">▲10</span><span class="tail">上がった</span></div>
+    </div>
+    <div class="note">レベルが上がったときは、赤い札を1行はさむ</div>
+  </div>
+</div>
+
+<div class="col" style="left:665px">
+  <div class="title">イベント<small>りぼんとの会話のあと</small></div>
+  <div class="panel box" style="--sl:34px;width:590px"><div class="edge"></div><div class="fill"></div>
+    <div class="lines">
+      <div class="head">会話のあと、まとめて出す</div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_affection.png"><span><span class="name">りぼんの好感度</span>が</span><span class="num">▲6</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_pa.png"><span><span class="name">パーの経験値</span>が</span><span class="num">▲5</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_pa.png"><span><span class="name">パーの攻撃力</span>が</span><span class="num">▲2</span><span class="tail">上がった</span></div>
+      <div class="ln down"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_choki.png"><span><span class="name">チョキの会心</span>が</span><span class="num">▼1</span><span class="tail">下がった</span></div>
+    </div>
+    <div class="note">好感度もほかの能力と同じ行の形。ハートの絵で好感度と分かる</div>
+  </div>
+</div>
+
+<div class="col" style="left:1280px">
+  <div class="title">デート<small>選択をまちがえた</small></div>
+  <div class="panel box" style="--sl:34px;width:590px"><div class="edge"></div><div class="fill"></div>
+    <div class="lines">
+      <div class="head">めあとデートした</div>
+      <div class="ln down"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/Icons/icon_affection.png"><span><span class="name">めあの好感度</span>が</span><span class="num">▼3</span><span class="tail">下がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_gu.png"><span><span class="name">グーの経験値</span>が</span><span class="num">▲1</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_choki.png"><span><span class="name">チョキの経験値</span>が</span><span class="num">▲3</span><span class="tail">上がった</span></div>
+      <div class="ln up"><img src="file:///C:/claude/JeanKenChan/Assets/Art/UI/hand_icon_pa.png"><span><span class="name">パーの経験値</span>が</span><span class="num">▲2</span><span class="tail">上がった</span></div>
+    </div>
+    <div class="note">経験値は、合計（ここでは6）だけ決まっていて、3つの手への分け方は毎回ランダム</div>
+  </div>
+</div>
+</body></html>

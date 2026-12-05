@@ -80,6 +80,7 @@ namespace JeanKenChan.Game.Battle
         private VisualElement _enemyPortrait;
         private VisualElement _controls;
         private BattleEffects _effects;
+        private BattleSkin _skin;
         private Texture2D _playerFace;
         private Texture2D _enemyFace;
         private Label _turnNumber;
@@ -98,10 +99,8 @@ namespace JeanKenChan.Game.Battle
         private Label _slotsTitle;
         private Label _detailTitle;
         private Label _detailSub;
-        private Label _detailPower;
         private Label _detailDamage;
         private Label _detailDamageNote;
-        private Label _detailCritical;
         private Label _detailBody;
         private Label _detailStatus;
         private Label _detailHint;
@@ -120,6 +119,7 @@ namespace JeanKenChan.Game.Battle
         private Label _statusHp;
         private Label _statusAbility;
         private Label _statusCost;
+        private Label _statusCritical;
         private Label _statusEffects;
         private VisualElement _statusCards;
         private ScrollView _logList;
@@ -403,7 +403,7 @@ namespace JeanKenChan.Game.Battle
 
         /// <summary>
         /// 開発用：重ねて出す画面などを開く。
-        /// status / status-enemy / log / flee / tip（自分の上のバーの、最初の効果の説明）。
+        /// status / status-enemy / log / flee / tip（自分の上のバーの、最初の効果の説明）/ result（決着の画面の見た目だけ）。
         /// </summary>
         public void DevOpen(string what)
         {
@@ -426,6 +426,14 @@ namespace JeanKenChan.Game.Battle
                     break;
                 case "flee":
                     RunCommand(CommandFlee);
+                    break;
+                case "result":
+                    // 決着の画面の見た目だけを見る（勝ち負けは変えない）
+                    _resultText.text = "勝利！";
+                    _resultSub.text = _state.Enemy.Name + "に勝った！";
+                    SetVisible(_resultSub, true);
+                    SetVisible(_result, true);
+                    _effects.Confetti();
                     break;
                 case "tip":
                     if (_playerChips.childCount > 0 && _playerChips[0].userData is ChipInfo info)
@@ -1054,6 +1062,7 @@ namespace JeanKenChan.Game.Battle
                 root.Q("fx-confetti"),
                 _playerPortrait,
                 _enemyPortrait);
+            _skin = new BattleSkin(root);
             _turnNumber = root.Q<Label>("turn-number");
             _playerView = new FighterView(root, "player");
             _enemyView = new FighterView(root, "enemy");
@@ -1065,10 +1074,8 @@ namespace JeanKenChan.Game.Battle
             _slotsTitle = root.Q<Label>("slots-title");
             _detailTitle = root.Q<Label>("detail-title");
             _detailSub = root.Q<Label>("detail-sub");
-            _detailPower = root.Q<Label>("detail-power");
             _detailDamage = root.Q<Label>("detail-damage");
             _detailDamageNote = root.Q<Label>("detail-damage-note");
-            _detailCritical = root.Q<Label>("detail-critical");
             _detailBody = root.Q<Label>("detail-body");
             _detailStatus = root.Q<Label>("detail-status");
             _detailHint = root.Q<Label>("detail-hint");
@@ -1085,6 +1092,7 @@ namespace JeanKenChan.Game.Battle
             _statusHp = root.Q<Label>("status-hp");
             _statusAbility = root.Q<Label>("status-ability");
             _statusCost = root.Q<Label>("status-cost");
+            _statusCritical = root.Q<Label>("status-critical");
             _statusEffects = root.Q<Label>("status-effects");
             _statusCards = root.Q("status-cards");
             _logList = root.Q<ScrollView>("log-list");
@@ -1237,8 +1245,8 @@ namespace JeanKenChan.Game.Battle
             var enemy = _state.Enemy;
             // 戦っている間は「今のターン」、決着したら「かかったターン数」
             _turnNumber.text = (_state.IsFinished ? _state.TurnNumber : _state.TurnNumber + 1).ToString();
-            _playerView.Show(player, _engine.Rules.GaugeMax);
-            _enemyView.Show(enemy, _engine.Rules.GaugeMax);
+            _playerView.Show(player, _engine.Rules.GaugeMax, DamageCalculator.CriticalRateOf(player, _engine.Rules));
+            _enemyView.Show(enemy, _engine.Rules.GaugeMax, DamageCalculator.CriticalRateOf(enemy, _engine.Rules));
             ShowChips(_playerChips, player, false);
             ShowChips(_enemyChips, enemy, true);
 
@@ -1277,16 +1285,19 @@ namespace JeanKenChan.Game.Battle
                 button.EnableInClassList(UnavailableClass, !HasAvailableAction(player, Hands[i]));
             }
 
-            _slotsTitle.text = HandLabel(Hands[_handIndex]) + " の技";
+            _slotsTitle.text = HandLabel(Hands[_handIndex]) + "のアーツ";
             _slotsDot.EnableInClassList("bt-dot--choki", _handIndex == 1);
             _slotsDot.EnableInClassList("bt-dot--pa", _handIndex == 2);
             for (var i = 0; i < 3; i++)
             {
                 var action = new BattleAction(Hands[_handIndex], Slots[i]);
-                var weapon = player.Deck.Get(action.Hand, action.Slot);
+                var weapon = player.WeaponFor(action.Hand, action.Slot);
                 var availability = _engine.CanAct(player, action);
                 var button = _slotButtons[i];
-                button.Q<Label>("weapon").text = weapon != null ? weapon.Name : "（なし）";
+                button.Q<Label>("weapon").text = weapon != null ? weapon.Name : string.Empty;
+                button.Q<Label>("power").text = weapon != null
+                    ? "ダメージ " + DamageCalculator.BaseDamage(weapon, player.Stats[action.Hand], player.AttackBuff)
+                    : string.Empty;
                 var badge = weapon != null ? Badge(player, action, weapon) : string.Empty;
                 button.Q<Label>("badge").text = badge;
                 SetVisible(button.Q<Label>("badge"), badge.Length > 0);
@@ -1295,6 +1306,7 @@ namespace JeanKenChan.Game.Battle
             }
 
             ShowDetail(player);
+            _skin.Paint(_step, _handIndex, _slotIndex);
         }
 
         private void SlideIn(VisualElement element)
@@ -1306,18 +1318,16 @@ namespace JeanKenChan.Game.Battle
         private void ShowDetail(Fighter player)
         {
             var action = SelectedAction;
-            var weapon = player.Deck.Get(action.Hand, action.Slot);
+            var weapon = player.WeaponFor(action.Hand, action.Slot);
             var availability = _engine.CanAct(player, action);
             SetVisible(_detailHint, availability.IsAvailable && !_state.IsFinished);
-            _detailSub.text = HandLabel(action.Hand) + " / " + SlotLabel(action.Slot);
+            _detailSub.text = HandLabel(action.Hand) + "・" + SlotLabel(action.Slot) + "アーツ";
 
             if (weapon == null)
             {
-                _detailTitle.text = "（なし）";
-                _detailPower.text = "-";
+                _detailTitle.text = string.Empty;
                 _detailDamage.text = "-";
                 _detailDamageNote.text = string.Empty;
-                _detailCritical.text = "-";
                 _detailBody.text = "この枠にはアーツが入っていない。";
                 _detailStatus.text = string.Empty;
                 return;
@@ -1326,10 +1336,8 @@ namespace JeanKenChan.Game.Battle
             var stats = player.Stats[action.Hand];
             var buff = player.AttackBuff;
             _detailTitle.text = weapon.Name;
-            _detailPower.text = weapon.Power.ToString();
             _detailDamage.text = DamageCalculator.BaseDamage(weapon, stats, buff).ToString();
-            _detailDamageNote.text = buff != 0 ? "攻撃↑ +" + buff : "手の攻撃 +" + stats.Attack;
-            _detailCritical.text = DamageCalculator.CriticalRate(stats, _engine.Rules) + "%";
+            _detailDamageNote.text = buff != 0 ? "攻撃↑ +" + buff : string.Empty;
             _detailBody.text = string.Join("\n", WeaponLines(weapon, action.Slot));
             _detailStatus.text = availability.IsAvailable ? string.Empty : availability.Reason;
         }
@@ -1521,6 +1529,7 @@ namespace JeanKenChan.Game.Battle
             _statusHp.text = Mathf.Max(0, fighter.Hp) + " / " + fighter.MaxHp;
             _statusAbility.text = fighter.Ability != null ? fighter.Ability.Name + " — " + fighter.Ability.Description : "なし";
             _statusCost.text = fighter.Deck.TotalCost + " / " + fighter.Stats.CostCapacity;
+            _statusCritical.text = DamageCalculator.CriticalRateOf(fighter, _engine.Rules) + "%";
             var effects = EffectsOf(fighter);
             var effectLines = new List<string>();
             foreach (var effect in effects)
@@ -1535,6 +1544,9 @@ namespace JeanKenChan.Game.Battle
             {
                 _statusCards.Add(HandCard(fighter, i));
             }
+
+            _skin?.PaintTabs();
+            _skin?.SkinStatusCards(_statusCards);
         }
 
         private VisualElement HandCard(Fighter fighter, int handIndex)
@@ -1561,14 +1573,12 @@ namespace JeanKenChan.Game.Battle
 
             var nums = new VisualElement();
             nums.AddToClassList("bt-card-nums");
-            nums.Add(CardNumber("攻撃", stats.Attack.ToString(), false));
-            nums.Add(CardNumber("会心率", DamageCalculator.CriticalRate(stats, _engine.Rules) + "%", false));
-            nums.Add(CardNumber("ゲージの溜まり", stats.Haste.ToString(), true));
+            nums.Add(CardNumber("攻撃力", stats.Attack.ToString(), true));
             card.Add(nums);
 
             for (var j = 0; j < Slots.Length; j++)
             {
-                var weapon = fighter.Deck.Get(hand, Slots[j]);
+                var weapon = fighter.WeaponFor(hand, Slots[j]);
                 var row = new VisualElement();
                 row.AddToClassList("bt-weapon");
                 if (j == 0)
@@ -1581,12 +1591,12 @@ namespace JeanKenChan.Game.Battle
                 main.AddToClassList("bt-weapon-main");
                 if (weapon == null)
                 {
-                    main.Add(MakeLabel("（なし）", "bt-weapon-name", "bt-weapon-name--none", "f-bold"));
+                    main.Add(MakeLabel(string.Empty, "bt-weapon-name", "bt-weapon-name--none", "f-bold"));
                 }
                 else
                 {
                     main.Add(MakeLabel(weapon.Name, "bt-weapon-name", "f-bold"));
-                    var meta = "威力 " + weapon.Power + "　メモリ " + weapon.Cost;
+                    var meta = "威力 " + weapon.Power + "　ダメージ " + DamageCalculator.BaseDamage(weapon, stats, 0) + "　メモリ " + weapon.Cost;
                     if (weapon.Cooldown > 0)
                     {
                         meta += "　休み " + weapon.Cooldown;
@@ -1742,7 +1752,7 @@ namespace JeanKenChan.Game.Battle
                 _gaugeText = root.Q<Label>(prefix + "-gauge-text");
             }
 
-            public void Show(Fighter fighter, int gaugeMax)
+            public void Show(Fighter fighter, int gaugeMax, int criticalRate)
             {
                 _name.text = fighter.Name;
                 var level = 0;
@@ -1751,7 +1761,7 @@ namespace JeanKenChan.Game.Battle
                     level += fighter.Stats[hand].Level;
                 }
 
-                _level.text = "Lv 合計 " + level;
+                _level.text = "Lv 合計 " + level + "　会心 " + criticalRate + "%";
                 SetHp(fighter.Hp, fighter.MaxHp);
                 _gaugeFill.style.width = Length.Percent(gaugeMax > 0 ? Mathf.Min(100f, 100f * fighter.Gauge / gaugeMax) : 0f);
                 _gaugeText.text = fighter.Gauge + " / " + gaugeMax;

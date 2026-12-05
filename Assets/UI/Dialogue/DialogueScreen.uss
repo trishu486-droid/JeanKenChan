@@ -1,7 +1,9 @@
 /*
- * 会話画面の見た目（仮）。基準の画面サイズは 1920x1080（PanelSettings で拡大縮小する）。
- * 色や大きさはここを書き換えれば変わる。UI Builder で開いて調整してもよい。
- * フォントは同梱の M PLUS Rounded 1c（本文 = Medium、名前 = ExtraBold）。-unity-font-style: bold は使わない（字が潰れる）。
+ * 会話画面の見た目。基準の画面サイズは 1920x1080（PanelSettings で拡大縮小する）。
+ * 色は町の中の画面（日常・バトル）と同じマンガのインク：墨色のななめの板に太い黒のふちと右下にずらした影、文字はクリーム色。
+ *   名前の札はクリーム色に赤のブロック、選択肢はマウスを乗せると黄色。電脳っぽい光る線などは使わない。
+ * ななめの板・札・選択肢の形はスクリプト（DialogueScreen.cs が JkShape で敷く）。ここでは位置・大きさ・文字を決める。
+ * フォントは同梱の M PLUS Rounded 1c（本文 = Medium、名前 = ExtraBold）と Dela Gothic One（選択肢の番号）。-unity-font-style: bold は使わない（字が潰れる）。
  */
 
 /* ---- 画面全体 ---- */
@@ -45,33 +47,33 @@
     position: absolute;
     left: 140px;
     right: 140px;
-    bottom: 36px;
+    bottom: 40px;
     height: 270px;
     flex-direction: row;
-    padding: 44px 56px 36px 56px;
-    background-color: rgba(12, 18, 30, 0.86);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 18px;
+    padding: 48px 70px 36px 76px;
 }
 
-.dlg-window.is-narration {
-    border-color: rgba(255, 255, 255, 0.35);
+.dlg-back {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
 }
 
 .dlg-name-plate {
     position: absolute;
-    left: 40px;
-    top: -30px;
-    padding: 6px 28px;
-    background-color: rgb(0, 190, 210);
-    border-radius: 10px;
+    left: 56px;
+    top: -34px;
+    height: 62px;
+    justify-content: center;
+    padding: 0 40px 0 44px;
 }
 
 .dlg-name {
     font-size: 34px;
     -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
-    color: rgb(12, 18, 30);
+    color: rgb(21, 20, 27);
     padding: 0;
     margin: 0;
 }
@@ -83,9 +85,9 @@
     flex-shrink: 0;
     margin-right: 40px;
     border-radius: 85px;
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    background-color: rgb(40, 48, 64);
+    border-width: 4px;
+    border-color: rgb(255, 244, 220);
+    background-color: rgb(40, 37, 52);
     -unity-background-scale-mode: scale-and-crop;
     /* 全身の絵から顔のあたりを切り抜く（主人公の絵に合わせた値） */
     background-size: 400% auto;
@@ -97,7 +99,7 @@
     flex-grow: 1;
     flex-shrink: 1;
     font-size: 40px;
-    color: rgb(245, 248, 255);
+    color: rgb(255, 244, 220);
     white-space: normal;
     -unity-text-align: upper-left;
     padding: 0;
@@ -106,10 +108,10 @@
 
 .dlg-next {
     position: absolute;
-    right: 36px;
-    bottom: 20px;
+    right: 54px;
+    bottom: 22px;
     font-size: 28px;
-    color: rgb(0, 190, 210);
+    color: rgb(255, 210, 63);
 }
 
 /* ---- 選択肢（画面中央） ---- */
@@ -124,46 +126,115 @@
     align-items: center;
 }
 
-.dlg-choice {
+.dlg-choice,
+.dlg-choice:hover,
+.dlg-choice:active,
+.dlg-choice:hover:active {
     width: 960px;
-    height: 88px;
-    margin: 10px 0;
+    height: 84px;
+    margin: 0 0 16px 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+}
+
+.dlg-choice.is-hover {
+    translate: 14px 0;
+}
+
+/* 赤いブロックの中の番号（数字キーで選べる） */
+.dlg-choice-number {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    margin: 0;
+    padding: 0;
     font-size: 36px;
-    color: rgb(245, 248, 255);
-    background-color: rgba(12, 18, 30, 0.9);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 14px;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(21, 20, 27);
     -unity-text-align: middle-center;
 }
 
-.dlg-choice:hover {
-    background-color: rgb(0, 150, 170);
+.dlg-choice-text {
+    position: absolute;
+    left: 120px;
+    right: 30px;
+    top: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 34px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-left;
 }
 
-.dlg-choice:active {
-    background-color: rgb(0, 190, 210);
-    color: rgb(12, 18, 30);
+.dlg-choice.is-hover .dlg-choice-text {
+    color: rgb(21, 20, 27);
 }
 
 /* ---- 日付など（左上） ---- */
 
 .dlg-hud {
     position: absolute;
-    left: 40px;
-    top: 32px;
-    padding: 12px 28px;
-    background-color: rgba(12, 18, 30, 0.86);
-    border-width: 3px;
-    border-color: rgb(0, 190, 210);
-    border-radius: 14px;
+    left: 50px;
+    top: 36px;
+    height: 64px;
+    justify-content: center;
+    padding: 0 40px 0 44px;
 }
 
 .dlg-hud-text {
-    font-size: 34px;
-    color: rgb(245, 248, 255);
+    font-size: 32px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
     padding: 0;
     margin: 0;
+}
+
+/* ---- ゲームオーバー（画面を暗くして、横いっぱいの墨色の帯に赤い大きな文字） ---- */
+
+.dlg-gameover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(10, 10, 16, 0.6);
+}
+
+.dlg-gameover-band {
+    position: absolute;
+    left: -80px;
+    right: -80px;
+    top: 330px;
+    height: 400px;
+}
+
+.dlg-gameover-title {
+    font-size: 180px;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 77, 94);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    text-shadow: 10px 10px 0 rgb(21, 20, 27);
+    padding: 0;
+    margin: 0;
+}
+
+.dlg-gameover-sub {
+    margin-top: 10px;
+    padding: 0;
+    font-size: 36px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
 }
 
 /* ---- 共通 ---- */

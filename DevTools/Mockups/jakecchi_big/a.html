@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 大きく 案A</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .watch {
+    position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+    width: 1260px; height: 1052px; border-radius: 170px; border: 12px solid #17171f;
+    background: linear-gradient(160deg, #d8dde6, #a9b0bd);
+    padding: 40px 46px 0 46px;
+  }
+  .side { position: absolute; right: -30px; top: 300px; width: 22px; height: 150px; border-radius: 10px; background: #969ca8; border: 5px solid #17171f; }
+  .display {
+    height: 840px; border-radius: 120px; border: 10px solid #17171f; background: #0e121e;
+    padding: 34px 70px 24px 70px; display: flex; flex-direction: column;
+  }
+  .header { display: flex; align-items: center; height: 84px; margin-bottom: 16px; }
+  .back { font-size: 38px; color: #c8d2e2; }
+  .header .sp { flex: 1; }
+  .header .pill { font-size: 34px; background: var(--hand); }
+  .list { flex: 1; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+  .row {
+    display: flex; align-items: center; height: 116px; padding: 0 24px; border-radius: 26px;
+    border: 5px solid #3a4256; background: #1c2232; flex-shrink: 0;
+  }
+  .row.cur { border-color: #ffd23f; background: #3a3212; }
+  .row.dim { opacity: .45; }
+  .row .icon { margin-right: 24px; }
+  .texts { flex: 1; }
+  .name { font-family: "Dela"; font-size: 44px; line-height: 1.1; }
+  .sub { font-size: 26px; color: #a0acc0; }
+  .row .badge { margin-right: 18px; }
+  .detail {
+    font-size: 28px; padding: 8px 24px; border-radius: 16px; border: 4px solid #c8d2e2; background: #283042;
+  }
+  .row.cur .detail { border-color: #ffd23f; color: #ffd23f; }
+  .scrollbar { position: absolute; right: -26px; top: 0; width: 10px; height: 60%; border-radius: 5px; background: #5a6478; }
+  .footer { display: flex; align-items: center; height: 60px; margin-top: 12px; }
+  .msg { flex: 1; font-size: 30px; color: #49e08a; }
+  .mem { font-size: 34px; color: #dce4f0; }
+  .gems { display: flex; justify-content: center; gap: 70px; margin-top: 34px; }
+  .gem { width: 110px; height: 110px; border-radius: 50%; border: 8px solid #17171f; box-shadow: inset 0 -10px 18px rgba(0,0,0,.35), inset 0 10px 14px rgba(255,255,255,.35); }
+  .gem.gu { background: #d62838; border-color: #ffd23f; }
+  .gem.choki { background: #e6aa14; }
+  .gem.pa { background: #286edc; }
+  .hint { position: absolute; left: 36px; bottom: 36px; font-size: 26px; color: #c8d2e2; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="tag">案A　時計のまま大きく</div>
+  <div class="watch c-gu">
+    <div class="side"></div>
+    <div class="display">
+      <div class="header">
+        <div class="back">◀ グー</div>
+        <div class="sp"></div>
+        <div class="pill">メインアーツ</div>
+      </div>
+      <div class="list">
+        <div class="row"><div class="icon gu"></div><div class="texts"><div class="name">ジャブ</div><div class="sub">メモリ 2　威力 10</div></div><span class="badge">セット中</span><span class="detail">詳細</span></div>
+        <div class="row cur"><div class="icon gu"></div><div class="texts"><div class="name">フック</div><div class="sub">メモリ 3　威力 14</div></div><span class="detail">詳細</span></div>
+        <div class="row"><div class="icon gu"></div><div class="texts"><div class="name">アッパー</div><div class="sub">メモリ 4　威力 16</div></div><span class="detail">詳細</span></div>
+        <div class="row"><div class="icon gu"></div><div class="texts"><div class="name">頭突き</div><div class="sub">メモリ 3　威力 13</div></div><span class="detail">詳細</span></div>
+        <div class="row dim"><div class="icon gu"></div><div class="texts"><div class="name">ボディブロー</div><div class="sub short">メモリ 6　メモリ不足</div></div><span class="detail">詳細</span></div>
+        <div class="scrollbar"></div>
+      </div>
+      <div class="footer">
+        <div class="msg"></div>
+        <div class="mem">メモリ 46 / 48</div>
+      </div>
+    </div>
+    <div class="gems"><div class="gem gu"></div><div class="gem choki"></div><div class="gem pa"></div></div>
+  </div>
+  <div class="hint">↑↓ 選ぶ<br>Enter セット<br>→ 詳細<br>Esc もどる</div>
+</body>
+</html>

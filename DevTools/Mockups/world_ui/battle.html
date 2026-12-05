@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>バトルのコマンド（ジャケッチと同じ形の決まり）</title>
+<link rel="stylesheet" href="world.css">
+<style>
+  .bg { position: absolute; inset: -20px; background: url("../battle/img/street_square.jpg") center/cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,16,.45) 0%, rgba(10,10,16,0) 20%, rgba(10,10,16,0) 46%, rgba(10,10,16,.8) 68%, rgba(10,10,16,.92) 100%); }
+  .tag { z-index: 20; color: rgba(255,255,255,.85); top: 6px; font-size: 18px; text-shadow: 2px 2px 0 #000; }
+
+  /* 上：体力の札 */
+  .hp { position: absolute; top: 34px; width: 720px; height: 128px; }
+  .hp.p { left: 50px; }
+  .hp.e { right: 50px; }
+  .hp .c { height: 128px; }
+  .hp .blk { width: 22px; }
+  .hp.p .blk { background: var(--pa); }
+  .hp.e .blk { background: var(--red); }
+  .hp .body { padding: 0 26px; }
+  .hp .in { flex-direction: column; align-items: stretch !important; gap: 6px !important; }
+  .hp .top { display: flex; align-items: baseline; justify-content: space-between; }
+  .hp .who { font-family: "Dela"; font-size: 34px; }
+  .hp .lv { font-size: 20px; color: var(--text2); }
+  .bar { position: relative; height: 30px; background: #0c0b10; border: 3px solid var(--ink); }
+  .bar .f { position: absolute; left: 0; top: 0; bottom: 0; }
+  .hp.p .bar .f { width: 100%; background: linear-gradient(180deg, #7cc4ff, #2f8cf0); }
+  .hp.e .bar .f { width: 100%; background: linear-gradient(180deg, #ff8a95, #e8344a); }
+  .bar .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+  .sp { display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--text2); }
+  .sp .g { flex: 1; height: 10px; background: #0c0b10; border: 2px solid var(--ink); }
+  .sp .g i { display: block; height: 100%; width: 30%; background: var(--yellow); }
+  .hp.e .sp { flex-direction: row-reverse; }
+  .hp.e .sp .g { transform: scaleX(-1); }
+  .hp .charm { font-size: 16px; color: var(--ink); background: var(--yellow); padding: 1px 10px; align-self: flex-start; }
+  .hp.e .top { flex-direction: row-reverse; }
+
+  /* 真ん中：ターン */
+  .turn { position: absolute; left: 50%; top: 30px; margin-left: -80px; width: 160px; height: 150px; background: var(--yellow); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); display: flex; align-items: center; justify-content: center; }
+  .turn .in { text-align: center; color: var(--ink); }
+  .turn .k { font-size: 20px; }
+  .turn .n { font-family: "Dela"; font-size: 84px; line-height: .95; }
+
+  /* キャラ */
+  .fighter { position: absolute; bottom: 430px; height: 400px; filter: drop-shadow(8px 8px 0 rgba(0,0,0,.35)); }
+  .fighter.p { left: 330px; }
+  .fighter.e { right: 330px; }
+  .ground { position: absolute; bottom: 418px; width: 300px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.35); }
+
+  /* 下：列 */
+  .col { position: absolute; top: 628px; }
+  .col1 { left: 76px; width: 250px; }
+  .col2 { left: 372px; width: 300px; }
+  .col3 { left: 718px; width: 420px; }
+  .col .c { height: 72px; margin-bottom: 10px; }
+  .col1 .c .blk { width: 16px; background: var(--red); }
+  .col1 .c.run .blk { background: #6b6274; }
+  .hand .blk { width: 92px; border-right: 4px solid var(--ink); }
+  .hand .blk .icon { width: 56px; height: 56px; }
+  .hand.gu .blk { background: var(--gu); }
+  .hand.choki .blk { background: var(--choki); }
+  .hand.pa .blk { background: var(--pa); }
+  .hand .r { font-family: "Dela"; font-size: 22px; }
+  .art .blk { width: 92px; border-right: 4px solid var(--ink); }
+  .art .blk .icon { width: 50px; height: 50px; }
+  .art.main .blk { background: var(--main); }
+  .art.sub .blk { background: var(--sub); }
+  .art.special .blk { background: linear-gradient(135deg, var(--sp1), var(--sp2)); }
+  .art.special .blk::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.2) 0 6px, transparent 6px 22px); }
+  .rank { position: absolute; right: 8px; top: 6px; display: flex; gap: 3px; z-index: 2; }
+  .rank i { width: 7px; height: 17px; background: #fff; border: 2px solid var(--ink); transform: skewX(-12deg); }
+  .art.special .nm { color: #ffd1f1; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+  .art.special.cur .nm, .art.special.path .nm { color: var(--ink); -webkit-text-stroke: 0; }
+  .art .r { font-size: 20px; }
+
+  /* 右：詳細（手の絵が主役） */
+  .detail { position: absolute; left: 1188px; top: 600px; width: 680px; height: 400px; }
+  .dcard { position: absolute; inset: 40px 0 0 0; }
+  .dcard .c { height: 100%; }
+  .handart { position: absolute; left: -10px; top: -40px; width: 270px; height: 270px; background: url("../../../Assets/Art/UI/hand_gu.png") center/contain no-repeat; filter: drop-shadow(6px 6px 0 rgba(0,0,0,.5)); z-index: 3; }
+  .dname { position: absolute; left: 250px; top: 62px; font-size: 64px; z-index: 3; }
+  .pill { position: absolute; left: 262px; top: 150px; padding: 3px 18px; background: var(--sub); border: 3px solid var(--ink); color: #fff; font-size: 20px; z-index: 3; }
+  .stats { position: absolute; left: 262px; top: 200px; display: flex; gap: 12px; z-index: 3; }
+  .stat { width: 124px; height: 72px; background: #0e0d13; border: 3px solid var(--ink); display: flex; align-items: center; padding: 0 12px; }
+  .stat .in { flex: 1; }
+  .stat .k { font-size: 15px; color: var(--text2); }
+  .stat .v { font-family: "Dela"; font-size: 32px; text-align: right; line-height: 1.05; }
+  .stat .v small { font-size: 18px; }
+  .eff { position: absolute; left: 470px; top: 156px; font-size: 19px; color: var(--yellow); z-index: 3; white-space: nowrap; }
+  .detail .go { position: absolute; left: 50px; right: 20px; top: 300px; height: 84px; z-index: 3; }
+  .detail .go .in { font-size: 44px; }
+  .detail .go .key { font-size: 18px; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <div class="tag">バトルのコマンド（ジャケッチと同じ形の決まり・町の中の色）</div>
+
+  <div class="hp p"><div class="c sk"><div class="blk"></div><div class="body"><div class="in un">
+    <div class="top"><span class="who">主人公</span><span class="lv">Lv合計 3</span></div>
+    <div class="bar"><div class="f"></div><div class="t">HP 100 / 100</div></div>
+    <div class="sp">スペシャル<div class="g"><i></i></div>30 / 100</div>
+  </div></div></div></div>
+  <div class="hp e"><div class="c sk"><div class="blk"></div><div class="body"><div class="in un">
+    <div class="top"><span class="who">ヤンキー</span><span class="lv">Lv合計 3</span></div>
+    <div class="bar"><div class="f"></div><div class="t">HP 60 / 60</div></div>
+    <div class="sp">スペシャル<div class="g"><i></i></div>30 / 100</div>
+  </div></div></div></div>
+  <div class="turn sk"><div class="in un"><div class="k">ターン</div><div class="n">1</div></div></div>
+
+  <div class="ground" style="left: 380px;"></div>
+  <div class="ground" style="right: 380px;"></div>
+  <img class="fighter p" src="../battle/img/player_chibi.png" alt="">
+  <img class="fighter e" src="../battle/img/yankee_chibi.png" alt="">
+
+  <div class="col col1">
+    <div class="colhead">コマンド</div>
+    <div class="c path sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">戦う</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">ステータス</div></div></div></div>
+    <div class="c sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">バトルログ</div></div></div></div>
+    <div class="c run sk"><div class="blk"></div><div class="body"><div class="in un"><div class="nm">逃げる</div></div></div></div>
+  </div>
+
+  <div class="col col2">
+    <div class="colhead">出す手</div>
+    <div class="c hand gu path sk"><div class="blk"><div class="icon gu un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">グー</div></div><div class="r">Lv1</div></div></div></div>
+    <div class="c hand choki sk"><div class="blk"><div class="icon choki un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">チョキ</div></div><div class="r">Lv1</div></div></div></div>
+    <div class="c hand pa sk"><div class="blk"><div class="icon pa un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">パー</div></div><div class="r">Lv1</div></div></div></div>
+  </div>
+
+  <div class="col col3">
+    <div class="colhead">グーのアーツ</div>
+    <div class="c art main sk"><div class="blk"><div class="icon gu un"></div><div class="rank"><i></i></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">ジャブ</div><div class="s">メインアーツ</div></div><div class="r">威力 10</div></div></div></div>
+    <div class="c art sub cur sk"><div class="blk"><div class="icon gu un"></div><div class="rank"><i></i><i></i></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">ストレート</div><div class="s">サブアーツ</div></div><div class="r">威力 26</div></div></div></div>
+    <div class="c art special sk"><div class="blk"><div class="icon gu un"></div><div class="rank"><i></i><i></i><i></i></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">鉄拳制裁</div><div class="s">スペシャルアーツ</div></div><div class="r">威力 60</div></div></div></div>
+  </div>
+
+  <div class="detail">
+    <div class="dcard"><div class="c sk"><div class="body"></div></div></div>
+    <div class="handart"></div>
+    <div class="big dname">ストレート</div>
+    <div class="pill sk"><div class="un">グー・サブアーツ</div></div>
+    <div class="stats">
+      <div class="stat sk"><div class="in un"><div class="k">威力</div><div class="v">26</div></div></div>
+      <div class="stat sk"><div class="in un"><div class="k">ダメージ目安</div><div class="v">26</div></div></div>
+      <div class="stat sk"><div class="in un"><div class="k">会心率</div><div class="v">0<small>%</small></div></div></div>
+    </div>
+    <div class="eff">使ったあと 2ターン使えない</div>
+    <div class="go sk"><div class="in un">勝負！<span class="key">ENTER</span></div></div>
+  </div>
+
+  <div class="keys" style="left: 70px;"><span><span class="key">↑↓</span>選ぶ</span><span><span class="key">→</span>次へ</span><span><span class="key">ESC</span><span class="key">←</span>もどる</span><span><span class="key">ダブルクリック</span>すぐ勝負</span></div>
+</body>
+</html>

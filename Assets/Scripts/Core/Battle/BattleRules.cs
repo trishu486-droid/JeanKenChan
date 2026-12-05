@@ -27,11 +27,5 @@ namespace JeanKenChan.Core.Battle
 
         /// <summary>最低ダメージ。計算結果がこれを下回っても必ずこの分は入る。</summary>
         public int MinimumDamage { get; set; } = 1;
-
-        /// <summary>
-        /// ヘイスト 100 でゲージ上昇量が何倍になるか（百分率）。
-        /// 上昇量 = GaugeGainOnWin × (100 + Haste × HasteGaugePercentPerPoint / 100) / 100。
-        /// </summary>
-        public int HasteGaugePercentPerPoint { get; set; } = 100;
     }
 }

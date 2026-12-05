@@ -1,0 +1,37 @@
+/* ジャケッチを大きく見せる案（1920x1080）の共通の見た目 */
+@font-face { font-family: "Dela"; src: url("../../../Assets/Fonts/DelaGothicOne-Regular.ttf"); }
+@font-face { font-family: "MRB"; src: url("../../../Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf"); }
+@font-face { font-family: "MRM"; src: url("../../../Assets/Fonts/MPLUSRounded1c-Medium.ttf"); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body {
+  background: radial-gradient(circle at 50% 40%, #232a3c 0%, #14182200 70%), #141822;
+  font-family: "MRB", sans-serif; color: #fff;
+}
+.head { font-family: "Dela", sans-serif; }
+.mid { font-family: "MRM", sans-serif; }
+
+.tag {
+  position: absolute; left: 36px; top: 26px; font-size: 26px; color: #ffd23f;
+  font-family: "Dela"; letter-spacing: 1px;
+}
+
+/* 手の色 */
+.c-gu { --hand: #ff4d5e; }
+.c-choki { --hand: #ffb703; }
+.c-pa { --hand: #2f9bff; }
+.c-charm { --hand: #20bec8; }
+
+.icon { width: 64px; height: 64px; flex-shrink: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.icon.gu { background-image: url("../../../Assets/Art/UI/hand_icon_gu.png"); }
+.icon.choki { background-image: url("../../../Assets/Art/UI/hand_icon_choki.png"); }
+.icon.pa { background-image: url("../../../Assets/Art/UI/hand_icon_pa.png"); }
+.icon.charm { border-radius: 50%; background: #20bec8; border: 5px solid #17171f; }
+.icon.none { border-radius: 50%; border: 5px solid #5a6478; }
+
+.badge {
+  font-size: 22px; color: #17171f; background: #49e08a; border-radius: 16px; padding: 2px 14px;
+}
+.short { color: #ff7882; }
+.pill { border-radius: 40px; padding: 6px 26px; font-family: "Dela"; }

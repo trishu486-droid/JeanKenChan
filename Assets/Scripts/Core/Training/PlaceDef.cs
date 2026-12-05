@@ -5,16 +5,16 @@ using JeanKenChan.Core.Progress;
 
 namespace JeanKenChan.Core.Training
 {
-    /// <summary>トレーニングで得られる上昇値。</summary>
+    /// <summary>
+    /// トレーニングで得られる上昇値。手の経験値・会心（全体）・コスト（メモリの上限）だけ。
+    /// データに残っている古い attack / haste は読まない（2026-12-06 に無くした）。
+    /// </summary>
     public sealed class TrainingGain
     {
         public int Exp { get; set; }
 
-        public int Attack { get; set; }
-
+        /// <summary>会心率の上昇値。手ごとではなく全体に入る。</summary>
         public int Critical { get; set; }
-
-        public int Haste { get; set; }
 
         /// <summary>メインステータス「コスト」の上昇値。</summary>
         public int Cost { get; set; }

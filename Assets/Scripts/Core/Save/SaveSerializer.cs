@@ -32,9 +32,6 @@ namespace JeanKenChan.Core.Save
                 {
                     { "level", JsonValue.FromNumber(stats.Level) },
                     { "exp", JsonValue.FromNumber(stats.Exp) },
-                    { "attack", JsonValue.FromNumber(stats.Attack) },
-                    { "critical", JsonValue.FromNumber(stats.Critical) },
-                    { "haste", JsonValue.FromNumber(stats.Haste) },
                 });
             }
 
@@ -42,12 +39,14 @@ namespace JeanKenChan.Core.Save
             {
                 { "costCapacity", JsonValue.FromNumber(progress.Stats.CostCapacity) },
                 { "maxHp", JsonValue.FromNumber(progress.Stats.MaxHp) },
+                { "critical", JsonValue.FromNumber(progress.Stats.Critical) },
                 { "hands", JsonValue.NewObject(hands) },
             };
 
             var root = new Dictionary<string, JsonValue>(StringComparer.Ordinal)
             {
                 { "version", JsonValue.FromNumber(CurrentVersion) },
+                { "playerName", progress.PlayerName == null ? JsonValue.Null : JsonValue.FromString(progress.PlayerName) },
                 { "day", JsonValue.FromNumber(progress.Calendar.Day) },
                 { "slot", JsonValue.FromString(progress.Calendar.Slot == TimeSlot.Day ? "day" : "night") },
                 { "stats", JsonValue.NewObject(stats0) },
@@ -57,6 +56,7 @@ namespace JeanKenChan.Core.Save
                 { "affectionUnlocked", StringArray(progress.AffectionUnlocked) },
                 { "ownedWeapons", StringArray(progress.OwnedWeaponIds) },
                 { "deck", StringArray(progress.DeckWeaponIds) },
+                { "autoDeck", JsonValue.FromBool(progress.AutoDeck) },
                 { "ownedAbilities", StringArray(progress.OwnedAbilityIds) },
                 { "ability", progress.EquippedAbilityId == null ? JsonValue.Null : JsonValue.FromString(progress.EquippedAbilityId) },
                 { "zukan", StringArray(progress.ZukanWeaponIds) },
@@ -92,11 +92,15 @@ namespace JeanKenChan.Core.Save
                 : TimeSlot.Day;
             progress.SetCalendar(new GameCalendar(rules, day, slot));
 
+            // 名前の無い古いセーブは「主人公」のまま
+            progress.PlayerName = PlayerNames.Clean(JsonFields.OptionalString(root, "playerName", path));
+
             var statsJson = JsonFields.ObjectMember(root, "stats", path);
             if (statsJson != null)
             {
                 progress.Stats.CostCapacity = JsonFields.OptionalInt(statsJson, "costCapacity", path, 10);
                 progress.Stats.MaxHp = JsonFields.OptionalInt(statsJson, "maxHp", path, 100);
+                var oldCritical = 0;
                 var handsJson = JsonFields.ObjectMember(statsJson, "hands", path);
                 if (handsJson != null)
                 {
@@ -111,11 +115,13 @@ namespace JeanKenChan.Core.Save
                         var stats = progress.Stats[hand];
                         stats.Level = JsonFields.OptionalInt(handJson, "level", path, 1);
                         stats.Exp = JsonFields.OptionalInt(handJson, "exp", path);
-                        stats.Attack = JsonFields.OptionalInt(handJson, "attack", path);
-                        stats.Critical = JsonFields.OptionalInt(handJson, "critical", path);
-                        stats.Haste = JsonFields.OptionalInt(handJson, "haste", path);
+
+                        // 古いセーブの手ごとの攻撃力・ヘイストは読まない。会心はいちばん高い手の値を全体の会心にする
+                        oldCritical = Math.Max(oldCritical, JsonFields.OptionalInt(handJson, "critical", path));
                     }
                 }
+
+                progress.Stats.Critical = JsonFields.OptionalInt(statsJson, "critical", path, oldCritical);
             }
 
             AddAll(JsonFields.StringList(root, "flags", path), progress.Flags);
@@ -124,6 +130,9 @@ namespace JeanKenChan.Core.Save
             AddAll(JsonFields.StringList(root, "ownedWeapons", path), progress.OwnedWeaponIds);
             AddAll(JsonFields.StringList(root, "zukan", path), progress.ZukanWeaponIds);
             progress.DeckWeaponIds.AddRange(JsonFields.StringList(root, "deck", path));
+
+            // autoDeck の無い古いセーブは、デッキが空なら「おまかせ」だった
+            progress.AutoDeck = JsonFields.OptionalBool(root, "autoDeck", path, progress.DeckWeaponIds.Count == 0);
             AddAll(JsonFields.StringList(root, "ownedAbilities", path), progress.OwnedAbilityIds);
             progress.EquippedAbilityId = JsonFields.OptionalString(root, "ability", path);
 

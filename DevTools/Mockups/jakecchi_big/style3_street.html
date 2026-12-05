@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 方向3 ストリートのステッカー風</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  :root { --y: #ffe23d; --p: #ff3d8b; --c: #33d6ff; --ink: #121212; --paper: #fbf7ee; }
+  body { background: #2b2c30; color: var(--ink); }
+  .bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .tag { z-index: 20; color: #ddd; top: 12px; font-size: 20px; }
+
+  /* スプレーのにじみ */
+  .spray { position: absolute; border-radius: 50%; filter: blur(30px); opacity: .55; }
+
+  /* ステッカー：白いふち＋影 */
+  .st { position: absolute; background: var(--paper); border: 7px solid #fff; border-radius: 22px;
+        box-shadow: 0 0 0 3px rgba(0,0,0,.25), 6px 10px 0 rgba(0,0,0,.45); }
+  .tape { position: absolute; width: 130px; height: 38px; background: rgba(235,225,200,.78); box-shadow: 0 2px 4px rgba(0,0,0,.25);
+          clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 48%); z-index: 5; }
+
+  /* 題 */
+  .title { left: 46px; top: 52px; padding: 6px 34px 10px; background: var(--y); transform: rotate(-4deg); z-index: 4; }
+  .title .t { font-family: "Dela"; font-size: 80px; line-height: 1.1; color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; letter-spacing: 2px; }
+  .sub { left: 560px; top: 118px; padding: 6px 20px; background: var(--ink); color: #fff; font-size: 26px; transform: rotate(3deg); border-color: #fff; border-radius: 6px; z-index: 4; }
+
+  /* メモリ：マーカーで塗ったゲージ */
+  .gauge { left: 1290px; top: 46px; width: 590px; height: 140px; padding: 14px 26px; transform: rotate(1.5deg); }
+  .gauge .r { display: flex; justify-content: space-between; align-items: baseline; }
+  .gauge .cap { font-family: "Dela"; font-size: 32px; }
+  .gauge .num { font-family: "Dela"; font-size: 58px; line-height: 1; }
+  .gauge .num span { font-size: 32px; }
+  .mk { position: relative; height: 30px; margin-top: 8px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff; }
+  .mk .f { position: absolute; left: -6px; top: -4px; bottom: -4px; width: 88%; background: var(--p);
+           clip-path: polygon(0 10%, 98% 0, 100% 45%, 99% 100%, 1% 92%); }
+  .mk .free { position: absolute; left: 87.5%; top: 0; bottom: 0; width: 4.5%;
+              background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, transparent 4px 9px); }
+
+  /* 左：手のステッカーと枠のカード */
+  .hand { width: 200px; height: 108px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 54px; z-index: 3; }
+  .hand .icon { width: 58px; height: 58px; }
+  .hand .t { font-family: "Dela"; font-size: 28px; line-height: 1.05; white-space: nowrap; }
+  .hand .lv { font-family: "Dela"; font-size: 22px; }
+  .hand.gu { left: 50px; top: 232px; background: #ff5866; color: #fff; transform: rotate(-5deg) scale(1.08); z-index: 4; }
+  .hand.gu .t { -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+  .hand.choki { left: 262px; top: 236px; transform: rotate(3deg); filter: saturate(.3) brightness(.85); }
+  .hand.pa { left: 470px; top: 232px; transform: rotate(-2deg); filter: saturate(.3) brightness(.85); }
+
+  .card { left: 50px; width: 600px; height: 124px; display: flex; align-items: center; gap: 20px; padding: 0 26px; }
+  .card .icon { width: 62px; height: 62px; }
+  .card .k { display: inline-block; font-size: 20px; background: var(--ink); color: #fff; padding: 1px 12px; border-radius: 4px; }
+  .card .nm { font-family: "Dela"; font-size: 44px; line-height: 1.2; }
+  .card .grow { flex: 1; }
+  .card .m { font-family: "Dela"; font-size: 26px; }
+  .card.cur { background: var(--y); transform: rotate(-1.5deg) translateX(18px) scale(1.03); z-index: 6; }
+  .card.cur::after { content: "←いまココ"; position: absolute; right: -158px; top: 30px; font-family: "Dela"; font-size: 28px; color: var(--y); transform: rotate(-8deg); -webkit-text-stroke: 1px var(--ink); }
+  .charm { background: #d8f7ff; }
+  .chip { width: 62px; height: 62px; border-radius: 50%; background: var(--c); border: 5px solid var(--ink); box-shadow: inset -6px -6px 0 rgba(0,0,0,.18); }
+
+  /* 真ん中：ラベルテープの一覧 */
+  .board { position: absolute; left: 820px; top: 222px; width: 560px; }
+  .lt { font-family: "Dela"; font-size: 30px; color: #fff; margin: 0 0 18px 6px; }
+  .lt b { color: var(--y); font-weight: normal; }
+  .dymo { position: relative; height: 88px; margin-bottom: 20px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 24px;
+          clip-path: polygon(0 4%, 2% 0, 98% 3%, 100% 0, 99% 50%, 100% 100%, 97% 96%, 3% 100%, 0 97%, 1% 50%);
+          box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+  .dymo .icon { width: 48px; height: 48px; }
+  .dymo .nm { font-family: "Dela"; font-size: 36px; letter-spacing: 3px; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(255,255,255,.35); }
+  .dymo .s { font-size: 22px; color: #bbb; }
+  .dymo .grow { flex: 1; }
+  .dymo .on { font-family: "Dela"; font-size: 20px; background: var(--c); color: var(--ink); padding: 2px 12px; border-radius: 4px; transform: rotate(-4deg); }
+  .w1 { transform: rotate(-1deg); width: 520px; }
+  .w2 { transform: rotate(1.2deg) translateX(30px); width: 540px; background: var(--p); }
+  .w2 .s { color: #ffe3ef; }
+  .w3 { transform: rotate(-.6deg); width: 500px; }
+  .w4 { transform: rotate(.8deg); width: 470px; }
+  .w5 { transform: rotate(-1.4deg); width: 530px; background: #555; color: #999; }
+  .w5 .nm { text-decoration: line-through 4px var(--p); }
+  .w5 .s { color: #ff9cc4; }
+  .arrow { position: absolute; left: 785px; top: 380px; font-family: "Dela"; font-size: 60px; color: var(--y); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; transform: rotate(-10deg); z-index: 4; }
+
+  /* 右：トレカ風の詳細 */
+  .tcard { left: 1430px; top: 230px; width: 450px; height: 740px; padding: 0; transform: rotate(2deg); background: var(--paper); overflow: hidden; }
+  .holo { position: absolute; inset: 0; background: linear-gradient(125deg, #ff9ad5, #ffe78a, #8fffe1, #8fb8ff, #f39bff); opacity: .9; }
+  .face { position: absolute; inset: 14px; background: var(--paper); border-radius: 12px; border: 4px solid var(--ink); padding: 20px 24px; text-align: center; }
+  .face .top { display: flex; justify-content: space-between; align-items: center; }
+  .face .kind { font-family: "Dela"; font-size: 20px; background: #ff5866; color: #fff; padding: 2px 12px; border-radius: 4px; }
+  .face .cost { width: 70px; height: 70px; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Dela"; font-size: 36px; display: flex; align-items: center; justify-content: center; flex-direction: column; line-height: .9; }
+  .face .cost small { font-size: 13px; font-family: "MRB"; }
+  .art { height: 200px; margin: 12px 0; border: 4px solid var(--ink); border-radius: 8px;
+         background: repeating-conic-gradient(from 0deg at 50% 60%, #ffe23d 0 10deg, #ffd000 10deg 20deg); display: flex; align-items: center; justify-content: center; }
+  .art .icon { width: 140px; height: 140px; filter: drop-shadow(5px 6px 0 var(--ink)); }
+  .face .dn { font-family: "Dela"; font-size: 60px; line-height: 1.1; }
+  .face .pw { font-family: "Dela"; font-size: 28px; margin-top: 4px; }
+  .face .pw b { font-size: 46px; font-weight: normal; color: #ff3d5a; }
+  .face .eff { margin-top: 12px; border-top: 3px dashed var(--ink); padding-top: 12px; font-size: 26px; line-height: 1.45; }
+  .face .how { font-size: 20px; color: #666; margin-top: 6px; }
+  .after { position: absolute; left: 1420px; top: 1000px; width: 470px; color: #fff; font-size: 24px; text-align: center; transform: rotate(2deg); z-index: 6; }
+  .after b { font-family: "Dela"; font-size: 32px; color: var(--y); font-weight: normal; }
+
+  .set { left: 1180px; top: 860px; width: 300px; height: 120px; background: #ff5866; border-radius: 60px; transform: rotate(-7deg); z-index: 7;
+         display: flex; align-items: center; justify-content: center; font-family: "Dela"; font-size: 40px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+
+  .hint { position: absolute; left: 40px; bottom: 20px; font-size: 24px; color: #cfcfcf; z-index: 10; }
+  .hint b { font-family: "Dela"; font-weight: normal; background: #fff; color: var(--ink); padding: 0 8px; border-radius: 4px; margin: 0 4px; }
+</style>
+</head>
+<body>
+  <!-- アスファルト -->
+  <svg class="bg" viewBox="0 0 1920 1080">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .52  0 0 0 .55 0"/></filter>
+    <filter id="n2"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+    <rect width="1920" height="1080" fill="#2f3034"/>
+    <rect width="1920" height="1080" filter="url(#n2)"/>
+    <rect width="1920" height="1080" filter="url(#n)" opacity=".55"/>
+    <!-- 道路の白線 -->
+    <path d="M -40 1010 L 1960 930" stroke="#e9e5d6" stroke-width="26" stroke-dasharray="180 120" opacity=".22"/>
+  </svg>
+  <div class="spray" style="left: 700px; top: 160px; width: 520px; height: 420px; background: #ff3d8b; opacity: .28;"></div>
+  <div class="spray" style="left: 1350px; top: 520px; width: 560px; height: 460px; background: #33d6ff; opacity: .22;"></div>
+  <div class="spray" style="left: -100px; top: 640px; width: 520px; height: 420px; background: #ffe23d; opacity: .16;"></div>
+
+  <div class="tag">方向3　ストリートのステッカー風</div>
+
+  <div class="st title"><div class="t">ジャケッチ</div></div>
+  <div class="tape" style="left: 40px; top: 46px; transform: rotate(-30deg);"></div>
+  <div class="st sub">アーツとチャームのセット</div>
+
+  <div class="st gauge">
+    <div class="r"><div class="cap">メモリ</div><div class="num">46<span> / 48</span></div></div>
+    <div class="mk"><div class="f"></div><div class="free"></div></div>
+  </div>
+  <div class="tape" style="left: 1820px; top: 40px; transform: rotate(38deg);"></div>
+
+  <div class="st hand gu"><div class="icon gu"></div><div><div class="t">グー</div><div class="lv">Lv12</div></div></div>
+  <div class="st hand choki"><div class="icon choki"></div><div><div class="t">チョキ</div><div class="lv">Lv8</div></div></div>
+  <div class="st hand pa"><div class="icon pa"></div><div><div class="t">パー</div><div class="lv">Lv5</div></div></div>
+
+  <div class="st card" style="top: 372px; transform: rotate(.8deg);"><div class="icon gu"></div><div class="grow"><span class="k">メインアーツ</span><div class="nm">ジャブ</div></div><div class="m">メモリ2</div></div>
+  <div class="st card cur" style="top: 516px;"><div class="icon gu"></div><div class="grow"><span class="k">サブアーツ</span><div class="nm">ストレート</div></div><div class="m">メモリ5</div></div>
+  <div class="st card" style="top: 660px; transform: rotate(-.6deg);"><div class="icon gu"></div><div class="grow"><span class="k">スペシャルアーツ</span><div class="nm">鉄拳制裁</div></div><div class="m">メモリ8</div></div>
+  <div class="st card charm" style="top: 836px; transform: rotate(1.4deg);"><div class="chip"></div><div class="grow"><span class="k">チャーム</span><div class="nm">フルコンボ</div></div><div class="m">メモリ6</div></div>
+
+  <div class="board">
+    <div class="lt"><b>グー</b> のサブアーツ</div>
+    <div class="dymo w1"><div class="icon gu"></div><div class="grow"><div class="nm">ストレート</div><div class="s">メモリ5　威力12</div></div><span class="on">セット中</span></div>
+    <div class="dymo w2"><div class="icon gu"></div><div class="grow"><div class="nm">フック</div><div class="s">メモリ3　威力14</div></div></div>
+    <div class="dymo w3"><div class="icon gu"></div><div class="grow"><div class="nm">アッパー</div><div class="s">メモリ4　威力16</div></div></div>
+    <div class="dymo w4"><div class="icon gu"></div><div class="grow"><div class="nm">頭突き</div><div class="s">メモリ3　威力13</div></div></div>
+    <div class="dymo w5"><div class="icon gu"></div><div class="grow"><div class="nm">ボディブロー</div><div class="s">メモリ8　メモリ不足</div></div></div>
+  </div>
+  <div class="arrow">▶</div>
+
+  <div class="st tcard">
+    <div class="holo"></div>
+    <div class="face">
+      <div class="top"><span class="kind">グー・サブアーツ</span><div class="cost">3<small>メモリ</small></div></div>
+      <div class="art"><div class="icon gu"></div></div>
+      <div class="dn">フック</div>
+      <div class="pw">威力 <b>14</b></div>
+      <div class="eff">あいこの次に勝つと<br>威力 +20%</div>
+      <div class="how">覚え方：グー Lv4</div>
+    </div>
+  </div>
+  <div class="tape" style="left: 1600px; top: 214px; transform: rotate(-6deg);"></div>
+  <div class="st set">セットする</div>
+  <div class="after">セットすると メモリ 46 → <b>44</b> / 48</div>
+
+  <div class="hint"><b>↑↓</b>選ぶ　<b>Enter</b>セット　<b>Q / E</b>手を切りかえ　<b>Esc</b>もどる</div>
+</body>
+</html>

@@ -233,9 +233,7 @@ namespace JeanKenChan.Prototype
                 }
 
                 if (t.ExpGained != 0) parts.Add("経験値+" + t.ExpGained);
-                if (t.AttackGained != 0) parts.Add("攻撃+" + t.AttackGained);
                 if (t.CriticalGained != 0) parts.Add("会心+" + t.CriticalGained);
-                if (t.HasteGained != 0) parts.Add("速さ+" + t.HasteGained);
                 if (t.LeveledUp) levelUps.Add(t);
             }
 
@@ -345,19 +343,9 @@ namespace JeanKenChan.Prototype
         {
             var training = result.Training;
             var parts = new List<string>();
-            if (training.AttackGained != 0)
-            {
-                parts.Add("攻撃 +" + training.AttackGained);
-            }
-
             if (training.CriticalGained != 0)
             {
                 parts.Add("クリティカル +" + training.CriticalGained);
-            }
-
-            if (training.HasteGained != 0)
-            {
-                parts.Add("ヘイスト +" + training.HasteGained);
             }
 
             if (training.CostGained != 0)
@@ -428,11 +416,10 @@ namespace JeanKenChan.Prototype
             foreach (var hand in JankenRule.AllHands())
             {
                 var stats = progress.Stats[hand];
-                Console.WriteLine("  " + Ui.HandLabel(hand) + " Lv" + stats.Level + " 攻" + stats.Attack +
-                                  " 会" + stats.Critical + " 速" + stats.Haste);
+                Console.WriteLine("  " + Ui.HandLabel(hand) + " Lv" + stats.Level + " 攻" + stats.Attack);
             }
 
-            Console.WriteLine("  最大HP " + progress.Stats.MaxHp + " / コスト上限 " + progress.Stats.CostCapacity);
+            Console.WriteLine("  最大HP " + progress.Stats.MaxHp + " / コスト上限 " + progress.Stats.CostCapacity + " / 会心 " + progress.Stats.Critical + "%");
             Console.WriteLine("  所持ウェポン " + progress.OwnedWeaponIds.Count + " 種");
             foreach (var heroine in progress.AffectionUnlocked)
             {

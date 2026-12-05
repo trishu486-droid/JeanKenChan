@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ジャケッチ 方向4 対戦ゲームのメニュー風</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  :root { --navy: rgba(24, 31, 56, .86); --navy2: rgba(36, 46, 80, .78); --blue: #2b7bff; --blue2: #4aa3ff; --cyan: #4fe3ff; --orange: #ff9c1a; --gold: #ffc22e; --text2: #aeb9d6; }
+  body { background: linear-gradient(180deg, #7282ad 0%, #56669a 45%, #3e4b78 100%); color: #fff; }
+  .bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .light { position: absolute; left: 50%; top: 46%; width: 1300px; height: 900px; margin: -450px 0 0 -650px; background: radial-gradient(ellipse, rgba(200,220,255,.35), transparent 65%); }
+  .tag { z-index: 20; color: rgba(255,255,255,.7); top: 10px; font-size: 20px; }
+
+  .sk { transform: skewX(-14deg); }
+  .un { transform: skewX(14deg); }
+
+  /* 見出し */
+  .title { position: absolute; left: 70px; top: 40px; font-family: "Dela"; font-size: 120px; line-height: 1; transform: skewX(-12deg);
+           background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(214,226,255,.55)); -webkit-background-clip: text; color: transparent; letter-spacing: 4px; }
+  .subtitle { position: absolute; left: 82px; top: 172px; font-size: 30px; color: var(--cyan); letter-spacing: 2px; }
+
+  /* メモリ（右上） */
+  .memtitle { position: absolute; right: 70px; top: 40px; font-family: "Dela"; font-size: 96px; line-height: 1; transform: skewX(-12deg);
+              background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(214,226,255,.5)); -webkit-background-clip: text; color: transparent; }
+  .memnum { position: absolute; right: 74px; top: 146px; font-size: 30px; color: #e9eeff; }
+  .memnum b { font-family: "Dela"; font-weight: normal; font-size: 44px; }
+  .membar { position: absolute; right: 74px; top: 200px; display: flex; gap: 3px; }
+  .membar i { width: 8px; height: 22px; background: rgba(20,26,48,.6); transform: skewX(-14deg); }
+  .membar i.on { background: linear-gradient(180deg, #fff, #cfe0ff); }
+  .membar i.free { background: var(--orange); }
+
+  /* 左：手のタブ */
+  .tabs { position: absolute; left: 80px; top: 262px; display: flex; gap: 10px; }
+  .tab { position: relative; width: 186px; height: 86px; background: var(--navy); overflow: hidden; display: flex; align-items: center; padding-left: 22px; }
+  .tab .in { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
+  .tab .icon { width: 44px; height: 44px; }
+  .tab .t { font-size: 28px; white-space: nowrap; line-height: 1.05; text-shadow: 0 2px 6px rgba(0,20,80,.6); }
+  .tab .lv { font-size: 20px; color: var(--text2); }
+  .tab.on { background: linear-gradient(100deg, #1f63e8, #3d9bff); }
+  .tab.on .lv { color: #d8ecff; }
+  .tab .art { position: absolute; right: -54px; top: -26px; width: 126px; height: 126px; background: url("../../../Assets/Art/UI/hand_gu.png") center/contain no-repeat; opacity: .9; transform: skewX(14deg); }
+
+  /* 左：枠のカード */
+  .cards { position: absolute; left: 80px; top: 372px; width: 580px; }
+  .card { position: relative; height: 100px; margin-bottom: 14px; display: flex; background: var(--navy); }
+  .card .blk { width: 118px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2f6ff0, #2257c9); }
+  .card .blk .icon { width: 62px; height: 62px; }
+  .card .body { flex: 1; display: flex; align-items: center; padding: 0 26px; }
+  .card .body .in { flex: 1; display: flex; align-items: center; }
+  .card .nm { font-size: 36px; line-height: 1.1; }
+  .card .s { font-size: 21px; color: var(--text2); }
+  .card .grow { flex: 1; }
+  .card .m { font-size: 24px; color: var(--text2); }
+  .card.cur { background: linear-gradient(100deg, #2a74ff, #4aa8ff); box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 10px 30px rgba(20,60,160,.5); }
+  .card.cur .blk { background: rgba(255,255,255,.18); }
+  .card.cur .s, .card.cur .m { color: #e2f0ff; }
+  .card.charm { margin-top: 70px; }
+  .card.charm .blk { background: linear-gradient(135deg, #18b7c9, #0f8a9b); }
+  .chip { width: 52px; height: 52px; border-radius: 50%; background: #7ff2ff; border: 5px solid rgba(255,255,255,.85); }
+
+  /* 真ん中：一覧 */
+  .listhead { position: absolute; left: 760px; top: 262px; height: 52px; padding: 0 26px; display: flex; align-items: center; background: rgba(20,26,48,.55); font-size: 24px; color: #dfe7ff; }
+  .listhead b { color: var(--cyan); font-weight: normal; margin-right: 6px; }
+  .list { position: absolute; left: 760px; top: 334px; width: 520px; }
+  .row { position: relative; height: 84px; margin-bottom: 10px; display: flex; align-items: center; padding: 0 22px; background: var(--navy2); }
+  .row .in { flex: 1; display: flex; align-items: center; gap: 16px; }
+  .row .icon { width: 46px; height: 46px; }
+  .row .grow { flex: 1; }
+  .row .nm { font-size: 30px; line-height: 1.1; }
+  .row .s { font-size: 19px; color: var(--text2); }
+  .row .set { font-size: 18px; background: var(--orange); color: #241400; padding: 3px 14px; transform: skewX(-14deg); }
+  .row.cur { background: #f2f6ff; color: #18213d; box-shadow: 0 8px 24px rgba(10,20,60,.35); }
+  .row.cur::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--orange); }
+  .row.cur .s { color: #55617f; }
+  .row.dim { opacity: .5; }
+  .row.dim .s { color: #ff9aa6; }
+  .scroll { position: absolute; left: 1300px; top: 334px; width: 6px; height: 460px; background: rgba(20,26,48,.45); }
+  .scroll::after { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 210px; background: rgba(255,255,255,.75); }
+
+  /* 右：詳細（大きな手の絵が主役） */
+  .hero { position: absolute; left: 1380px; top: 236px; width: 440px; height: 400px; background: url("../../../Assets/Art/UI/hand_gu.png") center/contain no-repeat;
+          filter: drop-shadow(0 20px 30px rgba(10,20,60,.45)); }
+  .dname { position: absolute; left: 1360px; right: 70px; top: 600px; text-align: center; font-family: "Dela"; font-size: 84px; line-height: 1; transform: skewX(-12deg);
+           text-shadow: 0 6px 24px rgba(10,20,60,.45); }
+  .dsub { position: absolute; left: 1360px; right: 70px; top: 692px; text-align: center; font-size: 26px; color: var(--cyan); }
+  .stats { position: absolute; left: 1420px; top: 738px; display: flex; gap: 16px; }
+  .stat { width: 200px; height: 72px; background: rgba(20,26,48,.6); display: flex; align-items: center; padding: 0 20px; }
+  .stat .in { flex: 1; display: flex; justify-content: space-between; align-items: baseline; }
+  .stat .k { font-size: 20px; color: var(--text2); }
+  .stat .v { font-family: "Dela"; font-size: 42px; }
+  .eff { position: absolute; left: 1360px; right: 70px; top: 824px; text-align: center; font-size: 26px; line-height: 1.4; }
+  .eff small { display: block; font-size: 20px; color: var(--text2); }
+  .play { position: absolute; left: 1420px; top: 916px; width: 430px; height: 76px; background: linear-gradient(180deg, #ffd04a, #ff9f1a);
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(120,60,0,.35); }
+  .play .in { font-family: "Dela"; font-size: 36px; color: #2a1600; letter-spacing: 4px; }
+  .after { position: absolute; left: 1420px; top: 880px; width: 440px; text-align: center; font-size: 20px; color: #e9eeff; }
+  .after b { color: var(--gold); font-weight: normal; font-size: 24px; }
+
+  /* 下：キーの案内 */
+  .keys { position: absolute; bottom: 34px; display: flex; gap: 28px; font-size: 24px; align-items: center; }
+  .keys span { display: flex; align-items: center; gap: 10px; }
+  .key { font-family: "MRB"; font-size: 18px; padding: 4px 10px; background: rgba(16,20,36,.85); border: 1px solid rgba(255,255,255,.25); color: #fff; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <svg class="bg" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="tri" width="240" height="208" patternUnits="userSpaceOnUse">
+        <path d="M0 208 L120 0 L240 208 Z M120 0 L240 0 M0 0 L120 0" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3"/>
+        <path d="M120 0 L240 208" fill="rgba(255,255,255,.025)"/>
+      </pattern>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".7" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+      <mask id="m"><rect width="1920" height="1080" fill="url(#fade)"/></mask>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#tri)" mask="url(#m)"/>
+    <polygon points="120,1080 520,380 920,1080" fill="rgba(255,255,255,.035)"/>
+    <polygon points="1100,1080 1500,380 1900,1080" fill="rgba(255,255,255,.03)"/>
+  </svg>
+  <div class="light"></div>
+  <div class="tag">方向4　対戦ゲームのメニュー風（見本に合わせた案）</div>
+
+  <div class="title">ジャケッチ</div>
+  <div class="subtitle">アーツとチャームをセットする</div>
+
+  <div class="memtitle">メモリ</div>
+  <div class="memnum">セット中 <b>46</b> / 48</div>
+  <div class="membar" id="membar"></div>
+
+  <div class="tabs">
+    <div class="tab on sk"><div class="in un"><div class="icon gu"></div><div><div class="t">グー</div><div class="lv">Lv12</div></div></div><div class="art"></div></div>
+    <div class="tab sk"><div class="in un"><div class="icon choki"></div><div><div class="t">チョキ</div><div class="lv">Lv8</div></div></div></div>
+    <div class="tab sk"><div class="in un"><div class="icon pa"></div><div><div class="t">パー</div><div class="lv">Lv5</div></div></div></div>
+  </div>
+
+  <div class="cards">
+    <div class="card sk"><div class="blk"><div class="icon gu un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">ジャブ</div><div class="s">メインアーツ</div></div><div class="m">メモリ 2</div></div></div></div>
+    <div class="card cur sk"><div class="blk"><div class="icon gu un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">ストレート</div><div class="s">サブアーツ</div></div><div class="m">メモリ 5</div></div></div></div>
+    <div class="card sk"><div class="blk"><div class="icon gu un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">鉄拳制裁</div><div class="s">スペシャルアーツ</div></div><div class="m">メモリ 8</div></div></div></div>
+    <div class="card charm sk"><div class="blk"><div class="chip un"></div></div><div class="body"><div class="in un"><div class="grow"><div class="nm">フルコンボ</div><div class="s">チャーム</div></div><div class="m">メモリ 6</div></div></div></div>
+  </div>
+
+  <div class="listhead sk"><div class="un"><b>グー</b>サブアーツ　覚えたもの 5</div></div>
+  <div class="list">
+    <div class="row sk"><div class="in un"><div class="icon gu"></div><div class="grow"><div class="nm">ストレート</div><div class="s">メモリ 5　威力 12</div></div><span class="set">セット中</span></div></div>
+    <div class="row cur sk"><div class="in un"><div class="icon gu"></div><div class="grow"><div class="nm">フック</div><div class="s">メモリ 3　威力 14</div></div></div></div>
+    <div class="row sk"><div class="in un"><div class="icon gu"></div><div class="grow"><div class="nm">アッパー</div><div class="s">メモリ 4　威力 16</div></div></div></div>
+    <div class="row sk"><div class="in un"><div class="icon gu"></div><div class="grow"><div class="nm">頭突き</div><div class="s">メモリ 3　威力 13</div></div></div></div>
+    <div class="row dim sk"><div class="in un"><div class="icon gu"></div><div class="grow"><div class="nm">ボディブロー</div><div class="s">メモリ 8　メモリ不足</div></div></div></div>
+  </div>
+  <div class="scroll sk"></div>
+
+  <div class="hero"></div>
+  <div class="dname">フック</div>
+  <div class="dsub">グー・サブアーツ</div>
+  <div class="stats">
+    <div class="stat sk"><div class="in un"><span class="k">威力</span><span class="v">14</span></div></div>
+    <div class="stat sk"><div class="in un"><span class="k">メモリ</span><span class="v">3</span></div></div>
+  </div>
+  <div class="eff">あいこの次に勝つと、威力 +20%<small>覚え方：グー Lv4</small></div>
+  <div class="after">セットすると メモリ 46 → <b>44</b> / 48</div>
+  <div class="play sk"><div class="in un">セットする</div></div>
+
+  <div class="keys" style="left: 70px;"><span><span class="key">↑↓</span>選ぶ</span><span><span class="key">ENTER</span>セット</span><span><span class="key">Q</span><span class="key">E</span>手を切りかえ</span></div>
+  <div class="keys" style="right: 70px;"><span><span class="key">ESC</span>もどる</span></div>
+
+  <script>
+    var bar = document.getElementById("membar");
+    for (var i = 0; i < 48; i++) {
+      var c = document.createElement("i");
+      if (i < 44) c.className = "on"; else if (i < 46) c.className = "free";
+      bar.appendChild(c);
+    }
+  </script>
+</body>
+</html>

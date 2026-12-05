@@ -16,8 +16,7 @@ namespace JeanKenChan.Tests
             progress.Stats.MaxHp = 120;
             progress.Stats[Hand.Gu].Level = 4;
             progress.Stats[Hand.Gu].Exp = 7;
-            progress.Stats[Hand.Gu].Attack = 11;
-            progress.Stats[Hand.Pa].Haste = 20;
+            progress.Stats.Critical = 20;
             progress.Flags.Add("tutorial_done");
             progress.FiredEventIds.Add("ev_tutorial_yankee");
             progress.AddAffection("heroine1", 25);
@@ -42,8 +41,9 @@ namespace JeanKenChan.Tests
             Assert.That(loaded.Stats.MaxHp, Is.EqualTo(120));
             Assert.That(loaded.Stats[Hand.Gu].Level, Is.EqualTo(4));
             Assert.That(loaded.Stats[Hand.Gu].Exp, Is.EqualTo(7));
-            Assert.That(loaded.Stats[Hand.Gu].Attack, Is.EqualTo(11));
-            Assert.That(loaded.Stats[Hand.Pa].Haste, Is.EqualTo(20));
+            Assert.That(loaded.Stats[Hand.Gu].Attack, Is.EqualTo(12), "攻撃力はレベルで決まる");
+            Assert.That(loaded.Stats.Critical, Is.EqualTo(20));
+            Assert.That(loaded.AutoDeck, Is.False);
             Assert.That(loaded.Flags, Is.EquivalentTo(new[] { "tutorial_done" }));
             Assert.That(loaded.FiredEventIds, Is.EquivalentTo(new[] { "ev_tutorial_yankee" }));
             Assert.That(loaded.AffectionOf("heroine1"), Is.EqualTo(25));
@@ -75,6 +75,27 @@ namespace JeanKenChan.Tests
             Assert.That(loaded.Calendar.Day, Is.EqualTo(1));
             Assert.That(loaded.Calendar.Slot, Is.EqualTo(TimeSlot.Day));
             Assert.That(loaded.Flags.Count, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 古いセーブはデッキが空ならおまかせとして読む()
+        {
+            var empty = SaveSerializer.FromJson(@"{ ""version"": 1, ""deck"": [] }");
+            var chosen = SaveSerializer.FromJson(@"{ ""version"": 1, ""deck"": [""wp_gu_jab""] }");
+
+            Assert.That(empty.AutoDeck, Is.True);
+            Assert.That(chosen.AutoDeck, Is.False);
+        }
+
+        [Test]
+        public void 古いセーブの手ごとの会心はいちばん高い値を全体の会心にする()
+        {
+            var json = @"{ ""version"": 1, ""stats"": { ""hands"": { ""gu"": { ""level"": 3, ""attack"": 9, ""critical"": 5 }, ""pa"": { ""critical"": 12 } } } }";
+
+            var loaded = SaveSerializer.FromJson(json);
+
+            Assert.That(loaded.Stats.Critical, Is.EqualTo(12));
+            Assert.That(loaded.Stats[Hand.Gu].Attack, Is.EqualTo(9), "攻撃力はレベルから出す");
         }
     }
 }

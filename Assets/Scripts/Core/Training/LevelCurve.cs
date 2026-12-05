@@ -14,6 +14,9 @@ namespace JeanKenChan.Core.Training
         /// </summary>
         public const int MaxHpPerLevel = 10;
 
+        /// <summary>手のレベル1つあたりの攻撃力。ダメージ ＝ アーツの威力 ＋ レベル × これ（2026-12-06）。</summary>
+        public const int AttackPerLevel = 3;
+
         /// <summary><paramref name="level"/> から次のレベルに上がるのに必要な経験値。</summary>
         public static int ExpToNext(int level)
         {
