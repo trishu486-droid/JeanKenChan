@@ -3,50 +3,103 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": "aki",
-      "expression": "normal",
-      "text": "よし、作戦会議だ。決勝まで60日。動けるのは1日1回だ。どこで何をするか、よく考えろよ。"
+      "text": "朝。ジャケッチが震えた。LIME の着信だ。",
+      "background": "room"
     },
     {
       "id": "a2",
       "speaker": "aki",
-      "expression": "serious",
-      "text": "まずは『トレーニング』。ボクシングでグー、すもうでパー、裁縫教室でチョキが鍛えられる。"
+      "expression": "grin",
+      "text": "おはよう。起きてるか？　昨日のヤンキー戦、あのあと思い出して笑っちまった。"
     },
     {
       "id": "a3",
       "speaker": "aki",
-      "expression": "serious",
-      "text": "ジムはコスト。強い技をデッキに積む余裕のことだ。強い技ほどコストを食うからな。"
+      "expression": "surprised",
+      "text": "……お前、アーツ付けてないの！？"
     },
     {
       "id": "a4",
-      "speaker": "aki",
-      "expression": "normal",
-      "text": "レベルが上がれば新しい技を覚えるし、HPも増える。決勝までに鍛えとけよ。"
+      "speaker": "player",
+      "text": "アーツ？"
     },
     {
       "id": "a5",
       "speaker": "aki",
-      "expression": "grin",
-      "text": "あと、デンキ街もぶらついてみろ。ゲーセンもあるし、コンカフェとかライブハウスとか、面白い店が多いぞ。"
+      "expression": "serious",
+      "text": "技だよ、技！　ジャケッチに技を入れとくんだ。昨日は素手で殴ってたんだぞ、お前。"
     },
     {
-      "id": "a5b",
+      "id": "a6",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "ジャケッチの下の玉を押してみろ。赤がグー、黄色がチョキ、青がパーだ。"
+    },
+    {
+      "id": "a7",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "手ごとに、メインアーツ・サブアーツ・スペシャルアーツの3つの枠がある。勝ったときはメインで殴る。"
+    },
+    {
+      "id": "a8",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "強いアーツほどメモリを食う。メモリが足りなきゃ入らない。そこは考えて組めよ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "アーツは、手のレベルが上がると覚える。誰かからアーツチップをもらえば、その場で覚えることもある。"
+    },
+    {
+      "id": "a10",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "あと、昨日のラーメン屋でもらったチャーム、お前のカバンに入れといた。ジャケッチのベルトにぶら下げとけ。"
+    },
+    {
+      "id": "a11",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "鍛えるならジムだ。ベンチプレスでグー、サンドバッグでチョキ、スパーリングでパー。ランニングでメモリが増える。"
+    },
+    {
+      "id": "a12",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "動けるのは1日1回だからな。どこで何をするか、よく考えろよ。"
+    },
+    {
+      "id": "a13",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "気分転換なら、デンキ街をぶらついてみろ。ゲーセンもあるし、面白い店が多いぞ。"
+    },
+    {
+      "id": "a14",
       "speaker": "aki",
       "expression": "normal",
       "text": "腕試しなら駅前広場だ。毎日だれかが野良でジャンブレしてるし、日曜には小さい大会もある。"
     },
     {
-      "id": "a6",
+      "id": "a15",
       "speaker": "player",
       "text": "……遊んでる場合か？"
     },
     {
-      "id": "a7",
+      "id": "a16",
       "speaker": "aki",
       "expression": "smile",
       "text": "遊びじゃねえよ。ジャンブレは、結局は人を見るゲームだ。いろんなやつに会っとけ。"
+    },
+    {
+      "id": "a17",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "困ったら LIME しろ。じゃあな。",
+      "end": true
     }
   ]
 }

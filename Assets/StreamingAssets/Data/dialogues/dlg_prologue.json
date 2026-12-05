@@ -9,7 +9,7 @@
     {
       "id": "r2",
       "speaker": "ex_girlfriend",
-      "text": "ごめん。あなた、ジャンブレ弱いから。"
+      "text": "ごめん。あなた、ジャンブレ弱いもの。"
     },
     {
       "id": "r3",
@@ -50,57 +50,58 @@
       "text": "雨は、しばらくやまなかった。"
     },
     {
-      "id": "a1",
-      "text": "次の日。夏休み、1日目。",
-      "background": "denkigai"
+      "id": "n1",
+      "text": "その夜。デンキ街。",
+      "background": "denkigai_night"
     },
     {
-      "id": "a2",
+      "id": "n2",
       "speaker": "aki",
       "expression": "normal",
-      "text": "よう。……顔、死んでるぞ。"
+      "text": "よう、{player}。……顔、死んでるぞ。"
     },
     {
-      "id": "a3",
+      "id": "n3",
       "speaker": "player",
       "text": "振られた。ジャンブレが弱いから、だってさ。"
     },
     {
-      "id": "a4",
+      "id": "n4",
       "speaker": "aki",
       "expression": "grin",
       "text": "……ぶふっ。"
     },
     {
-      "id": "a5",
+      "id": "n5",
       "speaker": "player",
       "text": "笑うなよ。"
     },
     {
-      "id": "a6",
+      "id": "n6",
       "speaker": "aki",
       "expression": "grin",
       "text": "笑ってないって。……いや、ちょっと笑った。"
     },
     {
-      "id": "a7",
+      "id": "n7",
       "speaker": "aki",
       "expression": "serious",
-      "text": "でもさ。ジャンブレで振られたなら、ジャンブレで見返せばいいじゃん。"
+      "text": "ジャンブレが弱いからフラれた？　そんなので男を決める女なんか、忘れろよ。"
     },
     {
-      "id": "a8",
+      "id": "n8",
       "speaker": "aki",
       "expression": "smile",
-      "text": "60日後に『RSPトーナメント』の決勝がある。星見町いちばんのジャンブレの大会だ。出ようぜ。"
+      "text": "奢ってやるから、ラーメン食いに行こうぜ。"
     },
     {
-      "id": "a9",
-      "text": "こうして、何も持っていない夏休みが始まった。"
+      "id": "n9",
+      "speaker": "player",
+      "text": "……大盛りな。"
     },
     {
-      "id": "a10",
-      "text": "……始まったそばから、絡まれた。"
+      "id": "n10",
+      "text": "……歩き出したそばから、絡まれた。"
     },
     {
       "id": "t1",
@@ -124,8 +125,7 @@
         },
         {
           "text": "逃げる",
-          "next": "t4",
-          "effects": {}
+          "next": "t4"
         }
       ]
     },
@@ -133,38 +133,8 @@
       "id": "t3",
       "speaker": "yankee",
       "expression": "grin",
-      "text": "いい度胸だ。泣いても知らねえぞ！"
-    },
-    {
-      "id": "k1",
-      "speaker": "aki",
-      "expression": "surprised",
-      "text": "待て待て！ ……しょうがない、ルールだけ教えとく。"
-    },
-    {
-      "id": "k2",
-      "speaker": "aki",
-      "expression": "serious",
-      "text": "ジャンブレは、じゃんけんに勝った方だけが攻撃できる。あいこなら何も起きない。"
-    },
-    {
-      "id": "k3",
-      "speaker": "aki",
-      "expression": "serious",
-      "text": "グー・チョキ・パーには、それぞれ『メイン』の技がついてる。勝ったときに出してた手の技で殴る。"
-    },
-    {
-      "id": "k4",
-      "speaker": "aki",
-      "expression": "serious",
-      "text": "勝つとゲージが溜まる。満タンなら『スペシャル』が撃てる。ただし負けたら不発で、ゲージは消える。"
-    },
-    {
-      "id": "k5",
-      "speaker": "aki",
-      "expression": "grin",
-      "text": "あとは読みだ。お前、小学生の頃から最初は絶対グーだからな。そこ、読まれてるぞ。",
-      "end": true
+      "text": "いい度胸だ。泣いても知らねえぞ！",
+      "next": "k1"
     },
     {
       "id": "t4",
@@ -172,6 +142,37 @@
       "expression": "grin",
       "text": "逃げても追いかけるからな。結局やるんだよ。",
       "next": "t3"
+    },
+    {
+      "id": "k1",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "待て待て！　……しょうがない、基本だけ教えとく。"
+    },
+    {
+      "id": "k2",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "ジャンブレは、じゃんけんに勝った方だけが殴れる。あいこなら何も起きない。"
+    },
+    {
+      "id": "k3",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "勝ったら、出した手で殴る。その手のレベルが高いほど痛い。先に相手の HP を 0 にした方の勝ちだ。"
+    },
+    {
+      "id": "k4",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "最初は俺が横から言ってやる。言われたとおりに出してみろ。"
+    },
+    {
+      "id": "k5",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "あとは読みだ。お前、小学生の頃から最初は絶対グーだからな。そこ、読まれてるぞ。",
+      "end": true
     }
   ]
 }

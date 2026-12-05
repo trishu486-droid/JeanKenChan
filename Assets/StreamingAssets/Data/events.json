@@ -20,6 +20,31 @@
         "prologue_done",
         "tutorial_done"
       ]
+    },
+    "endsDay": true,
+    "winDialogueId": "dlg_prologue_home_win",
+    "loseDialogueId": "dlg_prologue_home_lose",
+    "onWin": {
+      "train": [
+        {
+          "exp": 6
+        },
+        {
+          "hand": "top",
+          "exp": 4
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -27,7 +52,7 @@
     "type": "story",
     "timing": "before",
     "dayMin": 2,
-    "dayMax": 3,
+    "dayMax": 2,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
@@ -885,13 +886,37 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void プロローグは雨の場面からデンキ街に背景が切り替わる()
+        public void プロローグは雨の場面から夜のデンキ街に背景が切り替わる()
         {
             var database = Load();
             var prologue = database.Dialogues["dlg_prologue"];
 
             Assert.That(prologue.Nodes[0].Background, Is.EqualTo("prologue_rain"));
-            Assert.That(prologue.Nodes, Has.Some.Matches<DialogueNode>(node => node.Background == "denkigai"));
+            Assert.That(prologue.Nodes, Has.Some.Matches<DialogueNode>(node => node.Background == "denkigai_night"));
+        }
+
+        [Test]
+        public void チュートリアルのバトルのあとは家の場面で1日目が終わる()
+        {
+            var database = Load();
+            var prologue = database.Events["ev_prologue"];
+
+            Assert.That(prologue.EndsDay, Is.True, "1日目はプロローグで終わる");
+            foreach (var id in new[] { prologue.WinDialogueId, prologue.LoseDialogueId })
+            {
+                Assert.That(database.Dialogues.ContainsKey(id), Is.True, id);
+                Assert.That(database.Dialogues[id].Nodes[0].Background, Is.EqualTo("room"), id);
+            }
+
+            // 勝ったほうが経験値が多い
+            int Exp(EventEffects effects) => effects.Trains.Sum(t => t.Gain.Exp);
+            Assert.That(Exp(prologue.WinEffects), Is.GreaterThan(Exp(prologue.LoseEffects)));
+
+            // 2日目の朝に、あきの LIME（アーツの付け方）が必ず来る
+            var guide = database.Events["ev_aki_guide"];
+            Assert.That(guide.Timing, Is.EqualTo(EventTiming.BeforeAction));
+            Assert.That(guide.DayMin, Is.EqualTo(2));
+            Assert.That(guide.DayMax, Is.EqualTo(2));
         }
     }
 }

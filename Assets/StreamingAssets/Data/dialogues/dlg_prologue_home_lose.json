@@ -1,0 +1,76 @@
+{
+  "id": "dlg_prologue_home_lose",
+  "nodes": [
+    {
+      "id": "h1",
+      "text": "結局ラーメンは持ち帰りにして、俺の部屋で食べることになった。",
+      "background": "room"
+    },
+    {
+      "id": "h2",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "散々な目にあったな。"
+    },
+    {
+      "id": "h3",
+      "speaker": "player",
+      "text": "……振られて、絡まれて、負けた。"
+    },
+    {
+      "id": "h4",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "三連敗だな。逆にすごいわ。"
+    },
+    {
+      "id": "h5",
+      "speaker": "player",
+      "text": "うるさい。"
+    },
+    {
+      "id": "h5b",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "でも、最後まで逃げなかったじゃん。"
+    },
+    {
+      "id": "h6",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "そうだ、これ見ろよ。"
+    },
+    {
+      "id": "h7",
+      "text": "あきがジャケッチの画面をこっちに向けた。"
+    },
+    {
+      "id": "h8",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "『RSPトーナメント』。星見町いちばんのジャンブレの大会だ。決勝は9月29日、夏休み最後の日曜。"
+    },
+    {
+      "id": "h9",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "ジャンブレで振られたなら、ジャンブレで見返せばいいじゃん。出ようぜ。"
+    },
+    {
+      "id": "h10",
+      "speaker": "player",
+      "text": "……出る。決勝まで、特訓する。"
+    },
+    {
+      "id": "h11",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "決まりだな。明日の朝、連絡する。今日はもう寝ろ。"
+    },
+    {
+      "id": "h12",
+      "text": "こうして、何も持っていない夏休みが始まった。",
+      "end": true
+    }
+  ]
+}
