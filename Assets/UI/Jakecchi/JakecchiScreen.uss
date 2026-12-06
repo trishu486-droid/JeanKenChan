@@ -573,52 +573,38 @@
     text-shadow: 0 0 22px rgba(255, 79, 184, 0.55);
 }
 
-/* ---- 下：キーの案内 ---- */
-.jk-keys {
+/* ---- 左下：もどる・おまかせで組む（キーの案内は出さない） ---- */
+.jk-buttons {
     position: absolute;
-    left: 70px;
-    bottom: 30px;
+    left: 80px;
+    bottom: 34px;
     flex-direction: row;
-    align-items: center;
 }
 
-.jk-keys--right {
-    left: auto;
-    right: 70px;
+.jk-footbtn {
+    height: 70px;
+    margin-right: 26px;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.jk-keyitem {
-    flex-direction: row;
-    align-items: center;
-    margin-right: 28px;
+.jk-footbtn--back {
+    width: 230px;
 }
 
-.jk-keys--right .jk-keyitem {
-    margin-right: 0;
-    margin-left: 28px;
+.jk-footbtn--auto {
+    width: 330px;
 }
 
-.jk-screen .jk-keycap {
-    font-size: 18px;
-    padding: 4px 10px;
-    margin-right: 8px;
-    background-color: rgba(4, 16, 18, 0.9);
-    border-width: 1px;
-    border-color: rgba(143, 245, 228, 0.4);
-    color: rgb(255, 255, 255);
-}
-
-.jk-keytext {
-    font-size: 24px;
+.jk-footbtn Label {
+    font-size: 30px;
     color: rgb(234, 255, 251);
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
 }
 
-.jk-keyitem.is-button:hover .jk-keytext {
-    color: rgb(255, 191, 77);
-}
-
-.jk-keyitem.is-button:hover .jk-keycap {
-    border-color: rgb(255, 191, 77);
+.jk-footbtn.is-disabled Label {
+    color: rgb(120, 142, 144);
 }
 
 /* ---- 手の絵 ---- */

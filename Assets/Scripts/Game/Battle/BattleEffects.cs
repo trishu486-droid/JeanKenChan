@@ -471,6 +471,28 @@ namespace JeanKenChan.Game.Battle
 
         // ---- 2人の動き ----
 
+        /// <summary>あいこで両者が当たる：2人とも前に出てぶつかり合い、同時に赤く光ってのけぞる。</summary>
+        public void Exchange()
+        {
+            foreach (var isPlayer in new[] { true, false })
+            {
+                var fighter = Fighter(isPlayer);
+                var dir = isPlayer ? 1f : -1f;
+                fighter.Bobbing = false;
+                Tween(0.14f, t => fighter.Offset = new Vector2(Mathf.Lerp(0f, 140f * dir, OutCubic(t)), 0f));
+                Tween(0.12f, t => fighter.Offset = new Vector2(Mathf.Lerp(140f * dir, -50f * dir, OutCubic(t)), Mathf.Lerp(0f, -10f, t)), 0.14f);
+
+                // 当たった瞬間だけ赤く光る（Lunge と同じく、つけるのと消すのは時間をずらして予約する）
+                Tween(0.01f, _ => fighter.Flash(true), 0.14f);
+                Tween(0.01f, _ => { }, 0.3f, () => fighter.Flash(false));
+                Tween(
+                    0.2f,
+                    t => fighter.Offset = new Vector2(Mathf.Lerp(-50f * dir, 0f, OutCubic(t)), Mathf.Lerp(-10f, 0f, t)),
+                    0.41f,
+                    () => fighter.Bobbing = true);
+            }
+        }
+
         /// <summary>攻める側が踏み込み、受ける側が赤く光ってのけぞる。</summary>
         public void Lunge(bool playerAttacks, bool critical)
         {

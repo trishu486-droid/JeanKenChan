@@ -188,15 +188,6 @@ namespace JeanKenChan.Game.Battle
                 Back(_go, Red, 5, new Vector2(7, 7), Ink);
             }
 
-            var keys = root.Q("keys");
-            if (keys != null)
-            {
-                keys.Add(KeyItem(new[] { "↑↓" }, "選ぶ"));
-                keys.Add(KeyItem(new[] { "→" }, "次へ"));
-                keys.Add(KeyItem(new[] { "ESC", "←" }, "もどる"));
-                keys.Add(KeyItem(new[] { "ダブルクリック" }, "すぐ勝負"));
-            }
-
             SkinOverlays(root);
         }
 
@@ -398,25 +389,6 @@ namespace JeanKenChan.Game.Battle
                 label.text = button.text;
                 button.text = string.Empty;
             }
-        }
-
-        private static VisualElement KeyItem(string[] keys, string text)
-        {
-            var item = new VisualElement { pickingMode = PickingMode.Ignore };
-            item.AddToClassList("bt-keyitem");
-            foreach (var key in keys)
-            {
-                var cap = new Label(key) { pickingMode = PickingMode.Ignore };
-                cap.AddToClassList("bt-keycap");
-                cap.AddToClassList("f-bold");
-                item.Add(cap);
-            }
-
-            var label = new Label(text) { pickingMode = PickingMode.Ignore };
-            label.AddToClassList("bt-keytext");
-            label.AddToClassList("f-bold");
-            item.Add(label);
-            return item;
         }
 
         /// <summary>背景にかける影の絵（縦1列。上を少し暗く、下のメニューのあたりをしっかり暗く）。画面いっぱいに伸ばして使う。</summary>

@@ -3,10 +3,10 @@
         日常の画面（朝に、今日は何をするか決める）。
         見本: docs/mockups/world_daily.png（元は DevTools/Mockups/world_ui/daily.html）
         name はスクリプト（DailyScreen.cs）が探すので変えないこと。
-        ななめのカード・影・列・詳細・キーの案内はスクリプトが作る（USS では要素をななめにできないため）。
+        ななめのカード・影・列・詳細はスクリプトが作る（USS では要素をななめにできないため）。
 
         左上：日付（大きく）と曜日、決勝まであと何日
-        下：列が3つ（今日は？ → どこへ？ → エリアの中の行き先）
+        下：列が3つ（今日は？ → どこへ？ → エリアの中の行き先。見出しは出さない）
         右下：選んでいる行き先の詳細（場所の絵が主役）と「ここに行く」
     -->
     <Style src="DailyScreen.uss" />
@@ -22,7 +22,5 @@
 
         <ui:VisualElement name="columns" class="dl-columns" />
         <ui:VisualElement name="detail" class="dl-detail" />
-
-        <ui:VisualElement name="keys" class="dl-keys" />
     </ui:VisualElement>
 </ui:UXML>

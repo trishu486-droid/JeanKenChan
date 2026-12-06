@@ -87,6 +87,12 @@ namespace JeanKenChan.Game.Audio
 
         // ---- どこからでも呼べる入口（シーンに SePlayer が無ければ何もしない） ----
 
+        /// <summary>その id の効果音があるか（まだ音のファイルが無い id の代わりを選ぶため）。</summary>
+        public static bool Has(string id)
+        {
+            return Instance != null && Instance.Library != null && Instance.Library.Effect(id) != null;
+        }
+
         /// <summary>効果音を1回鳴らす。</summary>
         public static void Play(string id)
         {

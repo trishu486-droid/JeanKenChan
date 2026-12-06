@@ -3,11 +3,12 @@
         ジャケッチ（アーツとチャームの付け替え）の画面。
         見本: docs/mockups/jakecchi_pc.png（元は DevTools/Mockups/jakecchi_big/style6_slots.html）
         name はスクリプト（JakecchiScreen.cs）が探すので変えないこと。
-        ななめの形・背景の模様・タブ・枠・一覧・詳細・キーの案内はスクリプトが作る（USS では要素をななめにできないため）。
+        ななめの形・背景の模様・タブ・枠・一覧・詳細・左下のボタンはスクリプトが作る（USS では要素をななめにできないため）。
 
         左：手のタブ（グー・チョキ・パー）と、その手の3つの枠、チャーム
         真ん中：左で選んだ枠に入る、覚えたアーツの一覧（チャームなら持っているチャーム）
         右：選んでいるものの詳細（手の大きな絵が主役）
+        左下：「もどる」「おまかせで組む」のボタン（キーの案内は出さない）
     -->
     <Style src="JakecchiScreen.uss" />
     <Style src="../Common/ButtonIcons.uss" />
@@ -34,7 +35,6 @@
 
         <ui:VisualElement name="detail" class="jk-detail" />
 
-        <ui:VisualElement name="keys" class="jk-keys" />
-        <ui:VisualElement name="keys-right" class="jk-keys jk-keys--right" />
+        <ui:VisualElement name="buttons" class="jk-buttons" />
     </ui:VisualElement>
 </ui:UXML>

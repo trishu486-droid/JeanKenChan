@@ -173,8 +173,6 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- キーの案内 -->
-            <ui:VisualElement name="keys" class="bt-keys" picking-mode="Ignore" />
         </ui:VisualElement>
 
         <!-- 演出の上の層（カットイン・K.O.）。HP の上に重なる -->

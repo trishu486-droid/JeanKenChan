@@ -54,9 +54,9 @@ namespace JeanKenChan.Game.Daily
     /// <summary>
     /// 日常の画面（朝に、今日は何をするか決める）。見本: docs/mockups/world_daily.png（元は DevTools/Mockups/world_ui/daily.html）。
     ///
-    /// 形はジャケッチの画面と同じ決まり（ななめのカード、左に色のブロック、大きな見出し、主役の絵、キーの案内）で、色は町の中用（マンガのインク）。
+    /// 形はジャケッチの画面と同じ決まり（ななめのカード、左に色のブロック、大きな見出し、主役の絵）で、色は町の中用（マンガのインク）。
     ///   左上 … 大きな日付と曜日、決勝まであと何日
-    ///   下   … 列が3つ。今日は？（出かける・ジャケッチ・ステータス・好感度・LIME・セーブ）→ どこへ？（エリア）→ エリアの中の行き先
+    ///   下   … 列が3つ（列の見出しもキーの案内も出さない。札だけ並べる）。今日は？（出かける・ジャケッチ・ステータス・好感度・LIME・セーブ）→ どこへ？（エリア）→ エリアの中の行き先
     ///           LIME は2列目が「だれに？」（あきに電話する・誘える子。顔の絵のカード）。子を選ぶとデート（handoff.md の 18）
     ///           出かける以外は行動を使わない（選ぶと DayLoop がその画面や会話を出して、またここに戻る）
     ///           いま選んでいるものは黄色、前の列で選んだもの（道すじ）はクリーム色
@@ -130,7 +130,6 @@ namespace JeanKenChan.Game.Daily
         private VisualElement _leftHolder;
         private VisualElement _columns;
         private VisualElement _detail;
-        private VisualElement _keys;
         private VisualElement _dayLayer;
         private FramedPanel _sleepPanel;
         private VisualElement _sleepMessage;
@@ -245,7 +244,6 @@ namespace JeanKenChan.Game.Daily
             _leftHolder.Clear();
             _columns.Clear();
             _detail.Clear();
-            _keys.Clear();
             SetBackgroundImage(_background, nightRoomId);
             SetBackgroundImage(_dayLayer, roomId);
             _dayLayer.style.opacity = 0f;
@@ -655,7 +653,7 @@ namespace JeanKenChan.Game.Daily
             _columns.Clear();
 
             // 今日は？
-            var column1 = MakeColumn("dl-col1", "今日は？");
+            var column1 = MakeColumn("dl-col1");
             for (var i = 0; i < TopItems.Length; i++)
             {
                 column1.Add(MakeCard(0, i, TopItems[i], TopSubs[i], null, null, true, TopIcons[i]));
@@ -664,7 +662,7 @@ namespace JeanKenChan.Game.Daily
             // どこへ？
             if (GoingOut && _areas.Count > 0)
             {
-                var column2 = MakeColumn("dl-col2", "どこへ？");
+                var column2 = MakeColumn("dl-col2");
                 for (var i = 0; i < _areas.Count; i++)
                 {
                     var area = _areas[i];
@@ -675,7 +673,7 @@ namespace JeanKenChan.Game.Daily
                 var spots = CurrentSpots;
                 if (spots.Count > 0)
                 {
-                    var column3 = MakeColumn("dl-col3", ShortName(CurrentArea.Name) + "の");
+                    var column3 = MakeColumn("dl-col3");
                     for (var i = 0; i < spots.Count; i++)
                     {
                         var spot = spots[i];
@@ -694,7 +692,7 @@ namespace JeanKenChan.Game.Daily
             else if (Calling)
             {
                 // だれに？（あきに電話する・誘える子）
-                var column2 = MakeColumn("dl-col2", "だれに？");
+                var column2 = MakeColumn("dl-col2");
                 for (var i = 0; i < ContactCount; i++)
                 {
                     var id = ContactId(i);
@@ -705,21 +703,14 @@ namespace JeanKenChan.Game.Daily
             }
 
             BuildDetail();
-            BuildKeys();
         }
 
-        private VisualElement MakeColumn(string className, string title)
+        /// <summary>列（見出しは出さない。札だけ並べる）。</summary>
+        private VisualElement MakeColumn(string className)
         {
             var column = new VisualElement();
             column.AddToClassList("dl-col");
             column.AddToClassList(className);
-            var head = new VisualElement { pickingMode = PickingMode.Ignore };
-            head.AddToClassList("dl-colhead");
-            var mark = new JkShape { Slant = Slant, FillA = Red, FillB = Red, pickingMode = PickingMode.Ignore };
-            mark.AddToClassList("dl-colhead-mark");
-            head.Add(mark);
-            head.Add(MakeLabel(title, "f-head"));
-            column.Add(head);
             _columns.Add(column);
             return column;
         }
@@ -999,30 +990,6 @@ namespace JeanKenChan.Game.Daily
             _detail.Add(go);
         }
 
-        private void BuildKeys()
-        {
-            _keys.Clear();
-            _keys.Add(MakeKeyItem(new[] { "↑↓" }, "選ぶ"));
-            _keys.Add(MakeKeyItem(new[] { "ENTER", "→" }, "決める"));
-            if (_focus > 0)
-            {
-                _keys.Add(MakeKeyItem(new[] { "ESC", "←" }, "もどる"));
-            }
-        }
-
-        private static VisualElement MakeKeyItem(string[] keys, string text)
-        {
-            var item = new VisualElement { pickingMode = PickingMode.Ignore };
-            item.AddToClassList("dl-keyitem");
-            foreach (var key in keys)
-            {
-                item.Add(MakeLabel(key, "dl-keycap", "f-bold"));
-            }
-
-            item.Add(MakeLabel(text, "dl-keytext", "f-bold"));
-            return item;
-        }
-
         // ---- 文 ----
 
         /// <summary>「駅前広場（野良試合）」→「駅前広場」。</summary>
@@ -1123,7 +1090,6 @@ namespace JeanKenChan.Game.Daily
             _leftHolder = root.Q<VisualElement>("left-holder");
             _columns = root.Q<VisualElement>("columns");
             _detail = root.Q<VisualElement>("detail");
-            _keys = root.Q<VisualElement>("keys");
 
             var shade = new VisualElement { pickingMode = PickingMode.Ignore };
             shade.AddToClassList("dl-fill");

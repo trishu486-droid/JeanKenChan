@@ -130,11 +130,25 @@ namespace JeanKenChan.Game.Flow
             StartCoroutine(Run());
         }
 
+        /// <summary>その日の曲（朝・夜）。バトルが終わったら、この曲に戻す。</summary>
+        private string _dayMusicId;
+
+        /// <summary>その日の曲を流す（バトルのあとに戻す曲として覚えておく）。</summary>
         private void PlayMusic(string id)
         {
+            _dayMusicId = id;
             if (_music != null)
             {
                 _music.Play(id);
+            }
+        }
+
+        /// <summary>バトルの曲を流す（MusicIds.Battle）。曲のファイルが無いあいだは、今の曲のまま。</summary>
+        private void PlayBattleMusic(EventDef battleEvent)
+        {
+            if (_music != null)
+            {
+                _music.Play(MusicIds.Battle(battleEvent));
             }
         }
 
@@ -722,6 +736,7 @@ namespace JeanKenChan.Game.Flow
                 var finished = false;
                 var roundWon = false;
                 _screen.SetScreenVisible(false);
+                PlayBattleMusic(result.Event); // 大会の連戦では同じ曲が続く（同じ曲なら流し直さない）
                 _battle.Begin(
                     _database,
                     PlayerLoadout.BuildFighter(_database, _session.Progress),
@@ -749,6 +764,12 @@ namespace JeanKenChan.Game.Flow
                 }
             }
 
+            // バトルが終わったら、その日の曲に戻す
+            if (_dayMusicId != null)
+            {
+                PlayMusic(_dayMusicId);
+            }
+
             var finish = _session.FinishBattle(result, won, record.TopHand);
             if (!won && result.Event != null && (result.Event.GameOverOnLose || DevAnyLossIsGameOver))
             {
@@ -770,6 +791,12 @@ namespace JeanKenChan.Game.Flow
 
         // ---- ジャケッチ ----
 
+        /// <summary>ジャケッチを開く・閉じる音。se_jakecchi がまだ無いあいだは、場面転換の音で代わりにする。</summary>
+        private static void PlayJakecchiSe()
+        {
+            SePlayer.Play(SePlayer.Has(SeIds.Jakecchi) ? SeIds.Jakecchi : SeIds.Scene);
+        }
+
         /// <summary>ジャケッチ（アーツとチャームの付け替え）を開いて、とじるまで待つ。</summary>
         private IEnumerator OpenJakecchi()
         {
@@ -786,7 +813,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             var closed = false;
-            SePlayer.Play(SeIds.Scene);
+            PlayJakecchiSe();
             _screen.SetScreenVisible(false);
             _jakecchi.StaysVisibleOnClose = _transition != null;
             _jakecchi.Open(_database, _session.Progress, () => closed = true);
@@ -807,7 +834,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             _jakecchi.HideScreen();
-            SePlayer.Play(SeIds.Scene);
+            PlayJakecchiSe();
             _screen.SetScreenVisible(true);
             if (_transition != null)
             {

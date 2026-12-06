@@ -29,10 +29,10 @@ namespace JeanKenChan.Game.Dev
     ///   anyloss    … このあと、どのバトルで負けてもゲームオーバーにする（ゲームオーバーと反省会を確かめる用）
     ///   m&lt;段階&gt;   … バトルの下のメニューを、その段階まで開く（0 = コマンドだけ … 3 = 技の詳細まで）
     ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip / result）
-    ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / special / enemy-special / enemy-ability / ko / defeat）。
+    ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / draw / special / enemy-special / enemy-ability / ko / defeat / double-ko）。
     ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
     ///   learn-all  … 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
-    ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / left / esc / q / e / r）
+    ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / left / esc / q / e / r。back / auto は左下のボタン）
     ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc）
     ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
     ///   name:&lt;文字&gt; … 名前入力の欄に文字を入れたことにする

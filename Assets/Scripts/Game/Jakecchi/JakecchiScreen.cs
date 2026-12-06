@@ -22,9 +22,9 @@ namespace JeanKenChan.Game.Jakecchi
     ///           メモリの上限を超えるものは暗くして「メモリ不足」。まだ覚えていないものは出さない
     ///   右   … 選んでいるものの詳細（手の大きな絵が主役。威力・メモリ・効果・覚え方、セットしたらメモリがいくつになるか）
     /// 操作:
-    ///   左の列で ↑↓ で枠を選び、Enter か → で一覧へ。一覧で ↑↓ で選び、Enter でセット（左の列にもどる）
-    ///   Esc（← / Backspace / 右クリック）でもどる。左の列でもどると、画面をとじる
-    ///   Q / E で手を切りかえ、R でおまかせに戻す。マウスならクリックとホイール
+    ///   左の列で ↑↓ で枠を選び、← → で手を切りかえ（Q / E でも）、Enter か Space で一覧へ。一覧で ↑↓ で選び、Enter でセット（左の列にもどる）
+    ///   一覧の中では ← で左の列へ。Esc（Backspace / 右クリック）でもどる。左の列でもどると、画面をとじる
+    ///   R でおまかせに戻す。マウスならクリックとホイール。左下に「もどる」「おまかせで組む」のボタン（キーの案内は出さない）
     /// ななめの形は <see cref="JkShape"/> が描く。組み合わせの扱いは <see cref="PlayerLoadout"/>。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -81,8 +81,7 @@ namespace JeanKenChan.Game.Jakecchi
         private ScrollView _list;
         private JkScrollBar _scrollBar;
         private VisualElement _detail;
-        private VisualElement _keys;
-        private VisualElement _keysRight;
+        private JkShape _autoButton;
         private readonly JkShape[] _tabs = new JkShape[3];
         private readonly Label[] _levels = new Label[3];
         private readonly VisualElement[] _tabArts = new VisualElement[3];
@@ -159,7 +158,7 @@ namespace JeanKenChan.Game.Jakecchi
             onClosed?.Invoke();
         }
 
-        /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / left / esc / q / e / r）。</summary>
+        /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / left / esc / q / e / r / back / auto）。back と auto は左下のボタンを押したことにする。</summary>
         public void DevKey(string key)
         {
             if (!IsOpen)
@@ -182,7 +181,10 @@ namespace JeanKenChan.Game.Jakecchi
                     Right();
                     break;
                 case "left":
+                    Left();
+                    break;
                 case "esc":
+                case "back":
                     Back();
                     break;
                 case "q":
@@ -192,6 +194,7 @@ namespace JeanKenChan.Game.Jakecchi
                     SwitchHand(1);
                     break;
                 case "r":
+                case "auto":
                     ResetToAuto();
                     break;
             }
@@ -222,8 +225,11 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 Right();
             }
-            else if (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame ||
-                     keyboard.leftArrowKey.wasPressedThisFrame)
+            else if (keyboard.leftArrowKey.wasPressedThisFrame)
+            {
+                Left();
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame)
             {
                 Back();
             }
@@ -276,11 +282,25 @@ namespace JeanKenChan.Game.Jakecchi
             }
         }
 
+        /// <summary>→：左の列なら次の手へ（グー → チョキ → パー → グー）。一覧の中では何もしない。</summary>
         private void Right()
         {
             if (!_listFocused)
             {
-                FocusList();
+                SwitchHand(1);
+            }
+        }
+
+        /// <summary>←：左の列なら前の手へ。一覧の中なら左の列へもどる。</summary>
+        private void Left()
+        {
+            if (_listFocused)
+            {
+                Back();
+            }
+            else
+            {
+                SwitchHand(-1);
             }
         }
 
@@ -367,6 +387,7 @@ namespace JeanKenChan.Game.Jakecchi
                 return;
             }
 
+            SePlayer.Play(SeIds.ArtSet);
             if (CharmSelected)
             {
                 PlayerLoadout.SetCharm(_database, _progress, row.Charm);
@@ -431,7 +452,7 @@ namespace JeanKenChan.Game.Jakecchi
             RefreshFocus();
         }
 
-        /// <summary>左と真ん中のどちらを操作しているかで変わるもの（左のカーソルの光り方、キーの案内）。</summary>
+        /// <summary>左と真ん中のどちらを操作しているかで変わるもの（左のカーソルの光り方、左下のボタン）。</summary>
         private void RefreshFocus()
         {
             for (var i = 0; i < _slotCards.Length; i++)
@@ -439,29 +460,10 @@ namespace JeanKenChan.Game.Jakecchi
                 StyleCard(_slotCards[i], i, i == _leftCursor);
             }
 
+            // おまかせで組むのは、自分でセットしているときだけ
             var manual = _progress != null && PlayerLoadout.IsManual(_progress);
-            _keys.Clear();
-            _keysRight.Clear();
-            if (_listFocused)
-            {
-                _keys.Add(MakeKeyItem(new[] { "↑↓" }, "選ぶ"));
-                _keys.Add(MakeKeyItem(new[] { "ENTER" }, CharmSelected ? "付ける" : "セット"));
-                _keys.Add(MakeKeyItem(new[] { "ESC", "←" }, "枠にもどる", Back));
-                _keys.Add(MakeKeyItem(new[] { "ホイール" }, "一覧を動かす"));
-                _keysRight.Add(MakeKeyItem(Array.Empty<string>(), "とじる", Close));
-            }
-            else
-            {
-                _keys.Add(MakeKeyItem(new[] { "↑↓" }, "枠を選ぶ"));
-                _keys.Add(MakeKeyItem(new[] { "ENTER", "→" }, "一覧へ"));
-                _keys.Add(MakeKeyItem(new[] { "Q", "E" }, "手を切りかえ"));
-                if (manual)
-                {
-                    _keys.Add(MakeKeyItem(new[] { "R" }, "おまかせ", ResetToAuto));
-                }
-
-                _keysRight.Add(MakeKeyItem(new[] { "ESC" }, "とじる", Close));
-            }
+            _autoButton.EnableInClassList(DisabledClass, !manual);
+            StyleFooterButton(_autoButton, false);
         }
 
         private void BuildSlots(Deck deck)
@@ -1141,30 +1143,36 @@ namespace JeanKenChan.Game.Jakecchi
             return row;
         }
 
-        /// <summary>キーの案内1つ（キーの形＋言葉）。onClick があればクリックでも同じことをする。</summary>
-        private static VisualElement MakeKeyItem(string[] keys, string text, Action onClick = null)
+        /// <summary>左下のボタン（もどる・おまかせで組む）。キーの案内ではなく、クリックで押すボタン。</summary>
+        private JkShape MakeFooterButton(string text, string className, Action onClick)
         {
-            var item = new VisualElement { pickingMode = onClick != null ? PickingMode.Position : PickingMode.Ignore };
-            item.AddToClassList("jk-keyitem");
-            foreach (var key in keys)
+            var button = new JkShape { BorderWidth = 3 };
+            button.AddToClassList("jk-footbtn");
+            button.AddToClassList(className);
+            button.Add(MakeLabel(text, "f-head"));
+            button.RegisterCallback<PointerEnterEvent>(_ => StyleFooterButton(button, true));
+            button.RegisterCallback<PointerLeaveEvent>(_ => StyleFooterButton(button, false));
+            button.RegisterCallback<ClickEvent>(evt =>
             {
-                item.Add(MakeLabel(key, "jk-keycap", "f-bold"));
-            }
-
-            item.Add(MakeLabel(text, "jk-keytext", "f-bold"));
-            if (onClick != null)
-            {
-                item.AddToClassList("is-button");
-                item.RegisterCallback<ClickEvent>(evt =>
+                if (evt.button == 0 && IsOpen && !button.ClassListContains(DisabledClass))
                 {
-                    if (evt.button == 0)
-                    {
-                        onClick();
-                    }
-                });
-            }
+                    onClick();
+                }
+            });
+            StyleFooterButton(button, false);
+            return button;
+        }
 
-            return item;
+        /// <summary>左下のボタンの色。マウスを乗せると、選んでいる手のタブと同じ青緑になる。押せないときは暗く。</summary>
+        private static void StyleFooterButton(JkShape button, bool hover)
+        {
+            var disabled = button.ClassListContains(DisabledClass);
+            button.FillA = disabled ? Rgba(40, 58, 62, 0.7f) : hover ? Rgba(15, 133, 119) : Navy;
+            button.FillB = disabled ? Rgba(40, 58, 62, 0.7f) : hover ? Rgba(34, 191, 169) : Navy2;
+            button.Border = disabled ? Rgba(90, 110, 112, 0.5f) : WithAlpha(Cyan, hover ? 1f : 0.65f);
+            button.Glow = !disabled && hover ? WithAlpha(Cyan, 0.35f) : Color.clear;
+            button.GlowSize = !disabled && hover ? 18 : 0;
+            button.Redraw();
         }
 
         private static VisualElement MakeSpacer()
@@ -1202,8 +1210,13 @@ namespace JeanKenChan.Game.Jakecchi
             _slots = root.Q<VisualElement>("slots");
             _list = root.Q<ScrollView>("list");
             _detail = root.Q<VisualElement>("detail");
-            _keys = root.Q<VisualElement>("keys");
-            _keysRight = root.Q<VisualElement>("keys-right");
+
+            // 左下のボタン
+            var buttons = root.Q<VisualElement>("buttons");
+            var backButton = MakeFooterButton("もどる", "jk-footbtn--back", Back);
+            _autoButton = MakeFooterButton("おまかせで組む", "jk-footbtn--auto", ResetToAuto);
+            buttons.Add(backButton);
+            buttons.Add(_autoButton);
 
             // 背景（いちばん下）
             var backdrop = new JkBackdrop();

@@ -278,6 +278,9 @@ namespace JeanKenChan.Game.Battle
                 Outcome = result.Outcome,
                 Damage = result.Damage,
                 Critical = result.IsCritical,
+                DrawDamage = result.DrawDamage,
+                PlayerDrawDamage = result.PlayerDrawDamage,
+                EnemyDrawDamage = result.EnemyDrawDamage,
                 PlayerSpecial = result.PlayerUsedSpecial,
                 EnemySpecial = result.EnemyUsedSpecial,
                 AttackWeapon = result.AttackWeapon,
@@ -293,7 +296,8 @@ namespace JeanKenChan.Game.Battle
 
         /// <summary>
         /// 開発用：勝負の演出だけを流す（バトルの中身は変えない。自動撮影で使う）。
-        /// win（グー）/ slash（チョキ）/ crit / lose / tie（あいこ＋特殊能力）/ special（パーのスペシャル）/ enemy-ability / ko / defeat。
+        /// win（グー）/ slash（チョキ）/ crit / lose / tie（あいこ＋特殊能力）/ draw（あいこで両者にダメージ）/ special（パーのスペシャル）/
+        /// enemy-ability / ko / defeat / double-ko（あいこで両者ダウン）。
         /// </summary>
         public void DevEffect(string name)
         {
@@ -340,6 +344,16 @@ namespace JeanKenChan.Game.Battle
                     show.PlayerHpBefore = Mathf.Min(player.Hp, player.MaxHp - 6);
                     show.PlayerHpAfter = show.PlayerHpBefore + 6;
                     break;
+                case "draw":
+                case "double-ko":
+                    show.EnemyHand = Hand.Gu;
+                    show.Outcome = JankenOutcome.Draw;
+                    show.Damage = 0;
+                    show.DrawDamage = name == "draw" ? 15 : Mathf.Max(player.Hp, enemy.Hp);
+                    show.PlayerDrawDamage = Mathf.Min(player.Hp, show.DrawDamage);
+                    show.EnemyDrawDamage = Mathf.Min(enemy.Hp, show.DrawDamage);
+                    show.Status = name == "draw" ? BattleStatus.InProgress : BattleStatus.DoubleKnockOut;
+                    break;
                 case "special":
                     show.PlayerHand = Hand.Pa;
                     show.EnemyHand = Hand.Gu;
@@ -378,8 +392,8 @@ namespace JeanKenChan.Game.Battle
 
             if (name != "tie")
             {
-                show.PlayerHpAfter = show.Outcome == JankenOutcome.Lose ? Mathf.Max(0, player.Hp - show.Damage) : player.Hp;
-                show.EnemyHpAfter = show.Outcome == JankenOutcome.Win ? Mathf.Max(0, enemy.Hp - show.Damage) : enemy.Hp;
+                show.PlayerHpAfter = show.Outcome == JankenOutcome.Lose ? Mathf.Max(0, player.Hp - show.Damage) : player.Hp - show.PlayerDrawDamage;
+                show.EnemyHpAfter = show.Outcome == JankenOutcome.Win ? Mathf.Max(0, enemy.Hp - show.Damage) : enemy.Hp - show.EnemyDrawDamage;
             }
             else
             {
@@ -745,7 +759,7 @@ namespace JeanKenChan.Game.Battle
         // ---- 勝負の演出 ----
 
         /// <summary>
-        /// 1ターンの演出。じゃん・けん・ぽん → 手の札がぶつかる → あいこ／当たり（カットイン・ダメージ）→ 回復 → K.O.。
+        /// 1ターンの演出。じゃん・けん・ぽん → 手の札がぶつかる → あいこ（両者に当たる）／当たり（カットイン・ダメージ）→ 回復 → K.O.。
         /// バトルの中身はもう決まっていて、ここでは見せるだけ。最後に表示を今の状態にそろえる。
         /// </summary>
         private IEnumerator PlayTurn(TurnShow show)
@@ -776,6 +790,13 @@ namespace JeanKenChan.Game.Battle
                 yield return Wait(0.6f);
                 _effects.RemoveLater(tie, 0f);
                 yield return Wait(0.25f);
+
+                // あいこでも、両者が同じだけダメージを受ける（両者のアーツのダメージを足して半分）
+                if (show.DrawDamage > 0)
+                {
+                    yield return DrawHit(show);
+                }
+
                 if (show.PlayerAbility)
                 {
                     yield return AbilityCutIn(true);
@@ -931,11 +952,32 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
+        /// <summary>
+        /// あいこで両者に当たる：2人が同時にぶつかり合い、両側に出した手のエフェクト・ダメージの数字、HP が両方減る。
+        /// 数字は実際に受けた分（倒れずに耐えるチャームで減ることがある）。
+        /// </summary>
+        private IEnumerator DrawHit(TurnShow show)
+        {
+            _effects.Exchange();
+            yield return Wait(0.14f);
+
+            _effects.HandHit(HandKeys[HandIndex(show.PlayerHand)], _effects.EnemyX, 1);
+            _effects.HandHit(HandKeys[HandIndex(show.EnemyHand)], _effects.PlayerX, -1);
+            _effects.Burst(_effects.EnemyX, 520f, Color.white, 30, 20f);
+            _effects.Burst(_effects.PlayerX, 520f, Color.white, 30, 20f);
+            _effects.Shake(false);
+            _effects.Number(show.PlayerDrawDamage.ToString(), _effects.PlayerX, 330f, null);
+            _effects.Number(show.EnemyDrawDamage.ToString(), _effects.EnemyX, 330f, null);
+            _playerView.SetHp(Mathf.Max(0, show.PlayerHpBefore - show.PlayerDrawDamage), _state.Player.MaxHp);
+            _enemyView.SetHp(Mathf.Max(0, show.EnemyHpBefore - show.EnemyDrawDamage), _state.Enemy.MaxHp);
+            yield return Wait(0.72f);
+        }
+
         /// <summary>回復した分を緑の数字で出す（特殊能力・技の効果）。</summary>
         private IEnumerator Heals(TurnShow show)
         {
-            var playerTook = show.Outcome == JankenOutcome.Lose ? show.Damage : 0;
-            var enemyTook = show.Outcome == JankenOutcome.Win ? show.Damage : 0;
+            var playerTook = show.Outcome == JankenOutcome.Lose ? show.Damage : show.PlayerDrawDamage;
+            var enemyTook = show.Outcome == JankenOutcome.Win ? show.Damage : show.EnemyDrawDamage;
             var healed = false;
             foreach (var isPlayer in new[] { true, false })
             {
@@ -997,7 +1039,7 @@ namespace JeanKenChan.Game.Battle
             yield return Wait(0.3f);
 
             var enemyName = _state.Enemy.Name;
-            _resultText.text = won ? "勝利！" : "敗北……";
+            _resultText.text = won ? "勝利！" : both ? "両者ダウン" : "敗北……";
             _resultSub.text = won ? enemyName + "に勝った！" : both ? "相打ちで、勝負は負けになった" : enemyName + "に負けた……";
             SetVisible(_resultSub, true);
             SetVisible(_result, true);
@@ -1042,6 +1084,13 @@ namespace JeanKenChan.Game.Battle
             public JankenOutcome Outcome;
             public int Damage;
             public bool Critical;
+
+            /// <summary>あいこで両者が受けたダメージ（0 なら、あいこで当たる演出は出さない）。</summary>
+            public int DrawDamage;
+
+            /// <summary>あいこで実際に受けた分（倒れずに耐えるチャームで減ることがある）。</summary>
+            public int PlayerDrawDamage;
+            public int EnemyDrawDamage;
             public bool PlayerSpecial;
             public bool EnemySpecial;
             public WeaponDef AttackWeapon;
