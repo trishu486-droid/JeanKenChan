@@ -771,17 +771,19 @@ SCREEN_GROUPS = [
             note="ちびキャラが無くても、通常の立ち絵があればそれが出る"),
     ]),
     ("演出用（場面転換・日付）", [
-        screen("player_run", "主人公のちびキャラ（走る・2枚）",
-               "Using the attached chibi character, draw the same character dashing to the right at full speed, seen "
-               "from the side, leaning forward with big, energetic strides and arms pumping. Same outfit, same hair: long "
-               "bangs still hide the eyes. Make two images with exactly the same size, scale and head position, so they "
-               "can be flipped back and forth as an animation: (1) right foot forward, left arm forward, back foot off the "
-               "ground; (2) left foot forward, right arm forward. No speed lines, no dust, no shadow on the floor. "
+        screen("player_run", "主人公のちびキャラ（走る・2コマ目）",
+               "The attached image is one frame of a running animation of this chibi character, dashing to the right. "
+               "Draw the other frame of the same run: the same character, same size, same scale, same head position and "
+               "same side view, but with the arms and legs swapped. In this frame the LEFT leg is forward and the RIGHT "
+               "leg pushes off behind, the RIGHT arm swings forward and the LEFT arm swings back. The pose must clearly "
+               "differ from the attached frame; everything else stays identical: outfit, hair (long bangs still hide the "
+               "eyes), wristwatch, colors and line style. Only one image. No speed lines, no dust, no shadow on the floor. "
                "Plain white background. No text.",
-               attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="場所を移動するとき、ちびの主人公が画面の左から右へ駆け抜けて、通ったあとが次の場面になる。2枚を交互に出して走らせる。"
+               attach="走るちびの1コマ目（player_run1）", kind="art",
+               note="1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。"
+                    "今は1コマを上下に弾ませて走らせているので、無くても演出は成り立つ。2コマ目ができたら交互に出す。"
                     "土ぼこりや集中線はコードで足すので、絵には入れない。"
-                    "ファイル名：Characters/player/player_run1.png・player_run2.png"),
+                    "ファイル名：Characters/player/player_run2.png"),
         screen("player_sleep", "主人公のちびキャラ（ベッドで寝る・2枚）",
                "Using the attached chibi character, draw the same character fast asleep in a single bed, seen from the "
                "front at a slight angle from above: lying on his back with his head on a white pillow, tucked under a "

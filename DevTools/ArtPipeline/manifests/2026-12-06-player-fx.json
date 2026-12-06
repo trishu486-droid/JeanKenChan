@@ -1,0 +1,4 @@
+{"sheets": [
+  {"character": "player", "name": "run", "src": "UPLOADS/679a6fa7-image.jpg", "count": 2, "use": [1], "flip": true},
+  {"character": "player", "name": "sleep", "src": "UPLOADS/4fbbe508-image.jpg", "count": 2, "keepEnclosed": true, "floorShadow": true}
+]}
