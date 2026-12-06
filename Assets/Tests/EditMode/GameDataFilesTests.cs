@@ -751,6 +751,26 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void あきからの連絡は全部電話でかかってきて大会の会場に着く前に切れる()
+        {
+            var database = Load();
+            foreach (var id in new[] { "dlg_aki_guide", "dlg_aki_check", "dlg_cup_champion" })
+            {
+                Assert.That(database.Dialogues[id].Nodes[0].Call, Is.EqualTo("aki"), id);
+            }
+
+            var cup = database.Dialogues["dlg_cup_champion"];
+            var square = cup.Nodes.First(node => node.Background == "street_square");
+            Assert.That(square.Call, Is.EqualTo(DialogueNode.CallEnd));
+
+            foreach (var dialogue in database.DialogueList)
+            {
+                Assert.That(dialogue.Nodes, Has.None.Matches<DialogueNode>(node => node.Se == SeIds.LimeMessage),
+                    dialogue.Id + "：LIME のメッセージは使わない（やりとりは電話だけ。2026-12-06）");
+            }
+        }
+
+        [Test]
         public void チュートリアルのバトルのあとは家の場面で1日目が終わる()
         {
             var database = Load();

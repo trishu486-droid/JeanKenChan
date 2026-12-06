@@ -1,5 +1,6 @@
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using NUnit.Framework;
@@ -202,6 +203,44 @@ namespace JeanKenChan.Tests
             Assert.That(
                 () => GameDatabaseLoader.Load(source),
                 Throws.InstanceOf<DataLoadException>().With.Message.Contains("ribon"));
+        }
+
+        [Test]
+        public void 電話の相手がキャラ定義に無いと例外になる()
+        {
+            var source = new MemoryDataSource()
+                .Add("characters.json", @"[ { ""id"": ""aki"", ""name"": ""あき"" } ]")
+                .Add("dialogues/dlg_a.json", @"{
+                  ""id"": ""dlg_a"",
+                  ""nodes"": [
+                    { ""id"": ""n1"", ""call"": ""akii"", ""text"": ""着信だ。"" },
+                    { ""id"": ""n2"", ""call"": ""end"", ""text"": ""切れた。"" }
+                  ]
+                }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("akii"));
+        }
+
+        [Test]
+        public void 電話の相手と切る印を読める()
+        {
+            var source = new MemoryDataSource()
+                .Add("characters.json", @"[ { ""id"": ""aki"", ""name"": ""あき"" } ]")
+                .Add("dialogues/dlg_a.json", @"{
+                  ""id"": ""dlg_a"",
+                  ""nodes"": [
+                    { ""id"": ""n1"", ""call"": ""aki"", ""text"": ""着信だ。"" },
+                    { ""id"": ""n2"", ""speaker"": ""aki"", ""text"": ""よう。"" },
+                    { ""id"": ""n3"", ""call"": ""end"", ""text"": ""切れた。"" }
+                  ]
+                }");
+
+            var nodes = GameDatabaseLoader.Load(source).Dialogues["dlg_a"].Nodes;
+            Assert.That(nodes[0].Call, Is.EqualTo("aki"));
+            Assert.That(nodes[1].Call, Is.Null);
+            Assert.That(nodes[2].Call, Is.EqualTo(DialogueNode.CallEnd));
         }
 
         [Test]

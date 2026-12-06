@@ -31,7 +31,7 @@ namespace JeanKenChan.Core.Progress
 
         // ---- LIME ----
 
-        /// <summary>LIME にメッセージが来た。</summary>
+        /// <summary>LIME にメッセージが来た。今は使わない（LIME のやりとりは電話だけにした。2026-12-06）。</summary>
         public const string LimeMessage = "se_lime_message";
 
         /// <summary>LIME で電話をかけて、呼び出している（相手が出るまでループ）。</summary>

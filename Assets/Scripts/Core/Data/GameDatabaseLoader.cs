@@ -262,6 +262,13 @@ namespace JeanKenChan.Core.Data
                         errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の話し手 " + node.Speaker +
                                    " が characters.json にいません。");
                     }
+
+                    if (!string.IsNullOrEmpty(node.Call) && node.Call != DialogueNode.CallEnd &&
+                        !database.Characters.ContainsKey(node.Call))
+                    {
+                        errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の電話の相手 " + node.Call +
+                                   " が characters.json にいません（\"call\" はキャラの id か \"end\"）。");
+                    }
                 }
             }
         }

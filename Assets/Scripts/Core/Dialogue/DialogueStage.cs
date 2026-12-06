@@ -12,6 +12,8 @@ namespace JeanKenChan.Core.Dialogue
     /// - 表情の指定が無いセリフは、その人の直前の表情を引き継ぐ（初登場なら通常顔）
     /// - 背景が変わるノード（場面転換）では、前の場面の立ち絵を消す
     /// - 立ち絵を出さない人（<see cref="HasNoPortrait"/>。元カノ）が話すときは、立ち絵を消して名前と文だけ出す
+    /// - LIME の電話（ノードの <see cref="DialogueNode.Call"/>）：かかってきたら立ち絵を消し、電話の相手が話しても立ち絵は出さない。
+    ///   相手の表情はスマホのアイコン（<see cref="CallerExpression"/>）に出す。"end" のノードで切れる
     /// </summary>
     public sealed class DialogueStage
     {
@@ -41,6 +43,20 @@ namespace JeanKenChan.Core.Dialogue
 
         public bool IsNarration => SpeakerId == null;
 
+        /// <summary>電話の相手。通話中でなければ null。</summary>
+        public string CallerId { get; private set; }
+
+        public bool InCall => CallerId != null;
+
+        /// <summary>電話の相手の表情（スマホのアイコン用）。通話中でなければ null。</summary>
+        public string CallerExpression { get; private set; }
+
+        /// <summary>このノードで電話がかかってきた（スマホの枠を出して呼び出し音。出たら通話中）。</summary>
+        public bool CallStarted { get; private set; }
+
+        /// <summary>このノードを出す前に電話が切れた（切れた音と「通話終了」、スマホの枠をしまう）。</summary>
+        public bool CallEnded { get; private set; }
+
         public void Show(DialogueNode node)
         {
             if (node == null)
@@ -50,6 +66,20 @@ namespace JeanKenChan.Core.Dialogue
 
             SpeakerId = string.IsNullOrEmpty(node.Speaker) ? null : node.Speaker;
             PlayerFaceExpression = null;
+            CallStarted = false;
+            CallEnded = false;
+
+            if (node.Call == DialogueNode.CallEnd)
+            {
+                HangUp();
+            }
+            else if (!string.IsNullOrEmpty(node.Call))
+            {
+                CallerId = node.Call;
+                CallerExpression = ResolveExpression(CallerId, null);
+                CallStarted = true;
+                ClearPortrait();
+            }
 
             if (!string.IsNullOrEmpty(node.Background))
             {
@@ -68,6 +98,12 @@ namespace JeanKenChan.Core.Dialogue
                 return;
             }
 
+            if (SpeakerId == CallerId)
+            {
+                CallerExpression = expression;
+                return;
+            }
+
             if (HasNoPortrait(SpeakerId))
             {
                 ClearPortrait();
@@ -76,6 +112,19 @@ namespace JeanKenChan.Core.Dialogue
 
             PortraitCharacterId = SpeakerId;
             PortraitExpression = expression;
+        }
+
+        /// <summary>電話を切る（"end" のノードのほか、通話中のまま会話が終わったときにも呼ぶ）。通話中でなければ何もしない。</summary>
+        public void HangUp()
+        {
+            if (CallerId == null)
+            {
+                return;
+            }
+
+            CallerId = null;
+            CallerExpression = null;
+            CallEnded = true;
         }
 
         /// <summary>立ち絵を消す（場面転換など）。表情の記憶は残す。</summary>

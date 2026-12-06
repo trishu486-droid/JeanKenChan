@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "c1",
-      "se": "se_lime_message",
-      "text": "日曜の朝。あきから LIME が来た。",
+      "call": "aki",
+      "text": "日曜の朝。あきから LIME の着信だ。",
       "background": "room"
     },
     {
@@ -21,6 +21,7 @@
     },
     {
       "id": "c4",
+      "call": "end",
       "text": "日曜の駅前広場。特設ステージに、手書きの横断幕が揺れている。",
       "background": "street_square"
     },

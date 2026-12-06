@@ -46,6 +46,17 @@ namespace JeanKenChan.Core.Dialogue
         /// </summary>
         public string Ambience { get; set; }
 
+        /// <summary>
+        /// LIME の電話（2026-12-06：LIME のやりとりは電話だけ。メッセージは無し）。
+        /// キャラの id なら、このノードでその人から電話がかかってくる（着信。スマホの枠が出て呼び出し音、出たら通話中）。
+        /// <see cref="CallEnd"/>（"end"）なら、このノードを出す前に電話が切れる。null なら今のまま。
+        /// 通話中のまま会話が終わったら、そこで切れる。
+        /// </summary>
+        public string Call { get; set; }
+
+        /// <summary><see cref="Call"/> に書くと電話が切れる値。</summary>
+        public const string CallEnd = "end";
+
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 

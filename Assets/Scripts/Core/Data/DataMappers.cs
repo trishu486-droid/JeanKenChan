@@ -508,6 +508,7 @@ namespace JeanKenChan.Core.Data
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
                     Se = se,
                     Ambience = ambience,
+                    Call = JsonFields.OptionalString(nodeJson, "call", itemPath),
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,

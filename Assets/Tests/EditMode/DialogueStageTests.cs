@@ -112,6 +112,62 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 電話がかかってくると立ち絵を消して相手の表情はスマホのアイコンに出す()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("ribbon", "smile"));
+
+            stage.Show(new DialogueNode { Id = "n1", Call = "aki", Text = "あきから LIME の着信だ。" });
+            Assert.That(stage.CallStarted, Is.True);
+            Assert.That(stage.InCall, Is.True);
+            Assert.That(stage.CallerId, Is.EqualTo("aki"));
+            Assert.That(stage.CallerExpression, Is.EqualTo(DialogueStage.DefaultExpression));
+            Assert.That(stage.PortraitCharacterId, Is.Null, "通話は立ち絵を出さない");
+
+            stage.Show(Line("aki", "grin"));
+            Assert.That(stage.CallStarted, Is.False);
+            Assert.That(stage.PortraitCharacterId, Is.Null);
+            Assert.That(stage.CallerExpression, Is.EqualTo("grin"));
+            Assert.That(stage.SpeakerId, Is.EqualTo("aki"));
+
+            stage.Show(Line(DialogueStage.PlayerId));
+            Assert.That(stage.CallerExpression, Is.EqualTo("grin"), "主人公が話してもアイコンの表情はそのまま");
+        }
+
+        [Test]
+        public void 切る印のノードで電話が切れてそのあとは立ち絵に戻る()
+        {
+            var stage = new DialogueStage();
+            stage.Show(new DialogueNode { Id = "n1", Call = "aki", Text = "着信だ。" });
+            stage.Show(Line("aki", "grin"));
+
+            stage.Show(new DialogueNode { Id = "n2", Call = DialogueNode.CallEnd, Text = "日曜の駅前広場。", Background = "street_square" });
+            Assert.That(stage.CallEnded, Is.True);
+            Assert.That(stage.InCall, Is.False);
+            Assert.That(stage.CallerExpression, Is.Null);
+
+            stage.Show(Line("aki"));
+            Assert.That(stage.CallEnded, Is.False);
+            Assert.That(stage.PortraitCharacterId, Is.EqualTo("aki"), "会って話すときはいつもの立ち絵");
+            Assert.That(stage.PortraitExpression, Is.EqualTo("grin"), "表情は電話のときから引き継ぐ");
+        }
+
+        [Test]
+        public void 通話中のまま会話が終わったら切る()
+        {
+            var stage = new DialogueStage();
+            stage.Show(new DialogueNode { Id = "n1", Call = "aki", Text = "着信だ。" });
+
+            stage.HangUp();
+            Assert.That(stage.InCall, Is.False);
+            Assert.That(stage.CallEnded, Is.True);
+
+            var idle = new DialogueStage();
+            idle.HangUp();
+            Assert.That(idle.CallEnded, Is.False, "通話中でなければ何もしない");
+        }
+
+        [Test]
         public void 元カノは立ち絵を出さずに名前と文だけ()
         {
             var stage = new DialogueStage();

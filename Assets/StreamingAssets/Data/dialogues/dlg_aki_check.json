@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "c1",
-      "se": "se_lime_message",
-      "text": "朝。あきから LIME が来た。",
+      "call": "aki",
+      "text": "朝。あきから LIME の着信だ。",
       "background": "room"
     },
     {
