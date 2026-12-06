@@ -720,35 +720,33 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 
 ### タイトル・メニューの背景（書き下ろし）
 
-#### タイトル画面の背景（キャラ入り）
+#### タイトル画面の背景（キャラなし）
 
-貼るもの：ヒロイン5人の通常の立ち絵（りぼん・めあ・るん・井上・なーちゃんの順）
+貼るもの：なし（5人入りの絵を直すときは、その絵）
 
 ```
-Attached are the standing illustrations of five characters, in this order: the girl with headphones and cyan inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with light-blue twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the light-brown side ponytail (Nana). Draw these exact five characters: the same faces, hair, eye colors, outfits and accessories, in the same anime art style as the attached images. Do not add or remove any accessories.
+Create a wide background illustration for the game's title screen. Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The first afternoon of summer vacation in the Akihabara-like electric town of Hoshimi, seen from a pedestrian overpass above the busy main street. An elevated train line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong sunlight.
 
-Create a key visual illustration that will be used as the background of the game's title screen. Scene: Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The first afternoon of summer vacation in the Akihabara-like electric town of Hoshimi, seen from a pedestrian overpass above the busy main street. Behind it, an elevated train line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong sunlight.
-
-Composition: the upper-middle third of the picture is open sky with nothing important in it, because the game logo will be placed there later. The five girls stand together on the overpass in the lower half, centered, shown from the knees up, close together like friends on the first day of summer vacation. Each girl has a pose that fits her personality: Ribbon, cool and a little smug, flashing a V sign with her headphones around her neck; Mea, sweet and clingy, making a heart shape with both hands; Run, a sparkling idol, winking and pointing at the viewer; Inoue, standing slightly apart at the edge of the group, holding her notebook to her chest with a small, reserved smile; Nana, bursting with energy, jumping with one fist raised high like "rock" in rock-paper-scissors.
+Composition: the upper-middle third of the picture is open sky with nothing important in it, because the game logo will be placed there later. No characters: nobody standing on the overpass; only a few tiny, blurred passersby far away on the street below are fine.
 
 No text, letters, numbers, logos, signs with writing, user interface, buttons or frames anywhere in the image. No other people in the foreground; a few tiny, blurred passersby in the far distance are fine. 16:9 landscape.
 ```
 
-使い回しではない、タイトル専用の1枚。るんは「るん（アイドル）」の姿で入れる（るいは正体のネタバレになるので出さない）。主人公はプレイヤー自身なので入れない。
+2026-12-06：ヒロイン5人は入れないことにした。ロゴ「ジャンブレ！」は絵に描き込まず、ゲームの画面で上に重ねる（ロゴは「タイトルとロゴ」のタブで別に作る）。前に作った5人入りの絵の背景が気に入っていれば、その絵を貼って「Remove the five girls completely and fill in the railing, the street and the city behind them naturally. Keep everything else exactly the same.」と送るのが早い。ファイル名：Backgrounds/title.png
 
-#### メニュー画面の背景（キャラ入り）
+#### メニュー画面の背景（キャラなし）
 
 貼るもの：なし（タイトルの背景を作った会話の続きで送る）
 
 ```
-Using the same scene, lighting, art style and the same five characters as the previous image, make a new version for the game's main menu screen.
+Using the same scene, lighting and art style as the previous image, make a new version for the game's main menu screen.
 
-Composition: the left 40% of the picture must be calm and simple, because menu buttons will be placed on top of it: just soft, slightly out-of-focus sky and distant buildings, low detail and low contrast, no characters and nothing eye-catching there. The five girls are grouped on the right 60% of the picture, shown from the knees up, keeping the same looks and similar poses as before, now turned slightly toward the left as if looking at the menu.
+Composition: the left 40% of the picture must be calm and simple, because menu buttons will be placed on top of it: just soft, slightly out-of-focus sky and distant buildings, low detail and low contrast, nothing eye-catching there. The right 60% shows the overpass and the electric town. No characters.
 
 No text, letters, numbers, logos, signs with writing, user interface, buttons or frames anywhere in the image. No other people in the foreground; a few tiny, blurred passersby in the far distance are fine. 16:9 landscape.
 ```
 
-タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。
+タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。ファイル名：Backgrounds/menu.png
 
 ### 背景
 

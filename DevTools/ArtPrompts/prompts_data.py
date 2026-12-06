@@ -746,30 +746,28 @@ KEY_RULES = (
 
 # タイトルとメニューのための書き下ろしの背景（キャラ入り）。ページでは「背景」に出す
 KEY_ART = [
-        screen("key_title", "タイトル画面の背景（キャラ入り）",
-               KEY_CAST + "\n\n"
-               "Create a key visual illustration that will be used as the background of the game's title screen. "
-               "Scene: " + BG_STYLE + " The first afternoon of summer vacation in the Akihabara-like electric town "
-               "of Hoshimi, seen from a pedestrian overpass above the busy main street. Behind it, an elevated train "
-               "line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above "
-               "everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong "
-               "sunlight.\n\n"
+        screen("key_title", "タイトル画面の背景（キャラなし）",
+               "Create a wide background illustration for the game's title screen. " + BG_STYLE + " The first afternoon "
+               "of summer vacation in the Akihabara-like electric town of Hoshimi, seen from a pedestrian overpass above "
+               "the busy main street. An elevated train line crosses the scene, colorful billboards show only abstract "
+               "shapes and silhouettes, and above everything is a huge, bright blue summer sky with towering white "
+               "cumulonimbus clouds and strong sunlight.\n\n"
                "Composition: the upper-middle third of the picture is open sky with nothing important in it, because "
-               "the game logo will be placed there later. The five girls stand together on the overpass in the lower "
-               "half, centered, shown from the knees up, close together like friends on the first day of summer "
-               "vacation. " + KEY_POSES + "\n\n" + KEY_RULES,
-               attach="ヒロイン5人の通常の立ち絵（りぼん・めあ・るん・井上・なーちゃんの順）", kind="art",
-               note="使い回しではない、タイトル専用の1枚。るんは「るん（アイドル）」の姿で入れる（るいは正体のネタバレになるので出さない）。主人公はプレイヤー自身なので入れない。"),
-        screen("key_menu", "メニュー画面の背景（キャラ入り）",
-               "Using the same scene, lighting, art style and the same five characters as the previous image, make a "
-               "new version for the game's main menu screen.\n\n"
+               "the game logo will be placed there later. No characters: nobody standing on the overpass; only a few "
+               "tiny, blurred passersby far away on the street below are fine.\n\n" + KEY_RULES,
+               attach="なし（5人入りの絵を直すときは、その絵）", kind="art",
+               note="2026-12-06：ヒロイン5人は入れないことにした。ロゴ「ジャンブレ！」は絵に描き込まず、ゲームの画面で上に重ねる（ロゴは「タイトルとロゴ」のタブで別に作る）。"
+                    "前に作った5人入りの絵の背景が気に入っていれば、その絵を貼って「Remove the five girls completely and fill in the "
+                    "railing, the street and the city behind them naturally. Keep everything else exactly the same.」と送るのが早い。"
+                    "ファイル名：Backgrounds/title.png"),
+        screen("key_menu", "メニュー画面の背景（キャラなし）",
+               "Using the same scene, lighting and art style as the previous image, make a new version for the game's "
+               "main menu screen.\n\n"
                "Composition: the left 40% of the picture must be calm and simple, because menu buttons will be placed "
                "on top of it: just soft, slightly out-of-focus sky and distant buildings, low detail and low contrast, "
-               "no characters and nothing eye-catching there. The five girls are grouped on the right 60% of the "
-               "picture, shown from the knees up, keeping the same looks and similar poses as before, now turned "
-               "slightly toward the left as if looking at the menu.\n\n" + KEY_RULES,
+               "nothing eye-catching there. The right 60% shows the overpass and the electric town. No characters.\n\n" + KEY_RULES,
                attach="なし（タイトルの背景を作った会話の続きで送る）", kind="art",
-               note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。"),
+               note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。ファイル名：Backgrounds/menu.png"),
 ]
 
 SCREEN_GROUPS = [

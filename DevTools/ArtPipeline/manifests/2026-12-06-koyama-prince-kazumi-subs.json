@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "koyama": {"smile": "UPLOADS/1eeee667-image.jpg", "sad": "UPLOADS/4b461e8d-image.jpg", "blank": "UPLOADS/8b23f484-image.jpg"},
+  "prince": {"smile": "UPLOADS/ae86cf32-image.jpg", "wink": "UPLOADS/b23162c9-image.jpg"},
+  "kazumi": {"smile": "UPLOADS/481dbb1a-image.jpg", "surprised": "UPLOADS/18ede4e4-image.jpg", "serious": "UPLOADS/67a1aabf-image.jpg"}
+ }
+}
