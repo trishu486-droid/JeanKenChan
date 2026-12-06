@@ -22,6 +22,7 @@ namespace JeanKenChan.Core.Data
         public const string EnemiesFile = "enemies.json";
         public const string CharactersFile = "characters.json";
         public const string AbilitiesFile = "abilities.json";
+        public const string DatesFile = "dates.json";
         public const string DialoguesDirectory = "dialogues";
 
         public static GameDatabase Load(IDataSource source)
@@ -37,6 +38,7 @@ namespace JeanKenChan.Core.Data
             var enemies = LoadList(source, EnemiesFile, DataMappers.Enemy);
             var characters = LoadList(source, CharactersFile, DataMappers.Character);
             var abilities = LoadList(source, AbilitiesFile, DataMappers.Ability);
+            var dates = LoadList(source, DatesFile, DataMappers.Date);
 
             var dialogues = new List<DialogueDef>();
             foreach (var path in source.List(DialoguesDirectory))
@@ -45,7 +47,7 @@ namespace JeanKenChan.Core.Data
                 dialogues.Add(DataMappers.Dialogue(json, path));
             }
 
-            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters, abilities);
+            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters, abilities, dates);
             Validate(database);
             return database;
         }
@@ -156,6 +158,7 @@ namespace JeanKenChan.Core.Data
             }
 
             CheckPlaces(database, errors);
+            CheckDates(database, errors);
             CheckSpeakers(database, errors);
 
             foreach (var enemy in database.EnemyList)
@@ -241,6 +244,60 @@ namespace JeanKenChan.Core.Data
                         errors.Add("ぶらつき先 " + place.Id + ": 解放フラグ " + flag +
                                    " を立てるイベントがありません（永久に行けません）。");
                     }
+                }
+            }
+        }
+
+        /// <summary>デートの相手・行き先・会話と、デートのイベントの行き先を確かめる。</summary>
+        private static void CheckDates(GameDatabase database, List<string> errors)
+        {
+            foreach (var date in database.DateList)
+            {
+                var name = "デート " + date.Heroine;
+                if (database.CharacterList.Count > 0 && !database.Characters.ContainsKey(date.Heroine))
+                {
+                    errors.Add(name + ": 相手 " + date.Heroine + " が characters.json にいません。");
+                }
+
+                if (date.CallDialogueId != null && !database.Dialogues.ContainsKey(date.CallDialogueId))
+                {
+                    errors.Add(name + ": 電話の会話 " + date.CallDialogueId + " がありません。");
+                }
+
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var spot in date.Spots)
+                {
+                    if (!seen.Add(spot.Place))
+                    {
+                        errors.Add(name + ": 行き先 " + spot.Place + " が2回あります。");
+                    }
+
+                    if (!database.Places.ContainsKey(spot.Place))
+                    {
+                        errors.Add(name + ": 行き先 " + spot.Place + " が places.json にありません。");
+                    }
+
+                    if (spot.DialogueId != null && !database.Dialogues.ContainsKey(spot.DialogueId))
+                    {
+                        errors.Add(name + ": 行き先 " + spot.Place + " の会話 " + spot.DialogueId + " がありません。");
+                    }
+                }
+            }
+
+            foreach (var def in database.EventList)
+            {
+                if (def.Timing != EventTiming.Date)
+                {
+                    continue;
+                }
+
+                if (!database.Dates.TryGetValue(def.Heroine, out var date))
+                {
+                    errors.Add("イベント " + def.Id + ": " + def.Heroine + " とのデートが dates.json にありません。");
+                }
+                else if (def.Place != null && date.Spot(def.Place) == null)
+                {
+                    errors.Add("イベント " + def.Id + ": 行き先 " + def.Place + " は " + def.Heroine + " とのデートの行き先にありません。");
                 }
             }
         }

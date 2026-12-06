@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Progress;
+
+namespace JeanKenChan.Core.Training
+{
+    /// <summary>
+    /// デートの行き先1つ。dates.json の "spots" の1要素。
+    /// 普段のお出かけで行けない場所（<see cref="PlaceDef.DateOnly"/> や、まだ解放されていない場所）も書ける。
+    /// 行き先の解放条件は見ず、ここに書いた条件だけで選べるかが決まる。
+    /// </summary>
+    public sealed class DateSpot
+    {
+        public string Place { get; set; }
+
+        /// <summary>
+        /// イベントが起きなかったとき（汎用のデート）に流す会話。null なら会話は無く、
+        /// 画面は「〇〇と△△で楽しくデートした」のような決まった一言で済ませる。
+        /// </summary>
+        public string DialogueId { get; set; }
+
+        /// <summary>汎用のデートで上がる好感度。</summary>
+        public int Affection { get; set; }
+
+        /// <summary>汎用のデートでもらう経験値の合計。グー・チョキ・パーへの分け方は毎回ランダム。</summary>
+        public int Exp { get; set; }
+
+        /// <summary>この行き先を選ぶのに必要なフラグ（すべて）。</summary>
+        public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
+
+        public int DayMin { get; set; } = 1;
+
+        public int DayMax { get; set; } = int.MaxValue;
+
+        public bool IsAvailable(GameProgress progress)
+        {
+            var day = progress.Calendar.Day;
+            return day >= DayMin && day <= DayMax && DateFlags.HasAll(progress, RequiredFlags);
+        }
+    }
+
+    /// <summary>
+    /// 1人の子とのデート。dates.json の1要素（2026-12-06）。
+    ///
+    /// 流れはお出かけと同じ（1日の行動を使う）:
+    ///   1. 日常画面の「LIME」で子を選んで、電話をかける（<see cref="CallDialogueId"/>）
+    ///      その子の「誘ったとき」のイベント（events.json の timing "date"、place なし）があれば、ここで起きて行動が終わる
+    ///      （断られる・忙しいと言われる、など）
+    ///   2. 電話のあと、行き先を選ぶ（<see cref="Spots"/>。選択肢）
+    ///   3. 行き先で、その子とその場所のイベント（timing "date"、place あり）があれば起きる。
+    ///      無ければ汎用のデート（好感度と経験値）
+    /// </summary>
+    public sealed class DateDef
+    {
+        /// <summary>相手の子のキャラID。1人に1つ。</summary>
+        public string Heroine { get; set; }
+
+        /// <summary>誘えるのに必要なフラグ（LIME を交換した、など）。</summary>
+        public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
+
+        /// <summary>1つでも立っていたら誘えない（BAD のあと、など）。</summary>
+        public IReadOnlyList<string> ForbiddenFlags { get; set; } = Array.Empty<string>();
+
+        /// <summary>
+        /// 誘う電話の会話（イベントが起きなかったとき）。最初のノードに "call": "その子" を書く。
+        /// ゲームは、かける電話として流す。null なら電話の会話は無しで行き先選びへ。
+        /// </summary>
+        public string CallDialogueId { get; set; }
+
+        public IReadOnlyList<DateSpot> Spots { get; set; } = Array.Empty<DateSpot>();
+
+        public bool IsAvailable(GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            if (!DateFlags.HasAll(progress, RequiredFlags))
+            {
+                return false;
+            }
+
+            if (ForbiddenFlags != null)
+            {
+                foreach (var flag in ForbiddenFlags)
+                {
+                    if (progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        public DateSpot Spot(string placeId)
+        {
+            foreach (var spot in Spots)
+            {
+                if (spot.Place == placeId)
+                {
+                    return spot;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    internal static class DateFlags
+    {
+        public static bool HasAll(GameProgress progress, IReadOnlyList<string> flags)
+        {
+            if (flags == null)
+            {
+                return true;
+            }
+
+            foreach (var flag in flags)
+            {
+                if (!progress.Flags.Contains(flag))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+}

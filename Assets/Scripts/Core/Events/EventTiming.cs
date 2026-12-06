@@ -13,5 +13,11 @@ namespace JeanKenChan.Core.Events
 
         /// <summary>その日の行動の後（夜）。行動を終えたあとに起きる。</summary>
         AfterAction = 2,
+
+        /// <summary>
+        /// デートの中（2026-12-06）。<see cref="EventDef.Heroine"/> の子とのデートで起きる。
+        /// <see cref="EventDef.Place"/> が無ければ誘ったとき（電話）、あればその行き先で。
+        /// </summary>
+        Date = 3,
     }
 }

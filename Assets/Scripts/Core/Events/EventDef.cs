@@ -68,7 +68,10 @@ namespace JeanKenChan.Core.Events
         /// <summary>恋愛イベントの対象ヒロインID。</summary>
         public string Heroine { get; set; }
 
-        /// <summary>発生するぶらつき先。null なら場所を問わない。行動の前後に起きるイベントは常に null。</summary>
+        /// <summary>
+        /// 発生するぶらつき先。null なら場所を問わない。行動の前後に起きるイベントは常に null。
+        /// デートのイベントでは、null なら誘ったとき（電話）、あればその行き先で起きる。
+        /// </summary>
         public string Place { get; set; }
 
         /// <summary>起きるタイミング（行動の前・行動の中・行動の後）。</summary>

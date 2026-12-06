@@ -50,6 +50,9 @@ namespace JeanKenChan.Core.Training
 
         public bool IsArea => string.IsNullOrEmpty(Parent);
 
+        /// <summary>デートでしか行けない場所（2026-12-06）。普段のお出かけの一覧には出ない。</summary>
+        public bool DateOnly { get; set; }
+
         /// <summary>鍛えられる手。コスト専用の施設（ジムなど）では null。</summary>
         public Hand? TrainsHand { get; set; }
 

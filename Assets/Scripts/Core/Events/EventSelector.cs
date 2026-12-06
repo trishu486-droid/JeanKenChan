@@ -57,6 +57,31 @@ namespace JeanKenChan.Core.Events
             return candidates.Count > 0 ? candidates[0] : null;
         }
 
+        /// <summary>
+        /// デートで起きるイベント1件（<see cref="EventTiming.Date"/>）。該当なしなら null。
+        /// place が null なら誘ったとき（電話）のイベント、あればその行き先のイベントだけを見る。
+        /// </summary>
+        public EventDef SelectDate(string heroine, string place, GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var matched = new List<EventDef>();
+            foreach (var def in _events)
+            {
+                if (def != null && def.Timing == EventTiming.Date && def.Heroine == heroine && def.Place == place &&
+                    Matches(def, place, progress))
+                {
+                    matched.Add(def);
+                }
+            }
+
+            matched.Sort(Compare);
+            return matched.Count > 0 ? matched[0] : null;
+        }
+
         public bool Matches(EventDef def, string place, GameProgress progress)
         {
             if (def == null)

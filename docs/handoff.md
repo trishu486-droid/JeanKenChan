@@ -341,6 +341,20 @@ if (!end.HasNextDay) { 夏休みおわり }
 - ~~**ジムのメニューのボタンのアイコン**~~ → **Unity 側に入れた（2026-12-06）**。下の「Unity 側の対応状況」の 19。（2026-12-06 取り込み）：`UI/Icons/icon_bench` / `icon_sandbag` / `icon_sparring` / `icon_running` を、ほかのボタンと同じ置き方（左の色の面の上に絵）で付ける。色の面は種類の色ではなく**上がるものの色**：ベンチプレス＝グーの赤、サンドバッグ＝チョキの黄、スパーリング＝パーの青（`DailyScreen.HandColor` と同じ）、ランニング＝紫（`ButtonIcons.Gear`）。チョキの黄は選んでいるときの黄色と近いので、選んでいる印は面の色以外（ふち・光り方）で見分けられるようにする
 - 絵は 2026-12-06 に全部取り込んだ。ArtLibrary の作り直しが要る（`UI/lime_phone.png` は UI の部品なので、読み込み方は今の `hand_*.png` などに合わせる）
 
+### 18. LIME でデート（2026-12-06 に決めた。Core はスマホ側で作った。PC 側で画面を作ってほしい）
+
+くわしくは decisions.md の「LIME でデート」、データは data-format.md の「dates.json」。テストは `Assets/Tests/EditMode/DateTests.cs`。
+
+- **流れ**：日常画面の「LIME」→ **誘う子を選ぶ**（`GameSession.AvailableDates()`。今は「あきに電話する（アドバイス）」と並べる）→ `InviteDate(heroineId)`
+  - 返り値 `DateInvite.NeedsSpotChoice` が **false** なら、誘ったときのイベントが起きた（断られた、など）。`Result`（`VisitResult`）をお出かけのイベントと同じように流す（会話 → バトル → 結果）。行動はこれで終わり
+  - **true** なら、`CallDialogue` を**かける電話**として流す（17 の LIME の電話の見た目。最初のノードに `"call"` がある。null なら電話の会話は無し）→ 電話が切れたら、`Spots`（`DateSpot` の一覧）を**選択肢**で出す（行き先の名前は `Database.Places[spot.Place].Name`）→ `GoOnDate(heroineId, spot.Place)`
+- `GoOnDate` の返り値は `VisitResult`。`DateHeroine` は相手の子
+  - `Event` があれば、その場所のデートのイベント。お出かけのイベントと同じように流す
+  - `Event` が null で `DateSpot` があれば**汎用のデート**。`Dialogue` があれば流し、null なら決まった一言「（子の名前）と（場所の名前）で楽しくすごした。」。そのあと好感度と経験値を、ジム・イベントと同じ書き方で出す（`EventOutcome.AffectionChanges`・`EventOutcome.TrainingResults`。経験値はグー・チョキ・パーに分かれて最大3行）
+  - 行き先の背景は、その場所の背景（無ければエリアの背景）
+- `PlaceDef.DateOnly` の場所は、普段のお出かけの一覧（`AvailablePlaces`・`AvailableSpots`）に出ない（Core で除いてある）
+- まだ dates.json のデータは無い（スマホ側で、りぼん・るんの話といっしょに書く）。無いうちは `AvailableDates()` が空なので、デートの欄は出さないか、空のままでよい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

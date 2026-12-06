@@ -56,9 +56,38 @@ namespace JeanKenChan.Core
         /// <summary>この行動で新しく手に入れた特殊能力（レベルアップ・イベントの両方）。</summary>
         public IReadOnlyList<AbilityDef> UnlockedAbilities => UnlockedAbilityList;
 
+        /// <summary>デートだったときの相手の子のキャラID。デートでなければ null。</summary>
+        public string DateHeroine { get; internal set; }
+
+        /// <summary>汎用のデート（イベントが起きなかった）なら、その行き先。それ以外は null。</summary>
+        public DateSpot DateSpot { get; internal set; }
+
         /// <summary>今日のあとに、まだ日が残っているか。</summary>
         [Obsolete("1日1行動になった。行動のあとは GameSession.EndDay を呼び、DayEnd.HasNextDay を使う。")]
         public bool HasNextAction { get; internal set; }
+    }
+
+    /// <summary>
+    /// デートに誘った結果（<see cref="GameSession.InviteDate"/>）。
+    /// 誘ったときのイベントが起きたなら <see cref="Result"/> に1行動の結果が入る（断られた、など）。
+    /// そうでなければ <see cref="CallDialogue"/> を流してから、<see cref="Spots"/> から行き先を選んで
+    /// <see cref="GameSession.GoOnDate"/> を呼ぶ。
+    /// </summary>
+    public sealed class DateInvite
+    {
+        public DateDef Date { get; internal set; }
+
+        /// <summary>誘ったときのイベントで行動が済んだときの結果。行き先を選ぶ必要があるなら null。</summary>
+        public VisitResult Result { get; internal set; }
+
+        /// <summary>誘う電話の会話（かける電話として流す）。無ければ null。</summary>
+        public DialogueDef CallDialogue { get; internal set; }
+
+        /// <summary>選べる行き先（選択肢）。</summary>
+        public IReadOnlyList<DateSpot> Spots { get; internal set; } = Array.Empty<DateSpot>();
+
+        /// <summary>このあと行き先を選ぶ必要がある。</summary>
+        public bool NeedsSpotChoice => Result == null;
     }
 
     /// <summary>1日の始まり（行動の前）の結果。</summary>
@@ -155,6 +184,7 @@ namespace JeanKenChan.Core
     ///   3. 行き先（ゲーセン・コンカフェなど）を選ぶ（<see cref="Visit"/>）
     ///      条件を満たすイベントがあればそれが起きる。無ければその場所のトレーニングをする
     ///   4. <see cref="EndDay"/>：行動の後のイベント（夏祭り、宇宙人など）が起きて、翌日へ進む
+    ///   2〜3 の代わりに、LIME で子を誘ってデートもできる（<see cref="InviteDate"/> → <see cref="GoOnDate"/>。1日の行動を使う）
     /// </summary>
     public sealed class GameSession
     {
@@ -248,7 +278,7 @@ namespace JeanKenChan.Core
             var places = new List<PlaceDef>();
             foreach (var place in Database.PlaceList)
             {
-                if (place.IsArea && place.IsAvailable(Progress))
+                if (place.IsArea && !place.DateOnly && place.IsAvailable(Progress))
                 {
                     places.Add(place);
                 }
@@ -263,7 +293,7 @@ namespace JeanKenChan.Core
             var spots = new List<PlaceDef>();
             foreach (var place in Database.PlaceList)
             {
-                if (place.Parent == areaId && place.IsAvailable(Progress))
+                if (place.Parent == areaId && !place.DateOnly && place.IsAvailable(Progress))
                 {
                     spots.Add(place);
                 }
@@ -379,6 +409,11 @@ namespace JeanKenChan.Core
         {
             RequirePhase(DayPhase.Action, "Visit");
             var place = Database.Place(placeId);
+            if (place.DateOnly)
+            {
+                throw new InvalidOperationException(place.Name + " にはデートでしか行けません。");
+            }
+
             if (!place.IsAvailable(Progress))
             {
                 throw new InvalidOperationException(place.Name + " には今は行けません。");
@@ -404,6 +439,152 @@ namespace JeanKenChan.Core
             result.HasNextAction = !Calendar.IsLastDay;
 #pragma warning restore 618
             return result;
+        }
+
+        /// <summary>今誘える子のデート（LIME を交換した子など）。</summary>
+        public List<DateDef> AvailableDates()
+        {
+            var dates = new List<DateDef>();
+            foreach (var date in Database.DateList)
+            {
+                if (date.IsAvailable(Progress))
+                {
+                    dates.Add(date);
+                }
+            }
+
+            return dates;
+        }
+
+        /// <summary>
+        /// LIME で子をデートに誘う（1日の行動を使う）。
+        /// 誘ったときのイベント（断られる、など）があれば、その場で起きて行動が終わる。
+        /// 無ければ電話の会話と行き先の一覧を返すので、行き先を選んで <see cref="GoOnDate"/> を呼ぶ。
+        /// </summary>
+        public DateInvite InviteDate(string heroineId)
+        {
+            RequirePhase(DayPhase.Action, "InviteDate");
+            var date = RequireDate(heroineId);
+            var invite = new DateInvite { Date = date };
+            var def = _selector.SelectDate(heroineId, null, Progress);
+            if (def != null)
+            {
+                invite.Result = RunEvent(def, null);
+                invite.Result.DateHeroine = heroineId;
+                FinishAction(invite.Result);
+                return invite;
+            }
+
+            if (date.CallDialogueId != null)
+            {
+                invite.CallDialogue = Database.Dialogue(date.CallDialogueId);
+            }
+
+            invite.Spots = AvailableDateSpots(date);
+            return invite;
+        }
+
+        /// <summary>
+        /// デートの行き先を選ぶ。その子とその場所のイベントがあれば起き、無ければ汎用のデート
+        /// （好感度と、経験値の合計をグー・チョキ・パーにランダムに分けたもの）。これでその日の行動は終わり。
+        /// </summary>
+        public VisitResult GoOnDate(string heroineId, string placeId)
+        {
+            RequirePhase(DayPhase.Action, "GoOnDate");
+            var date = RequireDate(heroineId);
+            var spot = date.Spot(placeId);
+            if (spot == null || !spot.IsAvailable(Progress))
+            {
+                throw new InvalidOperationException(placeId + " は " + heroineId + " とのデートで今は選べません。");
+            }
+
+            var place = Database.Place(placeId);
+            var def = _selector.SelectDate(heroineId, placeId, Progress);
+            VisitResult result;
+            if (def != null)
+            {
+                result = RunEvent(def, place);
+            }
+            else
+            {
+                result = new VisitResult { Place = place, DateSpot = spot };
+                result.EventOutcome = new EventOutcome();
+                EffectsApplier.Apply(DateEffects(heroineId, spot), Progress, result.EventOutcome);
+                if (spot.DialogueId != null)
+                {
+                    result.Dialogue = Database.Dialogue(spot.DialogueId);
+                }
+
+                result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
+                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
+            }
+
+            result.DateHeroine = heroineId;
+            FinishAction(result);
+            return result;
+        }
+
+        private DateDef RequireDate(string heroineId)
+        {
+            if (heroineId == null || !Database.Dates.TryGetValue(heroineId, out var date))
+            {
+                throw new InvalidOperationException(heroineId + " とのデートはありません。");
+            }
+
+            if (!date.IsAvailable(Progress))
+            {
+                throw new InvalidOperationException(heroineId + " は今はデートに誘えません。");
+            }
+
+            return date;
+        }
+
+        private List<DateSpot> AvailableDateSpots(DateDef date)
+        {
+            var spots = new List<DateSpot>();
+            foreach (var spot in date.Spots)
+            {
+                if (spot.IsAvailable(Progress))
+                {
+                    spots.Add(spot);
+                }
+            }
+
+            return spots;
+        }
+
+        /// <summary>汎用のデートの効果。経験値は1ずつ、グー・チョキ・パーのどれかにランダムに入れる。</summary>
+        private EventEffects DateEffects(string heroineId, DateSpot spot)
+        {
+            var perHand = new int[3];
+            for (var i = 0; i < spot.Exp; i++)
+            {
+                perHand[_random.NextInt(3)]++;
+            }
+
+            var trains = new List<TrainEffect>();
+            var handIds = new[] { "gu", "choki", "pa" };
+            for (var hand = 0; hand < 3; hand++)
+            {
+                if (perHand[hand] > 0)
+                {
+                    trains.Add(new TrainEffect { Hand = handIds[hand], Gain = new TrainingGain { Exp = perHand[hand] } });
+                }
+            }
+
+            return new EventEffects
+            {
+                Affection = new Dictionary<string, int> { { heroineId, spot.Affection } },
+                Trains = trains,
+            };
+        }
+
+        private void FinishAction(VisitResult result)
+        {
+            Phase = DayPhase.AfterAction;
+#pragma warning disable 618
+            result.HasNextAction = !Calendar.IsLastDay;
+#pragma warning restore 618
         }
 
         /// <summary>イベントを1件起こして、結果をまとめる。</summary>

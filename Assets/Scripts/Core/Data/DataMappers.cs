@@ -230,9 +230,14 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"battle\"/\"battles\" と \"battlePool\" は同時に使えません。", itemPath);
             }
 
-            if (def.Timing != EventTiming.Visit && def.Place != null)
+            if (def.Timing != EventTiming.Visit && def.Timing != EventTiming.Date && def.Place != null)
             {
                 throw new DataLoadException("行動の前後に起きるイベントには \"place\" を書けません。", itemPath);
+            }
+
+            if (def.Timing == EventTiming.Date && string.IsNullOrEmpty(def.Heroine))
+            {
+                throw new DataLoadException("デートのイベント（\"timing\": \"date\"）には \"heroine\" が要ります。", itemPath);
             }
 
             if (def.EndsDay && def.Timing != EventTiming.BeforeAction)
@@ -274,9 +279,11 @@ namespace JeanKenChan.Core.Data
                     return EventTiming.BeforeAction;
                 case "after":
                     return EventTiming.AfterAction;
+                case "date":
+                    return EventTiming.Date;
                 default:
                     throw new DataLoadException(
-                        "\"timing\" は \"before\" / \"visit\" / \"after\" のどれかです（\"" + id + "\"）。", path);
+                        "\"timing\" は \"before\" / \"visit\" / \"after\" / \"date\" のどれかです（\"" + id + "\"）。", path);
             }
         }
 
@@ -430,6 +437,7 @@ namespace JeanKenChan.Core.Data
                 ForbiddenFlags = JsonFields.StringList(json, "forbiddenFlags", itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
+                DateOnly = JsonFields.OptionalBool(json, "dateOnly", itemPath),
                 TrainsHand = handId == null ? (Hand?)null : ParseHand(handId, itemPath, "trainsHand"),
                 TimeSlots = slots,
                 Gain = gainJson == null
@@ -440,6 +448,52 @@ namespace JeanKenChan.Core.Data
                         Critical = JsonFields.OptionalInt(gainJson, "critical", itemPath),
                         Cost = JsonFields.OptionalInt(gainJson, "cost", itemPath),
                     },
+            };
+        }
+
+        /// <summary>汎用のデートの好感度と経験値の合計の既定値（仮。2026-12-06）。</summary>
+        public const int DefaultDateAffection = 2;
+
+        public const int DefaultDateExp = 6;
+
+        /// <summary>dates.json の1要素（1人の子とのデート）。</summary>
+        public static DateDef Date(JsonValue json, string path)
+        {
+            var heroine = JsonFields.RequiredString(json, "heroine", path);
+            var itemPath = path + " [" + heroine + "]";
+            var spots = new List<DateSpot>();
+            foreach (var spotJson in JsonFields.ArrayMembers(json, "spots", itemPath))
+            {
+                var spot = new DateSpot
+                {
+                    Place = JsonFields.RequiredString(spotJson, "place", itemPath),
+                    DialogueId = JsonFields.OptionalString(spotJson, "dialogueId", itemPath),
+                    Affection = JsonFields.OptionalInt(spotJson, "affection", itemPath, DefaultDateAffection),
+                    Exp = JsonFields.OptionalInt(spotJson, "exp", itemPath, DefaultDateExp),
+                    RequiredFlags = JsonFields.StringList(spotJson, "requiredFlags", itemPath),
+                    DayMin = JsonFields.OptionalInt(spotJson, "dayMin", itemPath, 1),
+                    DayMax = JsonFields.OptionalInt(spotJson, "dayMax", itemPath, int.MaxValue),
+                };
+                if (spot.Affection < 0 || spot.Exp < 0)
+                {
+                    throw new DataLoadException("デートの行き先 " + spot.Place + " の \"affection\" と \"exp\" は 0 以上にしてください。", itemPath);
+                }
+
+                spots.Add(spot);
+            }
+
+            if (spots.Count == 0)
+            {
+                throw new DataLoadException("デートの行き先（\"spots\"）が1つもありません。", itemPath);
+            }
+
+            return new DateDef
+            {
+                Heroine = heroine,
+                RequiredFlags = JsonFields.StringList(json, "requiredFlags", itemPath),
+                ForbiddenFlags = JsonFields.StringList(json, "forbiddenFlags", itemPath),
+                CallDialogueId = JsonFields.OptionalString(json, "callDialogueId", itemPath),
+                Spots = spots,
             };
         }
 

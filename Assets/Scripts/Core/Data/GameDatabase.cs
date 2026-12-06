@@ -21,8 +21,11 @@ namespace JeanKenChan.Core.Data
             IReadOnlyList<DialogueDef> dialogues,
             IReadOnlyList<EnemyDef> enemies = null,
             IReadOnlyList<CharacterDef> characters = null,
-            IReadOnlyList<AbilityDef> abilities = null)
+            IReadOnlyList<AbilityDef> abilities = null,
+            IReadOnlyList<DateDef> dates = null)
         {
+            DateList = dates ?? Array.Empty<DateDef>();
+            Dates = Index(DateList, d => d.Heroine, "デート");
             AbilityList = abilities ?? Array.Empty<AbilityDef>();
             Abilities = Index(AbilityList, a => a.Id, "特殊能力");
             WeaponList = weapons ?? Array.Empty<WeaponDef>();
@@ -57,6 +60,12 @@ namespace JeanKenChan.Core.Data
         }
 
         public IReadOnlyList<EventDef> EventList { get; }
+
+        /// <summary>デート（1人の子に1つ。dates.json）。</summary>
+        public IReadOnlyList<DateDef> DateList { get; }
+
+        /// <summary>デートを、相手の子のキャラIDで引く。</summary>
+        public IReadOnlyDictionary<string, DateDef> Dates { get; }
 
         public IReadOnlyList<PlaceDef> PlaceList { get; }
 

@@ -77,6 +77,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 - `place` を省く（または `null`）と**どの場所でも**発生しうる（プロローグ・夏祭り・宇宙人などの固定イベント向け）
 - `timing` は起きるタイミング。省くと行動の中（その場所を選んだとき）。`"before"` なら行動の前（朝）、`"after"` なら行動の後（夜）。行動の前後のイベントには `place` を書けない
+- `timing` が `"date"` は**デートのイベント**（下の「dates.json」）。`heroine` が要る。`place` を省くと**誘ったとき**（電話の場面）に起き、書くと**その行き先でデートしたとき**に起きる。`place` はその子の `dates.json` の行き先に無いと読み込みでエラー
 - `weekdays` は起きる曜日（`"mon"` 〜 `"sun"` の配列）。省くとどの曜日でも。1日目は月曜
 - `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
 - `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
@@ -154,12 +155,45 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `requiredFlags` | 行けるようになるのに必要なフラグ。出会いで行き先を増やすのに使う |
 | `forbiddenFlags` | このフラグが1つでも立っていたら行けない（活動休止・閉店など） |
 | `dayMin` / `dayMax` | 行ける期間（閉店など） |
+| `dateOnly` | `true` なら**デートでしか行けない**場所。普段のお出かけの一覧に出ない |
 | `trainsHand` | 鍛えられる手。省くと**3つの手すべて**に `attack` / `critical` / `haste` が入る（経験値は入らない） |
 | `gain` | `exp` `attack` `critical` `haste` `cost` |
 
 - イベントの `place` にエリアのIDを書くと、**エリアを選んだ時点**で起きる（出会いなど）
 - 行き先のIDを書くと、その行き先を選んだときに起きる
 - **誰も立てないフラグを `requiredFlags` に書くと、読み込み時にエラーになる**（永久に行けない行き先を防ぐ）
+
+## dates.json（LIME でデート）
+
+子ごとに1つ。日常画面の「LIME」で子を選ぶ → 電話 → 行き先を選ぶ → イベントか汎用のデート。
+
+```json
+{
+  "heroine": "ribbon",
+  "requiredFlags": ["lime_ribbon"],
+  "forbiddenFlags": ["ribbon_bad"],
+  "callDialogueId": "dlg_ribbon_date_call",
+  "spots": [
+    { "place": "game_center", "dialogueId": "dlg_ribbon_date_gc", "affection": 2, "exp": 6 },
+    { "place": "riverbank" },
+    { "place": "aquarium", "requiredFlags": ["ribbon_charm"], "dayMin": 20 }
+  ]
+}
+```
+
+| 項目 | 内容 |
+|---|---|
+| `heroine` | 相手の子のキャラID（characters.json）。1人に1つ |
+| `requiredFlags` / `forbiddenFlags` | 誘える条件（LIME を交換した、など）／1つでも立っていたら誘えない（BAD のあと、など） |
+| `callDialogueId` | 誘う電話の会話。最初のノードに `"call": "その子"` を書く（かける電話として流す）。省くと電話の会話なしで行き先選びへ |
+| `spots` | 行き先の選択肢。並んだ順に出る |
+| `spots[].place` | places.json のID。**普段行けない場所（`dateOnly`・まだ解放されていない場所）も書ける**。場所の解放条件は見ない |
+| `spots[].requiredFlags` / `dayMin` / `dayMax` | この行き先を選べる条件 |
+| `spots[].dialogueId` | 汎用のデート（イベントが起きなかったとき）の会話。省くとゲームが決まった一言を出す |
+| `spots[].affection` / `exp` | 汎用のデートの好感度と経験値の合計（省くと 2 と 6）。経験値はグー・チョキ・パーに毎回ランダムに分かれる |
+
+- イベントは events.json に `"timing": "date"` で書く（上の events.json）。誘ったときのイベント（`place` なし）→ 行き先のイベント（`place` あり）→ 汎用のデート、の順に見る
+- 条件・`priority`・`repeatable` はほかのイベントと同じ。「たまに起きる」サブのデートイベントの出し方（確率など）は、サブのデートイベントを決めるときにいっしょに決める
 
 ## characters.json
 
