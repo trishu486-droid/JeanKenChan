@@ -920,6 +920,26 @@ Using the attached chibi character, draw the same character fast asleep in a sin
 
 日付が変わるときの場面。前の場面からパッと夜の部屋（日常画面と同じ部屋の夜の版）に切り替わり、画面下のななめの札の中でこのちびがスピースピー寝ている。窓の外で月が沈んで日が昇り、部屋が朝になると、左上の日付がめくれて日常画面になる。鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。ファイル名：Characters/player/player_sleep1.png・player_sleep2.png
 
+##### 寝ている枠の背景（夜）
+
+貼るもの：寝ているちびの絵（player_sleep1）
+
+```
+Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached picture (clean lineart, flat cel shading, soft colors). Do not draw the character or the bed from the attached picture; they will be layered on top later. Aspect ratio 4:3. A close-up of one wall of a young man's small Japanese apartment bedroom, seen straight on: a large aluminum-framed window in the upper middle, with a sheer white curtain pulled to one side. Through the window: the city at night under a deep blue sky with a few stars, apartment buildings with some lit windows, and a faint pink and cyan neon glow in the distance. Below the window: only the plain wall and a strip of wooden floor. Keep the lower half of the picture simple and empty, because a bed will be placed in front of it. Night lighting: the room is dim blue, lit only by the city light from the window. No people, no bed, no furniture, no text.
+```
+
+日付が変わる演出（B：枠の中の窓）。夜の部屋の上にこの枠が出て、中で寝ているちびの後ろの窓が夜から朝に変わる。下の「朝」と同じ会話で続けて作る。ファイル名：Backgrounds/sleep_panel_night.png
+
+##### 寝ている枠の背景（朝・同じ会話で）
+
+貼るもの：（貼らない。夜の絵の続きで送る）
+
+```
+Now draw exactly the same picture in the early morning: the same window, curtain, buildings, wall, floor and composition, but with bright morning sunlight, a clear light-blue sky with a few white clouds, the city in the sun, and warm sunlight falling into the room. The lower half stays simple and empty. Still no people, no bed, no text.
+```
+
+夜の絵と重ねて、ゆっくり入れ替える。窓の位置や建物がずれると目立つので、ずれていたら作り直す。ファイル名：Backgrounds/sleep_panel.png
+
 #### イベントCG（物語の山場）
 
 ##### プロローグ（雨の中、ひとり佇む）
