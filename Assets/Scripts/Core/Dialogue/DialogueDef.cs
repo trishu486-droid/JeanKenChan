@@ -46,6 +46,15 @@ namespace JeanKenChan.Core.Dialogue
 
         public IReadOnlyList<DialogueChoice> Choices { get; set; } = Array.Empty<DialogueChoice>();
 
+        /// <summary>
+        /// このフラグが全部立っているときだけ、このノードを出す。足りなければ飛ばして次へ進む。
+        /// 決勝の客席に、ファンクラブに入った王子が来ている、のような小さな差分に使う。
+        /// </summary>
+        public IReadOnlyList<string> FlagsRequired { get; set; } = Array.Empty<string>();
+
+        /// <summary>このフラグが1つでも立っていたら、このノードを飛ばす。</summary>
+        public IReadOnlyList<string> FlagsForbidden { get; set; } = Array.Empty<string>();
+
         public bool HasChoices => Choices != null && Choices.Count > 0;
     }
 

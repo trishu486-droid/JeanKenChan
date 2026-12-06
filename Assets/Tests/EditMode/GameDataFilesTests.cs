@@ -1060,6 +1060,31 @@ namespace JeanKenChan.Tests
             Assert.That(database.Events["ev_tournament_round1"].BattleEnemyIds.Single(), Is.EqualTo("en_prince"));
             Assert.That(database.Events["ev_tournament_semi"].BattleEnemyIds.Single(), Is.EqualTo("en_kazumi"));
             Assert.That(database.Events["ev_tournament_semi_inoue"].BattleEnemyIds.Single(), Is.EqualTo("en_champion"));
+
+            // 数見は手を数える AI
+            Assert.That(database.Enemy("en_kazumi").Strategy, Is.EqualTo(BattleStrategies.Counting));
+        }
+
+        [Test]
+        public void 王子のファンクラブを考えておくと決勝の客席に応援に来る()
+        {
+            var database = Load();
+            var choice = database.Dialogues["dlg_tournament_round1_win"].Nodes.Single(node => node.Id == "w8").Choices[1];
+            Assert.That(choice.Effects.SetFlags, Does.Contain("prince_fanclub"));
+
+            foreach (var id in new[] { "dlg_finals", "dlg_finals_inoue" })
+            {
+                var plain = new DialoguePlayer(database.Dialogues[id], new GameProgress());
+                plain.Advance();
+                Assert.That(plain.Current.Speaker, Is.Not.EqualTo("prince"), id);
+
+                var progress = new GameProgress();
+                progress.Flags.Add("prince_fanclub");
+                var fan = new DialoguePlayer(database.Dialogues[id], progress);
+                fan.Advance();
+                fan.Advance();
+                Assert.That(fan.Current.Speaker, Is.EqualTo("prince"), id);
+            }
         }
     }
 }

@@ -497,6 +497,8 @@ namespace JeanKenChan.Core.Data
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,
+                    FlagsRequired = JsonFields.StringList(nodeJson, "flagsRequired", itemPath),
+                    FlagsForbidden = JsonFields.StringList(nodeJson, "flagsForbidden", itemPath),
                 });
             }
 

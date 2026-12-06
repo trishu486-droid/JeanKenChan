@@ -493,6 +493,6 @@
       "wp_pa_push",
       "wp_pa_harite"
     ],
-    "strategy": "simple"
+    "strategy": "counting"
   }
 ]

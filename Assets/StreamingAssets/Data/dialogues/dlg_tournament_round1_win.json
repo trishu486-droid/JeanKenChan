@@ -49,7 +49,12 @@
         },
         {
           "text": "……考えておく",
-          "next": "w10"
+          "next": "w10",
+          "effects": {
+            "setFlags": [
+              "prince_fanclub"
+            ]
+          }
         }
       ]
     },

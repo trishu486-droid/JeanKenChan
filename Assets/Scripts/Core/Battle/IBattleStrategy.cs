@@ -53,16 +53,28 @@ namespace JeanKenChan.Core.Battle
             }
 
             var chosen = hands[_random.NextInt(hands.Count)];
+            var best = BestActionWith(engine, self, chosen);
+            if (best.HasValue)
+            {
+                return best.Value;
+            }
+
+            throw new NoAvailableActionException(self.Name + " が選べる行動がありません。");
+        }
+
+        /// <summary>その手で使える一番強いウェポン（スペシャル→サブ→メイン）。その手が出せなければ null。</summary>
+        public static BattleAction? BestActionWith(BattleEngine engine, Fighter self, Hand hand)
+        {
             foreach (var slot in SlotPreference)
             {
-                var action = new BattleAction(chosen, slot);
+                var action = new BattleAction(hand, slot);
                 if (engine.CanAct(self, action).IsAvailable)
                 {
                     return action;
                 }
             }
 
-            throw new NoAvailableActionException(self.Name + " が選べる行動がありません。");
+            return null;
         }
     }
 

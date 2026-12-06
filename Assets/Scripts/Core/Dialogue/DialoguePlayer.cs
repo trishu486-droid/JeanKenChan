@@ -17,7 +17,7 @@ namespace JeanKenChan.Core.Dialogue
         {
             _def = def ?? throw new ArgumentNullException(nameof(def));
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
-            Current = def.StartNode;
+            Current = SkipHidden(def.StartNode);
         }
 
         /// <summary>今表示すべきノード。会話が終わると null。</summary>
@@ -41,7 +41,7 @@ namespace JeanKenChan.Core.Dialogue
                 throw new InvalidOperationException("選択肢のあるノードでは Choose を呼んでください。");
             }
 
-            Current = NextOf(Current, Current.Next);
+            Current = SkipHidden(NextOf(Current, Current.Next));
         }
 
         /// <summary>選択肢を選び、その効果を進行状況に反映して次へ進む。</summary>
@@ -60,8 +60,55 @@ namespace JeanKenChan.Core.Dialogue
             var choice = Current.Choices[index];
             var outcome = new EventOutcome { EventId = _def.Id, DialogueId = _def.Id };
             EffectsApplier.Apply(choice.Effects, _progress, outcome);
-            Current = NextOf(Current, choice.Next);
+            Current = SkipHidden(NextOf(Current, choice.Next));
             return outcome;
+        }
+
+        /// <summary>
+        /// フラグの条件を満たさないノードを飛ばす。飛ばしたノードの next・end はそのまま使う
+        /// （end のノードを飛ばしたら会話は終わる）。
+        /// </summary>
+        private DialogueNode SkipHidden(DialogueNode node)
+        {
+            var guard = 0;
+            while (node != null && !IsVisible(node))
+            {
+                if (++guard > _def.Nodes.Count)
+                {
+                    throw new InvalidOperationException("会話 " + _def.Id + " で、条件つきのノードが循環しています。");
+                }
+
+                node = NextOf(node, node.Next);
+            }
+
+            return node;
+        }
+
+        private bool IsVisible(DialogueNode node)
+        {
+            if (node.FlagsRequired != null)
+            {
+                foreach (var flag in node.FlagsRequired)
+                {
+                    if (!_progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (node.FlagsForbidden != null)
+            {
+                foreach (var flag in node.FlagsForbidden)
+                {
+                    if (_progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         private DialogueNode NextOf(DialogueNode from, string explicitNext)

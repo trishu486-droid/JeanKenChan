@@ -64,6 +64,10 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **`gameOverOnLose` は Core で読むようにした**（`EventDef.GameOverOnLose`）。予選・本戦・準決勝・決勝の6つに付いている。`DayLoop` の `GameOverEventIds`（id の一覧）は、これに置きかえてほしい
 - `en_yankee_rival` のバトルの絵：今は「en_ のあと＝キャラID」なので `yankee_rival_chibi` を探してしまう。見つからなければ最初の `_` までの `yankee` で探す、などで `yankee_chibi` を出してほしい
 - 本戦1回戦は**ジャン王子**（`prince` / `en_prince`）、準決勝は**数見**（`kazumi` / `en_kazumi`）。会場の背景は新しく `arena`（星見町のアリーナ）にした
+- **敵の AI を選べるようにした**（2026-12-06）：enemies.json の `"strategy"` から `BattleStrategies.Create(name, random)` で作る。`"counting"`（数見）は、このバトルで主人公が出した手を数えて、いちばん多い手に勝つ手を7割で出す。ほかは今までの `"simple"`。`BattleScreen.Begin` の1行はこっちで直した（`new SimpleStrategy(random)` → `BattleStrategies.Create(database.Enemy(enemyId).Strategy, random)`）。Unity でのコンパイルは未確認。`BattleDebugScreen` は `SimpleStrategy` のまま
+  - そのために `BattleState.PlayerHands` / `EnemyHands`（出した手の履歴）を足した。エンジンが毎ターン記録する
+- **会話のノードに条件を付けられるようにした**：ノードに `"flagsRequired": [...]` / `"flagsForbidden": [...]` を書くと、条件を満たさないときは `DialoguePlayer` が飛ばす（飛ばしたノードの `next`・`end` はそのまま効く）。Unity が `DialoguePlayer` を通して再生していれば、何もしなくてよい
+  - 使っているところ：決勝の会話。本戦1回戦のあとに王子のファンクラブを「……考えておく」と答えると（`prince_fanclub`）、決勝の客席に王子とファンが応援に来る。4日目に王者に勝っていると（`champion_remembers`）、決勝で王者が「4日目の借りは、ここで返す」と言う
 
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
 - 立ち絵：`prince` ジャン王子（normal・smile・wink）、`kazumi` 数見（normal・smile・surprised・serious）、`edgar`（normal・happy・sad・serious）、`girl` 風船の女の子（happy・sad。normal も）、`koyama`（normal・smile・sad・blank）

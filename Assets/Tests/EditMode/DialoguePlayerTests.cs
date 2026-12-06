@@ -105,6 +105,36 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void フラグの条件を満たさないセリフは飛ばす()
+        {
+            var def = new DialogueDef("dlg_flags", new List<DialogueNode>
+            {
+                new DialogueNode { Id = "a", Text = "1", FlagsRequired = new[] { "prince_fanclub" } },
+                new DialogueNode { Id = "b", Text = "2" },
+                new DialogueNode { Id = "c", Text = "3", FlagsForbidden = new[] { "prince_fanclub" } },
+                new DialogueNode { Id = "d", Text = "4", FlagsRequired = new[] { "prince_fanclub" }, IsEnd = true },
+                new DialogueNode { Id = "e", Text = "流れてはいけない" },
+            });
+
+            var plain = new DialoguePlayer(def, new GameProgress());
+            Assert.That(plain.Current.Id, Is.EqualTo("b"), "最初のノードも飛ばす");
+            plain.Advance();
+            Assert.That(plain.Current.Id, Is.EqualTo("c"));
+            plain.Advance();
+            Assert.That(plain.IsFinished, Is.True, "end のノードを飛ばしたら会話は終わる");
+
+            var progress = new GameProgress();
+            progress.Flags.Add("prince_fanclub");
+            var fan = new DialoguePlayer(def, progress);
+            Assert.That(fan.Current.Id, Is.EqualTo("a"));
+            fan.Advance();
+            fan.Advance();
+            Assert.That(fan.Current.Id, Is.EqualTo("d"), "c は飛ばす");
+            fan.Advance();
+            Assert.That(fan.IsFinished, Is.True);
+        }
+
+        [Test]
         public void 選択肢待ちでAdvanceを呼ぶと例外()
         {
             var player = new DialoguePlayer(Sample(), new GameProgress());
