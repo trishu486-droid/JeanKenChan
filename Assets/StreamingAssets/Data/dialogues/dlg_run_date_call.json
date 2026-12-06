@@ -1,0 +1,22 @@
+{
+  "id": "dlg_run_date_call",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "るいに LIME で電話をかけた。",
+      "call": "rui"
+    },
+    {
+      "id": "c2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "もしもし。……うん、今日は空いてるよ。"
+    },
+    {
+      "id": "c3",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "どこ行こっか。"
+    }
+  ]
+}

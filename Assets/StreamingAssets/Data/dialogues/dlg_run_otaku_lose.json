@@ -1,0 +1,15 @@
+{
+  "id": "dlg_run_otaku_lose",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "口ほどにもねえな。グッズ売り場には近づくなよ。"
+    },
+    {
+      "id": "a2",
+      "text": "……もちろん、そんな約束を守るつもりはない。"
+    }
+  ]
+}

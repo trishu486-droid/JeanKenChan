@@ -1,0 +1,104 @@
+{
+  "id": "dlg_ribbon_neighbor",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "今日は、前と別の音ゲーで遊んでみた。"
+    },
+    {
+      "id": "a2",
+      "text": "ランキングの1位は、ここでも「RIBBONBONBORI」。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……このあいだの、おにーさん。"
+    },
+    {
+      "id": "a4",
+      "text": "隣の台に、私服のあの店員が座っていた。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "店員さん。今日は休み？"
+    },
+    {
+      "id": "a6",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "休み。だから、遊びに来た。"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "休みの日まで、職場に？"
+    },
+    {
+      "id": "a8",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "職場だから、台の調子が分かる。"
+    },
+    {
+      "id": "a9",
+      "text": "彼女はコインを入れて、いちばん難しい曲を選んだ。叩き終わると、ランキングの1位の欄が光る。RIBBONBONBORI。"
+    },
+    {
+      "id": "a10",
+      "speaker": "player",
+      "text": "……えっ。",
+      "choices": [
+        {
+          "text": "1位って、あんただったのか！",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "ribbon": 4
+            }
+          }
+        },
+        {
+          "text": "ランキングの名前、なんで2つくっついてるんだ？",
+          "next": "h1",
+          "effects": {
+            "affection": {
+              "ribbon": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……そう。蝶野 結。りぼんでいい。"
+    },
+    {
+      "id": "g2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "後ろのは……まあ、気にしないで。",
+      "end": true
+    },
+    {
+      "id": "h1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……蝶野 結。りぼんでいい。"
+    },
+    {
+      "id": "h2",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "後ろのは、気にしないで。……って言ったら、気にしないでくれる？"
+    },
+    {
+      "id": "h3",
+      "text": "それきり、彼女は次の曲を選んだ。",
+      "end": true
+    }
+  ]
+}

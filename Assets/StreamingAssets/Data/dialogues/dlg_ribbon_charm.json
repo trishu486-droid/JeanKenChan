@@ -1,0 +1,65 @@
+{
+  "id": "dlg_ribbon_charm",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "ゲーセンで遊んだ帰り。りぼんが、ポケットから小さなものを取り出した。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……これ、あげる。"
+    },
+    {
+      "id": "a3",
+      "text": "音符の形をしたチャームだった。ジャケッチに付けられるものらしい。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "クレーンで取った。……2個、取れたから。",
+      "choices": [
+        {
+          "text": "ありがとう。大事にする",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "ribbon": 5
+            }
+          }
+        },
+        {
+          "text": "2個目は、誰かにあげる予定だった？",
+          "next": "h1",
+          "effects": {
+            "affection": {
+              "ribbon": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "……べつに。大会、がんばって。",
+      "end": true
+    },
+    {
+      "id": "h1",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "……昔は、ね。"
+    },
+    {
+      "id": "h2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "今は、おにーさんの分。",
+      "end": true
+    }
+  ]
+}

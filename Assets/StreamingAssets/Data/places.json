@@ -22,24 +22,8 @@
   {
     "id": "riverbank",
     "name": "河原",
-    "requiredFlags": [
-      "run_outside_met"
-    ],
     "gain": {},
-    "forbiddenFlags": [
-      "run_bad"
-    ]
-  },
-  {
-    "id": "phone",
-    "name": "電話をかける",
-    "requiredFlags": [
-      "run_contact"
-    ],
-    "forbiddenFlags": [
-      "run_end"
-    ],
-    "gain": {}
+    "dateOnly": true
   },
   {
     "id": "gym_bench",
@@ -86,7 +70,6 @@
     "requiredFlags": [
       "met_ribbon"
     ],
-    "dayMax": 57,
     "gain": {
       "exp": 4
     },
@@ -127,18 +110,6 @@
     "forbiddenFlags": [
       "run_revealed"
     ]
-  },
-  {
-    "id": "call_run",
-    "name": "るんに電話",
-    "parent": "phone",
-    "requiredFlags": [
-      "run_contact"
-    ],
-    "forbiddenFlags": [
-      "run_end"
-    ],
-    "gain": {}
   },
   {
     "id": "family_restaurant",

@@ -1,0 +1,77 @@
+{
+  "id": "dlg_ribbon_coins",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "財布を出したはずみに、小銭が床にばらまかれた。"
+    },
+    {
+      "id": "a2",
+      "text": "台の下に転がりこんだ百円玉を、誰かがひょいと拾い上げる。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……はい。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "あ、ありがとう。……このあいだの店員さん。"
+    },
+    {
+      "id": "a5",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……ランキング、見上げてた人。口、開いてたよ。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "どう返す？",
+      "choices": [
+        {
+          "text": "あの1位の人、すごいよな",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "ribbon": 3
+            }
+          }
+        },
+        {
+          "text": "店員さんも、音ゲーやるの？",
+          "next": "h1",
+          "effects": {
+            "affection": {
+              "ribbon": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……そう。"
+    },
+    {
+      "id": "g2",
+      "text": "そっけない返事のわりに、彼女は少しだけ口の端を上げた。",
+      "end": true
+    },
+    {
+      "id": "h1",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……仕事中だから。"
+    },
+    {
+      "id": "h2",
+      "text": "答えになっていない答えを残して、彼女は両替機のほうへ戻っていった。",
+      "end": true
+    }
+  ]
+}

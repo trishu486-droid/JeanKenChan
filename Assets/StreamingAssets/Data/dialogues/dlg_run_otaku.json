@@ -1,0 +1,27 @@
+{
+  "id": "dlg_run_otaku",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "ライブのあと。ライブハウスの裏口に、あの客が待っていた。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "a2",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "来たな。転売屋の味方。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "転売じゃないって、首振ってただろ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "うるせえ。ジャンブレで決めようぜ。負けたほうが、二度とグッズ売り場に近づかない。"
+    }
+  ]
+}

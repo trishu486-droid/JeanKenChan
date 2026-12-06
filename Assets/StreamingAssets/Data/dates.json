@@ -1,0 +1,44 @@
+[
+  {
+    "heroine": "ribbon",
+    "requiredFlags": [
+      "lime_ribbon"
+    ],
+    "forbiddenFlags": [
+      "ribbon_bad"
+    ],
+    "callDialogueId": "dlg_ribbon_date_call",
+    "spots": [
+      {
+        "place": "game_center",
+        "dialogueId": "dlg_ribbon_date_gc",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "riverbank",
+        "dialogueId": "dlg_ribbon_date_river",
+        "affection": 4,
+        "exp": 8
+      }
+    ]
+  },
+  {
+    "heroine": "run",
+    "requiredFlags": [
+      "lime_rui"
+    ],
+    "forbiddenFlags": [
+      "run_bad"
+    ],
+    "callDialogueId": "dlg_run_date_call",
+    "spots": [
+      {
+        "place": "denkigai",
+        "dialogueId": "dlg_run_date_denkigai",
+        "affection": 4,
+        "exp": 8
+      }
+    ]
+  }
+]

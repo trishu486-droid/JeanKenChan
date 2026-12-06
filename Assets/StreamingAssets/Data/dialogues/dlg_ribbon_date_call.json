@@ -1,0 +1,27 @@
+{
+  "id": "dlg_ribbon_date_call",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "りぼんに LIME で電話をかけた。",
+      "call": "ribbon"
+    },
+    {
+      "id": "c2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……もしもし。なに。"
+    },
+    {
+      "id": "c3",
+      "speaker": "player",
+      "text": "今日、空いてる？　どこか行かないか。"
+    },
+    {
+      "id": "c4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……いいよ。どこ行く？"
+    }
+  ]
+}

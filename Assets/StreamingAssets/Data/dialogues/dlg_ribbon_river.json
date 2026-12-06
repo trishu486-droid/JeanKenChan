@@ -1,0 +1,77 @@
+{
+  "id": "dlg_ribbon_river",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "夕方の河川敷。りぼんは土手に腰をおろして、イヤホンを片方だけ耳に入れた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……ここ、たまに来るの。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "音ゲーの練習？"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "ううん。何もしないために来る。"
+    },
+    {
+      "id": "a5",
+      "text": "川の音に合わせて、彼女の指先が膝の上で小さくリズムを刻んでいる。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "なんて言う？",
+      "choices": [
+        {
+          "text": "いい場所だな",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "ribbon": 4
+            }
+          }
+        },
+        {
+          "text": "何を聞いてるんだ？",
+          "next": "h1",
+          "effects": {
+            "affection": {
+              "ribbon": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……でしょ。"
+    },
+    {
+      "id": "g2",
+      "text": "それ以上、彼女は何も言わなかった。でも帰りぎわに一度だけ、川のほうを振り返った。",
+      "end": true
+    },
+    {
+      "id": "h1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……昔の曲。もう、どこのゲーセンにも入ってない曲。"
+    },
+    {
+      "id": "h2",
+      "text": "片方のイヤホンを差し出されたけれど、なぜか受け取れなかった。",
+      "end": true
+    }
+  ]
+}

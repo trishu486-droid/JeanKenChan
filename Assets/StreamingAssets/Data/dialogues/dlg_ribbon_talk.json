@@ -23,8 +23,7 @@
         },
         {
           "text": "今日のスコアは？",
-          "next": "s1",
-          "effects": {}
+          "next": "s1"
         }
       ]
     },
@@ -39,7 +38,7 @@
       "id": "s1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "まだ足りない。全国まで、あと少し。",
+      "text": "まだ足りない。今年の大会までに、もっと。",
       "end": true
     }
   ]

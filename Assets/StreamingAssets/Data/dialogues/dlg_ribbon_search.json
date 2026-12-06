@@ -1,0 +1,263 @@
+{
+  "id": "dlg_ribbon_search",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "りぼんに LIME で電話をかけた。手首のことが、ずっと気になっていた。",
+      "call": "ribbon"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……もしもし。ごめん、今日は忙しい。"
+    },
+    {
+      "id": "a3",
+      "text": "電話の向こうで、聞き覚えのある曲が鳴っている。速いテンポ。四つ打ちのキック。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "りぼん、今どこにいる？"
+    },
+    {
+      "id": "a5",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "……家。じゃあね。"
+    },
+    {
+      "id": "a6",
+      "text": "電話が切れた。……今の曲は、ゲーセンの、あの台の曲だ。",
+      "call": "end"
+    },
+    {
+      "id": "a7",
+      "text": "ゲーセンに駆けこむと、いつもの台の前に、パーカーの背中があった。右の手首には、湿布が貼ってある。",
+      "background": "game_center"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "りぼん！　休まなきゃダメだろ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "……練習しなきゃいけないの。"
+    },
+    {
+      "id": "a10",
+      "speaker": "player",
+      "text": "どうしてそこまでして、音ゲーをやるんだよ。"
+    },
+    {
+      "id": "a11",
+      "speaker": "ribbon",
+      "expression": "angry",
+      "text": "……じゃあ、あなたは。"
+    },
+    {
+      "id": "a12",
+      "speaker": "ribbon",
+      "expression": "angry",
+      "text": "あなたは、なんでそこまでジャンブレやってるの。"
+    },
+    {
+      "id": "a13",
+      "text": "答えるより先に、彼女は台を離れて、店を飛び出していった。"
+    },
+    {
+      "id": "a14",
+      "speaker": "player",
+      "text": "……探さないと。どこへ行く？",
+      "choices": [
+        {
+          "text": "ゲーセンで待つ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "ribbon": -5
+            },
+            "setFlags": [
+              "ribbon_bad"
+            ]
+          }
+        },
+        {
+          "text": "デンキ街を探す",
+          "next": "y1",
+          "effects": {
+            "affection": {
+              "ribbon": -5
+            },
+            "setFlags": [
+              "ribbon_bad"
+            ]
+          }
+        },
+        {
+          "text": "河川敷へ行く",
+          "next": "r1",
+          "effects": {
+            "affection": {
+              "ribbon": 10
+            },
+            "setFlags": [
+              "ribbon_promise",
+              "couple_ribbon"
+            ],
+            "grantAbilities": [
+              "ab_fullcombo"
+            ],
+            "train": [
+              {
+                "hand": "pa",
+                "exp": 8
+              },
+              {
+                "exp": 4,
+                "cost": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "text": "きっと戻ってくる。そう思って、閉店まで台の前で待った。"
+    },
+    {
+      "id": "x2",
+      "text": "りぼんは、戻ってこなかった。",
+      "end": true
+    },
+    {
+      "id": "y1",
+      "text": "人ごみの中を走り回った。パーカーの背中は、どこにもなかった。",
+      "background": "denkigai_night"
+    },
+    {
+      "id": "y2",
+      "text": "その夜、LIME に既読がつくことはなかった。",
+      "end": true
+    },
+    {
+      "id": "r1",
+      "text": "夜の河川敷。土手に、小さな影が座っていた。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "r2",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "……なんで、ここ。"
+    },
+    {
+      "id": "r3",
+      "text": "立ち上がって逃げようとする彼女の腕を、つかんだ。"
+    },
+    {
+      "id": "r4",
+      "speaker": "player",
+      "text": "前に、ここに連れてきてくれただろ。"
+    },
+    {
+      "id": "r5",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "……。"
+    },
+    {
+      "id": "r6",
+      "speaker": "player",
+      "text": "さっきの答え。俺がジャンブレやってるのはな。……ジャンブレが弱いって、彼女に振られたからだ。"
+    },
+    {
+      "id": "r7",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "……は？"
+    },
+    {
+      "id": "r8",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……ふふっ。なにそれ。"
+    },
+    {
+      "id": "r9",
+      "speaker": "player",
+      "text": "笑うなよ。"
+    },
+    {
+      "id": "r10",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "ごめん。……でも、ずるい。そんなの聞いたら、話すしかないじゃん。"
+    },
+    {
+      "id": "r11",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "中学のとき、音ゲーの友達がいたの。男の子。わたしより、ずっと上手かった。"
+    },
+    {
+      "id": "r12",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "ハンドルネームは、BONBORI。……「星見町でいちばん上手い2人になろう。いつかは全国へ」って、ここで約束した。"
+    },
+    {
+      "id": "r13",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "中三の冬に、事故で、いなくなった。"
+    },
+    {
+      "id": "r14",
+      "speaker": "ribbon",
+      "expression": "sad",
+      "text": "高校の三年間、何もしなかった。何もできなかった。……やっと、もう一回叩けるようになったの。だから、あの子の分まで。"
+    },
+    {
+      "id": "r15",
+      "text": "RIBBONBONBORI。ランキングの名前は、ふたり分だった。"
+    },
+    {
+      "id": "r16",
+      "speaker": "player",
+      "text": "……だったら、ちゃんとすぐ治して、また頑張らなきゃな。"
+    },
+    {
+      "id": "r17",
+      "speaker": "player",
+      "text": "一週間休んだって、BONBORI は怒らないだろ。手が壊れたら、怒ると思うけど。"
+    },
+    {
+      "id": "r18",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "……うん。"
+    },
+    {
+      "id": "r19",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "じゃあ、約束。わたしは、今年の星見町の大会で優勝する。"
+    },
+    {
+      "id": "r20",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "おにーさんは、ジャンブレで。……お互い、絶対に優勝ね。"
+    },
+    {
+      "id": "r21",
+      "text": "指切りをしたとき、もらった音符のチャームが、ふっと光った気がした。"
+    }
+  ]
+}

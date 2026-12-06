@@ -96,7 +96,7 @@
     "dayMax": 35,
     "conditions": {
       "flagsRequired": [
-        "ribbon_gamer_known"
+        "lime_ribbon"
       ],
       "flagsForbidden": [
         "festival_done",
@@ -1157,7 +1157,7 @@
     }
   },
   {
-    "id": "ev_ribbon_night",
+    "id": "ev_ribbon_coins",
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
@@ -1168,19 +1168,109 @@
         "met_ribbon"
       ],
       "flagsForbidden": [
+        "ribbon_coins"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_ribbon_coins",
+    "effects": {
+      "setFlags": [
+        "ribbon_coins"
+      ],
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_after_hours",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_coins"
+      ],
+      "flagsForbidden": [
+        "ribbon_after_hours"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_ribbon_after_hours",
+    "effects": {
+      "setFlags": [
+        "ribbon_after_hours"
+      ],
+      "affection": {
+        "ribbon": 3
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_neighbor",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_after_hours"
+      ],
+      "flagsForbidden": [
         "ribbon_gamer_known"
       ],
       "affectionMin": null
     },
-    "priority": 50,
-    "dialogueId": "dlg_ribbon_night",
+    "priority": 90,
+    "dialogueId": "dlg_ribbon_neighbor",
     "effects": {
       "setFlags": [
         "ribbon_gamer_known"
       ],
-      "affection": {
-        "ribbon": 5
-      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_lime",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_gamer_known"
+      ],
+      "flagsForbidden": [
+        "lime_ribbon"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_ribbon_lime",
+    "effects": {
+      "setFlags": [
+        "lime_ribbon"
+      ],
       "train": [
         {
           "hand": "pa",
@@ -1195,13 +1285,13 @@
     "heroine": "ribbon",
     "place": "game_center",
     "dayMin": 1,
-    "dayMax": 54,
+    "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "ribbon_gamer_known"
+        "lime_ribbon"
       ],
       "flagsForbidden": [
-        "ribbon_end"
+        "ribbon_bad"
       ],
       "affectionMin": null
     },
@@ -1221,31 +1311,98 @@
     }
   },
   {
-    "id": "ev_ribbon_closing",
+    "id": "ev_ribbon_rest",
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 30,
-    "dayMax": 54,
+    "dayMin": 1,
+    "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "ribbon_gamer_known"
+        "ribbon_wrist"
       ],
       "flagsForbidden": [
-        "ribbon_closing_known",
-        "ribbon_end"
+        "ribbon_promise",
+        "ribbon_bad"
       ],
-      "affectionMin": 25
+      "affectionMin": null
     },
-    "priority": 60,
-    "dialogueId": "dlg_ribbon_closing",
+    "priority": 20,
+    "dialogueId": "dlg_ribbon_rest",
+    "repeatable": true,
     "effects": {
-      "setFlags": [
-        "ribbon_closing_known"
-      ],
       "train": [
         {
-          "exp": 3
+          "hand": "pa",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_river",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "ribbon",
+    "place": "riverbank",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_ribbon"
+      ],
+      "flagsForbidden": [
+        "ribbon_river_date"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_ribbon_river",
+    "effects": {
+      "setFlags": [
+        "ribbon_river_date"
+      ],
+      "affection": {
+        "ribbon": 4
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_charm",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_ribbon"
+      ],
+      "flagsForbidden": [
+        "ribbon_charm"
+      ],
+      "affectionMin": 20
+    },
+    "priority": 50,
+    "dialogueId": "dlg_ribbon_charm",
+    "effects": {
+      "setFlags": [
+        "ribbon_charm"
+      ],
+      "affection": {
+        "ribbon": 4
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 6
         }
       ]
     }
@@ -1253,33 +1410,49 @@
   {
     "id": "ev_ribbon_wrist",
     "type": "romance",
+    "timing": "date",
     "heroine": "ribbon",
-    "place": "game_center",
-    "dayMin": 45,
-    "dayMax": 54,
+    "dayMin": 20,
+    "dayMax": 56,
     "conditions": {
       "flagsRequired": [
-        "ribbon_closing_known"
+        "ribbon_river_date",
+        "ribbon_charm"
       ],
       "flagsForbidden": [
-        "ribbon_wrist_done",
-        "ribbon_end"
+        "ribbon_wrist",
+        "ribbon_bad"
       ],
       "affectionMin": 40
     },
-    "priority": 70,
-    "dialogueId": "dlg_ribbon_wrist",
-    "effects": {
-      "setFlags": [
-        "ribbon_wrist_done"
-      ]
-    }
+    "priority": 100,
+    "dialogueId": "dlg_ribbon_wrist"
+  },
+  {
+    "id": "ev_ribbon_search",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "ribbon",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_wrist"
+      ],
+      "flagsForbidden": [
+        "ribbon_promise",
+        "ribbon_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_ribbon_search"
   },
   {
     "id": "ev_ribbon_bad",
     "type": "romance",
+    "timing": "after",
     "heroine": "ribbon",
-    "place": "game_center",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -1291,48 +1464,11 @@
       ],
       "affectionMin": null
     },
-    "priority": 80,
+    "priority": 700,
     "dialogueId": "dlg_ribbon_bad",
     "effects": {
       "setFlags": [
         "ribbon_end"
-      ]
-    }
-  },
-  {
-    "id": "ev_ribbon_lastsong",
-    "type": "romance",
-    "heroine": "ribbon",
-    "place": "game_center",
-    "dayMin": 55,
-    "dayMax": 57,
-    "conditions": {
-      "flagsRequired": [
-        "ribbon_promise"
-      ],
-      "flagsForbidden": [
-        "ribbon_end"
-      ],
-      "affectionMin": null
-    },
-    "priority": 90,
-    "dialogueId": "dlg_ribbon_lastsong",
-    "effects": {
-      "setFlags": [
-        "couple_ribbon",
-        "ribbon_end"
-      ],
-      "affection": {
-        "ribbon": 10
-      },
-      "train": [
-        {
-          "exp": 13,
-          "cost": 3
-        }
-      ],
-      "grantAbilities": [
-        "ab_fullcombo"
       ]
     }
   },
@@ -1479,6 +1615,165 @@
     }
   },
   {
+    "id": "ev_run_goods",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_run"
+      ],
+      "flagsForbidden": [
+        "run_goods"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_run_goods",
+    "effects": {
+      "setFlags": [
+        "run_goods"
+      ],
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_run_otaku",
+    "type": "romance",
+    "timing": "after",
+    "heroine": "run",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_help"
+      ],
+      "flagsForbidden": [
+        "run_otaku_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 650,
+    "dialogueId": "dlg_run_otaku",
+    "battle": "en_otaku",
+    "winDialogueId": "dlg_run_otaku_win",
+    "loseDialogueId": "dlg_run_otaku_lose",
+    "onWin": {
+      "affection": {
+        "run": 3
+      },
+      "train": [
+        {
+          "exp": 3
+        },
+        {
+          "hand": "top",
+          "exp": 3
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
+    },
+    "effects": {
+      "setFlags": [
+        "run_otaku_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_run_boy",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_goods"
+      ],
+      "flagsForbidden": [
+        "lime_rui"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_run_boy",
+    "effects": {
+      "setFlags": [
+        "lime_rui"
+      ],
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_run_reveal",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "run",
+    "dayMin": 28,
+    "dayMax": 54,
+    "conditions": {
+      "flagsRequired": [
+        "lime_rui"
+      ],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 100,
+    "dialogueId": "dlg_run_reveal",
+    "effects": {
+      "setFlags": [
+        "run_revealed"
+      ]
+    }
+  },
+  {
+    "id": "ev_run_noanswer",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "run",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_revealed"
+      ],
+      "flagsForbidden": [
+        "run_outside_met",
+        "run_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_run_noanswer",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 6
+      }
+    }
+  },
+  {
     "id": "ev_run_talk",
     "type": "romance",
     "heroine": "run",
@@ -1489,7 +1784,9 @@
       "flagsRequired": [
         "met_run"
       ],
-      "flagsForbidden": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
       "affectionMin": null
     },
     "priority": 5,
@@ -1506,149 +1803,6 @@
           "critical": 2
         }
       ]
-    }
-  },
-  {
-    "id": "ev_run_stalker",
-    "type": "romance",
-    "heroine": "run",
-    "place": "live_house",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "met_run"
-      ],
-      "flagsForbidden": [
-        "run_stalker_done"
-      ],
-      "affectionMin": 15
-    },
-    "priority": 60,
-    "dialogueId": "dlg_run_stalker",
-    "battle": "en_otaku",
-    "effects": {
-      "setFlags": [
-        "run_stalker_done"
-      ]
-    },
-    "onWin": {
-      "affection": {
-        "run": 5
-      }
-    },
-    "onLose": {
-      "affection": {
-        "run": 2
-      }
-    }
-  },
-  {
-    "id": "ev_run_contact",
-    "type": "romance",
-    "heroine": "run",
-    "place": "live_house",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_stalker_done"
-      ],
-      "flagsForbidden": [
-        "run_contact"
-      ],
-      "affectionMin": null
-    },
-    "priority": 60,
-    "dialogueId": "dlg_run_contact",
-    "effects": {
-      "setFlags": [
-        "run_contact"
-      ],
-      "affection": {
-        "run": 5
-      }
-    }
-  },
-  {
-    "id": "ev_run_call",
-    "type": "romance",
-    "heroine": "run",
-    "place": "call_run",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_contact"
-      ],
-      "flagsForbidden": [
-        "run_revealed"
-      ],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_run_call",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "run": 4
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 4
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_run_reveal",
-    "type": "romance",
-    "heroine": "run",
-    "place": "live_house",
-    "dayMin": 28,
-    "dayMax": 54,
-    "conditions": {
-      "flagsRequired": [
-        "run_contact"
-      ],
-      "flagsForbidden": [
-        "run_revealed"
-      ],
-      "affectionMin": 40
-    },
-    "priority": 80,
-    "dialogueId": "dlg_run_reveal",
-    "effects": {
-      "setFlags": [
-        "run_revealed"
-      ]
-    }
-  },
-  {
-    "id": "ev_run_noanswer",
-    "type": "romance",
-    "heroine": "run",
-    "place": "call_run",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_revealed"
-      ],
-      "flagsForbidden": [
-        "run_outside_met",
-        "run_end"
-      ],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_run_noanswer",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "run": 6
-      }
     }
   },
   {
@@ -1672,6 +1826,61 @@
     "effects": {
       "setFlags": [
         "run_outside_met"
+      ]
+    }
+  },
+  {
+    "id": "ev_rui_date1",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "run",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [
+        "rui_date1_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_rui_date1",
+    "effects": {
+      "setFlags": [
+        "rui_date1_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_rui_talk",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "run",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 10,
+    "dialogueId": "dlg_rui_talk",
+    "repeatable": true,
+    "effects": {
+      "affection": {
+        "run": 4
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 8
+        }
       ]
     }
   },
@@ -1733,37 +1942,6 @@
       ],
       "grantAbilities": [
         "ab_centerpiece"
-      ]
-    }
-  },
-  {
-    "id": "ev_rui_talk",
-    "type": "romance",
-    "heroine": "run",
-    "place": "riverbank",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_outside_met"
-      ],
-      "flagsForbidden": [
-        "run_bad"
-      ],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_rui_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "run": 6
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 12
-        }
       ]
     }
   },

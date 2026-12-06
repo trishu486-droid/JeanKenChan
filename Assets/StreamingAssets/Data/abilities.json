@@ -156,7 +156,7 @@
     "max": 100,
     "obtain": {
       "type": "event",
-      "eventId": "ev_ribbon_lastsong"
+      "eventId": "ev_ribbon_search"
     }
   },
   {

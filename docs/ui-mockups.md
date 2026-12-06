@@ -126,7 +126,7 @@ A UI design mockup for an anime-style game on PC, 1920x1080, 16:9 landscape. Sam
 
 ## 5. 電話の画面
 
-るんのルートで「電話をかける」がある。会話画面の上にスマホを重ねる形か、スマホ画面そのものにするか。
+~~るんのルートで「電話をかける」がある。~~（2026-12-07 に無くした。電話は LIME の電話の見せ方にまとめた）会話画面の上にスマホを重ねる形か、スマホ画面そのものにするか。
 
 ```
 A UI design mockup for an anime-style visual novel game on PC, 1920x1080, 16:9 landscape. The game is a summer-vacation romance adventure. Clean, modern game UI with sky blue and cyan accents. No logos, no watermarks, no real phone brands.

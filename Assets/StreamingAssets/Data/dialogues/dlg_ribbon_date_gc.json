@@ -1,0 +1,15 @@
+{
+  "id": "dlg_ribbon_date_gc",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "りぼんとゲーセンで遊んだ。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……さっきより、0.02秒早くなった。おにーさん、意外と伸びる。"
+    }
+  ]
+}

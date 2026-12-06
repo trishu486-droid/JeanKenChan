@@ -3,52 +3,58 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "夕方の河原。フードを深くかぶった青年が、ひとりで川を見ていた。"
+      "text": "夕方のデンキ街。高架下の自販機の前に、帽子とマスクの青年が立っていた。",
+      "background": "denkigai"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "……るん？"
+      "text": "……るい？"
     },
     {
       "id": "a3",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "……その名前、もう呼ばないで。るい。月島 瑠偉。それが、僕の名前。"
+      "text": "……見つかっちゃった。"
     },
     {
       "id": "a4",
       "speaker": "rui",
       "expression": "normal",
-      "text": "電話、ずっと出なくてごめん。……留守電、全部聞いてた。"
+      "text": "月島 瑠偉。それが、僕のほんとの名前。るんでも、グッズ売り場の男の子でもなくて。"
     },
     {
       "id": "a5",
       "speaker": "rui",
-      "expression": "sad",
-      "text": "僕ね、男の人が好きなんだ。でも、こんな僕じゃ誰にも好きになってもらえないって、ずっと思ってた。"
+      "expression": "normal",
+      "text": "電話、ずっと出なくてごめん。……留守電、全部聞いてた。"
     },
     {
       "id": "a6",
       "speaker": "rui",
       "expression": "sad",
-      "text": "かわいくなれば、好きになってもらえる。だから、るんになった。"
+      "text": "僕ね、男の人が好きなんだ。でも、こんな僕じゃ誰にも好きになってもらえないって、ずっと思ってた。"
     },
     {
       "id": "a7",
       "speaker": "rui",
       "expression": "sad",
-      "text": "るんは、僕が好かれるための着ぐるみだったんだ。……でも、ステージは本当に好きだった。"
-    },
-    {
-      "id": "a8",
-      "speaker": "rui",
-      "expression": "normal",
-      "text": "……君は？ 男だって知って、どう思った？"
+      "text": "かわいくなれば、好きになってもらえる。だから、るんになった。"
     },
     {
       "id": "a9",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "るんは、僕が好かれるための着ぐるみだった。……でも、ステージは本当に好きだった。"
+    },
+    {
+      "id": "a10",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……君は？　男だって知って、どう思った？"
+    },
+    {
+      "id": "a11",
       "speaker": "player",
       "text": "どう答える？",
       "choices": [
@@ -98,8 +104,7 @@
     },
     {
       "id": "x2",
-      "speaker": null,
-      "text": "彼はフードをかぶり直して、背を向けた。",
+      "text": "彼は帽子を深くかぶり直して、背を向けた。",
       "end": true
     },
     {
@@ -110,7 +115,6 @@
     },
     {
       "id": "y2",
-      "speaker": null,
       "text": "それきり、彼は何も言わなかった。",
       "end": true
     },

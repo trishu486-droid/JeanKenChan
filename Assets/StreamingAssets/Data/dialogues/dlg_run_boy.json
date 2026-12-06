@@ -1,0 +1,122 @@
+{
+  "id": "dlg_run_boy",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "ライブの前。物販の列の後ろに、見覚えのある帽子とマスクがあった。"
+    },
+    {
+      "id": "a2",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……あ。このあいだの。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "今日は、からまれてないか？"
+    },
+    {
+      "id": "a4",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。……この前は、ありがとう。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "名前、聞いてもいいか？"
+    },
+    {
+      "id": "a6",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……るい。"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "るい、か。誰推し？"
+    },
+    {
+      "id": "a8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……るん。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "俺も！　……いや、俺はまだ新参だけど。"
+    },
+    {
+      "id": "a10",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ふふ。じゃあ、同じだね。……るんの、どこが好き？",
+      "choices": [
+        {
+          "text": "いつも全力の笑顔",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "run": 2
+            }
+          }
+        },
+        {
+          "text": "完璧すぎて、ちょっと心配になるところ",
+          "next": "t1",
+          "effects": {
+            "affection": {
+              "run": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……そっか。笑顔、かあ。",
+      "next": "m1"
+    },
+    {
+      "id": "t1",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……え。"
+    },
+    {
+      "id": "t2",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "……そんなふうに、見えるんだ。"
+    },
+    {
+      "id": "m1",
+      "text": "そのとき、るいのポケットで電話が鳴った。"
+    },
+    {
+      "id": "m2",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "ごめん、急用。……行かなきゃ。"
+    },
+    {
+      "id": "m3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……ねえ。LIME、教えてくれる？　また、話したい。"
+    },
+    {
+      "id": "m4",
+      "text": "るいと LIME を交換した。アイコンは、どこかのライブハウスの天井の写真だった。"
+    },
+    {
+      "id": "m5",
+      "text": "彼が走っていったのは、なぜか楽屋口のほうだった。"
+    }
+  ]
+}

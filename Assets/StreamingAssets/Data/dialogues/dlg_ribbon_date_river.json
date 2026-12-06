@@ -1,0 +1,15 @@
+{
+  "id": "dlg_ribbon_date_river",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "りぼんと河川敷を歩いた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……ここ、風が気持ちいいね。"
+    }
+  ]
+}
