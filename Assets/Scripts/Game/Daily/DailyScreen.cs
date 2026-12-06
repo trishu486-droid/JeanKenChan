@@ -25,6 +25,9 @@ namespace JeanKenChan.Game.Daily
         /// <summary>LIME であきに電話する（アドバイス。行動は使わない）。</summary>
         Lime,
 
+        /// <summary>LIME で子をデートに誘う（<see cref="DailyChoice.Date"/>。1日の行動を使う）。</summary>
+        Date,
+
         /// <summary>知り合った子の好感度を見る。</summary>
         Affection,
 
@@ -43,6 +46,9 @@ namespace JeanKenChan.Game.Daily
         public DailyChoiceKind Kind;
         public PlaceDef Area;
         public PlaceDef Spot;
+
+        /// <summary>デートに誘う子（<see cref="DailyChoiceKind.Date"/> のとき）。</summary>
+        public DateDef Date;
     }
 
     /// <summary>
@@ -51,6 +57,7 @@ namespace JeanKenChan.Game.Daily
     /// 形はジャケッチの画面と同じ決まり（ななめのカード、左に色のブロック、大きな見出し、主役の絵、キーの案内）で、色は町の中用（マンガのインク）。
     ///   左上 … 大きな日付と曜日、決勝まであと何日
     ///   下   … 列が3つ。今日は？（出かける・ジャケッチ・ステータス・好感度・LIME・セーブ）→ どこへ？（エリア）→ エリアの中の行き先
+    ///           LIME は2列目が「だれに？」（あきに電話する・誘える子。顔の絵のカード）。子を選ぶとデート（handoff.md の 18）
     ///           出かける以外は行動を使わない（選ぶと DayLoop がその画面や会話を出して、またここに戻る）
     ///           いま選んでいるものは黄色、前の列で選んだもの（道すじ）はクリーム色
     ///   右下 … 選んでいる行き先の詳細（場所の絵が主役。鍛えられる手や上がるもの）と、決めるボタン
@@ -74,7 +81,7 @@ namespace JeanKenChan.Game.Daily
         private static readonly Color Shadow = Rgba(0, 0, 0, 0.55f);
 
         private static readonly string[] TopItems = { "出かける", "ジャケッチ", "ステータス", "好感度", "LIME", "セーブ" };
-        private static readonly string[] TopSubs = { null, "アーツとチャーム", "手のレベル・メモリ", "知り合った子", "あきに電話", "ここまでを記録" };
+        private static readonly string[] TopSubs = { null, "アーツとチャーム", "手のレベル・メモリ", "知り合った子", "電話・デート", "ここまでを記録" };
 
         /// <summary>「出かける」以外の項目で選ぶもの（TopItems と同じ並び。0 番の出かけるは使わない）。</summary>
         private static readonly DailyChoiceKind[] TopKinds =
@@ -88,7 +95,7 @@ namespace JeanKenChan.Game.Daily
             "ジャケッチを開いて、アーツとチャームをセットする。",
             "手のレベル・メモリ・チャームを見る。",
             "知り合った子の好感度を見る。",
-            "LIME であきに電話する。どこかで何かあれば、うわさ程度に教えてくれる。行動は使わない。",
+            "LIME で電話する。あきにはアドバイスを聞ける。仲よくなった子は、デートに誘える。",
             "ここまでをセーブする。ゲームオーバーになったら、最後にセーブしたところからやり直し。",
         };
 
@@ -104,7 +111,13 @@ namespace JeanKenChan.Game.Daily
         /// <summary>選んでいるカードのまわりの白い光（チョキの黄の面と、選んでいる黄色を見分けるため）。</summary>
         private static readonly Color CursorGlow = Rgba(255, 255, 255, 0.9f);
 
-        private static readonly string[] TopButtons = { null, "開く", "見る", "見る", "電話する", "セーブする" };
+        private static readonly string[] TopButtons = { null, "開く", "見る", "見る", "相手を選ぶ", "セーブする" };
+
+        /// <summary>TopItems の中の LIME の位置。</summary>
+        private const int LimeIndex = 4;
+
+        /// <summary>LIME の「だれに？」の先頭（アドバイスをくれるあき）。</summary>
+        private const string AdviserId = "aki";
 
         [SerializeField]
         private ArtLibrary _art;
@@ -128,6 +141,9 @@ namespace JeanKenChan.Game.Daily
         private Action<DailyChoice> _onChosen;
         private readonly List<PlaceDef> _areas = new List<PlaceDef>();
         private readonly List<List<PlaceDef>> _spots = new List<List<PlaceDef>>();
+
+        /// <summary>今誘える子（LIME の「だれに？」で、あきの下に並べる）。</summary>
+        private readonly List<DateDef> _dates = new List<DateDef>();
 
         /// <summary>操作している列（0 今日は？、1 どこへ？、2 行き先）。</summary>
         private int _focus;
@@ -173,6 +189,9 @@ namespace JeanKenChan.Game.Daily
                 // エリアでイベントが起きるときは、選んだらすぐ起きるので、中の行き先は出さない
                 _spots.Add(session.PeekEvent(area.Id) == null ? session.AvailableSpots(area.Id) : new List<PlaceDef>());
             }
+
+            _dates.Clear();
+            _dates.AddRange(session.AvailableDates());
 
             if (resetCursor)
             {
@@ -456,6 +475,12 @@ namespace JeanKenChan.Game.Daily
 
         private bool GoingOut => _cursor[0] == 0;
 
+        /// <summary>1列目で LIME を選んでいる（2列目は「だれに？」）。</summary>
+        private bool Calling => _cursor[0] == LimeIndex;
+
+        /// <summary>「だれに？」の数（あき＋誘える子）。</summary>
+        private int ContactCount => 1 + _dates.Count;
+
         private PlaceDef CurrentArea => _areas.Count > 0 ? _areas[Mathf.Clamp(_cursor[1], 0, _areas.Count - 1)] : null;
 
         private List<PlaceDef> CurrentSpots => _areas.Count > 0 ? _spots[Mathf.Clamp(_cursor[1], 0, _areas.Count - 1)] : new List<PlaceDef>();
@@ -467,9 +492,9 @@ namespace JeanKenChan.Game.Daily
                 case 0:
                     return TopItems.Length;
                 case 1:
-                    return _areas.Count;
+                    return GoingOut ? _areas.Count : Calling ? ContactCount : 0;
                 default:
-                    return CurrentSpots.Count;
+                    return GoingOut ? CurrentSpots.Count : 0;
             }
         }
 
@@ -505,7 +530,14 @@ namespace JeanKenChan.Game.Daily
             switch (_focus)
             {
                 case 0:
-                    if (!GoingOut)
+                    if (Calling)
+                    {
+                        _focus = 1;
+                        _cursor[1] = Mathf.Clamp(_cursor[1], 0, ContactCount - 1);
+                        SePlayer.Play(SeIds.Cursor);
+                        Refresh();
+                    }
+                    else if (!GoingOut)
                     {
                         Choose(new DailyChoice { Kind = TopKinds[_cursor[0]] });
                     }
@@ -518,7 +550,14 @@ namespace JeanKenChan.Game.Daily
 
                     break;
                 case 1:
-                    if (CurrentSpots.Count > 0)
+                    if (Calling)
+                    {
+                        var contact = _cursor[1];
+                        Choose(contact == 0
+                            ? new DailyChoice { Kind = DailyChoiceKind.Lime }
+                            : new DailyChoice { Kind = DailyChoiceKind.Date, Date = _dates[contact - 1] });
+                    }
+                    else if (CurrentSpots.Count > 0)
                     {
                         _focus = 2;
                         _cursor[2] = Mathf.Clamp(_cursor[2], 0, CurrentSpots.Count - 1);
@@ -652,6 +691,18 @@ namespace JeanKenChan.Game.Daily
                     }
                 }
             }
+            else if (Calling)
+            {
+                // だれに？（あきに電話する・誘える子）
+                var column2 = MakeColumn("dl-col2", "だれに？");
+                for (var i = 0; i < ContactCount; i++)
+                {
+                    var id = ContactId(i);
+                    var name = ContactName(i);
+                    column2.Add(MakeCard(1, i, name, i == 0 ? "アドバイス" : "デートに誘う", CharacterFaces.Get(_art, id), name, false,
+                        blockColor: ContactColor(i)));
+                }
+            }
 
             BuildDetail();
             BuildKeys();
@@ -677,7 +728,8 @@ namespace JeanKenChan.Game.Daily
         /// カード1枚。plain なら左に種類の色のブロックと絵（ButtonIcons。iconColor があればその色。icon が無ければ細い赤のブロック）、
         /// そうでなければ場所の絵（無ければ頭の1文字）。選んでいるカードは黄色に塗り、右にずらし、まわりを白く光らせる。
         /// </summary>
-        private JkShape MakeCard(int column, int index, string name, string sub, Texture2D image, string letterSource, bool plain, string icon = null, Color? iconColor = null)
+        private JkShape MakeCard(int column, int index, string name, string sub, Texture image, string letterSource, bool plain, string icon = null,
+            Color? iconColor = null, Color? blockColor = null)
         {
             var cursor = _focus == column && _cursor[column] == index;
             var path = _focus > column && _cursor[column] == index;
@@ -721,6 +773,11 @@ namespace JeanKenChan.Game.Daily
                 if (image != null)
                 {
                     card.BlockImage = image;
+                    if (blockColor.HasValue)
+                    {
+                        // 透けているところ（顔の絵のまわり）の色
+                        card.BlockA = card.BlockB = blockColor.Value;
+                    }
                 }
                 else
                 {
@@ -780,14 +837,37 @@ namespace JeanKenChan.Game.Daily
             _detail.Clear();
             string name;
             string area = null;
-            Texture2D photo = null;
+            Texture photo = null;
+            Color? photoColor = null;
             string letter;
             string button;
             var chips = new List<(string text, Color color, bool light)>();
             string desc = null;
             string icon = null;
 
-            if (!GoingOut)
+            if (Calling && _focus >= 1)
+            {
+                var contact = _cursor[1];
+                name = ContactName(contact);
+                letter = name.Substring(0, 1);
+                photo = CharacterFaces.Get(_art, ContactId(contact), "smile");
+                photoColor = ContactColor(contact);
+                if (contact == 0)
+                {
+                    chips.Add(("アドバイス", Cream, true));
+                    chips.Add(("行動は使わない", Ink, false));
+                    desc = "どこかで何かあれば、うわさ程度に教えてくれる。";
+                    button = "電話する";
+                }
+                else
+                {
+                    chips.Add(("デート", ButtonIcons.Heart, false));
+                    chips.Add(("好感度 " + _session.Progress.AffectionOf(ContactId(contact)), Ink, false));
+                    desc = "電話でデートに誘う。行き先は、電話のあとで決める。1日の行動を使う。";
+                    button = "誘う";
+                }
+            }
+            else if (!GoingOut)
             {
                 name = TopItems[_cursor[0]];
                 letter = name.Substring(0, 1);
@@ -852,6 +932,11 @@ namespace JeanKenChan.Game.Daily
                 pickingMode = PickingMode.Ignore,
             };
             frame.AddToClassList("dl-photo");
+            if (photoColor.HasValue)
+            {
+                frame.FillA = frame.FillB = photoColor.Value;
+            }
+
             if (photo != null)
             {
                 frame.BlockImage = photo;
@@ -953,6 +1038,24 @@ namespace JeanKenChan.Game.Daily
             var open = name.IndexOf('（');
             var close = name.LastIndexOf('）');
             return open > 0 && close > open ? name.Substring(open + 1, close - open - 1) : null;
+        }
+
+        /// <summary>「だれに？」の i 番目のキャラID（0 はあき）。</summary>
+        private string ContactId(int index)
+        {
+            return index == 0 ? AdviserId : _dates[index - 1].Heroine;
+        }
+
+        private string ContactName(int index)
+        {
+            var id = ContactId(index);
+            return _session.Database.SpeakerName(id) ?? id;
+        }
+
+        /// <summary>顔の絵の透けているところの色：あきは LIME の緑、デートの子は好感度のピンク。</summary>
+        private static Color ContactColor(int index)
+        {
+            return index == 0 ? ButtonIcons.People : ButtonIcons.Heart;
         }
 
         private static string TrainsText(PlaceDef place)

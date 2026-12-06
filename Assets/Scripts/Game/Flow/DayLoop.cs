@@ -28,6 +28,7 @@ namespace JeanKenChan.Game.Flow
     ///   朝: BeginDay → 朝の強制イベント（あれば会話・バトル）
     ///   行動: 日常の画面（<see cref="DailyScreen"/>）でエリア → 行き先を選ぶ → イベントかトレーニング。
     ///         ジャケッチ・ステータス・好感度・LIME（あきのヒント）・セーブは行動を使わない
+    ///         LIME で子を誘うとデート（電話 → 行き先を選ぶ → イベントか汎用のデート。行動を使う。handoff.md の 18）
     ///   夜: EndDay → 夜の強制イベント → 翌日（今日のふりかえりは出さない）
     ///
     /// 始めるときはタイトル（<see cref="TitleScreen"/>）：メニュー → ストーリー → つづきから／はじめから（名前を決める）。
@@ -485,6 +486,39 @@ namespace JeanKenChan.Game.Flow
                     case DailyChoiceKind.Lime:
                         yield return LimeCall(Talks.LimeHint(_session, _random));
                         continue;
+                    case DailyChoiceKind.Date:
+                    {
+                        var heroine = chosen.Date.Heroine;
+                        var invite = _session.InviteDate(heroine);
+                        _screen.SetBackground(_roomBackgroundId);
+                        if (!invite.NeedsSpotChoice)
+                        {
+                            // 誘ったときのイベント（断られた、など）。これで行動は終わり
+                            _record.MarkUnsaved();
+                            yield return PlayEvent(invite.Result, _roomBackgroundId, outgoingCall: true);
+                            yield break;
+                        }
+
+                        if (invite.CallDialogue != null)
+                        {
+                            yield return LimeCall(invite.CallDialogue);
+                        }
+
+                        if (invite.Spots.Count == 0)
+                        {
+                            // 選べる行き先が無い（データの書きまちがい）。行動は使わずに戻る
+                            continue;
+                        }
+
+                        _screen.SetBackground(_roomBackgroundId);
+                        var spots = invite.Spots;
+                        yield return Menu(SpeakerName(heroine) + "と、どこに行こう？",
+                            spots.Select(s => PlainName(_database.Place(s.Place).Name)).ToList());
+                        var place = _database.Place(spots[_lastChoice].Place);
+                        _record.MarkUnsaved();
+                        yield return PlayVisit(_session.GoOnDate(heroine, place.Id), place);
+                        yield break;
+                    }
                     case DailyChoiceKind.Save:
                         _screen.SetBackground(_roomBackgroundId);
                         SaveGame();
@@ -587,6 +621,13 @@ namespace JeanKenChan.Game.Flow
 
             _screen.SetBackground(background);
 
+            // 汎用のデート（その子とその場所のイベントが無かった）
+            if (result.DateHeroine != null)
+            {
+                yield return PlayDateOutcome(result, place, background);
+                yield break;
+            }
+
             // ジムのメニュー：白い縁の枠の中でちびが特訓 → 経験値の札（decisions.md「ジムの特訓の演出」）
             var gym = GymTrainingLook.For(place.Id, place.Parent, place.Name);
             if (result.Training != null && gym != null)
@@ -614,13 +655,37 @@ namespace JeanKenChan.Game.Flow
             yield return Pages(lines);
         }
 
+        /// <summary>
+        /// 汎用のデート：会話（無ければ「〇〇と△△で楽しくすごした。」）→ 好感度と経験値（ジム・イベントと同じ書き方）。
+        /// </summary>
+        private IEnumerator PlayDateOutcome(VisitResult result, PlaceDef place, string background)
+        {
+            if (result.Dialogue != null)
+            {
+                yield return PlayDialogue(result.Dialogue, background);
+                _screen.SetBackground(background);
+            }
+            else
+            {
+                yield return Message(SpeakerName(result.DateHeroine) + "と" + PlainName(place.Name) + "で楽しくすごした。");
+            }
+
+            var lines = OutcomeLines(result.EventOutcome);
+            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
+            if (lines.Count > 0)
+            {
+                yield return Pages(lines);
+            }
+        }
+
         // ---- イベント・バトル ----
 
-        private IEnumerator PlayEvent(VisitResult result, string background)
+        /// <param name="outgoingCall">会話の電話を、主人公からかける電話として流す（デートに誘ったときのイベント）。</param>
+        private IEnumerator PlayEvent(VisitResult result, string background, bool outgoingCall = false)
         {
             if (result.HasDialogue)
             {
-                yield return PlayDialogue(result.Dialogue, background);
+                yield return PlayDialogue(result.Dialogue, background, outgoingCall);
             }
 
             // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
@@ -894,6 +959,18 @@ namespace JeanKenChan.Game.Flow
             return lines;
         }
 
+        private string SpeakerName(string characterId)
+        {
+            return _database.SpeakerName(characterId) ?? characterId;
+        }
+
+        /// <summary>「駅前広場（野良試合）」→「駅前広場」。</summary>
+        private static string PlainName(string name)
+        {
+            var index = name.IndexOf('（');
+            return index > 0 ? name.Substring(0, index) : name;
+        }
+
         private static string TrainsLabel(PlaceDef place)
         {
             return place.TrainsHand.HasValue ? "（" + HandLabel(place.TrainsHand.Value) + "）" : string.Empty;
@@ -944,10 +1021,10 @@ namespace JeanKenChan.Game.Flow
             }
         }
 
-        private IEnumerator PlayDialogue(DialogueDef dialogue, string background)
+        private IEnumerator PlayDialogue(DialogueDef dialogue, string background, bool outgoingCall = false)
         {
             var finished = false;
-            _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), background, () => finished = true);
+            _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), background, () => finished = true, outgoingCall);
 
             // 通話中のまま終わったら、「通話終了」の枠がしまわれるまで待つ
             while (!finished || _screen.IsPhoneShowing)
