@@ -32,7 +32,7 @@
 | 宇宙人 | 青白い光 | たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている |
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 | エドガー | ネオングリーンとさび色 | ネオングリーンのモヒカンと、両腕にじゃらじゃら巻いた分解途中のスマートウォッチ |
-| 風船の女の子 | 赤（風船）と黄色 | 赤い風船と、麦わら帽子 |
+| 風船の女の子 | 赤（風船）と水色 | 赤い風船と、水色のボーダーTシャツ |
 | 小山 | 濃紺と銀 | 仕立てのいい濃紺のスーツと、襟の小さな星のピンバッジ |
 | ジャン王子 | 白と金 | 白いジャケットと、口にくわえた赤いバラ |
 | 数見 | 白と青緑 | 白衣と、手にしたタブレット |
@@ -610,9 +610,9 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 #### 風船の女の子（（名前は出さない）・7）
 
 - 攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）
-- イメージカラー：赤（風船）と黄色
-- ワンポイント：赤い風船と、麦わら帽子
-- 子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく見えるので、黄色いTシャツとデニムのショートオーバーオールにした。赤は風船だけ。
+- イメージカラー：赤（風船）と水色
+- ワンポイント：赤い風船と、水色のボーダーTシャツ
+- 子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく、黄色いTシャツとデニムはなーちゃんとかぶるので、水色のボーダーTシャツと紺の短パンにした。赤は風船だけ。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -621,7 +621,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, standing with her feet apart, holding the string of one red balloon in one hand and making a proud V sign with the other.
 
-Character: an ordinary, energetic little girl about 7 years old who lives in the neighborhood, sporty and full of energy. Fair, light skin like other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two short, bouncy pigtails tied with yellow hair ties, a few loose strands, big round dark-brown eyes, a band-aid on one cheek. A straw hat with a yellow ribbon pushed back on her head, a sunny yellow short-sleeve T-shirt with a small sunflower print, light-blue denim overall shorts, white socks, and colorful sneakers. One red balloon on a white string floats above her. A bright, cheerful, active summer look. Not a skirt, not a white blouse with a red skirt, nothing that looks like a ghost story or a doll. An original design, not resembling any famous anime character.
+Character: an ordinary, energetic little girl about 7 years old who lives in the neighborhood. Fair, light skin like other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two short, bouncy pigtails tied with light-blue hair ties, big round dark-brown eyes, a band-aid on one cheek. A straw hat with a light-blue ribbon pushed back on her head, a light-blue and white horizontal-striped T-shirt, navy blue shorts, a small crossbody pouch shaped like a cat's face, white socks, and white sneakers with light-blue lines. One red balloon on a white string floats above her. A cool, sporty, boyish summer look in blue and white, so the red balloon stands out. No yellow clothes, no denim, no overalls, no sunflowers, no skirt. Nothing that looks like a ghost story or a doll. An original design, not resembling any famous anime character.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```

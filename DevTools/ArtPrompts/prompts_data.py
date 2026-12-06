@@ -409,20 +409,22 @@ CHARACTERS = [
     ),
     dict(
         id="balloongirl", name="風船の女の子", full="（名前は出さない）", age=7, role="攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）",
-        color=("赤（風船）と黄色", "#E0413A"), point="赤い風船と、麦わら帽子",
+        color=("赤（風船）と水色", "#E0413A"), point="赤い風船と、水色のボーダーTシャツ",
         pos="her", child=True,
         pose="standing with her feet apart, holding the string of one red balloon in one hand and making a proud V sign with the other.",
-        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood, sporty and full of "
-              "energy. Fair, light skin like other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two short, bouncy pigtails tied with yellow hair ties, a few "
-              "loose strands, big round dark-brown eyes, a band-aid on one cheek. A straw hat with a yellow ribbon pushed "
-              "back on her head, a sunny yellow short-sleeve T-shirt with a small sunflower print, light-blue denim "
-              "overall shorts, white socks, and colorful sneakers. One red balloon on a white string floats above her. "
-              "A bright, cheerful, active summer look. Not a skirt, not a white blouse with a red skirt, nothing that "
-              "looks like a ghost story or a doll. An original design, not resembling any famous anime character."),
+        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood. Fair, light skin like "
+              "other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two "
+              "short, bouncy pigtails tied with light-blue hair ties, big round dark-brown eyes, a band-aid on one cheek. "
+              "A straw hat with a light-blue ribbon pushed back on her head, a light-blue and white horizontal-striped "
+              "T-shirt, navy blue shorts, a small crossbody pouch shaped like a cat's face, white socks, and white "
+              "sneakers with light-blue lines. One red balloon on a white string floats above her. A cool, sporty, "
+              "boyish summer look in blue and white, so the red balloon stands out. No yellow clothes, no denim, no "
+              "overalls, no sunflowers, no skirt. Nothing that looks like a ghost story or a doll. An original design, "
+              "not resembling any famous anime character."),
         expressions=[],
         extras=[],
         chibi=None,
-        note="子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく見えるので、黄色いTシャツとデニムのショートオーバーオールにした。赤は風船だけ。",
+        note="子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく、黄色いTシャツとデニムはなーちゃんとかぶるので、水色のボーダーTシャツと紺の短パンにした。赤は風船だけ。",
     ),
     dict(
         id="koyama", name="小山", full="小山 昴（こやま すばる）", age=32, role="攻略対象外・星見電機の若社長（宇宙人に洗脳されている。59日目に戦う）",
@@ -1487,7 +1489,7 @@ EXPRESSION_SETS = {
         ("にっこり（勝った）", "happy", "a big, proud smile showing a missing front tooth",
          "holding the balloon string up high with one hand and waving with the other"),
         ("さみしい（しぼんだ風船）", "sad", "quiet and lonely, looking down",
-         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching the strap of her overalls"),
+         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching the strap of her cat pouch"),
     ],
     "shal": [
         ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
@@ -1517,9 +1519,9 @@ KEEP_DETAILS = {
     "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
               "forehead; tiny antenna over one ear; rust-orange jumpsuit tied at the waist over a black tank top; soldering iron in "
               "a holster; opened-up smartwatches on both forearms; fingerless gloves"),
-    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; black hair in two short pigtails with yellow hair ties; dark-brown "
-                    "eyes; fair light skin (not tanned); band-aid on one cheek; straw hat with a yellow ribbon; yellow T-shirt with a small sunflower print; light-blue "
-                    "denim overall shorts; colorful sneakers"),
+    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; fair light skin (not tanned); black hair in two short pigtails with "
+                    "light-blue hair ties; dark-brown eyes; band-aid on one cheek; straw hat with a light-blue ribbon; light-blue and "
+                    "white striped T-shirt; navy shorts; small cat-face crossbody pouch; white sneakers"),
     "champion": ("slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped "
                  "halfway; old athletic tape on the right wrist"),
     "koyama": ("glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white "
