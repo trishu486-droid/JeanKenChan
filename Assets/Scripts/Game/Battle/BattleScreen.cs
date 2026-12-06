@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Game.Art;
@@ -44,6 +45,9 @@ namespace JeanKenChan.Game.Battle
         private const string LastClass = "is-last";
         private const string EnterClass = "bt-enter";
         private const string ControlsAwayClass = "bt-controls--away";
+        private const string GuideOffClass = "bt-guide-off";
+        private const string GuidePickClass = "bt-guide-pick";
+        private const string GuidePulseClass = "bt-guide-pulse";
 
         // 演出の早送り（Enter・Space・マウスのボタンを押しているあいだ）
         private const float FastForwardSpeed = 3f;
@@ -153,6 +157,15 @@ namespace JeanKenChan.Game.Battle
         private bool _statusShowsEnemy;
         private int _fleeChoice;
 
+        // バトルの案内（チュートリアル。events.json の "battleGuide"）
+        private GameDatabase _database;
+        private IReadOnlyList<BattleGuideStep> _guide;
+        private VisualElement _guideDim;
+        private JkShape _guideBubble;
+        private Label _guideName;
+        private Label _guideText;
+        private string _guideFaceId;
+
         /// <summary>戦っている最中か（決着後、「つづける」を押すまでを含む）。</summary>
         public bool IsActive => _state != null;
 
@@ -162,6 +175,7 @@ namespace JeanKenChan.Game.Battle
         /// </summary>
         /// <param name="backgroundId">背景（Art/Backgrounds のファイル名）。null なら背景なし。</param>
         /// <param name="canFlee">「逃げる」を使えるか。大会の試合では false。逃げると負け扱い。</param>
+        /// <param name="guide">バトルの案内（1ターン目から順に。null か空なら案内なし）。</param>
         public void Begin(
             GameDatabase database,
             Fighter player,
@@ -171,7 +185,8 @@ namespace JeanKenChan.Game.Battle
             Action<bool, BattleRecord> onFinished,
             BattleRecord record = null,
             bool canFlee = true,
-            IReadOnlyCollection<string> flags = null)
+            IReadOnlyCollection<string> flags = null,
+            IReadOnlyList<BattleGuideStep> guide = null)
         {
             if (database == null)
             {
@@ -179,6 +194,8 @@ namespace JeanKenChan.Game.Battle
             }
 
             Bind();
+            _database = database;
+            _guide = guide;
             _onFinished = onFinished;
             _record = record ?? new BattleRecord();
             _engine = new BattleEngine(random);
@@ -250,14 +267,21 @@ namespace JeanKenChan.Game.Battle
                 return;
             }
 
+            // 案内のターンは、勧めた手のメインアーツしか出せない。相手の手は案内で決まっている
+            var guided = CurrentGuide;
+            if (guided != null && (action.Hand != guided.PlayerHand || action.Slot != WeaponSlot.Main))
+            {
+                return;
+            }
+
             var playerHpBefore = _state.Player.Hp;
             var enemyHpBefore = _state.Enemy.Hp;
-            if (_enemyStrategy is IReadsOpponent reader)
+            if (guided == null && _enemyStrategy is IReadsOpponent reader)
             {
                 reader.SeeOpponentAction(action);
             }
 
-            var enemyAction = _enemyStrategy.Choose(_engine, _state, _state.Enemy, _state.Player);
+            var enemyAction = GuidedEnemyAction(guided) ?? _enemyStrategy.Choose(_engine, _state, _state.Enemy, _state.Player);
             var result = _engine.ResolveTurn(_state, action, enemyAction);
             _record.Add(result);
 
@@ -613,6 +637,12 @@ namespace JeanKenChan.Game.Battle
 
         private void Move(int delta)
         {
+            // 案内のあいだは、勧めたものから動かせない
+            if (CurrentGuide != null)
+            {
+                return;
+            }
+
             switch (_step)
             {
                 case StepCommand:
@@ -662,6 +692,11 @@ namespace JeanKenChan.Game.Battle
 
         private void RunCommand(int command)
         {
+            if (!GuideAllows(StepCommand, command))
+            {
+                return;
+            }
+
             _commandIndex = command;
             switch (command)
             {
@@ -700,6 +735,11 @@ namespace JeanKenChan.Game.Battle
 
         private void ChooseHand(int index)
         {
+            if (!GuideAllows(StepHand, index))
+            {
+                return;
+            }
+
             // 違う手を選び直したら、技は選び直し（詳細は技を選ぶまで引っ込める）
             var changed = index != _handIndex || _step < StepSlot;
             if (changed)
@@ -723,6 +763,11 @@ namespace JeanKenChan.Game.Battle
 
         private void ChooseSlot(int index)
         {
+            if (!GuideAllows(StepSlot, index))
+            {
+                return;
+            }
+
             _slotIndex = index;
             _step = StepSlot;
             Refresh();
@@ -766,6 +811,7 @@ namespace JeanKenChan.Game.Battle
         {
             _busy = true;
             HideTip();
+            UpdateGuide();
             _controls.AddToClassList(ControlsAwayClass);
             yield return Wait(0.25f);
 
@@ -1195,6 +1241,8 @@ namespace JeanKenChan.Game.Battle
             _fleeCancel = root.Q<Button>("flee-cancel");
             _fleeYes = root.Q<Button>("flee-yes");
 
+            BuildGuide();
+
             _result = root.Q("result");
             _resultText = root.Q<Label>("result-text");
             _resultSub = root.Q<Label>("result-sub");
@@ -1262,7 +1310,7 @@ namespace JeanKenChan.Game.Battle
         /// </summary>
         private void OnHover(int column, int index)
         {
-            if (_state == null || Locked || _openModal != null || _step != column)
+            if (_state == null || Locked || _openModal != null || _step != column || !GuideAllows(column, index))
             {
                 return;
             }
@@ -1338,6 +1386,11 @@ namespace JeanKenChan.Game.Battle
 
         private void Refresh()
         {
+            if (CurrentGuide != null && !_busy)
+            {
+                SnapToGuide();
+            }
+
             var player = _state.Player;
             var enemy = _state.Enemy;
             // 戦っている間は「今のターン」、決着したら「かかったターン数」
@@ -1404,6 +1457,148 @@ namespace JeanKenChan.Game.Battle
 
             ShowDetail(player);
             _skin.Paint(_step, _handIndex, _slotIndex);
+            UpdateGuide();
+        }
+
+        // ---- バトルの案内 ----
+
+        /// <summary>今のターンの案内（案内が無い・尽きた・決着したら null）。</summary>
+        private BattleGuideStep CurrentGuide =>
+            _guide != null && _state != null && !_state.IsFinished && !_fled && _state.TurnNumber < _guide.Count
+                ? _guide[_state.TurnNumber]
+                : null;
+
+        /// <summary>案内のあいだに選べるものか（コマンドは「戦う」、手は勧めた手、アーツはメインだけ）。</summary>
+        private bool GuideAllows(int column, int index)
+        {
+            var guided = CurrentGuide;
+            if (guided == null)
+            {
+                return true;
+            }
+
+            switch (column)
+            {
+                case StepCommand:
+                    return index == CommandFight;
+                case StepHand:
+                    return Hands[index] == guided.PlayerHand;
+                default:
+                    return index == 0;
+            }
+        }
+
+        /// <summary>カーソルを、勧めたものに合わせる。</summary>
+        private void SnapToGuide()
+        {
+            _commandIndex = CommandFight;
+            _handIndex = HandIndex(CurrentGuide.PlayerHand);
+            _slotIndex = 0;
+        }
+
+        /// <summary>案内のターンの相手の手（メインアーツ）。出せなければ null（ふつうに選ばせる）。</summary>
+        private BattleAction? GuidedEnemyAction(BattleGuideStep guided)
+        {
+            if (guided == null)
+            {
+                return null;
+            }
+
+            var action = new BattleAction(guided.EnemyHand, WeaponSlot.Main);
+            return _engine.CanAct(_state.Enemy, action).IsAvailable ? action : (BattleAction?)null;
+        }
+
+        /// <summary>
+        /// 案内の見た目：画面を少し暗くし（下のメニューは明るいまま）、勧めるもの以外のボタンを暗く、勧めるものを脈打たせる。
+        /// まん中に案内する人の顔と一言。演出中・決着後・重ねた画面を開いているあいだは出さない。
+        /// </summary>
+        private void UpdateGuide()
+        {
+            if (_guideDim == null)
+            {
+                return;
+            }
+
+            var guided = CurrentGuide;
+            var on = guided != null && !_busy && _openModal == null;
+            SetVisible(_guideDim, on);
+            SetVisible(_guideBubble, on);
+            for (var i = 0; i < _commandButtons.Length; i++)
+            {
+                _commandButtons[i].EnableInClassList(GuideOffClass, on && i != CommandFight);
+                _commandButtons[i].EnableInClassList(GuidePickClass, on && _step == StepCommand && i == CommandFight);
+            }
+
+            for (var i = 0; i < 3; i++)
+            {
+                var pickHand = on && Hands[i] == guided.PlayerHand;
+                _handButtons[i].EnableInClassList(GuideOffClass, on && !pickHand);
+                _handButtons[i].EnableInClassList(GuidePickClass, pickHand && _step == StepHand);
+                _slotButtons[i].EnableInClassList(GuideOffClass, on && i != 0);
+                _slotButtons[i].EnableInClassList(GuidePickClass, on && i == 0 && _step == StepSlot);
+            }
+
+            if (!on)
+            {
+                return;
+            }
+
+            _guideName.text = _database != null ? _database.SpeakerName(guided.Speaker) : guided.Speaker;
+            _guideText.text = string.IsNullOrEmpty(guided.Text) ? HandLabel(guided.PlayerHand) + "を出してみろ！" : guided.Text;
+            if (_guideFaceId != guided.Speaker)
+            {
+                _guideFaceId = guided.Speaker;
+                _guideBubble.BlockImage = CharacterFaces.Get(_art, guided.Speaker, "smile");
+                _guideBubble.Redraw();
+            }
+        }
+
+        /// <summary>案内の幕と吹き出しを作る（Bind から1回）。幕は下のメニューの下、吹き出しはメニューの上に重ねる。</summary>
+        private void BuildGuide()
+        {
+            _guideDim = new VisualElement { pickingMode = PickingMode.Ignore };
+            _guideDim.AddToClassList("bt-guide-dim");
+            _root.Insert(_root.IndexOf(_controls), _guideDim);
+
+            _guideBubble = new JkShape
+            {
+                FillA = new Color32(21, 20, 27, 255), // 透かすと下のふちの色が混ざって灰色になる
+                FillB = new Color32(21, 20, 27, 255),
+                Border = new Color32(255, 244, 220, 255),
+                BorderWidth = 4,
+                BlockWidth = 200,
+                BlockA = new Color32(76, 214, 106, 255),
+                BlockB = new Color32(76, 214, 106, 255),
+                DividerWidth = 4,
+                Divider = new Color32(255, 244, 220, 255),
+                ShadowOffset = new Vector2(10, 10),
+                ShadowColor = new Color32(0, 0, 0, 160),
+                pickingMode = PickingMode.Ignore,
+            };
+            _guideBubble.AddToClassList("bt-guide-bubble");
+            var texts = new VisualElement { pickingMode = PickingMode.Ignore };
+            texts.AddToClassList("bt-guide-texts");
+            _guideName = new Label { pickingMode = PickingMode.Ignore };
+            _guideName.AddToClassList("bt-guide-name");
+            _guideName.AddToClassList("f-head");
+            _guideText = new Label { pickingMode = PickingMode.Ignore };
+            _guideText.AddToClassList("bt-guide-text");
+            _guideText.AddToClassList("f-bold");
+            texts.Add(_guideName);
+            texts.Add(_guideText);
+            _guideBubble.Add(texts);
+            _root.Insert(_root.IndexOf(_controls) + 1, _guideBubble);
+            SetVisible(_guideDim, false);
+            SetVisible(_guideBubble, false);
+
+            // 勧めるものを脈打たせる（クラスを0.45秒ごとに付けはずしして、USS の transition で大きさを変える）
+            _root.schedule.Execute(() =>
+            {
+                foreach (var button in _root.Query(className: GuidePickClass).ToList())
+                {
+                    button.ToggleInClassList(GuidePulseClass);
+                }
+            }).Every(450);
         }
 
         private void SlideIn(VisualElement element)

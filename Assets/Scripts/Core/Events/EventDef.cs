@@ -123,6 +123,12 @@ namespace JeanKenChan.Core.Events
         /// </summary>
         public string BattleMusic { get; set; }
 
+        /// <summary>
+        /// バトルの案内（"battleGuide"。2026-12-07）。最初の戦いの1ターン目から順に使い、尽きたらふつうに戦う。
+        /// 書かなければ空（案内なし）。くわしくは <see cref="BattleGuideStep"/>。
+        /// </summary>
+        public IReadOnlyList<BattleGuideStep> BattleGuide { get; set; } = System.Array.Empty<BattleGuideStep>();
+
         public bool HasBattle =>
             (BattleEnemyIds != null && BattleEnemyIds.Count > 0) || (BattlePool != null && BattlePool.Count > 0);
 

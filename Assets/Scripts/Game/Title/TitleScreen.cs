@@ -56,6 +56,7 @@ namespace JeanKenChan.Game.Title
     ///   設定       … メニューの上に重ねて、曲の音量、効果音の音量、画面（ウィンドウ／フルスクリーン）
     /// 曲は、タイトルで title、メニューと設定で menu、名前入力で name_entry。
     /// 操作: ↑↓←→ で選ぶ、Enter で決める、Esc（Backspace / 右クリック）でもどる。設定では ←→ で値を変える。マウスはクリック（乗せると選ぶ）。
+    /// キーの案内は出さない（2026-12-07。日常・バトル・ジャケッチと同じ決まり）。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class TitleScreen : MonoBehaviour
@@ -130,7 +131,6 @@ namespace JeanKenChan.Game.Title
         private Label _pressText;
         private VisualElement _grid;
         private VisualElement _modal;
-        private VisualElement _keys;
 
         private Page _page;
         private int _menuCursor;
@@ -665,8 +665,6 @@ namespace JeanKenChan.Game.Title
                         break;
                 }
             }
-
-            BuildKeys();
         }
 
         /// <summary>メニューの大きなタイル（横3つ×縦2段）。ストーリーなどを開いているあいだは、選んだタイルをクリーム色にしておく。</summary>
@@ -1313,49 +1311,6 @@ namespace JeanKenChan.Game.Title
             return button;
         }
 
-        private void BuildKeys()
-        {
-            _keys.Clear();
-            switch (_page)
-            {
-                case Page.Title:
-                    return;
-                case Page.Name:
-                    _keys.Add(MakeKeyItem(new[] { "↑↓←→" }, "選ぶ"));
-                    _keys.Add(MakeKeyItem(new[] { "ENTER" }, "入れる"));
-                    _keys.Add(MakeKeyItem(new[] { "ESC" }, "1字けす・もどる"));
-                    return;
-                case Page.Settings:
-                    _keys.Add(MakeKeyItem(new[] { "↑↓" }, "選ぶ"));
-                    _keys.Add(MakeKeyItem(new[] { "←→" }, "変える"));
-                    _keys.Add(MakeKeyItem(new[] { "ESC" }, "もどる"));
-                    return;
-                case Page.Menu:
-                    _keys.Add(MakeKeyItem(new[] { "↑↓←→" }, "選ぶ"));
-                    _keys.Add(MakeKeyItem(new[] { "ENTER" }, "決める"));
-                    _keys.Add(MakeKeyItem(new[] { "ESC" }, "タイトル"));
-                    return;
-                default:
-                    _keys.Add(MakeKeyItem(new[] { "←→" }, "選ぶ"));
-                    _keys.Add(MakeKeyItem(new[] { "ENTER" }, "決める"));
-                    _keys.Add(MakeKeyItem(new[] { "ESC" }, _page == Page.Confirm ? "やめる" : "もどる"));
-                    return;
-            }
-        }
-
-        private static VisualElement MakeKeyItem(string[] keys, string text)
-        {
-            var item = new VisualElement { pickingMode = PickingMode.Ignore };
-            item.AddToClassList("tt-keyitem");
-            foreach (var key in keys)
-            {
-                item.Add(MakeLabel(key, "tt-keycap", "f-bold"));
-            }
-
-            item.Add(MakeLabel(text, "tt-keytext", "f-bold"));
-            return item;
-        }
-
         // ---- 部品 ----
 
         private void Bind()
@@ -1370,7 +1325,6 @@ namespace JeanKenChan.Game.Title
             _background = root.Q<VisualElement>("background");
             _grid = root.Q<VisualElement>("grid");
             _modal = root.Q<VisualElement>("modal");
-            _keys = root.Q<VisualElement>("keys");
             _nameScreen = root.Q<VisualElement>("name-screen");
 
             var shade = new VisualElement { pickingMode = PickingMode.Ignore };

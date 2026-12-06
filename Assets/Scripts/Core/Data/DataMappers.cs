@@ -13,6 +13,25 @@ namespace JeanKenChan.Core.Data
     /// <summary>JSON から固定データのクラスへ変換する。</summary>
     public static class DataMappers
     {
+        /// <summary>"battleGuide": [{ "enemyHand": "gu", "text": "…", "speaker": "aki" }, …]。</summary>
+        private static IReadOnlyList<BattleGuideStep> BattleGuide(JsonValue json, string path)
+        {
+            var steps = new List<BattleGuideStep>();
+            var members = JsonFields.ArrayMembers(json, "battleGuide", path);
+            for (var i = 0; i < members.Count; i++)
+            {
+                var stepPath = path + " battleGuide[" + i + "]";
+                steps.Add(new BattleGuideStep
+                {
+                    EnemyHand = ParseHand(JsonFields.RequiredString(members[i], "enemyHand", stepPath), stepPath, "enemyHand"),
+                    Speaker = JsonFields.OptionalString(members[i], "speaker", stepPath, "aki"),
+                    Text = JsonFields.OptionalString(members[i], "text", stepPath),
+                });
+            }
+
+            return steps;
+        }
+
         public static Hand ParseHand(string id, string path, string field = "hand")
         {
             if (!HandId.TryParse(id, out var hand))
@@ -213,6 +232,7 @@ namespace JeanKenChan.Core.Data
                 BattleEnemyIds = BattleSequence(json, itemPath),
                 BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
                 BattleMusic = JsonFields.OptionalString(json, "battleMusic", itemPath),
+                BattleGuide = BattleGuide(json, itemPath),
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
                 LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
@@ -224,6 +244,11 @@ namespace JeanKenChan.Core.Data
             if (def.BattleMusic != null && !def.HasBattle)
             {
                 throw new DataLoadException("\"battleMusic\" はバトルのあるイベントにだけ書けます。", itemPath);
+            }
+
+            if (def.BattleGuide.Count > 0 && !def.HasBattle)
+            {
+                throw new DataLoadException("\"battleGuide\" はバトルのあるイベントにだけ書けます。", itemPath);
             }
 
             if (def.DayMin > def.DayMax)

@@ -88,6 +88,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
 - `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
 - `battleMusic` はバトルの曲の id（`battle_cup`・`battle_finals`・`battle_inoue`・`battle_alien` など）。省くと野良試合の曲 `battle_normal`。バトルのあるイベントにだけ書ける
+- `battleGuide`（配列）は**チュートリアルのバトルの案内**。1つが1ターン分（上から1ターン目・2ターン目…）。`enemyHand`（`gu`/`choki`/`pa`。そのターンに相手が出す手）、`text`（案内の一言。省くと「パーを出してみろ！」のように勧める手で出る）、`speaker`（言う人の `characters.json` の id。省くと `aki`）。勧める手は相手の手に勝つ手で、案内のターンはその手のメインアーツしか選べない。バトルのあるイベントにだけ書け、連戦では最初の試合だけ。例：`"battleGuide": [ { "enemyHand": "gu", "text": "パーで返せ！" }, { "enemyHand": "choki" } ]`
 - `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
 - `winDialogueId` / `loseDialogueId` は、バトルに勝ったあと／負けたあとに再生する会話。バトルのあるイベントにだけ書ける
 - `effects` / `onWin` / `onLose` の `train` は、経験値・ステータスのごほうび。経験値が溜まればレベルも上がる
@@ -253,3 +254,5 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 `Application.persistentDataPath/Saves/save01.json`。固定データは入れず、ID と数値だけを持つ。
 形を変えるときは `SaveSerializer.CurrentVersion` を上げる（古いセーブの読み替えはそこに足す）。
+
+- `memos`：カレンダーのメモ。`{ "日": "文" }`（例 `{ "3": "ジムでパーを鍛える" }`）。何も書いていない日は入れない。1日 120字まで（2026-12-07）

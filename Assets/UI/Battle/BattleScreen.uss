@@ -2227,3 +2227,61 @@
     margin-top: 40px;
     width: 380px;
 }
+
+/* ---- バトルの案内（チュートリアル。events.json の "battleGuide"。2026-12-07） ----
+   画面を少し暗くして（下のメニューは暗くしない）、吹き出しで手を勧める。
+   勧めないボタンは薄く、勧めるボタンは脈打つ。 */
+.bt-guide-dim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.bt-guide-bubble {
+    position: absolute;
+    left: 360px;
+    top: 420px;
+    width: 940px;
+    height: 150px;
+}
+
+.bt-guide-texts {
+    position: absolute;
+    left: 250px;
+    right: 36px;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+}
+
+.bt-guide-name {
+    margin: 0 0 4px 0;
+    padding: 0;
+    font-size: 26px;
+    color: rgb(76, 214, 106);
+}
+
+.bt-guide-text {
+    margin: 0;
+    padding: 0;
+    font-size: 36px;
+    color: rgb(255, 255, 255);
+    white-space: normal;
+}
+
+.bt-btn.bt-guide-off {
+    opacity: 0.25;
+}
+
+.bt-btn.bt-guide-pick {
+    transition-property: scale;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.bt-btn.bt-guide-pick.bt-guide-pulse {
+    scale: 1.08 1.08;
+}

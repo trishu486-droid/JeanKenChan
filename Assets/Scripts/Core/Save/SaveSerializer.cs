@@ -60,6 +60,7 @@ namespace JeanKenChan.Core.Save
                 { "ownedAbilities", StringArray(progress.OwnedAbilityIds) },
                 { "ability", progress.EquippedAbilityId == null ? JsonValue.Null : JsonValue.FromString(progress.EquippedAbilityId) },
                 { "zukan", StringArray(progress.ZukanWeaponIds) },
+                { "memos", Memos(progress.Memos) },
             };
 
             return JsonWriter.Write(JsonValue.NewObject(root), indent);
@@ -141,6 +142,20 @@ namespace JeanKenChan.Core.Save
                 progress.Affection[pair.Key] = pair.Value;
             }
 
+            // カレンダーのメモ（"日": "文"。無い古いセーブは、メモなし）
+            var memos = JsonFields.ObjectMember(root, "memos", path);
+            if (memos != null)
+            {
+                foreach (var pair in memos.Members)
+                {
+                    if (int.TryParse(pair.Key, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var memoDay) &&
+                        pair.Value.Kind == JsonKind.String)
+                    {
+                        progress.SetMemo(memoDay, pair.Value.AsString);
+                    }
+                }
+            }
+
             return progress;
         }
 
@@ -169,6 +184,17 @@ namespace JeanKenChan.Core.Save
             }
 
             return JsonValue.NewArray(items);
+        }
+
+        private static JsonValue Memos(IReadOnlyDictionary<int, string> memos)
+        {
+            var members = new Dictionary<string, JsonValue>(StringComparer.Ordinal);
+            foreach (var pair in memos)
+            {
+                members[pair.Key.ToString(System.Globalization.CultureInfo.InvariantCulture)] = JsonValue.FromString(pair.Value);
+            }
+
+            return JsonValue.NewObject(members);
         }
 
         private static JsonValue IntMap(IReadOnlyDictionary<string, int> map)

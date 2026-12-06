@@ -126,6 +126,14 @@ namespace JeanKenChan.Core.Data
                     }
                 }
 
+                foreach (var step in def.BattleGuide)
+                {
+                    if (database.CharacterList.Count > 0 && !database.Characters.ContainsKey(step.Speaker))
+                    {
+                        errors.Add("イベント " + def.Id + ": バトルの案内の話し手 " + step.Speaker + " が characters.json にいません。");
+                    }
+                }
+
                 CheckGrantedWeapons(database, def.Effects, "イベント " + def.Id, errors);
                 CheckGrantedWeapons(database, def.WinEffects, "イベント " + def.Id + " の勝ち", errors);
                 CheckGrantedWeapons(database, def.LoseEffects, "イベント " + def.Id + " の負け", errors);

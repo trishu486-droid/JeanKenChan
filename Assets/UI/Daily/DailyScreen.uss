@@ -327,3 +327,274 @@
     padding: 0;
     margin: 0;
 }
+
+/* ---- 左上の日付は押せる（2か月分のカレンダーとメモが出る。2026-12-07） ---- */
+.dl-date-button:hover .dl-date {
+    color: rgb(255, 244, 220);
+}
+
+/* ---- カレンダーとメモ（CalendarPanel.cs） ----
+   黄色＝いま選んでいる日。今日は赤いふちと「今日」、決勝の日は赤い「大会」。土は青・日は赤。 */
+.dl-cal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.62);
+}
+
+.dl-cal-panel {
+    position: absolute;
+    left: 80px;
+    top: 130px;
+    width: 1760px;
+    height: 830px;
+}
+
+.dl-cal-title {
+    position: absolute;
+    left: 40px;
+    top: -38px;
+    width: 320px;
+    height: 76px;
+    justify-content: center;
+    padding-left: 44px;
+}
+
+.dl-cal-title-text {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+}
+
+.dl-cal-months {
+    position: absolute;
+    left: 50px;
+    top: 80px;
+    flex-direction: row;
+}
+
+.dl-cal-month {
+    width: 602px;
+    margin-right: 40px;
+}
+
+.dl-screen .dl-cal-month-name {
+    font-size: 44px;
+    color: rgb(255, 255, 255);
+    margin: 0 0 8px 6px;
+}
+
+.dl-cal-week {
+    flex-direction: row;
+    height: 38px;
+}
+
+.dl-cal-weekday {
+    width: 86px;
+    font-size: 22px;
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-center;
+}
+
+.dl-cal-weekday.is-sat {
+    color: rgb(47, 155, 255);
+}
+
+.dl-cal-weekday.is-sun {
+    color: rgb(255, 77, 94);
+}
+
+.dl-cal-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 602px;
+}
+
+.dl-cal-blank,
+.dl-cal-cell {
+    width: 80px;
+    height: 84px;
+    margin: 3px;
+}
+
+.dl-cal-cell {
+    padding: 4px 0 0 8px;
+    background-color: rgb(44, 40, 58);
+    border-width: 3px;
+    border-color: rgb(21, 20, 27);
+}
+
+.dl-cal-cell:hover {
+    border-color: rgb(255, 244, 220);
+}
+
+.dl-cal-num {
+    font-size: 30px;
+    color: rgb(255, 244, 220);
+}
+
+.dl-cal-cell.is-sat .dl-cal-num {
+    color: rgb(47, 155, 255);
+}
+
+.dl-cal-cell.is-sun .dl-cal-num {
+    color: rgb(255, 77, 94);
+}
+
+.dl-cal-cell.is-past {
+    opacity: 0.45;
+}
+
+.dl-cal-cell.is-outside {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+    opacity: 0.3;
+}
+
+.dl-cal-cell.is-today {
+    border-width: 5px;
+    border-color: rgb(255, 77, 94);
+}
+
+.dl-cal-cell.is-selected {
+    background-color: rgb(255, 210, 63);
+    opacity: 1;
+}
+
+.dl-cal-cell.is-selected .dl-cal-num {
+    color: rgb(21, 20, 27);
+}
+
+.dl-cal-dot {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background-color: rgb(255, 244, 220);
+}
+
+.dl-cal-cell.has-memo .dl-cal-dot {
+    display: flex;
+}
+
+.dl-cal-cell.is-selected .dl-cal-dot {
+    background-color: rgb(21, 20, 27);
+}
+
+.dl-screen .dl-cal-mark {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    height: 28px;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(255, 77, 94);
+    -unity-text-align: middle-center;
+}
+
+.dl-screen .dl-cal-today {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    font-size: 18px;
+    color: rgb(255, 77, 94);
+}
+
+.dl-cal-cell.is-selected .dl-cal-today {
+    color: rgb(21, 20, 27);
+}
+
+.dl-cal-memo {
+    position: absolute;
+    left: 1340px;
+    top: 80px;
+    right: 50px;
+    bottom: 50px;
+}
+
+.dl-cal-memo-head {
+    flex-direction: row;
+    align-items: flex-end;
+    height: 64px;
+}
+
+.dl-cal-memo-date {
+    font-size: 48px;
+    color: rgb(255, 255, 255);
+}
+
+.dl-screen .dl-cal-memo-note {
+    font-size: 22px;
+    color: rgb(255, 77, 94);
+    margin: 0 0 8px 14px;
+}
+
+.dl-screen .dl-cal-memo-label {
+    font-size: 22px;
+    color: rgb(255, 244, 220);
+    margin: 22px 0 8px 2px;
+}
+
+.dl-cal-field {
+    margin: 0;
+    height: 420px;
+}
+
+.dl-cal-field .unity-base-text-field__input {
+    margin: 0;
+    padding: 12px 14px;
+    background-color: rgb(255, 250, 238);
+    border-width: 4px;
+    border-radius: 0;
+    border-color: rgb(21, 20, 27);
+    color: rgb(21, 20, 27);
+    font-size: 26px;
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+.dl-cal-field .unity-text-element {
+    white-space: normal;
+}
+
+.dl-cal-field.is-typing .unity-base-text-field__input {
+    border-color: rgb(255, 77, 94);
+}
+
+.dl-screen .dl-cal-count {
+    font-size: 20px;
+    color: rgba(255, 244, 220, 0.6);
+    -unity-text-align: middle-right;
+    margin: 6px 0 0 0;
+}
+
+.dl-cal-close {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 220px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(255, 77, 94);
+    border-width: 4px;
+    border-radius: 0;
+    border-color: rgb(21, 20, 27);
+    justify-content: center;
+}
+
+.dl-cal-close:hover {
+    background-color: rgb(255, 110, 124);
+    border-color: rgb(21, 20, 27);
+}
+
+.dl-cal-close-text {
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}

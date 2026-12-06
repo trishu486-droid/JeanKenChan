@@ -751,7 +751,8 @@ namespace JeanKenChan.Game.Flow
                     },
                     record,
                     canFlee: enemies.Count == 1, // 大会（連戦）の試合では逃げられない
-                    flags: _session.Progress.Flags);
+                    flags: _session.Progress.Flags,
+                    guide: i == 0 ? result.Event?.BattleGuide : null); // チュートリアルの案内は最初の試合だけ
                 while (!finished)
                 {
                     yield return null;

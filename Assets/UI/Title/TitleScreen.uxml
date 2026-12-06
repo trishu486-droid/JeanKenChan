@@ -15,7 +15,6 @@
 
         <ui:VisualElement name="grid" class="tt-grid" picking-mode="Ignore" />
         <ui:VisualElement name="name-screen" class="tt-name-screen" />
-        <ui:VisualElement name="keys" class="tt-keys" picking-mode="Ignore" />
         <ui:Label text="© syaruskitchen" class="tt-credit f-bold" picking-mode="Ignore" />
 
         <ui:VisualElement name="modal" class="tt-modal" />

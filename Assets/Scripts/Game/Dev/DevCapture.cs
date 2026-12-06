@@ -33,7 +33,7 @@ namespace JeanKenChan.Game.Dev
     ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
     ///   learn-all  … 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
     ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / left / esc / q / e / r。back / auto は左下のボタン）
-    ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc）
+    ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc。cal でカレンダーを開く。開いているあいだはカレンダーのキーになり、memo:&lt;文&gt; で選んでいる日のメモを書く）
     ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
     ///   name:&lt;文字&gt; … 名前入力の欄に文字を入れたことにする
     /// タイトルは、-jkc-title を付けたときだけ出す（付けなければ、セーブがあればつづきから・無ければはじめから、で始まる）。

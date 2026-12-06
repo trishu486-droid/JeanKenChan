@@ -132,6 +132,7 @@ namespace JeanKenChan.Game.Daily
         private VisualElement _detail;
         private VisualElement _dayLayer;
         private FramedPanel _sleepPanel;
+        private CalendarPanel _calendar;
         private VisualElement _sleepMessage;
         private VisualElement _sleepWindowDay;
         private VisualElement _sleeper;
@@ -212,6 +213,11 @@ namespace JeanKenChan.Game.Daily
 
         public void Hide()
         {
+            if (_calendar != null && _calendar.IsShown)
+            {
+                _calendar.Close();
+            }
+
             _session = null;
             _onChosen = null;
             SetVisible(false);
@@ -422,6 +428,18 @@ namespace JeanKenChan.Game.Daily
                 return;
             }
 
+            if (_calendar.IsShown)
+            {
+                _calendar.DevKey(key);
+                return;
+            }
+
+            if (key == "cal")
+            {
+                OpenCalendar();
+                return;
+            }
+
             switch (key)
             {
                 case "up":
@@ -449,7 +467,18 @@ namespace JeanKenChan.Game.Daily
                 return;
             }
 
-            if (keyboard.upArrowKey.wasPressedThisFrame)
+            // カレンダーを開いているあいだは、キーはカレンダーだけが使う
+            if (_calendar.IsShown)
+            {
+                _calendar.HandleKeys(keyboard);
+                return;
+            }
+
+            if (keyboard.cKey.wasPressedThisFrame)
+            {
+                OpenCalendar();
+            }
+            else if (keyboard.upArrowKey.wasPressedThisFrame)
             {
                 Move(-1);
             }
@@ -1111,6 +1140,14 @@ namespace JeanKenChan.Game.Daily
             _dow.Add(_dowLabel);
             root.Q<VisualElement>("dow-holder").Add(_dow);
 
+            // 左上の日付を押すと、2か月分のカレンダーとメモが出る（キーは C）
+            var dateRow = _date.parent;
+            dateRow.pickingMode = PickingMode.Position;
+            dateRow.AddToClassList("dl-date-button");
+            dateRow.RegisterCallback<ClickEvent>(_ => OpenCalendar());
+            _calendar = new CalendarPanel();
+            _root.Add(_calendar.Root);
+
             _root.RegisterCallback<PointerMoveEvent>(evt => _pointerMoved = PointerMoved(evt.position), TrickleDown.TrickleDown);
             _root.RegisterCallback<PointerDownEvent>(evt =>
             {
@@ -1119,6 +1156,17 @@ namespace JeanKenChan.Game.Daily
                     Back();
                 }
             });
+        }
+
+        /// <summary>2か月分のカレンダーとメモを開く（日付を押す・C キー）。</summary>
+        private void OpenCalendar()
+        {
+            if (!IsOpen || _calendar.IsShown)
+            {
+                return;
+            }
+
+            _calendar.Show(_session.Progress, null);
         }
 
         /// <summary>曜日の札の字と色（平日は墨・土は青・日は赤。WeekdayColors）。</summary>

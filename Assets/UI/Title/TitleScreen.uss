@@ -443,37 +443,6 @@
     color: rgb(21, 20, 27);
 }
 
-/* ---- 下：キーの案内 ---- */
-.tt-keys {
-    position: absolute;
-    left: 70px;
-    bottom: 26px;
-    flex-direction: row;
-    align-items: center;
-}
-
-.tt-keyitem {
-    flex-direction: row;
-    align-items: center;
-    margin-right: 26px;
-}
-
-.tt-screen .tt-keycap {
-    font-size: 17px;
-    padding: 3px 10px;
-    margin-right: 8px;
-    background-color: rgb(21, 20, 27);
-    border-width: 2px;
-    border-color: rgba(255, 244, 220, 0.7);
-    color: rgb(255, 255, 255);
-}
-
-.tt-keytext {
-    font-size: 22px;
-    color: rgb(255, 244, 220);
-    text-shadow: 2px 2px 0 rgb(21, 20, 27);
-}
-
 /* ---- 確認・名前入力 ---- */
 .tt-modal {
     position: absolute;

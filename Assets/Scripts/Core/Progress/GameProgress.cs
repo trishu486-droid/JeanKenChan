@@ -58,6 +58,48 @@ namespace JeanKenChan.Core.Progress
         /// <summary>画面に出す主人公の名前。決めていなければ「主人公」。</summary>
         public string PlayerDisplayName => PlayerNames.Display(PlayerName);
 
+        /// <summary>カレンダーのメモ1日分の、いちばん長い字数。</summary>
+        public const int MemoMaxLength = 120;
+
+        /// <summary>
+        /// カレンダーのメモ（日 → 文。2026-12-07）。日常の画面の日付を押すと出るカレンダーで、日ごとに書ける。
+        /// 何も書いていない日は持たない。変えるときは <see cref="SetMemo"/> を使う。
+        /// </summary>
+        public SortedDictionary<int, string> Memos { get; } = new SortedDictionary<int, string>();
+
+        /// <summary>その日のメモ。無ければ空の文字。</summary>
+        public string MemoOf(int day)
+        {
+            return Memos.TryGetValue(day, out var text) ? text : string.Empty;
+        }
+
+        /// <summary>
+        /// その日のメモを書く。前後の空白は落とし、改行は LF にそろえ、<see cref="MemoMaxLength"/> 字で切る。
+        /// 空にすると消える。期間（1 〜 最終日）の外の日は何もしない。
+        /// </summary>
+        public void SetMemo(int day, string text)
+        {
+            if (day < 1 || day > Calendar.Rules.TotalDays)
+            {
+                return;
+            }
+
+            var clean = (text ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n').Trim();
+            if (clean.Length > MemoMaxLength)
+            {
+                clean = clean.Substring(0, MemoMaxLength).TrimEnd();
+            }
+
+            if (clean.Length == 0)
+            {
+                Memos.Remove(day);
+            }
+            else
+            {
+                Memos[day] = clean;
+            }
+        }
+
         public int AffectionOf(string heroineId)
         {
             return heroineId != null && Affection.TryGetValue(heroineId, out var value) ? value : 0;
