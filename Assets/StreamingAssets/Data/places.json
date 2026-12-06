@@ -15,9 +15,20 @@
     "gain": {}
   },
   {
-    "id": "outskirts",
-    "name": "郊外（河原・峠）",
+    "id": "touge",
+    "name": "峠",
     "gain": {}
+  },
+  {
+    "id": "riverbank",
+    "name": "河原",
+    "requiredFlags": [
+      "run_outside_met"
+    ],
+    "gain": {},
+    "forbiddenFlags": [
+      "run_bad"
+    ]
   },
   {
     "id": "phone",
@@ -118,18 +129,6 @@
     ]
   },
   {
-    "id": "riverbank",
-    "name": "河原",
-    "parent": "outskirts",
-    "requiredFlags": [
-      "run_outside_met"
-    ],
-    "gain": {},
-    "forbiddenFlags": [
-      "run_bad"
-    ]
-  },
-  {
     "id": "call_run",
     "name": "るんに電話",
     "parent": "phone",
@@ -151,12 +150,6 @@
     "forbiddenFlags": [
       "inoue_bad"
     ],
-    "gain": {}
-  },
-  {
-    "id": "touge",
-    "name": "峠",
-    "parent": "outskirts",
     "gain": {}
   }
 ]

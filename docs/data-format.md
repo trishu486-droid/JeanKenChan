@@ -87,6 +87,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
 - `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
+- `battleMusic` はバトルの曲の id（`battle_cup`・`battle_finals`・`battle_inoue`・`battle_alien` など）。省くと野良試合の曲 `battle_normal`。バトルのあるイベントにだけ書ける
 - `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
 - `winDialogueId` / `loseDialogueId` は、バトルに勝ったあと／負けたあとに再生する会話。バトルのあるイベントにだけ書ける
 - `effects` / `onWin` / `onLose` の `train` は、経験値・ステータスのごほうび。経験値が溜まればレベルも上がる

@@ -191,6 +191,7 @@
     "priority": 900,
     "dialogueId": "dlg_cup_champion",
     "battle": "en_champion",
+    "battleMusic": "battle_cup",
     "winDialogueId": "dlg_cup_champion_win",
     "effects": {
       "setFlags": [
@@ -245,6 +246,7 @@
       "en_street_hustler",
       "en_yankee_rival"
     ],
+    "battleMusic": "battle_cup",
     "winDialogueId": "dlg_qualifier_win",
     "effects": {
       "setFlags": [
@@ -285,6 +287,7 @@
     "priority": 900,
     "dialogueId": "dlg_tournament_round1",
     "battle": "en_prince",
+    "battleMusic": "battle_finals",
     "winDialogueId": "dlg_tournament_round1_win",
     "effects": {
       "setFlags": [
@@ -325,6 +328,7 @@
     "priority": 900,
     "dialogueId": "dlg_tournament_semi",
     "battle": "en_kazumi",
+    "battleMusic": "battle_finals",
     "winDialogueId": "dlg_tournament_semi_win",
     "effects": {
       "setFlags": [
@@ -372,6 +376,7 @@
     "priority": 1000,
     "dialogueId": "dlg_tournament_semi_inoue",
     "battle": "en_champion",
+    "battleMusic": "battle_finals",
     "winDialogueId": "dlg_tournament_semi_inoue_win",
     "effects": {
       "setFlags": [
@@ -998,6 +1003,7 @@
     "priority": 950,
     "dialogueId": "dlg_alien_invasion",
     "battle": "en_alien",
+    "battleMusic": "battle_alien",
     "winDialogueId": "dlg_alien_defeated",
     "loseDialogueId": "dlg_touge_lost",
     "onWin": {
@@ -1098,6 +1104,7 @@
     "priority": 1000,
     "dialogueId": "dlg_finals",
     "battle": "en_champion",
+    "battleMusic": "battle_finals",
     "effects": {
       "setFlags": [
         "finals_done"
@@ -1901,6 +1908,7 @@
       "en_street_salaryman",
       "en_street_obachan"
     ],
+    "battleMusic": "battle_cup",
     "effects": {},
     "onWin": {
       "setFlags": [
@@ -1948,6 +1956,7 @@
       "en_street_regular",
       "en_street_gambler"
     ],
+    "battleMusic": "battle_cup",
     "effects": {},
     "onWin": {
       "setFlags": [
@@ -1995,6 +2004,7 @@
       "en_street_regular",
       "en_street_gambler"
     ],
+    "battleMusic": "battle_cup",
     "effects": {},
     "onWin": {
       "setFlags": [
@@ -2042,6 +2052,7 @@
       "en_street_hustler",
       "en_street_oldman"
     ],
+    "battleMusic": "battle_cup",
     "effects": {},
     "onWin": {
       "setFlags": [
@@ -2226,6 +2237,7 @@
     "priority": 1100,
     "dialogueId": "dlg_finals_inoue",
     "battle": "en_inoue",
+    "battleMusic": "battle_inoue",
     "effects": {
       "setFlags": [
         "finals_done",

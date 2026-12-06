@@ -34,6 +34,18 @@ namespace JeanKenChan.Core.Battle
 
         public bool IsCritical { get; internal set; }
 
+        /// <summary>
+        /// あいこで両者が受けたダメージ（同じ値）。あいこでなければ 0。
+        /// 踏みとどまるチャームで減ったときは、そちらの受けた分は <see cref="PlayerDrawDamage"/> / <see cref="EnemyDrawDamage"/> を見る。
+        /// </summary>
+        public int DrawDamage { get; internal set; }
+
+        /// <summary>あいこで主人公が実際に受けたダメージ。</summary>
+        public int PlayerDrawDamage { get; internal set; }
+
+        /// <summary>あいこで相手が実際に受けたダメージ。</summary>
+        public int EnemyDrawDamage { get; internal set; }
+
         /// <summary>スペシャルウェポンが不発（負け）になったか。</summary>
         public bool PlayerSpecialFizzled { get; internal set; }
 

@@ -408,7 +408,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.False);
 
             session.Progress.SetCalendar(new GameCalendar(null, 45, TimeSlot.Day));
-            Assert.That(SpotIds(session, "outskirts"), Does.Contain("riverbank"), "河原がふたりの場所になる");
+            Assert.That(session.AvailablePlaces().Exists(p => p.Id == "riverbank"), Is.True, "河原がふたりの場所になる");
 
             session.Progress.SetCalendar(new GameCalendar(null, 50, TimeSlot.Night));
             var farewell = session.ReadyToAct().ChooseArea("denkigai");
@@ -450,10 +450,10 @@ namespace JeanKenChan.Tests
                     area = "denkigai";
                     spot = null;
                 }
-                else if (SpotIds(session, "outskirts").Contains("riverbank"))
+                else if (areas.Contains("riverbank"))
                 {
-                    area = "outskirts";
-                    spot = "riverbank";
+                    area = "riverbank";
+                    spot = null;
                 }
                 else
                 {
@@ -510,7 +510,7 @@ namespace JeanKenChan.Tests
             Assert.That(bad.Event.Id, Is.EqualTo("ev_run_bad"));
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False, "電話番号はもう使われていない");
             session.Progress.SetCalendar(new GameCalendar(null, 46, TimeSlot.Day));
-            Assert.That(SpotIds(session, "outskirts"), Does.Not.Contain("riverbank"));
+            Assert.That(session.AvailablePlaces().Exists(p => p.Id == "riverbank"), Is.False);
         }
 
         [Test]
@@ -1002,7 +1002,7 @@ namespace JeanKenChan.Tests
                 var day = session.Progress.Calendar.Day;
                 if (day == 59)
                 {
-                    return GoTo(session, "outskirts", "touge");
+                    return GoTo(session, "touge", null);
                 }
 
                 if (f.Contains("aki_check_told") && !f.Contains("edgar_checked") && !f.Contains("theft_news"))
@@ -1012,7 +1012,7 @@ namespace JeanKenChan.Tests
 
                 if (!f.Contains("met_fly") || (!f.Contains("ufo_seen") && IsSaturday(session)))
                 {
-                    return GoTo(session, "outskirts", "touge");
+                    return GoTo(session, "touge", null);
                 }
 
                 if (!f.Contains("knows_wafu_cafe") && !f.Contains("theft_news"))
