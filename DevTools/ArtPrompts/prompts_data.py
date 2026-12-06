@@ -875,6 +875,31 @@ SCREEN_GROUPS = [
                note="夜の絵と重ねて、ゆっくり入れ替える。窓の位置や建物がずれると目立つので、ずれていたら作り直す。"
                     "ファイル名：Backgrounds/sleep_panel.png"),
     ]),
+    ("ボタンのアイコン", [
+        screen("icon_training", "ジムの特訓4つのアイコン（ベンチプレス・サンドバッグ・スパーリング・ランニング）",
+               "Make four new button icons in exactly the same style as the attached icon sheet: each icon is one simple "
+               "object drawn in cream off-white with thick black outlines and a little comic halftone-dot shading, "
+               "centered on its own slightly tilted square color card with a thick black border and a hard black drop "
+               "shadow. All four cards are the same purple. Put the four cards in one row from left to right, evenly "
+               "spaced, with plenty of white space between them, on a plain white background. Keep every object bold, "
+               "chunky and simple so it still reads at a very small size. No text, no letters, no numbers, no people, "
+               "no hands.\n"
+               "1. Bench press: a flat weight bench seen from the side, with a barbell resting on its rack above it; "
+               "the barbell has two big round weight plates on each end.\n"
+               "2. Punching bag: a tall, fat cylindrical punching bag hanging from a short chain, swinging slightly, "
+               "with two short motion lines beside it.\n"
+               "3. Sparring: a pair of boxing gloves, one in front of the other, the front one punching to the right "
+               "with three short motion lines behind it.\n"
+               "4. Treadmill: a small treadmill seen from the side, the running belt at the bottom and an upright "
+               "handle bar with a small blank display on the right, with two short motion lines on the belt. Do not draw "
+               "a shoe.",
+               attach="前のアイコンの一覧（gemini_icons.jpg）", kind="art",
+               note="ジムのメニュー（ベンチプレス＝グー、サンドバッグ＝チョキ、スパーリング＝パー、ランニング＝メモリ）のボタンの左に出す絵。"
+                    "ほかのボタンのアイコンと同じ描き方（クリーム色の絵に太い黒のふちと網点、色のカードの上）にそろえるため、前に作ったアイコンの一覧を貼る。"
+                    "種類の色は「育てる＝紫」なので4つとも紫のカード（色の面はゲームで塗るので、絵だけ切り抜いて使う）。"
+                    "ランニングは、くつにすると「出かける」のアイコンと同じになるので、ランニングマシンにする。"
+                    "ファイル名：UI/Icons/icon_bench.png・UI/Icons/icon_sandbag.png・UI/Icons/icon_sparring.png・UI/Icons/icon_running.png"),
+    ]),
     ("演出用（ジムの特訓・LIME）", [
         screen("gym_bench", "主人公のちびキャラ（ベンチプレス・2コマ）",
                GYM_SHEET + "The workout: bench press. He lies on his back on a black padded gym bench, seen from the side, "
