@@ -86,7 +86,7 @@ namespace JeanKenChan.Game.Title
 
         /// <summary>メニューのタイル（横3つ×縦2段。上の段から左→右）。null のマスは空けておく。</summary>
         private static readonly string[] MenuItems = { "ストーリー", "図鑑", "ネット対戦", "設定", null, "ゲームを終わる" };
-        private static readonly string[] MenuSubs = { "夏休みを遊ぶ", "アーツとキャラクター", "だれかとジャンブレ", "音量・画面", null, "またね" };
+        private static readonly string[] MenuSubs = { "ひとりで遊ぶ", "アーツとキャラクター", "だれかとジャンブレ", "音量・画面", null, "またね" };
         private static readonly bool[] MenuReady = { true, false, false, true, false, true };
 
         /// <summary>メニューのタイルの絵（ButtonIcons）。</summary>
