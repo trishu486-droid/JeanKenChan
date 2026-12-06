@@ -215,6 +215,89 @@ SOUNDS = {
 }
 
 
+# ---------------------------------------------------------------- ピコピコ（携帯ゲーム機の音源っぽく）
+FRAME = 1 / 60  # 音量は1/60秒ごとに16段で変わる（昔のゲーム機の音源の鳴り方）
+
+
+def pulse(freq, sec, duty=0.25):
+    n = int(SR * sec)
+    f = np.full(n, freq, float) if np.isscalar(freq) else np.asarray(freq, float)[:n]
+    ph = np.cumsum(f) / SR
+    return np.where(ph % 1 < duty, 1.0, -1.0)
+
+
+def chip_env(sec, decay=0.1, hold=0.0):
+    t = t_of(sec)
+    e = np.floor(t / FRAME) * FRAME  # 1/60秒ごとの段
+    e = np.where(e < hold, 1.0, np.exp(-(e - hold) / max(decay, 1e-4)))
+    return np.round(e * 15) / 15
+
+
+def chip(note, sec, duty=0.25, decay=0.08, hold=0.0, vib=0.0):
+    f = midi(note) * (1 + vib * np.sin(2 * np.pi * 7 * t_of(sec)))
+    return pulse(f, sec, duty) * chip_env(sec, decay, hold)
+
+
+def arp(notes, step, duty=0.25, decay=0.05, last=None):
+    """速い分散和音。last=(秒, 減衰) で最後の音だけ伸ばす"""
+    parts = []
+    for i, n in enumerate(notes):
+        sec, dk = (last if (last and i == len(notes) - 1) else (step * 1.6, decay))
+        parts.append((i * step, chip(n, sec, duty, dk)))
+    return seq(parts)
+
+
+def chip_finish(x, peak=0.5):
+    return finish(lowpass(x, 9000), peak)
+
+
+def chip_cursor():
+    return {"p": chip_finish(chip(100, 0.045, 0.125, 0.018), 0.38),
+            "q": chip_finish(seq([(0, chip(95, 0.03, 0.125, 0.02)), (0.022, chip(100, 0.04, 0.125, 0.018))]), 0.38)}
+
+
+def chip_boke():
+    # ピロロロ↓（速く下がっていく）
+    p = arp([91, 89, 87, 85, 83, 81, 79, 77, 75, 73], 0.035, 0.25, 0.05, last=(0.25, 0.1))
+    # ポヨン（低い2音が跳ねる）
+    f = np.concatenate([glide(midi(60), midi(67), 0.08), glide(midi(67), midi(55), 0.22)])
+    q = pulse(f, 0.3, 0.5) * chip_env(0.3, 0.12, 0.08)
+    return {"p": chip_finish(p, .45), "q": chip_finish(q, .36)}
+
+
+def chip_idea():
+    # ピロリロリーン（上がる分散和音から、ふるえる高い音）
+    p = arp([84, 88, 91, 96, 91, 96], 0.032, 0.125, 0.05, last=(0.45, 0.18))
+    q = seq([(0, chip(91, 0.06, 0.25, 0.05)), (0.06, chip(103, 0.5, 0.25, 0.2, hold=0.08, vib=0.008))])
+    return {"p": chip_finish(p, .42), "q": chip_finish(q, .4)}
+
+
+def chip_lime():
+    trill = arp([88, 84] * 4, 0.045, 0.25, 0.06)
+    p = seq([(0, trill), (0.55, trill)])
+    q = seq([(0, chip(91, 0.07, 0.125, 0.06)), (0.08, chip(96, 0.07, 0.125, 0.06)), (0.16, chip(100, 0.3, 0.125, 0.12))])
+    return {"p": chip_finish(p, .42), "q": chip_finish(q, .42)}
+
+
+def chip_up():
+    # テレレ・テーン（速く上がって、キラッと伸ばす）
+    p = arp([79, 83, 86, 91], 0.04, 0.25, 0.05, last=(0.4, 0.16))
+    p = seq([(0, p), (0.12, 0.35 * chip(103, 0.3, 0.125, 0.08))])
+    q = seq([(0, chip(84, 0.06, 0.5, 0.05)), (0.06, chip(91, 0.06, 0.5, 0.05)), (0.12, chip(96, 0.35, 0.25, 0.15, vib=0.006))])
+    return {"p": chip_finish(p, .42), "q": chip_finish(q, .42)}
+
+
+def chip_down():
+    p = arp([76, 72, 69, 64], 0.07, 0.5, 0.06, last=(0.35, 0.15))
+    f = glide(midi(70), midi(50), 0.4)
+    q = pulse(f, 0.4, 0.5) * chip_env(0.4, 0.2, 0.1)
+    return {"p": chip_finish(p, .42), "q": chip_finish(q, .34)}
+
+
+CHIP = {"se_cursor": chip_cursor, "se_boke": chip_boke, "se_idea": chip_idea,
+        "se_lime": chip_lime, "se_stat_up": chip_up, "se_stat_down": chip_down}
+
+
 def write(path, x):
     data = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(path), "wb") as w:
@@ -228,7 +311,7 @@ def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for sid, make in SOUNDS.items():
-        for key, x in make().items():
+        for key, x in {**make(), **CHIP[sid]()}.items():
             write(out / f"{sid}_{key}.wav", x)
             print(sid, key, f"{len(x) / SR:.2f}s")
 
