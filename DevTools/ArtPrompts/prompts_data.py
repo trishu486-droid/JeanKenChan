@@ -910,7 +910,7 @@ SCREEN_GROUPS = [
                     "髪とシャツが後ろになびく、の5つなので、それを全部のコマに入れて、両足が浮いた形を左右入れ替えた2つと、"
                     "着地して沈んだ形の3コマにした。1→2→3→2 の順に0.12秒くらいで回す。3コマがうまく出ないときは、"
                     "1と3（足が左右入れ替わった2つ）だけでも走って見える。"
-                    "ファイル名：Characters/player/player_treadmill1.png・player_treadmill2.png・player_treadmill3.png"),
+                    "ファイル名：Characters/player/player_treadmill1.png・Characters/player/player_treadmill2.png・Characters/player/player_treadmill3.png（3コマとも置き換える）"),
         screen("gym_panel_bench", "ジムの枠の背景（ベンチプレス）",
                GYM_PANEL + "a wall with a large wall mirror and a rack of colorful dumbbells, and a big window in the upper "
                "part showing a few city buildings and a blue sky.",
