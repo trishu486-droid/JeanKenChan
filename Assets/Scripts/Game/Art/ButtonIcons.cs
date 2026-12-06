@@ -63,8 +63,15 @@ namespace JeanKenChan.Game.Art
         /// <param name="disabled">まだ選べないボタン。ブロックを暗くし、絵をうすくする。</param>
         public static float Attach(JkShape shape, string id, float blockWidth, float iconSize, bool disabled = false)
         {
+            return Attach(shape, id, ColorOf(id), blockWidth, iconSize, disabled);
+        }
+
+        /// <summary>
+        /// 種類の色ではなく、決まった色のブロックに絵をのせる（ジムのメニューは、上がるものの色。グーの赤・チョキの黄・パーの青・メモリの紫）。
+        /// </summary>
+        public static float Attach(JkShape shape, string id, Color color, float blockWidth, float iconSize, bool disabled = false)
+        {
             const float Divider = 4f;
-            var color = ColorOf(id);
             shape.BlockWidth = blockWidth;
             shape.BlockA = shape.BlockB = disabled ? Color.Lerp(color, Dim, 0.75f) : color;
             shape.DividerWidth = Divider;
