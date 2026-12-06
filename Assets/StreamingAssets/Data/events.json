@@ -398,9 +398,6 @@
     "id": "ev_fly_star",
     "type": "story",
     "place": "touge",
-    "weekdays": [
-      "sat"
-    ],
     "dayMax": 45,
     "conditions": {
       "flagsRequired": [
@@ -428,9 +425,6 @@
     "id": "ev_fly_light",
     "type": "story",
     "place": "touge",
-    "weekdays": [
-      "sat"
-    ],
     "dayMax": 52,
     "conditions": {
       "flagsRequired": [

@@ -36,7 +36,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 | 3〜8日目の朝（強制） | `ev_aki_check` あき「ジャケッチを見てもらっとけ」 | `aki_check_told`（デンキ街に行き先「ジャンク屋」`junk_shop` が出る） |
 | 5〜10日目の夜（強制） | `ev_koyama_article` 小山の記事（顔は出さない） | `koyama_article` |
 | ジャンク屋（盗難の前） | `ev_edgar_check` 点検「壊れてないヨ」。以降 `ev_edgar_talk`（くり返し） | `edgar_checked` |
-| 峠・土曜 | `ev_fly_star`（楽しむ）→ `ev_fly_light`（光る物の話）→ `ev_fly_ufo`（おじさん＝小山と UFO） | `fly_star_seen` → `fly_star_told` → `ufo_seen`・`met_koyama` |
+| 峠 | `ev_fly_star`（楽しむ）→ `ev_fly_light`（光る物の話）→ 土曜の夜だけ `ev_fly_ufo`（おじさん＝小山と UFO） | `fly_star_seen` → `fly_star_told` → `ufo_seen`・`met_koyama` |
 | デンキ街（盗難の前） | `ev_wafu_second`（6日目〜）→ `ev_wafu_third`（12日目〜。「コンカフェ ぱすてる」が行きつけ） | `wafu_second` → `knows_wafu_cafe` |
 | 24〜30日目の夜（強制） | `ev_theft_news_known`（点検に来ていれば「心配だな」）／`ev_theft_news`（「物騒だなぁ」） | `theft_news` |
 | ジャンク屋（盗難のあと） | 点検していれば `ev_edgar_closed`（盗まれた物と「着ぐるみを着てた」）。していなければ `ev_edgar_stranger`（休業中で入れない。真ルートはここで閉じる） | `thief_kigurumi` |
