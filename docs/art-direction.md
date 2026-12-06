@@ -954,7 +954,7 @@ Make four new button icons in exactly the same style as the attached icon sheet:
 4. Treadmill: a small treadmill seen from the side, the running belt at the bottom and an upright handle bar with a small blank display on the right, with two short motion lines on the belt. Do not draw a shoe.
 ```
 
-ジムのメニュー（ベンチプレス＝グー、サンドバッグ＝チョキ、スパーリング＝パー、ランニング＝メモリ）のボタンの左に出す絵。ほかのボタンのアイコンと同じ描き方（クリーム色の絵に太い黒のふちと網点、色のカードの上）にそろえるため、前に作ったアイコンの一覧を貼る。種類の色は「育てる＝紫」なので4つとも紫のカード（色の面はゲームで塗るので、絵だけ切り抜いて使う）。ランニングは、くつにすると「出かける」のアイコンと同じになるので、ランニングマシンにする。ファイル名：UI/Icons/icon_bench.png・UI/Icons/icon_sandbag.png・UI/Icons/icon_sparring.png・UI/Icons/icon_running.png
+ジムのメニュー（ベンチプレス＝グー、サンドバッグ＝チョキ、スパーリング＝パー、ランニング＝メモリ）のボタンの左に出す絵。ほかのボタンのアイコンと同じ描き方（クリーム色の絵に太い黒のふちと網点、色のカードの上）にそろえるため、前に作ったアイコンの一覧を貼る。種類の色は「育てる＝紫」なので4つとも紫のカード（色の面はゲームで塗るので、絵だけ切り抜いて使う）。ランニングは、くつにすると「出かける」のアイコンと同じになるので、ランニングマシンにする。2026-12-06 に取り込み済み（4つとも紫のカードで出てきたが、色の面はゲームで上がるものの色に塗るので、そのまま使う）。ファイル名：UI/Icons/icon_bench.png・UI/Icons/icon_sandbag.png・UI/Icons/icon_sparring.png・UI/Icons/icon_running.png
 
 #### 演出用（ジムの特訓・LIME）
 

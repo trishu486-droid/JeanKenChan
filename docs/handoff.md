@@ -330,6 +330,7 @@ if (!end.HasNextDay) { 夏休みおわり }
   - **かかってくる電話はデータに書く**（スマホ側で Core に足した）：会話のノードの `"call": "aki"` で着信（呼び出し音ループ → 決定キーで `se_lime_answer` →「通話中」）、`"call": "end"` のノードで切れる（そのノードを出す前に `se_lime_hangup`・「通話終了」・枠をしまう）。通話中のまま会話が終わったら `DialogueStage.HangUp()` を呼んで切る。会話画面は `DialogueStage` の `CallStarted`（枠を出して呼び出し）・`InCall`・`CallerId`・`CallerExpression`（スマホのアイコンの表情）・`CallEnded` を見て描く。通話中は相手の立ち絵が出ない（`PortraitCharacterId` が null のまま）
   - 今 `"call"` を使っているのは `dlg_aki_guide`（2日目の朝）・`dlg_aki_check`・`dlg_cup_champion`（c4 の駅前広場の前で切れる）。前に足した `se_lime_message` は外した
   - かける電話（日常画面の「LIME」。`Talks.cs`）も、同じ見た目に合わせてほしい（「発信中…」で1.5秒くらい呼び出し → 出る）
+- **ジムのメニューのボタンのアイコン**（2026-12-06 取り込み）：`UI/Icons/icon_bench` / `icon_sandbag` / `icon_sparring` / `icon_running` を、ほかのボタンと同じ置き方（左の色の面の上に絵）で付ける。色の面は種類の色ではなく**上がるものの色**：ベンチプレス＝グーの赤、サンドバッグ＝チョキの黄、スパーリング＝パーの青（`DailyScreen.HandColor` と同じ）、ランニング＝紫（`ButtonIcons.Gear`）。チョキの黄は選んでいるときの黄色と近いので、選んでいる印は面の色以外（ふち・光り方）で見分けられるようにする
 - 絵は 2026-12-06 に全部取り込んだ。ArtLibrary の作り直しが要る（`UI/lime_phone.png` は UI の部品なので、読み込み方は今の `hand_*.png` などに合わせる）
 
 ## 物語で決まったこと（要約）
