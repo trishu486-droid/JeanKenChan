@@ -69,10 +69,10 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **会話のノードに条件を付けられるようにした**：ノードに `"flagsRequired": [...]` / `"flagsForbidden": [...]` を書くと、条件を満たさないときは `DialoguePlayer` が飛ばす（飛ばしたノードの `next`・`end` はそのまま効く）。Unity が `DialoguePlayer` を通して再生していれば、何もしなくてよい
   - 使っているところ：決勝の会話。本戦1回戦のあとに王子のファンクラブを「……考えておく」と答えると（`prince_fanclub`）、決勝の客席に王子とファンが応援に来る。4日目に王者に勝っていると（`champion_remembers`）、決勝で王者が「4日目の借りは、ここで返す」と言う
 
-- **タイトル画面の背景**（2026-12-06）：ヒロインは入れず、背景だけにする。できたら `Backgrounds/title.png`（メニューは `menu.png`）。`TitleScreen` の `_backgroundId` を `title` にして、ロゴ「ジャンブレ！」は絵に描き込まずに UI で上に重ねてほしい（上のまん中を空けてある）
+- **タイトル画面の背景**（2026-12-06）：ヒロインは入れず、背景だけにした。`Backgrounds/title.png` を取り込み、`TitleScreen` の `_backgroundId`（コードの初期値と Main.unity）を `title` にした。ロゴ「ジャンブレ！」は絵に描き込まずに UI で上に重ねてほしい（上のまん中が空いている）。メニューの背景（`menu.png`）はまだ
 
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
-- 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（happy・sad・serious。normal は取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
+- 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
 - バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
 - 背景：`junk_shop`（ジャンク屋の店内。今は会話で `denkigai_alley`）、`detention_room`（留置所の面会室）
 - 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）

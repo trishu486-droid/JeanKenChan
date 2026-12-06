@@ -242,7 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JeanKenChan.Game::JeanKenChan.Game.Title.TitleScreen
   _art: {fileID: 11400000, guid: b3efafd2e4aca704192b5f90331c9765, type: 2}
-  _backgroundId: street_square
+  _backgroundId: title
 --- !u!114 &541675356
 MonoBehaviour:
   m_ObjectHideFlags: 0

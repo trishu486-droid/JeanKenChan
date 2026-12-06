@@ -118,7 +118,7 @@ namespace JeanKenChan.Game.Title
 
         [Tooltip("タイトルの背景（背景の id）。無ければ部屋")]
         [SerializeField]
-        private string _backgroundId = "street_square";
+        private string _backgroundId = "title";
 
         private VisualElement _root;
         private VisualElement _background;
