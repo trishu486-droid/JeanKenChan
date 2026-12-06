@@ -10,7 +10,6 @@
     <ui:VisualElement name="title" class="tt-screen">
         <ui:VisualElement name="background" class="tt-bg" picking-mode="Ignore" />
         <ui:VisualElement name="dim" class="tt-dim" picking-mode="Ignore" />
-        <ui:VisualElement name="calendar" class="tt-calendar" picking-mode="Ignore" />
         <ui:VisualElement name="logo" class="tt-logo" picking-mode="Ignore" />
         <ui:VisualElement name="press" class="tt-press" picking-mode="Ignore" />
 

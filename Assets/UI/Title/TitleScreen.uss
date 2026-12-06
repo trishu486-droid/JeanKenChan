@@ -3,7 +3,7 @@
  * 形と色は日常の画面（Daily/DailyScreen.uss）と同じ決まり：
  *   墨色のカードに太い黒のふちと右下にずらした影、文字はクリーム色。
  *   黄色＝いま選んでいるもの、クリーム色＝前の列で選んだもの、赤＝押すボタンと見出しの印。
- * ななめの形はスクリプト（JkShape）が描く。ロゴとカレンダーは仮（本物の絵ができたら差し替える）。
+ * ななめの形はスクリプト（JkShape）が描く。ロゴは仮（本物の絵ができたら差し替える）。
  * 太字は ExtraBold のフォント（f-bold）、見出しは Dela Gothic One（f-head）。
  * Label の margin / padding は .tt-screen Label で 0 にしているので、margin を付けるときは .tt-screen を前に付ける。
  */
@@ -114,22 +114,6 @@
     white-space: nowrap;
 }
 
-.tt-logo-stripe {
-    position: absolute;
-    left: 110px;
-    top: 330px;
-    width: 720px;
-    height: 66px;
-    justify-content: center;
-}
-
-.tt-logo-sub {
-    font-size: 32px;
-    color: rgb(21, 20, 27);
-    -unity-text-align: middle-center;
-    white-space: nowrap;
-}
-
 .tt-logo-hand {
     position: absolute;
     top: -6px;
@@ -171,66 +155,6 @@
 
 .tt-hand-pa {
     background-image: url("/Assets/Art/UI/hand_icon_pa.png");
-}
-
-/* ---- めくりカレンダー（仮） ---- */
-.tt-calendar {
-    position: absolute;
-    right: 170px;
-    top: 120px;
-    width: 210px;
-    height: 250px;
-    rotate: 6deg;
-}
-
-.tt-calendar-page {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    align-items: center;
-}
-
-.tt-calendar-top {
-    position: absolute;
-    left: 5px;
-    top: 5px;
-    right: 5px;
-    height: 62px;
-    background-color: rgb(255, 77, 94);
-    border-bottom-width: 5px;
-    border-color: rgb(21, 20, 27);
-    justify-content: center;
-}
-
-.tt-calendar-top Label {
-    font-size: 34px;
-    color: rgb(255, 255, 255);
-    -unity-text-align: middle-center;
-    -unity-text-outline-width: 2px;
-    -unity-text-outline-color: rgb(21, 20, 27);
-}
-
-.tt-calendar-day {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 72px;
-    height: 120px;
-    font-size: 104px;
-    color: rgb(21, 20, 27);
-    -unity-text-align: middle-center;
-}
-
-.tt-calendar-dow {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 14px;
-    font-size: 22px;
-    color: rgb(21, 20, 27);
-    -unity-text-align: middle-center;
 }
 
 /* ---- ボタンを押してね ---- */

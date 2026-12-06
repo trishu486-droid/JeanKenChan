@@ -46,7 +46,7 @@ namespace JeanKenChan.Game.Title
     ///
     /// 見た目は日常の画面と同じ決まり（町の背景、マンガのインクのななめカード、黄色＝いま選んでいるもの、クリーム色＝前の列で選んだもの）。
     /// タイトルの絵とロゴは仮（町の背景に、文字で組んだロゴ）。本物のロゴや一枚絵ができたら差し替える。
-    ///   タイトル   … ロゴ、めくりカレンダー（8/1）、「ボタンを押してね」
+    ///   タイトル   … ロゴ、「ボタンを押してね」（めくりカレンダーは 2026-12-07 にやめた）
     ///   メニュー   … 大きなタイルを横3つ×縦2段：ストーリー／図鑑／ネット対戦、設定／（空き）／ゲームを終わる。
     ///                図鑑とネット対戦は「じゅんび中」で、選べない
     ///   ストーリー … メニューの上に重ねて、つづきから（セーブが無ければ選べない）／はじめから
@@ -126,7 +126,6 @@ namespace JeanKenChan.Game.Title
         private VisualElement _background;
         private VisualElement _dim;
         private VisualElement _logo;
-        private VisualElement _calendar;
         private VisualElement _press;
         private Label _pressText;
         private VisualElement _grid;
@@ -636,7 +635,6 @@ namespace JeanKenChan.Game.Title
             _nameScreen.style.display = onName ? DisplayStyle.Flex : DisplayStyle.None;
             _dim.EnableInClassList("is-on", !onTitle);
             _dim.EnableInClassList("is-deep", onName);
-            _calendar.style.display = onTitle ? DisplayStyle.Flex : DisplayStyle.None;
             _press.style.display = onTitle ? DisplayStyle.Flex : DisplayStyle.None;
             if (onTitle)
             {
@@ -1382,7 +1380,6 @@ namespace JeanKenChan.Game.Title
 
             _dim = root.Q<VisualElement>("dim");
             BuildLogo(root.Q<VisualElement>("logo"));
-            BuildCalendar(root.Q<VisualElement>("calendar"));
             BuildPress(root.Q<VisualElement>("press"));
             _blink = _press.schedule.Execute(() =>
             {
@@ -1413,10 +1410,6 @@ namespace JeanKenChan.Game.Title
             var band = InkShape(Red, 7, new Vector2(16, 16), Ink);
             band.AddToClassList("tt-logo-band");
             logo.Add(band);
-            var stripe = InkShape(Cream, 5, new Vector2(10, 10), Ink);
-            stripe.AddToClassList("tt-logo-stripe");
-            stripe.Add(MakeLabel("夏休み × じゃんけんバトル", "tt-logo-sub", "f-head"));
-            logo.Add(stripe);
             logo.Add(MakeLabel("ジャンブレ！", "tt-logo-text", "f-head"));
 
             string[] hands = { "gu", "choki", "pa" };
@@ -1433,30 +1426,6 @@ namespace JeanKenChan.Game.Title
                 chip.Add(icon);
                 logo.Add(chip);
             }
-        }
-
-        /// <summary>めくりカレンダー（夏休みの1日目）。</summary>
-        private void BuildCalendar(VisualElement holder)
-        {
-            _calendar = holder;
-            var calendar = new GameCalendar();
-            var page = InkShape(Cream, 5, new Vector2(10, 10), Ink);
-            page.Slant = 0f;
-            page.AddToClassList("tt-calendar-page");
-            var top = new VisualElement { pickingMode = PickingMode.Ignore };
-            top.AddToClassList("tt-calendar-top");
-            top.Add(MakeLabel(calendar.Month + "月", "f-head"));
-            page.Add(top);
-
-            // 日付と曜日の字は、曜日の色（平日は墨・土は青・日は赤。WeekdayColors）。1日目は木曜なので今は墨のまま
-            var weekdayColor = WeekdayColors.Badge(calendar.WeekdayLabel);
-            var day = MakeLabel(calendar.DayOfMonth.ToString(), "tt-calendar-day", "f-head");
-            day.style.color = weekdayColor;
-            page.Add(day);
-            var weekday = MakeLabel(calendar.WeekdayLabel + "曜日", "tt-calendar-dow", "f-bold");
-            weekday.style.color = weekdayColor;
-            page.Add(weekday);
-            holder.Add(page);
         }
 
         private void BuildPress(VisualElement holder)
