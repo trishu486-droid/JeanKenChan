@@ -928,7 +928,7 @@ Using the attached chibi character, draw the same character fast asleep in a sin
 A simple, cozy bedroom wall for a short cut-in scene, drawn in the same clean chibi-game style as the attached chibi: flat colors, clean lines, not realistic. A large two-pane window fills the upper center and right of the picture, with light curtains tied at both sides and a small potted plant on the sill. IMPORTANT: every glass area of the window must be one flat, pure magenta color (#FF00FF) with no reflections, no sky and no gradients, so that it can be replaced later. A plain light wall, a wooden floor strip at the bottom, a small wall calendar on the left wall. Leave the lower-left third empty floor space (a bed will be placed there later). No people, no bed, no text. 16:9.
 ```
 
-窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）と太陽・月・星をコードで動かす。部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png
+窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）をコードで変え、月は左上から弧を描いて右下に沈み、日は左下から昇る。部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png
 
 ##### 星見町のシルエット（窓の外の街）
 

@@ -803,7 +803,7 @@ SCREEN_GROUPS = [
                "strip at the bottom, a small wall calendar on the left wall. Leave the lower-left third empty floor space "
                "(a bed will be placed there later). No people, no bed, no text. 16:9.",
                attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）と太陽・月・星をコードで動かす。"
+               note="窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）をコードで変え、月は左上から弧を描いて右下に沈み、日は左下から昇る。"
                     "部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png"),
         screen("day_skyline", "星見町のシルエット（窓の外の街）",
                "A wide, flat silhouette of a busy Japanese city skyline: apartment buildings, an elevated train line, a "
