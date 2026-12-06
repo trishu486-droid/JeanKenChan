@@ -85,7 +85,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
 - バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
 - 背景：（`junk_shop`・`detention_room`・`arena`・`riverbank`・`family_restaurant`・`live_house`・`training` は 2026-12-06 に取り込んだ。夜の版 `junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night` もある。昼夜の切り替えは無いので、今は会話で名前を指定したときだけ出る）まだ：`park`、`dagashiya`・`hospital_rooftop`（なーちゃん。保留）、`festival`、`menu`
-- 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）
+- 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）→ 取り込み済み（2026-12-06）
 - ジムのメニュー（`gym_bench` など）は絵が無いので、エリア `training` の絵が出る。使わなくなった `boxing_gym`・`sewing_class`・`sumo_dojo`・`gym` の絵を、スパーリングやランニングに回してもよい
 
 ## Unity 側で対応が要ること（チェックリスト）
@@ -193,7 +193,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 9. プロローグの場面転換（新しい仕組み）
 
 - 会話のノードに `background`（背景のID）が付いたら、**そのノードから背景を切り替える**。書いていなければ前の背景のまま。切り替えは短い暗転かクロスフェード
-- `dlg_prologue` は、雨の場面（`prologue_rain`）→ デンキ街（`denkigai`）と切り替わる。雨の絵はイベントCGで、できたら `Art/Backgrounds/prologue_rain.png` に置く（それまでは仮画像）
+- `dlg_prologue` は、雨の場面（`prologue_rain`）→ デンキ街（`denkigai`）と切り替わる。雨の絵はイベントCGで、`Art/Backgrounds/prologue_rain.png` に取り込み済み
 - 元カノ（`ex_girlfriend`）は**立ち絵を出さない**。名前の欄だけ出して、文字を流す
 - `ev_tutorial_yankee` と `dlg_tutorial_yankee` は消した。プロローグの会話の最後にヤンキーに絡まれて、`ev_prologue` のバトル（`en_yankee`）がそのまま始まる
 
