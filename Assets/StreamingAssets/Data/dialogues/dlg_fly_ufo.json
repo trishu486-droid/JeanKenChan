@@ -1,0 +1,94 @@
+{
+  "id": "dlg_fly_ufo",
+  "nodes": [
+    {
+      "id": "u1",
+      "text": "土曜の夜、22時前。フライと、山のてっぺんまで登った。",
+      "background": "touge"
+    },
+    {
+      "id": "u2",
+      "text": "てっぺんの広場に、先客がいた。望遠鏡をのぞいている、スーツ姿の男。夜の山には似合わない、いいスーツだ。"
+    },
+    {
+      "id": "u3",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "……おや。こんな時間に、ほかにも人が。"
+    },
+    {
+      "id": "u4",
+      "speaker": "player",
+      "text": "あの、このへんで光る物、見ませんでしたか。"
+    },
+    {
+      "id": "u5",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "光る物？　……いいえ。見ていませんね。"
+    },
+    {
+      "id": "u6",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "私は、星を見に来ているだけです。昔から好きでね。夏の大三角は、ここからがいちばんきれいに見える。"
+    },
+    {
+      "id": "u7",
+      "text": "男は、ベガとアルタイルの話を、子どもみたいに楽しそうにしてくれた。悪い人には見えなかった。"
+    },
+    {
+      "id": "u8",
+      "speaker": "fly",
+      "expression": "surprised",
+      "text": "……おい。"
+    },
+    {
+      "id": "u9",
+      "text": "音もなく、山の上が真昼みたいに光った。光はゆっくり、こっちに降りてくる。"
+    },
+    {
+      "id": "u10",
+      "speaker": "player",
+      "text": "……流れ星って、こっちに来るものだっけ？"
+    },
+    {
+      "id": "u11",
+      "speaker": "fly",
+      "expression": "surprised",
+      "text": "…………逃げるぞ！！！"
+    },
+    {
+      "id": "u12",
+      "se": "se_run_away",
+      "text": "気づいたら、ふたりとも峠のふもとのコンビニまで全力で走っていた。"
+    },
+    {
+      "id": "u13",
+      "speaker": "player",
+      "text": "……あのスーツの人は？"
+    },
+    {
+      "id": "u14",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "反対のほうに走ってった。……逃げ切れたかは、分かんねえ。"
+    },
+    {
+      "id": "u15",
+      "speaker": "player",
+      "text": "UFO に連れ去られたんじゃ……"
+    },
+    {
+      "id": "u16",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "……見なかったことにしようぜ。"
+    },
+    {
+      "id": "u17",
+      "text": "それきり、土曜の夜に山が光ることはなかった。",
+      "end": true
+    }
+  ]
+}

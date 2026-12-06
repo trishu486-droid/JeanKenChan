@@ -1,0 +1,32 @@
+{
+  "id": "dlg_tanuki_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "se": "se_fall",
+      "text": "着ぐるみは、その場にへたりこんだ。目の青い光が、ふっと消える。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "w2",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "……あれ。……ここは、どこだ。"
+    },
+    {
+      "id": "w3",
+      "text": "サイレンが近づいてくる。誰かが通報したらしい。"
+    },
+    {
+      "id": "w4",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "……そうか。俺が、やってたのか。"
+    },
+    {
+      "id": "w5",
+      "text": "たぬきの人は、逃げずにパトカーを待っていた。",
+      "end": true
+    }
+  ]
+}

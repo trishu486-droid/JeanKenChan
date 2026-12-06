@@ -1,0 +1,45 @@
+{
+  "id": "dlg_fly_light",
+  "nodes": [
+    {
+      "id": "l1",
+      "text": "夜。峠の展望台。フライが、めずらしく星じゃなくて山のほうばかり見ている。",
+      "background": "touge"
+    },
+    {
+      "id": "l2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "なあ、知ってるか。土曜の夜になると、あの山のてっぺんに、光る物が出るんだよ。"
+    },
+    {
+      "id": "l3",
+      "speaker": "player",
+      "text": "……何それ。"
+    },
+    {
+      "id": "l4",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "毎週だ。22時ごろ、ピカーッて。流れ星にしちゃ、同じとこにばっかり出る。"
+    },
+    {
+      "id": "l5",
+      "speaker": "player",
+      "text": "見に行ったことは？"
+    },
+    {
+      "id": "l6",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "……ねえよ。べつに怖いわけじゃねえ。"
+    },
+    {
+      "id": "l7",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "気になるなら、土曜の夜にてっぺんまで行ってみるか。……土曜だぞ。ほかの日は光らねえ。",
+      "end": true
+    }
+  ]
+}

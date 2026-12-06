@@ -1,0 +1,34 @@
+{
+  "id": "dlg_aki_check",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "朝。あきから LIME が来た。",
+      "background": "room"
+    },
+    {
+      "id": "c2",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "大会に出るなら、ジャケッチの調子を一回見てもらっとけ。"
+    },
+    {
+      "id": "c3",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "デンキ街の裏に、腕のいいおっさんがいるんだよ。ジャンク屋の。ちょっと変わってるけどな。"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "壊れてないと思うけど。"
+    },
+    {
+      "id": "c5",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "決勝の日に画面が真っ暗、とか笑えないだろ。暇なときでいいから行っとけ。",
+      "end": true
+    }
+  ]
+}

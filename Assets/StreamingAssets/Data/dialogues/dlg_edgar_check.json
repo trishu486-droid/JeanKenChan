@@ -1,0 +1,59 @@
+{
+  "id": "dlg_edgar_check",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "デンキ街の裏通り。部品の箱が道まではみ出したジャンク屋がある。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "e2",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "オー、いらっしゃい。お客さん、めずらしいネ。"
+    },
+    {
+      "id": "e3",
+      "speaker": "player",
+      "text": "あきに聞いて来ました。ジャケッチを見てもらえって。"
+    },
+    {
+      "id": "e4",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "あきの友だち？　OK、OK。ちょっと貸してネ。"
+    },
+    {
+      "id": "e5",
+      "text": "エドガーはジャケッチを裏返して、小さなドライバーでふたを開けた。"
+    },
+    {
+      "id": "e6",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "電源回路、正常。三軸加速度センサー、誤差0.2パーセント。BLE のアンテナも、問題なし。"
+    },
+    {
+      "id": "e7",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "……壊れてないヨ。いい子ネ。"
+    },
+    {
+      "id": "e8",
+      "text": "店の奥に、作りかけのロボットが座っていた。顔がグー・チョキ・パーの絵になっている。"
+    },
+    {
+      "id": "e9",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "あの子？　じゃんけんロボ。いつか、チャンピオンに勝つヨ。"
+    },
+    {
+      "id": "e10",
+      "speaker": "player",
+      "text": "……がんばってください。",
+      "end": true
+    }
+  ]
+}

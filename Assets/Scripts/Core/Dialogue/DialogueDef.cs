@@ -35,6 +35,17 @@ namespace JeanKenChan.Core.Dialogue
         /// </summary>
         public string Background { get; set; }
 
+        /// <summary>
+        /// このノードを出したときに1回鳴らす効果音の id（<see cref="Progress.SeIds"/>）。null なら鳴らさない。
+        /// </summary>
+        public string Se { get; set; }
+
+        /// <summary>
+        /// このノードから流す背景の音（ループ）の id（<see cref="Progress.SeIds.Ambience"/>）。
+        /// "none" なら止める。null なら今の音のまま。会話が終わったら止める。
+        /// </summary>
+        public string Ambience { get; set; }
+
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 
@@ -45,6 +56,15 @@ namespace JeanKenChan.Core.Dialogue
         public bool IsEnd { get; set; }
 
         public IReadOnlyList<DialogueChoice> Choices { get; set; } = Array.Empty<DialogueChoice>();
+
+        /// <summary>
+        /// このフラグが全部立っているときだけ、このノードを出す。足りなければ飛ばして次へ進む。
+        /// 決勝の客席に、ファンクラブに入った王子が来ている、のような小さな差分に使う。
+        /// </summary>
+        public IReadOnlyList<string> FlagsRequired { get; set; } = Array.Empty<string>();
+
+        /// <summary>このフラグが1つでも立っていたら、このノードを飛ばす。</summary>
+        public IReadOnlyList<string> FlagsForbidden { get; set; } = Array.Empty<string>();
 
         public bool HasChoices => Choices != null && Choices.Count > 0;
     }

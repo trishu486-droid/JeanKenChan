@@ -1,0 +1,28 @@
+{
+  "id": "dlg_girl_crying",
+  "nodes": [
+    {
+      "id": "g1",
+      "text": "デンキ街。いつもの場所で、風船の女の子が泣いていた。",
+      "background": "denkigai"
+    },
+    {
+      "id": "g2",
+      "speaker": "girl",
+      "expression": "sad",
+      "text": "たぬきさん、どこ？　テレビで、たぬきさんが……。"
+    },
+    {
+      "id": "g3",
+      "speaker": "girl",
+      "expression": "sad",
+      "text": "おにいちゃん、たぬきさんのところ、行って。たぬきさん、悪いことしないもん。"
+    },
+    {
+      "id": "g4",
+      "speaker": "player",
+      "text": "……分かった。会ってくる。",
+      "end": true
+    }
+  ]
+}

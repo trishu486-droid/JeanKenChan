@@ -27,12 +27,11 @@ namespace JeanKenChan.Core.Progress
         public int StartMonth { get; set; } = 8;
 
         /// <summary>
-        /// 1日目の曜日（0=月 … 6=日）。今は月曜。
-        /// 2026-12-05 に「1日目を木曜（3）にする」と決めた（宇宙人の日の59日目が土曜、決勝の60日目が日曜になる。
-        /// 峠が光るのは土曜の夜で、駅前ジャンブレカップは毎週日曜、最後の日曜が決勝）。
-        /// events.json の大会の日付（ev_street_cup_* の dayMin / dayMax）をスマホ側で直すのと同時に、ここを 3 にする。
+        /// 1日目の曜日（0=月 … 6=日）。木曜（3）。
+        /// 2026-12-05 に決めた：宇宙人の日の59日目が土曜、決勝の60日目が日曜になる
+        /// （峠が光るのは土曜の夜で、駅前ジャンブレカップは毎週日曜の 4・11・…・53日目、最後の日曜が決勝）。
         /// </summary>
-        public int StartWeekday { get; set; } = 0;
+        public int StartWeekday { get; set; } = 3;
 
         /// <summary>1日目の日にち。</summary>
         public int StartDayOfMonth { get; set; } = 1;

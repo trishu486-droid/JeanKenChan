@@ -1,0 +1,43 @@
+{
+  "id": "dlg_edgar_ask",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "エドガーの店。シャッターは半分上がったままだ。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "エドガーさん。ジャンブレで、必ず負けるなんてこと、ありますか。"
+    },
+    {
+      "id": "a3",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "必ず？　ノー。じゃんけん、運と読みネ。必ずは、ない。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "捕まったたぬきの人が言ってたんです。じゃんけんで、手を全部読まれて負けたって。"
+    },
+    {
+      "id": "a5",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "……全部？"
+    },
+    {
+      "id": "a6",
+      "text": "エドガーは黙って、空っぽの棚と、盗まれた物の一覧をしばらく見比べていた。"
+    },
+    {
+      "id": "a7",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "ちょっと、調べるネ。何日かしたら、また来て。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dlg_wafu_second",
+  "nodes": [
+    {
+      "id": "w1",
+      "text": "デンキ街。今日もたぬきの着ぐるみが風船を配っている。",
+      "background": "denkigai"
+    },
+    {
+      "id": "w2",
+      "speaker": "player",
+      "text": "暑くないんですか、それ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "wafuwafu",
+      "expression": "cold",
+      "text": "……暑い。"
+    },
+    {
+      "id": "w4",
+      "speaker": "player",
+      "text": "じゃあ、なんで着てるんですか。"
+    },
+    {
+      "id": "w5",
+      "speaker": "wafuwafu",
+      "expression": "cold",
+      "text": "これを着てると、子どもが寄ってくる。……大人は寄ってこないはずなんだがな。"
+    },
+    {
+      "id": "w6",
+      "text": "それきり何も言わなかったけど、追い払われもしなかった。",
+      "end": true
+    }
+  ]
+}

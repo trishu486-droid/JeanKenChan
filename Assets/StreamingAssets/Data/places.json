@@ -1,7 +1,7 @@
 [
   {
     "id": "training",
-    "name": "トレーニング",
+    "name": "ジム",
     "gain": {}
   },
   {
@@ -31,44 +31,38 @@
     "gain": {}
   },
   {
-    "id": "boxing_gym",
-    "name": "ボクシングジム",
+    "id": "gym_bench",
+    "name": "ベンチプレス",
     "parent": "training",
     "trainsHand": "gu",
     "gain": {
       "exp": 9,
-      "attack": 3,
-      "critical": 1,
-      "haste": 0
+      "critical": 1
     }
   },
   {
-    "id": "sewing_class",
-    "name": "裁縫・手芸教室",
+    "id": "gym_sandbag",
+    "name": "サンドバッグ",
     "parent": "training",
     "trainsHand": "choki",
     "gain": {
       "exp": 9,
-      "attack": 2,
-      "critical": 3,
-      "haste": 1
+      "critical": 3
     }
   },
   {
-    "id": "sumo_dojo",
-    "name": "すもう部屋",
+    "id": "gym_sparring",
+    "name": "スパーリング",
     "parent": "training",
     "trainsHand": "pa",
     "gain": {
       "exp": 9,
-      "attack": 3,
-      "critical": 0,
-      "haste": 0
+      "critical": 0
     }
   },
   {
-    "id": "gym",
-    "name": "ジム",
+    "id": "gym_running",
+    "name": "ランニング",
     "parent": "training",
     "gain": {
       "cost": 2
@@ -83,8 +77,9 @@
     ],
     "dayMax": 57,
     "gain": {
-      "haste": 4
-    }
+      "exp": 4
+    },
+    "trainsHand": "pa"
   },
   {
     "id": "park",
@@ -99,8 +94,14 @@
     "id": "maid_cafe",
     "name": "コンカフェ",
     "parent": "denkigai",
+    "gain": {}
+  },
+  {
+    "id": "junk_shop",
+    "name": "ジャンク屋",
+    "parent": "denkigai",
     "requiredFlags": [
-      "met_mea"
+      "aki_check_told"
     ],
     "gain": {}
   },

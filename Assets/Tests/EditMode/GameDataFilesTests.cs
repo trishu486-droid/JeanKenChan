@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
@@ -457,7 +458,7 @@ namespace JeanKenChan.Tests
                 else
                 {
                     area = "training";
-                    spot = "boxing_gym";
+                    spot = "gym_bench";
                 }
 
                 var choice = session.ChooseArea(area);
@@ -492,7 +493,7 @@ namespace JeanKenChan.Tests
         {
             var session = RunSession(44, TimeSlot.Day, 60, "met_run", "run_stalker_done", "run_contact", "run_revealed");
 
-            session.ReadyToAct().Visit("boxing_gym");
+            session.ReadyToAct().Visit("gym_bench");
             var outside = session.EndDay().Event;
             Assert.That(outside.Event.Id, Is.EqualTo("ev_run_outside"));
             var player = session.CreateDialoguePlayer(outside.Dialogue);
@@ -504,7 +505,7 @@ namespace JeanKenChan.Tests
             player.Choose(1); // 「男でも女でも、関係ないって」
 
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.True);
-            session.ReadyToAct().Visit("boxing_gym");
+            session.ReadyToAct().Visit("gym_bench");
             var bad = session.EndDay().Event;
             Assert.That(bad.Event.Id, Is.EqualTo("ev_run_bad"));
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "phone"), Is.False, "電話番号はもう使われていない");
@@ -513,7 +514,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 駅前ジャンブレカップは毎週日曜の昼に開かれる()
+        public void 駅前ジャンブレカップはRSPトーナメントの前の日曜に開かれる()
         {
             var database = Load();
             var selector = new EventSelector(database.EventList);
@@ -531,8 +532,9 @@ namespace JeanKenChan.Tests
                     continue; // プロローグや決勝など、どこを選んでも起きる物語のイベントが優先される日
                 }
 
+                // 最初の日曜（4日目）は王者が飛び入りする強制イベント、39・46・53・60日目は RSPトーナメントなので、カップは無い
                 var isCup = def.Id.StartsWith("ev_street_cup_");
-                Assert.That(isCup, Is.EqualTo(progress.Calendar.IsSunday), day + "日目");
+                Assert.That(isCup, Is.EqualTo(day == 11 || day == 18 || day == 25 || day == 32), day + "日目");
                 if (isCup)
                 {
                     cups++;
@@ -544,7 +546,7 @@ namespace JeanKenChan.Tests
                 }
             }
 
-            Assert.That(cups, Is.EqualTo(8));
+            Assert.That(cups, Is.EqualTo(4));
         }
 
         [Test]
@@ -621,11 +623,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 決勝では条件を満たした井上が王者の代わりに出てくる()
+        public void 条件を満たすと準決勝で王者と当たり決勝は井上になる()
         {
             var session = InoueAtStory();
             session.Progress.Flags.Add("inoue_resolved");
+            session.Progress.Flags.Add("round1_won");
             session.Progress.AddAffection("inoue", 10);
+            session.Progress.SetCalendar(new GameCalendar(null, 53));
+
+            var semi = session.BeginDay();
+            Assert.That(semi.Event.Event.Id, Is.EqualTo("ev_tournament_semi_inoue"));
+            Assert.That(semi.Event.BattleEnemyId, Is.EqualTo("en_champion"), "準決勝で王者");
+            session.FinishBattle(semi.Event, true);
+            session.EndDay();
             session.Progress.SetCalendar(new GameCalendar(null, 60));
 
             var start = session.BeginDay();
@@ -648,14 +658,21 @@ namespace JeanKenChan.Tests
             var dating = InoueAtStory();
             dating.Progress.Flags.Add("inoue_resolved");
             dating.Progress.Flags.Add("couple_ribbon");
+            dating.Progress.Flags.Add("round1_won");
             dating.Progress.AddAffection("inoue", 30);
-            dating.Progress.SetCalendar(new GameCalendar(null, 60));
-            Assert.That(dating.BeginDay().Event.Event.Id, Is.EqualTo("ev_finals"));
+            dating.Progress.SetCalendar(new GameCalendar(null, 53));
+            Assert.That(dating.BeginDay().Event.Event.Id, Is.EqualTo("ev_tournament_semi"));
 
             var cold = new GameSession(Load());
             cold.Progress.Flags.Add("tutorial_done");
             cold.Progress.Flags.Add("inoue_resolved");
+            cold.Progress.Flags.Add("round1_won");
             cold.Progress.AddAffection("inoue", 40);
+            cold.Progress.SetCalendar(new GameCalendar(null, 53));
+            var semi = cold.BeginDay();
+            Assert.That(semi.Event.Event.Id, Is.EqualTo("ev_tournament_semi"));
+            cold.FinishBattle(semi.Event, true);
+            cold.EndDay();
             cold.Progress.SetCalendar(new GameCalendar(null, 60));
             var start = cold.BeginDay();
             Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals"));
@@ -671,90 +688,6 @@ namespace JeanKenChan.Tests
 
             Assert.That(session.Progress.Flags.Contains("inoue_bad"), Is.True);
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("family_restaurant"));
-        }
-
-        [Test]
-        public void ワフワフさんを調べると峠で手がかりが見つかり宇宙人が来る()
-        {
-            var session = new GameSession(Load());
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "ufo_seen", "met_wafu", "wafu_strange", "wafu_arrested" })
-            {
-                session.Progress.Flags.Add(flag);
-            }
-
-            session.Progress.SetCalendar(new GameCalendar(null, 50));
-            var start = session.BeginDay();
-            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_wafu_interrogation"));
-            Assert.That(start.SkipsAction, Is.True, "警察署で1日が終わる");
-            ChooseInDialogue(session, start.Event, 0); // 峠、調べてみます
-            session.EndDay();
-
-            var clue = session.ReadyToAct().ChooseArea("outskirts");
-            Assert.That(clue.Result.Event.Id, Is.EqualTo("ev_wafu_clue"));
-            Assert.That(session.Progress.Flags.Contains("alien_trace"), Is.True);
-
-            session.EndDay();
-            session.Progress.SetCalendar(new GameCalendar(null, 59));
-            session.BeginDay();
-            session.Visit("boxing_gym");
-            var alien = session.EndDay().Event;
-            Assert.That(alien.Event.Id, Is.EqualTo("ev_alien_invasion"));
-
-            var finish = session.FinishBattle(alien, true);
-            Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_alien_defeated"));
-            Assert.That(session.Progress.Flags.Contains("alien_defeated"), Is.True);
-
-            // 夏休み最後の日の夜、ワフワフさんが釈放されて子どもたちのところに戻ってくる
-            session.BeginDay();
-            var end = session.EndDay();
-            Assert.That(end.Event.Event.Id, Is.EqualTo("ev_wafu_epilogue"));
-            Assert.That(session.Progress.Flags.Contains("wafu_released"), Is.True);
-        }
-
-        [Test]
-        public void 宇宙人に負けるとワフワフさんの後日談は起きない()
-        {
-            var session = new GameSession(Load());
-            session.Progress.Flags.Add("tutorial_done");
-            session.Progress.Flags.Add("alien_trace");
-            session.Progress.Flags.Add("ufo_seen");
-            session.Progress.SetCalendar(new GameCalendar(null, 59));
-            session.ReadyToAct().Visit("boxing_gym");
-            var alien = session.EndDay().Event;
-            Assert.That(session.FinishBattle(alien, false).Dialogue, Is.Null);
-
-            session.BeginDay();
-            var end = session.EndDay();
-            Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_epilogue", Is.True);
-        }
-
-        [Test]
-        public void ワフワフさんを調べなければ宇宙人は来ない()
-        {
-            var session = new GameSession(Load());
-            session.Progress.Flags.Add("tutorial_done");
-            session.Progress.SetCalendar(new GameCalendar(null, 59));
-
-            session.ReadyToAct().Visit("boxing_gym");
-            var end = session.EndDay();
-
-            Assert.That(end.Event == null || end.Event.Event.Id != "ev_alien_invasion", Is.True);
-        }
-
-        [Test]
-        public void ワフワフさんは出会いのあと夜に様子がおかしくなり逮捕される()
-        {
-            var session = new GameSession(Load());
-            session.Progress.Flags.Add("tutorial_done");
-            session.Progress.Flags.Add("met_wafu");
-            session.Progress.Flags.Add("ufo_seen"); // 峠で UFO を見たあとから、ワフワフさんの様子がおかしくなる
-            session.Progress.SetCalendar(new GameCalendar(null, 40));
-
-            session.ReadyToAct().Visit("boxing_gym");
-            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_strange"));
-            session.ReadyToAct().Visit("boxing_gym");
-            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_incident"));
-            Assert.That(session.Progress.Flags.Contains("wafu_arrested"), Is.True);
         }
 
         [Test]
@@ -789,55 +722,6 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 峠でフライと流れ星を追うと土曜の夜にUFOを見る()
-        {
-            var session = new GameSession(Load());
-            session.Progress.Flags.Add("prologue_done");
-            session.Progress.Flags.Add("tutorial_done");
-            session.Progress.SetCalendar(new GameCalendar(null, 9)); // 9日目は火曜
-
-            var meet = session.ReadyToAct().Visit("touge");
-            Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"));
-            Assert.That(meet.BattleEnemyId, Is.EqualTo("en_fly"));
-            session.FinishBattle(meet, true);
-
-            var star = session.ReadyToAct().Visit("touge");
-            Assert.That(star.Event.Id, Is.EqualTo("ev_fly_star"), "2回目で流れ星の話");
-
-            var weekday = session.ReadyToAct().Visit("touge");
-            Assert.That(weekday.Event.Id, Is.EqualTo("ev_fly_talk"), "土曜でなければ何も起きない");
-
-            session.EndDay();
-            session.Progress.SetCalendar(new GameCalendar(null, 13)); // 土曜
-            var flee = session.ReadyToAct().Visit("touge");
-            Assert.That(flee.Event.Id, Is.EqualTo("ev_fly_ufo_flee"), "光が現れて全力で逃げる");
-
-            session.EndDay();
-            session.Progress.SetCalendar(new GameCalendar(null, 20)); // 次の土曜
-            var seen = session.ReadyToAct().Visit("touge");
-            Assert.That(seen.Event.Id, Is.EqualTo("ev_fly_ufo_seen"), "山の上で本当に UFO を見る");
-            Assert.That(session.Progress.Flags.Contains("ufo_seen"), Is.True);
-
-            session.EndDay();
-            session.Progress.SetCalendar(new GameCalendar(null, 27));
-            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "それ以降は起きない");
-        }
-
-        [Test]
-        public void UFOを見ていなければワフワフさんの様子はおかしくならない()
-        {
-            var session = new GameSession(Load());
-            session.Progress.Flags.Add("tutorial_done");
-            session.Progress.Flags.Add("met_wafu");
-            session.Progress.SetCalendar(new GameCalendar(null, 40));
-
-            session.ReadyToAct().Visit("boxing_gym");
-            var end = session.EndDay();
-
-            Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_strange", Is.True);
-        }
-
-        [Test]
         public void 曜日の書き間違いは読み込みで分かる()
         {
             var source = new MemoryDataSource()
@@ -847,51 +731,370 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 流れ星とワフワフさんの両方を追えば夏休みのうちに宇宙人と戦える()
-        {
-            var session = new GameSession(Load());
-
-            PlayWholeSummer(session, () =>
-            {
-                var flags = session.Progress.Flags;
-                if (!flags.Contains("met_wafu"))
-                {
-                    var town = session.ChooseArea("denkigai");
-                    return town.NeedsSpotChoice ? session.Visit(town.Spots[0].Id) : town.Result;
-                }
-
-                if (!flags.Contains("ufo_seen"))
-                {
-                    var outskirts = session.ChooseArea("outskirts");
-                    return outskirts.NeedsSpotChoice ? session.Visit("touge") : outskirts.Result;
-                }
-
-                if (flags.Contains("wafu_investigate") && !flags.Contains("alien_trace"))
-                {
-                    var clue = session.ChooseArea("outskirts");
-                    return clue.NeedsSpotChoice ? session.Visit("touge") : clue.Result;
-                }
-
-                var training = session.ChooseArea("training");
-                return training.NeedsSpotChoice ? session.Visit("boxing_gym") : training.Result;
-            });
-
-            var done = session.Progress.Flags;
-            Assert.That(done.Contains("ufo_seen"), Is.True, "峠で UFO を見ていない");
-            Assert.That(done.Contains("wafu_arrested"), Is.True, "ワフワフさんの事件が起きていない");
-            Assert.That(done.Contains("alien_trace"), Is.True, "峠で手がかりを見つけていない");
-            Assert.That(done.Contains("alien_done"), Is.True, "宇宙人と戦っていない");
-            Assert.That(done.Contains("wafu_released"), Is.True, "後日談が起きていない");
-        }
-
-        [Test]
-        public void プロローグは雨の場面からデンキ街に背景が切り替わる()
+        public void プロローグは雨の場面から夜のデンキ街に背景が切り替わる()
         {
             var database = Load();
             var prologue = database.Dialogues["dlg_prologue"];
 
             Assert.That(prologue.Nodes[0].Background, Is.EqualTo("prologue_rain"));
-            Assert.That(prologue.Nodes, Has.Some.Matches<DialogueNode>(node => node.Background == "denkigai"));
+            Assert.That(prologue.Nodes, Has.Some.Matches<DialogueNode>(node => node.Background == "denkigai_night"));
+        }
+
+        [Test]
+        public void プロローグの雨の音は雨の場面だけで流れる()
+        {
+            var prologue = Load().Dialogues["dlg_prologue"];
+            var denkigai = prologue.Nodes.First(node => node.Background == "denkigai_night");
+
+            Assert.That(prologue.Nodes[0].Ambience, Is.EqualTo(SeIds.PrologueRain));
+            Assert.That(denkigai.Ambience, Is.EqualTo(SeIds.AmbienceStop), "デンキ街に変わったら雨の音を止める");
+        }
+
+        [Test]
+        public void チュートリアルのバトルのあとは家の場面で1日目が終わる()
+        {
+            var database = Load();
+            var prologue = database.Events["ev_prologue"];
+
+            Assert.That(prologue.EndsDay, Is.True, "1日目はプロローグで終わる");
+            foreach (var id in new[] { prologue.WinDialogueId, prologue.LoseDialogueId })
+            {
+                Assert.That(database.Dialogues.ContainsKey(id), Is.True, id);
+                Assert.That(database.Dialogues[id].Nodes[0].Background, Is.EqualTo("room"), id);
+            }
+
+            // 勝ったほうが経験値が多い
+            int Exp(EventEffects effects) => effects.Trains.Sum(t => t.Gain.Exp);
+            Assert.That(Exp(prologue.WinEffects), Is.GreaterThan(Exp(prologue.LoseEffects)));
+
+            // 2日目の朝に、あきの LIME（アーツの付け方）が必ず来る
+            var guide = database.Events["ev_aki_guide"];
+            Assert.That(guide.Timing, Is.EqualTo(EventTiming.BeforeAction));
+            Assert.That(guide.DayMin, Is.EqualTo(2));
+            Assert.That(guide.DayMax, Is.EqualTo(2));
+        }
+
+        private const string GymSpot = "gym_bench";
+
+        private static bool IsSaturday(GameSession session) => session.Progress.Calendar.Weekday == 5;
+
+        private static VisitResult GoTo(GameSession session, string area, string spot)
+        {
+            var choice = session.ChooseArea(area);
+            if (!choice.NeedsSpotChoice)
+            {
+                return choice.Result;
+            }
+
+            foreach (var candidate in choice.Spots)
+            {
+                if (candidate.Id == spot)
+                {
+                    return session.Visit(spot);
+                }
+            }
+
+            return session.Visit(choice.Spots[0].Id);
+        }
+
+        private static GameSession SessionWith(int day, params string[] flags)
+        {
+            var session = new GameSession(Load());
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "semi_won" })
+            {
+                session.Progress.Flags.Add(flag);
+            }
+
+            foreach (var flag in flags)
+            {
+                session.Progress.Flags.Add(flag);
+            }
+
+            session.Progress.SetCalendar(new GameCalendar(null, day));
+            return session;
+        }
+
+        private static void SkipTo(GameSession session, int day)
+        {
+            if (session.Phase == DayPhase.AfterAction)
+            {
+                session.EndDay();
+            }
+
+            session.Progress.SetCalendar(new GameCalendar(null, day));
+        }
+
+        [Test]
+        public void 峠の3回目の光る物を見に行くのだけは土曜の夜()
+        {
+            var session = SessionWith(8); // 8日目は木曜
+
+            var meet = session.ReadyToAct().Visit("touge");
+            Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"));
+            session.FinishBattle(meet, true);
+
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_star"), "1回目は流れ星を楽しむ（曜日は問わない）");
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_light"), "2回目は土曜の夜に光る物の話");
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "土曜でなければ光る物は見に行けない");
+
+            SkipTo(session, 17); // 土曜
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_ufo"), "土曜の夜に、おじさんと UFO");
+            Assert.That(session.Progress.Flags.Contains("ufo_seen"), Is.True);
+            Assert.That(session.Progress.Flags.Contains("met_koyama"), Is.True);
+
+            SkipTo(session, 24);
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "それ以降は起きない");
+        }
+
+        [Test]
+        public void エドガーの店で点検してから盗難のあとに行くと泥棒は着ぐるみと分かる()
+        {
+            var session = SessionWith(10, "aki_check_told");
+            Assert.That(SpotIds(session.ReadyToAct(), "denkigai"), Does.Contain("junk_shop"));
+            Assert.That(session.Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_check"));
+
+            SkipTo(session, 24);
+            session.ReadyToAct().Visit(GymSpot);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_theft_news_known"), "点検に来ていれば「心配だな」");
+
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_closed"));
+            Assert.That(session.Progress.Flags.Contains("thief_kigurumi"), Is.True);
+        }
+
+        [Test]
+        public void 盗難より前にエドガーの店へ行っていないと真ルートは閉じる()
+        {
+            var session = SessionWith(24, "aki_check_told");
+            session.ReadyToAct().Visit(GymSpot);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_theft_news"), "知らない店なら「物騒だなぁ」");
+
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_stranger"), "休業中で入れない");
+
+            SkipTo(session, 43);
+            session.ReadyToAct().Visit(GymSpot);
+            var end = session.EndDay();
+            Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_arrest_news", Is.True, "逮捕のニュースも出ない");
+        }
+
+        [Test]
+        public void メイド喫茶で張り込んでたぬきに勝つと次の日に面会する()
+        {
+            var session = SessionWith(26, "met_wafu", "wafu_second", "knows_wafu_cafe",
+                "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi");
+
+            var girl = session.ReadyToAct().ChooseArea("denkigai");
+            Assert.That(girl.Result.Event.Id, Is.EqualTo("ev_girl_tanuki"), "最近たぬきさん、いないの");
+
+            var stakeout = session.ReadyToAct().Visit("maid_cafe");
+            Assert.That(stakeout.Event.Id, Is.EqualTo("ev_tanuki_stakeout"));
+            Assert.That(stakeout.BattleEnemyId, Is.EqualTo("en_wafuwafu"));
+            Assert.That(session.FinishBattle(stakeout, false).Dialogue.Id, Is.EqualTo("dlg_tanuki_lose"));
+
+            var again = session.ReadyToAct().Visit("maid_cafe");
+            Assert.That(again.Event.Id, Is.EqualTo("ev_tanuki_stakeout"), "負けても期限までは、また張り込める");
+            Assert.That(session.FinishBattle(again, true).Dialogue.Id, Is.EqualTo("dlg_tanuki_win"));
+            session.EndDay();
+
+            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_wafu_visit"), "次の日の朝に面会");
+        }
+
+        [Test]
+        public void 期限を過ぎると警察が捕まえて女の子にせがまれて面会する()
+        {
+            var session = SessionWith(43, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "girl_tanuki");
+            session.ReadyToAct().Visit(GymSpot);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_arrest_news"));
+
+            var crying = session.ReadyToAct().ChooseArea("denkigai");
+            Assert.That(crying.Result.Event.Id, Is.EqualTo("ev_girl_crying"));
+            session.EndDay();
+            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_wafu_visit"));
+        }
+
+        [Test]
+        public void 面会のあとエドガーに相談するとロボの顔のカバーをもらえる()
+        {
+            var session = SessionWith(45, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "wafu_visit_due", "wafu_visited", "met_fly");
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_ask"));
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_wait"), "何日かかかる");
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_found"));
+            Assert.That(session.Progress.Flags.Contains("jakecchi_cover"), Is.True);
+            Assert.That(session.Progress.Flags.Contains("jakecchi_suspect"), Is.True);
+
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_touge_receiver"), "峠の奥に組みかけの受信機");
+        }
+
+        [Test]
+        public void 五十九日目の峠で小山と宇宙人に勝つと真エンド()
+        {
+            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
+            var koyama = session.ReadyToAct().Visit("touge");
+            Assert.That(koyama.Event.Id, Is.EqualTo("ev_touge_koyama"));
+            Assert.That(koyama.BattleEnemyId, Is.EqualTo("en_koyama"));
+            Assert.That(session.FinishBattle(koyama, true).Dialogue.Id, Is.EqualTo("dlg_touge_koyama_win"));
+
+            var alien = session.EndDay().Event;
+            Assert.That(alien.Event.Id, Is.EqualTo("ev_alien_invasion"));
+            Assert.That(alien.BattleEnemyId, Is.EqualTo("en_alien"));
+            Assert.That(session.FinishBattle(alien, true).Dialogue.Id, Is.EqualTo("dlg_alien_defeated"));
+
+            var finals = session.BeginDay();
+            Assert.That(finals.Event.Event.Id, Is.EqualTo("ev_finals"));
+            session.FinishBattle(finals.Event, true);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_end_true"));
+        }
+
+        [Test]
+        public void 五十九日目に負けると夢オチで通常エンド()
+        {
+            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect");
+            var koyama = session.ReadyToAct().Visit("touge");
+            Assert.That(session.FinishBattle(koyama, false).Dialogue.Id, Is.EqualTo("dlg_touge_lost"));
+            var night = session.EndDay();
+            Assert.That(night.Event == null || night.Event.Event.Id != "ev_alien_invasion", Is.True);
+
+            var finals = session.BeginDay();
+            session.FinishBattle(finals.Event, true);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_end_normal"));
+        }
+
+        [Test]
+        public void 五十九日目に峠へ行かなければ気づかないエンド()
+        {
+            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
+            session.ReadyToAct().Visit(GymSpot);
+            var night = session.EndDay();
+            Assert.That(night.Event == null || night.Event.Event.Id != "ev_alien_invasion", Is.True);
+
+            var finals = session.BeginDay();
+            session.FinishBattle(finals.Event, true);
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_end_unaware"));
+        }
+
+        [Test]
+        public void 自分で足を運べば夏休みのうちに真エンドまで行ける()
+        {
+            var session = new GameSession(Load());
+
+            PlayWholeSummer(session, () =>
+            {
+                var f = session.Progress.Flags;
+                var day = session.Progress.Calendar.Day;
+                if (day == 59)
+                {
+                    return GoTo(session, "outskirts", "touge");
+                }
+
+                if (f.Contains("aki_check_told") && !f.Contains("edgar_checked") && !f.Contains("theft_news"))
+                {
+                    return GoTo(session, "denkigai", "junk_shop");
+                }
+
+                if (!f.Contains("met_fly") || (!f.Contains("ufo_seen") && IsSaturday(session)))
+                {
+                    return GoTo(session, "outskirts", "touge");
+                }
+
+                if (!f.Contains("knows_wafu_cafe") && !f.Contains("theft_news"))
+                {
+                    return GoTo(session, "denkigai", "junk_shop");
+                }
+
+                if (f.Contains("theft_news") && !f.Contains("thief_kigurumi"))
+                {
+                    return GoTo(session, "denkigai", "junk_shop");
+                }
+
+                if (f.Contains("thief_kigurumi") && !f.Contains("girl_tanuki"))
+                {
+                    return GoTo(session, "denkigai", "junk_shop");
+                }
+
+                if (f.Contains("girl_tanuki") && !f.Contains("tanuki_caught"))
+                {
+                    return GoTo(session, "denkigai", "maid_cafe");
+                }
+
+                if (f.Contains("wafu_visited") && !f.Contains("jakecchi_cover"))
+                {
+                    return GoTo(session, "denkigai", "junk_shop");
+                }
+
+                return GoTo(session, "training", GymSpot);
+            });
+
+            var done = session.Progress.Flags;
+            Assert.That(done.Contains("edgar_checked"), Is.True, "盗難より前にエドガーの店へ行っていない");
+            Assert.That(done.Contains("ufo_seen"), Is.True, "峠で UFO を見ていない");
+            Assert.That(done.Contains("knows_wafu_cafe"), Is.True, "ワフワフさんの行きつけを知らない");
+            Assert.That(done.Contains("tanuki_caught"), Is.True, "張り込みでたぬきを捕まえていない");
+            Assert.That(done.Contains("jakecchi_cover"), Is.True, "ロボの顔のカバーをもらっていない");
+            Assert.That(done.Contains("alien_defeated"), Is.True, "宇宙人に勝っていない");
+            Assert.That(done.Contains("end_true"), Is.True, "真エンドになっていない");
+        }
+
+        [Test]
+        public void 最初の日曜は駅前のカップに王者が飛び入りして負けても続く()
+        {
+            var session = SessionWith(4);
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_cup_champion"));
+            Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_champion"));
+            Assert.That(start.SkipsAction, Is.True);
+            Assert.That(start.Event.Event.GameOverOnLose, Is.False, "負けてもゲームオーバーにならない");
+            Assert.That(session.FinishBattle(start.Event, false).Dialogue.Id, Is.EqualTo("dlg_cup_champion_lose"));
+
+            var lucky = SessionWith(4);
+            var again = lucky.BeginDay();
+            Assert.That(lucky.FinishBattle(again.Event, true).Dialogue.Id, Is.EqualTo("dlg_cup_champion_win"));
+            Assert.That(lucky.Progress.Flags.Contains("champion_remembers"), Is.True, "お前の名前、覚えたからな");
+        }
+
+        [Test]
+        public void RSPトーナメントは予選から決勝まで負けたらゲームオーバー()
+        {
+            var database = Load();
+            var stages = new[] { ("ev_qualifier", 39), ("ev_tournament_round1", 46), ("ev_tournament_semi", 53), ("ev_tournament_semi_inoue", 53), ("ev_finals", 60), ("ev_finals_inoue", 60) };
+            foreach (var (id, day) in stages)
+            {
+                var def = database.Events[id];
+                Assert.That(def.DayMin, Is.EqualTo(day), id);
+                Assert.That(def.GameOverOnLose, Is.True, id);
+                Assert.That(new GameCalendar(null, day).IsSunday, Is.True, id + " は日曜");
+            }
+
+            // 予選の最後はヤンキー
+            Assert.That(database.Events["ev_qualifier"].BattleEnemyIds.Last(), Is.EqualTo("en_yankee_rival"));
+
+            // 本戦1回戦はジャン王子、準決勝は数見（井上のルートでは準決勝が王者）
+            Assert.That(database.Events["ev_tournament_round1"].BattleEnemyIds.Single(), Is.EqualTo("en_prince"));
+            Assert.That(database.Events["ev_tournament_semi"].BattleEnemyIds.Single(), Is.EqualTo("en_kazumi"));
+            Assert.That(database.Events["ev_tournament_semi_inoue"].BattleEnemyIds.Single(), Is.EqualTo("en_champion"));
+
+            // 数見は手を数える AI
+            Assert.That(database.Enemy("en_kazumi").Strategy, Is.EqualTo(BattleStrategies.Counting));
+        }
+
+        [Test]
+        public void 王子のファンクラブを考えておくと決勝の客席に応援に来る()
+        {
+            var database = Load();
+            var choice = database.Dialogues["dlg_tournament_round1_win"].Nodes.Single(node => node.Id == "w8").Choices[1];
+            Assert.That(choice.Effects.SetFlags, Does.Contain("prince_fanclub"));
+
+            foreach (var id in new[] { "dlg_finals", "dlg_finals_inoue" })
+            {
+                var plain = new DialoguePlayer(database.Dialogues[id], new GameProgress());
+                plain.Advance();
+                Assert.That(plain.Current.Speaker, Is.Not.EqualTo("prince"), id);
+
+                var progress = new GameProgress();
+                progress.Flags.Add("prince_fanclub");
+                var fan = new DialoguePlayer(database.Dialogues[id], progress);
+                fan.Advance();
+                fan.Advance();
+                Assert.That(fan.Current.Speaker, Is.EqualTo("prince"), id);
+            }
         }
     }
 }

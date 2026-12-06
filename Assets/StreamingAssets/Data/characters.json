@@ -82,5 +82,28 @@
     "id": "fly",
     "name": "フライ",
     "fullName": "早瀬 翔（はやせ かける）"
+  },
+  {
+    "id": "edgar",
+    "name": "エドガー"
+  },
+  {
+    "id": "girl",
+    "name": "風船の女の子"
+  },
+  {
+    "id": "koyama",
+    "name": "小山",
+    "fullName": "小山 昴（こやま すばる）"
+  },
+  {
+    "id": "prince",
+    "name": "ジャン王子",
+    "fullName": "王寺 煌（おうじ きらめき）"
+  },
+  {
+    "id": "kazumi",
+    "name": "数見",
+    "fullName": "数見 理（かずみ おさむ）"
   }
 ]

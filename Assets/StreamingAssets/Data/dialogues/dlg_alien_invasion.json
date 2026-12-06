@@ -2,14 +2,9 @@
   "id": "dlg_alien_invasion",
   "nodes": [
     {
-      "id": "a0",
-      "speaker": null,
-      "text": "峠のアンテナが、まっすぐ空を指していた。"
-    },
-    {
       "id": "a1",
-      "speaker": null,
-      "text": "決勝の前夜。空が、ありえない色に光った。"
+      "text": "光の中から、それは降りてきた。下から見上げると、3本の腕が輪になっている。……星見電機のロゴと、同じ形だ。",
+      "background": "touge"
     },
     {
       "id": "a2",
@@ -19,14 +14,15 @@
     },
     {
       "id": "a3",
-      "speaker": "player",
-      "text": "……決勝の前に、何なんだこれは。"
+      "speaker": "alien",
+      "expression": "normal",
+      "text": "オマエノテハ、ミエナイ。……ナゼダ。"
     },
     {
       "id": "a4",
-      "speaker": "aki",
-      "expression": "surprised",
-      "text": "おい、なんだよあれ!? ……って、ジャンブレで来るのかよ！"
+      "speaker": "player",
+      "text": "ロボの顔のおかげだよ。",
+      "end": true
     }
   ]
 }

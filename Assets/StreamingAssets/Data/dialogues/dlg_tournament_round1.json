@@ -1,0 +1,84 @@
+{
+  "id": "dlg_tournament_round1",
+  "nodes": [
+    {
+      "id": "r1",
+      "text": "46日目。RSPトーナメント本戦。会場は、星見町のアリーナに変わった。",
+      "background": "arena"
+    },
+    {
+      "id": "r2",
+      "text": "客席が、ピンク色のうちわで埋まっている。『王子♡』『ウインクして』『じゃんけんして』。"
+    },
+    {
+      "id": "r3",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "……なあ。ここ、ジャンブレの大会だよな？"
+    },
+    {
+      "id": "r4",
+      "speaker": "announcer",
+      "text": "本戦1回戦！　まずは、この人の登場だー！"
+    },
+    {
+      "id": "r5",
+      "speaker": "announcer",
+      "text": "ジャンブレ界に舞い降りた王子様！　「ジャン王子」こと、王寺 煌ーー！！"
+    },
+    {
+      "id": "r6",
+      "text": "「キャーーーーーー！！！！」"
+    },
+    {
+      "id": "r7",
+      "text": "スモークの中から、白いジャケットの男が、バラを1本くわえて歩いてきた。"
+    },
+    {
+      "id": "r8",
+      "speaker": "prince",
+      "expression": "wink",
+      "text": "やあ、子猫ちゃんたち。……今日も、僕に会いに来てくれたんだね。"
+    },
+    {
+      "id": "r9",
+      "se": "se_fall",
+      "text": "最前列で、3人くらい倒れた。"
+    },
+    {
+      "id": "r10",
+      "speaker": "prince",
+      "expression": "smile",
+      "text": "そして君が、今日の対戦相手か。……ふふ、緊張しなくていいよ。"
+    },
+    {
+      "id": "r11",
+      "speaker": "prince",
+      "expression": "wink",
+      "text": "僕のジャンケンは、愛。グーは包容、チョキは別れ、パーは……投げキッス。"
+    },
+    {
+      "id": "r12",
+      "speaker": "player",
+      "text": "……パーは、投げキッスじゃない。"
+    },
+    {
+      "id": "r13",
+      "speaker": "prince",
+      "expression": "smile",
+      "text": "細かいことは気にしない。それも、王子の器さ。"
+    },
+    {
+      "id": "r14",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "おい、{player}。笑ってる場合じゃねえぞ。あいつ、ネタっぽいけど本戦まで来てる。……手は、ちゃんと速い。"
+    },
+    {
+      "id": "r15",
+      "speaker": "announcer",
+      "text": "会場の9割が敵！　この空気で戦えるかー！？",
+      "end": true
+    }
+  ]
+}

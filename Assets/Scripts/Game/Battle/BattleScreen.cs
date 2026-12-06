@@ -179,7 +179,7 @@ namespace JeanKenChan.Game.Battle
             _onFinished = onFinished;
             _record = record ?? new BattleRecord();
             _engine = new BattleEngine(random);
-            _enemyStrategy = new SimpleStrategy(random);
+            _enemyStrategy = BattleStrategies.Create(database.Enemy(enemyId).Strategy, random);
             var enemy = database.BuildEnemyFighter(enemyId);
             _state = _engine.Start(player, enemy);
             _canFlee = canFlee;

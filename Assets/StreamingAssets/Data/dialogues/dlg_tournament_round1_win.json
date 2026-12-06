@@ -1,0 +1,95 @@
+{
+  "id": "dlg_tournament_round1_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "announcer",
+      "text": "決まったーー！　まさかの……王子、敗退ーー！！",
+      "background": "arena"
+    },
+    {
+      "id": "w2",
+      "text": "「えーーーーーーっ！！」「うそでしょ！？」「誰あいつ！！」"
+    },
+    {
+      "id": "w3",
+      "text": "会場が、ブーイングで揺れた。"
+    },
+    {
+      "id": "w4",
+      "speaker": "prince",
+      "expression": "normal",
+      "text": "……みんな、やめてあげて。"
+    },
+    {
+      "id": "w5",
+      "text": "ブーイングが、ぴたりと止んだ。"
+    },
+    {
+      "id": "w6",
+      "speaker": "prince",
+      "expression": "smile",
+      "text": "負けた相手を笑う王子なんて、王子じゃない。……君、強かったよ。"
+    },
+    {
+      "id": "w7",
+      "speaker": "prince",
+      "expression": "normal",
+      "text": "それで、ひとつ提案があるんだけど。"
+    },
+    {
+      "id": "w8",
+      "speaker": "prince",
+      "expression": "wink",
+      "text": "僕のファンクラブに入らない？　今なら会員番号、5桁だよ。",
+      "choices": [
+        {
+          "text": "入らない",
+          "next": "w9"
+        },
+        {
+          "text": "……考えておく",
+          "next": "w10",
+          "effects": {
+            "setFlags": [
+              "prince_fanclub"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "speaker": "prince",
+      "expression": "smile",
+      "text": "ふふ、照れなくていいのに。",
+      "next": "w11"
+    },
+    {
+      "id": "w10",
+      "speaker": "prince",
+      "expression": "wink",
+      "text": "いい返事だ。入会用紙は、受付に置いておくね。",
+      "next": "w11"
+    },
+    {
+      "id": "w11",
+      "speaker": "prince",
+      "expression": "normal",
+      "text": "次の相手は、数見さんか。……あの人、ファンサしてくれないんだよね。気をつけて。"
+    },
+    {
+      "id": "w12",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "……疲れた。試合より、客席のほうが。"
+    },
+    {
+      "id": "w13",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "準決勝は53日目。……あと2つだ。",
+      "end": true
+    }
+  ]
+}

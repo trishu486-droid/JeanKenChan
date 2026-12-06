@@ -1,0 +1,64 @@
+{
+  "id": "dlg_edgar_closed",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "エドガーの店はシャッターが下りていた。『しばらく休業します』の張り紙。",
+      "background": "denkigai_alley"
+    },
+    {
+      "id": "c2",
+      "text": "ノックすると、シャッターが半分だけ上がった。"
+    },
+    {
+      "id": "c3",
+      "speaker": "edgar",
+      "expression": "sad",
+      "text": "……ああ、君か。入ってネ。前に来てくれた人、特別ヨ。"
+    },
+    {
+      "id": "c4",
+      "text": "店の中は、棚がところどころ空っぽだった。",
+      "background": "junk_shop_night"
+    },
+    {
+      "id": "c5",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "アンテナ、増幅器、それから周波数シンセサイザーのモジュール。いい物だけ、きれいに持っていったネ。"
+    },
+    {
+      "id": "c6",
+      "speaker": "edgar",
+      "expression": "sad",
+      "text": "泥棒なのに、趣味いいネ。……ロボの部品も、ノー……。"
+    },
+    {
+      "id": "c7",
+      "speaker": "player",
+      "text": "泥棒、見たんですか？"
+    },
+    {
+      "id": "c8",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "ちょっとだけ。夜中に音がして、見たら……着ぐるみを着てたヨ。"
+    },
+    {
+      "id": "c9",
+      "speaker": "player",
+      "text": "着ぐるみ？"
+    },
+    {
+      "id": "c10",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "茶色の、丸いの。しっぽもあったネ。暑そうだったヨ。"
+    },
+    {
+      "id": "c11",
+      "text": "……茶色くて、丸くて、しっぽのある着ぐるみ。心当たりは、ひとつしかなかった。",
+      "end": true
+    }
+  ]
+}

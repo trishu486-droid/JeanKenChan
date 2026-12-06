@@ -319,7 +319,7 @@ CHARACTERS = [
                  "The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, "
                  "sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. "
                  "Same anime art style.")],
-        chibi=None,
+        chibi=("the same shabby, matted tanuki costume, the fixed round black eyes and the small red bow tie", "pa"),
         note="着ぐるみなので表情は変わらない。表情差分はポーズで出す。実在のマスコットに似ないよう、毎回確かめる。",
     ),
     dict(
@@ -338,7 +338,7 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="champion", name="RSPチャンピオン", full="（名前は未定）", age=28, role="対戦相手・決勝の王者（10年前に井上を倒した相手）",
+        id="champion", name="RSPチャンピオン", full="（名前は未定）", age=28, role="対戦相手・決勝の王者（4日目の駅前カップに飛び入りしてくる）",
         color=("黒と金", "#1E1E1E"), point="黒地に金のラインのジャージ。手首に古いテーピング",
         pos="his",
         pose="standing still with arms crossed, looking down at the viewer with calm, cold confidence.",
@@ -387,39 +387,94 @@ CHARACTERS = [
         note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
     dict(
-        id="edgar", name="エドガー", full="（電器店の店主）", age=55, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
-        color=("さび色", "#B5562B"), point="額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン",
+        id="edgar", name="エドガー", full="（ジャンク屋の店主）", age=41, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
+        color=("ネオングリーンとさび色", "#7CFC4A"), point="ネオングリーンのモヒカンと、両腕にじゃらじゃら巻いた分解途中のスマートウォッチ",
         pos="his",
-        pose=("leaning slightly toward the viewer with a sly, mischievous grin, one hand raised with the index finger up as "
-              "if saying \"listen\", the other hand holding a small screwdriver."),
-        body=("a tall, lanky, eccentric foreign man in his mid-50s who runs a cluttered junk electronics shop. He looks "
-              "a little suspicious at first glance but is clearly harmless and lovable. Clearly middle-aged, not young: visible wrinkles, smile lines and crow's feet. Pale skin with a "
-              "slightly ruddy nose, wild curly gray hair sticking out in every direction, a big bushy gray mustache, thick eyebrows, "
-              "and lively light-green eyes. Small round dark-tinted glasses perched low on his nose, and a pair of brass "
-              "workshop goggles with a flip-down magnifying lens pushed up on his forehead. A faded rust-orange "
-              "short-sleeve work shirt with rolled cuffs, a heavy dark brown canvas work apron full of pockets stuffed "
-              "with screwdrivers, pliers and coiled wires, baggy olive work pants, and scuffed brown work boots. A "
-              "few small burn marks and solder stains on the apron. An original character, not resembling any famous "
-              "scientist character from anime, film, or video games."),
+        pose=("leaning toward the viewer with a huge, mischievous grin, one hand raised in a dramatic \"listen to this!\" "
+              "gesture with the index finger up, the other hand twirling a soldering iron like a gunslinger."),
+        body=("a tall, wiry, wildly eccentric man around 40 who runs a cluttered junk electronics shop and is obsessed with "
+              "UFOs and gadgets. Loud, theatrical and unforgettable, a little suspicious at first glance but clearly "
+              "lovable. A neon-green mohawk with shaved sides, thick sideburns, a sharp jaw with stubble, wide light-green "
+              "eyes full of excitement, and a big toothy grin. Chunky orange-lensed welding goggles pushed up on his "
+              "forehead and a tiny homemade antenna clipped over one ear. A rust-orange mechanic's jumpsuit with the top "
+              "half pulled down and tied at the waist by the sleeves, over a black tank top; a work belt with a soldering "
+              "iron holstered like a pistol, pliers and coiled wires; heavy, scuffed boots. Both forearms are covered in "
+              "several opened-up smartwatches and cable bracelets, and fingerless work gloves. Patches shaped like "
+              "planets, rockets and a flying saucer (pictures only, no text) on the jumpsuit. An original character, not "
+              "resembling any famous character from anime, film or video games."),
         expressions=[],
         extras=[],
         chibi=None,
-        note="どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。",
+        note="どこの国の人かは決めない（見た目で国籍を決めつけない）。2026-12-06：おじいさんすぎて地味だったので、40歳くらいの濃いキャラにした。UFOとガジェットのオタク。",
     ),
     dict(
         id="balloongirl", name="風船の女の子", full="（名前は出さない）", age=7, role="攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）",
-        color=("赤", "#E0413A"), point="赤い風船と、赤いリボンの麦わら帽子",
+        color=("赤（風船）と水色", "#E0413A"), point="赤い風船と、水色のボーダーTシャツ",
         pos="her", child=True,
-        pose="standing with her feet together, holding the string of one red balloon in one hand and making a proud V sign with the other.",
-        body=("an ordinary, cheerful little girl about 7 years old who lives in the neighborhood. Short black hair in a "
-              "simple bob with straight bangs, big round dark-brown eyes, and slightly sunburned cheeks. A straw hat "
-              "with a red ribbon, a plain white short-sleeve T-shirt, a red pinafore skirt with shoulder straps, white "
-              "socks, and red sandals. One red balloon on a white string floats above her. A plain, everyday summer "
-              "look that is easy to remember, not flashy. An original design, not resembling any famous anime character."),
+        pose="standing with her feet apart, holding the string of one red balloon in one hand and making a proud V sign with the other.",
+        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood. Fair, light skin like "
+              "other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two "
+              "short, bouncy pigtails tied with light-blue hair ties, big round dark-brown eyes, a band-aid on one cheek. "
+              "A straw hat with a light-blue ribbon pushed back on her head, a light-blue and white horizontal-striped "
+              "T-shirt, navy blue shorts, a small crossbody pouch shaped like a cat's face, white socks, and white "
+              "sneakers with light-blue lines. One red balloon on a white string floats above her. A cool, sporty, "
+              "boyish summer look in blue and white, so the red balloon stands out. No yellow clothes, no denim, no "
+              "overalls, no sunflowers, no skirt. Nothing that looks like a ghost story or a doll. An original design, "
+              "not resembling any famous anime character."),
         expressions=[],
         extras=[],
         chibi=None,
-        note="子どもの頭身（約4.5頭身）。名前は行方不明のニュースで初めて出す。",
+        note="子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく、黄色いTシャツとデニムはなーちゃんとかぶるので、水色のボーダーTシャツと紺の短パンにした。赤は風船だけ。",
+    ),
+    dict(
+        id="koyama", name="小山", full="小山 昴（こやま すばる）", age=32, role="攻略対象外・星見電機の若社長（宇宙人に洗脳されている。59日目に戦う）",
+        color=("濃紺と銀", "#1F2A44"), point="仕立てのいい濃紺のスーツと、襟の小さな星のピンバッジ",
+        pos="his",
+        pose=("standing confidently with one hand in his trouser pocket, the other hand lightly adjusting his cuff so that "
+              "a sleek black smartwatch shows on his wrist, giving the viewer a calm, charming smile."),
+        body=("a cool, handsome 32-year-old elite young company president, the founder of a fast-growing local smartwatch "
+              "maker, like the stylish young CEO in a TV drama. Neatly styled glossy black hair with a clean side part and "
+              "a few loose strands over the forehead, sharp but gentle deep-indigo eyes, a clean-shaven, refined face. No "
+              "glasses. A perfectly tailored dark navy three-piece suit with a crisp white shirt and a slim silver-gray tie, "
+              "a tiny silver star-shaped pin on his lapel (he loves stargazing), polished black leather shoes, and a sleek "
+              "black smartwatch on his left wrist. Smart, charismatic and a little mysterious, but not evil-looking. "
+              "An original design, not resembling any famous anime character or real person."),
+        expressions=[],
+        extras=[],
+        chibi=("the same tailored navy three-piece suit, the star lapel pin and the black smartwatch, with faintly glowing blue eyes", "choki"),
+        note="バトルのちびキャラは、洗脳されている姿（目が青く光る）。立ち絵の「うつろ（blank）」も目が青く光る。2026-12-06：くたびれたおじさんから、かっこいいエリート若社長に変えた。",
+    ),
+    dict(
+        id="prince", name="ジャン王子", full="王寺 煌（おうじ きらめき）", age=22, role="対戦相手・本戦1回戦（黄色い声援のアイドル王子。ネタ枠）",
+        color=("白と金", "#F2D16B"), point="白いジャケットと、口にくわえた赤いバラ",
+        pos="his",
+        pose=("a dramatic, over-the-top princely pose: one hand on his chest, the other hand flung out to the side, "
+              "chin up, holding a single red rose between his teeth, winking at the viewer."),
+        body=("a dazzling, self-absorbed 22-year-old 'prince' of the rock-paper-scissors world who is treated like a "
+              "pop idol, slightly comical. Silky, wavy platinum-blond hair with a sparkle, long eyelashes, bright violet "
+              "eyes, a perfect smile. A white double-breasted jacket with gold buttons, gold epaulettes and gold trim "
+              "(stage costume, not a real military uniform), a pale pink scarf, white slim pants and white boots, and "
+              "white gloves. Small sparkles around him. An original design, not resembling any famous anime character."),
+        expressions=[],
+        extras=[],
+        chibi=("the same platinum-blond hair, white jacket with gold trim and the red rose", "pa"),
+        note="ネタ寄り。キラキラはやりすぎくらいでいい。",
+    ),
+    dict(
+        id="kazumi", name="数見", full="数見 理（かずみ おさむ）", age=26, role="対戦相手・準決勝（手を「数える」理系の大学院生）",
+        color=("白と青緑", "#2E8B8B"), point="白衣と、手にしたタブレット",
+        pos="his",
+        pose="standing straight, holding a tablet in one hand and pushing his glasses up with the middle finger of the other hand, looking at the viewer calmly.",
+        body=("a calm, analytical 26-year-old science graduate student who wins rock-paper-scissors with statistics. "
+              "Neat short dark hair with a slightly messy cowlick, sharp but tired teal eyes, thin rectangular "
+              "glasses. A white lab coat worn open over a dark teal turtleneck, gray slacks, and plain sneakers. "
+              "A tablet in one hand whose screen shows only abstract bar graphs and dots (no text or numbers). "
+              "Quiet and intelligent, a little cold but not evil. An original design, not resembling any famous "
+              "anime character."),
+        expressions=[],
+        extras=[],
+        chibi=("the same lab coat, rectangular glasses and the tablet", "choki"),
+        note="",
     ),
 ]
 
@@ -437,9 +492,14 @@ BACKGROUNDS = [
      "clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no "
      "randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no "
      "readable text, no logos. Eye-level camera. 16:9 landscape.",
-     "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: the ceiling light off, only "
-     "the desk lamp and the soft LED strip behind the monitor on, the city lights at night through the window with the "
-     "pink and cyan neon of the electric town in the distance.」と送って夜版を作る。"),
+     "日常画面の背景になる。夜版は下の「部屋を夜にする」を同じ会話で送る。"),
+    ("部屋を夜にする（同じ会話で）", "room_night",
+     "Turn this exact same room into a summer night. Keep the layout, furniture and camera angle identical. The ceiling "
+     "light is off; only the desk lamp and the soft LED strip behind the monitor are on, and the laptop screen glows "
+     "faintly. Through the window: the city lights at night, lit apartment windows, the elevated train line, and the pink "
+     "and cyan neon of the electric town in the distance under a dark blue night sky. Still no people and no readable text.",
+     "行動のあとの夜のイベント（ニュース・ネットの記事など）は、ほとんどこの部屋で起きる。昼の絵（取り込み済みの room の元絵）を貼ってから送ってもよい。"
+     "ファイル名：Backgrounds/room_night.png"),
     ("デンキ街（昼）", "denkigai",
      "The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, "
      "narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated "
@@ -494,38 +554,31 @@ BACKGROUNDS = [
      "The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and "
      "swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. "
      "Quiet and bittersweet. No people. No readable text. 16:9 landscape.", None),
-    ("ボクシングジム（グー）", "boxing_gym",
-     "A small, old boxing gym on the second floor of a building in a busy Japanese city on a summer afternoon. A ring with worn ropes, heavy bags hanging from the "
-     "ceiling, sunlight through dusty windows, fans spinning. Gritty but warm. No people. No readable text, no logos. "
-     "16:9 landscape.", None),
-    ("すもう部屋（パー）", "sumo_dojo",
-     "The practice room of a small sumo stable in Japan. A clay ring (dohyo) on the floor, wooden walls, a hanging rope "
-     "for practice, morning light through high windows. Traditional and calm. No people. No readable text. "
-     "16:9 landscape.", None),
-    ("裁縫・手芸教室（チョキ）", "sewing_class",
-     "A cozy sewing and handicraft classroom in a Japanese community center on a summer afternoon. Sewing machines on long "
-     "tables, colorful spools of thread, fabric samples, large scissors on a cutting mat, sunlight through lace curtains. "
-     "No people. No readable text. 16:9 landscape.", None),
-    ("ジム（コスト）", "gym",
-     "A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, "
-     "weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.", None),
-    ("雑居ビルの屋上（夜・ワフワフさん）", "rooftop",
-     "The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air "
-     "conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, "
-     "strange blue light high above. Quiet and eerie. No people. No readable text, no logos. 16:9 landscape.", None),
-    ("警察署の面会室（ワフワフさんの事情聴取）", "police",
-     "A plain visiting room in a small Japanese police station. A glass partition with a small speaking grille, a metal "
-     "chair on each side, fluorescent lights, pale green walls. Cold and quiet. No people. No readable text. "
-     "16:9 landscape.", None),
-    ("峠のアンテナ（夜・裏ボスの手がかり）", "antenna",
-     "The far end of a mountain pass in Japan at night. Beyond the guardrail in tall grass stands a crooked, homemade "
-     "antenna built from scavenged electronic parts and cables, pointing straight up at the starry sky. A tiny screen at "
-     "its base glows. Lonely and mysterious. No people. No readable text other than the glow. 16:9 landscape.", None),
+    ("留置所の面会室（ワフワフさんとの面会）", "detention_room",
+     "The visitor's side of an ordinary, slightly old visiting room in a Japanese police station (keisatsusho no "
+     "menkaishitsu), in the morning. A small, plain, everyday room, not futuristic and not a prison cell. "
+     "Walls painted flat pale mint green, a beige vinyl tile floor with a brown baseboard. "
+     "On the left, a wide horizontal window of thick glass in a simple silver aluminum frame divides the room; through "
+     "the glass you can see the detainee's side, a smaller identical mint-green room with a cream-colored door that has "
+     "a frosted glass panel. In the middle of the glass is a small round speaking hole made of concentric clear plastic "
+     "rings, about the size of a hand. Under the window runs a long, white, rounded counter shelf fixed to the wall. "
+     "One black folding pipe chair stands at the counter facing the glass, and a second folding chair leans against the "
+     "right wall. On the right wall, a cream door with a small frosted window, a light switch, and a plain round wall "
+     "clock high up near the ceiling, a small air vent above the window. Flat, slightly greenish fluorescent light; quiet "
+     "and a little lonely, realistic and mundane. No bars, no sci-fi glass booth, no grille plates, no people. "
+     "No readable text. 16:9 landscape.",
+     "未来的なガラスの箱になりやすいので、ふつうの警察署の面会室（ミントグリーンの壁・横長の窓・丸い通話穴・白いカウンター・パイプ椅子）と細かく書いた。"
+     "イメージの写真があれば一緒に貼って「この写真のような部屋を、ほかの背景と同じアニメ調で」と足すとよい"),
     ("夏祭り（夜・35日目）", "festival",
      "A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, "
      "strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no "
      "logos. 16:9 landscape.", None),
-    ("RSPトーナメントの会場（決勝）", "arena",
+    ("ジャンク屋の店内（エドガーの店）", "junk_shop",
+     "The cramped interior of a tiny junk electronics shop down a back alley of an Akihabara-like electric town. Shelves "
+     "crammed to the ceiling with old circuit boards, cables, radios, vacuum tubes and disassembled gadgets; a messy "
+     "workbench with a soldering iron, a magnifying lamp and an opened smartwatch; a hanging bare bulb mixed with modern "
+     "LED strips. Warm, cluttered and a little mysterious, but friendly. No people. No readable text, no logos. 16:9 landscape.", None),
+    ("RSPトーナメントの会場（本戦・準決勝・決勝）", "arena",
      "A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright "
      "spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No "
      "people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.", None),
@@ -566,6 +619,9 @@ STANDING_ORDER = [
     ("alien", "見た目は仮"),
     ("edgar", ""),
     ("balloongirl", "子どもの頭身になっているか確かめる"),
+    ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
+    ("prince", "本戦1回戦。ネタ寄り"),
+    ("kazumi", "準決勝"),
 ]
 
 WORKFLOW = [
@@ -619,6 +675,20 @@ UI_STYLE_REF = (
 HERO = ("the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely "
         "hide his eyes, in an open dark navy shirt over a white T-shirt and black pants")
 
+# プロローグの元カノ。頭と髪はいつも傘で隠す（誰なのかを決めないため。story-research.md 5-5）
+EX = ("a slim young woman in a white short-sleeved blouse, a long pale-gray pleated skirt and "
+      "white sneakers, holding a large dark navy umbrella low over her head, so that her head, face and hair are "
+      "always completely hidden by the umbrella")
+
+PROLOGUE_PLACE = ("a pedestrian crossing under an elevated train line in the electric-town district of Hoshimi, at dusk "
+                  "on the last day before summer vacation, in a sudden heavy summer downpour. The wet asphalt reflects "
+                  "blurred pink and cyan neon from billboards that show only abstract shapes, and the traffic lights "
+                  "glow red. The rain has emptied the usually crowded street: nobody else is there")
+
+PROLOGUE_TAIL = ("Keep the bottom quarter of the picture simple (wet road and reflections only), because a dialogue box "
+                 "will be placed there. Cold blue-gray tones with small spots of neon color. Melancholic and quiet, like "
+                 "the breakup scene of a TV drama.\n\nNo text, letters, logos or user interface anywhere. 16:9.")
+
 CG_STYLE = (
     "Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background "
     "with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and "
@@ -654,6 +724,15 @@ def screen_prompt(s):
     return "\n\n".join(parts)
 
 
+MOB_CHIBI = ("Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: "
+             "about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, "
+             "plain white background. No text, letters or logos anywhere. The character: ")
+
+def mob(key, title, desc, hand, note=None):
+    return screen(key, title, MOB_CHIBI + desc + " Energetic pose " + GESTURES[hand].format(pos="their") + ".",
+                  attach="主人公のちびキャラ（player_chibi）", kind="art",
+                  note=("ファイル名：Characters/" + key + "/" + key + "_chibi.png" + ("。" + note if note else "")))
+
 KEY_CAST = (
     "Attached are the standing illustrations of five characters, in this order: the girl with headphones and cyan "
     "inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
@@ -674,30 +753,14 @@ KEY_RULES = (
 
 # タイトルとメニューのための書き下ろしの背景（キャラ入り）。ページでは「背景」に出す
 KEY_ART = [
-        screen("key_title", "タイトル画面の背景（キャラ入り）",
-               KEY_CAST + "\n\n"
-               "Create a key visual illustration that will be used as the background of the game's title screen. "
-               "Scene: " + BG_STYLE + " The first afternoon of summer vacation in the Akihabara-like electric town "
-               "of Hoshimi, seen from a pedestrian overpass above the busy main street. Behind it, an elevated train "
-               "line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above "
-               "everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong "
-               "sunlight.\n\n"
-               "Composition: the upper-middle third of the picture is open sky with nothing important in it, because "
-               "the game logo will be placed there later. The five girls stand together on the overpass in the lower "
-               "half, centered, shown from the knees up, close together like friends on the first day of summer "
-               "vacation. " + KEY_POSES + "\n\n" + KEY_RULES,
-               attach="ヒロイン5人の通常の立ち絵（りぼん・めあ・るん・井上・なーちゃんの順）", kind="art",
-               note="使い回しではない、タイトル専用の1枚。るんは「るん（アイドル）」の姿で入れる（るいは正体のネタバレになるので出さない）。主人公はプレイヤー自身なので入れない。"),
-        screen("key_menu", "メニュー画面の背景（キャラ入り）",
-               "Using the same scene, lighting, art style and the same five characters as the previous image, make a "
-               "new version for the game's main menu screen.\n\n"
+        screen("key_menu", "メニュー画面の背景（キャラなし）",
+               "Using the same scene, lighting and art style as the previous image, make a new version for the game's "
+               "main menu screen.\n\n"
                "Composition: the left 40% of the picture must be calm and simple, because menu buttons will be placed "
                "on top of it: just soft, slightly out-of-focus sky and distant buildings, low detail and low contrast, "
-               "no characters and nothing eye-catching there. The five girls are grouped on the right 60% of the "
-               "picture, shown from the knees up, keeping the same looks and similar poses as before, now turned "
-               "slightly toward the left as if looking at the menu.\n\n" + KEY_RULES,
+               "nothing eye-catching there. The right 60% shows the overpass and the electric town. No characters.\n\n" + KEY_RULES,
                attach="なし（タイトルの背景を作った会話の続きで送る）", kind="art",
-               note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。"),
+               note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。ファイル名：Backgrounds/menu.png"),
 ]
 
 SCREEN_GROUPS = [
@@ -708,253 +771,85 @@ SCREEN_GROUPS = [
                "The feel of a retro Japanese hobby anime, but clean and modern. Show three different variations side "
                "by side.", kind="art",
                note="ロゴは何度か作り直して、いちばん読みやすいものを選ぶ。"),
-        screen("title", "タイトル画面",
-               "Title screen. A wide summer sky at sunset over Hoshimi, a busy district of a big Japanese city with apartment "
-               "buildings, elevated train tracks, and the colorful billboards of an Akihabara-like electric town. In the center, a bold, playful logo reading \"" + TITLE + "\". Below it, a small "
-               "vertical menu: \"はじめから\", \"つづきから\", \"設定\". In a lower corner, a tear-off calendar page "
-               "reading \"8/1\". Bright, nostalgic and exciting.", ref=False,
-               note="キャラを入れない版。全員の絵が揃ったら、下の「キャラ入り」を使う。"),
-        screen("title_night", "タイトル画面（夜のデンキ街）",
-               "Title screen, night version. The neon-lit main street of an Akihabara-like electric town on a summer "
-               "night, seen from slightly above, cyan and pink lights reflecting on the pavement. A single red balloon "
-               "floats up into the dark sky. The logo \"" + TITLE + "\" glows in the center. A small vertical menu: "
-               "\"はじめから\", \"つづきから\", \"設定\".",
-               attach="タイトル画面で気に入った1枚", ref=False,
-               note="クリア後にタイトルが夜に変わる、などの使い方もできる。赤い風船はワフワフさんの小ネタ。"),
-        screen("title_press", "最初の画面（ボタンを押してね）",
-               "The very first screen before the title menu. The hero's bedroom window at dawn on the first day of summer "
-               "vacation, a tear-off calendar on the wall showing \"8/1\". The logo \"" + TITLE + "\" in the upper "
-               "half, and a small blinking line at the bottom: \"ボタンを押してね\".",
-               attach="タイトル画面で気に入った1枚 ＋ 主人公の部屋", ref=False),
-        screen("title_cast", "タイトル画面（キャラ入り）",
-               "Title screen. Place the characters from the attached images in a lively group composition in front "
-               "of a summer evening sky over a big Japanese city, each keeping exactly the look in their image. "
-               "The logo \"" + TITLE + "\" sits above them. A small menu: \"はじめから\", \"つづきから\", \"設定\".",
-               attach="ヒロイン全員の立ち絵（UIの見本はなし）", ref=False),
     ]),
-    ("日常（ぶらつき）", [
-        screen("daily_day", "日常・朝（日曜・大会の日）",
-               "Daily-life menu screen at the start of the day, viewed from inside " + ROOM + ", on a bright summer "
-               "morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a "
-               "tear-off day calendar page showing \"8/14\" with \"日\", and a small line \"あと46日\" under it. Right "
-               "side: four blue Japanese road direction signs as menu buttons: \"トレーニング\", \"駅前広場\", "
-               "\"デンキ街\", \"郊外\". \"駅前広場\" is selected and has an orange badge \"大会\"; a cartoon hand making "
-               "the scissors sign points at it. Bottom left: a small speech bubble from " + FRIEND + ", saying "
-               "\"日曜だ。広場で大会やってるぞ\". Bottom: a slim status bar with \"HP 160\" and \"コスト 12\", and small "
-               "round affection meters in cyan and pink. The mood: planning the one thing to do today.",
-               attach="前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）",
-               note="1日1行動なので、日常画面は朝に「今日は何をするか」を決める場面。外ではなく自分の部屋にしている。"),
-        screen("daily_night", "1日の終わり（夜のふりかえり）",
-               "End-of-day screen, viewed from inside " + ROOM + ", on a summer night: lights off except a warm desk "
-               "lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style "
-               "panel titled \"今日のふりかえり\" lists: \"デンキ街・ゲーセン\", \"パー 経験値+8 速さ+6\", and a small "
-               "cyan heart \"りぼん +6\". The tear-off calendar page still shows \"8/14\" with \"日\". A button "
-               "\"寝る（次の日へ）\" with a cartoon hand cursor. Bottom left: a speech bubble from " + FRIEND + ", saying "
-               "\"明日は月曜。ジムでも行っとけ\". Calm, quiet mood.",
-               attach="日常・朝で気に入った1枚",
-               note="行動のあとの画面。夏祭りや宇宙人のような夜のイベントは、この前に起きる。"),
-        screen("daily_end", "日常・夏の終わり（残り3日）",
-               "Daily-life menu screen at the start of the day, viewed from inside " + ROOM + ", near the end of summer: "
-               "pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages "
-               "on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows \"9/26\" with "
-               "\"月\", and \"あと3日\" in red. The menu signs are the same as usual. Bottom left: a speech bubble from "
-               + FRIEND + ", saying \"もうすぐ決勝だな\".",
-               attach="日常画面で気に入った1枚",
-               note="夏が終わっていく寂しさを、光の色だけで出せるかを見る。"),
-        screen("spot_select", "行き先を選ぶ（デンキ街の中）",
-               "Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like "
-               "electric town at dusk as the neon billboards light up, slightly blurred. A header panel "
-               "\"デンキ街 — 今日はどこに行こう？\". Four smaller road-sign style buttons with small icons: \"ゲーセン\", "
-               "\"コンカフェ\", \"ライブハウス\", \"公園\". A back button \"もどる\".",
-               attach="日常画面で気に入った1枚"),
-        screen("training", "トレーニングの結果",
-               "Training result pop-up over a background of an old boxing gym. A burst effect behind big text "
-               "\"グー Lv4！\". A list: \"攻撃 +2\", \"クリティカル +1\", \"最大HP +10\". Below, a card sliding in: "
-               "\"新しい技：ストレート\". A button \"つぎへ\".",
-               attach="日常画面で気に入った1枚"),
-        screen("day_turn", "日付が進む瞬間",
-               "Transition screen: a big tear-off calendar page \"8/14\" being torn off and flying away, revealing "
-               "\"8/15\" underneath, with a summer sky behind and a sense of motion. No other UI.",
-               attach="日常画面で気に入った1枚"),
+    ("野良の相手（ちびキャラだけ）", [
+        mob("street_kid", "近所の小学生", "a cheeky elementary-school boy in a cap, tank top, shorts and sneakers, with a bandage on his knee.", "gu"),
+        mob("street_salaryman", "昼休みのサラリーマン", "a tired office worker in his 30s in a white shirt and loosened tie, holding a convenience-store rice ball.", "pa"),
+        mob("street_obachan", "商店街のおばちゃん", "a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks.", "pa"),
+        mob("street_student", "暇な大学生", "a sleepy university student with bed hair, a hoodie, shorts and slides, holding a smartphone.", "choki"),
+        mob("street_regular", "広場の常連", "a cheerful regular of the plaza in his 40s with a towel around his neck, a polo shirt and a fishing hat.", "gu"),
+        mob("street_gambler", "ストリートの勝負師", "a sly street gambler in sunglasses and a flashy aloha shirt, with a toothpick and gold chain.", "choki"),
+        mob("street_veteran", "元選手のおじさん", "a burly former pro player in his 50s with a gray crew cut, an old faded team jacket and taped fingers.", "gu"),
+        mob("street_hustler", "賭けジャンブレの猛者", "an intimidating hustler with a scarred eyebrow, a black leather jacket and many rings.", "pa"),
+        mob("street_oldman", "謎の老人", "a small, mysterious old man with a long white beard, a cane and a plain gray yukata, eyes closed and smiling.", "choki",
+            note="ちびキャラが無くても、通常の立ち絵があればそれが出る"),
     ]),
-    ("会話", [
-        screen("talk", "会話（通常）",
-               "Visual novel dialogue screen at night inside a game center. Background: neon-lit rhythm game machines, "
-               "slightly blurred. The character from the second attached image stands center-right, shown from the "
-               "waist up. Bottom: a wide text window with a cyan name plate \"りぼん\" and the line "
-               "\"……速く叩いてるんじゃない。次に来るのが分かってるだけ。\". Small buttons on the window: \"ログ\", "
-               "\"オート\", \"スキップ\", \"セーブ\".",
-               attach="UIの見本 ＋ りぼんの立ち絵"),
-        screen("talk_choice", "会話（選択肢）",
-               "Visual novel dialogue screen inside a small concept café at night, pastel pink and black interior. The "
-               "character from the second attached image smiles at the viewer. The text window is dimmed, and two large "
-               "choice buttons float in the center: \"……また来たら、勝てるかな\" and \"顔で分かるわけないだろ\". A cartoon "
-               "hand making the scissors sign points at the first choice.",
-               attach="UIの見本 ＋ めあの立ち絵"),
-        screen("talk_heavy", "会話（重い場面）",
-               "Visual novel dialogue screen on a riverbank at sunset, warm orange light and long shadows. The young man "
-               "from the second attached image, wearing a hood, stands looking at the river. The UI is quieter and "
-               "dimmer than usual. Text window with a pastel blue name plate \"るい\" and the line "
-               "\"……その名前、もう呼ばないで。\"",
-               attach="UIの見本 ＋ るいの立ち絵",
-               note="重い場面では、UI も控えめにするとどう見えるかを確かめる。"),
-        screen("backlog", "バックログ（読み返し）",
-               "Backlog screen: a large translucent panel listing previous lines of dialogue, each with the speaker's "
-               "name in their image color (\"りぼん\" cyan, \"あき\" khaki, the hero in white), a scroll bar, and a "
-               "close button \"とじる\".",
-               attach="日常画面で気に入った1枚"),
-    ]),
-    ("バトル（ジャンブレ）", [
-        screen("battle", "バトル（手を選ぶ）",
-               "Battle screen of a rock-paper-scissors fighting game, at night on the neon-lit main street of an Akihabara-like electric town. Left: the hero as a "
-               "chibi character (about 2.5 heads tall) seen from behind at an angle. Right: a chibi delinquent opponent "
-               "with a pompadour, in a fighting stance. Top: two big fighting-game style HP bars, \"HP 100/100\" and "
-               "\"HP 60/60\", with special gauges under them. Center: \"ターン 3\". Bottom: three large buttons \"グー\", "
-               "\"チョキ\", \"パー\" with hand icons; under each, three small technique buttons \"メイン\", \"サブ\", "
-               "\"スペシャル\"; unavailable ones are grayed out with a note \"あと2ターン\". A small memo in a corner from "
-               + FRIEND + ": \"あいつ、最初はグーが多いぞ\".",
-               attach="日常画面で気に入った1枚",
-               note="主人公は後ろ姿にしている（見た目が決まっていないため）。"),
-        screen("battle_hit", "勝った瞬間",
-               "The moment of the throw in a rock-paper-scissors battle: both chibi characters thrust their hands, the "
-               "hero throws paper and the opponent throws rock. A huge comic-style impact effect, big text \"勝ち！\", "
-               "and a damage number \"15\" popping up while the opponent's HP bar drops.",
-               attach="バトル画面で気に入った1枚"),
-        screen("battle_draw", "あいこ",
-               "Both chibi characters throw scissors at the same time. Sparks bounce off between their hands, big text "
-               "\"あいこ！\", and nothing else happens. A tense, comedic beat.",
-               attach="バトル画面で気に入った1枚"),
-        screen("battle_special", "スペシャルのカットイン",
-               "Special move cut-in: a dramatic diagonal panel slashing across the screen shows the character from the "
-               "second attached image with a fierce look, big stylized text \"フルコンボ！\", and rhythm-game notes "
-               "flying, while the battle scene continues dimmed behind it.",
-               attach="バトル画面で気に入った1枚 ＋ りぼんの立ち絵"),
-        screen("battle_win", "勝利の結果",
-               "Battle result screen after a win. Big text \"勝利！\". A rewards list: \"経験値 +3（全部の手）\", "
-               "\"パー 攻撃 +1\", \"ヘイスト +1\", with a badge \"いちばん勝った手：パー\". A button \"つぎへ\".",
-               attach="バトル画面で気に入った1枚"),
-        screen("review", "負けたあと（あきの反省会）",
-               "After a loss: " + FRIEND + " sits across a small table and points at a battered notebook full of sticky "
-               "notes. An overlay panel titled \"あきの反省会\" lists: \"グーに偏りすぎ（14回中9回）\", "
-               "\"満タンのゲージを見逃してスペシャルを2発くらった\", \"王者の一撃は40。今のHPだと4発で終わる\". "
-               "A button \"もう一度挑む\".",
-               attach="UIの見本 ＋ あきの立ち絵"),
-        screen("cup", "駅前ジャンブレカップのトーナメント表",
-               "Tournament bracket for a small Sunday street competition at a station plaza: an 8-player "
-               "single-elimination bracket drawn on a hand-painted banner board, title \"駅前ジャンブレカップ\". The hero's "
-               "path is highlighted in orange: \"1回戦 勝ち\", then \"準決勝\" glowing as the next match.",
-               attach="日常画面で気に入った1枚"),
-        screen("finals", "RSPトーナメント決勝の入場",
-               "The grand final entrance of a big rock-paper-scissors tournament: a large stage with spotlights and a "
-               "packed crowd, sports-broadcast style on-screen graphics: a lower-third banner \"RSPトーナメント 決勝\", the "
-               "hero's side vs \"RSPチャンピオン\", and a small live-stream comment box in a corner from a tiny video "
-               "channel \"しゃるずキッチン\".",
-               attach="バトル画面で気に入った1枚",
-               note="決勝は、テレビのスポーツ中継のような見せ方にしている。"),
-        screen("finals_inoue", "決勝の相手が井上だったとき",
-               "The grand final of a big rock-paper-scissors tournament. Sports-broadcast style graphics: a lower-third "
-               "banner \"RSPトーナメント 決勝\" and a surprise caption \"王者を倒した挑戦者\". On the stage stands the "
-               "young woman from the second attached image, glasses taken off, fierce and determined, pointing at the "
-               "viewer. Spotlights, a roaring crowd.",
-               attach="バトル画面で気に入った1枚 ＋ 井上の「メガネを外す」"),
-        screen("battle_alien", "裏ボス戦（宇宙人）",
-               "Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an "
-               "impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the "
-               "second attached image, an octopus-like alien floating with its tentacles spread, three of them ending in "
-               "rock, scissors and paper hands. Huge HP bar for the "
-               "boss with a warning label \"???\". The usual hand buttons at the bottom.",
-               attach="バトル画面で気に入った1枚 ＋ 宇宙人のちびキャラ"),
-    ]),
-    ("メニュー画面", [
-        screen("menu", "メニュー（パネル型）",
-               "In-game menu opened over the daily-life screen in the hero's bedroom. The background is dimmed and "
-               "blurred. A column of large rounded menu buttons with small icons: \"ステータス\", \"デッキ\", "
-               "\"知り合い\", \"絵日記\", \"技の図鑑\", \"セーブ\", \"設定\", \"タイトルへ\". On the side, a "
-               "compact summary card: the date \"8/14（日）\", \"あと46日\", \"HP 170\", \"コスト 13\", and three "
-               "small hand icons with levels. A cartoon hand cursor makes the scissors sign at \"デッキ\".",
-               attach="日常・朝で気に入った1枚",
-               note="いちばん普通の形。迷ったらこれ。"),
-        screen("menu_desk", "メニュー（机の上の物がメニュー）",
-               "In-game menu shown as the top of the hero's desk, seen from above, warm lamp light. Each object is a "
-               "menu item with a small label tag: a battered notebook \"ステータス\", a pair of training gloves "
-               "\"デッキ\", a smartphone \"知り合い\", a summer diary \"絵日記\", a card box \"技の図鑑\", a "
-               "floppy-disk-like save card \"セーブ\", and a small fan \"設定\". The hovered object (the gloves) lifts "
-               "slightly and glows.",
-               attach="日常・朝で気に入った1枚 ＋ 主人公の部屋",
-               note="部屋の中の物を、そのままメニューにする案。世界観に溶け込むが、作るのは少し手間。"),
-        screen("menu_notebook", "メニュー（あきのノート風）",
-               "In-game menu designed as an open notebook full of colorful sticky notes, like a friend's handwritten "
-               "data book. Each sticky note is a menu item: \"ステータス\", \"デッキ\", \"知り合い\", \"絵日記\", "
-               "\"技の図鑑\", \"セーブ\", \"設定\". Handwritten scribbles and arrows in the margins. A small "
-               "doodle of " + FRIEND + " in a corner giving a thumbs up.",
-               attach="日常・朝で気に入った1枚",
-               note="あきのデータ帳がメニューになっている案。"),
-        screen("menu_confirm", "確認のポップアップ",
-               "A small confirmation pop-up in the center of the screen over a dimmed background: \"タイトルに戻りますか？\" "
-               "with two buttons \"はい\" and \"いいえ\". Same panel style as the rest of the UI.",
-               attach="メニューで気に入った1枚"),
-    ]),
-    ("確認・準備の画面", [
-        screen("deck", "デッキ編成",
-               "Deck editing screen: three columns \"グー\", \"チョキ\", \"パー\", each with three slots \"メイン\", "
-               "\"サブ\", \"スペシャル\" holding technique cards that show a name and a cost (\"ジャブ 2\", \"ストレート 5\"). "
-               "Below the columns, one special wide slot labeled \"特殊能力\" holding a glowing badge-like card \"倍返し 3\". "
-               "A cost gauge at the top \"12 / 13\". A list of owned cards on the right. A button \"おまかせ編成\".",
-               attach="日常画面で気に入った1枚"),
-        screen("status", "ステータス",
-               "Status screen: the hero's stats for each hand in three color-coded columns, for example \"グー Lv4 攻撃 14 "
-               "会心 3 速さ 2\", with bar charts; \"HP 170\" and \"コスト上限 13\" at the top. Tabs: \"ステータス\", "
-               "\"デッキ\", \"図鑑\", \"カレンダー\".",
-               attach="日常画面で気に入った1枚"),
-        screen("diary", "カレンダー（夏休みの絵日記）",
-               "Summer diary screen: a notebook spread on a desk. The left page is an August calendar starting on Monday, "
-               "with Sundays marked by small \"大会\" stickers and a few days decorated with doodles. The right page has "
-               "handwritten entries such as \"8/7 大会、2回戦で負けた。くやしい。\" and \"8/11 ゲーセンの店員が、夜はすごかった。\"",
-               attach="日常画面で気に入った1枚",
-               note="前に作った「絵日記」案を、振り返り用の画面として使う。"),
-        screen("contacts", "知り合い・好感度",
-               "Acquaintances and affection screen: rows for \"りぼん\" (cyan), \"めあ\" (pink) and \"るん\" (pastel blue), "
-               "each with a small portrait icon, a heart-shaped meter in her color, and a short note like \"最近よく会う\". "
-               "People not yet met are shown as \"？？？\".",
-               attach="日常画面で気に入った1枚"),
-        screen("phone", "電話をかける",
-               "Phone call screen over a dark bedroom at night: a large calling card for \"るん\" with a pastel blue icon, "
-               "\"呼び出し中…\", and a gently pulsing ring. Small text: \"留守番電話に切り替わります\". A lonely, waiting "
-               "mood.",
-               attach="日常画面で気に入った1枚"),
-        screen("zukan", "技の図鑑",
-               "Technique collection screen: a grid of collectible technique cards with hand icons and rarity frames; "
-               "undiscovered ones are silhouettes. A detail panel on the right for \"センターピース（チョキ・スペシャル）\".",
-               attach="日常画面で気に入った1枚"),
-        screen("save", "セーブ・ロード",
-               "Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail "
-               "of the place, and text like \"8/14（日） デンキ街\" and \"プレイ時間 3:24\".",
-               attach="日常画面で気に入った1枚"),
-        screen("settings", "設定",
-               "Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and "
-               "clean summer-styled panels.",
-               attach="日常画面で気に入った1枚"),
+    ("演出用（場面転換・日付）", [
+        screen("player_run", "主人公のちびキャラ（走る・2コマ目）",
+               "The attached image is one frame of a running animation of this chibi character, dashing to the right. "
+               "Draw the other frame of the same run: the same character, same size, same scale, same head position and "
+               "same side view, but with the arms and legs swapped. In this frame the LEFT leg is forward and the RIGHT "
+               "leg pushes off behind, the RIGHT arm swings forward and the LEFT arm swings back. The pose must clearly "
+               "differ from the attached frame; everything else stays identical: outfit, hair (long bangs still hide the "
+               "eyes), wristwatch, colors and line style. Only one image. No speed lines, no dust, no shadow on the floor. "
+               "Plain white background. No text.",
+               attach="走るちびの1コマ目（player_run1）", kind="art",
+               note="1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。"
+                    "今は1コマを上下に弾ませて走らせているので、無くても演出は成り立つ。2コマ目ができたら交互に出す。"
+                    "土ぼこりや集中線はコードで足すので、絵には入れない。"
+                    "ファイル名：Characters/player/player_run2.png"),
+        screen("player_sleep", "主人公のちびキャラ（ベッドで寝る・2枚）",
+               "Using the attached chibi character, draw the same character fast asleep in a single bed, seen from the "
+               "front at a slight angle from above: lying on his back with his head on a white pillow, tucked under a "
+               "navy and light-gray striped blanket up to his chest, one arm flopped out over the blanket, mouth slightly "
+               "open, a carefree, goofy sleeping face. His long bangs still cover his eyes. Draw the whole bed: a simple "
+               "light wooden frame, mattress, pillow and blanket. Make two images with exactly the same size and layout, "
+               "for a breathing animation: (1) breathing in, chest and blanket slightly raised; (2) breathing out, blanket "
+               "slightly lower. No snot bubble, no Zzz, no text. Plain white background.",
+               attach="主人公のちびキャラ（player_chibi）", kind="art",
+               note="日付が変わるときの場面。前の場面からパッと夜の部屋（日常画面と同じ部屋の夜の版）に切り替わり、画面下のななめの札の中でこのちびがスピースピー寝ている。窓の外で月が沈んで日が昇り、部屋が朝になると、左上の日付がめくれて日常画面になる。"
+                    "鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。"
+                    "ファイル名：Characters/player/player_sleep1.png・player_sleep2.png"),
+        screen("sleep_panel_night", "寝ている枠の背景（夜）",
+               "Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as "
+               "the attached picture (clean lineart, flat cel shading, soft colors). Do not draw the character or the "
+               "bed from the attached picture; they will be layered on top later. Aspect ratio 4:3. A close-up of one "
+               "wall of a young man's small Japanese apartment bedroom, seen straight on: a large aluminum-framed window "
+               "in the upper middle, with a sheer white curtain pulled to one side. Through the window: the city at night "
+               "under a deep blue sky with a few stars, apartment buildings with some lit windows, and a faint pink and "
+               "cyan neon glow in the distance. Below the window: only the plain wall and a strip of wooden floor. Keep the "
+               "lower half of the picture simple and empty, because a bed will be placed in front of it. Night lighting: "
+               "the room is dim blue, lit only by the city light from the window. No people, no bed, no furniture, no text.",
+               attach="寝ているちびの絵（player_sleep1）", kind="art",
+               note="日付が変わる演出（B：枠の中の窓）。夜の部屋の上にこの枠が出て、中で寝ているちびの後ろの窓が夜から朝に変わる。"
+                    "下の「朝」と同じ会話で続けて作る。ファイル名：Backgrounds/sleep_panel_night.png"),
+        screen("sleep_panel", "寝ている枠の背景（朝・同じ会話で）",
+               "Now draw exactly the same picture in the early morning: the same window, curtain, buildings, wall, floor and "
+               "composition, but with bright morning sunlight, a clear light-blue sky with a few white clouds, the city in the "
+               "sun, and warm sunlight falling into the room. The lower half stays simple and empty. Still no people, no bed, "
+               "no text.",
+               attach="（貼らない。夜の絵の続きで送る）", kind="art",
+               note="夜の絵と重ねて、ゆっくり入れ替える。窓の位置や建物がずれると目立つので、ずれていたら作り直す。"
+                    "ファイル名：Backgrounds/sleep_panel.png"),
     ]),
     ("イベントCG（物語の山場）", [
-        screen("cg_prologue", "プロローグ（雨の中、ひとり佇む）",
-               "Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer "
-               "evening downpour in the electric-town district of Hoshimi, just after being dumped. " + BG_STYLE + "\n\n"
-               "Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the "
-               "air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, "
-               "and the traffic lights glow red. Although this district is usually crowded, the rain has emptied the street: nobody else is there, only the hero.\n\n"
-               "The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. "
-               "He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; "
-               "his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible "
-               "at all.\n\n"
-               "Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with "
-               "lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture "
-               "simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray "
-               "tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.\n\n"
-               "No text, letters, logos or user interface anywhere. 16:9.",
+        screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",
+               "Scene: " + PROLOGUE_PLACE + " except the two of them.\n\n"
+               "A wide cinematic shot of the moment right after the hero has been dumped. On the left side, the hero "
+               "from the attached image stands still in the rain, seen from behind at a three-quarter angle: no "
+               "umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him, shoulders "
+               "slightly dropped, head tilted down, arms hanging at his sides, his right hand still loosely clenched in "
+               "a fist. His eyes are not visible. On the right side, a few steps away, his girlfriend is walking away from "
+               "him toward the far side of the crossing: " + EX + ". She glances back at him over her shoulder as she leaves, but the "
+               "tilted umbrella keeps her face completely hidden; only the turn of her shoulder shows that she is looking "
+               "back. Lots of empty rainy space between them to show the distance.\n\n" + PROLOGUE_TAIL,
                kind="cg", attach="主人公の通常の立ち絵",
-               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。"
-                    "元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
-                    "目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。"),
+               note="名前を決めた直後のプロローグ。この一枚絵の上で、振られるやり取りを文字だけで流してから、暗転して夜のデンキ街であきの場面。"
+                    "元カノは頭と髪を傘でいつも隠す（顔を見せない。誰なのかを決めないため）。"
+                    "右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
+                    "元カノの顔や髪が見えたら「Her face and hair must be completely hidden by the umbrella.」、"
+                    "主人公の目が見えたら「His eyes must not be visible.」と送る。"
+                    "ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）"),
         screen("cg_run_reveal", "るんの正体が明かされる（ライブ）",
                "A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from "
                "the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's "
@@ -965,29 +860,20 @@ SCREEN_GROUPS = [
                "attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand "
                "reaches out and is ignored. Heat haze, bright sunlight.",
                kind="cg", attach="ワフワフさんの立ち絵"),
-        screen("cg_ufo_flee", "流れ星から全力で逃げる",
-               "Night on a mountain pass overlooking a huge city. A blinding light on the mountaintop slowly descends "
-               "toward the viewer. In the foreground, " + HERO + " and the street racer from the attached image sprint "
-               "away in a comical panic, arms flailing, sweat flying.",
-               kind="cg", attach="フライの立ち絵"),
-        screen("cg_ufo_seen", "山の上の UFO（見なかったことに）",
-               "The top of a mountain at night. Above the trees floats a silent, glowing disc-shaped UFO, a thin beam of "
-               "light sweeping slowly over the city lights far below. In the foreground, seen from behind, " + HERO +
-               " and the street racer from the attached image stand frozen, then begin to turn away stiffly as if "
-               "pretending they saw nothing.",
-               kind="cg", attach="フライの立ち絵"),
-        screen("cg_wafu_rooftop", "屋上のワフワフさん（洗脳）",
-               "Late at night on the rooftop of a small building in an electric town, the mascot from the attached image "
-               "stands perfectly still, looking up at a strange blue light in the sky, its eyes glowing faintly blue. "
-               "Neon below, eerie silence.",
-               kind="cg", attach="ワフワフさんの「洗脳」"),
+        screen("cg_tanuki_alley", "路地裏のたぬき（目が青く光る）",
+               "Night in a narrow back alley of an Akihabara-like electric town. The shabby tanuki mascot costume from the "
+               "attached image crouches at the back door of an electronics shop, holding stolen circuit boards, and slowly "
+               "turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. "
+               "Creepy, but a little sad.",
+               kind="cg", attach="ワフワフさんの立ち絵",
+               note="コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
         screen("cg_wafu_news", "逮捕のニュース",
                "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
                "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
                "around it.",
                kind="cg", attach="ワフワフさんの立ち絵"),
         screen("cg_interrogation", "面会室の中の人",
-               "A plain police visiting room. Behind a glass partition sits the tired man from the attached image, the "
+               "An ordinary, slightly old visiting room in a Japanese police station with flat pale mint-green walls, in the morning. Behind a wide glass window in a silver aluminum frame, with a small round speaking hole, sits the tired man from the attached image, the "
                "person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.",
                kind="cg", attach="ワフワフさんの「中の人」"),
         screen("cg_antenna", "峠のアンテナ",
@@ -995,12 +881,33 @@ SCREEN_GROUPS = [
                "crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its "
                "base shows the number \"59\".",
                kind="cg"),
+        screen("cg_koyama_touge", "峠の上の小山（59日目の夜）",
+               "The summit of a mountain pass at night, the lights of a huge city spread far below. The tired middle-aged "
+               "man in a worn navy suit from the attached image stands alone in a small clearing, looking up at the starry "
+               "sky; the smartwatch on his wrist and his empty eyes glow an eerie blue, and a pale light gathers above the "
+               "mountaintop. Seen from a little behind and to the side, as if the hero has secretly followed him.",
+               kind="cg", attach="小山の「うつろ（blank）」",
+               note="ファイル名：Backgrounds/cg_koyama_touge.png"),
         screen("cg_alien", "宇宙人襲来（59日目の夜）",
                "The night before the grand final. The sky over a big Japanese city glows an impossible blue, and the "
                "octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them "
                "ending in rock, scissors and paper hands. The "
                "hero and " + FRIEND + " look up from the street, stunned.",
                kind="cg", attach="宇宙人の立ち絵 ＋ あきの立ち絵"),
+        screen("cg_champion_cup", "駅前カップに王者が飛び入り（4日目）",
+               "Sunday morning in a station-front plaza in a big Japanese city. A small, homemade tournament stage with a "
+               "hand-painted banner showing only abstract shapes and a few folding chairs. The reigning champion from the "
+               "attached image steps onto the little stage with his arms crossed, and the small crowd of locals turns in "
+               "shock. In the foreground, seen from behind, " + HERO + " and " + FRIEND + " freeze.",
+               kind="cg", attach="RSPチャンピオンの立ち絵",
+               note="最初の日曜の強制イベント。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png"),
+        screen("cg_prince_entrance", "ジャン王子の入場（本戦1回戦）",
+               "A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached "
+               "image walks down the runway holding a red rose in his teeth, blowing a kiss, while the audience screams, "
+               "waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no "
+               "letters. Comical and over the top.",
+               kind="cg", attach="ジャン王子の立ち絵",
+               note="ネタ枠。会場の9割が王子のファン。ファイル名：Backgrounds/cg_prince_entrance.png"),
         screen("cg_inoue_finals", "決勝に井上が上がってくる",
                "A huge tournament stage under spotlights. The young woman from the attached image walks up the steps "
                "onto the stage, taking off her black-rimmed glasses with one hand, eyes fixed on the viewer. The crowd "
@@ -1011,17 +918,8 @@ SCREEN_GROUPS = [
                "attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy "
                "smile. Soft orange light.",
                kind="cg", attach="井上の「メガネを外す」"),
-        screen("cg_wafu_epilogue", "後日談（ワフワフさんが戻ってくる）",
-               "The last day of summer vacation, late afternoon on the main street of an electric town. The mascot from "
-               "the attached image, its fur a little neater and wearing a brand-new red bow tie, holds out a single red "
-               "balloon toward the viewer, while children gather around it laughing.",
-               kind="cg", attach="ワフワフさんの立ち絵"),
     ]),
-    ("節目の画面", [
-        screen("weapon_get", "新しい技を手に入れた",
-               "New technique acquired: a glowing card rises into the center with a paper hand icon, the name "
-               "\"フルコンボ\", the type \"スペシャル\", the cost \"9\", and one short line of flavor text.",
-               attach="日常画面で気に入った1枚"),
+    ("節目の一枚絵", [
         screen("couple", "恋人になった瞬間",
                "The moment two characters become a couple: the character from the attached image, blushing, under soft "
                "summer evening light, with an elegant banner \"恋人になった\" and a gentle glow.",
@@ -1030,11 +928,6 @@ SCREEN_GROUPS = [
                "Ending illustration: a late-summer evening, the hero and the character from the attached image walking "
                "side by side seen from behind on a riverside path at sunset. Small text at the bottom: \"9/29 — 夏の終わり\".",
                kind="cg", attach="その子の立ち絵"),
-        screen("game_over", "ゲームオーバー（決勝で負け）",
-               "Game over after losing the grand final: a dim stage with scattered confetti and the crowd leaving. Text "
-               "\"敗北……\". Buttons: \"もう一度挑む（決勝の直前から）\" and \"タイトルへ\". A small speech bubble from "
-               + FRIEND + ": \"まだ終わってねえよ\".",
-               attach="バトル画面で気に入った1枚"),
     ]),
     ("ストア用（あとで）", [
         screen("store_wide", "横長のバナー",
@@ -1322,6 +1215,29 @@ EXPRESSION_SETS = {
          "holding the open notebook toward the viewer and pointing at a page with his pen"),
         ("驚き", "surprised", "surprised, eyes wide open",
          "jumping back slightly, nearly dropping the notebook, pen flying"),
+        ("あせる（あきれる）", "sweat", "an awkward, exasperated face with a drop of sweat on his temple",
+         "holding a pink paper fan (uchiwa) limply in one hand, other hand scratching the back of his head"),
+    ],
+    "champion": [
+        ("わずかに笑う", "calm", "a thin, almost invisible smile", "arms still crossed, chin slightly raised"),
+        ("冷たい目", "cold", "cold, sharp eyes, no smile at all",
+         "arms uncrossed, one hand slowly raised in front of him as if about to throw a hand"),
+    ],
+    "koyama": [
+        ("笑顔（星の話）", "smile", "a warm, boyish smile, as if talking about his favorite hobby",
+         "pointing up at the sky with one finger, his suit jacket unbuttoned"),
+        ("さみしい", "sad", "a sad, apologetic smile, eyes downcast", "head bowed slightly, hands folded in front of him"),
+        ("うつろ（洗脳）", "blank", "an empty, expressionless face, his eyes glowing a faint, eerie blue",
+         "standing perfectly straight, arms hanging stiffly at his sides, the watch on his wrist glowing blue"),
+    ],
+    "prince": [
+        ("キラキラ笑顔", "smile", "a dazzling, confident smile with sparkles", "running a hand through his hair, rose in the other hand"),
+        ("ウインク", "wink", "a playful wink and a smile", "blowing a kiss toward the viewer with one hand, the rose held in the other"),
+    ],
+    "kazumi": [
+        ("小さく笑う", "smile", "a faint, satisfied smile", "glancing at his tablet, one hand on his chin"),
+        ("驚き（計算が外れた）", "surprised", "surprised, eyes wide behind his glasses", "nearly dropping his tablet, glasses slipping down his nose"),
+        ("真剣", "serious", "serious and sharp, focused on the viewer", "tablet lowered, pointing at the viewer with the stylus"),
     ],
     "fly": [
         ("ニヤリ", "smirk", "a cocky grin", "pointing his thumb at himself proudly, car key dangling from his other hand"),
@@ -1330,18 +1246,18 @@ EXPRESSION_SETS = {
          "standing stiffly with both hands raised slightly, looking away to the side"),
     ],
     "edgar": [
-        ("得意げ", "proud", "a proud, beaming grin with his chest puffed out",
-         "hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket"),
+        ("得意げ", "happy", "a proud, beaming toothy grin with his chest puffed out",
+         "hands on his hips, chest puffed out, the soldering iron back in its holster"),
         ("落ち込む（ノー…）", "sad", "dismayed and heartbroken, eyebrows drooping, mouth open in a silent \"no\"",
-         "both hands pressed against his cheeks, shoulders slumped"),
-        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the magnifying lens of his goggles flipped down over one eye",
-         "holding the small screwdriver up and examining it closely"),
+         "both hands pressed against his cheeks, shoulders slumped, mohawk drooping a little"),
+        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the orange welding goggles pulled down over his eyes",
+         "holding a tiny circuit board up to the light with tweezers"),
     ],
     "balloongirl": [
-        ("にっこり（勝った）", "smile", "a big, proud smile showing a missing front tooth",
+        ("にっこり（勝った）", "happy", "a big, proud smile showing a missing front tooth",
          "holding the balloon string up high with one hand and waving with the other"),
         ("さみしい（しぼんだ風船）", "sad", "quiet and lonely, looking down",
-         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching her skirt"),
+         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching the strap of her cat pouch"),
     ],
     "shal": [
         ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
@@ -1368,15 +1284,24 @@ KEEP_DETAILS = {
              "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
-    "edgar": ("wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a "
-              "magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools"),
-    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with "
-                    "a red ribbon; white T-shirt; red pinafore skirt; red sandals"),
+    "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
+              "forehead; tiny antenna over one ear; rust-orange jumpsuit tied at the waist over a black tank top; soldering iron in "
+              "a holster; opened-up smartwatches on both forearms; fingerless gloves"),
+    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; fair light skin (not tanned); black hair in two short pigtails with "
+                    "light-blue hair ties; dark-brown eyes; band-aid on one cheek; straw hat with a light-blue ribbon; light-blue and "
+                    "white striped T-shirt; navy shorts; small cat-face crossbody pouch; white sneakers"),
+    "champion": ("slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped "
+                 "halfway; old athletic tape on the right wrist"),
+    "koyama": ("glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white "
+               "shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist"),
+    "prince": ("wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink "
+               "scarf; white gloves; white boots; one red rose"),
+    "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
 
 # 立ち絵の id（絵のプロンプトの id）と、ゲームのデータの id の対応
-EXPRESSION_ID = {"hero": "player"}
+EXPRESSION_ID = {"hero": "player", "balloongirl": "girl"}
 
 RUI_KEEP = ("sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the "
             "left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; "
@@ -1385,6 +1310,8 @@ RUI_KEEP = ("sparkling light-blue eyes with star-shaped highlights; one tiny rou
 
 for _c in CHARACTERS:
     _sid = EXPRESSION_ID.get(_c["id"], _c["id"])
+    if _sid not in EXPRESSION_SETS:
+        _sid = _c["id"]  # 風船の女の子は表の名前が balloongirl、ファイル名が girl
     if _sid in EXPRESSION_SETS:
         _keep = KEEP_DETAILS.get(_sid, "")
         _c["expressions"] = [(label + "（" + key + "）", face + " || " + pose + (" || " + _keep if _keep else ""))

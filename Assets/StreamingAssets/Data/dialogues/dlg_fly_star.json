@@ -3,36 +3,35 @@
   "nodes": [
     {
       "id": "s1",
-      "speaker": null,
-      "text": "峠の展望台。フライが、めずらしく空ばっかり見ている。"
+      "text": "夜。峠の展望台で、フライと並んで寝転がった。",
+      "background": "touge"
     },
     {
       "id": "s2",
       "speaker": "fly",
-      "expression": "normal",
-      "text": "なあ、知ってるか。毎週土曜の夜、22時ごろになると、あの山のてっぺんがピカーッて光るんだよ。"
+      "expression": "surprised",
+      "text": "おい、見ろ。今の、でかかったぞ。"
     },
     {
       "id": "s3",
       "speaker": "player",
-      "text": "……何それ。"
+      "text": "流れ星って、こんなに流れるもんなんだな。"
     },
     {
       "id": "s4",
       "speaker": "fly",
       "expression": "smirk",
-      "text": "流れ星だよ、きっと。毎週同じ時間に、同じ場所に落ちる流れ星。"
+      "text": "街の明かりが届かねえからな。ここはおれの特等席だ。"
     },
     {
       "id": "s5",
-      "speaker": "player",
-      "text": "そんな流れ星あるか？"
+      "text": "願いごとを3回言う前に、星はみんな消えた。ふたりで、ひとつも間に合わなかった。"
     },
     {
       "id": "s6",
       "speaker": "fly",
       "expression": "normal",
-      "text": "あるんだよ。……気になるなら、土曜の夜に来てみな。",
+      "text": "……また来いよ。夜は、だいたいここにいる。",
       "end": true
     }
   ]

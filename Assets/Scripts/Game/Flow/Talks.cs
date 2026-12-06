@@ -16,8 +16,8 @@ namespace JeanKenChan.Game.Flow
     /// その場の状況から作る会話（LIME のあきのヒント、ゲームオーバーの反省会、ブチ切りのあとの煽り）。
     /// 決めごとは decisions.md の「1日の流れ・メニュー・負けたとき・トレーニング」。
     ///
-    /// **セリフは仮**。会話のデータ（dialogues/*.json）はスマホ側で作る約束なので、本番のセリフはそちらで書いてもらい、
-    /// ここは「どの場面で、何を材料に話すか」の叩き台にする。
+    /// セリフは 2026-12-06 にスマホ側で本番の文にした。材料（弱い手・余っているメモリ・チャームなし・レベル不足・
+    /// ゲームオーバーの回数・セーブの有無）の選び方は、PC 側で作ったまま。
     /// </summary>
     public static class Talks
     {
@@ -33,17 +33,32 @@ namespace JeanKenChan.Game.Flow
         /// </summary>
         public static DialogueDef LimeHint(GameSession session, IRandomSource random)
         {
+            string[] greetings =
+            {
+                "おう、どうした？",
+                "はいはい、あきさんですよ。",
+                "……今ちょうどカップ麺にお湯入れたとこなんだけど。3分だけな。",
+                "おう。ヒマか？　俺もだ。",
+            };
             var nodes = new List<DialogueNode>
             {
                 Line(null, "LIME で、あきに電話した。"),
-                Line(Aki, "おう、どうした？"),
+                Line(Aki, Pick(greetings, random)),
+                Line("player", "今日、どこか面白そうなとこあるか？"),
             };
 
             var hints = FindHints(session);
             if (hints.Count == 0)
             {
-                nodes.Add(Line(Aki, "今日は特に何も聞いてないな。"));
-                nodes.Add(Line(Aki, "暇なら、ジムで鍛えるか、駅前広場で野良試合でもしてこいよ。"));
+                string[][] quiet =
+                {
+                    new[] { "今日は特に何も聞いてないな。", "暇なら、ジムで鍛えるか、駅前広場で野良試合でもしてこいよ。" },
+                    new[] { "うーん、今日は静かなもんだ。", "こういう日に地道に鍛えたやつが、最後に勝つんだよ。たぶん。" },
+                    new[] { "なんも聞いてねえ。", "ネタが無い日は、ジムで汗かいとけ。サンドバッグは裏切らない。" },
+                };
+                var line = Pick(quiet, random);
+                nodes.Add(Line(Aki, line[0]));
+                nodes.Add(Line(Aki, line[1]));
             }
             else
             {
@@ -51,7 +66,12 @@ namespace JeanKenChan.Game.Flow
                 var name = ShortName(place.Name);
                 if (def.BattleEnemyIds != null && def.BattleEnemyIds.Count > 1)
                 {
-                    nodes.Add(Line(Aki, name + "で、ジャンブレの大会をやってるらしいぞ。"));
+                    string[] cups =
+                    {
+                        name + "で、ジャンブレの大会をやってるらしいぞ。",
+                        name + "で大会があるってよ。腕試しにはちょうどいいんじゃないか。",
+                    };
+                    nodes.Add(Line(Aki, Pick(cups, random)));
                 }
                 else
                 {
@@ -60,11 +80,19 @@ namespace JeanKenChan.Game.Flow
                         name + "に行ったら、何かイベントをやってるみたいだぞ。",
                         name + "で、何かあるらしいぞ。",
                         name + "のほうが、なんか騒がしいって聞いたな。",
+                        "そういや、" + name + "の話をちらっと聞いたな。何かあるかもな。",
+                        name + "、最近ちょっとにぎやかだって。俺の勘だけどな。",
                     };
-                    nodes.Add(Line(Aki, forms[random.NextInt(forms.Length)]));
+                    nodes.Add(Line(Aki, Pick(forms, random)));
                 }
 
-                nodes.Add(Line(Aki, "まあ、行くかどうかはお前しだいだ。"));
+                string[] closings =
+                {
+                    "まあ、行くかどうかはお前しだいだ。",
+                    "うわさだからな。外れても文句言うなよ。",
+                    "俺が言えるのはここまでだ。あとは自分の足で確かめろ。",
+                };
+                nodes.Add(Line(Aki, Pick(closings, random)));
             }
 
             return Make("talk_lime_aki", nodes);
@@ -112,17 +140,25 @@ namespace JeanKenChan.Game.Flow
         {
             var nodes = new List<DialogueNode>
             {
-                Line(Shal, "はいどうも〜！　ゲームオーバー反省会のお時間でーす！"),
+                Line(null, "……気づくと、白い部屋にいた。長机の向こうに、見覚えのある顔が並んでいる。"),
+                Line(Shal, "はいどうも〜！　しゃるずキッチンあらため、ゲームオーバー反省会のお時間でーす！"),
                 Line(Aki, enemyName + "に負けて、トーナメント敗退。……まあ、そういうこともある。"),
+                Line(Yankee, "なんで俺まで呼ばれてんだよ。"),
+                Line(Shal, "ゲストが足りなかったからでーす！"),
             };
 
             if (gameOverCount >= 5 && gameOverCount % 5 == 0)
             {
                 nodes.Add(Line(Shal, gameOverCount + "回目！？　コメント欄が「またか」で埋まってるんだけど！"));
+                nodes.Add(Line(Aki, "……プレイヤーさん、一回コントローラー置いて、水でも飲んでこい。"));
             }
             else if (gameOverCount >= 2)
             {
                 nodes.Add(Line(Shal, "これで" + gameOverCount + "回目だね。プレイヤーさん、そろそろ本気出そ？"));
+            }
+            else
+            {
+                nodes.Add(Line(Shal, "初めての反省会！　記念すべき第1回だよ。……記念しちゃだめか。"));
             }
 
             nodes.Add(Line(Aki, "で、どうして負けたかだが……"));
@@ -135,22 +171,26 @@ namespace JeanKenChan.Game.Flow
             else
             {
                 nodes.Add(Line(Shal, "……え、一回もセーブしてないの？　じゃあ最初からだね。メニューの「セーブ」、押してこ？"));
+                nodes.Add(Line(Yankee, "セーブしねえやつに、明日はねえんだよ。"));
             }
 
             if (gameOverCount == 1)
             {
                 nodes.Add(Line(Aki, "今回はおまけだ。でも、次からはペナルティがあるからな。"));
+                nodes.Add(Line(Aki, "負けるたびに、鍛えた経験値を置いていってもらう。覚えとけよ。"));
             }
             else if (gameOverCount >= 5 && gameOverCount % 5 == 0)
             {
                 nodes.Add(Line(Aki, "約束どおりペナルティだ。……しかも今回は重いぞ。"));
+                nodes.Add(Line(Shal, "節目の回はね、いつもより多めに持っていかれるんだって。こわ〜。"));
             }
             else
             {
                 nodes.Add(Line(Aki, "約束どおり、ペナルティだ。経験値はもらっていくぞ。"));
             }
 
-            nodes.Add(Line(Aki, "じゃあ、やり直すぞ。"));
+            nodes.Add(Line(Shal, "それでは、反省会はここまで！　次こそ優勝、いってらっしゃ〜い！"));
+            nodes.Add(Line(Aki, "じゃあ、やり直すぞ。今度は勝てよ。"));
             return Make("talk_gameover_review", nodes);
         }
 
@@ -165,31 +205,32 @@ namespace JeanKenChan.Game.Flow
             if (stats[strongest].Level - stats[weakest].Level >= 3)
             {
                 advice.Add(Line(Yankee, HandLabel(weakest) + "がレベル" + stats[weakest].Level + "のまんまじゃねえか。そこを読まれたら終わりだろ。"));
-                advice.Add(Line(Aki, "ジムで" + HandLabel(weakest) + "も鍛えとけ。弱い手があると、そこを狙われる。"));
+                advice.Add(Line(Aki, "ジムで" + HandLabel(weakest) + "も鍛えとけ。弱い手があると、そこを狙われる。" + GymMenu(weakest) + "だ。"));
             }
 
             var deck = PlayerLoadout.Build(database, progress);
             if (advice.Count < 4 && stats.CostCapacity - deck.TotalCost >= 3)
             {
                 advice.Add(Line(Shal, "ジャケッチのメモリ、" + (stats.CostCapacity - deck.TotalCost) + "も余ってるよ！　もったいなーい！"));
-                advice.Add(Line(Aki, "覚えたアーツは、ジャケッチでちゃんとセットしとけ。"));
+                advice.Add(Line(Aki, "覚えたアーツは、ジャケッチでちゃんとセットしとけ。空いてる枠は、ただの空気だ。"));
             }
 
             if (advice.Count < 4 && deck.Ability == null)
             {
-                advice.Add(Line(Shal, "てか、チャーム付けてなくない？　付けよ？"));
+                advice.Add(Line(Shal, "てか、チャーム付けてなくない？　付けよ？　かわいいし、強いし！"));
             }
 
             var averageLevel = hands.Average(h => stats[h].Level);
             if (advice.Count < 4 && averageLevel < 8)
             {
                 advice.Add(Line(Aki, "そもそもレベルが足りてない。HP が少ないと、何回か負けただけで終わる。"));
-                advice.Add(Line(Yankee, "駅前広場で野良試合でもして、経験値を稼いでこいや。"));
+                advice.Add(Line(Yankee, "駅前広場で野良試合でもして、経験値を稼いでこいや。……相手してやらんこともねえ。"));
             }
 
             if (advice.Count == 0)
             {
                 advice.Add(Line(Aki, "育て方は悪くない。あとは読みだな。相手の出す手のクセを見ろ。"));
+                advice.Add(Line(Yankee, "あと、最初にグー出すクセ。まだ直ってねえだろ。"));
                 advice.Add(Line(Shal, "運もあるしね！　もう一回やったら勝てるって！"));
             }
 
@@ -206,6 +247,8 @@ namespace JeanKenChan.Game.Flow
                 new[] { "おっ、戻ってきたか。", "セーブもしないで、いきなり消えたやつが。" },
                 new[] { "……お前、前回セーブしないでやめただろ。", "ジャンブレも夏休みも、途中で投げ出すのがいちばんダサいぞ。" },
                 new[] { "よう、逃亡者。", "電源ボタンは、じゃんけんの手じゃないからな？" },
+                new[] { "あれ、生きてた？", "急に既読つかなくなるから、ジャケッチごと宇宙に連れてかれたのかと思ったわ。" },
+                new[] { "負けそうになって、電源切ったろ。", "……いや、責めてないぞ。俺も小学生のころ、ファミコンでやった。" },
             };
             var taunt = taunts[random.NextInt(taunts.Length)];
             var nodes = new List<DialogueNode>
@@ -230,6 +273,25 @@ namespace JeanKenChan.Game.Flow
             }
 
             return new DialogueDef(id, nodes);
+        }
+
+        private static T Pick<T>(T[] items, IRandomSource random)
+        {
+            return items[random.NextInt(items.Length)];
+        }
+
+        /// <summary>その手を鍛えるジムのメニュー。</summary>
+        private static string GymMenu(Hand hand)
+        {
+            switch (hand)
+            {
+                case Hand.Gu:
+                    return "ベンチプレス";
+                case Hand.Choki:
+                    return "サンドバッグ";
+                default:
+                    return "スパーリング";
+            }
         }
 
         private static DialogueNode Line(string speaker, string text)

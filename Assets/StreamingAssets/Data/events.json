@@ -20,6 +20,31 @@
         "prologue_done",
         "tutorial_done"
       ]
+    },
+    "endsDay": true,
+    "winDialogueId": "dlg_prologue_home_win",
+    "loseDialogueId": "dlg_prologue_home_lose",
+    "onWin": {
+      "train": [
+        {
+          "exp": 6
+        },
+        {
+          "hand": "top",
+          "exp": 4
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
     }
   },
   {
@@ -27,7 +52,7 @@
     "type": "story",
     "timing": "before",
     "dayMin": 2,
-    "dayMax": 3,
+    "dayMax": 2,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -77,7 +102,7 @@
       "train": [
         {
           "hand": "pa",
-          "haste": 2
+          "exp": 4
         }
       ]
     }
@@ -127,6 +152,835 @@
     }
   },
   {
+    "id": "ev_aki_check",
+    "type": "story",
+    "timing": "before",
+    "dayMin": 3,
+    "dayMax": 8,
+    "conditions": {
+      "flagsRequired": [
+        "aki_guide_done"
+      ],
+      "flagsForbidden": [
+        "aki_check_told"
+      ],
+      "affectionMin": null
+    },
+    "priority": 750,
+    "dialogueId": "dlg_aki_check",
+    "effects": {
+      "setFlags": [
+        "aki_check_told"
+      ]
+    }
+  },
+  {
+    "id": "ev_cup_champion",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 4,
+    "dayMax": 4,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_cup_champion",
+    "battle": "en_champion",
+    "winDialogueId": "dlg_cup_champion_win",
+    "effects": {
+      "setFlags": [
+        "cup_champion_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "champion_remembers"
+      ],
+      "train": [
+        {
+          "exp": 15
+        },
+        {
+          "hand": "top",
+          "exp": 10
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 3
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
+    },
+    "loseDialogueId": "dlg_cup_champion_lose"
+  },
+  {
+    "id": "ev_qualifier",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 39,
+    "dayMax": 39,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_qualifier",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_yankee_rival"
+    ],
+    "winDialogueId": "dlg_qualifier_win",
+    "effects": {
+      "setFlags": [
+        "qualifier_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "qualifier_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_round1",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 46,
+    "dayMax": 46,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "qualifier_won"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_tournament_round1",
+    "battle": "en_prince",
+    "winDialogueId": "dlg_tournament_round1_win",
+    "effects": {
+      "setFlags": [
+        "round1_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "round1_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_semi",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 53,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "round1_won"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_tournament_semi",
+    "battle": "en_kazumi",
+    "winDialogueId": "dlg_tournament_semi_win",
+    "effects": {
+      "setFlags": [
+        "semi_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "semi_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_semi_inoue",
+    "type": "romance",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 53,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "round1_won",
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "inoue_bad",
+        "couple_ribbon",
+        "couple_run",
+        "couple_mea",
+        "couple_nana"
+      ],
+      "affectionMin": 60
+    },
+    "priority": 1000,
+    "dialogueId": "dlg_tournament_semi_inoue",
+    "battle": "en_champion",
+    "winDialogueId": "dlg_tournament_semi_inoue_win",
+    "effects": {
+      "setFlags": [
+        "semi_done",
+        "inoue_finals"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "semi_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true,
+    "heroine": "inoue"
+  },
+  {
+    "id": "ev_koyama_article",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 5,
+    "dayMax": 10,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "koyama_article"
+      ],
+      "affectionMin": null
+    },
+    "priority": 300,
+    "dialogueId": "dlg_koyama_article",
+    "effects": {
+      "setFlags": [
+        "koyama_article"
+      ]
+    }
+  },
+  {
+    "id": "ev_theft_news_known",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 24,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [
+        "edgar_checked"
+      ],
+      "flagsForbidden": [
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 460,
+    "dialogueId": "dlg_theft_news_known",
+    "effects": {
+      "setFlags": [
+        "theft_news"
+      ]
+    }
+  },
+  {
+    "id": "ev_theft_news",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 24,
+    "dayMax": 30,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 450,
+    "dialogueId": "dlg_theft_news",
+    "effects": {
+      "setFlags": [
+        "theft_news"
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_check",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "aki_check_told"
+      ],
+      "flagsForbidden": [
+        "edgar_checked",
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_edgar_check",
+    "effects": {
+      "setFlags": [
+        "edgar_checked"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_talk",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_checked"
+      ],
+      "flagsForbidden": [
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_edgar_talk",
+    "effects": {
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    },
+    "repeatable": true
+  },
+  {
+    "id": "ev_edgar_stranger",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "theft_news"
+      ],
+      "flagsForbidden": [
+        "edgar_checked"
+      ],
+      "affectionMin": null
+    },
+    "priority": 200,
+    "dialogueId": "dlg_edgar_stranger",
+    "effects": {},
+    "repeatable": true
+  },
+  {
+    "id": "ev_edgar_closed",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_checked",
+        "theft_news"
+      ],
+      "flagsForbidden": [
+        "thief_kigurumi"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_edgar_closed",
+    "effects": {
+      "setFlags": [
+        "thief_kigurumi"
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_ask",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "wafu_visited"
+      ],
+      "flagsForbidden": [
+        "edgar_asked"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_edgar_ask",
+    "effects": {
+      "setFlags": [
+        "edgar_asked"
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_wait",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_asked"
+      ],
+      "flagsForbidden": [
+        "edgar_waited"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_edgar_wait",
+    "effects": {
+      "setFlags": [
+        "edgar_waited"
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_found",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_waited"
+      ],
+      "flagsForbidden": [
+        "jakecchi_cover"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_edgar_found",
+    "effects": {
+      "setFlags": [
+        "jakecchi_suspect",
+        "jakecchi_cover"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_star",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [
+        "fly_star_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_fly_star",
+    "effects": {
+      "setFlags": [
+        "fly_star_seen"
+      ],
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_light",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "fly_star_seen"
+      ],
+      "flagsForbidden": [
+        "fly_star_told"
+      ],
+      "affectionMin": null
+    },
+    "priority": 65,
+    "dialogueId": "dlg_fly_light",
+    "effects": {
+      "setFlags": [
+        "fly_star_told"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_ufo",
+    "type": "story",
+    "place": "touge",
+    "weekdays": [
+      "sat"
+    ],
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "fly_star_told"
+      ],
+      "flagsForbidden": [
+        "ufo_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_fly_ufo",
+    "effects": {
+      "setFlags": [
+        "ufo_seen",
+        "met_koyama"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_touge_receiver",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "jakecchi_suspect"
+      ],
+      "flagsForbidden": [
+        "alien_trace"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_touge_receiver",
+    "effects": {
+      "setFlags": [
+        "alien_trace"
+      ]
+    }
+  },
+  {
+    "id": "ev_koyama_interview_known",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 54,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "ufo_seen"
+      ],
+      "flagsForbidden": [
+        "koyama_interview"
+      ],
+      "affectionMin": null
+    },
+    "priority": 660,
+    "dialogueId": "dlg_koyama_interview_known",
+    "effects": {
+      "setFlags": [
+        "koyama_interview"
+      ]
+    }
+  },
+  {
+    "id": "ev_koyama_interview",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 54,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "koyama_interview"
+      ],
+      "affectionMin": null
+    },
+    "priority": 650,
+    "dialogueId": "dlg_koyama_interview",
+    "effects": {
+      "setFlags": [
+        "koyama_interview"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_second",
+    "type": "story",
+    "place": "denkigai",
+    "dayMin": 6,
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "met_wafu"
+      ],
+      "flagsForbidden": [
+        "wafu_second",
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 78,
+    "dialogueId": "dlg_wafu_second",
+    "effects": {
+      "setFlags": [
+        "wafu_second"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_third",
+    "type": "story",
+    "place": "denkigai",
+    "dayMin": 12,
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_second"
+      ],
+      "flagsForbidden": [
+        "knows_wafu_cafe",
+        "theft_news"
+      ],
+      "affectionMin": null
+    },
+    "priority": 77,
+    "dialogueId": "dlg_wafu_third",
+    "effects": {
+      "setFlags": [
+        "knows_wafu_cafe"
+      ]
+    }
+  },
+  {
+    "id": "ev_girl_tanuki",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 42,
+    "conditions": {
+      "flagsRequired": [
+        "thief_kigurumi"
+      ],
+      "flagsForbidden": [
+        "girl_tanuki",
+        "tanuki_caught",
+        "wafu_arrested"
+      ],
+      "affectionMin": null
+    },
+    "priority": 110,
+    "dialogueId": "dlg_girl_tanuki",
+    "effects": {
+      "setFlags": [
+        "girl_tanuki"
+      ]
+    }
+  },
+  {
+    "id": "ev_tanuki_stakeout",
+    "type": "story",
+    "place": "maid_cafe",
+    "dayMax": 42,
+    "conditions": {
+      "flagsRequired": [
+        "girl_tanuki",
+        "knows_wafu_cafe"
+      ],
+      "flagsForbidden": [
+        "tanuki_caught",
+        "wafu_arrested"
+      ],
+      "affectionMin": null
+    },
+    "priority": 120,
+    "dialogueId": "dlg_tanuki_stakeout",
+    "battle": "en_wafuwafu",
+    "winDialogueId": "dlg_tanuki_win",
+    "loseDialogueId": "dlg_tanuki_lose",
+    "onWin": {
+      "setFlags": [
+        "tanuki_caught",
+        "wafu_visit_due"
+      ],
+      "train": [
+        {
+          "exp": 4
+        },
+        {
+          "hand": "top",
+          "exp": 4
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    },
+    "effects": {},
+    "repeatable": true
+  },
+  {
+    "id": "ev_wafu_arrest_news",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 43,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "edgar_checked"
+      ],
+      "flagsForbidden": [
+        "tanuki_caught",
+        "wafu_arrested"
+      ],
+      "affectionMin": null
+    },
+    "priority": 470,
+    "dialogueId": "dlg_wafu_arrest_news",
+    "effects": {
+      "setFlags": [
+        "wafu_arrested"
+      ]
+    }
+  },
+  {
+    "id": "ev_girl_crying",
+    "type": "story",
+    "place": "denkigai",
+    "conditions": {
+      "flagsRequired": [
+        "wafu_arrested"
+      ],
+      "flagsForbidden": [
+        "wafu_visit_due"
+      ],
+      "affectionMin": null
+    },
+    "priority": 110,
+    "dialogueId": "dlg_girl_crying",
+    "effects": {
+      "setFlags": [
+        "wafu_visit_due"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_visit",
+    "type": "story",
+    "timing": "before",
+    "conditions": {
+      "flagsRequired": [
+        "wafu_visit_due"
+      ],
+      "flagsForbidden": [
+        "wafu_visited"
+      ],
+      "affectionMin": null
+    },
+    "priority": 500,
+    "dialogueId": "dlg_wafu_visit",
+    "effects": {
+      "setFlags": [
+        "wafu_visited"
+      ]
+    }
+  },
+  {
+    "id": "ev_touge_koyama",
+    "type": "story",
+    "place": "touge",
+    "dayMin": 59,
+    "dayMax": 59,
+    "conditions": {
+      "flagsRequired": [
+        "ufo_seen",
+        "jakecchi_suspect"
+      ],
+      "flagsForbidden": [
+        "alien_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_touge_koyama",
+    "battle": "en_koyama",
+    "winDialogueId": "dlg_touge_koyama_win",
+    "loseDialogueId": "dlg_touge_lost",
+    "onWin": {
+      "setFlags": [
+        "koyama_beaten"
+      ]
+    },
+    "onLose": {
+      "setFlags": [
+        "alien_lost",
+        "alien_done"
+      ]
+    },
+    "effects": {}
+  },
+  {
     "id": "ev_alien_invasion",
     "type": "story",
     "timing": "after",
@@ -134,9 +988,7 @@
     "dayMax": 59,
     "conditions": {
       "flagsRequired": [
-        "tutorial_done",
-        "ufo_seen",
-        "alien_trace"
+        "koyama_beaten"
       ],
       "flagsForbidden": [
         "alien_done"
@@ -146,17 +998,86 @@
     "priority": 950,
     "dialogueId": "dlg_alien_invasion",
     "battle": "en_alien",
-    "effects": {
-      "setFlags": [
-        "alien_done"
-      ]
-    },
+    "winDialogueId": "dlg_alien_defeated",
+    "loseDialogueId": "dlg_touge_lost",
     "onWin": {
       "setFlags": [
         "alien_defeated"
       ]
     },
-    "winDialogueId": "dlg_alien_defeated"
+    "onLose": {
+      "setFlags": [
+        "alien_lost"
+      ]
+    },
+    "effects": {
+      "setFlags": [
+        "alien_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_end_true",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 820,
+    "dialogueId": "dlg_end_true",
+    "effects": {
+      "setFlags": [
+        "end_true"
+      ]
+    }
+  },
+  {
+    "id": "ev_end_normal",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "alien_lost"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 810,
+    "dialogueId": "dlg_end_normal",
+    "effects": {
+      "setFlags": [
+        "end_normal"
+      ]
+    }
+  },
+  {
+    "id": "ev_end_unaware",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 60,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "alien_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 800,
+    "dialogueId": "dlg_end_unaware",
+    "effects": {
+      "setFlags": [
+        "end_unaware"
+      ]
+    }
   },
   {
     "id": "ev_finals",
@@ -166,7 +1087,8 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "tutorial_done"
+        "tutorial_done",
+        "semi_won"
       ],
       "flagsForbidden": [
         "finals_done"
@@ -181,7 +1103,8 @@
         "finals_done"
       ]
     },
-    "endsDay": true
+    "endsDay": true,
+    "gameOverOnLose": true
   },
   {
     "id": "ev_ribbon_meet",
@@ -240,8 +1163,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 4,
-          "haste": 3
+          "exp": 4
         }
       ]
     }
@@ -272,9 +1194,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 8,
-          "attack": 4,
-          "haste": 4
+          "exp": 12
         }
       ]
     }
@@ -386,9 +1306,8 @@
       },
       "train": [
         {
-          "exp": 5,
-          "cost": 3,
-          "attack": 8
+          "exp": 13,
+          "cost": 3
         }
       ],
       "grantAbilities": [
@@ -503,8 +1422,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 8,
-          "attack": 4,
+          "exp": 12,
           "critical": 4
         }
       ]
@@ -563,10 +1481,8 @@
       "train": [
         {
           "hand": "choki",
-          "exp": 8,
-          "attack": 4,
-          "critical": 2,
-          "haste": 2
+          "exp": 12,
+          "critical": 2
         }
       ]
     }
@@ -790,9 +1706,8 @@
       },
       "train": [
         {
-          "exp": 5,
-          "cost": 3,
-          "attack": 8
+          "exp": 13,
+          "cost": 3
         }
       ],
       "grantAbilities": [
@@ -826,9 +1741,7 @@
       "train": [
         {
           "hand": "choki",
-          "exp": 8,
-          "attack": 4,
-          "haste": 2
+          "exp": 12
         }
       ]
     }
@@ -858,13 +1771,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -905,13 +1816,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -952,13 +1861,11 @@
     "onWin": {
       "train": [
         {
-          "exp": 2,
-          "haste": 2
+          "exp": 2
         },
         {
           "hand": "top",
-          "attack": 2,
-          "exp": 4
+          "exp": 6
         }
       ]
     },
@@ -969,54 +1876,6 @@
         },
         {
           "hand": "top",
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_1",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 7,
-    "dayMax": 7,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_kid",
-      "en_street_salaryman",
-      "en_street_obachan"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_1_won"
-      ],
-      "train": [
-        {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
-        },
-        {
-          "hand": "top",
-          "attack": 2
-        }
-      ],
-      "grantAbilities": [
-        "ab_haisui"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
           "exp": 2
         }
       ]
@@ -1026,8 +1885,8 @@
     "id": "ev_street_cup_2",
     "type": "training",
     "place": "street_square",
-    "dayMin": 14,
-    "dayMax": 14,
+    "dayMin": 11,
+    "dayMax": 11,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -1049,14 +1908,16 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_haisui"
       ]
     },
     "onLose": {
@@ -1071,8 +1932,8 @@
     "id": "ev_street_cup_3",
     "type": "training",
     "place": "street_square",
-    "dayMin": 21,
-    "dayMax": 21,
+    "dayMin": 18,
+    "dayMax": 18,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -1094,13 +1955,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1119,8 +1979,8 @@
     "id": "ev_street_cup_4",
     "type": "training",
     "place": "street_square",
-    "dayMin": 28,
-    "dayMax": 28,
+    "dayMin": 25,
+    "dayMax": 25,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -1142,58 +2002,12 @@
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
-        }
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
           "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_5",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 35,
-    "dayMax": 35,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_student",
-      "en_street_regular",
-      "en_street_gambler"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_5_won"
-      ],
-      "train": [
-        {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
-        },
-        {
-          "hand": "top",
-          "attack": 2
         }
       ],
       "grantAbilities": [
@@ -1209,11 +2023,11 @@
     }
   },
   {
-    "id": "ev_street_cup_6",
+    "id": "ev_street_cup_5",
     "type": "training",
     "place": "street_square",
-    "dayMin": 42,
-    "dayMax": 42,
+    "dayMin": 32,
+    "dayMax": 32,
     "conditions": {
       "flagsRequired": [
         "tutorial_done"
@@ -1231,111 +2045,20 @@
     "effects": {},
     "onWin": {
       "setFlags": [
-        "street_cup_6_won"
+        "street_cup_5_won"
       ],
       "train": [
         {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
+          "exp": 7,
+          "cost": 1
         },
         {
           "hand": "top",
-          "attack": 2
-        }
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
           "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_7",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 49,
-    "dayMax": 49,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_7_won"
-      ],
-      "train": [
-        {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
-        },
-        {
-          "hand": "top",
-          "attack": 2
         }
       ],
       "grantAbilities": [
         "ab_renshou"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_8",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 56,
-    "dayMax": 56,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_8_won"
-      ],
-      "train": [
-        {
-          "exp": 6,
-          "cost": 1,
-          "attack": 1
-        },
-        {
-          "hand": "top",
-          "attack": 2
-        }
       ]
     },
     "onLose": {
@@ -1399,8 +2122,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 8,
-          "attack": 4,
+          "exp": 12,
           "critical": 2
         }
       ]
@@ -1492,17 +2214,14 @@
     "conditions": {
       "flagsRequired": [
         "tutorial_done",
-        "inoue_resolved"
+        "semi_won",
+        "inoue_finals"
       ],
       "flagsForbidden": [
         "finals_done",
-        "inoue_bad",
-        "couple_ribbon",
-        "couple_run",
-        "couple_mea",
-        "couple_nana"
+        "inoue_bad"
       ],
-      "affectionMin": 60
+      "affectionMin": null
     },
     "priority": 1100,
     "dialogueId": "dlg_finals_inoue",
@@ -1525,7 +2244,8 @@
         "ab_yomikiri"
       ]
     },
-    "winDialogueId": "dlg_inoue_confess"
+    "winDialogueId": "dlg_inoue_confess",
+    "gameOverOnLose": true
   },
   {
     "id": "ev_wafu_meet",
@@ -1536,7 +2256,8 @@
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
-        "met_wafu"
+        "met_wafu",
+        "theft_news"
       ],
       "affectionMin": null
     },
@@ -1550,121 +2271,6 @@
         {
           "exp": 2
         }
-      ]
-    }
-  },
-  {
-    "id": "ev_wafu_strange",
-    "type": "story",
-    "timing": "after",
-    "dayMin": 20,
-    "dayMax": 50,
-    "conditions": {
-      "flagsRequired": [
-        "met_wafu",
-        "ufo_seen"
-      ],
-      "flagsForbidden": [
-        "wafu_strange"
-      ],
-      "affectionMin": null
-    },
-    "priority": 400,
-    "dialogueId": "dlg_wafu_strange",
-    "effects": {
-      "setFlags": [
-        "wafu_strange"
-      ]
-    }
-  },
-  {
-    "id": "ev_wafu_incident",
-    "type": "story",
-    "timing": "after",
-    "dayMin": 21,
-    "dayMax": 54,
-    "conditions": {
-      "flagsRequired": [
-        "wafu_strange"
-      ],
-      "flagsForbidden": [
-        "wafu_arrested"
-      ],
-      "affectionMin": null
-    },
-    "priority": 450,
-    "dialogueId": "dlg_wafu_incident",
-    "effects": {
-      "setFlags": [
-        "wafu_arrested"
-      ]
-    }
-  },
-  {
-    "id": "ev_wafu_interrogation",
-    "type": "story",
-    "timing": "before",
-    "endsDay": true,
-    "dayMin": 22,
-    "dayMax": 57,
-    "conditions": {
-      "flagsRequired": [
-        "wafu_arrested"
-      ],
-      "flagsForbidden": [
-        "wafu_questioned"
-      ],
-      "affectionMin": null
-    },
-    "priority": 500,
-    "dialogueId": "dlg_wafu_interrogation",
-    "effects": {
-      "setFlags": [
-        "wafu_questioned"
-      ]
-    }
-  },
-  {
-    "id": "ev_wafu_clue",
-    "type": "story",
-    "place": "outskirts",
-    "dayMin": 22,
-    "dayMax": 58,
-    "conditions": {
-      "flagsRequired": [
-        "wafu_investigate"
-      ],
-      "flagsForbidden": [
-        "alien_trace"
-      ],
-      "affectionMin": null
-    },
-    "priority": 600,
-    "dialogueId": "dlg_wafu_clue",
-    "effects": {
-      "setFlags": [
-        "alien_trace"
-      ]
-    }
-  },
-  {
-    "id": "ev_wafu_epilogue",
-    "type": "story",
-    "timing": "after",
-    "dayMin": 60,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "alien_defeated"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 800,
-    "dialogueId": "dlg_wafu_epilogue",
-    "effects": {
-      "setFlags": [
-        "wafu_released"
       ]
     }
   },
@@ -1716,103 +2322,7 @@
       "train": [
         {
           "hand": "pa",
-          "exp": 8,
-          "attack": 4
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_star",
-    "type": "story",
-    "place": "touge",
-    "dayMin": 1,
-    "dayMax": 52,
-    "conditions": {
-      "flagsRequired": [
-        "met_fly"
-      ],
-      "flagsForbidden": [
-        "fly_star_told"
-      ],
-      "affectionMin": null
-    },
-    "priority": 60,
-    "dialogueId": "dlg_fly_star",
-    "effects": {
-      "setFlags": [
-        "fly_star_told"
-      ],
-      "train": [
-        {
-          "exp": 4
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_ufo_flee",
-    "type": "story",
-    "place": "touge",
-    "weekdays": [
-      "sat"
-    ],
-    "dayMin": 1,
-    "dayMax": 53,
-    "conditions": {
-      "flagsRequired": [
-        "fly_star_told"
-      ],
-      "flagsForbidden": [
-        "fly_ufo_fled"
-      ],
-      "affectionMin": null
-    },
-    "priority": 70,
-    "dialogueId": "dlg_fly_ufo_flee",
-    "effects": {
-      "setFlags": [
-        "fly_ufo_fled"
-      ],
-      "train": [
-        {
-          "exp": 4,
-          "haste": 3
-        }
-      ],
-      "grantAbilities": [
-        "ab_nigeashi"
-      ]
-    }
-  },
-  {
-    "id": "ev_fly_ufo_seen",
-    "type": "story",
-    "place": "touge",
-    "weekdays": [
-      "sat"
-    ],
-    "dayMin": 1,
-    "dayMax": 55,
-    "conditions": {
-      "flagsRequired": [
-        "fly_ufo_fled"
-      ],
-      "flagsForbidden": [
-        "ufo_seen"
-      ],
-      "affectionMin": null
-    },
-    "priority": 70,
-    "dialogueId": "dlg_fly_ufo_seen",
-    "effects": {
-      "setFlags": [
-        "ufo_seen"
-      ],
-      "train": [
-        {
-          "exp": 6,
-          "cost": 1
+          "exp": 12
         }
       ]
     }

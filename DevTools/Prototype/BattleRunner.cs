@@ -133,7 +133,7 @@ namespace JeanKenChan.Prototype
             WeaponUnlockService.GrantInitial(database.WeaponList, progress);
 
             var rotation = new List<PlaceDef>();
-            foreach (var id in new[] { "boxing_gym", "sewing_class", "sumo_dojo", "gym" })
+            foreach (var id in new[] { "gym_bench", "gym_sandbag", "gym_sparring", "gym_running" })
             {
                 if (database.Places.TryGetValue(id, out var place))
                 {

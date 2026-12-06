@@ -1,0 +1,49 @@
+{
+  "id": "dlg_cup_champion_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "text": "……何もできなかった。出した手は、全部読まれていた気がした。",
+      "background": "street_square"
+    },
+    {
+      "id": "l2",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "運で勝てると思ったか。……悪くない目だが、それだけだ。"
+    },
+    {
+      "id": "l3",
+      "text": "王者は振り返りもせずに、ステージを降りていった。"
+    },
+    {
+      "id": "l4",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "……相手が悪すぎた。気にすんな。"
+    },
+    {
+      "id": "l5",
+      "speaker": "player",
+      "text": "気にする。"
+    },
+    {
+      "id": "l6",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "l7",
+      "speaker": "player",
+      "text": "あいつに勝つ。決勝で。"
+    },
+    {
+      "id": "l8",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "……おう。RSPトーナメントの予選は39日目だ。本戦、準決勝、そして60日目の決勝。全部勝てば、あいつの前に立てる。",
+      "end": true
+    }
+  ]
+}

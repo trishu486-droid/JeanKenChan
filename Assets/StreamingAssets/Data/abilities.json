@@ -106,7 +106,7 @@
     "percent": 40,
     "obtain": {
       "type": "event",
-      "eventId": "ev_street_cup_1"
+      "eventId": "ev_street_cup_2"
     }
   },
   {
@@ -130,7 +130,7 @@
     "percent": 40,
     "obtain": {
       "type": "event",
-      "eventId": "ev_street_cup_5"
+      "eventId": "ev_street_cup_4"
     }
   },
   {
@@ -143,7 +143,7 @@
     "max": 30,
     "obtain": {
       "type": "event",
-      "eventId": "ev_street_cup_7"
+      "eventId": "ev_street_cup_5"
     }
   },
   {

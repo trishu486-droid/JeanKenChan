@@ -5,24 +5,16 @@
     "maxHp": 10,
     "hands": {
       "gu": {
-        "level": 1,
-        "attack": 2,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "choki": {
-        "level": 1,
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "pa": {
-        "level": 1,
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       }
     },
+    "critical": 5,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -36,21 +28,16 @@
     "maxHp": 110,
     "hands": {
       "gu": {
-        "attack": 6,
-        "critical": 15,
-        "haste": 10
+        "level": 2
       },
       "choki": {
-        "attack": 6,
-        "critical": 15,
-        "haste": 10
+        "level": 2
       },
       "pa": {
-        "attack": 6,
-        "critical": 15,
-        "haste": 10
+        "level": 2
       }
     },
+    "critical": 15,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -65,24 +52,16 @@
     "maxHp": 380,
     "hands": {
       "gu": {
-        "level": 9,
-        "attack": 20,
-        "critical": 15,
-        "haste": 30
+        "level": 9
       },
       "choki": {
-        "level": 9,
-        "attack": 20,
-        "critical": 15,
-        "haste": 30
+        "level": 9
       },
       "pa": {
-        "level": 9,
-        "attack": 20,
-        "critical": 15,
-        "haste": 30
+        "level": 9
       }
     },
+    "critical": 15,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",
@@ -99,24 +78,16 @@
     "maxHp": 520,
     "hands": {
       "gu": {
-        "level": 10,
-        "attack": 28,
-        "critical": 20,
-        "haste": 50
+        "level": 10
       },
       "choki": {
-        "level": 10,
-        "attack": 28,
-        "critical": 20,
-        "haste": 50
+        "level": 10
       },
       "pa": {
-        "level": 10,
-        "attack": 28,
-        "critical": 20,
-        "haste": 50
+        "level": 10
       }
     },
+    "critical": 20,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",
@@ -132,21 +103,16 @@
     "maxHp": 50,
     "hands": {
       "gu": {
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "choki": {
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "pa": {
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       }
     },
+    "critical": 5,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -160,21 +126,16 @@
     "maxHp": 70,
     "hands": {
       "gu": {
-        "attack": 5,
-        "critical": 5,
-        "haste": 0
+        "level": 2
       },
       "choki": {
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "pa": {
-        "attack": 1,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       }
     },
+    "critical": 5,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -188,21 +149,16 @@
     "maxHp": 80,
     "hands": {
       "gu": {
-        "attack": 2,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "choki": {
-        "attack": 2,
-        "critical": 5,
-        "haste": 0
+        "level": 1
       },
       "pa": {
-        "attack": 6,
-        "critical": 10,
-        "haste": 0
+        "level": 2
       }
     },
+    "critical": 10,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -216,21 +172,16 @@
     "maxHp": 140,
     "hands": {
       "gu": {
-        "attack": 8,
-        "critical": 10,
-        "haste": 10
+        "level": 3
       },
       "choki": {
-        "attack": 8,
-        "critical": 10,
-        "haste": 10
+        "level": 3
       },
       "pa": {
-        "attack": 8,
-        "critical": 10,
-        "haste": 10
+        "level": 3
       }
     },
+    "critical": 10,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -245,21 +196,16 @@
     "maxHp": 160,
     "hands": {
       "gu": {
-        "attack": 8,
-        "critical": 15,
-        "haste": 20
+        "level": 3
       },
       "choki": {
-        "attack": 13,
-        "critical": 15,
-        "haste": 20
+        "level": 4
       },
       "pa": {
-        "attack": 8,
-        "critical": 15,
-        "haste": 20
+        "level": 3
       }
     },
+    "critical": 15,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -274,21 +220,16 @@
     "maxHp": 170,
     "hands": {
       "gu": {
-        "attack": 10,
-        "critical": 30,
-        "haste": 10
+        "level": 3
       },
       "choki": {
-        "attack": 10,
-        "critical": 30,
-        "haste": 10
+        "level": 3
       },
       "pa": {
-        "attack": 10,
-        "critical": 30,
-        "haste": 10
+        "level": 3
       }
     },
+    "critical": 30,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -303,21 +244,16 @@
     "maxHp": 250,
     "hands": {
       "gu": {
-        "attack": 17,
-        "critical": 15,
-        "haste": 30
+        "level": 6
       },
       "choki": {
-        "attack": 15,
-        "critical": 15,
-        "haste": 30
+        "level": 5
       },
       "pa": {
-        "attack": 15,
-        "critical": 15,
-        "haste": 30
+        "level": 5
       }
     },
+    "critical": 15,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -333,21 +269,16 @@
     "maxHp": 270,
     "hands": {
       "gu": {
-        "attack": 18,
-        "critical": 25,
-        "haste": 30
+        "level": 6
       },
       "choki": {
-        "attack": 18,
-        "critical": 25,
-        "haste": 30
+        "level": 6
       },
       "pa": {
-        "attack": 18,
-        "critical": 25,
-        "haste": 30
+        "level": 6
       }
     },
+    "critical": 25,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -364,21 +295,16 @@
     "maxHp": 300,
     "hands": {
       "gu": {
-        "attack": 20,
-        "critical": 20,
-        "haste": 50
+        "level": 7
       },
       "choki": {
-        "attack": 20,
-        "critical": 20,
-        "haste": 50
+        "level": 7
       },
       "pa": {
-        "attack": 20,
-        "critical": 20,
-        "haste": 50
+        "level": 7
       }
     },
+    "critical": 20,
     "deck": [
       "wp_gu_jab",
       "wp_choki_cut",
@@ -396,24 +322,16 @@
     "maxHp": 380,
     "hands": {
       "gu": {
-        "level": 10,
-        "attack": 24,
-        "critical": 20,
-        "haste": 30
+        "level": 10
       },
       "choki": {
-        "level": 9,
-        "attack": 20,
-        "critical": 15,
-        "haste": 30
+        "level": 9
       },
       "pa": {
-        "level": 9,
-        "attack": 20,
-        "critical": 15,
-        "haste": 30
+        "level": 9
       }
     },
+    "critical": 20,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",
@@ -430,24 +348,16 @@
     "maxHp": 160,
     "hands": {
       "gu": {
-        "level": 4,
-        "attack": 8,
-        "critical": 10,
-        "haste": 20
+        "level": 4
       },
       "choki": {
-        "level": 4,
-        "attack": 8,
-        "critical": 10,
-        "haste": 20
+        "level": 4
       },
       "pa": {
-        "level": 4,
-        "attack": 8,
-        "critical": 10,
-        "haste": 20
+        "level": 4
       }
     },
+    "critical": 10,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",
@@ -456,5 +366,133 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_wafuwafu",
+    "name": "たぬきの着ぐるみ",
+    "maxHp": 180,
+    "hands": {
+      "gu": {
+        "level": 5
+      },
+      "choki": {
+        "level": 4
+      },
+      "pa": {
+        "level": 5
+      }
+    },
+    "critical": 10,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_koyama",
+    "name": "小山 昴",
+    "maxHp": 360,
+    "hands": {
+      "gu": {
+        "level": 9
+      },
+      "choki": {
+        "level": 9
+      },
+      "pa": {
+        "level": 9
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_yankee_rival",
+    "name": "ヤンキー",
+    "maxHp": 280,
+    "hands": {
+      "gu": {
+        "level": 7
+      },
+      "choki": {
+        "level": 6
+      },
+      "pa": {
+        "level": 6
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_gu_knuckle",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_prince",
+    "name": "ジャン王子",
+    "maxHp": 320,
+    "hands": {
+      "gu": {
+        "level": 7
+      },
+      "choki": {
+        "level": 8
+      },
+      "pa": {
+        "level": 9
+      }
+    },
+    "critical": 20,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_kazumi",
+    "name": "数見",
+    "maxHp": 350,
+    "hands": {
+      "gu": {
+        "level": 9
+      },
+      "choki": {
+        "level": 9
+      },
+      "pa": {
+        "level": 9
+      }
+    },
+    "critical": 8,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "counting"
   }
 ]

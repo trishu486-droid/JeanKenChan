@@ -1,0 +1,46 @@
+{
+  "id": "dlg_koyama_interview_known",
+  "nodes": [
+    {
+      "id": "i1",
+      "text": "夜のデンキ街。大きな画面で、決勝の特集が流れていた。",
+      "background": "denkigai_night"
+    },
+    {
+      "id": "i2",
+      "speaker": "announcer",
+      "text": "『大会の公式ウォッチ、ジャケッチを作る星見電機の、小山 昴社長にお話を伺います』"
+    },
+    {
+      "id": "i3",
+      "text": "画面に映ったのは、仕立てのいいスーツの若い社長だった。"
+    },
+    {
+      "id": "i4",
+      "speaker": "player",
+      "text": "……峠の、スーツの人だ。"
+    },
+    {
+      "id": "i5",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "ジャケッチは、皆さんの手をつなぐ時計です。決勝の日には、もっと良くなりますよ。"
+    },
+    {
+      "id": "i6",
+      "speaker": "announcer",
+      "text": "『お休みの日は、何を？』"
+    },
+    {
+      "id": "i7",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "星を見ています。土曜の夜は、今でも峠に。……あそこは、よく見えますから。"
+    },
+    {
+      "id": "i8",
+      "text": "峠の光。たぬきの盗んだ部品。みんなの手を送る時計。全部が、ひとつにつながった気がした。",
+      "end": true
+    }
+  ]
+}

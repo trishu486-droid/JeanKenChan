@@ -215,6 +215,7 @@ namespace JeanKenChan.Core.Data
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
                 LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
+                GameOverOnLose = JsonFields.OptionalBool(json, "gameOverOnLose", itemPath),
                 Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
                 Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
             };
@@ -486,6 +487,18 @@ namespace JeanKenChan.Core.Data
                     });
                 }
 
+                var se = JsonFields.OptionalString(nodeJson, "se", itemPath);
+                if (se != null && !SeIds.IsSe(se))
+                {
+                    throw new DataLoadException("効果音 \"" + se + "\" はありません（SeIds にある id を書く）。", itemPath);
+                }
+
+                var ambience = JsonFields.OptionalString(nodeJson, "ambience", itemPath);
+                if (ambience != null && !SeIds.IsAmbience(ambience))
+                {
+                    throw new DataLoadException("背景の音 \"" + ambience + "\" はありません（SeIds.Ambience にある id か \"none\" を書く）。", itemPath);
+                }
+
                 nodes.Add(new DialogueNode
                 {
                     Id = nodeId,
@@ -493,9 +506,13 @@ namespace JeanKenChan.Core.Data
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
+                    Se = se,
+                    Ambience = ambience,
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,
+                    FlagsRequired = JsonFields.StringList(nodeJson, "flagsRequired", itemPath),
+                    FlagsForbidden = JsonFields.StringList(nodeJson, "flagsForbidden", itemPath),
                 });
             }
 

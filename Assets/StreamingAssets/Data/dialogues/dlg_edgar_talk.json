@@ -1,0 +1,21 @@
+{
+  "id": "dlg_edgar_talk",
+  "nodes": [
+    {
+      "id": "t1",
+      "text": "エドガーの店。今日もロボットの手が、グー、グー、パーと動いている。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "t2",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "相手、してくれる？　ロボ、練習したいヨ。"
+    },
+    {
+      "id": "t3",
+      "text": "何回かロボとじゃんけんをして帰った。グー、グー、パーの順番なのは、黙っておいた。",
+      "end": true
+    }
+  ]
+}

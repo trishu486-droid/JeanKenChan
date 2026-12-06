@@ -17,15 +17,78 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - 進め方：取り込む（`git pull`）→ データと会話を直す → `dotnet test DevTools/CoreTests/CoreTests.csproj` が全部通ることを確かめる → コミットして push。Unity はスマホ側では動かせないので、画面の確認は PC 側でやる
 - **ゲームのデータ（JSON）と会話を書くのはスマホ側**。PC 側は Unity の画面を作り、データの決まりが変わったら読めるようにする。例外として、PC 側で `enemies.json` のヤンキーの `maxHp` だけ 10 にした（10 のままにしてほしい）
 
-1. [ ] **チュートリアルを組み直す**（15）：`ev_prologue` と `dlg_prologue` を、名前 → 雨の一枚絵で振られる → 夜のデンキ街であき → ヤンキー戦 → 家、の流れに。1日目はここで終わり（`endsDay`）。2日目の朝に、あきからの LIME でジャケッチ・ジム・出かけ先を教わる強制イベント。暗転・LIME の着信・バトルの案内のデータの書き方は、PC 側で作ってからここに書くので、今は会話の文と流れと `background` まででよい
-2. [ ] **ステータスを減らした形にデータを直す**（14）：`places.json`・`events.json`・会話のごほうびを、手の経験値と会心（全体）だけに（`attack`・`haste` を使わない。りぼんの会話のヘイスト＋3 は別のごほうびに）。`enemies.json` は手ごとのレベルと全体の会心に。敵の HP の数値の調整は後でまとめてやるので、今は形だけ直せばよい
-3. [ ] **宇宙人とジャケッチの真相の流れ**（13 と decisions.md の「データで直すところ（スマホ側）」）：峠の流れ星3回、あきの一言、エドガーの点検〜カバー、小山のインタビュー、59日目の峠（小山戦 → 宇宙人戦。`en_koyama` も）、3つの結末。今の事情聴取の「調べる」選択肢と屋上の場面、少女の行方不明のエピローグは消す
-4. [ ] **たぬきの話を組み直す**（15）：ワフワフさんの2回目・3回目（3回目くらいでメイド喫茶を教える）、エドガーから「着ぐるみを着てた」、女の子「最近たぬきさん、いないの」、メイド喫茶の張り込みとバトル（たぬきの敵データも）、負けたらまた張り込める、期限の日を過ぎたら警察が捕まえる。たぬきの視点のイベントはやめる。期限の日はまだ決めていない
-5. [ ] **カレンダー**（13）：駅前ジャンブレカップの日付（`ev_street_cup_*` の `dayMin` / `dayMax`）を 4・11・18・25・32・39・46・53 日目に。峠の土曜のテスト（`GameDataFilesTests` の13・20・27日目）も土曜の日付に。直したら PC 側で `GameRules.StartWeekday` を 3 にする（同時に変えないとテストが落ちるので、終わったら一言書いてほしい）
-6. [ ] **ジムのメニュー**（11）：`places.json` のボクシングジム・裁縫・手芸教室・すもう部屋をやめて、ジムでベンチプレス＝グー・サンドバッグ＝チョキ・スパーリング＝パー・ランニング＝メモリを選ぶ形に
-7. [ ] **仮のセリフの本番**（11）：LIME・反省会・ブチ切りの煽り（今は PC 側の `Game/Flow/Talks.cs` に仮で書いてある。何を材料に話すかもそこに書いてある）
-8. [ ] **ゲームオーバーの目印**（11）：予選・準決勝を足すなら、イベントに目印（例 `"gameOverOnLose": true`）を
-9. [ ] **細かいもの**：あきの `dlg_aki_guide` に残っている「コスト」「デッキ」を「メモリ」「アーツ」に。主人公の名前を呼ぶところは文に `{player}` と書く（12）
+1. [x] ~~**チュートリアルを組み直す**（15）：`ev_prologue` と `dlg_prologue` を、名前 → 雨の一枚絵で振られる → 夜のデンキ街であき → ヤンキー戦 → 家、の流れに。1日目はここで終わり（`endsDay`）。2日目の朝に、あきからの LIME でジャケッチ・ジム・出かけ先を教わる強制イベント。暗転・LIME の着信・バトルの案内のデータの書き方は、PC 側で作ってからここに書くので、今は会話の文と流れと `background` まででよい~~ → **済（2026-12-06）**：`dlg_prologue`（雨 `prologue_rain` → 夜のデンキ街 `denkigai_night` → ヤンキー）、バトルのあとの家（`dlg_prologue_home_win` / `_lose`、背景 `room`）。`ev_prologue` に `endsDay`・`onWin`（全部の手に経験値 6＋いちばん勝った手に 4）・`onLose`（2＋2）。2日目の朝 `ev_aki_guide`（2日目だけ）を、あきの LIME（「お前、アーツ付けてないの！？」→ ジャケッチ・メモリ・アーツチップ・ジム・出かけ先）に書き直した。チャーム「倍返し」はここでもらうまま。チュートリアルのバトルの案内は、`dlg_prologue` の k4 で「最初は俺が横から言ってやる」とだけ言わせてある
+2. [x] ~~**ステータスを減らした形にデータを直す**（14）：`places.json`・`events.json`・会話のごほうびを、手の経験値と会心（全体）だけに（`attack`・`haste` を使わない。りぼんの会話のヘイスト＋3 は別のごほうびに）。`enemies.json` は手ごとのレベルと全体の会心に。敵の HP の数値の調整は後でまとめてやるので、今は形だけ直せばよい~~ → **済**：`attack` は同じ量の経験値に寄せ、`haste` は消した。りぼんの手首の会話のヘイスト＋3 は「パーの経験値 6＋会心 2」に、ゲーセンはパーの経験値 4 に。`enemies.json` は手ごとの `level` と全体の `critical` だけ（PC 側の読みかえと同じ数に直したので、強さは変わらない）。ヤンキーの HP は 10 のまま。読みかえのコード（`DataMappers.Enemy` の古い形）はもう要らない
+3. [x] ~~**宇宙人とジャケッチの真相の流れ**（13 と decisions.md の「データで直すところ（スマホ側）」）：峠の流れ星3回、あきの一言、エドガーの点検〜カバー、小山のインタビュー、59日目の峠（小山戦 → 宇宙人戦。`en_koyama` も）、3つの結末。今の事情聴取の「調べる」選択肢と屋上の場面、少女の行方不明のエピローグは消す~~ → **済**：下の「スマホ側で入れたもの（2026-12-06）」に、イベントとフラグの一覧
+4. [x] ~~**たぬきの話を組み直す**（15）：ワフワフさんの2回目・3回目（3回目くらいでメイド喫茶を教える）、エドガーから「着ぐるみを着てた」、女の子「最近たぬきさん、いないの」、メイド喫茶の張り込みとバトル（たぬきの敵データも）、負けたらまた張り込める、期限の日を過ぎたら警察が捕まえる。たぬきの視点のイベントはやめる。期限の日はまだ決めていない~~ → **済**：同じく下の一覧。**期限の日は仮で 42日目**（張り込みは42日目まで、43日目〜50日目の夜に逮捕のニュース）。たぬきの敵は `en_wafuwafu`（バトルの絵は `wafuwafu_chibi`）
+5. [x] ~~**カレンダー**（13）：駅前ジャンブレカップの日付（`ev_street_cup_*` の `dayMin` / `dayMax`）を 4・11・18・25・32・39・46・53 日目に。峠の土曜のテスト（`GameDataFilesTests` の13・20・27日目）も土曜の日付に。直したら PC 側で `GameRules.StartWeekday` を 3 にする（同時に変えないとテストが落ちるので、終わったら一言書いてほしい）~~ → **済**：大会を 4・11・…・53日目にして、**`GameRules.StartWeekday` もスマホ側で 3 にした**（テストを通すため一緒に変えた。PC 側では変えなくてよい）。日付のテスト（8/1（木）など）と峠の土曜のテストも直した
+6. [x] ~~**ジムのメニュー**（11）：`places.json` のボクシングジム・裁縫・手芸教室・すもう部屋をやめて、ジムでベンチプレス＝グー・サンドバッグ＝チョキ・スパーリング＝パー・ランニング＝メモリを選ぶ形に~~ → **済**：エリア `training` の名前を「ジム」にして、行き先を `gym_bench`（ベンチプレス・グー）・`gym_sandbag`（サンドバッグ・チョキ）・`gym_sparring`（スパーリング・パー）・`gym_running`（ランニング・メモリ）に。伸びは今までの3か所とジムのまま。`boxing_gym` などの id は無くなったので、`BattleDebugScreen.cs` と `DevTools/Prototype` の id の一覧も直した。行き先の背景の絵は無いので、エリア（`training`）の絵が出るはず
+7. [x] ~~**仮のセリフの本番**（11）：LIME・反省会・ブチ切りの煽り（今は PC 側の `Game/Flow/Talks.cs` に仮で書いてある。何を材料に話すかもそこに書いてある）~~ → **済**：`Talks.cs` のセリフを本番にした（材料の選び方と、メソッドの形はそのまま）。反省会は「白い部屋で、しゃるが司会・あき・ヤンキー」の形。弱い手のアドバイスでジムのメニュー名を言う。Unity でコンパイルできるかは PC 側で確かめてほしい
+8. [x] ~~**ゲームオーバーの目印**（11）：予選・準決勝を足すなら、イベントに目印（例 `"gameOverOnLose": true`）を~~ → **済**：今ある `ev_finals` と `ev_finals_inoue` に `"gameOverOnLose": true` を付けた（Core はまだ読んでいない。Unity 側で id の一覧の代わりに使ってほしい）
+9. [x] ~~**細かいもの**：あきの `dlg_aki_guide` に残っている「コスト」「デッキ」を「メモリ」「アーツ」に。主人公の名前を呼ぶところは文に `{player}` と書く（12）~~ → **済**：`dlg_aki_guide` は 1 で書き直したので古い言葉は無い。データ全体にも「コスト」「デッキ」「ウェポン」「特殊能力」は残っていない。`{player}` はあきが名前を呼ぶところ（プロローグ・LIME）で使った
+
+### スマホ側で入れたもの（2026-12-06）と、PC 側にお願いしたいこと
+
+**真ルート（3）とたぬき（4）のイベント**。流れは decisions.md の「宇宙人とジャケッチの真相」「たぬきの話を組み直した」のとおり。テスト `自分で足を運べば夏休みのうちに真エンドまで行ける` が、はじめから真エンドまで通しで確かめている。
+
+| いつ・どこ | イベント | 立つフラグ |
+|---|---|---|
+| 3〜8日目の朝（強制） | `ev_aki_check` あき「ジャケッチを見てもらっとけ」 | `aki_check_told`（デンキ街に行き先「ジャンク屋」`junk_shop` が出る） |
+| 5〜10日目の夜（強制） | `ev_koyama_article` 小山の記事（顔は出さない） | `koyama_article` |
+| ジャンク屋（盗難の前） | `ev_edgar_check` 点検「壊れてないヨ」。以降 `ev_edgar_talk`（くり返し） | `edgar_checked` |
+| 峠 | `ev_fly_star`（楽しむ）→ `ev_fly_light`（光る物の話）→ 土曜の夜だけ `ev_fly_ufo`（おじさん＝小山と UFO） | `fly_star_seen` → `fly_star_told` → `ufo_seen`・`met_koyama` |
+| デンキ街（盗難の前） | `ev_wafu_second`（6日目〜）→ `ev_wafu_third`（12日目〜。「コンカフェ ぱすてる」が行きつけ） | `wafu_second` → `knows_wafu_cafe` |
+| 24〜30日目の夜（強制） | `ev_theft_news_known`（点検に来ていれば「心配だな」）／`ev_theft_news`（「物騒だなぁ」） | `theft_news` |
+| ジャンク屋（盗難のあと） | 点検していれば `ev_edgar_closed`（盗まれた物と「着ぐるみを着てた」）。していなければ `ev_edgar_stranger`（休業中で入れない。真ルートはここで閉じる） | `thief_kigurumi` |
+| デンキ街 | `ev_girl_tanuki`「最近たぬきさん、いないの」 | `girl_tanuki` |
+| コンカフェ（〜42日目） | `ev_tanuki_stakeout` 張り込み → 尾行 → `en_wafuwafu`（たぬきの着ぐるみ）とバトル。負けたら `dlg_tanuki_lose`（またできる） | 勝ち：`tanuki_caught`・`wafu_visit_due` |
+| 43〜50日目の夜（強制。捕まえていなければ） | `ev_wafu_arrest_news` 逮捕のニュース → デンキ街で `ev_girl_crying`（泣いている女の子） | `wafu_arrested` → `wafu_visit_due` |
+| `wafu_visit_due` の次の朝（強制） | `ev_wafu_visit` 留置所の面会 | `wafu_visited` |
+| ジャンク屋 | `ev_edgar_ask` 相談 → `ev_edgar_wait`（まだネ）→ `ev_edgar_found`（知らない部品・ロボの顔のカバー） | `edgar_asked` → `edgar_waited` → `jakecchi_suspect`・`jakecchi_cover` |
+| 峠（行かなくてもよい） | `ev_touge_receiver` 組みかけの受信機 | `alien_trace` |
+| 54〜56日目の夜（強制） | `ev_koyama_interview_known`（峠のおじさんだ！）／`ev_koyama_interview` | `koyama_interview` |
+| 59日目・峠（自分で行く。`ufo_seen` と `jakecchi_suspect` が要る） | `ev_touge_koyama` 小山戦（`en_koyama`）。勝つ → その夜 `ev_alien_invasion` 宇宙人戦（`en_alien`） | 勝ち：`koyama_beaten` → `alien_defeated`。負け：`alien_lost`（夢オチ `dlg_touge_lost`） |
+| 60日目の夜 | `ev_end_true`（`alien_defeated`）／`ev_end_normal`（`alien_lost`）／`ev_end_unaware`（59日目に峠へ行かなかった） | `end_true` など |
+
+- 消したもの：`ev_wafu_strange`（屋上）、`ev_wafu_incident`、`ev_wafu_interrogation`（事情聴取と「調べる」）、`ev_wafu_clue`、`ev_wafu_epilogue`、`ev_fly_ufo_flee`、`ev_fly_ufo_seen` と、その会話。フラグ `wafu_strange`・`wafu_investigate`・`wafu_questioned`・`wafu_released`・`fly_ufo_fled` も使わなくなった
+- コンカフェ（`maid_cafe`）は**最初から行ける**ようにした（前は めあに会ってから。2026-12-06）。めあとの出会いは今までどおりデンキ街を選んだときに起き、出会う前にコンカフェへ行っても何も起きない
+- 新しいキャラ（`characters.json`）：`edgar`（エドガー）、`girl`（風船の女の子）、`koyama`（小山）。立ち絵はまだ無い。表情は `normal` `happy` `sad` `serious` `smile` `blank` を使っている
+- 新しい敵：`en_wafuwafu`（たぬきの着ぐるみ。HP 180・Lv 4〜5）、`en_koyama`（HP 360・Lv 9）。数値は仮
+- **PC 側にお願いしたいこと**
+  - **カバーの仕組み**：**宇宙人（`en_alien`）だけ**、フラグ `jakecchi_cover` が無いと手を全部読まれて必ず負けるようにする（どう作るかはロジック側で）。**洗脳されている人（小山 `en_koyama`、たぬき `en_wafuwafu`）は手を読まない**（ふつうの相手と同じ。2026-12-06 に決めた）。今のデータでは、カバーと `jakecchi_suspect` が同時に立つので、59日目の峠に来られるのはカバーを持っている人だけ
+  - ~~行き先「ジャンク屋」（`junk_shop`）の背景の絵~~ → 2026-12-06 に取り込んだ。会話も `junk_shop` にした（休業中の張り紙の場面だけ `denkigai_alley`、店の中に入ったら `junk_shop_night`）
+  - 会話の背景の新しい id：`detention_room`（留置所の面会室）、`arena`（星見町のアリーナ。本戦・準決勝・決勝の会場。客席が見える）。絵が無ければ仮でよい
+  - `gameOverOnLose` を読む（上の 8）
+
+**RSPトーナメント（2026-12-06 に足した）**：日曜の使い方を変えた。4日目は駅前のカップに王者が飛び入り（`ev_cup_champion`。負けても続く）、カップは 11・18・25・32日目、39日目 予選（`ev_qualifier`、最後はヤンキー `en_yankee_rival`）、46日目 本戦1回戦、53日目 準決勝（井上のルートなら王者 `ev_tournament_semi_inoue`）、60日目 決勝。どれも朝の強制イベント（`endsDay`）。くわしくは decisions.md の「RSPトーナメントの日程と、王者・ライバル」
+- **`gameOverOnLose` は Core で読むようにした**（`EventDef.GameOverOnLose`）。予選・本戦・準決勝・決勝の6つに付いている。`DayLoop` の `GameOverEventIds`（id の一覧）は、これに置きかえてほしい
+- `en_yankee_rival` のバトルの絵：今は「en_ のあと＝キャラID」なので `yankee_rival_chibi` を探してしまう。見つからなければ最初の `_` までの `yankee` で探す、などで `yankee_chibi` を出してほしい
+- 本戦1回戦は**ジャン王子**（`prince` / `en_prince`）、準決勝は**数見**（`kazumi` / `en_kazumi`）。会場の背景は新しく `arena`（星見町のアリーナ）にした
+- **敵の AI を選べるようにした**（2026-12-06）：enemies.json の `"strategy"` から `BattleStrategies.Create(name, random)` で作る。`"counting"`（数見）は、このバトルで主人公が出した手を数えて、いちばん多い手に勝つ手を7割で出す。ほかは今までの `"simple"`。`BattleScreen.Begin` の1行はこっちで直した（`new SimpleStrategy(random)` → `BattleStrategies.Create(database.Enemy(enemyId).Strategy, random)`）。Unity でのコンパイルは未確認。新しい背景が入ったので ArtLibrary の作り直しが要る。`BattleDebugScreen` は `SimpleStrategy` のまま
+  - そのために `BattleState.PlayerHands` / `EnemyHands`（出した手の履歴）を足した。エンジンが毎ターン記録する
+- **会話のノードに条件を付けられるようにした**：ノードに `"flagsRequired": [...]` / `"flagsForbidden": [...]` を書くと、条件を満たさないときは `DialoguePlayer` が飛ばす（飛ばしたノードの `next`・`end` はそのまま効く）。Unity が `DialoguePlayer` を通して再生していれば、何もしなくてよい
+  - 使っているところ：決勝の会話。本戦1回戦のあとに王子のファンクラブを「……考えておく」と答えると（`prince_fanclub`）、決勝の客席に王子とファンが応援に来る。4日目に王者に勝っていると（`champion_remembers`）、決勝で王者が「4日目の借りは、ここで返す」と言う
+
+- **タイトル画面の背景**（2026-12-06）：ヒロインは入れず、背景だけにした。`Backgrounds/title.png` を取り込み、`TitleScreen` の `_backgroundId`（コードの初期値と Main.unity）を `title` にした。ロゴ「ジャンブレ！」は絵に描き込まずに UI で上に重ねてほしい（上のまん中が空いている）。メニューの背景（`menu.png`）はまだ
+
+**効果音（2026-12-06）**：選んだ20個を取り込んだ。鳴らす部品とどこで鳴らすかは下の 16
+
+**場面転換と日付の演出（2026-12-06 に決めた。PC 側で作ってほしい）**：くわしくは decisions.md の「場面転換」「日付が変わるときの演出」。動きの見本はこのページ（ボタンで再生できる。中のコードも参考になる）：https://claude.ai/artifact/BWzDkCh227aUcv5fnZwAXx
+- **ちび主人公ダッシュ**（場所の移動）：今の画面をマスクして、左端をちびの x 座標に合わせて右へ（RectMask2D など）。境目に細い白い光の線（画面幅の2%くらい）を、ちびの後ろに通す。ちびは `player_run1` を上下に弾ませる（少し縮めて跳ねる・0.13秒で往復）。`player_run2` ができたら交互に出す。約1秒
+- **ジャケッチのノイズ**（ジャケッチを開く・閉じる）：今の画面を横帯に分けて、帯ごとに左右へランダムにずらしながら順に消し、青く薄く重ねる（帯ごとに UV をずらすシェーダー1本でもよい）。約1秒
+- **日付が変わる**（`EndDay` のあと。行動のあと、2回目の強制イベントがあればそのあと）：前の場面からフェードなしで、日常画面と同じ部屋の夜の版（`room_night`）へ。寝ている場面は「枠の中の窓」に決定：夜の部屋のまま、まん中に白い縁の四角い枠、中で寝ているちびの後ろの窓が夜→朝（`sleep_panel_night` → `sleep_panel`、4:3、取り込み済み。ちびは枠の幅の72%・下から2.5%で中央）、朝になったら外の部屋も `room` に。最後に左上の日付の数字がめくれ、枠が消えて日常画面のメニューが出る。寝ている場面は1.8秒（確定）。「スピー」・鼻ちょうちん・月・太陽は出さない
+- `room_night` は取り込み済み（2026-12-06）。`player_run1`・`player_sleep1` / `player_sleep2` も取り込み済み（`Characters/player/`、透明背景、コマ同士は同じ大きさで位置がそろえてある）。寝るちびは横から見たベッドごとの絵で、2枚を0.75秒ずつ交互に出すと息をする。`player_run2` はまだ（無くてもよい）
+
+**行動のあとのイベントは夜**（2026-12-06）：`timing: "after"` のイベント（ニュース・記事・宇宙人など）は夜の想定。会話の背景も夜の版にした（部屋 `room_night`、デンキ街 `denkigai_night`）。これから書く夜のイベントも `〇〇_night` を使う
+- `ArtLibrary.Background` は、`〇〇_night` が無ければ昼の `〇〇` を返すようにした（`room_night` は絵が入った。ほかの `_night` が無い場所は昼の絵が出る）。Unity でのコンパイルは未確認
+- 新しく取り込んだ背景（`junk_shop`・`junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night`・`detention_room`・`arena` ほか）は、ArtLibrary を作り直さないと出ない
+
+**足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
+- 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
+- バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
+- 背景：（`junk_shop`・`detention_room`・`arena`・`riverbank`・`family_restaurant`・`live_house`・`training` は 2026-12-06 に取り込んだ。夜の版 `junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night` もある。昼夜の切り替えは無いので、今は会話で名前を指定したときだけ出る）まだ：`park`、`dagashiya`・`hospital_rooftop`（なーちゃん。保留）、`festival`、`menu`
+- 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）→ 取り込み済み（2026-12-06）
+- ジムのメニュー（`gym_bench` など）は絵が無いので、エリア `training` の絵が出る。使わなくなった `boxing_gym`・`sewing_class`・`sumo_dojo`・`gym` の絵を、スパーリングやランニングに回してもよい
 
 ## Unity 側で対応が要ること（チェックリスト）
 
@@ -132,7 +195,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 9. プロローグの場面転換（新しい仕組み）
 
 - 会話のノードに `background`（背景のID）が付いたら、**そのノードから背景を切り替える**。書いていなければ前の背景のまま。切り替えは短い暗転かクロスフェード
-- `dlg_prologue` は、雨の場面（`prologue_rain`）→ デンキ街（`denkigai`）と切り替わる。雨の絵はイベントCGで、できたら `Art/Backgrounds/prologue_rain.png` に置く（それまでは仮画像）
+- `dlg_prologue` は、雨の場面（`prologue_rain`）→ デンキ街（`denkigai`）と切り替わる。雨の絵はイベントCGで、`Art/Backgrounds/prologue_rain.png` に取り込み済み
 - 元カノ（`ex_girlfriend`）は**立ち絵を出さない**。名前の欄だけ出して、文字を流す
 - `ev_tutorial_yankee` と `dlg_tutorial_yankee` は消した。プロローグの会話の最後にヤンキーに絡まれて、`ev_prologue` のバトル（`en_yankee`）がそのまま始まる
 
@@ -235,6 +298,23 @@ if (!end.HasNextDay) { 夏休みおわり }
   - 期限の日を過ぎたら、警察が捕まえて逮捕のニュース → 女の子が泣いている → 面会（今の流れ）
   - 「たぬきの視点」のイベントはやめる。たぬきのバトルの相手（`enemies.json`）も要る
   - 期限の日はまだ決めていない
+
+### 16. 効果音（SE）を鳴らす（新しい仕組み。2026-12-06、スマホ側で音を入れた）
+
+くわしくは decisions.md の「効果音」。音のファイルと id（Core の `SeIds`）と会話のデータはスマホ側で入れた。**鳴らす部品と、どこで鳴らすかを PC 側で作ってほしい**。
+
+- 音：`Assets/Audio/SE/<id>.wav`（19個。短いので読み込みは Decompress On Load がよい）、背景の音 `Assets/Audio/Ambience/<id>.ogg`（今は雨1つ。長いので Streaming。ループの継ぎ目は重ねて目立たなくしてある）
+- 曲の `MusicLibrary` / `MusicPlayer` と同じやり方で、フォルダから id で引ける一覧と、鳴らす部品（`SePlayer` など）を作ってほしい。音が無い id ならエラーにせず鳴らさない。効果音の音量（設定画面に BGM と別に1つ）。同じ音が同じフレームに重なったら1回にする
+- どこで鳴らすか
+  - `se_cursor`：メニュー・選択肢でカーソルが動いたとき（日常画面・バトル・タイトル・会話の選択肢）
+  - `se_scene`：場面転換（ちび主人公ダッシュ・ジャケッチのノイズ）の始まり
+  - `se_notice`：何かが解放された・手に入ったお知らせ（新しい行き先、特殊能力・チャーム・アーツが手に入った、など）
+  - `se_exp_up` / `se_exp_down`：経験値やステータスが増えた・減った表示を出すとき
+  - `se_lime_message`：LIME のメッセージが来たとき（2日目の朝の、あきからの着信など）
+  - `se_lime_call` → `se_lime_answer` → `se_lime_hangup`：LIME であきに電話する（日常画面の「LIME」）。呼び出しをループで1〜2秒鳴らす → 出た音 → 会話 → 最後に切れた音
+  - バトル：技を出したとき `SeIds.Attack(hand, slot)` の音（手がぶつかる演出に合わせる）
+  - 会話：ノードの `Se` をそのノードを出したときに1回鳴らす。`Ambience` が付いていたら背景の音をループで流す（`"none"` なら止める。会話が終わったら止める。曲は止めない）
+- `se_run_away` は11秒ある（足音が遠ざかる）。次のノードに進んだら、短くフェードして止めてよい
 
 ## 物語で決まったこと（要約）
 

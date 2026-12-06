@@ -7,6 +7,55 @@
       "text": "RSPトーナメント決勝。会場は、夏休みの終わりとは思えない熱気だった。"
     },
     {
+      "id": "pf1",
+      "text": "客席の一角が、ピンク色に光っていた。うちわに書かれているのは、『王子♡』じゃない。『{player}♡』だ。",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
+      "id": "pf2",
+      "speaker": "prince",
+      "expression": "wink",
+      "text": "やあ。約束どおり、応援に来たよ。",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
+      "id": "pf3",
+      "speaker": "player",
+      "text": "……約束はしてない。「考えておく」って言っただけだ。",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
+      "id": "pf4",
+      "speaker": "prince",
+      "expression": "smile",
+      "text": "王子の辞書では、「考えておく」は「入ります」って意味なんだ。会員番号は00001。名誉会員さ。",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
+      "id": "pf5",
+      "text": "「キャーーー！！　王子ーー！！　……と、{player}ーー！！」",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
+      "id": "pf6",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "……なんで俺まで、うちわ持たされてんだよ。",
+      "flagsRequired": [
+        "prince_fanclub"
+      ]
+    },
+    {
       "id": "s1",
       "speaker": "aki",
       "expression": "serious",
@@ -23,6 +72,15 @@
       "speaker": "champion",
       "expression": "calm",
       "text": "ここまで来たか。だが、ジャンブレは運じゃない。"
+    },
+    {
+      "id": "c1",
+      "speaker": "champion",
+      "expression": "cold",
+      "text": "……{player}。4日目の借りは、ここで返す。",
+      "flagsRequired": [
+        "champion_remembers"
+      ]
     },
     {
       "id": "f3",

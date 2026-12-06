@@ -16,7 +16,7 @@ namespace JeanKenChan.Prototype
     /// </summary>
     public static class PlaystyleRunner
     {
-        private static readonly string[] TrainingRotation = { "boxing_gym", "sewing_class", "sumo_dojo", "gym" };
+        private static readonly string[] TrainingRotation = { "gym_bench", "gym_sandbag", "gym_sparring", "gym_running" };
 
         public static int Run(GameDatabase database, string playstyle, int summers, int seed)
         {

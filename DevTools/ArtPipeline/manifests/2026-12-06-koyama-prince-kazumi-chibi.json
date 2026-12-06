@@ -1,0 +1,8 @@
+{
+ "variants": {
+  "koyama": {"chibi": "UPLOADS/6fde4baa-image.jpg"},
+  "prince": {"chibi": "UPLOADS/c902b994-image.jpg"},
+  "kazumi": {"chibi": "UPLOADS/076c21cd-image.jpg"}
+ },
+ "keepEnclosed": ["koyama", "prince", "kazumi"]
+}

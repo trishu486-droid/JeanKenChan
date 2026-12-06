@@ -1,0 +1,28 @@
+{
+  "id": "dlg_tournament_semi_inoue_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "text": "王者が、膝をついた。",
+      "background": "arena"
+    },
+    {
+      "id": "w2",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "……強くなったな。だが、決勝の相手は、俺より手ごわいかもしれんぞ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "誰なんだ。"
+    },
+    {
+      "id": "w4",
+      "speaker": "champion",
+      "expression": "normal",
+      "text": "ノーシードから、一度も手を読まれずに上がってきた選手だ。……決勝の日まで、名前は伏せてほしいそうだ。",
+      "end": true
+    }
+  ]
+}

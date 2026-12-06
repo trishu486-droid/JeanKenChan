@@ -5,23 +5,33 @@
       "id": "d1",
       "speaker": "alien",
       "expression": "normal",
-      "text": "……ワレラノ、マケダ。コノ星ノ、ジャンブレハ……ツヨイ。"
+      "text": "……ワレラノ、マケダ。コノ星ノ、ジャンブレハ……ツヨイ。",
+      "background": "touge"
     },
     {
       "id": "d2",
-      "speaker": null,
-      "text": "空の光がほどけるように消えて、星見町の夜に、いつもの虫の声が戻ってきた。"
+      "text": "光がほどけるように消えて、峠に、いつもの虫の声が戻ってきた。"
     },
     {
       "id": "d3",
-      "speaker": "aki",
+      "speaker": "koyama",
       "expression": "normal",
-      "text": "……おい。明日、決勝だぞ。寝ろ。"
+      "text": "……ここは。……峠？"
     },
     {
       "id": "d4",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "最後に覚えているのは、峠で星を見ていた夜だ。……今日は、何年の何日ですか。"
+    },
+    {
+      "id": "d5",
+      "text": "答えると、小山は長いこと黙って、腕のジャケッチを知らない物のように見つめていた。"
+    },
+    {
+      "id": "d6",
       "speaker": "player",
-      "text": "お前もな。",
+      "text": "……明日、決勝なんだ。帰って寝ます。",
       "end": true
     }
   ]

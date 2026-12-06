@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Battle;
+using JeanKenChan.Core.Janken;
+
+namespace JeanKenChan.Core.Progress
+{
+    /// <summary>
+    /// 効果音（SE）と背景の音（環境音）の id。
+    /// 効果音は Assets/Audio/SE/&lt;id&gt;.wav、背景の音は Assets/Audio/Ambience/&lt;id&gt;.ogg のファイル名。
+    /// 会話のノードの "se" / "ambience" に書けるのは、ここにある id だけ（データのテストで確かめる）。
+    /// </summary>
+    public static class SeIds
+    {
+        // ---- 画面の操作・お知らせ ----
+
+        /// <summary>メニューでカーソルを動かした。</summary>
+        public const string Cursor = "se_cursor";
+
+        /// <summary>場面転換（走るちびの転換など）。</summary>
+        public const string Scene = "se_scene";
+
+        /// <summary>お知らせ（何かが解放された・手に入った）。</summary>
+        public const string Notice = "se_notice";
+
+        /// <summary>経験値が入った（能力が上がった）。</summary>
+        public const string ExpUp = "se_exp_up";
+
+        /// <summary>経験値が減った（能力が下がった）。</summary>
+        public const string ExpDown = "se_exp_down";
+
+        // ---- LIME ----
+
+        /// <summary>LIME にメッセージが来た。</summary>
+        public const string LimeMessage = "se_lime_message";
+
+        /// <summary>LIME で電話をかけて、呼び出している（相手が出るまでループ）。</summary>
+        public const string LimeCall = "se_lime_call";
+
+        /// <summary>LIME の電話に相手が出た。</summary>
+        public const string LimeAnswer = "se_lime_answer";
+
+        /// <summary>LIME の電話が切れた。</summary>
+        public const string LimeHangup = "se_lime_hangup";
+
+        // ---- バトルの技 ----
+
+        public const string GuMain = "se_gu_main";
+        public const string GuSub = "se_gu_sub";
+
+        /// <summary>グーとパーのスペシャル（同じ音）。</summary>
+        public const string GuPaSpecial = "se_gu_pa_special";
+
+        public const string ChokiMain = "se_choki_main";
+        public const string ChokiSub = "se_choki_sub";
+        public const string ChokiSpecial = "se_choki_special";
+
+        /// <summary>パーのメインとサブ（同じ音）。</summary>
+        public const string PaMainSub = "se_pa_main_sub";
+
+        // ---- 会話の場面 ----
+
+        /// <summary>だれかが倒れる・へたりこむ。</summary>
+        public const string Fall = "se_fall";
+
+        /// <summary>走って逃げる（足音。長いので、次のセリフに進んだら止めてよい）。</summary>
+        public const string RunAway = "se_run_away";
+
+        /// <summary>たぬきが泥棒に入る（こそこそ）。</summary>
+        public const string TanukiSneak = "se_tanuki_sneak";
+
+        // ---- 背景の音（ループ） ----
+
+        /// <summary>プロローグの雨。</summary>
+        public const string PrologueRain = "amb_prologue_rain";
+
+        /// <summary>会話のノードの "ambience" に書くと、流れている背景の音を止める。</summary>
+        public const string AmbienceStop = "none";
+
+        /// <summary>効果音の id すべて。</summary>
+        public static readonly IReadOnlyList<string> All = new[]
+        {
+            Cursor, Scene, Notice, ExpUp, ExpDown,
+            LimeMessage, LimeCall, LimeAnswer, LimeHangup,
+            GuMain, GuSub, GuPaSpecial, ChokiMain, ChokiSub, ChokiSpecial, PaMainSub,
+            Fall, RunAway, TanukiSneak,
+        };
+
+        /// <summary>背景の音の id すべて（<see cref="AmbienceStop"/> は含まない）。</summary>
+        public static readonly IReadOnlyList<string> Ambience = new[] { PrologueRain };
+
+        public static bool IsSe(string id) => id != null && Array.IndexOf((string[])All, id) >= 0;
+
+        /// <summary>会話の "ambience" に書ける値か（背景の音の id か <see cref="AmbienceStop"/>）。</summary>
+        public static bool IsAmbience(string id) =>
+            id == AmbienceStop || (id != null && Array.IndexOf((string[])Ambience, id) >= 0);
+
+        /// <summary>技を出したときの音。手とスロットで決まる。</summary>
+        public static string Attack(Hand hand, WeaponSlot slot)
+        {
+            switch (hand)
+            {
+                case Hand.Gu:
+                    return slot == WeaponSlot.Main ? GuMain : slot == WeaponSlot.Sub ? GuSub : GuPaSpecial;
+                case Hand.Choki:
+                    return slot == WeaponSlot.Main ? ChokiMain : slot == WeaponSlot.Sub ? ChokiSub : ChokiSpecial;
+                case Hand.Pa:
+                    return slot == WeaponSlot.Special ? GuPaSpecial : PaMainSub;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(hand), hand, "未知の手です。");
+            }
+        }
+    }
+}

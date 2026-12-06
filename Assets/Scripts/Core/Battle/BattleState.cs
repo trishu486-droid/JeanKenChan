@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using JeanKenChan.Core.Janken;
 
 namespace JeanKenChan.Core.Battle
 {
@@ -21,5 +23,26 @@ namespace JeanKenChan.Core.Battle
         public BattleStatus Status { get; internal set; } = BattleStatus.InProgress;
 
         public bool IsFinished => Status != BattleStatus.InProgress;
+
+        private readonly List<Hand> _playerHands = new List<Hand>();
+        private readonly List<Hand> _enemyHands = new List<Hand>();
+
+        /// <summary>主人公がこれまでに出した手（古い順）。</summary>
+        public IReadOnlyList<Hand> PlayerHands => _playerHands;
+
+        /// <summary>相手がこれまでに出した手（古い順）。</summary>
+        public IReadOnlyList<Hand> EnemyHands => _enemyHands;
+
+        /// <summary>その人の相手（読む側から見た対戦相手）が出してきた手。</summary>
+        public IReadOnlyList<Hand> HandsOf(Fighter fighter)
+        {
+            return ReferenceEquals(fighter, Player) ? _playerHands : _enemyHands;
+        }
+
+        internal void RecordHands(Hand playerHand, Hand enemyHand)
+        {
+            _playerHands.Add(playerHand);
+            _enemyHands.Add(enemyHand);
+        }
     }
 }

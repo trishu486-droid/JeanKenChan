@@ -1,0 +1,61 @@
+{
+  "id": "dlg_cup_champion",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "日曜の朝。あきから LIME が来た。",
+      "background": "room"
+    },
+    {
+      "id": "c2",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "今日、駅前で『駅前ジャンブレカップ』ってのがあるんだよ。毎週日曜の、商店街の小さい大会。"
+    },
+    {
+      "id": "c3",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "参加費100円。腕試しにはちょうどいいだろ。行くぞ。"
+    },
+    {
+      "id": "c4",
+      "text": "日曜の駅前広場。特設ステージに、手書きの横断幕が揺れている。",
+      "background": "street_square"
+    },
+    {
+      "id": "c5",
+      "speaker": "announcer",
+      "text": "さあ、本日の駅前ジャンブレカップ！　なんと、飛び入りの参加者がいます！"
+    },
+    {
+      "id": "c6",
+      "speaker": "announcer",
+      "text": "RSPトーナメント、現チャンピオン！"
+    },
+    {
+      "id": "c7",
+      "speaker": "player",
+      "text": "……は？"
+    },
+    {
+      "id": "c8",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "そう騒ぐな。ここは、俺が初めて出た大会だ。毎年一度は顔を出すことにしている。"
+    },
+    {
+      "id": "c9",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "おい、1回戦の相手……お前だぞ。"
+    },
+    {
+      "id": "c10",
+      "speaker": "champion",
+      "expression": "normal",
+      "text": "初めて見る顔だな。……いいだろう。ジャンブレは運じゃない。それを教えてやる。",
+      "end": true
+    }
+  ]
+}

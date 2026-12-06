@@ -155,6 +155,7 @@ namespace JeanKenChan.Core.Battle
             enemy.TickTurnEnd();
 
             state.TurnNumber = result.TurnNumber;
+            state.RecordHands(playerAction.Hand, enemyAction.Hand);
             state.Status = Judge(player, enemy);
 
             result.PlayerHp = player.Hp;

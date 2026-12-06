@@ -226,12 +226,12 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 曜日は1日目を月曜として数える()
+        public void 曜日は1日目を木曜として数える()
         {
-            Assert.That(new GameCalendar(null, 1).WeekdayLabel, Is.EqualTo("月"));
-            Assert.That(new GameCalendar(null, 7).WeekdayLabel, Is.EqualTo("日"));
-            Assert.That(new GameCalendar(null, 7).IsSunday, Is.True);
-            Assert.That(new GameCalendar(null, 8).WeekdayLabel, Is.EqualTo("月"));
+            Assert.That(new GameCalendar(null, 1).WeekdayLabel, Is.EqualTo("木"));
+            Assert.That(new GameCalendar(null, 4).WeekdayLabel, Is.EqualTo("日"));
+            Assert.That(new GameCalendar(null, 4).IsSunday, Is.True);
+            Assert.That(new GameCalendar(null, 8).WeekdayLabel, Is.EqualTo("木"));
         }
 
         [Test]

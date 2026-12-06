@@ -82,7 +82,7 @@ def build_markdown():
         for label, text in c["expressions"]:
             w("- " + label + "：`" + P.expression(c["pos"], text) + "`")
         w("")
-        if c["chibi"]:
+        if c["chibi"] and not _real(sid(c) + "_chibi"):
             keep, hand = c["chibi"]
             w("バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）:\n")
             w("```\n" + P.chibi(c["pos"], keep, hand) + "\n```\n")
@@ -216,6 +216,11 @@ def music_done(k):
     return (MUSIC_DIR / (k + ".mp3")).exists()
 
 
+def screen_done(sc):
+    files = re.findall(r"([A-Za-z]+/[A-Za-z0-9_/]+\.png)", sc["note"] or "")
+    return bool(files) and all((ROOT / "Assets" / "Art" / f).exists() for f in files)
+
+
 def badge(done, todo_text="まだ"):
     if done:
         return '<span class="badge ok">取り込み済み</span>'
@@ -246,6 +251,8 @@ def build_html():
         main, missing = char_status(c)
         done = not missing
         done_chars += done
+        if done:
+            continue
         char_nav.append('<a class="chip" href="#' + k + '"><i style="background:' + c["color"][1] + '"></i>'
                         + esc(c["name"]) + ('<b class="tick">✓</b>' if done else '') + '</a>')
         if missing:
@@ -254,24 +261,29 @@ def build_html():
                  '<div><dt>ワンポイント</dt><dd>' + esc(c["point"]) + '</dd></div></dl>']
         how = "新しい会話で、そのまま送る（この子が見本になる）" if c.get("base") else "新しい会話で、りぼんの見本の画像を貼ってから送る"
         parts.append('<p class="how">' + esc(how) + '</p>')
-        parts.append(prompt_block("p-" + k, char_main(c), "立ち絵" + ("（取り込み済み）" if main else "")))
+        if not main:
+            parts.append(prompt_block("p-" + k, char_main(c), "立ち絵"))
+        else:
+            parts[-1] = '<p class="how">立ち絵は取り込み済み。残りは立ち絵を作った会話で（無ければ新しい会話に立ち絵を貼って）送る</p>'
         for i, (label, text) in enumerate(c["extras"]):
-            st = exp_done(c, label)
-            parts.append(prompt_block("x-" + k + "-" + str(i), text, label + ("（取り込み済み）" if st else "")))
+            if exp_done(c, label):
+                continue
+            parts.append(prompt_block("x-" + k + "-" + str(i), text, label))
         rows = []
         for i, (label, text) in enumerate(c["expressions"]):
             full = P.expression(c["pos"], text)
             st = exp_done(c, label)
-            rows.append('<li' + (' class="is-done"' if st else '') + '><div class="ex-text"><b>' + ('✓ ' if st else '') + esc(label)
+            if st:
+                continue
+            rows.append('<li><div class="ex-text"><b>' + esc(label)
                         + '</b><span>' + esc(" ／ ".join(text.split(" || ")[:2])) + '</span></div>'
                         '<button type="button" class="copy small" data-copy-text="' + esc(full) + '" data-copy-name="'
                         + esc(c["name"] + "の「" + label + "」") + '">コピー</button></li>')
         if rows:
-            parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ。✓ は取り込み済み</span></h4><ul>' + "".join(rows) + '</ul></div>')
-        if c["chibi"]:
+            parts.append('<div class="ex"><h4>表情差分<span>立ち絵と同じ会話で、1つずつ。まだのものだけ</span></h4><ul>' + "".join(rows) + '</ul></div>')
+        if c["chibi"] and not _real(sid(c) + "_chibi"):
             keep, hand = c["chibi"]
-            parts.append(prompt_block("c-" + k, P.chibi(c["pos"], keep, hand), "バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）"
-                                      + ("（取り込み済み）" if _real(sid(c) + "_chibi") else "")))
+            parts.append(prompt_block("c-" + k, P.chibi(c["pos"], keep, hand), "バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）"))
         if c.get("note"):
             parts.append('<p class="note">' + esc(c["note"]) + '</p>')
         sub = '<p class="role">' + esc(c["full"]) + (('・' + str(c["age"])) if c["age"] else '') + '　' + esc(c["role"]) + '</p>'
@@ -286,15 +298,18 @@ def build_html():
         full = text if text.startswith("Turn this") else P.BG_STYLE + " " + text
         d = bg_done(k)
         done_bgs += d
-        if not d:
-            todo_bgs.append('<li><a href="#bg-' + k + '">' + esc(label) + '</a></li>')
+        if d:
+            continue
+        todo_bgs.append('<li><a href="#bg-' + k + '">' + esc(label) + '</a></li>')
         bgs.append(card("bg-" + k, esc(label), prompt_block("b-" + k, full) + ('<p class="note">' + esc(note) + '</p>' if note else ''), d))
 
     scr = []
     nscreens = 0
     for group, items in P.SCREEN_GROUPS:
-        scr.append('<h3 class="sub">' + esc(group) + '</h3>')
-        for sc in items:
+        left = [sc for sc in items if not screen_done(sc)]
+        if left:
+            scr.append('<h3 class="sub">' + esc(group) + '</h3>')
+        for sc in left:
             nscreens += 1
             scr.append(screen_card(sc, "ui-"))
     scrtips = "".join('<li>' + esc(t) + '</li>' for t in P.SCREEN_TIPS)
@@ -302,14 +317,16 @@ def build_html():
     todo_mus, mus = [], []
     nmusic = done_mus = 0
     for group, items in P.MUSIC_GROUPS:
-        mus.append('<h3 class="sub">' + esc(group) + '</h3>')
+        if any(not music_done(mu["key"]) for mu in items):
+            mus.append('<h3 class="sub">' + esc(group) + '</h3>')
         for mu in items:
             nmusic += 1
             k = "mu-" + mu["key"]
             d = music_done(mu["key"])
             done_mus += d
-            if not d:
-                todo_mus.append('<li><a href="#' + k + '">' + esc(mu["scene"]) + '</a></li>')
+            if d:
+                continue
+            todo_mus.append('<li><a href="#' + k + '">' + esc(mu["scene"]) + '</a></li>')
             meta = "曲名：" + mu["title"] + ("　／　ループ" if mu["loop"] else "　／　ループしない")
             mus.append(card(k, esc(mu["scene"]), '<p class="how">' + esc(meta) + '</p>' + prompt_block("m-" + mu["key"], P.music_prompt(mu))
                             + ('<p class="note">' + esc(mu["note"]) + '</p>' if mu["note"] else ''), d))

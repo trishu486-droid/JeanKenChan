@@ -1,0 +1,46 @@
+{
+  "id": "dlg_tournament_semi_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "announcer",
+      "text": "決勝進出！　60日目、王者への挑戦権をつかみました！",
+      "background": "arena"
+    },
+    {
+      "id": "w2",
+      "speaker": "kazumi",
+      "expression": "surprised",
+      "text": "……32%のほうを、引いたか。"
+    },
+    {
+      "id": "w3",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "いや、違うな。君は途中から、自分の記録を裏切ってきた。……私のデータの外に出た。"
+    },
+    {
+      "id": "w4",
+      "speaker": "kazumi",
+      "expression": "smile",
+      "text": "負けた理由を、計算しなおさないといけない。……久しぶりだ、こういうのは。"
+    },
+    {
+      "id": "w5",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "ひとつ、教えておく。王者の手も、10年分数えた。"
+    },
+    {
+      "id": "w6",
+      "speaker": "kazumi",
+      "expression": "serious",
+      "text": "……数えるほど、分からなくなった。あれは、数字の外にいる。"
+    },
+    {
+      "id": "w7",
+      "text": "客席のいちばん上で、王者がこっちを見ていた。",
+      "end": true
+    }
+  ]
+}

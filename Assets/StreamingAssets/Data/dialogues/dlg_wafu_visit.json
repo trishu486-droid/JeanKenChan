@@ -1,0 +1,61 @@
+{
+  "id": "dlg_wafu_visit",
+  "nodes": [
+    {
+      "id": "v1",
+      "text": "朝。留置所の面会室。",
+      "background": "detention_room"
+    },
+    {
+      "id": "v2",
+      "text": "ガラスの向こうに、着ぐるみを脱いだ小柄なおじさんが座っていた。"
+    },
+    {
+      "id": "v3",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "……あんたか。大人で面会に来たのは、あんたくらいだ。"
+    },
+    {
+      "id": "v4",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "気づいたら、部品を盗んでた。何に使うのかも、分からない。"
+    },
+    {
+      "id": "v5",
+      "speaker": "wafuwafu",
+      "expression": "blank",
+      "text": "ひとつだけ覚えてる。峠の上で、光る奴とじゃんけんをした。……手を全部読まれて、負けた。"
+    },
+    {
+      "id": "v6",
+      "speaker": "player",
+      "text": "全部？"
+    },
+    {
+      "id": "v7",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "ああ。何を出しても、出す前に分かってるみたいだった。そのあとのことは、覚えてない。"
+    },
+    {
+      "id": "v8",
+      "speaker": "player",
+      "text": "……いつ出てこれるんですか。"
+    },
+    {
+      "id": "v9",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "……わからない。"
+    },
+    {
+      "id": "v10",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "あの子に、じゃんけんの練習、さぼるなって言っといてくれ。",
+      "end": true
+    }
+  ]
+}
