@@ -215,6 +215,7 @@ namespace JeanKenChan.Core.Data
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
                 LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
+                GameOverOnLose = JsonFields.OptionalBool(json, "gameOverOnLose", itemPath),
                 Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
                 Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
             };

@@ -175,6 +175,228 @@
     }
   },
   {
+    "id": "ev_cup_champion",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 4,
+    "dayMax": 4,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_cup_champion",
+    "battle": "en_champion",
+    "winDialogueId": "dlg_cup_champion_win",
+    "effects": {
+      "setFlags": [
+        "cup_champion_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "champion_remembers"
+      ],
+      "train": [
+        {
+          "exp": 15
+        },
+        {
+          "hand": "top",
+          "exp": 10
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 3
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
+    },
+    "loseDialogueId": "dlg_cup_champion_lose"
+  },
+  {
+    "id": "ev_qualifier",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 39,
+    "dayMax": 39,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_qualifier",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_yankee_rival"
+    ],
+    "winDialogueId": "dlg_qualifier_win",
+    "effects": {
+      "setFlags": [
+        "qualifier_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "qualifier_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_round1",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 46,
+    "dayMax": 46,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "qualifier_won"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_tournament_round1",
+    "battle": "en_tournament_round1",
+    "winDialogueId": "dlg_tournament_round1_win",
+    "effects": {
+      "setFlags": [
+        "round1_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "round1_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_semi",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 53,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "round1_won"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 900,
+    "dialogueId": "dlg_tournament_semi",
+    "battle": "en_tournament_semi",
+    "winDialogueId": "dlg_tournament_semi_win",
+    "effects": {
+      "setFlags": [
+        "semi_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "semi_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_tournament_semi_inoue",
+    "type": "romance",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 53,
+    "dayMax": 53,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "round1_won",
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "inoue_bad",
+        "couple_ribbon",
+        "couple_run",
+        "couple_mea",
+        "couple_nana"
+      ],
+      "affectionMin": 60
+    },
+    "priority": 1000,
+    "dialogueId": "dlg_tournament_semi_inoue",
+    "battle": "en_champion",
+    "winDialogueId": "dlg_tournament_semi_inoue_win",
+    "effects": {
+      "setFlags": [
+        "semi_done",
+        "inoue_finals"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "semi_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true,
+    "heroine": "inoue"
+  },
+  {
     "id": "ev_koyama_article",
     "type": "story",
     "timing": "after",
@@ -865,7 +1087,8 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "tutorial_done"
+        "tutorial_done",
+        "semi_won"
       ],
       "flagsForbidden": [
         "finals_done"
@@ -1659,53 +1882,6 @@
     }
   },
   {
-    "id": "ev_street_cup_1",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 4,
-    "dayMax": 4,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_kid",
-      "en_street_salaryman",
-      "en_street_obachan"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_1_won"
-      ],
-      "train": [
-        {
-          "exp": 7,
-          "cost": 1
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ],
-      "grantAbilities": [
-        "ab_haisui"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
     "id": "ev_street_cup_2",
     "type": "training",
     "place": "street_square",
@@ -1739,6 +1915,9 @@
           "hand": "top",
           "exp": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_haisui"
       ]
     },
     "onLose": {
@@ -1830,6 +2009,9 @@
           "hand": "top",
           "exp": 2
         }
+      ],
+      "grantAbilities": [
+        "ab_kiai"
       ]
     },
     "onLose": {
@@ -1856,9 +2038,9 @@
     "priority": 100,
     "dialogueId": "dlg_street_cup",
     "battles": [
-      "en_street_student",
-      "en_street_regular",
-      "en_street_gambler"
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
     ],
     "effects": {},
     "onWin": {
@@ -1876,142 +2058,7 @@
         }
       ],
       "grantAbilities": [
-        "ab_kiai"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_6",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 39,
-    "dayMax": 39,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_6_won"
-      ],
-      "train": [
-        {
-          "exp": 7,
-          "cost": 1
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_7",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 46,
-    "dayMax": 46,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_7_won"
-      ],
-      "train": [
-        {
-          "exp": 7,
-          "cost": 1
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ],
-      "grantAbilities": [
         "ab_renshou"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_street_cup_8",
-    "type": "training",
-    "place": "street_square",
-    "dayMin": 53,
-    "dayMax": 53,
-    "conditions": {
-      "flagsRequired": [
-        "tutorial_done"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_street_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "effects": {},
-    "onWin": {
-      "setFlags": [
-        "street_cup_8_won"
-      ],
-      "train": [
-        {
-          "exp": 7,
-          "cost": 1
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
       ]
     },
     "onLose": {
@@ -2167,17 +2214,14 @@
     "conditions": {
       "flagsRequired": [
         "tutorial_done",
-        "inoue_resolved"
+        "semi_won",
+        "inoue_finals"
       ],
       "flagsForbidden": [
         "finals_done",
-        "inoue_bad",
-        "couple_ribbon",
-        "couple_run",
-        "couple_mea",
-        "couple_nana"
+        "inoue_bad"
       ],
-      "affectionMin": 60
+      "affectionMin": null
     },
     "priority": 1100,
     "dialogueId": "dlg_finals_inoue",

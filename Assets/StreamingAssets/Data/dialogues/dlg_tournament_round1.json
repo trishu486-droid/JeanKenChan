@@ -1,0 +1,26 @@
+{
+  "id": "dlg_tournament_round1",
+  "nodes": [
+    {
+      "id": "r1",
+      "text": "46日目。RSPトーナメント本戦。会場は、星見町のアリーナに変わった。",
+      "background": "street_square"
+    },
+    {
+      "id": "r2",
+      "speaker": "announcer",
+      "text": "本戦1回戦！　予選を勝ち抜いた選手たちの登場です！"
+    },
+    {
+      "id": "r3",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "ここからは、全員が予選を勝ってきたやつらだ。気を抜くなよ。"
+    },
+    {
+      "id": "r4",
+      "text": "向かいの選手が、静かに一礼した。（※本戦1回戦の相手は、まだ決めていない。仮の会話）",
+      "end": true
+    }
+  ]
+}

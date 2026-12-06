@@ -1,0 +1,40 @@
+{
+  "id": "dlg_qualifier_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "text": "予選ブロック、突破。ヤンキーはステージの上で大の字になっていた。",
+      "background": "street_square"
+    },
+    {
+      "id": "w2",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "……くそ。また、グーから来ると思ったのによ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "もう、最初にグーは出さない。"
+    },
+    {
+      "id": "w4",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "……へっ。"
+    },
+    {
+      "id": "w5",
+      "speaker": "yankee",
+      "expression": "normal",
+      "text": "本戦、負けたら承知しねえぞ。俺に勝ったやつが、すぐ消えたらダセえからな。"
+    },
+    {
+      "id": "w6",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "……あいつ、案外いいやつだな。",
+      "end": true
+    }
+  ]
+}

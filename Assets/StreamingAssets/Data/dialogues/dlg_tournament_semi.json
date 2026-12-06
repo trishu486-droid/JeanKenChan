@@ -1,0 +1,26 @@
+{
+  "id": "dlg_tournament_semi",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "53日目。RSPトーナメント準決勝。",
+      "background": "street_square"
+    },
+    {
+      "id": "s2",
+      "speaker": "announcer",
+      "text": "準決勝！　ここを勝てば、王者の待つ決勝です！"
+    },
+    {
+      "id": "s3",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "あと1つで、あいつの前だ。"
+    },
+    {
+      "id": "s4",
+      "text": "向かいの選手が、こっちをまっすぐ見ていた。（※準決勝の相手は、まだ決めていない。仮の会話）",
+      "end": true
+    }
+  ]
+}

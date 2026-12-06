@@ -1,0 +1,50 @@
+{
+  "id": "dlg_qualifier",
+  "nodes": [
+    {
+      "id": "q1",
+      "text": "39日目。RSPトーナメント予選の会場は、市民体育館だった。",
+      "background": "street_square"
+    },
+    {
+      "id": "q2",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "予選はブロックごとの勝ち抜き。3人抜けば本戦だ。負けたら、その時点で終わり。"
+    },
+    {
+      "id": "q3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "……で、組み合わせ表、見たか？"
+    },
+    {
+      "id": "q4",
+      "text": "ブロックのいちばん奥。予選決勝で当たるかもしれない名前に、見覚えがあった。"
+    },
+    {
+      "id": "q5",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "よう、辛気くせえ顔。……覚えてるか、俺のこと。"
+    },
+    {
+      "id": "q6",
+      "speaker": "player",
+      "text": "夏休みの初日に、絡んできた。"
+    },
+    {
+      "id": "q7",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "あの日から、毎日鍛えてきたんだよ。お前にだけは、二度と負けねえ。"
+    },
+    {
+      "id": "q8",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "予選の決勝まで、上がってこい。逃げんなよ。",
+      "end": true
+    }
+  ]
+}

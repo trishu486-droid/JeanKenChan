@@ -1,0 +1,18 @@
+{
+  "id": "dlg_tournament_round1_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "announcer",
+      "text": "決まったー！　本戦1回戦、突破！",
+      "background": "street_square"
+    },
+    {
+      "id": "w2",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "準決勝は53日目。……あと2つだ。",
+      "end": true
+    }
+  ]
+}

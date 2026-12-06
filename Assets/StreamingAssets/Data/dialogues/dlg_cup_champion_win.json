@@ -1,0 +1,55 @@
+{
+  "id": "dlg_cup_champion_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "text": "広場が、しんと静まりかえった。",
+      "background": "street_square"
+    },
+    {
+      "id": "w2",
+      "speaker": "announcer",
+      "text": "か、勝った……！？　飛び入りの王者が、1回戦で……！"
+    },
+    {
+      "id": "w3",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "……。"
+    },
+    {
+      "id": "w4",
+      "speaker": "champion",
+      "expression": "normal",
+      "text": "名前は。"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "{player}。"
+    },
+    {
+      "id": "w6",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "{player}。……お前の名前、覚えたからな。"
+    },
+    {
+      "id": "w7",
+      "text": "王者はそれだけ言って、ステージを降りていった。"
+    },
+    {
+      "id": "w8",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "……お前、今の、たまたまだからな。調子に乗るなよ。……いや、乗れ。ちょっとだけ乗れ。"
+    },
+    {
+      "id": "w9",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "RSPトーナメントの予選は39日目だ。それまでに、たまたまじゃなくしとけ。",
+      "end": true
+    }
+  ]
+}

@@ -514,7 +514,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 駅前ジャンブレカップは毎週日曜の昼に開かれる()
+        public void 駅前ジャンブレカップはRSPトーナメントの前の日曜に開かれる()
         {
             var database = Load();
             var selector = new EventSelector(database.EventList);
@@ -532,9 +532,9 @@ namespace JeanKenChan.Tests
                     continue; // プロローグや決勝など、どこを選んでも起きる物語のイベントが優先される日
                 }
 
-                // 最後の日曜（60日目）は決勝なので、カップは無い
+                // 最初の日曜（4日目）は王者が飛び入りする強制イベント、39・46・53・60日目は RSPトーナメントなので、カップは無い
                 var isCup = def.Id.StartsWith("ev_street_cup_");
-                Assert.That(isCup, Is.EqualTo(progress.Calendar.IsSunday && day < 60), day + "日目");
+                Assert.That(isCup, Is.EqualTo(day == 11 || day == 18 || day == 25 || day == 32), day + "日目");
                 if (isCup)
                 {
                     cups++;
@@ -546,7 +546,7 @@ namespace JeanKenChan.Tests
                 }
             }
 
-            Assert.That(cups, Is.EqualTo(8));
+            Assert.That(cups, Is.EqualTo(4));
         }
 
         [Test]
@@ -623,11 +623,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 決勝では条件を満たした井上が王者の代わりに出てくる()
+        public void 条件を満たすと準決勝で王者と当たり決勝は井上になる()
         {
             var session = InoueAtStory();
             session.Progress.Flags.Add("inoue_resolved");
+            session.Progress.Flags.Add("round1_won");
             session.Progress.AddAffection("inoue", 10);
+            session.Progress.SetCalendar(new GameCalendar(null, 53));
+
+            var semi = session.BeginDay();
+            Assert.That(semi.Event.Event.Id, Is.EqualTo("ev_tournament_semi_inoue"));
+            Assert.That(semi.Event.BattleEnemyId, Is.EqualTo("en_champion"), "準決勝で王者");
+            session.FinishBattle(semi.Event, true);
+            session.EndDay();
             session.Progress.SetCalendar(new GameCalendar(null, 60));
 
             var start = session.BeginDay();
@@ -650,14 +658,21 @@ namespace JeanKenChan.Tests
             var dating = InoueAtStory();
             dating.Progress.Flags.Add("inoue_resolved");
             dating.Progress.Flags.Add("couple_ribbon");
+            dating.Progress.Flags.Add("round1_won");
             dating.Progress.AddAffection("inoue", 30);
-            dating.Progress.SetCalendar(new GameCalendar(null, 60));
-            Assert.That(dating.BeginDay().Event.Event.Id, Is.EqualTo("ev_finals"));
+            dating.Progress.SetCalendar(new GameCalendar(null, 53));
+            Assert.That(dating.BeginDay().Event.Event.Id, Is.EqualTo("ev_tournament_semi"));
 
             var cold = new GameSession(Load());
             cold.Progress.Flags.Add("tutorial_done");
             cold.Progress.Flags.Add("inoue_resolved");
+            cold.Progress.Flags.Add("round1_won");
             cold.Progress.AddAffection("inoue", 40);
+            cold.Progress.SetCalendar(new GameCalendar(null, 53));
+            var semi = cold.BeginDay();
+            Assert.That(semi.Event.Event.Id, Is.EqualTo("ev_tournament_semi"));
+            cold.FinishBattle(semi.Event, true);
+            cold.EndDay();
             cold.Progress.SetCalendar(new GameCalendar(null, 60));
             var start = cold.BeginDay();
             Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals"));
@@ -775,7 +790,7 @@ namespace JeanKenChan.Tests
         private static GameSession SessionWith(int day, params string[] flags)
         {
             var session = new GameSession(Load());
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done" })
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "semi_won" })
             {
                 session.Progress.Flags.Add(flag);
             }
@@ -1006,6 +1021,40 @@ namespace JeanKenChan.Tests
             Assert.That(done.Contains("jakecchi_cover"), Is.True, "ロボの顔のカバーをもらっていない");
             Assert.That(done.Contains("alien_defeated"), Is.True, "宇宙人に勝っていない");
             Assert.That(done.Contains("end_true"), Is.True, "真エンドになっていない");
+        }
+
+        [Test]
+        public void 最初の日曜は駅前のカップに王者が飛び入りして負けても続く()
+        {
+            var session = SessionWith(4);
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_cup_champion"));
+            Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_champion"));
+            Assert.That(start.SkipsAction, Is.True);
+            Assert.That(start.Event.Event.GameOverOnLose, Is.False, "負けてもゲームオーバーにならない");
+            Assert.That(session.FinishBattle(start.Event, false).Dialogue.Id, Is.EqualTo("dlg_cup_champion_lose"));
+
+            var lucky = SessionWith(4);
+            var again = lucky.BeginDay();
+            Assert.That(lucky.FinishBattle(again.Event, true).Dialogue.Id, Is.EqualTo("dlg_cup_champion_win"));
+            Assert.That(lucky.Progress.Flags.Contains("champion_remembers"), Is.True, "お前の名前、覚えたからな");
+        }
+
+        [Test]
+        public void RSPトーナメントは予選から決勝まで負けたらゲームオーバー()
+        {
+            var database = Load();
+            var stages = new[] { ("ev_qualifier", 39), ("ev_tournament_round1", 46), ("ev_tournament_semi", 53), ("ev_tournament_semi_inoue", 53), ("ev_finals", 60), ("ev_finals_inoue", 60) };
+            foreach (var (id, day) in stages)
+            {
+                var def = database.Events[id];
+                Assert.That(def.DayMin, Is.EqualTo(day), id);
+                Assert.That(def.GameOverOnLose, Is.True, id);
+                Assert.That(new GameCalendar(null, day).IsSunday, Is.True, id + " は日曜");
+            }
+
+            // 予選の最後はヤンキー
+            Assert.That(database.Events["ev_qualifier"].BattleEnemyIds.Last(), Is.EqualTo("en_yankee_rival"));
         }
     }
 }

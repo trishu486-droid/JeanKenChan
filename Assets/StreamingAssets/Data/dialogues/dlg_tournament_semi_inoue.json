@@ -1,0 +1,34 @@
+{
+  "id": "dlg_tournament_semi_inoue",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "53日目。RSPトーナメント準決勝。",
+      "background": "street_square"
+    },
+    {
+      "id": "s2",
+      "speaker": "announcer",
+      "text": "準決勝！　組み合わせの変更により、ここで王者が登場します！"
+    },
+    {
+      "id": "s3",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "……は？　王者が準決勝？　じゃあ、反対の山は誰が上がってくるんだよ。"
+    },
+    {
+      "id": "s4",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "決勝で待つつもりだったがな。……上がってきたのが、お前でよかった。"
+    },
+    {
+      "id": "s5",
+      "speaker": "champion",
+      "expression": "normal",
+      "text": "ジャンブレは運じゃない。見せてみろ。",
+      "end": true
+    }
+  ]
+}

@@ -417,5 +417,82 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_yankee_rival",
+    "name": "ヤンキー",
+    "maxHp": 280,
+    "hands": {
+      "gu": {
+        "level": 7
+      },
+      "choki": {
+        "level": 6
+      },
+      "pa": {
+        "level": 6
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_gu_knuckle",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_tournament_round1",
+    "name": "本戦1回戦の相手（仮）",
+    "maxHp": 320,
+    "hands": {
+      "gu": {
+        "level": 8
+      },
+      "choki": {
+        "level": 8
+      },
+      "pa": {
+        "level": 8
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_tournament_semi",
+    "name": "準決勝の相手（仮）",
+    "maxHp": 350,
+    "hands": {
+      "gu": {
+        "level": 9
+      },
+      "choki": {
+        "level": 8
+      },
+      "pa": {
+        "level": 9
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]

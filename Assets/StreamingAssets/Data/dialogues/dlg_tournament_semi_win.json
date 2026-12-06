@@ -1,0 +1,16 @@
+{
+  "id": "dlg_tournament_semi_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "announcer",
+      "text": "決勝進出！　60日目、王者への挑戦権をつかみました！",
+      "background": "street_square"
+    },
+    {
+      "id": "w2",
+      "text": "客席のいちばん上で、王者がこっちを見ていた。",
+      "end": true
+    }
+  ]
+}

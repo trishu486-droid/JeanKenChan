@@ -60,6 +60,11 @@ Unity 側で作業を始める前、または区切りのいいところで、�
   - 会話の背景の新しい id：`detention_room`（留置所の面会室）。絵が無ければ仮でよい
   - `gameOverOnLose` を読む（上の 8）
 
+**RSPトーナメント（2026-12-06 に足した）**：日曜の使い方を変えた。4日目は駅前のカップに王者が飛び入り（`ev_cup_champion`。負けても続く）、カップは 11・18・25・32日目、39日目 予選（`ev_qualifier`、最後はヤンキー `en_yankee_rival`）、46日目 本戦1回戦、53日目 準決勝（井上のルートなら王者 `ev_tournament_semi_inoue`）、60日目 決勝。どれも朝の強制イベント（`endsDay`）。くわしくは decisions.md の「RSPトーナメントの日程と、王者・ライバル」
+- **`gameOverOnLose` は Core で読むようにした**（`EventDef.GameOverOnLose`）。予選・本戦・準決勝・決勝の6つに付いている。`DayLoop` の `GameOverEventIds`（id の一覧）は、これに置きかえてほしい
+- `en_yankee_rival` のバトルの絵：今は「en_ のあと＝キャラID」なので `yankee_rival_chibi` を探してしまう。見つからなければ最初の `_` までの `yankee` で探す、などで `yankee_chibi` を出してほしい
+- 本戦1回戦・準決勝の相手（`en_tournament_round1`・`en_tournament_semi`）と会話は**仮**。キャラが決まったら差しかえる
+
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
 - 立ち絵：`edgar`（normal・happy・sad・serious）、`girl` 風船の女の子（happy・sad。normal も）、`koyama`（normal・smile・sad・blank）
 - バトルのちびキャラ：`koyama_chibi`、`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人

@@ -125,6 +125,12 @@ namespace JeanKenChan.Core.Events
 
         public EventEffects Effects { get; set; } = new EventEffects();
 
+        /// <summary>
+        /// このイベントのバトルに負けたらゲームオーバーになるか（RSPトーナメントの予選〜決勝）。
+        /// events.json の "gameOverOnLose"。
+        /// </summary>
+        public bool GameOverOnLose { get; set; }
+
         /// <summary>何度でも発生するか。false なら1回限り。</summary>
         public bool Repeatable { get; set; }
 
