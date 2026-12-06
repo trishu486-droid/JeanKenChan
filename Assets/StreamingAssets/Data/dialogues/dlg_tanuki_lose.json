@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "l1",
+      "se": "se_run_away",
       "text": "気づいたときには、着ぐるみは路地の奥へ消えていた。",
       "background": "denkigai_alley"
     },

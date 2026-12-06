@@ -487,6 +487,18 @@ namespace JeanKenChan.Core.Data
                     });
                 }
 
+                var se = JsonFields.OptionalString(nodeJson, "se", itemPath);
+                if (se != null && !SeIds.IsSe(se))
+                {
+                    throw new DataLoadException("効果音 \"" + se + "\" はありません（SeIds にある id を書く）。", itemPath);
+                }
+
+                var ambience = JsonFields.OptionalString(nodeJson, "ambience", itemPath);
+                if (ambience != null && !SeIds.IsAmbience(ambience))
+                {
+                    throw new DataLoadException("背景の音 \"" + ambience + "\" はありません（SeIds.Ambience にある id か \"none\" を書く）。", itemPath);
+                }
+
                 nodes.Add(new DialogueNode
                 {
                     Id = nodeId,
@@ -494,6 +506,8 @@ namespace JeanKenChan.Core.Data
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
+                    Se = se,
+                    Ambience = ambience,
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,

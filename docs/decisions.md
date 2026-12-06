@@ -583,6 +583,18 @@ Unity の画面：`docs/mockups/dialogue_unity.png`
 - **日付が変わる**：上のとおり、ベッドで寝るちび
 - 見送り：ふつうのフェード、アイリス、グーで割る、チョキで切る、パーでビンタ、LIME の通知
 
+### 効果音（2026-12-06・確定）
+- 方向：レトロなピコピコ音（チップチューン）は合わないので、**ふつうのリアル寄りの効果音**にした。本人が効果音のフリー素材から選んだ20個（効果音ラボほか）
+- 音は `Assets/Audio/SE/<id>.wav`、背景の音（ループ）は `Assets/Audio/Ambience/<id>.ogg`。id は Core の `SeIds`。元のファイルは `Art/Source/audio/` に残す。取り込みは `DevTools/Audio/import_se.py`（頭と後ろの無音を切り、音量をそろえる）
+- 割り当て
+  - 操作・お知らせ：カーソル移動 `se_cursor`、場面転換 `se_scene`、お知らせ（何かが解放された・手に入った）`se_notice`、経験値が入った `se_exp_up`、経験値が減った `se_exp_down`
+  - LIME：メッセージが来た `se_lime_message`、電話の呼び出し `se_lime_call`（相手が出るまでループ）、相手が出た `se_lime_answer`、電話が切れた `se_lime_hangup`
+  - バトルの技：グー（メイン `se_gu_main`・サブ `se_gu_sub`）、チョキ（メイン `se_choki_main`・サブ `se_choki_sub`・スペシャル `se_choki_special`）、パーのメインとサブは同じ音 `se_pa_main_sub`、グーとパーのスペシャルは同じ音 `se_gu_pa_special`。手とスロットから選ぶのは `SeIds.Attack(hand, slot)`
+  - 会話の場面：倒れる `se_fall`、走って逃げる `se_run_away`、たぬきが泥棒に入る `se_tanuki_sneak`、プロローグの雨 `amb_prologue_rain`（ループ）
+- 会話のノードに `"se": "<id>"`（そのノードで1回鳴らす）と `"ambience": "<id>"`（そこから背景の音を流す。`"none"` で止める。会話が終わっても止める）を書ける。書き間違いは読み込みでエラーになる
+- 今書いたところ：プロローグの雨（`dlg_prologue` の最初から、デンキ街に変わるまで）、たぬきが電器店の裏口にしゃがみこむ（`dlg_tanuki_stakeout` の s3）、たぬきに逃げられる（`dlg_tanuki_lose` の最初）、小山から逃げる（`dlg_fly_ufo` の u12）、たぬきがへたりこむ（`dlg_tanuki_win` の最初）、ジャン王子のウインクで3人倒れる（`dlg_tournament_round1` の r9）
+- ボケ・閃きの音はまだ選んでいない（使わないかもしれない）
+
 ### 駅前ジャンブレカップ
 - **毎週日曜のまま**（土曜にすると、峠の「土曜の夜に山が光る」と重なるため）
 - 2026-12-06：日曜9回のうち、カップは **11・18・25・32日目の4回**にした（下の「RSPトーナメントの日程」）。4回とも勝つとチャームが1つずつ（倍返しはあきから。背水・根性・気合・連勝はカップ）

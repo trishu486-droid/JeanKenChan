@@ -35,6 +35,17 @@ namespace JeanKenChan.Core.Dialogue
         /// </summary>
         public string Background { get; set; }
 
+        /// <summary>
+        /// このノードを出したときに1回鳴らす効果音の id（<see cref="Progress.SeIds"/>）。null なら鳴らさない。
+        /// </summary>
+        public string Se { get; set; }
+
+        /// <summary>
+        /// このノードから流す背景の音（ループ）の id（<see cref="Progress.SeIds.Ambience"/>）。
+        /// "none" なら止める。null なら今の音のまま。会話が終わったら止める。
+        /// </summary>
+        public string Ambience { get; set; }
+
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 

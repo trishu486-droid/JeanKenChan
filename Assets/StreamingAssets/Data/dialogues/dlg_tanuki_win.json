@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "w1",
+      "se": "se_fall",
       "text": "着ぐるみは、その場にへたりこんだ。目の青い光が、ふっと消える。",
       "background": "denkigai_alley"
     },

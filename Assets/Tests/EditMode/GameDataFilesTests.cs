@@ -741,6 +741,16 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void プロローグの雨の音は雨の場面だけで流れる()
+        {
+            var prologue = Load().Dialogues["dlg_prologue"];
+            var denkigai = prologue.Nodes.First(node => node.Background == "denkigai_night");
+
+            Assert.That(prologue.Nodes[0].Ambience, Is.EqualTo(SeIds.PrologueRain));
+            Assert.That(denkigai.Ambience, Is.EqualTo(SeIds.AmbienceStop), "デンキ街に変わったら雨の音を止める");
+        }
+
+        [Test]
         public void チュートリアルのバトルのあとは家の場面で1日目が終わる()
         {
             var database = Load();

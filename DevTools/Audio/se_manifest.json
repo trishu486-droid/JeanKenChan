@@ -1,0 +1,25 @@
+{
+  "note": "効果音の取り込み表。src の UPLOADS/ は、取り込むときに実際の置き場所に置き換える。group で音量の目安を変える（ui は小さめ、ambience は背景の音）。loop は鳴らし続ける音（後ろを切らない）",
+  "sounds": [
+    {"id": "se_cursor",        "src": "UPLOADS/c2c35135-_______.mp3",              "label": "カーソルの移動",           "group": "ui",   "from": "効果音ラボ「カーソル移動1」"},
+    {"id": "se_scene",         "src": "UPLOADS/21d8f854-_______.mp3",              "label": "シーン切り替え",           "group": "se"},
+    {"id": "se_notice",        "src": "UPLOADS/f52378c5-____________________.mp3", "label": "お知らせ（何かが解放された）", "group": "se"},
+    {"id": "se_exp_up",        "src": "UPLOADS/234d82af-_____.mp3",                "label": "経験値獲得",              "group": "se"},
+    {"id": "se_exp_down",      "src": "UPLOADS/633a8cac-_____.mp3",                "label": "経験値消失",              "group": "se",   "from": "効果音ラボ「クイズ不正解1」"},
+    {"id": "se_lime_message",  "src": "UPLOADS/69aeab96-_______.mp3",              "label": "ライムの着信音",           "group": "se",   "from": "効果音ラボ「携帯電話の着信音」"},
+    {"id": "se_lime_call",     "src": "UPLOADS/b5765722-_________.mp3",            "label": "ライムの呼び出し",          "group": "se",   "loop": true},
+    {"id": "se_lime_answer",   "src": "UPLOADS/421d8e76-LINE___.mp3",              "label": "LINEに出る",              "group": "ui"},
+    {"id": "se_lime_hangup",   "src": "UPLOADS/7a9b8bd2-________.mp3",             "label": "ライムが切れる",           "group": "se"},
+    {"id": "se_gu_main",       "src": "UPLOADS/625b1977-_______.mp3",              "label": "グーのメイン",             "group": "se"},
+    {"id": "se_gu_sub",        "src": "UPLOADS/fa027993-_______.mp3",              "label": "グーのサブ",              "group": "se"},
+    {"id": "se_gu_pa_special", "src": "UPLOADS/95253605-______________.mp3",       "label": "グーとパーのスペシャル",     "group": "se"},
+    {"id": "se_choki_main",    "src": "UPLOADS/d9603164-_______.mp3",              "label": "チョキのメイン",           "group": "se"},
+    {"id": "se_choki_sub",     "src": "UPLOADS/f0744837-_______.mp3",              "label": "チョキのサブ",             "group": "se"},
+    {"id": "se_choki_special", "src": "UPLOADS/12a4f626-__________.mp3",           "label": "チョキのスペシャル",        "group": "se"},
+    {"id": "se_pa_main_sub",   "src": "UPLOADS/d42fbdd8-___________.mp3",          "label": "パーのメインとサブ",        "group": "se"},
+    {"id": "se_fall",          "src": "UPLOADS/e0e8c48c-___.mp3",                  "label": "倒れる",                 "group": "se"},
+    {"id": "se_run_away",      "src": "UPLOADS/ffd153be-________.mp3",             "label": "走って逃げる時",           "group": "se"},
+    {"id": "se_tanuki_sneak",  "src": "UPLOADS/0fd417f3-___________.mp3",          "label": "たぬきが泥棒に入る時",       "group": "se"},
+    {"id": "amb_prologue_rain","src": "UPLOADS/f3b35f8c-___________.mp3",          "label": "プロローグの雨",           "group": "ambience", "loop": true}
+  ]
+}

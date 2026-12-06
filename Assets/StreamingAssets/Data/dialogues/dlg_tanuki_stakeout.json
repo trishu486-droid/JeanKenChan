@@ -12,6 +12,7 @@
     },
     {
       "id": "s3",
+      "se": "se_tanuki_sneak",
       "text": "後をつけると、おじさんは路地裏で着ぐるみを着て、電器店の裏口にしゃがみこんだ。",
       "background": "denkigai_alley"
     },

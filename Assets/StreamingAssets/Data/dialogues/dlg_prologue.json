@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "r1",
+      "ambience": "amb_prologue_rain",
       "text": "夏休みの前の日。夕立だった。",
       "background": "prologue_rain"
     },
@@ -51,6 +52,7 @@
     },
     {
       "id": "n1",
+      "ambience": "none",
       "text": "その夜。デンキ街。",
       "background": "denkigai_night"
     },
