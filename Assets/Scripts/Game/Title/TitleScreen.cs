@@ -1447,8 +1447,15 @@ namespace JeanKenChan.Game.Title
             top.AddToClassList("tt-calendar-top");
             top.Add(MakeLabel(calendar.Month + "月", "f-head"));
             page.Add(top);
-            page.Add(MakeLabel(calendar.DayOfMonth.ToString(), "tt-calendar-day", "f-head"));
-            page.Add(MakeLabel(calendar.WeekdayLabel + "曜日", "tt-calendar-dow", "f-bold"));
+
+            // 日付と曜日の字は、曜日の色（平日は墨・土は青・日は赤。WeekdayColors）。1日目は木曜なので今は墨のまま
+            var weekdayColor = WeekdayColors.Badge(calendar.WeekdayLabel);
+            var day = MakeLabel(calendar.DayOfMonth.ToString(), "tt-calendar-day", "f-head");
+            day.style.color = weekdayColor;
+            page.Add(day);
+            var weekday = MakeLabel(calendar.WeekdayLabel + "曜日", "tt-calendar-dow", "f-bold");
+            weekday.style.color = weekdayColor;
+            page.Add(weekday);
             holder.Add(page);
         }
 
