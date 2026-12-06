@@ -771,6 +771,13 @@ GYM_PANEL = ("Draw a background for a small framed cut-in panel in a cute chibi-
              "seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber "
              "floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: ")
 
+GYM_PANEL_REF = ("Draw another background in exactly the same art style as the attached background picture: the same "
+                 "flat, simple, picture-book look, clean dark lineart, flat cel shading, soft bright colors and no realistic "
+                 "texture or lighting. It is the same bright, modern city gym in the daytime, a close-up of another spot seen "
+                 "straight on. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). "
+                 "Keep the lower half simple and fairly empty (mostly plain dark-gray rubber floor, like the attached picture), "
+                 "because a character will stand in front of it. No people, no text, no numbers, no logos. The spot: ")
+
 GYM_SHEET = ("Using the attached chibi character, make a two-frame workout animation of the same character for a small "
              "cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 "
              "on the right half, with plenty of empty white space between them so they can be cut apart. Both frames "
@@ -894,16 +901,17 @@ SCREEN_GROUPS = [
                     "4枚とも同じ会話で続けて頼むと、同じジムらしくそろう（2枚目からは「Now draw another spot of the same gym in the same style: ...」の形で、下の各プロンプトの「The spot:」から後ろを送る）。"
                     "ファイル名：Backgrounds/gym_panel_bench.png"),
         screen("gym_panel_sandbag", "ジムの枠の背景（サンドバッグ）",
-               GYM_PANEL + "the boxing corner of the gym: a concrete wall with a pair of boxing gloves and a jump rope hanging "
-               "on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not draw a "
-               "punching bag.",
-               attach="サンドバッグのちび（player_sandbag1）", kind="art",
-               note="サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png"),
+               GYM_PANEL_REF + "the boxing corner of the gym: a plain wall with a pair of red boxing gloves and a jump rope "
+               "hanging on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not "
+               "draw a punching bag.",
+               attach="ベンチプレスの枠の背景（gym_panel_bench）", kind="art",
+               note="1回目はリアルな絵柄・縦長・白い余白つきで出てきたので、取り込み済みのベンチプレスの背景を貼って、その絵柄に合わせてもらう。"
+                    "サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png"),
         screen("gym_panel_sparring", "ジムの枠の背景（スパーリング）",
                GYM_PANEL + "inside a boxing ring: the ring's blue canvas floor in the lower half, red ropes running across "
                "behind, a corner post with a red pad on one side, and the gym wall with spotlights above.",
                attach="スパーリングのちび（player_sparring1）", kind="art",
-               note="スパーリングの相手は枠の外にいる想定。ファイル名：Backgrounds/gym_panel_sparring.png"),
+               note="スパーリングの相手は枠の外にいる想定。取り込み済みだが、ほかより少しリアル寄り。気になったら、サンドバッグと同じように、ベンチプレスの背景を貼って絵柄を合わせてもらう形で作り直せる。ファイル名：Backgrounds/gym_panel_sparring.png"),
         screen("gym_panel_running", "ジムの枠の背景（ランニング）",
                GYM_PANEL + "a row of big windows along the wall with a bright city view outside, a small potted plant and a "
                "water cooler at the side. Do not draw a treadmill.",

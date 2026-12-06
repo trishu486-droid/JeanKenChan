@@ -994,13 +994,13 @@ Draw a background for a small framed cut-in panel in a cute chibi-style game, in
 
 ##### ジムの枠の背景（サンドバッグ）
 
-貼るもの：サンドバッグのちび（player_sandbag1）
+貼るもの：ベンチプレスの枠の背景（gym_panel_bench）
 
 ```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: the boxing corner of the gym: a concrete wall with a pair of boxing gloves and a jump rope hanging on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not draw a punching bag.
+Draw another background in exactly the same art style as the attached background picture: the same flat, simple, picture-book look, clean dark lineart, flat cel shading, soft bright colors and no realistic texture or lighting. It is the same bright, modern city gym in the daytime, a close-up of another spot seen straight on. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). Keep the lower half simple and fairly empty (mostly plain dark-gray rubber floor, like the attached picture), because a character will stand in front of it. No people, no text, no numbers, no logos. The spot: the boxing corner of the gym: a plain wall with a pair of red boxing gloves and a jump rope hanging on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not draw a punching bag.
 ```
 
-サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png
+1回目はリアルな絵柄・縦長・白い余白つきで出てきたので、取り込み済みのベンチプレスの背景を貼って、その絵柄に合わせてもらう。サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png
 
 ##### ジムの枠の背景（スパーリング）
 
@@ -1010,7 +1010,7 @@ Draw a background for a small framed cut-in panel in a cute chibi-style game, in
 Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: inside a boxing ring: the ring's blue canvas floor in the lower half, red ropes running across behind, a corner post with a red pad on one side, and the gym wall with spotlights above.
 ```
 
-スパーリングの相手は枠の外にいる想定。ファイル名：Backgrounds/gym_panel_sparring.png
+スパーリングの相手は枠の外にいる想定。取り込み済みだが、ほかより少しリアル寄り。気になったら、サンドバッグと同じように、ベンチプレスの背景を貼って絵柄を合わせてもらう形で作り直せる。ファイル名：Backgrounds/gym_panel_sparring.png
 
 ##### ジムの枠の背景（ランニング）
 
