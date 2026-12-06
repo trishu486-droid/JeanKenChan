@@ -212,6 +212,7 @@ namespace JeanKenChan.Core.Data
                 LoseDialogueId = JsonFields.OptionalString(json, "loseDialogueId", itemPath),
                 BattleEnemyIds = BattleSequence(json, itemPath),
                 BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
+                BattleMusic = JsonFields.OptionalString(json, "battleMusic", itemPath),
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
                 LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
                 Repeatable = JsonFields.OptionalBool(json, "repeatable", itemPath),
@@ -219,6 +220,11 @@ namespace JeanKenChan.Core.Data
                 Conditions = Conditions(JsonFields.ObjectMember(json, "conditions", itemPath), itemPath),
                 Effects = Effects(JsonFields.ObjectMember(json, "effects", itemPath), itemPath),
             };
+
+            if (def.BattleMusic != null && !def.HasBattle)
+            {
+                throw new DataLoadException("\"battleMusic\" はバトルのあるイベントにだけ書けます。", itemPath);
+            }
 
             if (def.DayMin > def.DayMax)
             {

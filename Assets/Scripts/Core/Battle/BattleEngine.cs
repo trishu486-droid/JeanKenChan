@@ -11,6 +11,7 @@ namespace JeanKenChan.Core.Battle
     ///   2. じゃんけんの勝敗を決める
     ///   3. スペシャルを使った側はゲージを消費する（あいこのときは消費しない）
     ///   4. 勝った側だけがダメージとウェポン効果を与える（スペシャルで負けると不発）
+    ///      あいこは、両者のアーツのダメージを足して半分を両者に与える（会心・ウェポン効果なし。2026-12-06）
     ///   5. ゲージを増やし、クールダウン・封じ・バフを1ターン進める
     /// </summary>
     public sealed class BattleEngine
@@ -118,6 +119,7 @@ namespace JeanKenChan.Core.Battle
             {
                 case JankenOutcome.Draw:
                     result.LogLines.Add("あいこ。");
+                    DrawDamage(player, enemy, playerAction, enemyAction, playerWeapon, enemyWeapon, result);
                     ApplyDrawAbility(player, result);
                     ApplyDrawAbility(enemy, result);
                     break;
@@ -241,24 +243,7 @@ namespace JeanKenChan.Core.Battle
                 MarkAbility(result, defender);
             }
 
-            if (defender.Has(AbilityTrigger.LastStand) && !defender.LastStandUsed && damage >= defender.Hp)
-            {
-                damage = Math.Max(0, defender.Hp - 1);
-                defender.TakeDamage(damage);
-                defender.LastStandUsed = true;
-                var target = defender.MaxHp * defender.Ability.Percent / 100;
-                if (target > defender.Hp)
-                {
-                    defender.Heal(target - defender.Hp);
-                }
-
-                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
-                MarkAbility(result, defender);
-            }
-            else
-            {
-                defender.TakeDamage(damage);
-            }
+            damage = TakeDamage(defender, damage, result);
 
             result.AttackWeapon = weapon;
             result.Damage = damage;
@@ -279,6 +264,72 @@ namespace JeanKenChan.Core.Battle
                     MarkAbility(result, attacker);
                 }
             }
+        }
+
+        /// <summary>
+        /// ダメージを受ける。倒れるはずのダメージを踏みとどまるチャームがあれば、HP 1 で耐えて回復する。
+        /// 実際に減った HP を返す。
+        /// </summary>
+        private static int TakeDamage(Fighter defender, int damage, TurnResult result)
+        {
+            if (defender.Has(AbilityTrigger.LastStand) && !defender.LastStandUsed && damage >= defender.Hp)
+            {
+                damage = Math.Max(0, defender.Hp - 1);
+                defender.TakeDamage(damage);
+                defender.LastStandUsed = true;
+                var target = defender.MaxHp * defender.Ability.Percent / 100;
+                if (target > defender.Hp)
+                {
+                    defender.Heal(target - defender.Hp);
+                }
+
+                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
+                MarkAbility(result, defender);
+                return damage;
+            }
+
+            defender.TakeDamage(damage);
+            return damage;
+        }
+
+        /// <summary>
+        /// あいこのダメージ。両者が選んだアーツの素のダメージ（攻撃力とバフ込み、会心なし）を足して
+        /// <see cref="BattleRules.DrawDamagePercent"/>% を、両者が同じだけ受ける。チャームの威力の上乗せ・ウェポン効果は無し。
+        /// </summary>
+        private void DrawDamage(
+            Fighter player,
+            Fighter enemy,
+            BattleAction playerAction,
+            BattleAction enemyAction,
+            WeaponDef playerWeapon,
+            WeaponDef enemyWeapon,
+            TurnResult result)
+        {
+            if (_rules.DrawDamagePercent <= 0)
+            {
+                return;
+            }
+
+            var sum = DrawPower(player, playerAction, playerWeapon) + DrawPower(enemy, enemyAction, enemyWeapon);
+            var damage = Math.Max(_rules.MinimumDamage, sum * _rules.DrawDamagePercent / 100);
+            result.DrawDamage = damage;
+            result.LogLines.Add("ぶつかり合って、おたがいに " + damage + " ダメージ。");
+            result.PlayerDrawDamage = TakeDamage(player, damage, result);
+            result.EnemyDrawDamage = TakeDamage(enemy, damage, result);
+        }
+
+        /// <summary>
+        /// あいこのダメージに足す、その人の分。スペシャルはあいこでは発動しないので、同じ手のメインのアーツで数える
+        /// （ゲージを使わずにスペシャルの威力が出ないように）。メインが無ければ選んだアーツのまま。
+        /// </summary>
+        private static int DrawPower(Fighter fighter, BattleAction action, WeaponDef weapon)
+        {
+            if (action.Slot == WeaponSlot.Special)
+            {
+                weapon = fighter.WeaponFor(action.Hand, WeaponSlot.Main) ?? weapon;
+            }
+
+            return DamageCalculator.BaseDamage(weapon, fighter.Stats[action.Hand], fighter.AttackBuff);
         }
 
         /// <summary>勝って攻撃するときの、特殊能力による威力の上乗せ（%）。</summary>

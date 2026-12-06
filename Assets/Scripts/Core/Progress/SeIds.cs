@@ -29,6 +29,14 @@ namespace JeanKenChan.Core.Progress
         /// <summary>経験値が減った（能力が下がった）。</summary>
         public const string ExpDown = "se_exp_down";
 
+        // ---- ジャケッチ（2026-12-06。音はまだ。本人が選んだら取り込んで All に足す） ----
+
+        /// <summary>ジャケッチの画面に切り替わる（開く・閉じる。横じまのノイズの転換に合わせる）。</summary>
+        public const string Jakecchi = "se_jakecchi";
+
+        /// <summary>ジャケッチでアーツ・チャームをセットした（はずしたときも）。</summary>
+        public const string ArtSet = "se_art_set";
+
         // ---- LIME ----
 
         /// <summary>LIME にメッセージが来た。今は使わない（LIME のやりとりは電話だけにした。2026-12-06）。</summary>

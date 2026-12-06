@@ -117,6 +117,12 @@ namespace JeanKenChan.Core.Events
         /// <summary>最初に戦う相手。バトルが無ければ null。ランダムな相手のときも null。</summary>
         public string BattleEnemyId => BattleEnemyIds != null && BattleEnemyIds.Count > 0 ? BattleEnemyIds[0] : null;
 
+        /// <summary>
+        /// バトルの曲の id（"battleMusic"）。省くと野良試合の曲（<see cref="Progress.MusicIds.BattleNormal"/>）。
+        /// 曲の決まりは <see cref="Progress.MusicIds.Battle"/>。
+        /// </summary>
+        public string BattleMusic { get; set; }
+
         public bool HasBattle =>
             (BattleEnemyIds != null && BattleEnemyIds.Count > 0) || (BattlePool != null && BattlePool.Count > 0);
 

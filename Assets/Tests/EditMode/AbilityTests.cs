@@ -54,9 +54,9 @@ namespace JeanKenChan.Tests
             var state = engine.Start(player, enemy);
 
             engine.ResolveTurn(state, Choki, Gu); // 負けて 20 ダメージ
-            engine.ResolveTurn(state, Gu, Gu); // あいこ
+            engine.ResolveTurn(state, Gu, Gu); // あいこ（(20 + 20) / 2 = 20 ダメージを受けてから 6 回復）
 
-            Assert.That(player.Hp, Is.EqualTo(86));
+            Assert.That(player.Hp, Is.EqualTo(66));
         }
 
         [Test]

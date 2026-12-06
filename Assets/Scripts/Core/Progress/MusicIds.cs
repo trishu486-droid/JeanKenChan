@@ -14,6 +14,13 @@ namespace JeanKenChan.Core.Progress
         public const string DailyNight = "daily_night";
         public const string SummerEnd = "summer_end";
 
+        /// <summary>バトルの曲（2026-12-06）。イベントの "battleMusic" で選ぶ。省くと野良試合の曲。</summary>
+        public const string BattleNormal = "battle_normal";
+        public const string BattleCup = "battle_cup";
+        public const string BattleFinals = "battle_finals";
+        public const string BattleInoue = "battle_inoue";
+        public const string BattleAlien = "battle_alien";
+
         /// <summary>
         /// 1日の始まり（部屋で行き先を選ぶ）の曲。
         /// 決勝の <see cref="GameRules.SummerEndDays"/> 日前からは夏の終わりの曲にする。
@@ -23,6 +30,15 @@ namespace JeanKenChan.Core.Progress
         {
             var rules = calendar.Rules;
             return calendar.Day >= rules.FinalsDay - rules.SummerEndDays ? SummerEnd : DailyMorning;
+        }
+
+        /// <summary>
+        /// バトルの曲。イベントに "battleMusic" があればそれ、無ければ野良試合の曲。
+        /// 曲のファイルがまだ無いあいだは、Unity の MusicPlayer が今の曲を流し続ける。
+        /// </summary>
+        public static string Battle(Events.EventDef battleEvent)
+        {
+            return battleEvent?.BattleMusic ?? BattleNormal;
         }
 
         /// <summary>1日の終わり（夜のふりかえり）の曲。</summary>

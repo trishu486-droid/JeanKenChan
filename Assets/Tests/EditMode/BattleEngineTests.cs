@@ -52,11 +52,11 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void あいこでは誰もダメージを受けずゲージも増えない()
+        public void あいこは両者のダメージを足して半分を両者が受ける_ゲージは増えない()
         {
             var engine = Engine();
-            var player = TestFactory.Fighter("主人公");
-            var enemy = TestFactory.Fighter("ヤンキー");
+            var player = new Fighter("主人公", TestFactory.Stats(), TestFactory.MainOnlyDeck("p", power: 17)); // 攻撃力 3 と合わせて 20
+            var enemy = new Fighter("ヤンキー", TestFactory.Stats(), TestFactory.MainOnlyDeck("e", power: 7)); // 10
             var state = engine.Start(player, enemy);
 
             var result = engine.ResolveTurn(
@@ -65,10 +65,41 @@ namespace JeanKenChan.Tests
                 new BattleAction(Hand.Pa, WeaponSlot.Main));
 
             Assert.That(result.Outcome, Is.EqualTo(JankenOutcome.Draw));
-            Assert.That(result.Damage, Is.EqualTo(0));
+            Assert.That(result.DrawDamage, Is.EqualTo(15), "(20 + 10) / 2");
+            Assert.That(result.PlayerDrawDamage, Is.EqualTo(15));
+            Assert.That(result.EnemyDrawDamage, Is.EqualTo(15));
+            Assert.That(player.Hp, Is.EqualTo(85));
+            Assert.That(enemy.Hp, Is.EqualTo(85));
+            Assert.That(result.Damage, Is.EqualTo(0), "勝ったときのダメージではない");
             Assert.That(result.AttackWeapon, Is.Null);
+            Assert.That(result.IsCritical, Is.False);
             Assert.That(player.Gauge, Is.EqualTo(0));
             Assert.That(enemy.Gauge, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void あいこのダメージを0にすると前のルールになる()
+        {
+            var engine = new BattleEngine(TestFactory.NoCritical(), new BattleRules { DrawDamagePercent = 0 });
+            var player = TestFactory.Fighter("主人公");
+            var enemy = TestFactory.Fighter("ヤンキー");
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(state, new BattleAction(Hand.Gu, WeaponSlot.Main), new BattleAction(Hand.Gu, WeaponSlot.Main));
+            Assert.That(result.DrawDamage, Is.EqualTo(0));
+            Assert.That(player.Hp, Is.EqualTo(100));
+        }
+
+        [Test]
+        public void あいこで両方倒れたら両者ダウン()
+        {
+            var engine = Engine();
+            var player = new Fighter("主人公", TestFactory.Stats(maxHp: 10), TestFactory.MainOnlyDeck("p", power: 17));
+            var enemy = new Fighter("ヤンキー", TestFactory.Stats(maxHp: 10), TestFactory.MainOnlyDeck("e", power: 17));
+            var state = engine.Start(player, enemy);
+
+            var result = engine.ResolveTurn(state, new BattleAction(Hand.Gu, WeaponSlot.Main), new BattleAction(Hand.Gu, WeaponSlot.Main));
+            Assert.That(result.Status, Is.EqualTo(BattleStatus.DoubleKnockOut));
         }
 
         [Test]
@@ -217,6 +248,7 @@ namespace JeanKenChan.Tests
             Assert.That(player.Gauge, Is.EqualTo(20));
             Assert.That(result.PlayerSpecialFizzled, Is.False);
             Assert.That(result.PlayerUsedSpecial, Is.False, "あいこではスペシャルを発動しない");
+            Assert.That(result.DrawDamage, Is.EqualTo(13), "スペシャルの分は同じ手のメインで数える：(13 + 13) / 2");
         }
 
         [Test]
