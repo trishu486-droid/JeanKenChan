@@ -24,6 +24,20 @@
     "endsDay": true,
     "winDialogueId": "dlg_prologue_home_win",
     "loseDialogueId": "dlg_prologue_home_lose",
+    "battleGuide": [
+      {
+        "enemyHand": "pa",
+        "text": "ほら、お前のグーを読んでパーで待ってる。チョキで切れ！"
+      },
+      {
+        "enemyHand": "gu",
+        "text": "読みが外れて焦ってる。次は力まかせのグーだ。パーで包め！"
+      },
+      {
+        "enemyHand": "choki",
+        "text": "グーが怖くなって、今度はチョキに逃げる。グーで殴れ！"
+      }
+    ],
     "onWin": {
       "train": [
         {

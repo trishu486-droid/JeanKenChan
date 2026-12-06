@@ -3,6 +3,7 @@ using System.Linq;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Progress;
@@ -123,6 +124,21 @@ namespace JeanKenChan.Tests
 
             Assert.That(database.Events["ev_prologue"].BattleEnemyId, Is.EqualTo("en_yankee"));
             Assert.That(database.Events["ev_alien_invasion"].BattleEnemyId, Is.EqualTo("en_alien"));
+        }
+
+        [Test]
+        public void チュートリアルのバトルはあきの案内でグーを読んだパーから始まる()
+        {
+            var database = Load();
+            var guide = database.Events["ev_prologue"].BattleGuide;
+            Assert.That(guide.Count, Is.EqualTo(3));
+            Assert.That(guide[0].EnemyHand, Is.EqualTo(Hand.Pa), "dlg_prologue の k5「最初は絶対グー…読まれてるぞ」に合わせる");
+            Assert.That(guide[0].PlayerHand, Is.EqualTo(Hand.Choki));
+            Assert.That(new[] { guide[0].PlayerHand, guide[1].PlayerHand, guide[2].PlayerHand },
+                Is.EquivalentTo(new[] { Hand.Gu, Hand.Choki, Hand.Pa }), "3つの手を1回ずつ勧める");
+
+            // 素手（レベル1で3ダメージ）で3回勝っても、ヤンキーは HP 1 で残る。最後の1回は自分で読む
+            Assert.That(database.Enemies["en_yankee"].MaxHp - guide.Count * 3, Is.EqualTo(1));
         }
 
         [Test]
