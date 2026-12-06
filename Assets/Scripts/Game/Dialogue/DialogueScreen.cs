@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
@@ -34,6 +35,15 @@ namespace JeanKenChan.Game.Dialogue
         private const string NarrationClass = "is-narration";
         private const string BackClass = "dlg-back";
         private const string HoverClass = "is-hover";
+
+        /// <summary>場面転換（背景が変わるノード）で暗くなるまでの秒数。</summary>
+        private const float FadeOutSeconds = 0.35f;
+
+        /// <summary>真っ暗のまま待つ秒数。</summary>
+        private const float FadeHoldSeconds = 0.2f;
+
+        /// <summary>新しい背景が明るくなるまでの秒数。</summary>
+        private const float FadeInSeconds = 0.5f;
         private const float Slant = 0.2126f; // tan(12°)。日常・バトルのカードと同じ
         private const float Gentle = 0.06f; // 大きな板はゆるく
 
@@ -48,6 +58,9 @@ namespace JeanKenChan.Game.Dialogue
         private ArtLibrary _art;
 
         private VisualElement _screen;
+        private VisualElement _fade;
+        private string _backgroundId;
+        private bool _switching;
         private VisualElement _background;
         private VisualElement _portrait;
         private VisualElement _window;
@@ -74,6 +87,9 @@ namespace JeanKenChan.Game.Dialogue
         public ArtLibrary Art => _art;
 
         public bool IsPlaying => _player != null && !_player.IsFinished;
+
+        /// <summary>今出している背景の id。会話のノードで切り替わったら、その id になる。</summary>
+        public string CurrentBackgroundId => _backgroundId;
 
         /// <summary>会話の選択肢かメニューで、選ばれるのを待っている。</summary>
         public bool IsWaitingForChoice => _onMenuChosen != null || (_player != null && _player.IsWaitingForChoice);
@@ -105,6 +121,7 @@ namespace JeanKenChan.Game.Dialogue
         public void SetBackground(string backgroundId)
         {
             Bind();
+            _backgroundId = backgroundId;
             var texture = _art != null ? _art.Background(backgroundId) : null;
             _background.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
         }
@@ -125,6 +142,17 @@ namespace JeanKenChan.Game.Dialogue
         {
             Bind();
             SetVisible(_screen, visible);
+        }
+
+        /// <summary>文のウィンドウ・選択肢・立ち絵をしまって、背景だけにする（場所を移動する転換のあいだ）。</summary>
+        public void ClearStage()
+        {
+            Bind();
+            ResetState();
+            SetVisible(_window, false);
+            SetVisible(_choices, false);
+            SetVisible(_portrait, false);
+            SetVisible(_nextIndicator, false);
         }
 
         /// <summary>会話とは別の、お知らせの文を出す。クリックされたら onClick を呼ぶ。</summary>
@@ -180,7 +208,7 @@ namespace JeanKenChan.Game.Dialogue
         /// <summary>次のセリフへ。選択肢を待っているときは何もしない。</summary>
         public void Advance()
         {
-            if (_onMenuChosen != null)
+            if (_onMenuChosen != null || _switching)
             {
                 return;
             }
@@ -223,7 +251,7 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
-            if (_player == null || !_player.IsWaitingForChoice)
+            if (_player == null || !_player.IsWaitingForChoice || _switching)
             {
                 return;
             }
@@ -315,6 +343,18 @@ namespace JeanKenChan.Game.Dialogue
         /// <summary>前に出していた会話・お知らせ・メニューの続きを捨てる。</summary>
         private void ResetState()
         {
+            // 場面転換の途中なら、やめて明るく戻す
+            if (_switching)
+            {
+                StopAllCoroutines();
+                _switching = false;
+            }
+
+            if (_fade != null)
+            {
+                _fade.style.opacity = 0f;
+            }
+
             _player = null;
             _onDialogueFinished = null;
             _onSystemMessageClicked = null;
@@ -361,12 +401,68 @@ namespace JeanKenChan.Game.Dialogue
             }
 
             var node = _player.Current;
+            if (!string.IsNullOrEmpty(node.Background) && node.Background != _backgroundId && _fade != null)
+            {
+                StartCoroutine(SwitchScene(node));
+                return;
+            }
+
+            ShowNode(node);
+        }
+
+        private void ShowNode(DialogueNode node)
+        {
             _stage.Show(node);
             PlaySounds(node);
 
             ShowPortrait();
             ShowWindow(node);
             ShowChoices(node);
+        }
+
+        /// <summary>
+        /// 背景が変わるノード：文と立ち絵を消して暗転 → 背景を変える → 明るくしてから文を出す。
+        /// 背景の音は、新しい場面が明るくなるのと同時に変わる。
+        /// </summary>
+        private IEnumerator SwitchScene(DialogueNode node)
+        {
+            _switching = true;
+            SetVisible(_window, false);
+            SetVisible(_choices, false);
+            SetVisible(_portrait, false);
+
+            yield return FadeTo(1f, FadeOutSeconds);
+            SetBackground(node.Background);
+            yield return WaitSeconds(FadeHoldSeconds);
+
+            if (!string.IsNullOrEmpty(node.Ambience))
+            {
+                SePlayer.PlayAmbience(node.Ambience);
+            }
+
+            yield return FadeTo(0f, FadeInSeconds);
+            _switching = false;
+            ShowNode(node);
+        }
+
+        private IEnumerator FadeTo(float target, float seconds)
+        {
+            var from = _fade.resolvedStyle.opacity;
+            for (var t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                _fade.style.opacity = Mathf.Lerp(from, target, t / seconds);
+                yield return null;
+            }
+
+            _fade.style.opacity = target;
+        }
+
+        private static IEnumerator WaitSeconds(float seconds)
+        {
+            for (var t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                yield return null;
+            }
         }
 
         /// <summary>ノードの効果音を1回鳴らし、背景の音を切り替える（"none" なら止める。書いていなければそのまま）。</summary>
@@ -507,6 +603,17 @@ namespace JeanKenChan.Game.Dialogue
             _gameOver.Add(_gameOverSub);
             _screen.Add(_gameOver);
             SetVisible(_gameOver, false);
+
+            // 場面転換の暗転（いちばん手前に重ねる。ふだんは透明）
+            _fade = new VisualElement { name = "scene-fade", pickingMode = PickingMode.Ignore };
+            _fade.style.position = Position.Absolute;
+            _fade.style.left = 0;
+            _fade.style.top = 0;
+            _fade.style.right = 0;
+            _fade.style.bottom = 0;
+            _fade.style.backgroundColor = Color.black;
+            _fade.style.opacity = 0f;
+            _screen.Add(_fade);
         }
 
         /// <summary>部品の中のいちばん下に、ぴったりの大きさのななめの地を敷く。</summary>

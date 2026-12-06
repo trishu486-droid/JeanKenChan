@@ -170,7 +170,8 @@ namespace JeanKenChan.Game.Battle
             string backgroundId,
             Action<bool, BattleRecord> onFinished,
             BattleRecord record = null,
-            bool canFlee = true)
+            bool canFlee = true,
+            IReadOnlyCollection<string> flags = null)
         {
             if (database == null)
             {
@@ -181,7 +182,8 @@ namespace JeanKenChan.Game.Battle
             _onFinished = onFinished;
             _record = record ?? new BattleRecord();
             _engine = new BattleEngine(random);
-            _enemyStrategy = BattleStrategies.Create(database.Enemy(enemyId).Strategy, random);
+            // 宇宙人は、ジャケッチにカバーが無いと手を全部読む（flags に jakecchi_cover が無いとき）
+            _enemyStrategy = AlienRules.CreateStrategy(database.Enemy(enemyId), flags, random);
             var enemy = database.BuildEnemyFighter(enemyId);
             _state = _engine.Start(player, enemy);
             _canFlee = canFlee;
@@ -250,6 +252,11 @@ namespace JeanKenChan.Game.Battle
 
             var playerHpBefore = _state.Player.Hp;
             var enemyHpBefore = _state.Enemy.Hp;
+            if (_enemyStrategy is IReadsOpponent reader)
+            {
+                reader.SeeOpponentAction(action);
+            }
+
             var enemyAction = _enemyStrategy.Choose(_engine, _state, _state.Enemy, _state.Player);
             var result = _engine.ResolveTurn(_state, action, enemyAction);
             _record.Add(result);
@@ -1721,7 +1728,16 @@ namespace JeanKenChan.Game.Battle
             }
 
             var characterId = enemyId.StartsWith("en_", StringComparison.Ordinal) ? enemyId.Substring(3) : enemyId;
-            return _art.Character(characterId, ChibiExpression);
+            var texture = _art.Character(characterId, ChibiExpression);
+
+            // 同じキャラの別の敵（en_yankee_rival など）は、最初の「_」までのキャラID（yankee）の絵を出す
+            var underscore = characterId.IndexOf('_');
+            if (texture == null && underscore > 0)
+            {
+                texture = _art.Character(characterId.Substring(0, underscore), ChibiExpression);
+            }
+
+            return texture;
         }
 
         private static Label MakeLabel(string text, params string[] classes)

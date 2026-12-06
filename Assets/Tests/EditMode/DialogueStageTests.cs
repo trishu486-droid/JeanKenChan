@@ -97,5 +97,29 @@ namespace JeanKenChan.Tests
             stage.Show(Line("aki"));
             Assert.That(stage.PortraitExpression, Is.EqualTo("smile"));
         }
+
+        [Test]
+        public void 背景が変わるノードでは前の場面の立ち絵を消す()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("aki", "smile"));
+
+            stage.Show(new DialogueNode { Id = "n1", Text = "その夜。", Background = "denkigai_night" });
+            Assert.That(stage.PortraitCharacterId, Is.Null);
+
+            stage.Show(new DialogueNode { Id = "n2", Speaker = "yankee", Text = "おい。", Background = "denkigai_night" });
+            Assert.That(stage.PortraitCharacterId, Is.EqualTo("yankee"), "背景と同じノードで話す人は出す");
+        }
+
+        [Test]
+        public void 元カノは立ち絵を出さずに名前と文だけ()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("ex_girlfriend"));
+
+            Assert.That(stage.PortraitCharacterId, Is.Null);
+            Assert.That(stage.SpeakerId, Is.EqualTo("ex_girlfriend"));
+            Assert.That(stage.IsNarration, Is.False);
+        }
     }
 }

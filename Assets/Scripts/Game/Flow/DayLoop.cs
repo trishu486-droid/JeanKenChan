@@ -66,6 +66,10 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private MusicPlayer _music;
 
+        [Tooltip("場面転換（ちび主人公ダッシュ・ジャケッチのノイズ）。未設定なら転換なしでパッと切り替える")]
+        [SerializeField]
+        private SceneTransition _transition;
+
         /// <summary>LIME の呼び出し音を鳴らす長さの上限（秒）。</summary>
         private const float LimeRingSeconds = 2f;
 
@@ -77,6 +81,9 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private string _roomBackgroundId = "room";
 
+        /// <summary>夜の主人公の部屋（行動のあとのイベントと、日付が変わる演出）。</summary>
+        private string NightRoomBackgroundId => _roomBackgroundId + "_night";
+
         private GameDatabase _database;
         private GameSession _session;
         private IRandomSource _random;
@@ -86,7 +93,6 @@ namespace JeanKenChan.Game.Flow
         private const int SaveSlot = 1;
 
         /// <summary>負けたらゲームオーバーになるイベント（RSPトーナメント）。仮：データに目印ができたらそちらを見る。</summary>
-        private static readonly HashSet<string> GameOverEventIds = new HashSet<string> { "ev_finals", "ev_finals_inoue" };
 
         private SaveFileRepository _saves;
         private PlayRecord _record;
@@ -409,11 +415,14 @@ namespace JeanKenChan.Game.Flow
                 }
 
                 PlayMusic(MusicIds.Night(calendar));
+                var fromDate = calendar.Month + "/" + calendar.DayOfMonth;
+                var fromWeekday = calendar.WeekdayLabel;
                 var end = _session.EndDay();
                 _record.MarkUnsaved();
                 if (end.Event != null)
                 {
-                    yield return PlayEvent(end.Event, _roomBackgroundId);
+                    // 行動のあとのイベントは夜（decisions.md「行動のあとのイベントは夜」）
+                    yield return PlayEvent(end.Event, NightRoomBackgroundId);
                 }
 
                 if (_gameOver)
@@ -424,6 +433,12 @@ namespace JeanKenChan.Game.Flow
                 if (!end.HasNextDay)
                 {
                     yield break;
+                }
+
+                // 日付が変わる（夜の部屋で寝る → 朝になって日付がめくれる）
+                if (_daily != null)
+                {
+                    yield return _daily.PlayDateChange(fromDate, fromWeekday, _session.Calendar, _roomBackgroundId, NightRoomBackgroundId);
                 }
             }
         }
@@ -446,6 +461,13 @@ namespace JeanKenChan.Game.Flow
                 while (chosen == null)
                 {
                     yield return null;
+                }
+
+                // 出かける・ジャケッチは場面転換するので、日常の画面を出したまま写し取っておく
+                if (_transition != null && (chosen.Kind == DailyChoiceKind.Jakecchi || chosen.Kind == DailyChoiceKind.Area ||
+                                            chosen.Kind == DailyChoiceKind.Spot))
+                {
+                    yield return _transition.Capture();
                 }
 
                 _daily.Hide();
@@ -485,6 +507,7 @@ namespace JeanKenChan.Game.Flow
 
                 if (chosen.Kind != DailyChoiceKind.Spot)
                 {
+                    _transition?.Release();
                     continue;
                 }
 
@@ -543,9 +566,22 @@ namespace JeanKenChan.Game.Flow
 
         private IEnumerator PlayVisit(VisitResult result, PlaceDef place)
         {
-            // 場所の移動（あとで、ちび主人公ダッシュの転換をここに入れる）
+            // 場所の移動：ちび主人公ダッシュ。今の画面を写し取り、その下を次の場所の背景だけにしてから駆け抜ける
+            if (_transition != null && !_transition.IsHolding)
+            {
+                yield return _transition.Capture();
+            }
+
             SePlayer.Play(SeIds.Scene);
             var background = BackgroundOf(place);
+            _screen.SetScreenVisible(true);
+            _screen.ClearStage();
+            _screen.SetBackground(background);
+            if (_transition != null)
+            {
+                yield return _transition.Dash();
+            }
+
             if (result.Event != null)
             {
                 yield return PlayEvent(result, background);
@@ -572,6 +608,9 @@ namespace JeanKenChan.Game.Flow
             {
                 yield return PlayDialogue(result.Dialogue, background);
             }
+
+            // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
+            background = _screen.CurrentBackgroundId ?? background;
 
             var lines = OutcomeLines(result.EventOutcome);
             lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
@@ -616,7 +655,8 @@ namespace JeanKenChan.Game.Flow
                         finished = true;
                     },
                     record,
-                    canFlee: enemies.Count == 1); // 大会（連戦）の試合では逃げられない
+                    canFlee: enemies.Count == 1, // 大会（連戦）の試合では逃げられない
+                    flags: _session.Progress.Flags);
                 while (!finished)
                 {
                     yield return null;
@@ -631,7 +671,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             var finish = _session.FinishBattle(result, won, record.TopHand);
-            if (!won && result.Event != null && (GameOverEventIds.Contains(result.Event.Id) || DevAnyLossIsGameOver))
+            if (!won && result.Event != null && (result.Event.GameOverOnLose || DevAnyLossIsGameOver))
             {
                 _gameOver = true;
                 _gameOverEnemyName = _database.Enemy(enemies[enemies.Count - 1]).Name;
@@ -660,19 +700,40 @@ namespace JeanKenChan.Game.Flow
                 yield break;
             }
 
-            // ジャケッチを開く・閉じる（あとで、ジャケッチのノイズの転換をここに入れる）
+            // ジャケッチを開く・閉じる：ジャケッチのノイズ。今の画面を写し取り、その下で切り替えてから乱して消す
+            if (_transition != null && !_transition.IsHolding)
+            {
+                yield return _transition.Capture();
+            }
+
             var closed = false;
             SePlayer.Play(SeIds.Scene);
             _screen.SetScreenVisible(false);
+            _jakecchi.StaysVisibleOnClose = _transition != null;
             _jakecchi.Open(_database, _session.Progress, () => closed = true);
+            if (_transition != null)
+            {
+                yield return _transition.Noise();
+            }
+
             while (!closed)
             {
                 yield return null;
             }
 
-            SePlayer.Play(SeIds.Scene);
+            // 閉じるとき：ジャケッチを写し取ってから隠す。ノイズは、戻った先（日常の画面）が出たあとも続ける
+            if (_transition != null)
+            {
+                yield return _transition.Capture();
+            }
 
+            _jakecchi.HideScreen();
+            SePlayer.Play(SeIds.Scene);
             _screen.SetScreenVisible(true);
+            if (_transition != null)
+            {
+                _transition.Noise();
+            }
         }
 
         // ---- 表示する文 ----

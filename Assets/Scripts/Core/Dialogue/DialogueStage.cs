@@ -10,11 +10,19 @@ namespace JeanKenChan.Core.Dialogue
     /// - 主人公以外が話すと、その人の立ち絵に切り替わる
     /// - 主人公が話しても、ナレーションでも、立ち絵はそのまま（主人公は顔アイコンで出す）
     /// - 表情の指定が無いセリフは、その人の直前の表情を引き継ぐ（初登場なら通常顔）
+    /// - 背景が変わるノード（場面転換）では、前の場面の立ち絵を消す
+    /// - 立ち絵を出さない人（<see cref="HasNoPortrait"/>。元カノ）が話すときは、立ち絵を消して名前と文だけ出す
     /// </summary>
     public sealed class DialogueStage
     {
         public const string PlayerId = "player";
         public const string DefaultExpression = "normal";
+
+        /// <summary>立ち絵を出さない人。元カノは顔を見せない（プロローグの雨の場面。2026-12-06）。</summary>
+        private static readonly HashSet<string> NoPortraitIds = new HashSet<string>(StringComparer.Ordinal) { "ex_girlfriend" };
+
+        /// <summary>立ち絵を出さない人か。</summary>
+        public static bool HasNoPortrait(string characterId) => characterId != null && NoPortraitIds.Contains(characterId);
 
         private readonly Dictionary<string, string> _lastExpressions =
             new Dictionary<string, string>(StringComparer.Ordinal);
@@ -43,6 +51,11 @@ namespace JeanKenChan.Core.Dialogue
             SpeakerId = string.IsNullOrEmpty(node.Speaker) ? null : node.Speaker;
             PlayerFaceExpression = null;
 
+            if (!string.IsNullOrEmpty(node.Background))
+            {
+                ClearPortrait();
+            }
+
             if (SpeakerId == null)
             {
                 return;
@@ -52,6 +65,12 @@ namespace JeanKenChan.Core.Dialogue
             if (SpeakerId == PlayerId)
             {
                 PlayerFaceExpression = expression;
+                return;
+            }
+
+            if (HasNoPortrait(SpeakerId))
+            {
+                ClearPortrait();
                 return;
             }
 

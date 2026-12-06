@@ -166,6 +166,14 @@ namespace JeanKenChan.EditorTools
             var title = titleObject.AddComponent<TitleScreen>();
             SetReference(title, "_art", art);
 
+            // 場面転換は、バトルより手前・タイトルより奥に重ねる
+            var transitionObject = new GameObject("SceneTransition");
+            var transitionDocument = transitionObject.AddComponent<UIDocument>();
+            transitionDocument.panelSettings = panelSettings;
+            transitionDocument.sortingOrder = 20;
+            var transition = transitionObject.AddComponent<SceneTransition>();
+            SetReference(transition, "_art", art);
+
             var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
             SetReference(musicPlayer, "_library", music);
 
@@ -179,6 +187,7 @@ namespace JeanKenChan.EditorTools
             SetReference(loop, "_daily", daily);
             SetReference(loop, "_title", title);
             SetReference(loop, "_music", musicPlayer);
+            SetReference(loop, "_transition", transition);
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             Debug.Log("Main シーンを作りました: " + MainScenePath);

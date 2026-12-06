@@ -124,6 +124,22 @@ namespace JeanKenChan.Game.Jakecchi
             RefreshAll(-1);
         }
 
+        /// <summary>
+        /// true なら、とじても画面を出したままにする（場面転換で今の画面を写し取るため）。
+        /// そのときは写し取ったあとで <see cref="HideScreen"/> を呼ぶ。
+        /// </summary>
+        public bool StaysVisibleOnClose { get; set; }
+
+        /// <summary>とじたあとも出したままの画面を隠す。</summary>
+        public void HideScreen()
+        {
+            Bind();
+            if (!IsOpen)
+            {
+                SetVisible(_root, false);
+            }
+        }
+
         public void Close()
         {
             if (!IsOpen)
@@ -133,7 +149,11 @@ namespace JeanKenChan.Game.Jakecchi
 
             _database = null;
             _progress = null;
-            SetVisible(_root, false);
+            if (!StaysVisibleOnClose)
+            {
+                SetVisible(_root, false);
+            }
+
             var onClosed = _onClosed;
             _onClosed = null;
             onClosed?.Invoke();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Data;
@@ -107,6 +108,10 @@ namespace JeanKenChan.Game.Daily
         private VisualElement _columns;
         private VisualElement _detail;
         private VisualElement _keys;
+        private VisualElement _dayLayer;
+        private VisualElement _sleepPanel;
+        private VisualElement _sleepWindowDay;
+        private VisualElement _sleeper;
 
         private GameSession _session;
         private Action<DailyChoice> _onChosen;
@@ -181,6 +186,211 @@ namespace JeanKenChan.Game.Daily
             _session = null;
             _onChosen = null;
             SetVisible(false);
+        }
+
+        // ---- 日付が変わる（decisions.md の「日付が変わるときの演出」） ----
+
+        /// <summary>寝ている場面の長さ（秒）。</summary>
+        private const float SleepSeconds = 1.8f;
+
+        /// <summary>寝ているちびの2枚を入れ替える間隔（秒）。</summary>
+        private const float SleepFrameSeconds = 0.75f;
+
+        /// <summary>
+        /// 日付が変わる演出。夜の部屋にパッと切り替わり、まん中の枠の中でちびが寝て、窓が夜から朝になる。
+        /// 外の部屋も朝になったら、左上の日付がめくれて次の日になり、枠が消える。決定キー・クリック・タップで飛ばせる。
+        /// 終わったら画面は隠す（そのあと <see cref="Open"/> すれば、同じ部屋と日付のままメニューが出る）。
+        /// </summary>
+        /// <param name="fromDate">前の日の日付（"8/1" の形）。</param>
+        /// <param name="fromWeekday">前の日の曜日（"月" など）。</param>
+        /// <param name="calendar">次の日になったカレンダー。</param>
+        public IEnumerator PlayDateChange(string fromDate, string fromWeekday, GameCalendar calendar, string roomId, string nightRoomId)
+        {
+            Bind();
+            var toDate = calendar.Month + "/" + calendar.DayOfMonth;
+            var toWeekday = calendar.WeekdayLabel;
+
+            _date.text = fromDate;
+            _dowLabel.text = fromWeekday;
+            _leftHolder.Clear();
+            _columns.Clear();
+            _detail.Clear();
+            _keys.Clear();
+            SetBackgroundImage(_background, nightRoomId);
+            SetBackgroundImage(_dayLayer, roomId);
+            _dayLayer.style.opacity = 0f;
+            SetBackgroundImage(_sleepWindowDay, "sleep_panel");
+            _sleepWindowDay.style.opacity = 0f;
+            _sleepPanel.style.display = DisplayStyle.Flex;
+            _sleepPanel.style.opacity = 0f;
+            _sleepPanel.style.scale = new Scale(new Vector3(0.94f, 0.94f, 1f));
+            _date.style.scale = Scale.None();
+            _dow.style.scale = Scale.None();
+            SetVisible(true);
+
+            // 時間割（秒）：枠が出る → 寝る → 窓が朝になる → 部屋も朝 → 日付がめくれる → 枠が消える
+            const float PanelIn = 0.2f;
+            const float WindowFrom = 0.75f;
+            const float WindowTo = 1.25f;
+            const float RoomTo = 1.45f;
+            const float FlipAt = 1.45f;
+            const float FlipHalf = 0.12f;
+            const float PanelOut = 0.2f;
+            var total = SleepSeconds + PanelOut;
+
+            var elapsed = 0f;
+            var flipped = false;
+            while (elapsed < total)
+            {
+                yield return null;
+                elapsed += Time.unscaledDeltaTime;
+                if (elapsed > 0.15f && SkipPressed())
+                {
+                    break;
+                }
+
+                var panelIn = Mathf.Clamp01(elapsed / PanelIn);
+                var panelOut = Mathf.Clamp01((elapsed - SleepSeconds) / PanelOut);
+                var panelScale = Mathf.Lerp(0.94f, 1f, panelIn) * Mathf.Lerp(1f, 0.94f, panelOut);
+                _sleepPanel.style.opacity = panelIn * (1f - panelOut);
+                _sleepPanel.style.scale = new Scale(new Vector3(panelScale, panelScale, 1f));
+
+                var frame = Mathf.FloorToInt(elapsed / SleepFrameSeconds) % 2;
+                SetCharacterImage(_sleeper, frame == 0 ? "sleep1" : "sleep2");
+
+                _sleepWindowDay.style.opacity = Mathf.InverseLerp(WindowFrom, WindowTo, elapsed);
+                _dayLayer.style.opacity = Mathf.InverseLerp(WindowTo, RoomTo, elapsed);
+
+                // 日付は縦につぶして、次の日にして、また広げる（めくれる）
+                var flip = elapsed - FlipAt;
+                if (flip >= 0f && flip < FlipHalf * 2f)
+                {
+                    if (flip >= FlipHalf && !flipped)
+                    {
+                        flipped = true;
+                        _date.text = toDate;
+                        _dowLabel.text = toWeekday;
+                    }
+
+                    var squash = flip < FlipHalf ? 1f - flip / FlipHalf : (flip - FlipHalf) / FlipHalf;
+                    var scale = new Scale(new Vector3(1f, Mathf.Max(0.02f, squash), 1f));
+                    _date.style.scale = scale;
+                    _dow.style.scale = scale;
+                }
+                else if (flip >= FlipHalf * 2f)
+                {
+                    _date.style.scale = Scale.None();
+                    _dow.style.scale = Scale.None();
+                }
+            }
+
+            // 飛ばしたときも、最後の形にそろえる
+            _date.text = toDate;
+            _dowLabel.text = toWeekday;
+            _date.style.scale = Scale.None();
+            _dow.style.scale = Scale.None();
+            SetBackgroundImage(_background, roomId);
+            _dayLayer.style.opacity = 0f;
+            _sleepPanel.style.display = DisplayStyle.None;
+            SetVisible(false);
+        }
+
+        /// <summary>決定キー・クリック・タップが押されたか（演出を飛ばす）。</summary>
+        private static bool SkipPressed()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
+                                     keyboard.spaceKey.wasPressedThisFrame))
+            {
+                return true;
+            }
+
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+            {
+                return true;
+            }
+
+            var touch = Touchscreen.current;
+            return touch != null && touch.primaryTouch.press.wasPressedThisFrame;
+        }
+
+        private void SetBackgroundImage(VisualElement element, string backgroundId)
+        {
+            var texture = _art != null ? _art.Background(backgroundId) : null;
+            element.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
+        }
+
+        private void SetCharacterImage(VisualElement element, string expression)
+        {
+            var texture = _art != null ? _art.Character("player", expression) : null;
+            element.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
+        }
+
+        /// <summary>
+        /// 寝ている場面の部品：朝の部屋（夜の部屋の上に重ねて、だんだん出す）と、まん中の白い縁の枠
+        /// （窓の夜と朝の絵を重ね、手前に寝ているちび。枠は 4:3、ちびは幅72%・下から2.5%）。
+        /// </summary>
+        private void BuildSleepParts()
+        {
+            _dayLayer = new VisualElement { pickingMode = PickingMode.Ignore };
+            _dayLayer.AddToClassList("dl-bg");
+            _dayLayer.style.opacity = 0f;
+            _root.Insert(_root.IndexOf(_background) + 1, _dayLayer);
+
+            const float PanelHeight = 600f;
+            const float PanelWidth = PanelHeight * 4f / 3f;
+            _sleepPanel = new VisualElement { pickingMode = PickingMode.Ignore };
+            _sleepPanel.style.position = Position.Absolute;
+            _sleepPanel.style.width = PanelWidth;
+            _sleepPanel.style.height = PanelHeight;
+            _sleepPanel.style.left = new Length(50, LengthUnit.Percent);
+            _sleepPanel.style.top = new Length(50, LengthUnit.Percent);
+            _sleepPanel.style.marginLeft = -PanelWidth / 2f;
+            _sleepPanel.style.marginTop = -PanelHeight / 2f;
+            _sleepPanel.style.overflow = Overflow.Hidden;
+            _sleepPanel.style.backgroundColor = Ink;
+            const float BorderWidth = 8f;
+            _sleepPanel.style.borderTopWidth = BorderWidth;
+            _sleepPanel.style.borderBottomWidth = BorderWidth;
+            _sleepPanel.style.borderLeftWidth = BorderWidth;
+            _sleepPanel.style.borderRightWidth = BorderWidth;
+            _sleepPanel.style.borderTopColor = Color.white;
+            _sleepPanel.style.borderBottomColor = Color.white;
+            _sleepPanel.style.borderLeftColor = Color.white;
+            _sleepPanel.style.borderRightColor = Color.white;
+            _sleepPanel.style.display = DisplayStyle.None;
+
+            var night = SleepLayer();
+            SetBackgroundImage(night, "sleep_panel_night");
+            _sleepPanel.Add(night);
+            _sleepWindowDay = SleepLayer();
+            _sleepPanel.Add(_sleepWindowDay);
+
+            _sleeper = new VisualElement { pickingMode = PickingMode.Ignore };
+            _sleeper.style.position = Position.Absolute;
+            _sleeper.style.left = new Length(14, LengthUnit.Percent);
+            _sleeper.style.width = new Length(72, LengthUnit.Percent);
+            _sleeper.style.bottom = new Length(2.5f, LengthUnit.Percent);
+            _sleeper.style.height = new Length(95, LengthUnit.Percent);
+            _sleeper.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            _sleeper.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
+            _sleepPanel.Add(_sleeper);
+
+            // 部屋の影より手前・日付より奥
+            _root.Insert(_root.IndexOf(_date.parent), _sleepPanel);
+        }
+
+        private static VisualElement SleepLayer()
+        {
+            var layer = new VisualElement { pickingMode = PickingMode.Ignore };
+            layer.style.position = Position.Absolute;
+            layer.style.left = 0;
+            layer.style.top = 0;
+            layer.style.right = 0;
+            layer.style.bottom = 0;
+            layer.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+            return layer;
         }
 
         /// <summary>開発ビルドの自動撮影用：キーを押したことにする（up / down / enter / right / left / esc）。</summary>
@@ -791,6 +1001,7 @@ namespace JeanKenChan.Game.Daily
             shade.AddToClassList("dl-fill");
             shade.style.backgroundImage = new StyleBackground(MakeShadeTexture());
             _root.Insert(_root.IndexOf(_background) + 1, shade);
+            BuildSleepParts();
 
             _dow = InkShape(Red, 4, new Vector2(5, 5), Ink);
             _dow.style.position = Position.Absolute;
