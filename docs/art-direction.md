@@ -143,12 +143,6 @@ Same character, same outfit and art style. Add a white wrist support on her righ
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands behind her head, swaying slightly as if listening to music. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 疲れ（手首を押さえる）（tired）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: exhausted, wincing in pain, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hunched slightly, holding her right wrist tightly with her left hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### めあ（芦田 愛（旧姓：春日）・22）
 
 - 攻略対象・コンカフェ嬢
@@ -178,12 +172,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 困り（troubled）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress with white frilly apron and heart pocket; nothing on her fingers. Change only her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pressing the tips of her index fingers together in front of her chest. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress with white frilly apron and heart pocket; nothing on her fingers. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: palms pressed together beside her cheek, head tilted sweetly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 作り笑い（forced）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress with white frilly apron and heart pocket; nothing on her fingers. Change only her facial expression to: a forced, hollow smile with sad eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands clasped stiffly together near her chest in a too-perfect customer-service pose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-バトル用ちびキャラ（グー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black twin tails with pink tips and ribbon bows, the same café uniform, and the heart hair clip. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### るん（月島 瑠偉・20）
 
@@ -258,12 +246,6 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both arms raised high in a cheerful idol cheer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - こらえた笑顔（holding）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: a strained idol smile, as if holding back tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: a half-hearted idol pose, one hand gripping the hem of her skirt. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape). Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### 井上（井上 一花・20）
 
 - 攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）
@@ -300,12 +282,6 @@ Same character, same outfit and art style, but she has taken off her glasses. A 
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding her notebook behind her back, head tilted. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（見透かす）（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a cool, detached look with a faint knowing smirk, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms crossed, one hand pushing up her glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（グー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### なーちゃん（七海 夏希・20）
 
 - 攻略対象・ジャンブレ好きの嘘つき
@@ -337,12 +313,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms spread wide, standing happily. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 泣き笑い（tearsmile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist. Change only her facial expression to: crying, but smiling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, the other hand making a small peace sign. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### 主人公（（名前はプレイヤーが決める）・20）
 
 - 主人公・振られたばかりの大学生
@@ -368,12 +338,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 Same character, same outfit and art style, seen from behind at a slight angle, standing with his right fist clenched at his side, facing an unseen opponent.
 ```
 
-
-バトル用ちびキャラ（グー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same jet-black hair with bangs covering his eyes and the same navy shirt over a white T-shirt. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### しゃる（朝倉 灯（ともる）・20）
 
@@ -424,12 +388,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves. Change only his facial expression to: terrified, eyes wide, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stepping back with arms flailing, the car key flying from his hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷や汗（見なかったことに）（sweat）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves. Change only his facial expression to: a stiff, blank face, cold sweat, pretending nothing happened, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing stiffly with both hands raised slightly, looking away to the side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same swept-back red-brown hair and the black racing jacket with red stripes. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### ワフワフさん（犬飼 善三（中の人）・50）
 
 - 攻略対象外・着ぐるみの怪しいおじさん（裏ボスへの導線）
@@ -474,6 +432,12 @@ The man who wears the costume, without it: a short, gentle-looking man in his 50
 ```
 
 
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same shabby, matted tanuki costume, the fixed round black eyes and the small red bow tie. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### ヤンキー（（名前なし）・19）
 
 - 対戦相手・チュートリアルの相手
@@ -492,12 +456,6 @@ Character: a 19-year-old delinquent from the neighborhood, more comical and lova
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-
-バトル用ちびキャラ（グー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pompadour, the toothpick, and the open purple jacket. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### RSPチャンピオン（（名前は未定）・28）
 
@@ -523,12 +481,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - わずかに笑う（calm）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: a thin, almost invisible smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms still crossed, chin slightly raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい目（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: cold, sharp eyes, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms uncrossed, one hand slowly raised in front of him as if about to throw a hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same slicked-back hair and the black-and-gold track jacket. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### 宇宙人（（裏ボス））
 
 - 裏ボス・ジャンケンの発祥者を名乗る
@@ -548,12 +500,6 @@ Character: an original, non-humanoid alien shaped like a floating octopus or jel
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same round glowing dome head with three eyes and the wavy tentacles with rock, scissors and paper hands. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### あき（秋山 誠・20）
 
@@ -626,6 +572,10 @@ Character: an ordinary, energetic little girl about 7 years old who lives in the
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
+表情差分:
+
+- にっこり（勝った）（happy）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: a small 7-year-old child, about 4.5 heads tall; fair light skin (not tanned); black hair in two short pigtails with light-blue hair ties; dark-brown eyes; band-aid on one cheek; straw hat with a light-blue ribbon; light-blue and white striped T-shirt; navy shorts; small cat-face crossbody pouch; white sneakers. Change only her facial expression to: a big, proud smile showing a missing front tooth, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the balloon string up high with one hand and waving with the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- さみしい（しぼんだ風船）（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: a small 7-year-old child, about 4.5 heads tall; fair light skin (not tanned); black hair in two short pigtails with light-blue hair ties; dark-brown eyes; band-aid on one cheek; straw hat with a light-blue ribbon; light-blue and white striped T-shirt; navy shorts; small cat-face crossbody pouch; white sneakers. Change only her facial expression to: quiet and lonely, looking down, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching the strap of her cat pouch. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
 #### 小山（小山 昴（こやま すばる）・32）
 
@@ -652,12 +602,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - さみしい（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist. Change only his facial expression to: a sad, apologetic smile, eyes downcast, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: head bowed slightly, hands folded in front of him. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - うつろ（洗脳）（blank）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist. Change only his facial expression to: an empty, expressionless face, his eyes glowing a faint, eerie blue, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing perfectly straight, arms hanging stiffly at his sides, the watch on his wrist glowing blue. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same tailored navy three-piece suit, the star lapel pin and the black smartwatch, with faintly glowing blue eyes. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### ジャン王子（王寺 煌（おうじ きらめき）・22）
 
 - 対戦相手・本戦1回戦（黄色い声援のアイドル王子。ネタ枠）
@@ -681,12 +625,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - キラキラ笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a dazzling, confident smile with sparkles, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: running a hand through his hair, rose in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ウインク（wink）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a playful wink and a smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: blowing a kiss toward the viewer with one hand, the rose held in the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same platinum-blond hair, white jacket with gold trim and the red rose. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### 数見（数見 理（かずみ おさむ）・26）
 
@@ -712,27 +650,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き（計算が外れた）（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: surprised, eyes wide behind his glasses, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his tablet, glasses slipping down his nose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: serious and sharp, focused on the viewer, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: tablet lowered, pointing at the viewer with the stylus. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same lab coat, rectangular glasses and the tablet. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 ### タイトル・メニューの背景（書き下ろし）
-
-#### タイトル画面の背景（キャラなし）
-
-貼るもの：なし（5人入りの絵を直すときは、その絵）
-
-```
-Create a wide background illustration for the game's title screen. Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The first afternoon of summer vacation in the Akihabara-like electric town of Hoshimi, seen from a pedestrian overpass above the busy main street. An elevated train line crosses the scene, colorful billboards show only abstract shapes and silhouettes, and above everything is a huge, bright blue summer sky with towering white cumulonimbus clouds and strong sunlight.
-
-Composition: the upper-middle third of the picture is open sky with nothing important in it, because the game logo will be placed there later. No characters: nobody standing on the overpass; only a few tiny, blurred passersby far away on the street below are fine.
-
-No text, letters, numbers, logos, signs with writing, user interface, buttons or frames anywhere in the image. No other people in the foreground; a few tiny, blurred passersby in the far distance are fine. 16:9 landscape.
-```
-
-2026-12-06：ヒロイン5人は入れないことにした。ロゴ「ジャンブレ！」は絵に描き込まず、ゲームの画面で上に重ねる（ロゴは「タイトルとロゴ」のタブで別に作る）。前に作った5人入りの絵の背景が気に入っていれば、その絵を貼って「Remove the five girls completely and fill in the railing, the street and the city behind them naturally. Keep everything else exactly the same.」と送るのが早い。ファイル名：Backgrounds/title.png
 
 #### メニュー画面の背景（キャラなし）
 
@@ -834,36 +752,6 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
 ```
 
-#### ボクシングジム（グー）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small, old boxing gym on the second floor of a building in a busy Japanese city on a summer afternoon. A ring with worn ropes, heavy bags hanging from the ceiling, sunlight through dusty windows, fans spinning. Gritty but warm. No people. No readable text, no logos. 16:9 landscape.
-```
-
-#### すもう部屋（パー）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The practice room of a small sumo stable in Japan. A clay ring (dohyo) on the floor, wooden walls, a hanging rope for practice, morning light through high windows. Traditional and calm. No people. No readable text. 16:9 landscape.
-```
-
-#### 裁縫・手芸教室（チョキ）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A cozy sewing and handicraft classroom in a Japanese community center on a summer afternoon. Sewing machines on long tables, colorful spools of thread, fabric samples, large scissors on a cutting mat, sunlight through lace curtains. No people. No readable text. 16:9 landscape.
-```
-
-#### ジム（コスト）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small modern fitness gym in a city building in Japan at night. Treadmills by the window overlooking the street lights, weight racks, mirrors on the walls, bright clean lighting. No people. No readable text, no logos. 16:9 landscape.
-```
-
-#### 雑居ビルの屋上（夜・ワフワフさん）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, strange blue light high above. Quiet and eerie. No people. No readable text, no logos. 16:9 landscape.
-```
-
 #### 留置所の面会室（ワフワフさんとの面会）
 
 ```
@@ -871,12 +759,6 @@ Anime film background art with realistic lighting and rich detail. The story is 
 ```
 
 未来的なガラスの箱になりやすいので、ふつうの警察署の面会室（ミントグリーンの壁・横長の窓・丸い通話穴・白いカウンター・パイプ椅子）と細かく書いた。イメージの写真があれば一緒に貼って「この写真のような部屋を、ほかの背景と同じアニメ調で」と足すとよい
-
-#### 峠のアンテナ（夜・裏ボスの手がかり）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The far end of a mountain pass in Japan at night. Beyond the guardrail in tall grass stands a crooked, homemade antenna built from scavenged electronic parts and cables, pointing straight up at the starry sky. A tiny screen at its base glows. Lonely and mysterious. No people. No readable text other than the glow. 16:9 landscape.
-```
 
 #### 夏祭り（夜・35日目）
 
@@ -915,462 +797,6 @@ Game logo design only, on a plain white background. The title "ジャンブレ�
 ```
 
 ロゴは何度か作り直して、いちばん読みやすいものを選ぶ。
-
-##### タイトル画面
-
-```
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Title screen. A wide summer sky at sunset over Hoshimi, a busy district of a big Japanese city with apartment buildings, elevated train tracks, and the colorful billboards of an Akihabara-like electric town. In the center, a bold, playful logo reading "ジャンブレ！". Below it, a small vertical menu: "はじめから", "つづきから", "設定". In a lower corner, a tear-off calendar page reading "8/1". Bright, nostalgic and exciting.
-```
-
-キャラを入れない版。全員の絵が揃ったら、下の「キャラ入り」を使う。
-
-##### タイトル画面（夜のデンキ街）
-
-貼るもの：タイトル画面で気に入った1枚
-
-```
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Title screen, night version. The neon-lit main street of an Akihabara-like electric town on a summer night, seen from slightly above, cyan and pink lights reflecting on the pavement. A single red balloon floats up into the dark sky. The logo "ジャンブレ！" glows in the center. A small vertical menu: "はじめから", "つづきから", "設定".
-```
-
-クリア後にタイトルが夜に変わる、などの使い方もできる。赤い風船はワフワフさんの小ネタ。
-
-##### 最初の画面（ボタンを押してね）
-
-貼るもの：タイトル画面で気に入った1枚 ＋ 主人公の部屋
-
-```
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-The very first screen before the title menu. The hero's bedroom window at dawn on the first day of summer vacation, a tear-off calendar on the wall showing "8/1". The logo "ジャンブレ！" in the upper half, and a small blinking line at the bottom: "ボタンを押してね".
-```
-
-##### タイトル画面（キャラ入り）
-
-貼るもの：ヒロイン全員の立ち絵（UIの見本はなし）
-
-```
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Title screen. Place the characters from the attached images in a lively group composition in front of a summer evening sky over a big Japanese city, each keeping exactly the look in their image. The logo "ジャンブレ！" sits above them. A small menu: "はじめから", "つづきから", "設定".
-```
-
-#### 日常（ぶらつき）
-
-##### 日常・朝（日曜・大会の日）
-
-貼るもの：前回 Gemini が作った夜の画面（UIの見た目の参考。背景は部屋に変わる）
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Daily-life menu screen at the start of the day, viewed from inside the room of a 20-year-old male university student in a modern 2020s one-room city apartment with white walls, wood-look flooring, an air conditioner and an LED light: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, on a bright summer morning with sunlight pouring through the window and blue sky with tall clouds outside. Top left: a tear-off day calendar page showing "8/14" with "日", and a small line "あと46日" under it. Right side: four blue Japanese road direction signs as menu buttons: "トレーニング", "駅前広場", "デンキ街", "郊外". "駅前広場" is selected and has an orange badge "大会"; a cartoon hand making the scissors sign points at it. Bottom left: a small speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "日曜だ。広場で大会やってるぞ". Bottom: a slim status bar with "HP 160" and "コスト 12", and small round affection meters in cyan and pink. The mood: planning the one thing to do today.
-```
-
-1日1行動なので、日常画面は朝に「今日は何をするか」を決める場面。外ではなく自分の部屋にしている。
-
-##### 1日の終わり（夜のふりかえり）
-
-貼るもの：日常・朝で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-End-of-day screen, viewed from inside the room of a 20-year-old male university student in a modern 2020s one-room city apartment with white walls, wood-look flooring, an air conditioner and an LED light: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, on a summer night: lights off except a warm desk lamp, the cyan and pink neon glow of the electric town through the window in the distance. A notebook-style panel titled "今日のふりかえり" lists: "デンキ街・ゲーセン", "パー 経験値+8 速さ+6", and a small cyan heart "りぼん +6". The tear-off calendar page still shows "8/14" with "日". A button "寝る（次の日へ）" with a cartoon hand cursor. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "明日は月曜。ジムでも行っとけ". Calm, quiet mood.
-```
-
-行動のあとの画面。夏祭りや宇宙人のような夜のイベントは、この前に起きる。
-
-##### 日常・夏の終わり（残り3日）
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Daily-life menu screen at the start of the day, viewed from inside the room of a 20-year-old male university student in a modern 2020s one-room city apartment with white walls, wood-look flooring, an air conditioner and an LED light: a desk by the window with a laptop, a smartphone, a notebook and a battered training glove, a bed against the wall, a black backpack, a calendar and a few sticky notes on the wall; a young adult's room with no school satchel or children's items. No people, near the end of summer: pale, slanting late-summer light through the window, long shadows across the desk, most calendar pages on the wall already torn off, a slightly lonely mood. The tear-off calendar page shows "9/26" with "月", and "あと3日" in red. The menu signs are the same as usual. Bottom left: a speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt, saying "もうすぐ決勝だな".
-```
-
-夏が終わっていく寂しさを、光の色だけで出せるかを見る。
-
-##### 行き先を選ぶ（デンキ街の中）
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Second-level menu after choosing the electric town. Background: the main street of an Akihabara-like electric town at dusk as the neon billboards light up, slightly blurred. A header panel "デンキ街 — 今日はどこに行こう？". Four smaller road-sign style buttons with small icons: "ゲーセン", "コンカフェ", "ライブハウス", "公園". A back button "もどる".
-```
-
-##### トレーニングの結果
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Training result pop-up over a background of an old boxing gym. A burst effect behind big text "グー Lv4！". A list: "攻撃 +2", "クリティカル +1", "最大HP +10". Below, a card sliding in: "新しい技：ストレート". A button "つぎへ".
-```
-
-##### 日付が進む瞬間
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Transition screen: a big tear-off calendar page "8/14" being torn off and flying away, revealing "8/15" underneath, with a summer sky behind and a sense of motion. No other UI.
-```
-
-#### 会話
-
-##### 会話（通常）
-
-貼るもの：UIの見本 ＋ りぼんの立ち絵
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Visual novel dialogue screen at night inside a game center. Background: neon-lit rhythm game machines, slightly blurred. The character from the second attached image stands center-right, shown from the waist up. Bottom: a wide text window with a cyan name plate "りぼん" and the line "……速く叩いてるんじゃない。次に来るのが分かってるだけ。". Small buttons on the window: "ログ", "オート", "スキップ", "セーブ".
-```
-
-##### 会話（選択肢）
-
-貼るもの：UIの見本 ＋ めあの立ち絵
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Visual novel dialogue screen inside a small concept café at night, pastel pink and black interior. The character from the second attached image smiles at the viewer. The text window is dimmed, and two large choice buttons float in the center: "……また来たら、勝てるかな" and "顔で分かるわけないだろ". A cartoon hand making the scissors sign points at the first choice.
-```
-
-##### 会話（重い場面）
-
-貼るもの：UIの見本 ＋ るいの立ち絵
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Visual novel dialogue screen on a riverbank at sunset, warm orange light and long shadows. The young man from the second attached image, wearing a hood, stands looking at the river. The UI is quieter and dimmer than usual. Text window with a pastel blue name plate "るい" and the line "……その名前、もう呼ばないで。"
-```
-
-重い場面では、UI も控えめにするとどう見えるかを確かめる。
-
-##### バックログ（読み返し）
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Backlog screen: a large translucent panel listing previous lines of dialogue, each with the speaker's name in their image color ("りぼん" cyan, "あき" khaki, the hero in white), a scroll bar, and a close button "とじる".
-```
-
-#### バトル（ジャンブレ）
-
-##### バトル（手を選ぶ）
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Battle screen of a rock-paper-scissors fighting game, at night on the neon-lit main street of an Akihabara-like electric town. Left: the hero as a chibi character (about 2.5 heads tall) seen from behind at an angle. Right: a chibi delinquent opponent with a pompadour, in a fighting stance. Top: two big fighting-game style HP bars, "HP 100/100" and "HP 60/60", with special gauges under them. Center: "ターン 3". Bottom: three large buttons "グー", "チョキ", "パー" with hand icons; under each, three small technique buttons "メイン", "サブ", "スペシャル"; unavailable ones are grayed out with a note "あと2ターン". A small memo in a corner from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt: "あいつ、最初はグーが多いぞ".
-```
-
-主人公は後ろ姿にしている（見た目が決まっていないため）。
-
-##### 勝った瞬間
-
-貼るもの：バトル画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-The moment of the throw in a rock-paper-scissors battle: both chibi characters thrust their hands, the hero throws paper and the opponent throws rock. A huge comic-style impact effect, big text "勝ち！", and a damage number "15" popping up while the opponent's HP bar drops.
-```
-
-##### あいこ
-
-貼るもの：バトル画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Both chibi characters throw scissors at the same time. Sparks bounce off between their hands, big text "あいこ！", and nothing else happens. A tense, comedic beat.
-```
-
-##### スペシャルのカットイン
-
-貼るもの：バトル画面で気に入った1枚 ＋ りぼんの立ち絵
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Special move cut-in: a dramatic diagonal panel slashing across the screen shows the character from the second attached image with a fierce look, big stylized text "フルコンボ！", and rhythm-game notes flying, while the battle scene continues dimmed behind it.
-```
-
-##### 勝利の結果
-
-貼るもの：バトル画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Battle result screen after a win. Big text "勝利！". A rewards list: "経験値 +3（全部の手）", "パー 攻撃 +1", "ヘイスト +1", with a badge "いちばん勝った手：パー". A button "つぎへ".
-```
-
-##### 負けたあと（あきの反省会）
-
-貼るもの：UIの見本 ＋ あきの立ち絵
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-After a loss: the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt sits across a small table and points at a battered notebook full of sticky notes. An overlay panel titled "あきの反省会" lists: "グーに偏りすぎ（14回中9回）", "満タンのゲージを見逃してスペシャルを2発くらった", "王者の一撃は40。今のHPだと4発で終わる". A button "もう一度挑む".
-```
-
-##### 駅前ジャンブレカップのトーナメント表
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Tournament bracket for a small Sunday street competition at a station plaza: an 8-player single-elimination bracket drawn on a hand-painted banner board, title "駅前ジャンブレカップ". The hero's path is highlighted in orange: "1回戦 勝ち", then "準決勝" glowing as the next match.
-```
-
-##### RSPトーナメント決勝の入場
-
-貼るもの：バトル画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-The grand final entrance of a big rock-paper-scissors tournament: a large stage with spotlights and a packed crowd, sports-broadcast style on-screen graphics: a lower-third banner "RSPトーナメント 決勝", the hero's side vs "RSPチャンピオン", and a small live-stream comment box in a corner from a tiny video channel "しゃるずキッチン".
-```
-
-決勝は、テレビのスポーツ中継のような見せ方にしている。
-
-##### 決勝の相手が井上だったとき
-
-貼るもの：バトル画面で気に入った1枚 ＋ 井上の「メガネを外す」
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-The grand final of a big rock-paper-scissors tournament. Sports-broadcast style graphics: a lower-third banner "RSPトーナメント 決勝" and a surprise caption "王者を倒した挑戦者". On the stage stands the young woman from the second attached image, glasses taken off, fierce and determined, pointing at the viewer. Spotlights, a roaring crowd.
-```
-
-##### 裏ボス戦（宇宙人）
-
-貼るもの：バトル画面で気に入った1枚 ＋ 宇宙人のちびキャラ
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Battle screen of a rock-paper-scissors fighting game at night on a mountain pass, the sky glowing an impossible blue. Left: the hero as a chibi character seen from behind. Right: the chibi alien from the second attached image, an octopus-like alien floating with its tentacles spread, three of them ending in rock, scissors and paper hands. Huge HP bar for the boss with a warning label "???". The usual hand buttons at the bottom.
-```
-
-#### メニュー画面
-
-##### メニュー（パネル型）
-
-貼るもの：日常・朝で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-In-game menu opened over the daily-life screen in the hero's bedroom. The background is dimmed and blurred. A column of large rounded menu buttons with small icons: "ステータス", "デッキ", "知り合い", "絵日記", "技の図鑑", "セーブ", "設定", "タイトルへ". On the side, a compact summary card: the date "8/14（日）", "あと46日", "HP 170", "コスト 13", and three small hand icons with levels. A cartoon hand cursor makes the scissors sign at "デッキ".
-```
-
-いちばん普通の形。迷ったらこれ。
-
-##### メニュー（机の上の物がメニュー）
-
-貼るもの：日常・朝で気に入った1枚 ＋ 主人公の部屋
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-In-game menu shown as the top of the hero's desk, seen from above, warm lamp light. Each object is a menu item with a small label tag: a battered notebook "ステータス", a pair of training gloves "デッキ", a smartphone "知り合い", a summer diary "絵日記", a card box "技の図鑑", a floppy-disk-like save card "セーブ", and a small fan "設定". The hovered object (the gloves) lifts slightly and glows.
-```
-
-部屋の中の物を、そのままメニューにする案。世界観に溶け込むが、作るのは少し手間。
-
-##### メニュー（あきのノート風）
-
-貼るもの：日常・朝で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-In-game menu designed as an open notebook full of colorful sticky notes, like a friend's handwritten data book. Each sticky note is a menu item: "ステータス", "デッキ", "知り合い", "絵日記", "技の図鑑", "セーブ", "設定". Handwritten scribbles and arrows in the margins. A small doodle of the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt in a corner giving a thumbs up.
-```
-
-あきのデータ帳がメニューになっている案。
-
-##### 確認のポップアップ
-
-貼るもの：メニューで気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-A small confirmation pop-up in the center of the screen over a dimmed background: "タイトルに戻りますか？" with two buttons "はい" and "いいえ". Same panel style as the rest of the UI.
-```
-
-#### 確認・準備の画面
-
-##### デッキ編成
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Deck editing screen: three columns "グー", "チョキ", "パー", each with three slots "メイン", "サブ", "スペシャル" holding technique cards that show a name and a cost ("ジャブ 2", "ストレート 5"). Below the columns, one special wide slot labeled "特殊能力" holding a glowing badge-like card "倍返し 3". A cost gauge at the top "12 / 13". A list of owned cards on the right. A button "おまかせ編成".
-```
-
-##### ステータス
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Status screen: the hero's stats for each hand in three color-coded columns, for example "グー Lv4 攻撃 14 会心 3 速さ 2", with bar charts; "HP 170" and "コスト上限 13" at the top. Tabs: "ステータス", "デッキ", "図鑑", "カレンダー".
-```
-
-##### カレンダー（夏休みの絵日記）
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Summer diary screen: a notebook spread on a desk. The left page is an August calendar starting on Monday, with Sundays marked by small "大会" stickers and a few days decorated with doodles. The right page has handwritten entries such as "8/7 大会、2回戦で負けた。くやしい。" and "8/11 ゲーセンの店員が、夜はすごかった。"
-```
-
-前に作った「絵日記」案を、振り返り用の画面として使う。
-
-##### 知り合い・好感度
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Acquaintances and affection screen: rows for "りぼん" (cyan), "めあ" (pink) and "るん" (pastel blue), each with a small portrait icon, a heart-shaped meter in her color, and a short note like "最近よく会う". People not yet met are shown as "？？？".
-```
-
-##### 電話をかける
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Phone call screen over a dark bedroom at night: a large calling card for "るん" with a pastel blue icon, "呼び出し中…", and a gently pulsing ring. Small text: "留守番電話に切り替わります". A lonely, waiting mood.
-```
-
-##### 技の図鑑
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Technique collection screen: a grid of collectible technique cards with hand icons and rarity frames; undiscovered ones are silhouettes. A detail panel on the right for "センターピース（チョキ・スペシャル）".
-```
-
-##### セーブ・ロード
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Save and load screen: save slots shown as tear-off calendar pages, each with a date, a small thumbnail of the place, and text like "8/14（日） デンキ街" and "プレイ時間 3:24".
-```
-
-##### 設定
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and clean summer-styled panels.
-```
 
 #### 野良の相手（ちびキャラだけ）
 
@@ -1546,26 +972,6 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 A hot summer afternoon on the main street of an Akihabara-like electric town. The shabby mascot from the attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand reaches out and is ignored. Heat haze, bright sunlight.
 ```
 
-##### 流れ星から全力で逃げる
-
-貼るもの：フライの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-Night on a mountain pass overlooking a huge city. A blinding light on the mountaintop slowly descends toward the viewer. In the foreground, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the street racer from the attached image sprint away in a comical panic, arms flailing, sweat flying.
-```
-
-##### 山の上の UFO（見なかったことに）
-
-貼るもの：フライの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-The top of a mountain at night. Above the trees floats a silent, glowing disc-shaped UFO, a thin beam of light sweeping slowly over the city lights far below. In the foreground, seen from behind, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the street racer from the attached image stand frozen, then begin to turn away stiffly as if pretending they saw nothing.
-```
-
 ##### 路地裏のたぬき（目が青く光る）
 
 貼るもの：ワフワフさんの立ち絵
@@ -1595,7 +1001,7 @@ A small TV screen in a convenience store showing a news report: a mascot costume
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-A plain visiting room in a police detention facility, in the morning. Behind a glass partition sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
+An ordinary, slightly old visiting room in a Japanese police station with flat pale mint-green walls, in the morning. Behind a wide glass window in a silver aluminum frame, with a small round speaking hole, sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
 ```
 
 ##### 峠のアンテナ
@@ -1672,29 +1078,7 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Behind the tournament arena after the award ceremony, late summer evening. The young woman from the attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy smile. Soft orange light.
 ```
 
-##### 後日談（ワフワフさんが戻ってくる）
-
-貼るもの：ワフワフさんの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-The last day of summer vacation, late afternoon on the main street of an electric town. The mascot from the attached image, its fur a little neater and wearing a brand-new red bow tie, holds out a single red balloon toward the viewer, while children gather around it laughing.
-```
-
-#### 節目の画面
-
-##### 新しい技を手に入れた
-
-貼るもの：日常画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-New technique acquired: a glowing card rises into the center with a paper hand icon, the name "フルコンボ", the type "スペシャル", the cost "9", and one short line of flavor text.
-```
+#### 節目の一枚絵
 
 ##### 恋人になった瞬間
 
@@ -1714,18 +1098,6 @@ The moment two characters become a couple: the character from the attached image
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
 Ending illustration: a late-summer evening, the hero and the character from the attached image walking side by side seen from behind on a riverside path at sunset. Small text at the bottom: "9/29 — 夏の終わり".
-```
-
-##### ゲームオーバー（決勝で負け）
-
-貼るもの：バトル画面で気に入った1枚
-
-```
-Match the UI style of the attached screen exactly: the same panel shapes, colors, fonts, glow, and icon style. Draw the new screen described below.
-
-Polished game UI concept art for a Japanese anime-style dating sim and rock-paper-scissors battle game, set in a busy district of a big Japanese city during summer vacation. Anime-film-style background with realistic lighting; attractive anime-style characters in a modern Japanese dating-sim style, with large expressive eyes, clean lineart and cel shading with soft highlights; whenever the hero appears, his long bangs hide his eyes. UI: modern translucent panels with soft shadows and a thin glowing edge; bright sky blue, white and warm orange by day, deep navy with cyan and pink neon by night. Recurring motifs: Japanese road direction signs (white text on blue) for places to go, a tear-off day calendar for the date, and a small cartoon hand making a rock-paper-scissors sign as the selection cursor. Keep on-screen text short. 16:9.
-
-Game over after losing the grand final: a dim stage with scattered confetti and the crowd leaving. Text "敗北……". Buttons: "もう一度挑む（決勝の直前から）" and "タイトルへ". A small speech bubble from the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt: "まだ終わってねえよ".
 ```
 
 #### ストア用（あとで）
