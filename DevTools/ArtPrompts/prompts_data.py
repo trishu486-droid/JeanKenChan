@@ -791,7 +791,7 @@ SCREEN_GROUPS = [
                "for a breathing animation: (1) breathing in, chest and blanket slightly raised; (2) breathing out, blanket "
                "slightly lower. No snot bubble, no Zzz, no text. Plain white background.",
                attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="日付が変わるときの場面。前の場面からパッと切り替わって、ちびがスピースピー寝ている後ろの窓の外で、昇っていた日が沈んで夜になり、また日が昇る。"
+               note="日付が変わるときの場面。前の場面からパッと切り替わって、ちびがスピースピー寝ている後ろの窓の外が、夜から朝になる。"
                     "鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。"
                     "ファイル名：Characters/player/player_sleep1.png・player_sleep2.png"),
         screen("day_window_room", "寝ている部屋（窓の外の空を差し替える）",
@@ -803,7 +803,7 @@ SCREEN_GROUPS = [
                "strip at the bottom, a small wall calendar on the left wall. Leave the lower-left third empty floor space "
                "(a bed will be placed there later). No people, no bed, no text. 16:9.",
                attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="窓のマゼンタの部分を抜いて、後ろで空の色（昼→夕焼け→夜→朝焼け→朝）と太陽・月・星をコードで動かす。"
+               note="窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）と太陽・月・星をコードで動かす。"
                     "部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png"),
         screen("day_skyline", "星見町のシルエット（窓の外の街）",
                "A wide, flat silhouette of a busy Japanese city skyline: apartment buildings, an elevated train line, a "
