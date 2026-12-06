@@ -675,6 +675,20 @@ UI_STYLE_REF = (
 HERO = ("the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely "
         "hide his eyes, in an open dark navy shirt over a white T-shirt and black pants")
 
+# プロローグの元カノ。頭と髪はいつも傘で隠す（誰なのかを決めないため。story-research.md 5-5）
+EX = ("a slim young woman in a white short-sleeved blouse, a long pale-gray pleated skirt and "
+      "white sneakers, holding a large dark navy umbrella low over her head, so that her head, face and hair are "
+      "always completely hidden by the umbrella")
+
+PROLOGUE_PLACE = ("a pedestrian crossing under an elevated train line in the electric-town district of Hoshimi, at dusk "
+                  "on the last day before summer vacation, in a sudden heavy summer downpour. The wet asphalt reflects "
+                  "blurred pink and cyan neon from billboards that show only abstract shapes, and the traffic lights "
+                  "glow red. The rain has emptied the usually crowded street: nobody else is there")
+
+PROLOGUE_TAIL = ("Keep the bottom quarter of the picture simple (wet road and reflections only), because a dialogue box "
+                 "will be placed there. Cold blue-gray tones with small spots of neon color. Melancholic and quiet, like "
+                 "the breakup scene of a TV drama.\n\nNo text, letters, logos or user interface anywhere. 16:9.")
+
 CG_STYLE = (
     "Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background "
     "with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and "
@@ -819,25 +833,22 @@ SCREEN_GROUPS = [
                     "ファイル名：Backgrounds/sleep_panel.png"),
     ]),
     ("イベントCG（物語の山場）", [
-        screen("cg_prologue", "プロローグ（雨の中、ひとり佇む）",
-               "Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer "
-               "evening downpour in the electric-town district of Hoshimi, just after being dumped. " + BG_STYLE + "\n\n"
-               "Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the "
-               "air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, "
-               "and the traffic lights glow red. Although this district is usually crowded, the rain has emptied the street: nobody else is there, only the hero.\n\n"
-               "The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. "
-               "He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; "
-               "his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible "
-               "at all.\n\n"
-               "Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with "
-               "lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture "
-               "simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray "
-               "tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.\n\n"
-               "No text, letters, logos or user interface anywhere. 16:9.",
+        screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",
+               "Scene: " + PROLOGUE_PLACE + " except the two of them.\n\n"
+               "A wide cinematic shot of the moment right after the hero has been dumped. On the left side, the hero "
+               "from the attached image stands still in the rain, seen from behind at a three-quarter angle: no "
+               "umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him, shoulders "
+               "slightly dropped, head tilted down, arms hanging at his sides, his right hand still loosely clenched in "
+               "a fist. His eyes are not visible. On the right side, a few steps away, his girlfriend is walking away from "
+               "him toward the far side of the crossing: " + EX + ". She glances back at him over her shoulder as she leaves, but the "
+               "tilted umbrella keeps her face completely hidden; only the turn of her shoulder shows that she is looking "
+               "back. Lots of empty rainy space between them to show the distance.\n\n" + PROLOGUE_TAIL,
                kind="cg", attach="主人公の通常の立ち絵",
-               note="名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。"
-                    "元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
-                    "目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。"
+               note="名前を決めた直後のプロローグ。この一枚絵の上で、振られるやり取りを文字だけで流してから、暗転して夜のデンキ街であきの場面。"
+                    "元カノは頭と髪を傘でいつも隠す（顔を見せない。誰なのかを決めないため）。"
+                    "右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。"
+                    "元カノの顔や髪が見えたら「Her face and hair must be completely hidden by the umbrella.」、"
+                    "主人公の目が見えたら「His eyes must not be visible.」と送る。"
                     "ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）"),
         screen("cg_run_reveal", "るんの正体が明かされる（ライブ）",
                "A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from "

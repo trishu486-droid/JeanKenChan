@@ -942,25 +942,23 @@ Now draw exactly the same picture in the early morning: the same window, curtain
 
 #### イベントCG（物語の山場）
 
-##### プロローグ（雨の中、ひとり佇む）
+##### プロローグ（雨に打たれる主人公と、去っていく彼女）
 
 貼るもの：主人公の通常の立ち絵
 
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-Draw the hero from the attached image, seen completely from behind, standing alone in a sudden summer evening downpour in the electric-town district of Hoshimi, just after being dumped. Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old.
+Scene: a pedestrian crossing under an elevated train line in the electric-town district of Hoshimi, at dusk on the last day before summer vacation, in a sudden heavy summer downpour. The wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, and the traffic lights glow red. The rain has emptied the usually crowded street: nobody else is there except the two of them.
 
-Scene: an empty pedestrian crossing under an elevated train line at dusk. Heavy rain streaks through the air, the wet asphalt reflects blurred pink and cyan neon from billboards that show only abstract shapes, and the traffic lights glow red. Although this district is usually crowded, the rain has emptied the street: nobody else is there, only the hero.
+A wide cinematic shot of the moment right after the hero has been dumped. On the left side, the hero from the attached image stands still in the rain, seen from behind at a three-quarter angle: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him, shoulders slightly dropped, head tilted down, arms hanging at his sides, his right hand still loosely clenched in a fist. His eyes are not visible. On the right side, a few steps away, his girlfriend is walking away from him toward the far side of the crossing: a slim young woman in a white short-sleeved blouse, a long pale-gray pleated skirt and white sneakers, holding a large dark navy umbrella low over her head, so that her head, face and hair are always completely hidden by the umbrella. She glances back at him over her shoulder as she leaves, but the tilted umbrella keeps her face completely hidden; only the turn of her shoulder shows that she is looking back. Lots of empty rainy space between them to show the distance.
 
-The hero: no umbrella, completely soaked, his black hair and navy shirt dripping and clinging to him. He stands still with his shoulders slightly dropped and his head tilted down, arms hanging at his sides; his right hand is still clenched in a loose fist. His back is to the viewer and his face is not visible at all.
-
-Composition: a wide cinematic shot. The hero is small to medium-sized, slightly below the center, with lots of empty rainy space around him to show his loneliness. Keep the bottom quarter of the picture simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray tones with small spots of neon color. Melancholic and quiet, like the heartbreak scene of a TV drama.
+Keep the bottom quarter of the picture simple (wet road and reflections only), because a dialogue box will be placed there. Cold blue-gray tones with small spots of neon color. Melancholic and quiet, like the breakup scene of a TV drama.
 
 No text, letters, logos or user interface anywhere. 16:9.
 ```
 
-名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）
+名前を決めた直後のプロローグ。この一枚絵の上で、振られるやり取りを文字だけで流してから、暗転して夜のデンキ街であきの場面。元カノは頭と髪を傘でいつも隠す（顔を見せない。誰なのかを決めないため）。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。元カノの顔や髪が見えたら「Her face and hair must be completely hidden by the umbrella.」、主人公の目が見えたら「His eyes must not be visible.」と送る。ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）
 
 ##### るんの正体が明かされる（ライブ）
 
