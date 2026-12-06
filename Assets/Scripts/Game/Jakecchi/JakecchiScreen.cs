@@ -5,6 +5,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Game.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -268,6 +269,7 @@ namespace JeanKenChan.Game.Jakecchi
             if (_listFocused)
             {
                 _listFocused = false;
+                SePlayer.Play(SeIds.Cursor);
                 RefreshAll(-1);
             }
             else
@@ -278,6 +280,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void SelectLeft(int index)
         {
+            if (index != _leftCursor || _listFocused)
+            {
+                SePlayer.Play(SeIds.Cursor);
+            }
+
             _leftCursor = index;
             _listFocused = false;
             RefreshAll(-1);
@@ -285,6 +292,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void SelectHand(Hand hand)
         {
+            if (hand != _hand)
+            {
+                SePlayer.Play(SeIds.Cursor);
+            }
+
             _hand = hand;
             if (CharmSelected)
             {
@@ -308,6 +320,11 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 _message.text = CharmSelected ? "まだチャームを持っていない" : "まだ覚えた" + ArtsText.SlotLabel(Slot) + "がない";
                 return;
+            }
+
+            if (!_listFocused)
+            {
+                SePlayer.Play(SeIds.Cursor);
             }
 
             _listFocused = true;
@@ -788,6 +805,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void SetListCursor(int index, bool scrollTo = true)
         {
+            if (index != _listCursor)
+            {
+                SePlayer.Play(SeIds.Cursor);
+            }
+
             _listCursor = index;
             UpdateListCursor(scrollTo);
             RefreshDetail();

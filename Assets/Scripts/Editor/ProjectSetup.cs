@@ -61,6 +61,7 @@ namespace JeanKenChan.EditorTools
         {
             ArtLibraryBuilder.Rebuild();
             MusicLibraryBuilder.Rebuild();
+            SeLibraryBuilder.Rebuild();
             EnsurePanelSettings();
             AssetDatabase.SaveAssets();
 
@@ -104,9 +105,10 @@ namespace JeanKenChan.EditorTools
             var dailyUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DailyUxmlPath);
             var titleUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(TitleUxmlPath);
             var music = AssetDatabase.LoadAssetAtPath<MusicLibrary>(MusicLibraryBuilder.LibraryPath);
-            if (art == null || panelSettings == null || uxml == null || battleUxml == null || jakecchiUxml == null || dailyUxml == null || titleUxml == null || music == null)
+            var se = AssetDatabase.LoadAssetAtPath<SeLibrary>(SeLibraryBuilder.LibraryPath);
+            if (art == null || panelSettings == null || uxml == null || battleUxml == null || jakecchiUxml == null || dailyUxml == null || titleUxml == null || music == null || se == null)
             {
-                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / PanelSettings / 会話・日常・バトル・ジャケッチ・タイトルの UXML）。");
+                throw new InvalidOperationException("Main シーンに必要なアセットが見つかりません（ArtLibrary / MusicLibrary / SeLibrary / PanelSettings / 会話・日常・バトル・ジャケッチ・タイトルの UXML）。");
             }
 
             var cameraObject = new GameObject("Main Camera");
@@ -166,6 +168,9 @@ namespace JeanKenChan.EditorTools
 
             var musicPlayer = new GameObject("MusicPlayer").AddComponent<MusicPlayer>();
             SetReference(musicPlayer, "_library", music);
+
+            var sePlayer = new GameObject("SePlayer").AddComponent<SePlayer>();
+            SetReference(sePlayer, "_library", se);
 
             var loop = new GameObject("DayLoop").AddComponent<DayLoop>();
             SetReference(loop, "_screen", screen);

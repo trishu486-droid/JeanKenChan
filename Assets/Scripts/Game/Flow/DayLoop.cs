@@ -66,6 +66,9 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private MusicPlayer _music;
 
+        /// <summary>LIME の呼び出し音を鳴らす長さの上限（秒）。</summary>
+        private const float LimeRingSeconds = 2f;
+
         [Tooltip("0 なら毎回ちがう。同じ数にすると野良試合の相手やバトルの乱数が毎回同じになる")]
         [SerializeField]
         private int _seed = 0;
@@ -347,7 +350,7 @@ namespace JeanKenChan.Game.Flow
                     // ペナルティはセーブにも書いておく（やめて読み直せば元どおり、にならないように）
                     SaveGame();
                     lines.Insert(0, "ペナルティ：");
-                    yield return Pages(lines);
+                    yield return Pages(new MessageLines(lines, SeIds.ExpDown));
                 }
             }
             else
@@ -461,7 +464,7 @@ namespace JeanKenChan.Game.Flow
                         yield return Message(AffectionSummary());
                         continue;
                     case DailyChoiceKind.Lime:
-                        yield return PlayDialogue(Talks.LimeHint(_session, _random), _roomBackgroundId);
+                        yield return LimeCall(Talks.LimeHint(_session, _random));
                         continue;
                     case DailyChoiceKind.Save:
                         _screen.SetBackground(_roomBackgroundId);
@@ -540,6 +543,8 @@ namespace JeanKenChan.Game.Flow
 
         private IEnumerator PlayVisit(VisitResult result, PlaceDef place)
         {
+            // 場所の移動（あとで、ちび主人公ダッシュの転換をここに入れる）
+            SePlayer.Play(SeIds.Scene);
             var background = BackgroundOf(place);
             if (result.Event != null)
             {
@@ -548,7 +553,8 @@ namespace JeanKenChan.Game.Flow
             }
 
             _screen.SetBackground(background);
-            var lines = new List<string> { place.Name + "で過ごした。" };
+            var lines = new MessageLines();
+            lines.Add(place.Name + "で過ごした。");
             if (result.Training != null)
             {
                 lines.AddRange(TrainingLines(new[] { result.Training }));
@@ -630,7 +636,8 @@ namespace JeanKenChan.Game.Flow
                 _gameOver = true;
                 _gameOverEnemyName = _database.Enemy(enemies[enemies.Count - 1]).Name;
             }
-            var lines = new List<string> { won ? "勝った！" : "負けた……" };
+            var lines = new MessageLines();
+            lines.Add(won ? "勝った！" : "負けた……");
             lines.AddRange(OutcomeLines(finish.Outcome));
             lines.AddRange(UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
             _screen.SetBackground(background);
@@ -653,13 +660,17 @@ namespace JeanKenChan.Game.Flow
                 yield break;
             }
 
+            // ジャケッチを開く・閉じる（あとで、ジャケッチのノイズの転換をここに入れる）
             var closed = false;
+            SePlayer.Play(SeIds.Scene);
             _screen.SetScreenVisible(false);
             _jakecchi.Open(_database, _session.Progress, () => closed = true);
             while (!closed)
             {
                 yield return null;
             }
+
+            SePlayer.Play(SeIds.Scene);
 
             _screen.SetScreenVisible(true);
         }
@@ -708,9 +719,9 @@ namespace JeanKenChan.Game.Flow
             return lines.Count > 0 ? "好感度\n" + string.Join("\n", lines) : "まだ、好感度が分かる相手はいない。";
         }
 
-        private List<string> OutcomeLines(EventOutcome outcome)
+        private MessageLines OutcomeLines(EventOutcome outcome)
         {
-            var lines = new List<string>();
+            var lines = new MessageLines();
             if (outcome == null)
             {
                 return lines;
@@ -729,9 +740,9 @@ namespace JeanKenChan.Game.Flow
             return lines;
         }
 
-        private static List<string> TrainingLines(IEnumerable<TrainingResult> results)
+        private static MessageLines TrainingLines(IEnumerable<TrainingResult> results)
         {
-            var lines = new List<string>();
+            var lines = new MessageLines();
             foreach (var t in results)
             {
                 var parts = new List<string>();
@@ -740,12 +751,13 @@ namespace JeanKenChan.Game.Flow
                 if (t.CostGained != 0) parts.Add("メモリ上限+" + t.CostGained);
                 if (parts.Count > 0)
                 {
-                    lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts));
+                    var up = t.ExpGained > 0 || t.CriticalGained > 0 || t.CostGained > 0;
+                    lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts), up ? SeIds.ExpUp : SeIds.ExpDown);
                 }
 
                 if (t.LeveledUp && t.Hand.HasValue)
                 {
-                    lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained);
+                    lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained, SeIds.ExpUp);
                 }
             }
 
@@ -756,22 +768,22 @@ namespace JeanKenChan.Game.Flow
         /// 手に入れたアーツ・チャームのお知らせ。イベントでもらったアーツ（outcome の GrantedWeaponIds）は、
         /// アーツチップをもらってその場でジャケッチにかざした、という形で出す（チップは持ち物に残らない）。
         /// </summary>
-        private static List<string> UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities, EventOutcome outcome)
+        private static MessageLines UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities, EventOutcome outcome)
         {
-            var lines = new List<string>();
+            var lines = new MessageLines();
             foreach (var weapon in weapons)
             {
                 if (outcome != null && outcome.GrantedWeaponIds.Contains(weapon.Id))
                 {
-                    lines.Add("アーツチップをもらった！　ジャケッチにかざした……");
+                    lines.Add("アーツチップをもらった！　ジャケッチにかざした……", SeIds.Notice);
                 }
 
-                lines.Add(weapon.Name + " を覚えた！");
+                lines.Add(weapon.Name + " を覚えた！", SeIds.Notice);
             }
 
             foreach (var ability in abilities)
             {
-                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description);
+                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description, SeIds.Notice);
             }
 
             return lines;
@@ -813,6 +825,39 @@ namespace JeanKenChan.Game.Flow
 
         // ---- 画面の待ち合わせ ----
 
+        /// <summary>
+        /// LIME であきに電話する。最初の文（電話した）を出しているあいだ呼び出し音をループで鳴らし、
+        /// 次の文に進むか <see cref="LimeRingSeconds"/> 秒たったら、出た音に変える。会話が終わったら切れた音。
+        /// </summary>
+        private IEnumerator LimeCall(DialogueDef dialogue)
+        {
+            var finished = false;
+            var player = _session.CreateDialoguePlayer(dialogue);
+            var first = player.Current;
+            var ringing = first != null;
+            var started = Time.unscaledTime;
+            if (ringing)
+            {
+                SePlayer.PlayLoop(SeIds.LimeCall);
+            }
+
+            _screen.Play(_database, player, _roomBackgroundId, () => finished = true);
+            while (!finished)
+            {
+                if (ringing && (player.Current != first || Time.unscaledTime - started >= LimeRingSeconds))
+                {
+                    ringing = false;
+                    SePlayer.StopLoop();
+                    SePlayer.Play(SeIds.LimeAnswer);
+                }
+
+                yield return null;
+            }
+
+            SePlayer.StopLoop();
+            SePlayer.Play(SeIds.LimeHangup);
+        }
+
         private IEnumerator PlayDialogue(DialogueDef dialogue, string background)
         {
             var finished = false;
@@ -833,12 +878,68 @@ namespace JeanKenChan.Game.Flow
             }
         }
 
-        /// <summary>行が多いときは、何ページかに分けて出す。</summary>
-        private IEnumerator Pages(IReadOnlyList<string> lines)
+        /// <summary>
+        /// 行が多いときは、何ページかに分けて出す。ページを出すときに、そのページの行に付いた効果音を1つ鳴らす
+        /// （お知らせ ＞ 経験値が入った ＞ 経験値が減った の順に優先）。
+        /// </summary>
+        private IEnumerator Pages(MessageLines lines)
         {
             for (var i = 0; i < lines.Count; i += LinesPerPage)
             {
-                yield return Message(string.Join("\n", lines.Skip(i).Take(LinesPerPage)));
+                var count = Mathf.Min(LinesPerPage, lines.Count - i);
+                SePlayer.Play(lines.PageSe(i, count));
+                yield return Message(string.Join("\n", lines.Texts.Skip(i).Take(count)));
+            }
+        }
+
+        /// <summary>お知らせの文の行と、その行を出すときの効果音（無ければ null）。</summary>
+        private sealed class MessageLines
+        {
+            private static readonly string[] SePriority = { SeIds.Notice, SeIds.ExpUp, SeIds.ExpDown };
+
+            public readonly List<string> Texts = new List<string>();
+            private readonly List<string> _ses = new List<string>();
+
+            public MessageLines()
+            {
+            }
+
+            public MessageLines(IEnumerable<string> texts, string se)
+            {
+                foreach (var text in texts)
+                {
+                    Add(text, se);
+                }
+            }
+
+            public int Count => Texts.Count;
+
+            public void Add(string text, string se = null)
+            {
+                Texts.Add(text);
+                _ses.Add(se);
+            }
+
+            public void AddRange(MessageLines other)
+            {
+                Texts.AddRange(other.Texts);
+                _ses.AddRange(other._ses);
+            }
+
+            public string PageSe(int start, int count)
+            {
+                foreach (var se in SePriority)
+                {
+                    for (var i = start; i < start + count; i++)
+                    {
+                        if (_ses[i] == se)
+                        {
+                            return se;
+                        }
+                    }
+                }
+
+                return null;
             }
         }
 

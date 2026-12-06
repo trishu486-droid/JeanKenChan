@@ -53,7 +53,7 @@ namespace JeanKenChan.Game.Title
     ///                セーブがあるのに「はじめから」を選んだら、上書きの確認をはさむ
     ///   名前入力   … 画面が切りかわって、ひらがな・カタカナ・英数の表から1文字ずつ選ぶ（゛゜で最後の字をにごらせる）。
     ///                6文字まで。何も入れなければ「主人公」。Esc（右クリック）で1字けす、何も無ければもどる
-    ///   設定       … メニューの上に重ねて、曲の音量、画面（ウィンドウ／フルスクリーン）
+    ///   設定       … メニューの上に重ねて、曲の音量、効果音の音量、画面（ウィンドウ／フルスクリーン）
     /// 曲は、タイトルで title、メニューと設定で menu、名前入力で name_entry。
     /// 操作: ↑↓←→ で選ぶ、Enter で決める、Esc（Backspace / 右クリック）でもどる。設定では ←→ で値を変える。マウスはクリック（乗せると選ぶ）。
     /// </summary>
@@ -97,7 +97,7 @@ namespace JeanKenChan.Game.Title
             "つづきからか、\nはじめからかを選ぶ。",
             "覚えたアーツや、\n出会ったキャラクターを見る。",
             "ネットにつないで、\nだれかとジャンブレする。",
-            "曲の音量や、\n画面の大きさを変える。",
+            "曲や効果音の音量、\n画面の大きさを変える。",
             null,
             "ゲームを終わる。",
         };
@@ -109,8 +109,10 @@ namespace JeanKenChan.Game.Title
         private const int MenuQuit = 5;
 
         private const int SettingsVolume = 0;
-        private const int SettingsScreen = 1;
-        private const int SettingsBack = 2;
+        private const int SettingsSeVolume = 1;
+        private const int SettingsScreen = 2;
+        private const int SettingsBack = 3;
+        private const int SettingsCount = 4;
         private const int VolumeSteps = 10;
 
         [SerializeField]
@@ -346,12 +348,13 @@ namespace JeanKenChan.Game.Title
                     _confirmCursor = Wrap(_confirmCursor + delta, 2);
                     break;
                 case Page.Settings:
-                    _settingsCursor = Wrap(_settingsCursor + delta, 3);
+                    _settingsCursor = Wrap(_settingsCursor + delta, SettingsCount);
                     break;
                 default:
                     return;
             }
 
+            SePlayer.Play(SeIds.Cursor);
             Refresh();
         }
 
@@ -382,6 +385,16 @@ namespace JeanKenChan.Game.Title
                     if (_music != null)
                     {
                         _music.Volume = Mathf.Clamp(VolumeStep() + delta, 0, VolumeSteps) / (float)VolumeSteps;
+                    }
+
+                    break;
+                case SettingsSeVolume:
+                    if (SePlayer.Instance != null)
+                    {
+                        SePlayer.Instance.Volume = Mathf.Clamp(SeVolumeStep() + delta, 0, VolumeSteps) / (float)VolumeSteps;
+
+                        // 変えた大きさで鳴らして、聞いて確かめられるようにする
+                        SePlayer.Play(SeIds.Cursor);
                     }
 
                     break;
@@ -418,6 +431,11 @@ namespace JeanKenChan.Game.Title
                 {
                     index = column + 1 < MenuColumns && MenuItems[index + 1] != null ? index + 1 : index - 1;
                 }
+            }
+
+            if (_menuCursor != index)
+            {
+                SePlayer.Play(SeIds.Cursor);
             }
 
             _menuCursor = index;
@@ -543,6 +561,11 @@ namespace JeanKenChan.Game.Title
             return _music != null ? Mathf.RoundToInt(_music.Volume * VolumeSteps) : 0;
         }
 
+        private static int SeVolumeStep()
+        {
+            return SePlayer.Instance != null ? Mathf.RoundToInt(SePlayer.Instance.Volume * VolumeSteps) : 0;
+        }
+
         private static bool IsFullScreen => Screen.fullScreenMode != FullScreenMode.Windowed;
 
         private static void ToggleFullScreen()
@@ -598,6 +621,7 @@ namespace JeanKenChan.Game.Title
                     return;
             }
 
+            SePlayer.Play(SeIds.Cursor);
             Refresh();
         }
 
@@ -749,7 +773,7 @@ namespace JeanKenChan.Game.Title
             _modal.Add(sheet);
         }
 
-        /// <summary>設定：曲の音量と画面を、メニューの上に重ねて出す。</summary>
+        /// <summary>設定：曲と効果音の音量と画面を、メニューの上に重ねて出す。</summary>
         private void BuildSettingsSheet()
         {
             _modal.style.display = DisplayStyle.Flex;
@@ -757,17 +781,31 @@ namespace JeanKenChan.Game.Title
             var list = new VisualElement();
             list.AddToClassList("tt-settings-list");
             list.Add(MakeSettingCard(SettingsVolume, "曲の音量", VolumeText(), "volume"));
+            list.Add(MakeSettingCard(SettingsSeVolume, "効果音の音量", SeVolumeText(), "volume"));
             list.Add(MakeSettingCard(SettingsScreen, "画面", IsFullScreen ? "フルスクリーン" : "ウィンドウ", "display"));
             list.Add(MakeCard(Page.Settings, SettingsBack, "もどる", null, _settingsCursor == SettingsBack, false, false, "back"));
             sheet.Add(list);
 
             var desc = _settingsCursor == SettingsVolume
                 ? "←→ で、曲の大きさを変える（" + VolumeStep() + " / " + VolumeSteps + "）。"
+                : _settingsCursor == SettingsSeVolume
+                ? "←→ で、効果音の大きさを変える（" + SeVolumeStep() + " / " + VolumeSteps + "）。"
                 : _settingsCursor == SettingsScreen
                     ? "←→ か ENTER で、ウィンドウとフルスクリーンを切りかえる。"
                     : "メニューにもどる。";
             sheet.Add(MakeLabel(desc, "tt-sheet-text", "f-bold"));
             _modal.Add(sheet);
+        }
+
+        private static string SeVolumeText()
+        {
+            if (SePlayer.Instance == null)
+            {
+                return "―";
+            }
+
+            var step = SeVolumeStep();
+            return new string('■', step) + new string('□', VolumeSteps - step);
         }
 
         private string VolumeText()
@@ -1034,6 +1072,7 @@ namespace JeanKenChan.Game.Title
                         {
                             _nameRow = r;
                             _nameColumn = c;
+                            SePlayer.Play(SeIds.Cursor);
                             UpdateNameView();
                         }
                     });
@@ -1089,6 +1128,7 @@ namespace JeanKenChan.Game.Title
         /// <summary>名前入力のカーソルを動かす。空きのマスは飛ばす。いちばん下のコマンドの行は2マスずつ動く。</summary>
         private void MoveName(int dx, int dy)
         {
+            SePlayer.Play(SeIds.Cursor);
             if (dy != 0)
             {
                 for (var i = 0; i < NameRows; i++)

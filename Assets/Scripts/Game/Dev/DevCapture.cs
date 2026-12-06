@@ -39,7 +39,7 @@ namespace JeanKenChan.Game.Dev
     /// タイトルは、-jkc-title を付けたときだけ出す（付けなければ、セーブがあればつづきから・無ければはじめから、で始まる）。
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
     ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
-    /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、実際に出ている音の大きさ）。
+    /// 撮るたびに、流れている曲の様子を music.log に書く（曲の id、再生位置、背景の音、効果音の音量、実際に出ている音の大きさ）。
     /// 会話画面に出ている文は text.log に書く。
     /// セーブは撮影のフォルダの saves に分けて置く（ふだんのセーブは使わない）。-jkc-saves &lt;フォルダ&gt; を付けると、そのフォルダのセーブを使う。
     /// -jkc-dialogue を付けると、1日の進行を止めて、その会話だけを流す。
@@ -237,6 +237,12 @@ namespace JeanKenChan.Game.Dev
                         " vol=" + (source != null ? source.volume.ToString("0.00") : "-") +
                         " loop=" + (source != null && source.loop);
             }
+
+            // 効果音の部品：背景の音と、効果音の音量
+            var se = SePlayer.Instance;
+            line += se == null
+                ? " SePlayer なし"
+                : " 背景の音=" + (se.CurrentAmbienceId ?? "なし") + " 効果音の音量=" + se.Volume.ToString("0.00");
 
             // 実際に鳴っている音（全体の出力）の大きさ。0 なら無音
             AudioListener.GetOutputData(_samples, 0);

@@ -4,6 +4,7 @@ using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -85,6 +86,13 @@ namespace JeanKenChan.Game.Dialogue
         public void Play(GameDatabase database, DialoguePlayer player, string backgroundId, Action onFinished = null)
         {
             _database = database ?? throw new ArgumentNullException(nameof(database));
+
+            // 前の会話が途中だったら、その背景の音は止める
+            if (_player != null)
+            {
+                SePlayer.StopAmbience();
+            }
+
             ResetState();
             _player = player ?? throw new ArgumentNullException(nameof(player));
             _stage = new DialogueStage();
@@ -329,8 +337,13 @@ namespace JeanKenChan.Game.Dialogue
 
         private void Render()
         {
+            // 長い効果音（走って逃げる足音など）は、次のセリフに進んだら止める
+            SePlayer.FadeOutCue();
+
             if (_player.IsFinished)
             {
+                // 会話が終わったら背景の音は止める（曲は止めない）
+                SePlayer.StopAmbience();
                 SetVisible(_window, false);
                 SetVisible(_choices, false);
                 var finished = _player;
@@ -349,10 +362,25 @@ namespace JeanKenChan.Game.Dialogue
 
             var node = _player.Current;
             _stage.Show(node);
+            PlaySounds(node);
 
             ShowPortrait();
             ShowWindow(node);
             ShowChoices(node);
+        }
+
+        /// <summary>ノードの効果音を1回鳴らし、背景の音を切り替える（"none" なら止める。書いていなければそのまま）。</summary>
+        private static void PlaySounds(DialogueNode node)
+        {
+            if (!string.IsNullOrEmpty(node.Ambience))
+            {
+                SePlayer.PlayAmbience(node.Ambience);
+            }
+
+            if (!string.IsNullOrEmpty(node.Se))
+            {
+                SePlayer.PlayCue(node.Se);
+            }
         }
 
         private void ShowPortrait()
@@ -423,7 +451,11 @@ namespace JeanKenChan.Game.Dialogue
                 button.Add(label);
 
                 // マウスを乗せたものを黄色にする（選ぶのはクリックか数字キー）
-                button.RegisterCallback<PointerEnterEvent>(_ => PaintChoice(button, back, true));
+                button.RegisterCallback<PointerEnterEvent>(_ =>
+                {
+                    PaintChoice(button, back, true);
+                    SePlayer.Play(SeIds.Cursor);
+                });
                 button.RegisterCallback<PointerLeaveEvent>(_ => PaintChoice(button, back, false));
                 _choices.Add(button);
             }

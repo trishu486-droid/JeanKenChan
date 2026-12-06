@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -265,7 +267,13 @@ namespace JeanKenChan.Game.Daily
                 return;
             }
 
+            var before = _cursor[_focus];
             _cursor[_focus] = (_cursor[_focus] + delta + count) % count;
+            if (_cursor[_focus] != before)
+            {
+                SePlayer.Play(SeIds.Cursor);
+            }
+
             if (_focus < 2)
             {
                 // 前の列を動かしたら、次の列は上から
@@ -290,6 +298,7 @@ namespace JeanKenChan.Game.Daily
                     else if (_areas.Count > 0)
                     {
                         _focus = 1;
+                        SePlayer.Play(SeIds.Cursor);
                         Refresh();
                     }
 
@@ -299,6 +308,7 @@ namespace JeanKenChan.Game.Daily
                     {
                         _focus = 2;
                         _cursor[2] = Mathf.Clamp(_cursor[2], 0, CurrentSpots.Count - 1);
+                        SePlayer.Play(SeIds.Cursor);
                         Refresh();
                     }
                     else if (CurrentArea != null)
@@ -322,6 +332,7 @@ namespace JeanKenChan.Game.Daily
             if (_focus > 0)
             {
                 _focus--;
+                SePlayer.Play(SeIds.Cursor);
                 Refresh();
             }
         }
@@ -359,6 +370,7 @@ namespace JeanKenChan.Game.Daily
 
             _focus = column;
             _cursor[column] = index;
+            SePlayer.Play(SeIds.Cursor);
             Refresh();
         }
 

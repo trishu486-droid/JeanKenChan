@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Progress;
 using JeanKenChan.Game.Art;
+using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -265,6 +267,7 @@ namespace JeanKenChan.Game.Battle
             {
                 PlayerHand = result.PlayerHand,
                 EnemyHand = result.EnemyHand,
+                PlayerSlot = action.Slot,
                 Outcome = result.Outcome,
                 Damage = result.Damage,
                 Critical = result.IsCritical,
@@ -541,6 +544,7 @@ namespace JeanKenChan.Game.Battle
                 else if (left || right)
                 {
                     _fleeChoice = 1 - _fleeChoice;
+                    SePlayer.Play(SeIds.Cursor);
                     RefreshFleeChoice();
                 }
                 else if (confirm)
@@ -601,6 +605,7 @@ namespace JeanKenChan.Game.Battle
                     break;
             }
 
+            SePlayer.Play(SeIds.Cursor);
             Refresh();
         }
 
@@ -627,6 +632,7 @@ namespace JeanKenChan.Game.Battle
             if (_step > StepCommand)
             {
                 _step--;
+                SePlayer.Play(SeIds.Cursor);
                 Refresh();
             }
         }
@@ -639,6 +645,11 @@ namespace JeanKenChan.Game.Battle
             switch (command)
             {
                 case CommandFight:
+                    if (_step < StepHand)
+                    {
+                        SePlayer.Play(SeIds.Cursor);
+                    }
+
                     _step = Math.Max(_step, StepHand);
                     Refresh();
                     break;
@@ -670,6 +681,11 @@ namespace JeanKenChan.Game.Battle
         {
             // 違う手を選び直したら、技は選び直し（詳細は技を選ぶまで引っ込める）
             var changed = index != _handIndex || _step < StepSlot;
+            if (changed)
+            {
+                SePlayer.Play(SeIds.Cursor);
+            }
+
             _handIndex = index;
             if (changed)
             {
@@ -826,6 +842,8 @@ namespace JeanKenChan.Game.Battle
             _effects.MoveCard(right, cx + 150f, 0.22f);
             yield return Wait(0.23f);
 
+            // 手がぶつかったところで、技の音（勝った側の技。あいこなら自分の技）
+            SePlayer.Play(AttackSe(show));
             _effects.Burst(cx, 505f, Color.white, 30, 22f);
             _effects.Shake(false);
             yield return Wait(0.16f);
@@ -849,6 +867,25 @@ namespace JeanKenChan.Game.Battle
             yield return Wait(0.52f);
             _effects.RemoveLater(left, 0f, 0.3f);
             _effects.RemoveLater(right, 0f, 0.3f);
+        }
+
+        /// <summary>技の音。勝った側の技（手とメイン・サブ・スペシャル）で決まる。あいこなら自分が選んだ技。</summary>
+        private static string AttackSe(TurnShow show)
+        {
+            if (show.Outcome != JankenOutcome.Draw && show.AttackWeapon != null)
+            {
+                return SeIds.Attack(show.AttackWeapon.Hand, show.AttackWeapon.Slot);
+            }
+
+            switch (show.Outcome)
+            {
+                case JankenOutcome.Win:
+                    return SeIds.Attack(show.PlayerHand, show.PlayerSpecial ? WeaponSlot.Special : show.PlayerSlot);
+                case JankenOutcome.Lose:
+                    return SeIds.Attack(show.EnemyHand, show.EnemySpecial ? WeaponSlot.Special : WeaponSlot.Main);
+                default:
+                    return SeIds.Attack(show.PlayerHand, show.PlayerSlot);
+            }
         }
 
         /// <summary>勝った側が踏み込んで当てる。手ごとのエフェクト、ダメージの数字、HP が減る。</summary>
@@ -992,6 +1029,9 @@ namespace JeanKenChan.Game.Battle
             public bool IsDev;
             public Hand PlayerHand;
             public Hand EnemyHand;
+
+            /// <summary>自分が選んだ技の枠（あいこのときの技の音に使う）。</summary>
+            public WeaponSlot PlayerSlot;
             public JankenOutcome Outcome;
             public int Damage;
             public bool Critical;
@@ -1199,6 +1239,7 @@ namespace JeanKenChan.Game.Battle
                     break;
             }
 
+            SePlayer.Play(SeIds.Cursor);
             Refresh();
         }
 
