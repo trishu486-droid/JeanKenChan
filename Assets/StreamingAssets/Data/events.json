@@ -284,7 +284,7 @@
     },
     "priority": 900,
     "dialogueId": "dlg_tournament_round1",
-    "battle": "en_tournament_round1",
+    "battle": "en_prince",
     "winDialogueId": "dlg_tournament_round1_win",
     "effects": {
       "setFlags": [
@@ -324,7 +324,7 @@
     },
     "priority": 900,
     "dialogueId": "dlg_tournament_semi",
-    "battle": "en_tournament_semi",
+    "battle": "en_kazumi",
     "winDialogueId": "dlg_tournament_semi_win",
     "effects": {
       "setFlags": [

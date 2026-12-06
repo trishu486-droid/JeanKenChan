@@ -444,21 +444,21 @@
     "strategy": "simple"
   },
   {
-    "id": "en_tournament_round1",
-    "name": "本戦1回戦の相手（仮）",
+    "id": "en_prince",
+    "name": "ジャン王子",
     "maxHp": 320,
     "hands": {
       "gu": {
-        "level": 8
+        "level": 7
       },
       "choki": {
         "level": 8
       },
       "pa": {
-        "level": 8
+        "level": 9
       }
     },
-    "critical": 15,
+    "critical": 20,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",
@@ -470,21 +470,21 @@
     "strategy": "simple"
   },
   {
-    "id": "en_tournament_semi",
-    "name": "準決勝の相手（仮）",
+    "id": "en_kazumi",
+    "name": "数見",
     "maxHp": 350,
     "hands": {
       "gu": {
         "level": 9
       },
       "choki": {
-        "level": 8
+        "level": 9
       },
       "pa": {
         "level": 9
       }
     },
-    "critical": 15,
+    "critical": 8,
     "deck": [
       "wp_gu_jab",
       "wp_gu_straight",

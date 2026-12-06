@@ -1055,6 +1055,11 @@ namespace JeanKenChan.Tests
 
             // 予選の最後はヤンキー
             Assert.That(database.Events["ev_qualifier"].BattleEnemyIds.Last(), Is.EqualTo("en_yankee_rival"));
+
+            // 本戦1回戦はジャン王子、準決勝は数見（井上のルートでは準決勝が王者）
+            Assert.That(database.Events["ev_tournament_round1"].BattleEnemyIds.Single(), Is.EqualTo("en_prince"));
+            Assert.That(database.Events["ev_tournament_semi"].BattleEnemyIds.Single(), Is.EqualTo("en_kazumi"));
+            Assert.That(database.Events["ev_tournament_semi_inoue"].BattleEnemyIds.Single(), Is.EqualTo("en_champion"));
         }
     }
 }

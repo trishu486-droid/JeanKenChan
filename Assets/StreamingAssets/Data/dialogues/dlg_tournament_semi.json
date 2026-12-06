@@ -4,7 +4,7 @@
     {
       "id": "s1",
       "text": "53日目。RSPトーナメント準決勝。",
-      "background": "street_square"
+      "background": "arena"
     },
     {
       "id": "s2",
@@ -13,13 +13,53 @@
     },
     {
       "id": "s3",
-      "speaker": "aki",
-      "expression": "serious",
-      "text": "あと1つで、あいつの前だ。"
+      "speaker": "announcer",
+      "text": "対するは、本戦まで一度も「あいこ」を出していない男！　理学部大学院、数見 理ーー！"
     },
     {
       "id": "s4",
-      "text": "向かいの選手が、こっちをまっすぐ見ていた。（※準決勝の相手は、まだ決めていない。仮の会話）",
+      "text": "白衣の男が、タブレットを持ったまま台に上がった。予選の出口にいた男だ。"
+    },
+    {
+      "id": "s5",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "君の試合は、予選から全部記録した。全部で412手。"
+    },
+    {
+      "id": "s6",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "グー 35.2%、チョキ 30.1%、パー 34.7%。負けたあとは、47%の確率で手を変える。勝ったあとは、同じ手が少しだけ多い。"
+    },
+    {
+      "id": "s7",
+      "speaker": "player",
+      "text": "……数えてたのか。"
+    },
+    {
+      "id": "s8",
+      "speaker": "kazumi",
+      "expression": "smile",
+      "text": "手を読むんじゃない。数えるんだ。人間は、自分で思っているほどランダムじゃない。"
+    },
+    {
+      "id": "s9",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "今日の私の勝率は、68%。……計算上はね。"
+    },
+    {
+      "id": "s10",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "{player}。数字なんか気にすんな。お前は、お前の手を出せ。"
+    },
+    {
+      "id": "s11",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "……あいつは、お前の「クセ」と戦ってる。だったら、クセのないお前でいけ。",
       "end": true
     }
   ]

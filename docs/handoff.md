@@ -57,17 +57,17 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **PC 側にお願いしたいこと**
   - **カバーの仕組み**：**宇宙人（`en_alien`）だけ**、フラグ `jakecchi_cover` が無いと手を全部読まれて必ず負けるようにする（どう作るかはロジック側で）。**洗脳されている人（小山 `en_koyama`、たぬき `en_wafuwafu`）は手を読まない**（ふつうの相手と同じ。2026-12-06 に決めた）。今のデータでは、カバーと `jakecchi_suspect` が同時に立つので、59日目の峠に来られるのはカバーを持っている人だけ
   - 行き先「ジャンク屋」（`junk_shop`）の背景の絵。会話では `denkigai_alley` を出している
-  - 会話の背景の新しい id：`detention_room`（留置所の面会室）。絵が無ければ仮でよい
+  - 会話の背景の新しい id：`detention_room`（留置所の面会室）、`arena`（星見町のアリーナ。本戦・準決勝・決勝の会場。客席が見える）。絵が無ければ仮でよい
   - `gameOverOnLose` を読む（上の 8）
 
 **RSPトーナメント（2026-12-06 に足した）**：日曜の使い方を変えた。4日目は駅前のカップに王者が飛び入り（`ev_cup_champion`。負けても続く）、カップは 11・18・25・32日目、39日目 予選（`ev_qualifier`、最後はヤンキー `en_yankee_rival`）、46日目 本戦1回戦、53日目 準決勝（井上のルートなら王者 `ev_tournament_semi_inoue`）、60日目 決勝。どれも朝の強制イベント（`endsDay`）。くわしくは decisions.md の「RSPトーナメントの日程と、王者・ライバル」
 - **`gameOverOnLose` は Core で読むようにした**（`EventDef.GameOverOnLose`）。予選・本戦・準決勝・決勝の6つに付いている。`DayLoop` の `GameOverEventIds`（id の一覧）は、これに置きかえてほしい
 - `en_yankee_rival` のバトルの絵：今は「en_ のあと＝キャラID」なので `yankee_rival_chibi` を探してしまう。見つからなければ最初の `_` までの `yankee` で探す、などで `yankee_chibi` を出してほしい
-- 本戦1回戦・準決勝の相手（`en_tournament_round1`・`en_tournament_semi`）と会話は**仮**。キャラが決まったら差しかえる
+- 本戦1回戦は**ジャン王子**（`prince` / `en_prince`）、準決勝は**数見**（`kazumi` / `en_kazumi`）。会場の背景は新しく `arena`（星見町のアリーナ）にした
 
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
-- 立ち絵：`edgar`（normal・happy・sad・serious）、`girl` 風船の女の子（happy・sad。normal も）、`koyama`（normal・smile・sad・blank）
-- バトルのちびキャラ：`koyama_chibi`、`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
+- 立ち絵：`prince` ジャン王子（normal・smile・wink）、`kazumi` 数見（normal・smile・surprised・serious）、`edgar`（normal・happy・sad・serious）、`girl` 風船の女の子（happy・sad。normal も）、`koyama`（normal・smile・sad・blank）
+- バトルのちびキャラ：`prince_chibi`、`kazumi_chibi`、`koyama_chibi`、`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
 - 背景：`junk_shop`（ジャンク屋の店内。今は会話で `denkigai_alley`）、`detention_room`（留置所の面会室）
 - 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）
 - ジムのメニュー（`gym_bench` など）は絵が無いので、エリア `training` の絵が出る。使わなくなった `boxing_gym`・`sewing_class`・`sumo_dojo`・`gym` の絵を、スパーリングやランニングに回してもよい
