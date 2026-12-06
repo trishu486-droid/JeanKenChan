@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "i1",
-      "text": "デンキ街の大きな画面で、決勝の特集が流れていた。",
-      "background": "denkigai"
+      "text": "夜のデンキ街。大きな画面で、決勝の特集が流れていた。",
+      "background": "denkigai_night"
     },
     {
       "id": "i2",

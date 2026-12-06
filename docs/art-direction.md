@@ -676,7 +676,15 @@ No text, letters, numbers, logos, signs with writing, user interface, buttons or
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The room of a 20-year-old male university student in a modern one-room apartment (a Japanese 1K flat built in the 2020s) on an upper floor in a big Japanese city, on a bright summer afternoon. Clean white walls, light wood-look flooring (no tatami), a wall-mounted air conditioner, a flat LED ceiling light, and a large aluminum-framed window with a sheer white curtain moving in the breeze. Simple modern furniture: a white desk with a laptop, a gaming monitor, a wireless mouse, a smartphone on a charging stand, an open notebook, university textbooks, and a battered training glove; a low bed with gray bedding; a small bookshelf; a simple black backpack and a pair of headphones; a game controller on a floor cushion; a small white circulator fan; a wall calendar and a few sticky notes; a subtle LED strip light behind the monitor. Through the window: a dense city view of apartment buildings, office towers and an elevated train line under a blue sky with tall summer clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
-日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: the ceiling light off, only the desk lamp and the soft LED strip behind the monitor on, the city lights at night through the window with the pink and cyan neon of the electric town in the distance.」と送って夜版を作る。
+日常画面の背景になる。夜版は下の「部屋を夜にする」を同じ会話で送る。
+
+#### 部屋を夜にする（同じ会話で）
+
+```
+Turn this exact same room into a summer night. Keep the layout, furniture and camera angle identical. The ceiling light is off; only the desk lamp and the soft LED strip behind the monitor are on, and the laptop screen glows faintly. Through the window: the city lights at night, lit apartment windows, the elevated train line, and the pink and cyan neon of the electric town in the distance under a dark blue night sky. Still no people and no readable text.
+```
+
+行動のあとの夜のイベント（ニュース・ネットの記事など）は、ほとんどこの部屋で起きる。昼の絵（取り込み済みの room の元絵）を貼ってから送ってもよい。ファイル名：Backgrounds/room_night.png
 
 #### デンキ街（昼）
 

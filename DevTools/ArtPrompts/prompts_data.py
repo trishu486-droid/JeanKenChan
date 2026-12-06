@@ -492,9 +492,14 @@ BACKGROUNDS = [
      "clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no "
      "randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no "
      "readable text, no logos. Eye-level camera. 16:9 landscape.",
-     "日常画面の背景になる。昼ができたら、同じ会話で「Make this the same room at night: the ceiling light off, only "
-     "the desk lamp and the soft LED strip behind the monitor on, the city lights at night through the window with the "
-     "pink and cyan neon of the electric town in the distance.」と送って夜版を作る。"),
+     "日常画面の背景になる。夜版は下の「部屋を夜にする」を同じ会話で送る。"),
+    ("部屋を夜にする（同じ会話で）", "room_night",
+     "Turn this exact same room into a summer night. Keep the layout, furniture and camera angle identical. The ceiling "
+     "light is off; only the desk lamp and the soft LED strip behind the monitor are on, and the laptop screen glows "
+     "faintly. Through the window: the city lights at night, lit apartment windows, the elevated train line, and the pink "
+     "and cyan neon of the electric town in the distance under a dark blue night sky. Still no people and no readable text.",
+     "行動のあとの夜のイベント（ニュース・ネットの記事など）は、ほとんどこの部屋で起きる。昼の絵（取り込み済みの room の元絵）を貼ってから送ってもよい。"
+     "ファイル名：Backgrounds/room_night.png"),
     ("デンキ街（昼）", "denkigai",
      "The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, "
      "narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated "

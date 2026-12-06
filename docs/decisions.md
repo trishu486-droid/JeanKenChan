@@ -567,6 +567,10 @@ Unity の画面：`docs/mockups/dialogue_unity.png`
 - 絵：`player_sleep1` / `player_sleep2`（ベッドごと。息をするので2枚）、`day_window_room`（窓のガラスがマゼンタ。抜いて後ろに空を置く）、`day_skyline`（窓の外の街）。プロンプトはプロンプト集の「演出用」
 - 見比べのページ：https://claude.ai/artifact/BWzDkCh227aUcv5fnZwAXx
 
+### 行動のあとのイベントは夜（2026-12-06）
+- 1日1行動。行動のあとの強制イベント（`timing: "after"`）は、だいたい夜に起きる想定。背景は夜の版（`room_night`・`denkigai_night` など）を使う
+- 夜の版がまだ無い場所は、昼の版が出る（`ArtLibrary.Background` が `_night` を外して探す）
+
 ### 場面転換（2026-12-06）
 8種を見比べて、**使うのは3つ**にした。
 - **ちび主人公ダッシュ**：場所を移動するとき。ちびが画面の左から右へ駆け抜けて、通ったあとが次の場面になる（ちびの位置にマスクの端を合わせる）。足もとに土ぼこり。約1秒。走るちびは `player_run1` / `player_run2` を交互に出す

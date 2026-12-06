@@ -54,7 +54,7 @@ namespace JeanKenChan.Game.Art
             return index.TryGetValue(characterId + "_" + DefaultExpression, out var fallback) ? fallback : null;
         }
 
-        /// <summary>背景。無ければ null。</summary>
+        /// <summary>背景。無ければ null。夜の版（〇〇_night）が無いときは昼の版を返す。</summary>
         public Texture2D Background(string placeId)
         {
             if (string.IsNullOrEmpty(placeId))
@@ -63,7 +63,16 @@ namespace JeanKenChan.Game.Art
             }
 
             var index = _backgroundIndex ??= BuildIndex(_backgrounds);
-            return index.TryGetValue(placeId, out var texture) ? texture : null;
+            if (index.TryGetValue(placeId, out var texture))
+            {
+                return texture;
+            }
+
+            const string night = "_night";
+            return placeId.EndsWith(night, StringComparison.Ordinal) &&
+                   index.TryGetValue(placeId.Substring(0, placeId.Length - night.Length), out var day)
+                ? day
+                : null;
         }
 
         /// <summary>エディタから中身を差し替える（自動生成用）。</summary>

@@ -77,6 +77,10 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **日付が変わる**（`EndDay` のあと）：前の場面からフェードなしで寝ている場面へ → 窓の外で日が沈む → 夜 → また日が昇る → 新しい日付 → 日常の画面。寝ている場面は2.4秒ほど。2026-12-05 の見本（日めくりがめくれる）は使わない
 - 絵（`player_run*`・`player_sleep*`・`day_window_room`・`day_skyline`）は、これから Gemini で作ってスマホ側で取り込む。無いあいだは今の切り替えのままでよい
 
+**行動のあとのイベントは夜**（2026-12-06）：`timing: "after"` のイベント（ニュース・記事・宇宙人など）は夜の想定。会話の背景も夜の版にした（部屋 `room_night`、デンキ街 `denkigai_night`）。これから書く夜のイベントも `〇〇_night` を使う
+- `ArtLibrary.Background` は、`〇〇_night` が無ければ昼の `〇〇` を返すようにした（`room_night` はまだ絵が無いので、今は昼の部屋が出る）。Unity でのコンパイルは未確認
+- 新しく取り込んだ背景（`junk_shop`・`junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night`・`detention_room`・`arena` ほか）は、ArtLibrary を作り直さないと出ない
+
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
 - 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
 - バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
