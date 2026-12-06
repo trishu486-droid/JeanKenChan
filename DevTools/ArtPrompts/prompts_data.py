@@ -791,27 +791,9 @@ SCREEN_GROUPS = [
                "for a breathing animation: (1) breathing in, chest and blanket slightly raised; (2) breathing out, blanket "
                "slightly lower. No snot bubble, no Zzz, no text. Plain white background.",
                attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="日付が変わるときの場面。前の場面からパッと切り替わって、ちびがスピースピー寝ている後ろの窓の外が、夜から朝になる。"
+               note="日付が変わるときの場面。前の場面からパッと夜の部屋（日常画面と同じ部屋の夜の版）に切り替わり、画面下のななめの札の中でこのちびがスピースピー寝ている。窓の外で月が沈んで日が昇り、部屋が朝になると、左上の日付がめくれて日常画面になる。"
                     "鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。"
                     "ファイル名：Characters/player/player_sleep1.png・player_sleep2.png"),
-        screen("day_window_room", "寝ている部屋（窓の外の空を差し替える）",
-               "A simple, cozy bedroom wall for a short cut-in scene, drawn in the same clean chibi-game style as the "
-               "attached chibi: flat colors, clean lines, not realistic. A large two-pane window fills the upper center and "
-               "right of the picture, with light curtains tied at both sides and a small potted plant on the sill. "
-               "IMPORTANT: every glass area of the window must be one flat, pure magenta color (#FF00FF) with no "
-               "reflections, no sky and no gradients, so that it can be replaced later. A plain light wall, a wooden floor "
-               "strip at the bottom, a small wall calendar on the left wall. Leave the lower-left third empty floor space "
-               "(a bed will be placed there later). No people, no bed, no text. 16:9.",
-               attach="主人公のちびキャラ（player_chibi）", kind="art",
-               note="窓のマゼンタの部分を抜いて、後ろで空の色（夜→朝焼け→朝）をコードで変え、月は左上から弧を描いて右下に沈み、日は左下から昇る。"
-                    "部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png"),
-        screen("day_skyline", "星見町のシルエット（窓の外の街）",
-               "A wide, flat silhouette of a busy Japanese city skyline: apartment buildings, an elevated train line, a "
-               "few billboards (shapes only) and a radio tower, all in a single solid dark navy color, on a plain white "
-               "background. Simple and clean, no details inside the silhouette, no text. Very wide, 4:1.",
-               kind="art",
-               note="寝ている部屋の窓の外、空の手前に置く街並み。夜は窓の明かりをコードで点ける。"
-                    "ファイル名：Backgrounds/day_skyline.png"),
     ]),
     ("イベントCG（物語の山場）", [
         screen("cg_prologue", "プロローグ（雨の中、ひとり佇む）",
