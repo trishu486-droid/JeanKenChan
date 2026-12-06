@@ -56,7 +56,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - 新しい敵：`en_wafuwafu`（たぬきの着ぐるみ。HP 180・Lv 4〜5）、`en_koyama`（HP 360・Lv 9）。数値は仮
 - **PC 側にお願いしたいこと**
   - **カバーの仕組み**：**宇宙人（`en_alien`）だけ**、フラグ `jakecchi_cover` が無いと手を全部読まれて必ず負けるようにする（どう作るかはロジック側で）。**洗脳されている人（小山 `en_koyama`、たぬき `en_wafuwafu`）は手を読まない**（ふつうの相手と同じ。2026-12-06 に決めた）。今のデータでは、カバーと `jakecchi_suspect` が同時に立つので、59日目の峠に来られるのはカバーを持っている人だけ
-  - 行き先「ジャンク屋」（`junk_shop`）の背景の絵。会話では `denkigai_alley` を出している
+  - ~~行き先「ジャンク屋」（`junk_shop`）の背景の絵~~ → 2026-12-06 に取り込んだ。会話も `junk_shop` にした（休業中の張り紙の場面だけ `denkigai_alley`、店の中に入ったら `junk_shop_night`）
   - 会話の背景の新しい id：`detention_room`（留置所の面会室）、`arena`（星見町のアリーナ。本戦・準決勝・決勝の会場。客席が見える）。絵が無ければ仮でよい
   - `gameOverOnLose` を読む（上の 8）
 
@@ -80,7 +80,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
 - 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
 - バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
-- 背景：`junk_shop`（ジャンク屋の店内。今は会話で `denkigai_alley`）、`detention_room`（留置所の面会室）
+- 背景：（`junk_shop`・`detention_room`・`arena`・`riverbank`・`family_restaurant`・`live_house`・`training` は 2026-12-06 に取り込んだ。夜の版 `junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night` もある。昼夜の切り替えは無いので、今は会話で名前を指定したときだけ出る）まだ：`park`、`dagashiya`・`hospital_rooftop`（なーちゃん。保留）、`festival`、`menu`
 - 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）
 - ジムのメニュー（`gym_bench` など）は絵が無いので、エリア `training` の絵が出る。使わなくなった `boxing_gym`・`sewing_class`・`sumo_dojo`・`gym` の絵を、スパーリングやランニングに回してもよい
 
