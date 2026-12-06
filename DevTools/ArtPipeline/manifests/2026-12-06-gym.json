@@ -1,0 +1,5 @@
+{"sheets": [
+  {"character": "player", "name": "bench", "src": "UPLOADS/bdb1a77c-image.jpg", "count": 2, "clearDivider": true, "align": "overlap"},
+  {"character": "player", "name": "sandbag", "src": "UPLOADS/ab3f5ca8-image.jpg", "count": 2, "align": "overlap"},
+  {"character": "player", "name": "sparring", "src": "UPLOADS/2418a1d0-image.jpg", "count": 2, "align": "overlap"}
+]}

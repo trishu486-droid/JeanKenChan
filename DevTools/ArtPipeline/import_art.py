@@ -6,6 +6,7 @@ manifest.json の形:
     {"characters": {"ribbon": "path/to/ribbon.jpg", ...},
      "backgrounds": {"denkigai": "path/to/day.jpg", ...},
      "concepts": {"battle": "path/to/battle.jpg", ...},
+     "ui": {"lime_phone": "path/to/phone.jpg"},   # UI の部品。まわりの背景だけ透明にして（中の白は残す）、絵のまわりで切る
      "variants": {"ribbon": {"smile": "path/to/smile.jpg", "staff_normal": "...", "chibi": "..."}},
      "keepEnclosed": []}   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
 
@@ -13,6 +14,7 @@ manifest.json の形:
 - キャラは灰色の背景を透明にして Assets/Art/Characters/<id>/<id>_normal.png に置く（画像の大きさはそのまま）
 - 背景は PNG にして Assets/Art/Backgrounds/<id>.png に置く
 - 画面イメージ（見た目の参考）は Art/Concept/ に置く
+- UI の部品は Assets/Art/UI/<id>.png に置く（スマホの白い画面のように、囲まれた白は消さない）
 """
 import json
 import shutil
@@ -103,6 +105,20 @@ def main(manifest_path):
         dest = ROOT / "Assets" / "Art" / "Backgrounds" / (bid + ".png")
         Image.open(src).convert("RGB").save(dest, optimize=True)
         print("background", bid, "->", dest.relative_to(ROOT))
+    for uid, src in manifest.get("ui", {}).items():
+        src = Path(src)
+        keep = ROOT / "Art" / "Source" / "ui" / (uid + src.suffix.lower())
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, keep)
+        img = cutout(src, remove_enclosed=False)
+        box = img.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+        margin = 8
+        img = img.crop((max(0, box[0] - margin), max(0, box[1] - margin),
+                        min(img.width, box[2] + margin), min(img.height, box[3] + margin)))
+        dest = ROOT / "Assets" / "Art" / "UI" / (uid + ".png")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        img.save(dest, optimize=True)
+        print("ui", uid, img.size, "->", dest.relative_to(ROOT))
     for name, src in manifest.get("concepts", {}).items():
         src = Path(src)
         dest = ROOT / "Art" / "Concept" / (name + src.suffix.lower())

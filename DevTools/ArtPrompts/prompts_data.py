@@ -803,7 +803,7 @@ SCREEN_GROUPS = [
                "eyes), wristwatch, colors and line style. Only one image. No speed lines, no dust, no shadow on the floor. "
                "Plain white background. No text.",
                attach="走るちびの1コマ目（player_run1）", kind="art",
-               note="1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。"
+               note="1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。2026-12-06 に2コマ目だけ頼み直したが、また同じ形だったので使っていない（急がない）。"
                     "今は1コマを上下に弾ませて走らせているので、無くても演出は成り立つ。2コマ目ができたら交互に出す。"
                     "土ぼこりや集中線はコードで足すので、絵には入れない。"
                     "ファイル名：Characters/player/player_run2.png"),
