@@ -355,6 +355,14 @@ if (!end.HasNextDay) { 夏休みおわり }
 - `PlaceDef.DateOnly` の場所は、普段のお出かけの一覧（`AvailablePlaces`・`AvailableSpots`）に出ない（Core で除いてある）
 - まだ dates.json のデータは無い（スマホ側で、りぼん・るんの話といっしょに書く）。無いうちは `AvailableDates()` が空なので、デートの欄は出さないか、空のままでよい
 
+### 19. 日常画面の手直し（2026-12-06 に決めた。PC 側で直してほしい）
+
+くわしくは decisions.md の「日常の画面の手直し」。
+
+- **列の見出しを消す**：`DailyScreen.MakeColumn` の「今日は？」「どこへ？」「（エリア）の」。札だけ並べる。見出しの分あいた高さは詰める
+- **左下のキーの案内を消す**（↑↓ 選ぶ・→ 次へ…）。バトル（`BattleSkin`）・ジャケッチの画面にも同じキーの案内があれば、そちらも消す。キーでの操作はそのまま
+- **郊外をやめた**（スマホ側でデータを直した）：places.json から `outskirts` を消し、`touge`（峠）と `riverbank`（河原）を `parent` の無いエリアにした。行き先の無いエリアなので、選ぶとそのまま行く（駅前広場と同じ）。背景は `touge.png`・`riverbank.png` がそのまま使われる。`outskirts.png` は使わなくなった（消さずに置いておく）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
