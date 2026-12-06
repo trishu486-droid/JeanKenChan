@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+  プロローグの画面の切り替えの見本（2026-12-06 に決めたチュートリアルの流れ）。
+  名前決定 → 暗転 → 雨の一枚絵（仮）で振られる → 暗転 → 夜のデンキ街であき → ヤンキー → バトルへ → 暗転 → 夜の家。
+  ?t=1.25 のように時刻（秒）を付けると、その瞬間で止めた絵になる。付けなければ繰り返し動く。
+-->
+<html lang="ja"><head><meta charset="utf-8"><title>プロローグの画面の切り替え</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.layer { position: absolute; inset: 0; }
+#name { background: url('file:///C:/claude/JeanKenChan/docs/mockups/name_entry_unity.png') center/cover; }
+#battle { background: url('file:///C:/claude/JeanKenChan/docs/mockups/battle_unity.png') center/cover; }
+
+/* 一枚絵（仮）：暗くした夜の街に雨、主人公、去っていく女性の影 */
+#cg { overflow: hidden; }
+#cg .street { position: absolute; inset: -40px; background: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/denkigai_night.png') center/cover;
+  filter: grayscale(.65) brightness(.42) blur(3px); }
+#cg .tint { position: absolute; inset: 0; background: linear-gradient(rgba(30, 50, 90, .55), rgba(10, 16, 34, .75)); }
+#cg .hero { position: absolute; left: 300px; top: 150px; height: 1250px; filter: brightness(.62) saturate(.55) contrast(1.05); }
+#cg .wet { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(transparent, rgba(120, 150, 200, .18)); }
+#her { position: absolute; left: 1290px; top: 520px; width: 200px; transform-origin: 50% 100%; }
+#cg .note { position: absolute; left: 40px; top: 30px; font-size: 22px; color: rgba(255, 244, 220, .55); }
+canvas { position: absolute; inset: 0; }
+
+/* 場所の背景 */
+#town { background: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/denkigai_night.png') center/cover; }
+#room { background: url('file:///C:/claude/JeanKenChan/Assets/Art/Backgrounds/room.png') center/cover; }
+#room::after { content: ''; position: absolute; inset: 0; background: rgba(10, 14, 45, .62); }
+.stand { position: absolute; top: 60px; height: 1180px; }
+
+/* 会話の欄（Unity の会話画面と同じ形） */
+#msg { left: 150px; top: 770px; width: 1620px; height: 270px; --sl: 30px; }
+#msg .face { position: absolute; left: 70px; top: 48px; width: 168px; height: 168px; border-radius: 50%;
+  border: 5px solid var(--cream); background-color: #2b2836; background-repeat: no-repeat; }
+#msg .text { position: absolute; left: 290px; top: 52px; right: 80px; font-size: 44px; line-height: 1.55; color: var(--cream); white-space: pre-wrap; }
+#msg.noface .text { left: 110px; }
+#msg .next { position: absolute; right: 70px; bottom: 34px; width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 20px solid var(--cream); }
+#tag { z-index: 5; left: 205px; top: 738px; height: 64px; padding: 0 34px 0 42px; display: flex; align-items: center; font-size: 36px; color: var(--ink);
+  background: var(--cream); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, .55)); }
+#tag::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: #ff4d5e; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+
+/* 日付の札 */
+#date { left: 52px; top: 36px; height: 64px; padding: 0 40px 0 44px; display: flex; align-items: center; font-family: Dela; font-size: 34px; color: var(--cream);
+  background: #1a1822; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, .55)); }
+#date::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: #ff4d5e; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+
+/* バトルへの切り替え：墨のななめの帯 */
+.slash { position: absolute; left: -400px; width: 2800px; height: 260px; background: var(--ink); transform-origin: 50% 50%; }
+#vs { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-family: Dela; font-size: 170px; color: #fff;
+  -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 10px 10px 0 #ff4d5e; }
+#bang { position: absolute; left: 1560px; top: 40px; font-family: Dela; font-size: 190px; color: #ff4d5e; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+
+#black { background: #000; }
+#press { position: absolute; left: 1278px; top: 793px; width: 236px; height: 78px; border: 8px solid var(--yellow); }
+
+/* 見本の説明（画面の外側の注記） */
+#cap { position: absolute; right: 26px; top: 22px; padding: 8px 20px; font-size: 24px; color: #fff; background: rgba(0, 0, 0, .62); border-left: 6px solid #ff4d5e; }
+#end { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Dela; font-size: 60px; color: var(--cream); }
+</style></head><body>
+<div id="name" class="layer"></div>
+<div id="press"></div>
+
+<div id="cg" class="layer">
+  <div class="street"></div><div class="tint"></div>
+  <svg id="her" viewBox="0 0 200 420">
+    <!-- 傘をさして去っていく女性の後ろ姿（影だけ。顔は出さない） -->
+    <path d="M10 120 Q100 20 190 120 Z" fill="#0b0d16"/>
+    <rect x="98" y="118" width="4" height="90" fill="#0b0d16"/>
+    <ellipse cx="100" cy="150" rx="22" ry="26" fill="#0b0d16"/>
+    <path d="M78 170 Q60 230 66 300 L134 300 Q140 230 122 170 Z" fill="#0b0d16"/>
+    <path d="M70 296 L130 296 L140 330 L60 330 Z" fill="#0b0d16"/>
+    <rect x="76" y="326" width="14" height="80" fill="#0b0d16"/>
+    <rect x="110" y="326" width="14" height="72" fill="#0b0d16"/>
+  </svg>
+  <img class="hero" src="file:///C:/claude/JeanKenChan/Assets/Art/Characters/player/player_normal.png">
+  <div class="wet"></div>
+  <canvas id="rain" width="1920" height="1080"></canvas>
+  <div class="note">一枚絵は仮（本物はこれから描く）</div>
+</div>
+
+<div id="town" class="layer">
+  <img id="aki" class="stand" src="file:///C:/claude/JeanKenChan/Assets/Art/Characters/aki/aki_grin.png">
+  <img id="yankee" class="stand" src="file:///C:/claude/JeanKenChan/Assets/Art/Characters/yankee/yankee_normal.png">
+  <div id="bang">！</div>
+</div>
+<div id="room" class="layer"></div>
+<img id="aki2" class="stand" src="file:///C:/claude/JeanKenChan/Assets/Art/Characters/aki/aki_normal.png">
+
+<div id="battle" class="layer"></div>
+<div id="wipe" class="layer"><div class="slash" id="s1"></div><div class="slash" id="s2"></div><div class="slash" id="s3"></div><div id="vs">ジャンブレ！</div></div>
+
+<div id="date" class="abs">8/1（木）</div>
+<div id="tag" class="abs">あき</div>
+<div id="msg" class="box"><div class="edge"></div><div class="fill"></div><div class="face"></div><div class="text"></div><div class="next"></div></div>
+
+<div id="black" class="layer"></div>
+<div id="end"></div>
+<div id="cap"></div>
+
+<script>
+const T = 24.5;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const IMG = 'file:///C:/claude/JeanKenChan/Assets/Art/Characters/';
+
+// 会話の行：[始まり, 終わり, 話し手, 顔の画像, 文]
+const LINES = [
+  [4.0, 7.0, '？？？', null, 'あなた、じゃんけん弱いもの。\n……さよなら。'],
+  [9.6, 12.0, 'あき', 'aki/aki_grin.png', 'じゃんけんが弱いからフラれた〜？\nそんなので決める女なんか、忘れろよ。'],
+  [12.0, 13.9, 'あき', 'aki/aki_grin.png', '奢ってやるからさ、ラーメン食いに行こうぜ！'],
+  [14.5, 16.4, 'ヤンキー', 'yankee/yankee_normal.png', 'おい、そこのしけた顔。\nジャケッチ付けてんなら、ジャンブレで勝負しろや！'],
+  [20.3, 22.2, 'あき', 'aki/aki_normal.png', '散々な目にあったな……。\n夏の終わりに大会がある。それを目指して特訓しようぜ'],
+];
+// 画面の説明（見本の注記）
+const CAPS = [
+  [0, 1.3, '1. 名前を決める'], [1.3, 2.6, '2. 暗転'], [2.6, 7.2, '3〜4. 一枚絵の上で振られる（画面の札は出さない）'],
+  [7.2, 8.4, '5. 暗転'], [8.4, 14.0, '6. 夜のデンキ街。あきが入ってくる'], [14.0, 16.4, '7. ヤンキー登場（画面がゆれる）'],
+  [16.4, 19.0, '7. バトルへ（チュートリアルのバトル）'], [19.0, 23.2, '8. 暗転 → 夜の家'], [23.2, 99, ''],
+];
+
+// 雨（時刻から位置を決めるので、止めた絵でも同じになる）
+const DROPS = Array.from({ length: 260 }, (_, i) => ({
+  x: (i * 7919) % 2200, y: (i * 104729) % 1300, s: 1400 + (i * 37) % 900, l: 30 + (i * 13) % 50, a: .18 + ((i * 17) % 10) / 30,
+}));
+function rain(t) {
+  const c = $('rain').getContext('2d');
+  c.clearRect(0, 0, 1920, 1080);
+  c.lineWidth = 2;
+  for (const d of DROPS) {
+    const y = (d.y + t * d.s) % 1300 - 120;
+    const x = (d.x - t * d.s * .18) % 2200;
+    const xx = x < -200 ? x + 2200 : x;
+    c.strokeStyle = `rgba(200,220,255,${d.a})`;
+    c.beginPath(); c.moveTo(xx, y); c.lineTo(xx - d.l * .18, y + d.l); c.stroke();
+  }
+}
+
+function show(id, v) { $(id).style.opacity = v; $(id).style.display = v > 0 ? '' : 'none'; }
+
+function face(el, file) {
+  if (!file) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  // 立ち絵（1696x2528）の頭のあたりを丸く切りぬく
+  el.style.backgroundImage = `url('${IMG + file}')`;
+  el.style.backgroundSize = '690px auto';
+  el.style.backgroundPosition = '-262px -42px';
+}
+
+function render(t) {
+  // 名前入力 → 決定
+  show('name', 1 - (t >= 1.3 ? 1 : 0));
+  show('press', t > 0.7 && t < 1.3 ? (Math.floor(t * 8) % 2 ? 1 : .35) : 0);
+
+  // 一枚絵：暗転からゆっくり浮かぶ。少しずつ寄る。女性は遠ざかる
+  const cgOn = t >= 2.6 && t < 8.4;
+  show('cg', cgOn ? 1 : 0);
+  if (cgOn) {
+    const z = 1 + seg(t, 2.6, 8.4) * .05;
+    $('cg').style.transform = `scale(${z})`;
+    const w = seg(t, 2.6, 7.6);
+    $('her').style.transform = `translate(${w * 120}px, ${-w * 30}px) scale(${1 - w * .35})`;
+    $('her').style.opacity = 1 - seg(t, 6.6, 7.4);
+    rain(t);
+  }
+
+  // 夜のデンキ街：あきが右から入ってくる → ヤンキーが入ってきて、あきが左へ
+  const townOn = t >= 8.4 && t < 17.2;
+  show('town', townOn ? 1 : 0);
+  if (townOn) {
+    const a = easeOut(seg(t, 9.0, 9.5));
+    const ay = easeInOut(seg(t, 14.0, 14.4));
+    $('aki').style.left = (1200 - a * 590 - ay * 380) + 'px';
+    $('aki').style.opacity = a;
+    const y = easeOut(seg(t, 14.0, 14.35));
+    $('yankee').style.left = (1920 - y * 860) + 'px';
+    $('yankee').style.opacity = y;
+    const shake = t > 14.0 && t < 14.5 ? Math.sin(t * 90) * 18 * (1 - seg(t, 14.0, 14.5)) : 0;
+    $('town').style.transform = `translate(${shake}px, ${shake * .4}px)`;
+    show('bang', t > 14.0 && t < 14.7 ? 1 : 0);
+    $('bang').style.transform = `scale(${1.6 - easeOut(seg(t, 14.0, 14.2)) * .6})`;
+  }
+
+  // バトルへ：墨の帯が3本ななめに入って画面をうめ、「ジャンブレ！」→ バトルの画面
+  const wipeOn = t >= 16.4 && t < 17.6;
+  show('wipe', wipeOn ? 1 : 0);
+  if (wipeOn) {
+    const ins = [easeOut(seg(t, 16.4, 16.62)), easeOut(seg(t, 16.48, 16.7)), easeOut(seg(t, 16.56, 16.78))];
+    const out = easeInOut(seg(t, 17.25, 17.6));
+    [['s1', 120], ['s2', 410], ['s3', 700]].forEach(([id, top], i) => {
+      const dir = i % 2 ? 1 : -1;
+      $(id).style.top = top + 'px';
+      $(id).style.height = '330px';
+      $(id).style.transform = `rotate(-9deg) translateX(${dir * (1 - ins[i]) * 2600 + dir * out * -2600}px)`;
+    });
+    $('vs').style.opacity = seg(t, 16.75, 16.85) - seg(t, 17.2, 17.3);
+    $('vs').style.transform = `scale(${1.4 - easeOut(seg(t, 16.75, 16.95)) * .4}) rotate(-6deg)`;
+  }
+  show('battle', t >= 17.2 && t < 19.0 ? 1 : 0);
+
+  // 夜の家
+  show('room', t >= 19.6 ? 1 : 0);
+  const a2 = easeOut(seg(t, 20.0, 20.4));
+  show('aki2', t >= 19.6 && t < 23.2 ? a2 : 0);
+  $('aki2').style.left = (1100 - a2 * 440) + 'px';
+
+  // 日付の札：場所の場面だけ（一枚絵とバトルでは出さない）
+  const dateOn = (t >= 8.9 && t < 16.4) || (t >= 20.0 && t < 23.2);
+  show('date', dateOn ? 1 : 0);
+
+  // 会話の欄
+  const line = LINES.find(l => t >= l[0] && t < l[1]);
+  const box = line ? 1 : 0;
+  show('msg', box); show('tag', box);
+  if (line) {
+    const up = easeOut(seg(t, line[0], line[0] + .25));
+    const prev = LINES.find(l => Math.abs(l[1] - line[0]) < .01);
+    const slide = prev ? 0 : (1 - up) * 60;
+    $('msg').style.transform = `translateY(${slide}px)`;
+    $('tag').style.transform = `translateY(${slide}px)`;
+    $('msg').style.opacity = prev ? 1 : up;
+    $('tag').style.opacity = prev ? 1 : up;
+    $('tag').textContent = line[2];
+    face(document.querySelector('#msg .face'), line[3]);
+    $('msg').classList.toggle('noface', !line[3]);
+    const n = Math.floor((t - line[0] - .2) * 24);
+    $('msg').querySelector('.text').textContent = line[4].slice(0, Math.max(0, n));
+    $('msg').querySelector('.next').style.opacity = n >= line[4].length && Math.floor(t * 3) % 2 ? 1 : 0;
+  }
+
+  // 暗転（黒の幕）
+  const k = Math.max(
+    seg(t, 1.3, 1.8) * (1 - seg(t, 2.6, 3.8)),     // 名前 → 一枚絵（ゆっくり浮かぶ）
+    seg(t, 7.2, 7.9) * (1 - seg(t, 8.4, 9.0)),     // 一枚絵 → 夜のデンキ街
+    seg(t, 18.6, 19.1) * (1 - seg(t, 19.6, 20.1)), // バトル → 夜の家
+    seg(t, 22.6, 23.2)                              // 夜の家 → 次の日へ
+  );
+  show('black', k);
+  $('end').textContent = t >= 23.3 ? '→ 日付が変わる演出 → 2日目の朝、あきから LIME' : '';
+  $('end').style.opacity = seg(t, 23.3, 23.7);
+
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]);
+  $('cap').textContent = cap ? cap[2] : '';
+  $('cap').style.display = cap && cap[2] ? '' : 'none';
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has('t')) {
+  render(parseFloat(q.get('t')));
+} else {
+  const start = performance.now();
+  (function loop(now) { render(((now - start) / 1000) % T); requestAnimationFrame(loop); })(start);
+}
+</script>
+</body></html>
