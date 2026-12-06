@@ -103,3 +103,20 @@
 .jk-icon--arts_special {
     background-image: url("/Assets/Art/UI/Icons/icon_arts_special.png");
 }
+
+/* ジムのメニュー（色の面は上がるものの色。DailyScreen.cs で決める） */
+.jk-icon--bench {
+    background-image: url("/Assets/Art/UI/Icons/icon_bench.png");
+}
+
+.jk-icon--sandbag {
+    background-image: url("/Assets/Art/UI/Icons/icon_sandbag.png");
+}
+
+.jk-icon--sparring {
+    background-image: url("/Assets/Art/UI/Icons/icon_sparring.png");
+}
+
+.jk-icon--running {
+    background-image: url("/Assets/Art/UI/Icons/icon_running.png");
+}

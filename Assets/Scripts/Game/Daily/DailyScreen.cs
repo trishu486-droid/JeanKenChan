@@ -95,6 +95,15 @@ namespace JeanKenChan.Game.Daily
         /// <summary>1列目の絵（ButtonIcons）。</summary>
         private static readonly string[] TopIcons = { "goout", "jakecchi", "status", "affection", "lime", "save" };
 
+        /// <summary>アイコンを付ける行き先（ジムのメニュー）。色の面は種類の色ではなく、上がるものの色（<see cref="SpotIconColor"/>）。</summary>
+        private static readonly Dictionary<string, string> SpotIcons = new Dictionary<string, string>
+        {
+            { "gym_bench", "bench" }, { "gym_sandbag", "sandbag" }, { "gym_sparring", "sparring" }, { "gym_running", "running" },
+        };
+
+        /// <summary>選んでいるカードのまわりの白い光（チョキの黄の面と、選んでいる黄色を見分けるため）。</summary>
+        private static readonly Color CursorGlow = Rgba(255, 255, 255, 0.9f);
+
         private static readonly string[] TopButtons = { null, "開く", "見る", "見る", "電話する", "セーブする" };
 
         [SerializeField]
@@ -631,7 +640,15 @@ namespace JeanKenChan.Game.Daily
                     for (var i = 0; i < spots.Count; i++)
                     {
                         var spot = spots[i];
-                        column3.Add(MakeCard(2, i, ShortName(spot.Name), SubName(spot.Name) ?? TrainsText(spot), _art != null ? _art.Background(spot.Id) : null, spot.Name, false));
+                        var sub = SubName(spot.Name) ?? TrainsText(spot);
+                        if (SpotIcons.TryGetValue(spot.Id, out var spotIcon))
+                        {
+                            column3.Add(MakeCard(2, i, ShortName(spot.Name), sub, null, spot.Name, true, spotIcon, SpotIconColor(spot)));
+                        }
+                        else
+                        {
+                            column3.Add(MakeCard(2, i, ShortName(spot.Name), sub, _art != null ? _art.Background(spot.Id) : null, spot.Name, false));
+                        }
                     }
                 }
             }
@@ -656,8 +673,11 @@ namespace JeanKenChan.Game.Daily
             return column;
         }
 
-        /// <summary>カード1枚。plain なら左に種類の色のブロックと絵（ButtonIcons。icon が無ければ細い赤のブロック）、そうでなければ場所の絵（無ければ頭の1文字）。</summary>
-        private JkShape MakeCard(int column, int index, string name, string sub, Texture2D image, string letterSource, bool plain, string icon = null)
+        /// <summary>
+        /// カード1枚。plain なら左に種類の色のブロックと絵（ButtonIcons。iconColor があればその色。icon が無ければ細い赤のブロック）、
+        /// そうでなければ場所の絵（無ければ頭の1文字）。選んでいるカードは黄色に塗り、右にずらし、まわりを白く光らせる。
+        /// </summary>
+        private JkShape MakeCard(int column, int index, string name, string sub, Texture2D image, string letterSource, bool plain, string icon = null, Color? iconColor = null)
         {
             var cursor = _focus == column && _cursor[column] == index;
             var path = _focus > column && _cursor[column] == index;
@@ -671,6 +691,8 @@ namespace JeanKenChan.Game.Daily
             card.ShadowOffset = cursor ? new Vector2(8, 8) : new Vector2(6, 6);
             if (cursor)
             {
+                card.Glow = CursorGlow;
+                card.GlowSize = 10;
                 card.style.translate = new Translate(14, 0);
             }
 
@@ -680,7 +702,9 @@ namespace JeanKenChan.Game.Daily
             float block;
             if (plain && icon != null)
             {
-                block = ButtonIcons.Attach(card, icon, 62, 48);
+                block = iconColor.HasValue
+                    ? ButtonIcons.Attach(card, icon, iconColor.Value, 62, 48)
+                    : ButtonIcons.Attach(card, icon, 62, 48);
             }
             else if (plain)
             {
@@ -959,6 +983,12 @@ namespace JeanKenChan.Game.Daily
                 default:
                     return "パー";
             }
+        }
+
+        /// <summary>ジムのメニューのアイコンの面の色：鍛える手の色、手でなければ（ランニング＝メモリ）紫。</summary>
+        private static Color SpotIconColor(PlaceDef place)
+        {
+            return place.TrainsHand.HasValue ? HandColor(place.TrainsHand.Value) : ButtonIcons.Gear;
         }
 
         private static Color HandColor(Hand hand)
