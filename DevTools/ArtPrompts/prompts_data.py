@@ -387,55 +387,60 @@ CHARACTERS = [
         note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
     dict(
-        id="edgar", name="エドガー", full="（電器店の店主）", age=55, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
-        color=("さび色", "#B5562B"), point="額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン",
+        id="edgar", name="エドガー", full="（ジャンク屋の店主）", age=41, role="攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）",
+        color=("ネオングリーンとさび色", "#7CFC4A"), point="ネオングリーンのモヒカンと、両腕にじゃらじゃら巻いた分解途中のスマートウォッチ",
         pos="his",
-        pose=("leaning slightly toward the viewer with a sly, mischievous grin, one hand raised with the index finger up as "
-              "if saying \"listen\", the other hand holding a small screwdriver."),
-        body=("a tall, lanky, eccentric foreign man in his mid-50s who runs a cluttered junk electronics shop. He looks "
-              "a little suspicious at first glance but is clearly harmless and lovable. Clearly middle-aged, not young: visible wrinkles, smile lines and crow's feet. Pale skin with a "
-              "slightly ruddy nose, wild curly gray hair sticking out in every direction, a big bushy gray mustache, thick eyebrows, "
-              "and lively light-green eyes. Small round dark-tinted glasses perched low on his nose, and a pair of brass "
-              "workshop goggles with a flip-down magnifying lens pushed up on his forehead. A faded rust-orange "
-              "short-sleeve work shirt with rolled cuffs, a heavy dark brown canvas work apron full of pockets stuffed "
-              "with screwdrivers, pliers and coiled wires, baggy olive work pants, and scuffed brown work boots. A "
-              "few small burn marks and solder stains on the apron. An original character, not resembling any famous "
-              "scientist character from anime, film, or video games."),
+        pose=("leaning toward the viewer with a huge, mischievous grin, one hand raised in a dramatic \"listen to this!\" "
+              "gesture with the index finger up, the other hand twirling a soldering iron like a gunslinger."),
+        body=("a tall, wiry, wildly eccentric man around 40 who runs a cluttered junk electronics shop and is obsessed with "
+              "UFOs and gadgets. Loud, theatrical and unforgettable, a little suspicious at first glance but clearly "
+              "lovable. A neon-green mohawk with shaved sides, thick sideburns, a sharp jaw with stubble, wide light-green "
+              "eyes full of excitement, and a big toothy grin. Chunky orange-lensed welding goggles pushed up on his "
+              "forehead and a tiny homemade antenna clipped over one ear. A rust-orange mechanic's jumpsuit with the top "
+              "half pulled down and tied at the waist by the sleeves, over a black tank top; a work belt with a soldering "
+              "iron holstered like a pistol, pliers and coiled wires; heavy, scuffed boots. Both forearms are covered in "
+              "several opened-up smartwatches and cable bracelets, and fingerless work gloves. Patches shaped like "
+              "planets, rockets and a flying saucer (pictures only, no text) on the jumpsuit. An original character, not "
+              "resembling any famous character from anime, film or video games."),
         expressions=[],
         extras=[],
         chibi=None,
-        note="どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。",
+        note="どこの国の人かは決めない（見た目で国籍を決めつけない）。2026-12-06：おじいさんすぎて地味だったので、40歳くらいの濃いキャラにした。UFOとガジェットのオタク。",
     ),
     dict(
         id="balloongirl", name="風船の女の子", full="（名前は出さない）", age=7, role="攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）",
-        color=("赤", "#E0413A"), point="赤い風船と、赤いリボンの麦わら帽子",
+        color=("赤（風船）と黄色", "#E0413A"), point="赤い風船と、麦わら帽子",
         pos="her", child=True,
-        pose="standing with her feet together, holding the string of one red balloon in one hand and making a proud V sign with the other.",
-        body=("an ordinary, cheerful little girl about 7 years old who lives in the neighborhood. Short black hair in a "
-              "simple bob with straight bangs, big round dark-brown eyes, and slightly sunburned cheeks. A straw hat "
-              "with a red ribbon, a plain white short-sleeve T-shirt, a red pinafore skirt with shoulder straps, white "
-              "socks, and red sandals. One red balloon on a white string floats above her. A plain, everyday summer "
-              "look that is easy to remember, not flashy. An original design, not resembling any famous anime character."),
+        pose="standing with her feet apart, holding the string of one red balloon in one hand and making a proud V sign with the other.",
+        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood, sporty and sunburned "
+              "from playing outside all summer. Black hair in two short, bouncy pigtails tied with yellow hair ties, a few "
+              "loose strands, big round dark-brown eyes, a band-aid on one cheek. A straw hat with a yellow ribbon pushed "
+              "back on her head, a sunny yellow short-sleeve T-shirt with a small sunflower print, light-blue denim "
+              "overall shorts, white socks, and colorful sneakers. One red balloon on a white string floats above her. "
+              "A bright, cheerful, active summer look. Not a skirt, not a white blouse with a red skirt, nothing that "
+              "looks like a ghost story or a doll. An original design, not resembling any famous anime character."),
         expressions=[],
         extras=[],
         chibi=None,
-        note="子どもの頭身（約4.5頭身）。名前は出さない。",
+        note="子どもの頭身（約4.5頭身）。名前は出さない。2026-12-06：赤いスカートだと「トイレの花子さん」っぽく見えるので、黄色いTシャツとデニムのショートオーバーオールにした。赤は風船だけ。",
     ),
     dict(
-        id="koyama", name="小山", full="小山 昴（こやま すばる）", age=52, role="攻略対象外・星見電機の社長（宇宙人に洗脳されている。59日目に戦う）",
-        color=("くすんだ紺", "#3B4A63"), point="くたびれたスーツと、首から下げた小さな双眼鏡",
+        id="koyama", name="小山", full="小山 昴（こやま すばる）", age=32, role="攻略対象外・星見電機の若社長（宇宙人に洗脳されている。59日目に戦う）",
+        color=("濃紺と銀", "#1F2A44"), point="仕立てのいい濃紺のスーツと、襟の小さな星のピンバッジ",
         pos="his",
-        pose="standing with a slight stoop, hands folded in front of him, giving a polite, gentle smile to the viewer.",
-        body=("a kind-looking, tired Japanese company president in his early 50s who loves stargazing. Clearly middle-aged: "
-              "thinning neatly combed gray-black hair, visible wrinkles, slight bags under his gentle dark-brown eyes, "
-              "thin wire-rimmed glasses. A worn, slightly wrinkled dark navy suit with a loosened gray tie, a white shirt, "
-              "and old but polished black shoes. A small pair of compact binoculars hangs from a strap around his neck. "
-              "A plain, modest man who looks harmless and a little lonely, not a villain. An original design, not "
-              "resembling any famous anime or real person."),
+        pose=("standing confidently with one hand in his trouser pocket, the other hand lightly adjusting his cuff so that "
+              "a sleek black smartwatch shows on his wrist, giving the viewer a calm, charming smile."),
+        body=("a cool, handsome 32-year-old elite young company president, the founder of a fast-growing local smartwatch "
+              "maker, like the stylish young CEO in a TV drama. Neatly styled glossy black hair with a clean side part and "
+              "a few loose strands over the forehead, sharp but gentle deep-indigo eyes, a clean-shaven, refined face. No "
+              "glasses. A perfectly tailored dark navy three-piece suit with a crisp white shirt and a slim silver-gray tie, "
+              "a tiny silver star-shaped pin on his lapel (he loves stargazing), polished black leather shoes, and a sleek "
+              "black smartwatch on his left wrist. Smart, charismatic and a little mysterious, but not evil-looking. "
+              "An original design, not resembling any famous anime character or real person."),
         expressions=[],
         extras=[],
-        chibi=("the same worn navy suit, wire-rimmed glasses and binoculars, with faintly glowing blue eyes", "choki"),
-        note="バトルのちびキャラは、洗脳されている姿（目が青く光る）。立ち絵の「うつろ（blank）」も目が青く光る。",
+        chibi=("the same tailored navy three-piece suit, the star lapel pin and the black smartwatch, with faintly glowing blue eyes", "choki"),
+        note="バトルのちびキャラは、洗脳されている姿（目が青く光る）。立ち絵の「うつろ（blank）」も目が青く光る。2026-12-06：くたびれたおじさんから、かっこいいエリート若社長に変えた。",
     ),
     dict(
         id="prince", name="ジャン王子", full="王寺 煌（おうじ きらめき）", age=22, role="対戦相手・本戦1回戦（黄色い声援のアイドル王子。ネタ枠）",
@@ -619,7 +624,7 @@ STANDING_ORDER = [
     ("alien", "見た目は仮"),
     ("edgar", ""),
     ("balloongirl", "子どもの頭身になっているか確かめる"),
-    ("koyama", "悪人顔にしない。59日目の目が青く光る差分も作る"),
+    ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
     ("prince", "本戦1回戦。ネタ寄り"),
     ("kazumi", "準決勝"),
 ]
@@ -1449,8 +1454,8 @@ EXPRESSION_SETS = {
          "arms uncrossed, one hand slowly raised in front of him as if about to throw a hand"),
     ],
     "koyama": [
-        ("笑顔（星の話）", "smile", "a warm, happy smile like a boy talking about his hobby",
-         "pointing up at the sky with one finger, the binoculars in his other hand"),
+        ("笑顔（星の話）", "smile", "a warm, boyish smile, as if talking about his favorite hobby",
+         "pointing up at the sky with one finger, his suit jacket unbuttoned"),
         ("さみしい", "sad", "a sad, apologetic smile, eyes downcast", "head bowed slightly, hands folded in front of him"),
         ("うつろ（洗脳）", "blank", "an empty, expressionless face, his eyes glowing a faint, eerie blue",
          "standing perfectly straight, arms hanging stiffly at his sides, the watch on his wrist glowing blue"),
@@ -1471,18 +1476,18 @@ EXPRESSION_SETS = {
          "standing stiffly with both hands raised slightly, looking away to the side"),
     ],
     "edgar": [
-        ("得意げ", "happy", "a proud, beaming grin with his chest puffed out",
-         "hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket"),
+        ("得意げ", "happy", "a proud, beaming toothy grin with his chest puffed out",
+         "hands on his hips, chest puffed out, the soldering iron back in its holster"),
         ("落ち込む（ノー…）", "sad", "dismayed and heartbroken, eyebrows drooping, mouth open in a silent \"no\"",
-         "both hands pressed against his cheeks, shoulders slumped"),
-        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the magnifying lens of his goggles flipped down over one eye",
-         "holding the small screwdriver up and examining it closely"),
+         "both hands pressed against his cheeks, shoulders slumped, mohawk drooping a little"),
+        ("真剣（機械の話）", "serious", "suddenly sharp and serious, the orange welding goggles pulled down over his eyes",
+         "holding a tiny circuit board up to the light with tweezers"),
     ],
     "balloongirl": [
         ("にっこり（勝った）", "happy", "a big, proud smile showing a missing front tooth",
          "holding the balloon string up high with one hand and waving with the other"),
         ("さみしい（しぼんだ風船）", "sad", "quiet and lonely, looking down",
-         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching her skirt"),
+         "holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching the strap of her overalls"),
     ],
     "shal": [
         ("笑顔", "smile", "a wide, energetic smile", "holding his smartphone up as if filming, other hand waving big"),
@@ -1509,14 +1514,16 @@ KEEP_DETAILS = {
              "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
-    "edgar": ("wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a "
-              "magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools"),
-    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with "
-                    "a red ribbon; white T-shirt; red pinafore skirt; red sandals"),
+    "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
+              "forehead; tiny antenna over one ear; rust-orange jumpsuit tied at the waist over a black tank top; soldering iron in "
+              "a holster; opened-up smartwatches on both forearms; fingerless gloves"),
+    "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; black hair in two short pigtails with yellow hair ties; dark-brown "
+                    "eyes; band-aid on one cheek; straw hat with a yellow ribbon; yellow T-shirt with a small sunflower print; light-blue "
+                    "denim overall shorts; colorful sneakers"),
     "champion": ("slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped "
                  "halfway; old athletic tape on the right wrist"),
-    "koyama": ("thinning combed gray-black hair; thin wire-rimmed glasses; worn dark navy suit with a loosened gray tie; compact "
-               "binoculars on a neck strap; a black smartwatch on his left wrist"),
+    "koyama": ("glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white "
+               "shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist"),
     "prince": ("wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink "
                "scarf; white gloves; white boots; one red rose"),
     "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
