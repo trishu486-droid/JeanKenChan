@@ -321,7 +321,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 
 ### 17. ジムの特訓と LIME の通話の演出（2026-12-06 に決めた。PC 側で作ってほしい）
 
-くわしくは decisions.md の「ジムの特訓の演出」「LIME の通話の見せ方」。動きの見本：ジム https://claude.ai/artifact/6DTHS5KByXCXsZi78srcE5 ・LIME https://claude.ai/artifact/PHx8teTNBEymJnbqFnGobe （A）
+くわしくは decisions.md の「ジムの特訓の演出」「LIME の通話の見せ方」。動きの見本：ジム https://claude.ai/artifact/6DTHS5KByXCXsZi78srcE5 ・LIME https://claude.ai/artifact/XhgSmPG31mrA42dPpjDoTe （かかってくる・かける。3案の見比べは https://claude.ai/artifact/PHx8teTNBEymJnbqFnGobe で A に決めた）
 
 - **ジム**：日付が変わる演出の枠（`sleep_panel` と同じ白い縁の 4:3）を使い回す。中の背景はメニューごとの `gym_panel_bench` / `gym_panel_sandbag` / `gym_panel_sparring` / `gym_panel_running`（ちびと同じ絵柄。`Assets/Art/Backgrounds/`。4つとも取り込み済み）。**枠が出ているあいだも下の会話の欄を出す**（「ベンチプレスで、みっちり鍛えた。」など）。ちびの2コマ（`player_bench1/2`・`player_sandbag1/2`・`player_sparring1/2`。取り込み済み・2コマとも同じ大きさで位置がそろえてある）を0.28秒ずつ交互。ランニングは `player_treadmill1/2/3` を 1→2→3→2 の順に0.18秒ずつ（3コマとも取り込み済み・ランニングマシンの位置でそろえてある。擬音「タッタッ」は2コマ分ずつ出したり消したりする）。特訓は0.9秒（いつも）。そのあと経験値の札と `se_exp_up`、会話の欄に一言。ちびの絵がまだ無いメニューは、`player_chibi` を弾ませておく
 - **日付が変わる演出の変更**（2026-12-06）：寝ている枠が出るのといっしょに、下の会話の欄も出して「今日はもう寝よう。」。会話の欄と重ならないように、枠は少し上に（画面の高さの 40% あたりを中心に、幅は画面の 44% くらい。ジムの枠も同じ）。枠が消えるのに合わせて会話の欄も消し、日常画面のコマンドを出す
