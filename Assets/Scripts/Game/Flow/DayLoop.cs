@@ -9,6 +9,7 @@ using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
+using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Battle;
 using JeanKenChan.Game.Daily;
@@ -392,7 +393,7 @@ namespace JeanKenChan.Game.Flow
             {
                 var calendar = _session.Calendar;
                 var dateLabel = calendar.DateLabel;
-                _screen.SetHud(dateLabel);
+                _screen.SetHud(WeekdayColors.HudLabel(calendar)); // 土日は曜日の字に色
                 PlayMusic(MusicIds.Morning(calendar));
 
                 if (_resumeAtAction)

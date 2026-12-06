@@ -240,7 +240,7 @@ namespace JeanKenChan.Game.Daily
             var toWeekday = calendar.WeekdayLabel;
 
             _date.text = fromDate;
-            _dowLabel.text = fromWeekday;
+            SetWeekday(fromWeekday);
             _leftHolder.Clear();
             _columns.Clear();
             _detail.Clear();
@@ -305,7 +305,7 @@ namespace JeanKenChan.Game.Daily
                     {
                         flipped = true;
                         _date.text = toDate;
-                        _dowLabel.text = toWeekday;
+                        SetWeekday(toWeekday);
                     }
 
                     var squash = flip < FlipHalf ? 1f - flip / FlipHalf : (flip - FlipHalf) / FlipHalf;
@@ -322,7 +322,7 @@ namespace JeanKenChan.Game.Daily
 
             // 飛ばしたときも、最後の形にそろえる
             _date.text = toDate;
-            _dowLabel.text = toWeekday;
+            SetWeekday(toWeekday);
             _date.style.scale = Scale.None();
             _dow.style.scale = Scale.None();
             SetBackgroundImage(_background, roomId);
@@ -631,7 +631,7 @@ namespace JeanKenChan.Game.Daily
         {
             var calendar = _session.Calendar;
             _date.text = calendar.Month + "/" + calendar.DayOfMonth;
-            _dowLabel.text = calendar.WeekdayLabel;
+            SetWeekday(calendar.WeekdayLabel);
 
             // 「決勝まであと何日」は出さない（2026-12-05。決勝の日は最初に伝えて、あとはカレンダーで見る）。決勝の当日だけ札を出す
             _leftHolder.Clear();
@@ -1119,6 +1119,16 @@ namespace JeanKenChan.Game.Daily
                     Back();
                 }
             });
+        }
+
+        /// <summary>曜日の札の字と色（平日は墨・土は青・日は赤。WeekdayColors）。</summary>
+        private void SetWeekday(string weekday)
+        {
+            _dowLabel.text = weekday;
+            var color = WeekdayColors.Badge(weekday);
+            _dow.FillA = color;
+            _dow.FillB = color;
+            _dow.Redraw();
         }
 
         private static JkShape InkShape(Color fill, float border, Vector2 shadowOffset, Color shadow)
