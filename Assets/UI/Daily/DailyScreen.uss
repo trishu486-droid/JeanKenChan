@@ -367,3 +367,15 @@
     color: rgb(255, 244, 220);
     text-shadow: 2px 2px 0 rgb(21, 20, 27);
 }
+
+/* ---- 日付が変わる演出の、下の会話の欄（会話画面のメッセージウィンドウと同じ見た目。板は InkWindow が敷く） ---- */
+
+.dl-sleep-text {
+    font-size: 40px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-Medium.ttf");
+    color: rgb(255, 244, 220);
+    white-space: normal;
+    -unity-text-align: upper-left;
+    padding: 0;
+    margin: 0;
+}

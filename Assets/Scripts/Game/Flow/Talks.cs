@@ -42,7 +42,7 @@ namespace JeanKenChan.Game.Flow
             };
             var nodes = new List<DialogueNode>
             {
-                Line(null, "LIME で、あきに電話した。"),
+                new DialogueNode { Text = "LIME で、あきに電話した。", Call = Aki },
                 Line(Aki, Pick(greetings, random)),
                 Line("player", "今日、どこか面白そうなとこあるか？"),
             };

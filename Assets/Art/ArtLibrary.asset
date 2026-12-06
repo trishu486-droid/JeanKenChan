@@ -163,12 +163,20 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: add4cf07b89f1df4cb9b8ab258a05fc5, type: 3}
   - Key: otaku_normal
     Texture: {fileID: 2800000, guid: 3731ca1dd1b215f4896d571be16feadd, type: 3}
+  - Key: player_bench1
+    Texture: {fileID: 2800000, guid: 5643209b7109fdd48af171f7241735c0, type: 3}
+  - Key: player_bench2
+    Texture: {fileID: 2800000, guid: d62e8d5a00728c143a8428cec94f6b1b, type: 3}
   - Key: player_chibi
     Texture: {fileID: 2800000, guid: ac322c5786252db40bcf4b61fda6f100, type: 3}
   - Key: player_normal
     Texture: {fileID: 2800000, guid: b3aa732bc84163d4592a691b302dee74, type: 3}
   - Key: player_run1
     Texture: {fileID: 2800000, guid: 4918e843ad2c22641ae7ad5e89b9d5b6, type: 3}
+  - Key: player_sandbag1
+    Texture: {fileID: 2800000, guid: d35df13892c51c94abb36051ba550673, type: 3}
+  - Key: player_sandbag2
+    Texture: {fileID: 2800000, guid: 65d7506fa5bbc4941a57c0e3684d3e21, type: 3}
   - Key: player_shock
     Texture: {fileID: 2800000, guid: c4aa07e4d88ae644dbf373305af08d46, type: 3}
   - Key: player_sleep1
@@ -177,6 +185,16 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 3438c5a38437770448d881e3985d4500, type: 3}
   - Key: player_smile
     Texture: {fileID: 2800000, guid: 6219f5751fc89c842afb089e3f0d446b, type: 3}
+  - Key: player_sparring1
+    Texture: {fileID: 2800000, guid: db256b64e784c6940bca359936f6e93d, type: 3}
+  - Key: player_sparring2
+    Texture: {fileID: 2800000, guid: 23abc336b1354d5409e6465ae22dba65, type: 3}
+  - Key: player_treadmill1
+    Texture: {fileID: 2800000, guid: f005552a832cf3740a89f4d962314d37, type: 3}
+  - Key: player_treadmill2
+    Texture: {fileID: 2800000, guid: ea57926d010435148864c0eaec15e3e6, type: 3}
+  - Key: player_treadmill3
+    Texture: {fileID: 2800000, guid: 18bcc495159a4c44bb378872870fff68, type: 3}
   - Key: prince_chibi
     Texture: {fileID: 2800000, guid: 6aaa4032714d71243b2b66b87db129d0, type: 3}
   - Key: prince_normal
@@ -290,6 +308,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: a652663dcbf18ed459dcc958db0b38a8, type: 3}
   - Key: gym
     Texture: {fileID: 2800000, guid: 31b8b048d0a1fb94689a89c6b5274d66, type: 3}
+  - Key: gym_panel_bench
+    Texture: {fileID: 2800000, guid: a749911a6f0dd2444a0b1cad9c1858d1, type: 3}
+  - Key: gym_panel_running
+    Texture: {fileID: 2800000, guid: 2c6e70c0600ef2b4595d9dd52b6b42ba, type: 3}
+  - Key: gym_panel_sandbag
+    Texture: {fileID: 2800000, guid: b7443c3924ff299449b8b574120a3156, type: 3}
+  - Key: gym_panel_sparring
+    Texture: {fileID: 2800000, guid: ad755bda57b09de4b95ddadee8e9696e, type: 3}
   - Key: junk_shop
     Texture: {fileID: 2800000, guid: 656da692edc6b8543a23b2e80e608279, type: 3}
   - Key: junk_shop_night

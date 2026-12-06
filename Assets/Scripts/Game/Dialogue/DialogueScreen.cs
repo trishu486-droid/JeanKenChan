@@ -29,7 +29,7 @@ namespace JeanKenChan.Game.Dialogue
     /// ななめの形は USS では出せないので、<see cref="JkShape"/> を部品の下に敷く（<see cref="Skin"/>）。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class DialogueScreen : MonoBehaviour
+    public sealed partial class DialogueScreen : MonoBehaviour
     {
         private const string HiddenClass = "is-hidden";
         private const string NarrationClass = "is-narration";
@@ -99,7 +99,10 @@ namespace JeanKenChan.Game.Dialogue
         /// </summary>
         /// <param name="player">再生する会話（GameSession.CreateDialoguePlayer で作る。選択肢の効果は進行状況に反映される）。</param>
         /// <param name="backgroundId">背景（Art/Backgrounds のファイル名）。null なら背景なし。</param>
-        public void Play(GameDatabase database, DialoguePlayer player, string backgroundId, Action onFinished = null)
+        /// <param name="outgoingCall">
+        /// 主人公からかける電話（日常画面の「LIME」）。最初の "call" のノードを「発信中…」にして、少しで相手が出る。
+        /// </param>
+        public void Play(GameDatabase database, DialoguePlayer player, string backgroundId, Action onFinished = null, bool outgoingCall = false)
         {
             _database = database ?? throw new ArgumentNullException(nameof(database));
 
@@ -112,6 +115,8 @@ namespace JeanKenChan.Game.Dialogue
             ResetState();
             _player = player ?? throw new ArgumentNullException(nameof(player));
             _stage = new DialogueStage();
+            _nextCallOutgoing = outgoingCall;
+            HidePhone();
             _onDialogueFinished = onFinished;
             SetBackground(backgroundId);
             Render();
@@ -153,6 +158,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_choices, false);
             SetVisible(_portrait, false);
             SetVisible(_nextIndicator, false);
+            HidePhone();
         }
 
         /// <summary>会話とは別の、お知らせの文を出す。クリックされたら onClick を呼ぶ。</summary>
@@ -230,6 +236,12 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
+            // LIME の呼び出し中：かかってきた電話は出てから次へ、かけた電話は相手が出るだけ
+            if (HandleCallInput())
+            {
+                return;
+            }
+
             _player.Advance();
             Render();
         }
@@ -272,6 +284,7 @@ namespace JeanKenChan.Game.Dialogue
 
         private void Update()
         {
+            AnimatePhone();
             var keyboard = Keyboard.current;
             if (keyboard == null)
             {
@@ -360,6 +373,7 @@ namespace JeanKenChan.Game.Dialogue
             _onSystemMessageClicked = null;
             _onMenuChosen = null;
             _menuCount = 0;
+            HideGymParts();
         }
 
         /// <summary>名前も顔も立ち絵も無い、地の文だけのウィンドウ。</summary>
@@ -384,6 +398,14 @@ namespace JeanKenChan.Game.Dialogue
             {
                 // 会話が終わったら背景の音は止める（曲は止めない）
                 SePlayer.StopAmbience();
+
+                // 通話中のまま終わったら、そこで電話を切る
+                if (_stage != null && _stage.InCall)
+                {
+                    _stage.HangUp();
+                    EndCall();
+                }
+
                 SetVisible(_window, false);
                 SetVisible(_choices, false);
                 var finished = _player;
@@ -403,6 +425,13 @@ namespace JeanKenChan.Game.Dialogue
             var node = _player.Current;
             if (!string.IsNullOrEmpty(node.Background) && node.Background != _backgroundId && _fade != null)
             {
+                // 電話が切れてから場面が変わる（"call": "end" のノードは、そのノードを出す前に切れる）
+                if (node.Call == DialogueNode.CallEnd && _stage.InCall)
+                {
+                    _stage.HangUp();
+                    EndCall();
+                }
+
                 StartCoroutine(SwitchScene(node));
                 return;
             }
@@ -414,6 +443,7 @@ namespace JeanKenChan.Game.Dialogue
         {
             _stage.Show(node);
             PlaySounds(node);
+            ShowCall();
 
             ShowPortrait();
             ShowWindow(node);
@@ -430,6 +460,12 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_window, false);
             SetVisible(_choices, false);
             SetVisible(_portrait, false);
+
+            // 電話を切ったところなら、枠がしまわれてから暗くする
+            while (_hangUpRoutine != null)
+            {
+                yield return null;
+            }
 
             yield return FadeTo(1f, FadeOutSeconds);
             SetBackground(node.Background);

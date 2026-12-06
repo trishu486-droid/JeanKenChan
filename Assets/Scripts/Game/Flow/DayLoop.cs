@@ -70,9 +70,6 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private SceneTransition _transition;
 
-        /// <summary>LIME の呼び出し音を鳴らす長さの上限（秒）。</summary>
-        private const float LimeRingSeconds = 2f;
-
         [Tooltip("0 なら毎回ちがう。同じ数にすると野良試合の相手やバトルの乱数が毎回同じになる")]
         [SerializeField]
         private int _seed = 0;
@@ -589,6 +586,23 @@ namespace JeanKenChan.Game.Flow
             }
 
             _screen.SetBackground(background);
+
+            // ジムのメニュー：白い縁の枠の中でちびが特訓 → 経験値の札（decisions.md「ジムの特訓の演出」）
+            var gym = GymTrainingLook.For(place.Id, place.Parent, place.Name);
+            if (result.Training != null && gym != null)
+            {
+                TrainingCard(result.Training, out var cardMain, out var cardSub);
+                yield return _screen.PlayTraining(gym, cardMain, cardSub);
+                var rest = LevelUpLines(result.Training);
+                rest.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
+                if (rest.Count > 0)
+                {
+                    yield return Pages(rest);
+                }
+
+                yield break;
+            }
+
             var lines = new MessageLines();
             lines.Add(place.Name + "で過ごした。");
             if (result.Training != null)
@@ -816,14 +830,44 @@ namespace JeanKenChan.Game.Flow
                     lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts), up ? SeIds.ExpUp : SeIds.ExpDown);
                 }
 
-                if (t.LeveledUp && t.Hand.HasValue)
-                {
-                    lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained, SeIds.ExpUp);
-                }
+                lines.AddRange(LevelUpLines(t));
             }
 
             return lines;
         }
+
+        /// <summary>レベルが上がったお知らせ（上がっていなければ空）。</summary>
+        private static MessageLines LevelUpLines(TrainingResult t)
+        {
+            var lines = new MessageLines();
+            if (t.LeveledUp && t.Hand.HasValue)
+            {
+                lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained, SeIds.ExpUp);
+            }
+
+            return lines;
+        }
+
+        /// <summary>ジムの経験値の札の文。大きい行は「グー　経験値 +9」、小さい行は残り（「会心 +1」など）。</summary>
+        private static void TrainingCard(TrainingResult t, out string main, out string sub)
+        {
+            var parts = new List<string>();
+            if (t.ExpGained != 0) parts.Add("経験値 " + Signed(t.ExpGained));
+            if (t.CriticalGained != 0) parts.Add("会心 " + Signed(t.CriticalGained));
+            if (t.CostGained != 0) parts.Add("メモリ上限 " + Signed(t.CostGained));
+            var hand = t.Hand.HasValue ? HandLabel(t.Hand.Value) : null;
+            if (parts.Count == 0)
+            {
+                main = hand ?? string.Empty;
+                sub = null;
+                return;
+            }
+
+            main = (hand != null ? hand + "　" : string.Empty) + parts[0];
+            sub = parts.Count > 1 ? string.Join("　", parts.Skip(1)) : null;
+        }
+
+        private static string Signed(int value) => (value > 0 ? "+" : string.Empty) + value;
 
         /// <summary>
         /// 手に入れたアーツ・チャームのお知らせ。イベントでもらったアーツ（outcome の GrantedWeaponIds）は、
@@ -887,43 +931,26 @@ namespace JeanKenChan.Game.Flow
         // ---- 画面の待ち合わせ ----
 
         /// <summary>
-        /// LIME であきに電話する。最初の文（電話した）を出しているあいだ呼び出し音をループで鳴らし、
-        /// 次の文に進むか <see cref="LimeRingSeconds"/> 秒たったら、出た音に変える。会話が終わったら切れた音。
+        /// LIME であきに電話する（かける電話）。会話画面がスマホの枠を出して「発信中…」で呼び出し、少しで相手が出る。
+        /// 会話が終わったら電話が切れて、「通話終了」の枠がしまわれるまで待つ。
         /// </summary>
         private IEnumerator LimeCall(DialogueDef dialogue)
         {
             var finished = false;
-            var player = _session.CreateDialoguePlayer(dialogue);
-            var first = player.Current;
-            var ringing = first != null;
-            var started = Time.unscaledTime;
-            if (ringing)
+            _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), _roomBackgroundId, () => finished = true, outgoingCall: true);
+            while (!finished || _screen.IsPhoneShowing)
             {
-                SePlayer.PlayLoop(SeIds.LimeCall);
-            }
-
-            _screen.Play(_database, player, _roomBackgroundId, () => finished = true);
-            while (!finished)
-            {
-                if (ringing && (player.Current != first || Time.unscaledTime - started >= LimeRingSeconds))
-                {
-                    ringing = false;
-                    SePlayer.StopLoop();
-                    SePlayer.Play(SeIds.LimeAnswer);
-                }
-
                 yield return null;
             }
-
-            SePlayer.StopLoop();
-            SePlayer.Play(SeIds.LimeHangup);
         }
 
         private IEnumerator PlayDialogue(DialogueDef dialogue, string background)
         {
             var finished = false;
             _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), background, () => finished = true);
-            while (!finished)
+
+            // 通話中のまま終わったら、「通話終了」の枠がしまわれるまで待つ
+            while (!finished || _screen.IsPhoneShowing)
             {
                 yield return null;
             }
