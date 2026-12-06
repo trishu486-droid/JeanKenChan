@@ -594,7 +594,7 @@ Unity の画面：`docs/mockups/dialogue_unity.png`
 - 音は `Assets/Audio/SE/<id>.wav`、背景の音（ループ）は `Assets/Audio/Ambience/<id>.ogg`。id は Core の `SeIds`。元のファイルは `Art/Source/audio/` に残す。取り込みは `DevTools/Audio/import_se.py`（頭と後ろの無音を切り、音量をそろえる）
 - 割り当て
   - 操作・お知らせ：カーソル移動 `se_cursor`、場面転換 `se_scene`、お知らせ（何かが解放された・手に入った）`se_notice`、経験値が入った `se_exp_up`、経験値が減った `se_exp_down`
-  - LIME：メッセージが来た `se_lime_message`（**今は使わない**。LIME は電話だけにした。2026-12-06）、電話の呼び出し `se_lime_call`（相手が出るまでループ）、相手が出た `se_lime_answer`、電話が切れた `se_lime_hangup`
+  - LIME：メッセージが来た `se_lime_message`（**今は使わない**。LIME は電話だけにした。音と id は消さずに残す。2026-12-06）、電話の呼び出し `se_lime_call`（相手が出るまでループ）、相手が出た `se_lime_answer`、電話が切れた `se_lime_hangup`
   - バトルの技：グー（メイン `se_gu_main`・サブ `se_gu_sub`）、チョキ（メイン `se_choki_main`・サブ `se_choki_sub`・スペシャル `se_choki_special`）、パーのメインとサブは同じ音 `se_pa_main_sub`、グーとパーのスペシャルは同じ音 `se_gu_pa_special`。手とスロットから選ぶのは `SeIds.Attack(hand, slot)`
   - 会話の場面：倒れる `se_fall`、走って逃げる `se_run_away`、たぬきが泥棒に入る `se_tanuki_sneak`、プロローグの雨 `amb_prologue_rain`（ループ）
 - 会話のノードに `"se": "<id>"`（そのノードで1回鳴らす）と `"ambience": "<id>"`（そこから背景の音を流す。`"none"` で止める。会話が終わっても止める）を書ける。書き間違いは読み込みでエラーになる
@@ -613,6 +613,7 @@ Unity の画面：`docs/mockups/dialogue_unity.png`
 - 流れ：「発信中…」でスマホが震え、呼び出し音（`se_lime_call`）→ 出た音（`se_lime_answer`）で「通話中」→ 会話（下の会話の欄はいつもどおり）→ 切れた音（`se_lime_hangup`）と「通話終了」→ 枠が消える
 - 絵：画面が空っぽのスマホ1枚（Gemini）。文字とアイコンはゲームで重ねる
 - **LIME のやりとりは電話だけ**（2026-12-06・本人「基本的にメッセージのやり取りはなしにしよう、基本通話でのやり取りで」）。文字のメッセージの場面は作らない。あきから「LIME が来た」だった3つ（`dlg_aki_guide`・`dlg_aki_check`・`dlg_cup_champion`）も着信にした
+- **かかってきた電話には必ず出る**（2026-12-06）：出ないで切る流れは作らない。赤い切るボタンは飾りで、決定キーでいつも出る。物語の大事な連絡が電話で来るので、出られないと話が進まなくなるため
 - **データの書き方**：かかってくる電話は、会話のノードに `"call": "aki"`（相手のキャラの id。characters.json にいないと読み込みで分かる）。そのノードの文（「あきから LIME の着信だ。」）のあいだ呼び出し、決定キーで出る。`"call": "end"` のノードで切れる（そのノードを出す前に切る）。通話中のまま会話が終わったら、そこで切る。通話中は相手の立ち絵を出さず、表情はスマホのアイコンで替える（`DialogueStage` の `InCall`・`CallerId`・`CallerExpression`・`CallStarted`・`CallEnded`・`HangUp()`）
 - **本物のスマホの絵で動かした見本**（2026-12-06）：https://claude.ai/artifact/XhgSmPG31mrA42dPpjDoTe
   - **かかってくる（着信）**：2日目の朝など。枠が出てスマホが震え、`se_lime_call` をループ。画面は「着信中…」「音声通話」と、緑の出るボタン・赤の切るボタン。会話の欄は「あきから LIME の着信だ。」。決定キーで緑のボタンが押されて `se_lime_answer` →「通話中 00:00」、ボタンは赤だけに。あとは発信と同じ
