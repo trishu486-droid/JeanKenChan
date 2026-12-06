@@ -569,7 +569,7 @@ Unity の画面：`docs/mockups/dialogue_unity.png`
   - **B：枠の中の窓**：夜の部屋はそのままで、まん中に白い縁の四角い枠が出る。枠の中は寝ているちびと、その後ろの壁と窓（`sleep_panel_night` → `sleep_panel` にクロスフェード）。窓の中で夜から朝に変わったら、外の部屋も `room_night` から `room` に切り替わる
 - 左上の日付（日常画面と同じ形・同じ場所）の数字がめくれて次の日になり、曜日の札も替わる → ちび（B は枠）が消え、日常画面のメニューが出てくる。部屋の絵も日付もそのまま日常画面に続く
 - 寝ている場面は約1.8秒。決定キーとタップで飛ばせる。「決勝まであと何日」は出さない
-- 絵：`room_night`・`player_sleep1` / `player_sleep2`（取り込み済み）。B には `sleep_panel_night` / `sleep_panel`（Gemini で作る。無いあいだは部屋の絵の窓のあたりを切り抜いて代わりにする）
+- 絵：`room_night`・`player_sleep1` / `player_sleep2`（取り込み済み）。B には `sleep_panel_night` / `sleep_panel`（4:3、取り込み済み。枠の中で寝ているちびは幅72%・下から2.5%で中央に置く）
 - 見比べのページ：https://claude.ai/artifact/BWzDkCh227aUcv5fnZwAXx
 
 ### 行動のあとのイベントは夜（2026-12-06）
