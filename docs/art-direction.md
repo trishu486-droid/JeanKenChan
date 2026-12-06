@@ -972,6 +972,56 @@ Using the attached chibi character, make a two-frame workout animation of the sa
 
 ジムで「スパーリング」（パー）を選んだときの枠の中。相手は描かない（枠の外にいる想定）。2コマを交互に出す。ファイル名：Characters/player/player_sparring1.png・player_sparring2.png
 
+##### 主人公のちびキャラ（ランニングマシン・2コマ）
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Using the attached chibi character, make a two-frame workout animation of the same character for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same character at exactly the same size and scale, seen from the same angle, standing on the same ground line, in the same outfit (keep his long bangs hiding his eyes). The two poses must be clearly different, because they alternate quickly to show the movement. A few sweat drops are fine. No speed lines, no dust, no floor shadow, no text. Plain white background. The workout: running on a treadmill, seen exactly from the side, facing right. Draw a simple dark-gray treadmill under him in both frames, at the same place. The two frames are the two key poses of a run and must look very different: Frame 1 (stride): legs wide apart, the front leg reaching forward with the heel about to land, the back leg stretched out behind, arms swinging wide, body slightly lower. Frame 2 (passing): both feet close together under his body, one knee raised high in front, the other foot pushing off, arms bent close to the body, body slightly higher. A determined little face is fine, but his bangs still hide his eyes.
+```
+
+ジムで「ランニング」（コスト）を選んだときの枠の中。走るちびの2コマ目は、片方だけ頼むと同じ形で出てきてしまうので、2つのポーズ（足を大きく開いた形と、片ひざを上げた形）を名前で言って、2コマまとめて頼む。ファイル名：Characters/player/player_treadmill1.png・player_treadmill2.png
+
+##### ジムの枠の背景（ベンチプレス）
+
+貼るもの：ベンチプレスのちび（player_bench1）
+
+```
+Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: a wall with a large wall mirror and a rack of colorful dumbbells, and a big window in the upper part showing a few city buildings and a blue sky.
+```
+
+特訓の枠の中の背景。今はジムの絵を拡大しているが、ちびと絵柄が合わないので、ちびと同じ絵柄で描いてもらう。4枚とも同じ会話で続けて頼むと、同じジムらしくそろう（2枚目からは「Now draw another spot of the same gym in the same style: ...」の形で、下の各プロンプトの「The spot:」から後ろを送る）。ファイル名：Backgrounds/gym_panel_bench.png
+
+##### ジムの枠の背景（サンドバッグ）
+
+貼るもの：サンドバッグのちび（player_sandbag1）
+
+```
+Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: the boxing corner of the gym: a concrete wall with a pair of boxing gloves and a jump rope hanging on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not draw a punching bag.
+```
+
+サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png
+
+##### ジムの枠の背景（スパーリング）
+
+貼るもの：スパーリングのちび（player_sparring1）
+
+```
+Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: inside a boxing ring: the ring's blue canvas floor in the lower half, red ropes running across behind, a corner post with a red pad on one side, and the gym wall with spotlights above.
+```
+
+スパーリングの相手は枠の外にいる想定。ファイル名：Backgrounds/gym_panel_sparring.png
+
+##### ジムの枠の背景（ランニング）
+
+貼るもの：ランニングマシンのちび（player_treadmill1）
+
+```
+Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: a row of big windows along the wall with a bright city view outside, a small potted plant and a water cooler at the side. Do not draw a treadmill.
+```
+
+ランニングマシンはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_running.png
+
 ##### LIME の通話のスマホ（画面は空っぽ）
 
 ```
