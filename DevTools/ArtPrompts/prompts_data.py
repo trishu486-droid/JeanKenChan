@@ -412,8 +412,8 @@ CHARACTERS = [
         color=("赤（風船）と黄色", "#E0413A"), point="赤い風船と、麦わら帽子",
         pos="her", child=True,
         pose="standing with her feet apart, holding the string of one red balloon in one hand and making a proud V sign with the other.",
-        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood, sporty and sunburned "
-              "from playing outside all summer. Black hair in two short, bouncy pigtails tied with yellow hair ties, a few "
+        body=("an ordinary, energetic little girl about 7 years old who lives in the neighborhood, sporty and full of "
+              "energy. Fair, light skin like other Japanese children, with only slightly rosy cheeks (not tanned, not dark-skinned). Black hair in two short, bouncy pigtails tied with yellow hair ties, a few "
               "loose strands, big round dark-brown eyes, a band-aid on one cheek. A straw hat with a yellow ribbon pushed "
               "back on her head, a sunny yellow short-sleeve T-shirt with a small sunflower print, light-blue denim "
               "overall shorts, white socks, and colorful sneakers. One red balloon on a white string floats above her. "
@@ -1518,7 +1518,7 @@ KEEP_DETAILS = {
               "forehead; tiny antenna over one ear; rust-orange jumpsuit tied at the waist over a black tank top; soldering iron in "
               "a holster; opened-up smartwatches on both forearms; fingerless gloves"),
     "balloongirl": ("a small 7-year-old child, about 4.5 heads tall; black hair in two short pigtails with yellow hair ties; dark-brown "
-                    "eyes; band-aid on one cheek; straw hat with a yellow ribbon; yellow T-shirt with a small sunflower print; light-blue "
+                    "eyes; fair light skin (not tanned); band-aid on one cheek; straw hat with a yellow ribbon; yellow T-shirt with a small sunflower print; light-blue "
                     "denim overall shorts; colorful sneakers"),
     "champion": ("slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped "
                  "halfway; old athletic tape on the right wrist"),
