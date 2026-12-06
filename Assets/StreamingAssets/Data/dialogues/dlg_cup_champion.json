@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "c1",
+      "se": "se_lime_message",
       "text": "日曜の朝。あきから LIME が来た。",
       "background": "room"
     },
