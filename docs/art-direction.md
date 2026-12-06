@@ -33,6 +33,9 @@
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 | エドガー | さび色 | 額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン |
 | 風船の女の子 | 赤 | 赤い風船と、赤いリボンの麦わら帽子 |
+| 小山 | くすんだ紺 | くたびれたスーツと、首から下げた小さな双眼鏡 |
+| ジャン王子 | 白と金 | 白いジャケットと、口にくわえた赤いバラ |
+| 数見 | 白と青緑 | 白衣と、手にしたタブレット |
 
 ### 気をつけること
 
@@ -464,7 +467,7 @@ Same costume, same art style. Change only the pose: turned half away with arms c
 Same costume, same art style. Change only this: it stands perfectly still, arms hanging, and its big eyes glow a faint eerie blue.
 ```
 
-**中の人（面会。2026-12-05 から事情聴取ではなく面会）**
+**中の人（事情聴取）**
 
 ```
 The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. Same anime art style.
@@ -498,7 +501,7 @@ Make a chibi version of this same character: about 2.5 heads tall, cute super-de
 
 #### RSPチャンピオン（（名前は未定）・28）
 
-- 対戦相手・決勝の王者（10年前に井上を倒した相手）
+- 対戦相手・決勝の王者（4日目の駅前カップに飛び入りしてくる）
 - イメージカラー：黒と金
 - ワンポイント：黒地に金のラインのジャージ。手首に古いテーピング
 - 見た目は仮。違ったら言ってもらえれば直す。
@@ -515,6 +518,10 @@ Character: a handsome 28-year-old reigning rock-paper-scissors champion with an 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
+表情差分:
+
+- わずかに笑う（calm）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: a thin, almost invisible smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms still crossed, chin slightly raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- 冷たい目（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: cold, sharp eyes, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms uncrossed, one hand slowly raised in front of him as if about to throw a hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
 バトル用ちびキャラ（チョキ）:
 
@@ -573,13 +580,14 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: a teasing grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on his chin, holding the notebook against his side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（解説中）（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: serious and focused, as if explaining a strategy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the open notebook toward the viewer and pointing at a page with his pen. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: jumping back slightly, nearly dropping the notebook, pen flying. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- あせる（あきれる）（sweat）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: an awkward, exasperated face with a drop of sweat on his temple, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding a pink paper fan (uchiwa) limply in one hand, other hand scratching the back of his head. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
 #### エドガー（（電器店の店主）・55）
 
 - 攻略対象外・デンキ街のジャンク屋の店主（宇宙人への対抗手段をくれる）
 - イメージカラー：さび色
 - ワンポイント：額に上げた拡大鏡つきのゴーグルと、工具だらけのエプロン
-- どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。対抗手段の「じゃんけんロボの顔の形のジャケッチのカバー」（ダサいけど本当に効く）は、あとで別に作る（前の電波よけヘルメットは 2026-12-05 にやめた）。
+- どこの国の人かは決めない。見た目で国籍が決めつけられないようにする。ふざけた見た目の電波よけヘルメットは、あとで別に作る。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -595,13 +603,13 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 表情差分:
 
-- 得意げ（proud）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools. Change only his facial expression to: a proud, beaming grin with his chest puffed out, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- 得意げ（happy）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools. Change only his facial expression to: a proud, beaming grin with his chest puffed out, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands on his hips, chest puffed out, the screwdriver sticking out of his apron pocket. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 落ち込む（ノー…）（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools. Change only his facial expression to: dismayed and heartbroken, eyebrows drooping, mouth open in a silent "no", with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands pressed against his cheeks, shoulders slumped. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（機械の話）（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wild curly gray hair; bushy gray mustache; light-green eyes; small round dark-tinted glasses; brass goggles with a magnifying lens; rust-orange work shirt; dark brown canvas apron full of tools. Change only his facial expression to: suddenly sharp and serious, the magnifying lens of his goggles flipped down over one eye, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the small screwdriver up and examining it closely. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
 #### 風船の女の子（（名前は出さない）・7）
 
-- 攻略対象外・ワフワフさんに一度も負けない子。捕まったたぬきを待っている（誘拐の話は 2026-12-05 にやめた）
+- 攻略対象外・ワフワフさんに一度も負けない子（宇宙人の本当の狙い）
 - イメージカラー：赤
 - ワンポイント：赤い風船と、赤いリボンの麦わら帽子
 - 子どもの頭身（約4.5頭身）。名前は出さない。
@@ -618,10 +626,97 @@ Character: an ordinary, cheerful little girl about 7 years old who lives in the 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
+
+#### 小山（小山 昴（こやま すばる）・52）
+
+- 攻略対象外・星見電機の社長（宇宙人に洗脳されている。59日目に戦う）
+- イメージカラー：くすんだ紺
+- ワンポイント：くたびれたスーツと、首から下げた小さな双眼鏡
+- バトルのちびキャラは、洗脳されている姿（目が青く光る）。立ち絵の「うつろ（blank）」も目が青く光る。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
+
+Full-body standing illustration of an original visual novel character, standing with a slight stoop, hands folded in front of him, giving a polite, gentle smile to the viewer.
+
+Character: a kind-looking, tired Japanese company president in his early 50s who loves stargazing. Clearly middle-aged: thinning neatly combed gray-black hair, visible wrinkles, slight bags under his gentle dark-brown eyes, thin wire-rimmed glasses. A worn, slightly wrinkled dark navy suit with a loosened gray tie, a white shirt, and old but polished black shoes. A small pair of compact binoculars hangs from a strap around his neck. A plain, modest man who looks harmless and a little lonely, not a villain. An original design, not resembling any famous anime or real person.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
 表情差分:
 
-- にっこり（勝った）（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with a red ribbon; white T-shirt; red pinafore skirt; red sandals. Change only her facial expression to: a big, proud smile showing a missing front tooth, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the balloon string up high with one hand and waving with the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-- さみしい（しぼんだ風船）（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: a small 7-year-old child, about 4.5 heads tall; short black bob with straight bangs; dark-brown eyes; straw hat with a red ribbon; white T-shirt; red pinafore skirt; red sandals. Change only her facial expression to: quiet and lonely, looking down, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the string of a deflated, shriveled red balloon that hangs limply by her feet, other hand clutching her skirt. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- 笑顔（星の話）（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: thinning combed gray-black hair; thin wire-rimmed glasses; worn dark navy suit with a loosened gray tie; compact binoculars on a neck strap; a black smartwatch on his left wrist. Change only his facial expression to: a warm, happy smile like a boy talking about his hobby, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pointing up at the sky with one finger, the binoculars in his other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- さみしい（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: thinning combed gray-black hair; thin wire-rimmed glasses; worn dark navy suit with a loosened gray tie; compact binoculars on a neck strap; a black smartwatch on his left wrist. Change only his facial expression to: a sad, apologetic smile, eyes downcast, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: head bowed slightly, hands folded in front of him. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- うつろ（洗脳）（blank）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: thinning combed gray-black hair; thin wire-rimmed glasses; worn dark navy suit with a loosened gray tie; compact binoculars on a neck strap; a black smartwatch on his left wrist. Change only his facial expression to: an empty, expressionless face, his eyes glowing a faint, eerie blue, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing perfectly straight, arms hanging stiffly at his sides, the watch on his wrist glowing blue. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same worn navy suit, wire-rimmed glasses and binoculars, with faintly glowing blue eyes. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### ジャン王子（王寺 煌（おうじ きらめき）・22）
+
+- 対戦相手・本戦1回戦（黄色い声援のアイドル王子。ネタ枠）
+- イメージカラー：白と金
+- ワンポイント：白いジャケットと、口にくわえた赤いバラ
+- ネタ寄り。キラキラはやりすぎくらいでいい。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
+
+Full-body standing illustration of an original visual novel character, a dramatic, over-the-top princely pose: one hand on his chest, the other hand flung out to the side, chin up, holding a single red rose between his teeth, winking at the viewer.
+
+Character: a dazzling, self-absorbed 22-year-old 'prince' of the rock-paper-scissors world who is treated like a pop idol, slightly comical. Silky, wavy platinum-blond hair with a sparkle, long eyelashes, bright violet eyes, a perfect smile. A white double-breasted jacket with gold buttons, gold epaulettes and gold trim (stage costume, not a real military uniform), a pale pink scarf, white slim pants and white boots, and white gloves. Small sparkles around him. An original design, not resembling any famous anime character.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- キラキラ笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a dazzling, confident smile with sparkles, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: running a hand through his hair, rose in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- ウインク（wink）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a playful wink and a smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: blowing a kiss toward the viewer with one hand, the rose held in the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same platinum-blond hair, white jacket with gold trim and the red rose. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+#### 数見（数見 理（かずみ おさむ）・26）
+
+- 対戦相手・準決勝（手を「数える」理系の大学院生）
+- イメージカラー：白と青緑
+- ワンポイント：白衣と、手にしたタブレット
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
+
+Full-body standing illustration of an original visual novel character, standing straight, holding a tablet in one hand and pushing his glasses up with the middle finger of the other hand, looking at the viewer calmly.
+
+Character: a calm, analytical 26-year-old science graduate student who wins rock-paper-scissors with statistics. Neat short dark hair with a slightly messy cowlick, sharp but tired teal eyes, thin rectangular glasses. A white lab coat worn open over a dark teal turtleneck, gray slacks, and plain sneakers. A tablet in one hand whose screen shows only abstract bar graphs and dots (no text or numbers). Quiet and intelligent, a little cold but not evil. An original design, not resembling any famous anime character.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+表情差分:
+
+- 小さく笑う（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: a faint, satisfied smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: glancing at his tablet, one hand on his chin. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- 驚き（計算が外れた）（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: surprised, eyes wide behind his glasses, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his tablet, glasses slipping down his nose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- 真剣（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: serious and sharp, focused on the viewer, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: tablet lowered, pointing at the viewer with the stylus. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same lab coat, rectangular glasses and the tablet. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 ### タイトル・メニューの背景（書き下ろし）
 
@@ -767,18 +862,14 @@ Anime film background art with realistic lighting and rich detail. The story is 
 
 #### 雑居ビルの屋上（夜・ワフワフさん）
 
-（2026-12-05 に屋上の場面をやめたので、今は使わない）
-
 ```
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a small multi-tenant building in a Japanese electric town late at night. Rusty railings, an air conditioner unit, a water tank, the neon billboards of the town glowing below, and a dark sky with a faint, strange blue light high above. Quiet and eerie. No people. No readable text, no logos. 16:9 landscape.
 ```
 
 #### 留置所の面会室（ワフワフさんとの面会）
 
-（2026-12-05 から、事情聴取ではなく、主人公が女の子にせがまれて面会に行く場面。警察署は行き先にしない）
-
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A plain visiting room in a small Japanese police station. A glass partition with a small speaking grille, a metal chair on each side, fluorescent lights, pale green walls. Cold and quiet. No people. No readable text. 16:9 landscape.
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A plain visiting room in a small Japanese police detention facility, in the morning. A glass partition with a small speaking grille, a metal chair on each side, fluorescent lights, pale green walls. Cold and quiet. No people. No readable text. 16:9 landscape.
 ```
 
 #### 峠のアンテナ（夜・裏ボスの手がかり）
@@ -793,7 +884,13 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-#### RSPトーナメントの会場（決勝）
+#### ジャンク屋の店内（エドガーの店）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The cramped interior of a tiny junk electronics shop down a back alley of an Akihabara-like electric town. Shelves crammed to the ceiling with old circuit boards, cables, radios, vacuum tubes and disassembled gadgets; a messy workbench with a soldering iron, a magnifying lamp and an opened smartwatch; a hanging bare bulb mixed with modern LED strips. Warm, cluttered and a little mysterious, but friendly. No people. No readable text, no logos. 16:9 landscape.
+```
+
+#### RSPトーナメントの会場（本戦・準決勝・決勝）
 
 ```
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.
@@ -1275,6 +1372,118 @@ Polished game UI concept art for a Japanese anime-style dating sim and rock-pape
 Settings screen: sliders for text speed, auto speed, music volume and sound effects, a few toggles, and clean summer-styled panels.
 ```
 
+#### 野良の相手（ちびキャラだけ）
+
+##### 近所の小学生
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a cheeky elementary-school boy in a cap, tank top, shorts and sneakers, with a bandage on his knee. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_kid/street_kid_chibi.png
+
+##### 昼休みのサラリーマン
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a tired office worker in his 30s in a white shirt and loosened tie, holding a convenience-store rice ball. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_salaryman/street_salaryman_chibi.png
+
+##### 商店街のおばちゃん
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_obachan/street_obachan_chibi.png
+
+##### 暇な大学生
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a sleepy university student with bed hair, a hoodie, shorts and slides, holding a smartphone. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_student/street_student_chibi.png
+
+##### 広場の常連
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a cheerful regular of the plaza in his 40s with a towel around his neck, a polo shirt and a fishing hat. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_regular/street_regular_chibi.png
+
+##### ストリートの勝負師
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a sly street gambler in sunglasses and a flashy aloha shirt, with a toothpick and gold chain. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_gambler/street_gambler_chibi.png
+
+##### 元選手のおじさん
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a burly former pro player in his 50s with a gray crew cut, an old faded team jacket and taped fingers. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_veteran/street_veteran_chibi.png
+
+##### 賭けジャンブレの猛者
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: an intimidating hustler with a scarred eyebrow, a black leather jacket and many rings. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_hustler/street_hustler_chibi.png
+
+##### 謎の老人
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a small, mysterious old man with a long white beard, a cane and a plain gray yukata, eyes closed and smiling. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+```
+
+ファイル名：Characters/street_oldman/street_oldman_chibi.png。ちびキャラが無くても、通常の立ち絵があればそれが出る
+
+#### 演出用（場面転換・日付）
+
+##### 主人公のちびキャラ（走る・2枚）
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Using the attached chibi character, draw the same character running fast to the right, seen from the side. Make two images with the same size and the same character: (1) right foot forward, left arm forward; (2) left foot forward, right arm forward. Long bangs still hide the eyes. A few speed lines behind are fine. Plain white background. No text.
+```
+
+場面転換で、ちびの主人公が画面の左から右に駆け抜ける演出に使う。2枚を交互に出して走らせる。ファイル名：Characters/player/player_run1.png・player_run2.png
+
+##### 星見町のシルエット（日付が変わる演出）
+
+```
+A wide, flat silhouette of a busy Japanese city skyline: apartment buildings, an elevated train line, a few billboards (shapes only) and a radio tower, all in a single solid dark navy color, on a plain white background. Simple and clean, no details inside the silhouette, no text. Very wide, 4:1.
+```
+
+日付が変わるとき、空の色（夕焼け→夜→朝）だけをコードで変えて、手前にこのシルエットを置く。太陽・月・星はコードで描ける。ファイル名：Backgrounds/day_skyline.png
+
 #### イベントCG（物語の山場）
 
 ##### プロローグ（雨の中、ひとり佇む）
@@ -1295,7 +1504,7 @@ Composition: a wide cinematic shot. The hero is small to medium-sized, slightly 
 No text, letters, logos or user interface anywhere. 16:9.
 ```
 
-名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。
+名前を決めた直後のプロローグ。この絵の上で、振られるやり取りを文字だけで流してから場面が変わる（次はデンキ街の昼の背景で、あきとの会話。そのままヤンキーに絡まれる）。元カノは出さない。右手のこぶしは「最初は絶対グー」のクセ（グーを出して負けた）の小ネタ。目や顔が見えたら「He is seen completely from behind; his face must not be visible.」と送る。ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）
 
 ##### るんの正体が明かされる（ライブ）
 
@@ -1329,8 +1538,6 @@ Night on a mountain pass overlooking a huge city. A blinding light on the mounta
 
 ##### 山の上の UFO（見なかったことに）
 
-（2026-12-05 に峠のイベントを組み直したので、今は使わない。峠の3回目は、上の「光が降りてきて逃げる」の絵に、別の方向へ逃げるスーツのおじさん（小山）を足す）
-
 貼るもの：フライの立ち絵
 
 ```
@@ -1339,17 +1546,17 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 The top of a mountain at night. Above the trees floats a silent, glowing disc-shaped UFO, a thin beam of light sweeping slowly over the city lights far below. In the foreground, seen from behind, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the street racer from the attached image stand frozen, then begin to turn away stiffly as if pretending they saw nothing.
 ```
 
-##### 屋上のワフワフさん（洗脳）
+##### 路地裏のたぬき（目が青く光る）
 
-（2026-12-05 にやめた。代わりに「たぬきの視点」：無言で目を青く光らせて電気屋に盗みに入る場面）
-
-貼るもの：ワフワフさんの「洗脳」
+貼るもの：ワフワフさんの立ち絵
 
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-Late at night on the rooftop of a small building in an electric town, the mascot from the attached image stands perfectly still, looking up at a strange blue light in the sky, its eyes glowing faintly blue. Neon below, eerie silence.
+Night in a narrow back alley of an Akihabara-like electric town. The shabby tanuki mascot costume from the attached image crouches at the back door of an electronics shop, holding stolen circuit boards, and slowly turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. Creepy, but a little sad.
 ```
+
+コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png
 
 ##### 逮捕のニュース
 
@@ -1368,7 +1575,7 @@ A small TV screen in a convenience store showing a news report: a mascot costume
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-A plain police visiting room. Behind a glass partition sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
+A plain visiting room in a police detention facility, in the morning. Behind a glass partition sits the tired man from the attached image, the person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.
 ```
 
 ##### 峠のアンテナ
@@ -1376,18 +1583,54 @@ A plain police visiting room. Behind a glass partition sits the tired man from t
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked, half-finished homemade antenna built from stolen electronic parts, pointing at the starry sky. Loose wires dangle from it; it is clearly unfinished.
+Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its base shows the number "59".
 ```
 
-##### 宇宙人襲来（59日目の夜、峠）
+##### 峠の上の小山（59日目の夜）
 
-貼るもの：宇宙人の立ち絵（小山の絵ができたら、小山の立ち絵も）
+貼るもの：小山の「うつろ（blank）」
 
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-The night before the grand final, at the summit of a mountain pass above a big Japanese city. The starry sky glows an impossible blue, and the octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them ending in rock, scissors and paper hands. In the foreground a middle-aged man in a rumpled business suit lies collapsed on the grass. The hero stands alone between him and the alien, looking up, his smartwatch fitted with a goofy robot-face cover.
+The summit of a mountain pass at night, the lights of a huge city spread far below. The tired middle-aged man in a worn navy suit from the attached image stands alone in a small clearing, looking up at the starry sky; the smartwatch on his wrist and his empty eyes glow an eerie blue, and a pale light gathers above the mountaintop. Seen from a little behind and to the side, as if the hero has secretly followed him.
 ```
+
+ファイル名：Backgrounds/cg_koyama_touge.png
+
+##### 宇宙人襲来（59日目の夜）
+
+貼るもの：宇宙人の立ち絵 ＋ あきの立ち絵
+
+```
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
+
+The night before the grand final. The sky over a big Japanese city glows an impossible blue, and the octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them ending in rock, scissors and paper hands. The hero and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt look up from the street, stunned.
+```
+
+##### 駅前カップに王者が飛び入り（4日目）
+
+貼るもの：RSPチャンピオンの立ち絵
+
+```
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
+
+Sunday morning in a station-front plaza in a big Japanese city. A small, homemade tournament stage with a hand-painted banner showing only abstract shapes and a few folding chairs. The reigning champion from the attached image steps onto the little stage with his arms crossed, and the small crowd of locals turns in shock. In the foreground, seen from behind, the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt freeze.
+```
+
+最初の日曜の強制イベント。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png
+
+##### ジャン王子の入場（本戦1回戦）
+
+貼るもの：ジャン王子の立ち絵
+
+```
+Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
+
+A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached image walks down the runway holding a red rose in his teeth, blowing a kiss, while the audience screams, waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no letters. Comical and over the top.
+```
+
+ネタ枠。会場の9割が王子のファン。ファイル名：Backgrounds/cg_prince_entrance.png
 
 ##### 決勝に井上が上がってくる
 
