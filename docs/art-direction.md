@@ -1469,18 +1469,38 @@ Make a chibi character for a rock-paper-scissors battle game, in the same art st
 貼るもの：主人公のちびキャラ（player_chibi）
 
 ```
-Using the attached chibi character, draw the same character running fast to the right, seen from the side. Make two images with the same size and the same character: (1) right foot forward, left arm forward; (2) left foot forward, right arm forward. Long bangs still hide the eyes. A few speed lines behind are fine. Plain white background. No text.
+Using the attached chibi character, draw the same character dashing to the right at full speed, seen from the side, leaning forward with big, energetic strides and arms pumping. Same outfit, same hair: long bangs still hide the eyes. Make two images with exactly the same size, scale and head position, so they can be flipped back and forth as an animation: (1) right foot forward, left arm forward, back foot off the ground; (2) left foot forward, right arm forward. No speed lines, no dust, no shadow on the floor. Plain white background. No text.
 ```
 
-場面転換で、ちびの主人公が画面の左から右に駆け抜ける演出に使う。2枚を交互に出して走らせる。ファイル名：Characters/player/player_run1.png・player_run2.png
+場所を移動するとき、ちびの主人公が画面の左から右へ駆け抜けて、通ったあとが次の場面になる。2枚を交互に出して走らせる。土ぼこりや集中線はコードで足すので、絵には入れない。ファイル名：Characters/player/player_run1.png・player_run2.png
 
-##### 星見町のシルエット（日付が変わる演出）
+##### 主人公のちびキャラ（ベッドで寝る・2枚）
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Using the attached chibi character, draw the same character fast asleep in a single bed, seen from the front at a slight angle from above: lying on his back with his head on a white pillow, tucked under a navy and light-gray striped blanket up to his chest, one arm flopped out over the blanket, mouth slightly open, a carefree, goofy sleeping face. His long bangs still cover his eyes. Draw the whole bed: a simple light wooden frame, mattress, pillow and blanket. Make two images with exactly the same size and layout, for a breathing animation: (1) breathing in, chest and blanket slightly raised; (2) breathing out, blanket slightly lower. No snot bubble, no Zzz, no text. Plain white background.
+```
+
+日付が変わるときの場面。前の場面からパッと切り替わって、ちびがスピースピー寝ている後ろの窓で、日が昇って沈んでまた昇る。鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。ファイル名：Characters/player/player_sleep1.png・player_sleep2.png
+
+##### 寝ている部屋（窓の外の空を差し替える）
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+A simple, cozy bedroom wall for a short cut-in scene, drawn in the same clean chibi-game style as the attached chibi: flat colors, clean lines, not realistic. A large two-pane window fills the upper center and right of the picture, with light curtains tied at both sides and a small potted plant on the sill. IMPORTANT: every glass area of the window must be one flat, pure magenta color (#FF00FF) with no reflections, no sky and no gradients, so that it can be replaced later. A plain light wall, a wooden floor strip at the bottom, a small wall calendar on the left wall. Leave the lower-left third empty floor space (a bed will be placed there later). No people, no bed, no text. 16:9.
+```
+
+窓のマゼンタの部分を抜いて、後ろで空の色（朝焼け→昼→夕焼け→夜→朝）と太陽・月をコードで動かす。部屋の明るさも時間に合わせてコードで暗くする。ファイル名：Backgrounds/day_window_room.png
+
+##### 星見町のシルエット（窓の外の街）
 
 ```
 A wide, flat silhouette of a busy Japanese city skyline: apartment buildings, an elevated train line, a few billboards (shapes only) and a radio tower, all in a single solid dark navy color, on a plain white background. Simple and clean, no details inside the silhouette, no text. Very wide, 4:1.
 ```
 
-日付が変わるとき、空の色（夕焼け→夜→朝）だけをコードで変えて、手前にこのシルエットを置く。太陽・月・星はコードで描ける。ファイル名：Backgrounds/day_skyline.png
+寝ている部屋の窓の外、空の手前に置く街並み。夜は窓の明かりをコードで点ける。ファイル名：Backgrounds/day_skyline.png
 
 #### イベントCG（物語の山場）
 
