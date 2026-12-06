@@ -64,7 +64,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **`gameOverOnLose` は Core で読むようにした**（`EventDef.GameOverOnLose`）。予選・本戦・準決勝・決勝の6つに付いている。`DayLoop` の `GameOverEventIds`（id の一覧）は、これに置きかえてほしい
 - `en_yankee_rival` のバトルの絵：今は「en_ のあと＝キャラID」なので `yankee_rival_chibi` を探してしまう。見つからなければ最初の `_` までの `yankee` で探す、などで `yankee_chibi` を出してほしい
 - 本戦1回戦は**ジャン王子**（`prince` / `en_prince`）、準決勝は**数見**（`kazumi` / `en_kazumi`）。会場の背景は新しく `arena`（星見町のアリーナ）にした
-- **敵の AI を選べるようにした**（2026-12-06）：enemies.json の `"strategy"` から `BattleStrategies.Create(name, random)` で作る。`"counting"`（数見）は、このバトルで主人公が出した手を数えて、いちばん多い手に勝つ手を7割で出す。ほかは今までの `"simple"`。`BattleScreen.Begin` の1行はこっちで直した（`new SimpleStrategy(random)` → `BattleStrategies.Create(database.Enemy(enemyId).Strategy, random)`）。Unity でのコンパイルは未確認。`BattleDebugScreen` は `SimpleStrategy` のまま
+- **敵の AI を選べるようにした**（2026-12-06）：enemies.json の `"strategy"` から `BattleStrategies.Create(name, random)` で作る。`"counting"`（数見）は、このバトルで主人公が出した手を数えて、いちばん多い手に勝つ手を7割で出す。ほかは今までの `"simple"`。`BattleScreen.Begin` の1行はこっちで直した（`new SimpleStrategy(random)` → `BattleStrategies.Create(database.Enemy(enemyId).Strategy, random)`）。Unity でのコンパイルは未確認。新しい背景が入ったので ArtLibrary の作り直しが要る。`BattleDebugScreen` は `SimpleStrategy` のまま
   - そのために `BattleState.PlayerHands` / `EnemyHands`（出した手の履歴）を足した。エンジンが毎ターン記録する
 - **会話のノードに条件を付けられるようにした**：ノードに `"flagsRequired": [...]` / `"flagsForbidden": [...]` を書くと、条件を満たさないときは `DialoguePlayer` が飛ばす（飛ばしたノードの `next`・`end` はそのまま効く）。Unity が `DialoguePlayer` を通して再生していれば、何もしなくてよい
   - 使っているところ：決勝の会話。本戦1回戦のあとに王子のファンクラブを「……考えておく」と答えると（`prince_fanclub`）、決勝の客席に王子とファンが応援に来る。4日目に王者に勝っていると（`champion_remembers`）、決勝で王者が「4日目の借りは、ここで返す」と言う
@@ -75,10 +75,10 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - **ちび主人公ダッシュ**（場所の移動）：今の画面をマスクして、左端をちびの x 座標に合わせて右へ（RectMask2D など）。ちびは `player_run1` / `player_run2` を交互に。約1秒
 - **ジャケッチのノイズ**（ジャケッチを開く・閉じる）：今の画面を横帯に分けて、帯ごとに左右へランダムにずらしながら順に消し、青く薄く重ねる（帯ごとに UV をずらすシェーダー1本でもよい）。約1秒
 - **日付が変わる**（`EndDay` のあと）：前の場面からフェードなしで、日常画面と同じ部屋の夜の版（`room_night`）へ。画面下にメニューと同じ形のななめの札が出て、中でちびが寝ている → 窓の外で月が左上から弧を描いて右下に沈み、左下から日が昇る。部屋は `room_night` から `room` にクロスフェード → 左上の日付（日常画面の日付と同じ部品・同じ場所）の数字がめくれる → 札が引っ込んで日常画面のメニューが出る。寝ている場面は2秒弱。窓の空・月・日はマスクの中でコードで動かす。2026-12-05 の見本（日めくりがめくれる）は使わない
-- 絵（`player_run*`・`player_sleep*`・`room_night`）は、これから Gemini で作ってスマホ側で取り込む。無いあいだは今の切り替えのままでよい
+- `room_night` は取り込み済み（2026-12-06）。`player_run*`・`player_sleep*` は、これから Gemini で作ってスマホ側で取り込む。無いあいだは今の切り替えのままでよい。窓のマスクは `room` / `room_night` の窓の上半分（左 44.8%・上 21.9%・幅 34.6%・高さ 21.6%）
 
 **行動のあとのイベントは夜**（2026-12-06）：`timing: "after"` のイベント（ニュース・記事・宇宙人など）は夜の想定。会話の背景も夜の版にした（部屋 `room_night`、デンキ街 `denkigai_night`）。これから書く夜のイベントも `〇〇_night` を使う
-- `ArtLibrary.Background` は、`〇〇_night` が無ければ昼の `〇〇` を返すようにした（`room_night` はまだ絵が無いので、今は昼の部屋が出る）。Unity でのコンパイルは未確認
+- `ArtLibrary.Background` は、`〇〇_night` が無ければ昼の `〇〇` を返すようにした（`room_night` は絵が入った。ほかの `_night` が無い場所は昼の絵が出る）。Unity でのコンパイルは未確認
 - 新しく取り込んだ背景（`junk_shop`・`junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night`・`detention_room`・`arena` ほか）は、ArtLibrary を作り直さないと出ない
 
 **足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
