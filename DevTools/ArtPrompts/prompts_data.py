@@ -763,6 +763,15 @@ KEY_ART = [
                note="タイトルの背景と同じ会話で作ると、場所と光が揃う。左側にメニューを置く。ファイル名：Backgrounds/menu.png"),
 ]
 
+
+GYM_SHEET = ("Using the attached chibi character, make a two-frame workout animation of the same character for a small "
+             "cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 "
+             "on the right half, with plenty of empty white space between them so they can be cut apart. Both frames "
+             "show the same character at exactly the same size and scale, seen from the same angle, standing on the same "
+             "ground line, in the same outfit (keep his long bangs hiding his eyes). The two poses must be clearly "
+             "different, because they alternate quickly to show the movement. A few sweat drops are fine. No speed lines, "
+             "no dust, no floor shadow, no text. Plain white background. ")
+
 SCREEN_GROUPS = [
     ("タイトルとロゴ", [
         screen("logo", "タイトルロゴ（3案）",
@@ -831,6 +840,45 @@ SCREEN_GROUPS = [
                attach="（貼らない。夜の絵の続きで送る）", kind="art",
                note="夜の絵と重ねて、ゆっくり入れ替える。窓の位置や建物がずれると目立つので、ずれていたら作り直す。"
                     "ファイル名：Backgrounds/sleep_panel.png"),
+    ]),
+    ("演出用（ジムの特訓・LIME）", [
+        screen("gym_bench", "主人公のちびキャラ（ベンチプレス・2コマ）",
+               GYM_SHEET + "The workout: bench press. He lies on his back on a black padded gym bench, seen from the side, "
+               "holding a barbell with red weight plates with both hands. Frame 1: the barbell lowered to his chest, "
+               "elbows bent, cheeks puffed with effort. Frame 2: the barbell pushed straight up with arms fully extended, "
+               "gritting his teeth. Draw the bench and the barbell in both frames.",
+               attach="主人公のちびキャラ（player_chibi）", kind="art",
+               note="ジムで「ベンチプレス」（グー）を選んだときの枠の中。2コマを0.28秒ずつ交互に出す。枠の中の背景はジムの絵を拡大して使うので、絵には入れない。"
+                    "2コマが同じ形で出てきたら「The two frames must show different poses: ...」と、片方の形だけもう一度書いて頼む。"
+                    "ファイル名：Characters/player/player_bench1.png・player_bench2.png"),
+        screen("gym_sandbag", "主人公のちびキャラ（サンドバッグ・2コマ）",
+               GYM_SHEET + "The workout: hitting a heavy punching bag. He wears red boxing gloves; a tall red-brown punching "
+               "bag hangs from a short chain on the right side of each frame. Frame 1: fighting stance, gloves up by his "
+               "face, the bag hanging still. Frame 2: a strong straight punch with his right glove sinking into the bag, "
+               "the bag swinging away and dented where it is hit, his body leaning into the punch. Draw the bag in both frames.",
+               attach="主人公のちびキャラ（player_chibi）", kind="art",
+               note="ジムで「サンドバッグ」（チョキ）を選んだときの枠の中。2コマを交互に出す。"
+                    "ファイル名：Characters/player/player_sandbag1.png・player_sandbag2.png"),
+        screen("gym_sparring", "主人公のちびキャラ（スパーリング・2コマ）",
+               GYM_SHEET + "The workout: sparring practice. He wears blue boxing gloves and a red padded headgear, facing "
+               "right toward an opponent who is outside the picture. Frame 1: light on his feet in a guard stance, gloves "
+               "up, ready. Frame 2: a quick jab to the right with his left arm fully extended, the other glove guarding his "
+               "chin, leaning forward. Do not draw the opponent.",
+               attach="主人公のちびキャラ（player_chibi）", kind="art",
+               note="ジムで「スパーリング」（パー）を選んだときの枠の中。相手は描かない（枠の外にいる想定）。2コマを交互に出す。"
+                    "ファイル名：Characters/player/player_sparring1.png・player_sparring2.png"),
+        screen("lime_phone", "LIME の通話のスマホ（画面は空っぽ）",
+               "A modern smartphone seen straight from the front, standing upright, for a game UI. Simple anime-style "
+               "illustration with clean dark outlines and flat cel shading, like an item icon in a Japanese mobile game. "
+               "A slim black body with thin bezels and rounded corners, tall 9:19.5 proportions, a small punch-hole "
+               "camera at the top center, and a subtle highlight along the frame. The screen is completely blank: one "
+               "flat, solid white area with no reflections, no gradient, no icons, no clock and no text, because the call "
+               "screen will be drawn on top of it in the game. No hand holding it, no case, no brand logos. Plain white "
+               "background around the phone.",
+               kind="art",
+               note="LIME であきに電話するときに、まん中の白い縁の枠に出すスマホ（A に決めた形）。画面の中身（LIME の帯・アイコン・名前・通話時間・切るボタン）はゲームで重ねる。"
+                    "画面が白い背景と見分けにくければ、「The screen is solid light gray.」に変えて頼む。"
+                    "ファイル名：UI/lime_phone.png"),
     ]),
     ("イベントCG（物語の山場）", [
         screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",

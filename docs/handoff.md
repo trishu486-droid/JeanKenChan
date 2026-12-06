@@ -319,6 +319,14 @@ if (!end.HasNextDay) { 夏休みおわり }
   - 会話：ノードの `Se` をそのノードを出したときに1回鳴らす。`Ambience` が付いていたら背景の音をループで流す（`"none"` なら止める。会話が終わったら止める。曲は止めない）
 - `se_run_away` は11秒ある（足音が遠ざかる）。次のノードに進んだら、短くフェードして止めてよい
 
+### 17. ジムの特訓と LIME の通話の演出（2026-12-06 に決めた。PC 側で作ってほしい）
+
+くわしくは decisions.md の「ジムの特訓の演出」「LIME の通話の見せ方」。動きの見本：ジム https://claude.ai/artifact/6DTHS5KByXCXsZi78srcE5 ・LIME https://claude.ai/artifact/PHx8teTNBEymJnbqFnGobe （A）
+
+- **ジム**：日付が変わる演出の枠（`sleep_panel` と同じ白い縁の 4:3）を使い回す。中の背景は `training` を拡大して切り取る。ちびの2コマ（`player_bench1/2`・`player_sandbag1/2`・`player_sparring1/2`、ランニングは `player_run1` と `player_run2`）を0.28秒ずつ交互。特訓は0.9秒（いつも）。そのあと経験値の札と `se_exp_up`、会話の欄に一言。ちびの絵がまだ無いメニューは、`player_chibi` を弾ませておく
+- **LIME の通話**（日常画面の「LIME」、これから増える電話の場面も）：まん中より少し上に白い縁の枠に入れたスマホ（`UI/lime_phone.png`。画面は白で空っぽ）を、通話のあいだずっと出す。画面の中身（LIME の緑の帯・あきの丸いアイコン（立ち絵の顔を切り抜き、表情に合わせて替える）・名前・「発信中…」→「通話中 00:12」→「通話終了」・赤い切るボタン）はゲームで描く。立ち絵は出さない。音の流れは 16 のとおり（呼び出しのあいだスマホを小さく震わせる）
+- 絵はまだ（Gemini に頼む）。無いうちはスマホを UI の四角で仮に描いてよい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
