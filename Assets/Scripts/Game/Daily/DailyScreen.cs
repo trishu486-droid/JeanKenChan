@@ -8,6 +8,7 @@ using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
+using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -109,7 +110,8 @@ namespace JeanKenChan.Game.Daily
         private VisualElement _detail;
         private VisualElement _keys;
         private VisualElement _dayLayer;
-        private VisualElement _sleepPanel;
+        private FramedPanel _sleepPanel;
+        private VisualElement _sleepMessage;
         private VisualElement _sleepWindowDay;
         private VisualElement _sleeper;
 
@@ -221,9 +223,9 @@ namespace JeanKenChan.Game.Daily
             _dayLayer.style.opacity = 0f;
             SetBackgroundImage(_sleepWindowDay, "sleep_panel");
             _sleepWindowDay.style.opacity = 0f;
-            _sleepPanel.style.display = DisplayStyle.Flex;
-            _sleepPanel.style.opacity = 0f;
-            _sleepPanel.style.scale = new Scale(new Vector3(0.94f, 0.94f, 1f));
+            _sleepPanel.Show();
+            _sleepMessage.style.display = DisplayStyle.Flex;
+            _sleepMessage.style.opacity = 0f;
             _date.style.scale = Scale.None();
             _dow.style.scale = Scale.None();
             SetVisible(true);
@@ -249,11 +251,19 @@ namespace JeanKenChan.Game.Daily
                     break;
                 }
 
+                // 枠と会話の欄はいっしょに出て、いっしょに消える
                 var panelIn = Mathf.Clamp01(elapsed / PanelIn);
                 var panelOut = Mathf.Clamp01((elapsed - SleepSeconds) / PanelOut);
-                var panelScale = Mathf.Lerp(0.94f, 1f, panelIn) * Mathf.Lerp(1f, 0.94f, panelOut);
-                _sleepPanel.style.opacity = panelIn * (1f - panelOut);
-                _sleepPanel.style.scale = new Scale(new Vector3(panelScale, panelScale, 1f));
+                if (panelOut > 0f)
+                {
+                    _sleepPanel.SetPopOut(panelOut);
+                }
+                else
+                {
+                    _sleepPanel.SetPopIn(panelIn);
+                }
+
+                _sleepMessage.style.opacity = panelIn * (1f - panelOut);
 
                 var frame = Mathf.FloorToInt(elapsed / SleepFrameSeconds) % 2;
                 SetCharacterImage(_sleeper, frame == 0 ? "sleep1" : "sleep2");
@@ -291,7 +301,8 @@ namespace JeanKenChan.Game.Daily
             _dow.style.scale = Scale.None();
             SetBackgroundImage(_background, roomId);
             _dayLayer.style.opacity = 0f;
-            _sleepPanel.style.display = DisplayStyle.None;
+            _sleepPanel.Hide();
+            _sleepMessage.style.display = DisplayStyle.None;
             SetVisible(false);
         }
 
@@ -328,8 +339,8 @@ namespace JeanKenChan.Game.Daily
         }
 
         /// <summary>
-        /// 寝ている場面の部品：朝の部屋（夜の部屋の上に重ねて、だんだん出す）と、まん中の白い縁の枠
-        /// （窓の夜と朝の絵を重ね、手前に寝ているちび。枠は 4:3、ちびは幅72%・下から2.5%）。
+        /// 寝ている場面の部品：朝の部屋（夜の部屋の上に重ねて、だんだん出す）と、まん中より少し上の白い縁の枠
+        /// （窓の夜と朝の絵を重ね、手前に寝ているちび。枠は 4:3、ちびは幅72%・下から2.5%）、下の会話の欄。
         /// </summary>
         private void BuildSleepParts()
         {
@@ -338,34 +349,13 @@ namespace JeanKenChan.Game.Daily
             _dayLayer.style.opacity = 0f;
             _root.Insert(_root.IndexOf(_background) + 1, _dayLayer);
 
-            const float PanelHeight = 600f;
-            const float PanelWidth = PanelHeight * 4f / 3f;
-            _sleepPanel = new VisualElement { pickingMode = PickingMode.Ignore };
-            _sleepPanel.style.position = Position.Absolute;
-            _sleepPanel.style.width = PanelWidth;
-            _sleepPanel.style.height = PanelHeight;
-            _sleepPanel.style.left = new Length(50, LengthUnit.Percent);
-            _sleepPanel.style.top = new Length(50, LengthUnit.Percent);
-            _sleepPanel.style.marginLeft = -PanelWidth / 2f;
-            _sleepPanel.style.marginTop = -PanelHeight / 2f;
-            _sleepPanel.style.overflow = Overflow.Hidden;
-            _sleepPanel.style.backgroundColor = Ink;
-            const float BorderWidth = 8f;
-            _sleepPanel.style.borderTopWidth = BorderWidth;
-            _sleepPanel.style.borderBottomWidth = BorderWidth;
-            _sleepPanel.style.borderLeftWidth = BorderWidth;
-            _sleepPanel.style.borderRightWidth = BorderWidth;
-            _sleepPanel.style.borderTopColor = Color.white;
-            _sleepPanel.style.borderBottomColor = Color.white;
-            _sleepPanel.style.borderLeftColor = Color.white;
-            _sleepPanel.style.borderRightColor = Color.white;
-            _sleepPanel.style.display = DisplayStyle.None;
-
+            // 白い縁の 4:3 の枠。画面の高さの 40% を中心に、幅は画面の 44%（下の会話の欄と重ならない。ジムの枠と同じ）
+            _sleepPanel = FramedPanel.Landscape();
             var night = SleepLayer();
             SetBackgroundImage(night, "sleep_panel_night");
-            _sleepPanel.Add(night);
+            _sleepPanel.Content.Add(night);
             _sleepWindowDay = SleepLayer();
-            _sleepPanel.Add(_sleepWindowDay);
+            _sleepPanel.Content.Add(_sleepWindowDay);
 
             _sleeper = new VisualElement { pickingMode = PickingMode.Ignore };
             _sleeper.style.position = Position.Absolute;
@@ -375,10 +365,15 @@ namespace JeanKenChan.Game.Daily
             _sleeper.style.height = new Length(95, LengthUnit.Percent);
             _sleeper.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
             _sleeper.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
-            _sleepPanel.Add(_sleeper);
+            _sleepPanel.Content.Add(_sleeper);
 
             // 部屋の影より手前・日付より奥
-            _root.Insert(_root.IndexOf(_date.parent), _sleepPanel);
+            _root.Insert(_root.IndexOf(_date.parent), _sleepPanel.Root);
+
+            // 下の会話の欄（会話画面と同じ見た目・位置）
+            _sleepMessage = InkWindow.Create("今日はもう寝よう。", "dl-sleep-window", "dl-sleep-text", out _);
+            _sleepMessage.style.display = DisplayStyle.None;
+            _root.Insert(_root.IndexOf(_date.parent), _sleepMessage);
         }
 
         private static VisualElement SleepLayer()

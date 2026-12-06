@@ -36,6 +36,18 @@ namespace JeanKenChan.Game.Art
 
         public int BackgroundCount => _backgrounds.Count;
 
+        /// <summary>その表情の絵だけ（通常顔で代わりにしない）。無ければ null。ちびの特訓のコマなどに使う。</summary>
+        public Texture2D CharacterExact(string characterId, string expression)
+        {
+            if (string.IsNullOrEmpty(characterId) || string.IsNullOrEmpty(expression))
+            {
+                return null;
+            }
+
+            var index = _characterIndex ??= BuildIndex(_characters);
+            return index.TryGetValue(characterId + "_" + expression, out var texture) ? texture : null;
+        }
+
         /// <summary>立ち絵。その表情が無ければ通常顔、それも無ければ null。</summary>
         public Texture2D Character(string characterId, string expression)
         {
