@@ -187,23 +187,25 @@
   {
     "id": "ab_heavylove",
     "name": "ヘビーラブ",
-    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあの特典（ルートはこれから）。",
+    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあを屋敷から連れ出して、ご主人様にジャンブレで勝つともらえる。",
     "cost": 6,
     "trigger": "winHeal",
     "percent": 35,
     "obtain": {
-      "type": "none"
+      "type": "event",
+      "eventId": "ev_mea_duel"
     }
   },
   {
     "id": "ab_isshou",
     "name": "一生のお願い",
-    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの特典（ルートはこれから）。",
+    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの彼氏になるともらえる。",
     "cost": 6,
     "trigger": "lastStand",
     "percent": 50,
     "obtain": {
-      "type": "none"
+      "type": "event",
+      "eventId": "ev_nana_couple"
     }
   }
 ]

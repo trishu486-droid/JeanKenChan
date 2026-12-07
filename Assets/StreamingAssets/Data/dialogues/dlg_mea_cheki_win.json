@@ -1,0 +1,28 @@
+{
+  "id": "dlg_mea_cheki_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "……あれ、負けちゃった。"
+    },
+    {
+      "id": "w2",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "なーんだ。お兄さん、強いじゃん。めあが教えることなんて、なんにもないね。"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "（……しまった。これじゃ、話のきっかけがない）"
+    },
+    {
+      "id": "w4",
+      "speaker": "player",
+      "text": "（来週は、なんとか負けよう……）",
+      "end": true
+    }
+  ]
+}

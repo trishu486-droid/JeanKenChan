@@ -1,0 +1,160 @@
+{
+  "id": "dlg_nana_hospital",
+  "nodes": [
+    {
+      "id": "h1",
+      "text": "なーちゃんに LIME で電話をかけた。",
+      "call": "nana"
+    },
+    {
+      "id": "h2",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "……あ、もしもし。"
+    },
+    {
+      "id": "h3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ごめん、今日は行けないんだ。……あたしね、入院してるの。"
+    },
+    {
+      "id": "h4",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "……今度は、ほんと。",
+      "choices": [
+        {
+          "text": "本当か確かめに行く",
+          "next": "h5",
+          "effects": {
+            "affection": {
+              "nana": 5
+            },
+            "setFlags": [
+              "nana_hospital"
+            ]
+          }
+        },
+        {
+          "text": "また嘘か……",
+          "next": "b1",
+          "effects": {
+            "setFlags": [
+              "nana_bad"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "speaker": "player",
+      "text": "……はいはい。今度はどんな設定なんだ？"
+    },
+    {
+      "id": "b2",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……あはは。そうだよね。"
+    },
+    {
+      "id": "b3",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "うん、嘘。……ばいばい。",
+      "call": "end"
+    },
+    {
+      "id": "b4",
+      "text": "それから、なーちゃんから電話が来ることはなかった。",
+      "end": true
+    },
+    {
+      "id": "h5",
+      "speaker": "player",
+      "text": "……どこの病院だ。",
+      "call": "end"
+    },
+    {
+      "id": "h6",
+      "text": "星見総合病院。教えられた病室の前まで来ると、ドアの向こうから声が聞こえた。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "h7",
+      "text": "「……検査の結果は、変わりませんでした。半年。……次の夏までは、難しいでしょう」"
+    },
+    {
+      "id": "h8",
+      "text": "足が、動かなくなった。"
+    },
+    {
+      "id": "h9",
+      "text": "ドアが開いて、医者が出てきた。入れ違いに、病室に入る。"
+    },
+    {
+      "id": "h10",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "……ほんとに来た。"
+    },
+    {
+      "id": "h11",
+      "speaker": "player",
+      "text": "……聞こえた。今の。"
+    },
+    {
+      "id": "h12",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……そっか。"
+    },
+    {
+      "id": "h13",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "嘘ばっかりついてたから、ほんとのことを言っても、もうだれも信じてくれないと思ってた。"
+    },
+    {
+      "id": "h14",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。……ほんとは、ぜんぶ、やってみたかったことなんだ。"
+    },
+    {
+      "id": "h15",
+      "speaker": "player",
+      "text": "じゃあ、やろう。"
+    },
+    {
+      "id": "h16",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "……え？"
+    },
+    {
+      "id": "h17",
+      "speaker": "player",
+      "text": "それまでに、なれるもの、したいこと、ぜんぶやりきろう。嘘を、本当にしに行くんだ。"
+    },
+    {
+      "id": "h18",
+      "speaker": "player",
+      "text": "メイドになる。駅前カップで優勝する。本物の限定グッズを手に入れる。……ぜんぶだ。"
+    },
+    {
+      "id": "h19",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……あはは。むちゃくちゃだよ、お兄さん。"
+    },
+    {
+      "id": "h20",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……でも、うん。やる。外出許可、もぎ取ってくる！",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "dlg_nana_meet",
+  "nodes": [
+    {
+      "id": "m1",
+      "text": "アニメショップの店先。ガチャの列の前に、子どもたちが群がっている。",
+      "background": "anime_shop"
+    },
+    {
+      "id": "m2",
+      "text": "「ねーちゃん、すげー！」「つえー！」"
+    },
+    {
+      "id": "m3",
+      "text": "輪の真ん中で、ひまわりのヘアピンの女の子が、得意げに胸を張っていた。"
+    },
+    {
+      "id": "m4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ふふーん。なんたって、あたしはジャンブレの世界チャンピオンだからね！"
+    },
+    {
+      "id": "m5",
+      "speaker": "player",
+      "text": "……世界チャンピオン？"
+    },
+    {
+      "id": "m6",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あっ、そこのお兄さん！　今、疑ったでしょ。"
+    },
+    {
+      "id": "m7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "いいよ、勝負しよ！　世界の強さ、見せてあげる！",
+      "end": true
+    }
+  ]
+}

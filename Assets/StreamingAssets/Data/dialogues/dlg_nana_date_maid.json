@@ -1,0 +1,35 @@
+{
+  "id": "dlg_nana_date_maid",
+  "nodes": [
+    {
+      "id": "m1",
+      "text": "なーちゃんと、メイドカフェ『ぱすてる』でオムライスを食べた。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "m2",
+      "flagsRequired": [
+        "nana_maid_done"
+      ],
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "えへへ。……ここのメイドさんたち、みんなあたしの後輩なんだよ。ほんとの話。"
+    },
+    {
+      "id": "m3",
+      "flagsForbidden": [
+        "nana_maid_done"
+      ],
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "……めあさん、今日はいないね。水曜日なら、いるのかな。"
+    },
+    {
+      "id": "m4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "オムライス、おいしい！",
+      "end": true
+    }
+  ]
+}

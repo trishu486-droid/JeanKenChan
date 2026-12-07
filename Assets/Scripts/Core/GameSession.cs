@@ -34,6 +34,12 @@ namespace JeanKenChan.Core
         /// <summary>最初に戦う相手のID。バトルが無ければ null。</summary>
         public string BattleEnemyId => BattleEnemyIdList.Count > 0 ? BattleEnemyIdList[0] : null;
 
+        /// <summary>
+        /// プレイヤーが操作するキャラ（enemies.json の id）。ふつうは null（主人公で戦う）。
+        /// なーちゃんの駅前カップなど（<see cref="EventDef.PlayAs"/>）。相手が <see cref="GameDatabase.PlayerAsEnemyId"/> なら主人公と戦う。
+        /// </summary>
+        public string PlayAsEnemyId => Event?.PlayAs;
+
         /// <summary>会話がある。</summary>
         public bool HasDialogue => Dialogue != null;
 
@@ -199,7 +205,7 @@ namespace JeanKenChan.Core
     ///   1. <see cref="BeginDay"/>：行動の前のイベント（朝のあきのアドバイス、決勝など）が起きる
     ///   2. エリア（デンキ街・郊外など）を選ぶ（<see cref="ChooseArea"/>）
     ///      出会いのような優先度の高いイベントは、ここで起きる
-    ///   3. 行き先（ゲーセン・コンカフェなど）を選ぶ（<see cref="Visit"/>）
+    ///   3. 行き先（ゲーセン・メイドカフェなど）を選ぶ（<see cref="Visit"/>）
     ///      条件を満たすイベントがあればそれが起きる。無ければその場所のトレーニングをする
     ///   4. <see cref="EndDay"/>：行動の後のイベント（夏祭り、宇宙人など）が起きて、翌日へ進む
     ///   2〜3 の代わりに、LIME で子を誘ってデートもできる（<see cref="InviteDate"/> → <see cref="GoOnDate"/>。1日の行動を使う）

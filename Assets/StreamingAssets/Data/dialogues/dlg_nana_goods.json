@@ -1,0 +1,75 @@
+{
+  "id": "dlg_nana_goods",
+  "nodes": [
+    {
+      "id": "g1",
+      "text": "アニメショップの店先。また、子どもたちが群がっている。",
+      "background": "anime_shop"
+    },
+    {
+      "id": "g2",
+      "text": "「ねーちゃん、すげー！」"
+    },
+    {
+      "id": "g3",
+      "text": "輪の真ん中には、この前の自称・世界チャンピオンがいた。",
+      "choices": [
+        {
+          "text": "無視する",
+          "next": "x1",
+          "effects": {
+            "setFlags": [
+              "nana_closed"
+            ]
+          }
+        },
+        {
+          "text": "話を聞く",
+          "next": "g4",
+          "effects": {
+            "affection": {
+              "nana": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "text": "関わるとろくなことがなさそうだ。……そのまま通り過ぎた。",
+      "end": true
+    },
+    {
+      "id": "g4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "いい？　これはね、『まじかる☆すぴか』の限定アクスタ。世界に100個しかないの。"
+    },
+    {
+      "id": "g5",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あたし、作者さんと知り合いだから、特別にもらったんだ〜。"
+    },
+    {
+      "id": "g6",
+      "text": "子どもたちが目を輝かせている。……でも、台紙のロゴが、なんだか微妙にゆがんでいる。"
+    },
+    {
+      "id": "g7",
+      "speaker": "player",
+      "text": "……それ、ほんとに本物か？"
+    },
+    {
+      "id": "g8",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "ほ、本物だし！　お兄さん、またそうやって疑う！"
+    },
+    {
+      "id": "g9",
+      "text": "これ以上言うと泣かれそうだ。その場は、立ち去ることにした。",
+      "end": true
+    }
+  ]
+}

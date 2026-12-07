@@ -118,12 +118,12 @@ CHARACTERS = [
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
     dict(
-        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイド喫茶のキャスト（富豪の屋敷の住み込みメイド）",
+        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）",
         color=("ピンク", "#E85A9B"), point="ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
-        body=("a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too "
+        body=("a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too "
               "eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink "
               "ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
@@ -196,7 +196,7 @@ CHARACTERS = [
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
                      ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
                      ("泣き笑い", "crying, but smiling")],
-        extras=[("入院着：病室・屋上の勝負。通常の立ち絵を貼って（hospital_normal）",
+        extras=[("入院着：病室の場面。通常の立ち絵を貼って（hospital_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
                  "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
                  "same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a "
@@ -439,7 +439,7 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="master", name="ご主人様（富豪）", full="（名前は未定）", age=28, role="攻略対象外・めあを住み込みのメイドにしている若い富豪（見た目は仮）",
+        id="master", name="ご主人様（富豪）", full="鳳 麗司（おおとり れいじ）（仮）", age=28, role="攻略対象外・めあを住み込みのメイドにしている、貴族気取りの若い富豪。犬が大好き",
         color=("黒とワインレッド", "#6E1F2E"), point="宝石を鑑定するルーペ（人も「品定め」する目）",
         pos="his",
         pose=("standing elegantly with his weight on one leg, one gloved hand in his trouser pocket, the other hand "
@@ -455,9 +455,26 @@ CHARACTERS = [
         extras=[],
         chibi=("the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, "
                "the coat over his shoulders, and the loupe", "pa"),
-        note=("めあの話の「ご主人様」。かっこいい若い富豪（20代後半）。人物像と名前はまだ仮（何でも集めるコレクターで、"
-              "人もコレクションとして扱う）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
-              "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る"),
+        note=("めあの話の「ご主人様」。貴族気取りの日本の若い富豪（20代後半）。人もコレクションとして扱うが、犬にだけは"
+              "別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
+              "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場のジャンブレの勝負で使う"),
+    ),
+    dict(
+        id="suzu", name="すず", full="すず（しゃるの犬・シュナウザー）", age=0, role="攻略対象外・しゃるの飼い犬。めあを連れ出す作戦で、ご主人様を屋敷の外へおびき出す", nonhuman=True,
+        color=("灰色", "#9A9A9A"), point="もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔",
+        pos="its",
+        pose="sitting on the ground facing the viewer, head tilted slightly, mouth a little open, looking up blankly.",
+        body=("an original pet dog: an elderly miniature schnauzer with salt-and-pepper gray fur. Huge, bushy white "
+              "eyebrows that droop over its eyes and a long, shaggy white beard and mustache, which make it look like a "
+              "dopey, lovable old grandpa. Small, round, sleepy black eyes half hidden under the eyebrows, a slightly "
+              "crooked expression with the tip of its pink tongue sticking out, one ear flopped a little differently "
+              "from the other. A plain orange collar with a small round silver tag (no letters). Clumsy, goofy and "
+              "endearing, a bit of a 'ponkotsu' face, but clearly well loved and well groomed. A real dog, not "
+              "anthropomorphic: four legs, no clothes, no human pose. Not based on any famous dog character or mascot."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="2026-12-07 本人：しゃるの犬。シュナウザーのすずちゃん。だいぶポンコツな、愛らしい間抜けなおじいちゃんの顔。ご主人様が思わずなでに出てくる。立ち絵だけ（ちびキャラは要らない）",
     ),
     dict(
         id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
@@ -537,7 +554,7 @@ BACKGROUNDS = [
      "16:9 landscape.", None),
     ("デンキ街の裏路地（夜・めあ／るん）", "denkigai_alley",
      "A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant "
-     "buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
+     "buildings with maid cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
      "signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no "
      "logos. Eye-level camera. 16:9 landscape.", None),
     ("ゲーセン（デンキ街・りぼん）", "game_center",
@@ -551,8 +568,8 @@ BACKGROUNDS = [
      "game machines or characters. 16:9 landscape.",
      "りぼんのいる場所。音ゲーの台は実在の機種に似せない。1回目はクレーンゲームに実在の商標の文字が入り、音ゲーの台が丸い画面の実在機種に似たので、"
      "「文字なし」「四角い画面＋ボタン1列」と書き足した。ファイル名：Backgrounds/game_center.png"),
-    ("コンカフェ（夜・めあ）", "maid_cafe",
-     "The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small "
+    ("メイドカフェ（夜・めあ）", "maid_cafe",
+     "The inside of a small maid café in a Japanese electric town at night. Pastel pink and black interior, a small "
      "counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely "
      "atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.", None),
     ("ライブハウス（夜・るん）", "live_house",
@@ -582,10 +599,6 @@ BACKGROUNDS = [
      "No trains, no cables lying on the ground. Lively, bright and modern, present-day Japan. Not modeled on any real shop chain: no real store design, "
      "colors or logos. No people. No readable text, no logos. 16:9 landscape.",
      "なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。1回目は窓の中に有名キャラに似たぬいぐるみが入り、看板に英字が出たので書き足した。ファイル名：Backgrounds/anime_shop.png"),
-    ("病院の屋上（夕方・なーちゃんの山場）", "hospital_rooftop",
-     "The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and "
-     "swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. "
-     "Quiet and bittersweet. No people. No readable text. 16:9 landscape.", None),
     ("留置所の面会室（ワフワフさんとの面会）", "detention_room",
      "The visitor's side of an ordinary, slightly old visiting room in a Japanese police station (keisatsusho no "
      "menkaishitsu), in the morning. A small, plain, everyday room, not futuristic and not a prison cell. "
@@ -710,7 +723,8 @@ STANDING_ORDER = [
     ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
     ("prince", "本戦1回戦。ネタ寄り"),
     ("kazumi", "準決勝"),
-    ("master", "めあの「ご主人様」。かっこいい20代後半。見た目は仮"),
+    ("master", "めあの「ご主人様」。貴族気取りの20代後半。犬好き"),
+    ("suzu", "しゃるの犬（シュナウザー）。ポンコツなおじいちゃん顔"),
     ("otaku", "るんのルートの相手。実在の人や団体をからかう感じにしない"),
     ("clerk", "ファミレスの店員"),
 ]
@@ -967,7 +981,7 @@ SCREEN_GROUPS = [
                "turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. "
                "Creepy, but a little sad.",
                kind="cg", attach="ワフワフさんの立ち絵",
-               note="コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
+               note="メイドカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
         screen("cg_wafu_news", "逮捕のニュース",
                "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
                "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
@@ -1038,42 +1052,6 @@ SCREEN_GROUPS = [
                "the city waking up below. Hopeful. No text or logos.",
                kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
                note="解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png"),
-        screen("cg_nana_idol", "1日だけアイドル（なーちゃん）",
-               "A small underground live venue with a low stage, pastel stage lights and haze. The young woman from the "
-               "attached image stands alone at the center of the stage in a cute homemade idol costume: a yellow frilly dress "
-               "with sunflower decorations, her light brown side ponytail with the big yellow scrunchie, a microphone in her "
-               "hand, singing her heart out with a nervous but radiant smile. The thin white hospital wristband is still on "
-               "her left wrist. Only a handful of people in the audience, dark silhouettes seen from behind; one of them, the "
-               "hero, raises a single yellow glow stick. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
-               note="嘘「元アイドル」を1日だけ本当にする場面。ファイル名：Backgrounds/cg_nana_idol.png"),
-        screen("cg_nana_star", "峠の流れ星（なーちゃん）",
-               "A mountain pass viewpoint above a huge, glittering city at night, a deep blue sky full of stars. The young "
-               "woman from the attached image and the hero sit side by side on the guardrail, seen from behind at a slight "
-               "angle, looking up as a shooting star streaks across the sky. She points up at it with one hand; her other "
-               "hand rests on the rail close to his. The thin white hospital wristband on her left wrist catches the faint "
-               "light. Quiet, beautiful and a little lonely. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
-               note="嘘「宇宙人の生き残り」の場面。「迎え、来なかったね」。ファイル名：Backgrounds/cg_nana_star.png"),
-        screen("cg_nana_rooftop", "屋上の本気勝負（なーちゃん）",
-               "The rooftop of a large city hospital at sunset in late summer: white sheets swaying on laundry lines, a "
-               "chain-link fence, the city skyline below under an orange and purple sky. The young woman from the attached "
-               "image, in a light-blue hospital gown with a pale-yellow cardigan over her shoulders, faces the hero across the "
-               "rooftop. Both hold out a clenched fist at the same moment, at the count just before throwing their hands in "
-               "rock-paper-scissors. Her eyes are fierce, joyful and completely serious, tears at the corners, grinning to "
-               "show her small fang; the wind blows her ponytail. The hero is seen from behind over his shoulder. Dynamic and "
-               "emotional, like the final match of a sports anime. No text or logos.",
-               kind="cg", attach="なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿",
-               note="山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png"),
-        screen("cg_nana_promise", "来年の夏も（なーちゃん）",
-               "A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule "
-               "toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from "
-               "the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines "
-               "with one small capsule in her other hand, and holds out her fist toward the viewer as if "
-               "challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. "
-               "The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵",
-               note="結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png"),
     ]),
     ("節目の一枚絵", [
         screen("couple", "恋人になった瞬間",
@@ -1182,7 +1160,7 @@ MUSIC_GROUPS = [
         music("game_center", "High Score Girl", "ゲーセン（りぼん）",
               "Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with "
               "sampled piano, catchy and precise, feels like chasing a perfect combo", bpm=150),
-        music("maid_cafe", "Pastel Welcome", "コンカフェ（めあ）",
+        music("maid_cafe", "Pastel Welcome", "メイドカフェ（めあ）",
               "Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, "
               "adorable on the surface with a slightly lonely undertone", bpm=118),
         music("live_house", "Center Stage Starlight", "ライブハウス（るん）",
@@ -1293,7 +1271,7 @@ HEROINE_POSES = {
         "troubled": "scratching the back of her head, the other hand hanging loosely at her side",
         "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
     },
-    # めあ：甘えんぼのコンカフェ嬢。ハートの仕草
+    # めあ：甘えんぼのメイドカフェのメイド。ハートの仕草
     "mea": {
         "smile": "making a heart shape with both hands in front of her chest, leaning in",
         "blush": "both hands covering her mouth, twisting her body shyly",

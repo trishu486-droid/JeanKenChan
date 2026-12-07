@@ -1,0 +1,39 @@
+{
+  "id": "dlg_nana_cup_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "き、決まったーー！　優勝は、七海 夏希さんですーー！！"
+    },
+    {
+      "id": "w2",
+      "text": "商店街の人たちの拍手の中で、なーちゃんが小さなトロフィーを抱えていた。"
+    },
+    {
+      "id": "w3",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……勝った。ほんとに、勝っちゃった。"
+    },
+    {
+      "id": "w4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お兄さん、本気だったよね？　わざと負けてないよね？"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "……悔しいくらい、本気だったよ。"
+    },
+    {
+      "id": "w6",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "えへへ。……これで、「世界」はまだだけど、「駅前」のチャンピオンだ。",
+      "end": true
+    }
+  ]
+}

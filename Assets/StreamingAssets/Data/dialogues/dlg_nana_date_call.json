@@ -1,0 +1,27 @@
+{
+  "id": "dlg_nana_date_call",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "なーちゃんに LIME で電話をかけた。",
+      "call": "nana"
+    },
+    {
+      "id": "c2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "もしもーし！　世界チャンピオンのなーちゃんです！"
+    },
+    {
+      "id": "c3",
+      "speaker": "player",
+      "text": "……今日、出かけないか。いろいろ見に行こう。"
+    },
+    {
+      "id": "c4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "行く行く！　どこ行く？"
+    }
+  ]
+}

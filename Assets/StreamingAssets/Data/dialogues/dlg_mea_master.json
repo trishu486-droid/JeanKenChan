@@ -1,0 +1,98 @@
+{
+  "id": "dlg_mea_master",
+  "nodes": [
+    {
+      "id": "h1",
+      "text": "三日後の朝。玄関のチャイムが鳴った。",
+      "background": "room"
+    },
+    {
+      "id": "h2",
+      "speaker": "master",
+      "expression": "cold",
+      "text": "やあ。愛を、迎えに来たよ。"
+    },
+    {
+      "id": "h3",
+      "text": "ドアの前に、黒いコートの男が立っていた。うしろの道に、あの黒い車が止まっている。"
+    },
+    {
+      "id": "h4",
+      "speaker": "master",
+      "expression": "normal",
+      "text": "君が、あの夜の犬の飼い主かな。……実に、いい犬だった。"
+    },
+    {
+      "id": "h5",
+      "speaker": "master",
+      "expression": "smile",
+      "text": "愛は、僕のお屋敷で、僕が必ず守る。だから、返してもらえるかな。"
+    },
+    {
+      "id": "h6",
+      "speaker": "mea",
+      "expression": "troubled",
+      "text": "……お兄さん。",
+      "choices": [
+        {
+          "text": "……信じて、めあを返す",
+          "next": "x1",
+          "effects": {
+            "setFlags": [
+              "mea_bad",
+              "mea_end"
+            ]
+          }
+        },
+        {
+          "text": "返さない",
+          "next": "h7"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "player",
+      "text": "……分かった。"
+    },
+    {
+      "id": "x2",
+      "speaker": "mea",
+      "expression": "forced",
+      "text": "……そっか。そうだよね。……お兄さん、今までありがと。"
+    },
+    {
+      "id": "x3",
+      "text": "めあは、ご主人様のあとについて、黒い車に乗りこんだ。一度も、振り返らなかった。"
+    },
+    {
+      "id": "x4",
+      "text": "それから、水曜のメイドカフェに、めあが来ることはなかった。",
+      "end": true
+    },
+    {
+      "id": "h7",
+      "speaker": "player",
+      "text": "返さない。……その「守る」で、あのあざができたんだろ。"
+    },
+    {
+      "id": "h8",
+      "speaker": "master",
+      "expression": "cold",
+      "text": "……ほう。"
+    },
+    {
+      "id": "h9",
+      "speaker": "master",
+      "expression": "cold",
+      "text": "では、こうしよう。君もジャンブレをやるそうだね。明日の朝、屋敷の前で勝負だ。"
+    },
+    {
+      "id": "h10",
+      "speaker": "master",
+      "expression": "smile",
+      "text": "君が勝てば、愛は君にくれてやる。僕が勝てば、愛は返してもらう。……公平だろう？",
+      "end": true
+    }
+  ]
+}

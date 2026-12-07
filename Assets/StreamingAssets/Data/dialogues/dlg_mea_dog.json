@@ -1,0 +1,39 @@
+{
+  "id": "dlg_mea_dog",
+  "nodes": [
+    {
+      "id": "g1",
+      "text": "めあと、河原の土手を歩いていると、散歩中の犬が何匹もすれちがった。",
+      "background": "riverbank"
+    },
+    {
+      "id": "g2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "ふふっ。犬を見ると、ご主人様のこと思い出しちゃう。"
+    },
+    {
+      "id": "g3",
+      "speaker": "player",
+      "text": "あの貴族みたいな人？"
+    },
+    {
+      "id": "g4",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "うん。ご主人様、犬が大好きなの。散歩中の犬を見つけると、車を止めて、なでに行っちゃうくらい。"
+    },
+    {
+      "id": "g5",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "犬の前でだけは、別の人みたいににこにこするんだ。……お屋敷では、飼わせてもらえないんだって。"
+    },
+    {
+      "id": "g6",
+      "speaker": "player",
+      "text": "へえ。意外だな。",
+      "end": true
+    }
+  ]
+}

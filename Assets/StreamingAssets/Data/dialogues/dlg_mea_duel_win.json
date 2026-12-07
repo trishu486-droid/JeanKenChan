@@ -1,0 +1,79 @@
+{
+  "id": "dlg_mea_duel_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "master",
+      "expression": "cold",
+      "text": "……ばかな。"
+    },
+    {
+      "id": "w2",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "……勝った。お兄さんが、勝った……！"
+    },
+    {
+      "id": "w3",
+      "speaker": "master",
+      "expression": "normal",
+      "text": "……約束だ。愛は、もう僕のコレクションではない。"
+    },
+    {
+      "id": "w4",
+      "speaker": "mea",
+      "expression": "serious",
+      "text": "ご主人様。……お母さんの手術代は、わたしが働いて、必ずお返しします。"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "それと、俺もだ。RSPトーナメントで優勝して、賞金で返す。"
+    },
+    {
+      "id": "w6",
+      "speaker": "master",
+      "expression": "normal",
+      "text": "……好きにするといい。"
+    },
+    {
+      "id": "w7",
+      "speaker": "master",
+      "expression": "normal",
+      "text": "……ところで。あの夜の、あの味わい深い犬に、また会わせてもらえるかね。"
+    },
+    {
+      "id": "w8",
+      "speaker": "player",
+      "text": "……しゃるに聞いとくよ。"
+    },
+    {
+      "id": "w9",
+      "text": "黒い車が走り去ったあと、門の前に二人だけが残った。",
+      "background": "mansion"
+    },
+    {
+      "id": "w10",
+      "speaker": "mea",
+      "expression": "blush",
+      "text": "……ねえ、お兄さん。わたし、ちゃんと自分の足で立ってみる。お部屋を借りて、お店で働いて。"
+    },
+    {
+      "id": "w11",
+      "speaker": "mea",
+      "expression": "blush",
+      "text": "それでね。……そのとなりに、お兄さんがいてくれたら、うれしいな。"
+    },
+    {
+      "id": "w12",
+      "speaker": "player",
+      "text": "……ああ。いるよ。"
+    },
+    {
+      "id": "w13",
+      "text": "めあの胸もとで、ジャケッチのチャームが光った。チャーム「ヘビーラブ」をもらった。",
+      "se": "se_exp_up",
+      "end": true
+    }
+  ]
+}

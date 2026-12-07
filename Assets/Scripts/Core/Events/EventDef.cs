@@ -136,6 +136,12 @@ namespace JeanKenChan.Core.Events
         /// </summary>
         public IReadOnlyList<BattleGuideStep> BattleGuide { get; set; } = System.Array.Empty<BattleGuideStep>();
 
+        /// <summary>
+        /// プレイヤーが主人公ではなく、この対戦相手（enemies.json の id）を操作して戦う（"playAs"。2026-12-07・なーちゃんの駅前カップ）。
+        /// 書かなければ null（ふつうに主人公で戦う）。相手に <see cref="Data.GameDatabase.PlayerAsEnemyId"/>（"player"）を書くと、主人公が相手になる。
+        /// </summary>
+        public string PlayAs { get; set; }
+
         public bool HasBattle =>
             (BattleEnemyIds != null && BattleEnemyIds.Count > 0) || (BattlePool != null && BattlePool.Count > 0);
 

@@ -1,0 +1,34 @@
+{
+  "id": "dlg_mea_date_denkigai",
+  "nodes": [
+    {
+      "id": "d1",
+      "text": "めあと、デンキ街を歩いた。",
+      "background": "denkigai"
+    },
+    {
+      "id": "d2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "見て見て、このメイド服の新作！　……あ、職業病かも。"
+    },
+    {
+      "id": "d3",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "ねえ、お兄さん。あそこの人、次の信号で右に曲がるよ。……ほら、当たった。"
+    },
+    {
+      "id": "d4",
+      "speaker": "player",
+      "text": "……なんで分かるんだ。"
+    },
+    {
+      "id": "d5",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "肩と、つま先。じゃんけんと一緒だよ。",
+      "end": true
+    }
+  ]
+}

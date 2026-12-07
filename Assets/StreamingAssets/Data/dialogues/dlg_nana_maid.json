@@ -1,0 +1,73 @@
+{
+  "id": "dlg_nana_maid",
+  "nodes": [
+    {
+      "id": "d1",
+      "text": "デンキ街の通り。電器店の前で、また子どもたちが群がっている。",
+      "background": "denkigai"
+    },
+    {
+      "id": "d2",
+      "text": "「ねーちゃん、すげー！」……聞き覚えのある歓声だ。",
+      "choices": [
+        {
+          "text": "無視する",
+          "next": "x1",
+          "effects": {
+            "setFlags": [
+              "nana_closed"
+            ]
+          }
+        },
+        {
+          "text": "話を聞く",
+          "next": "d3",
+          "effects": {
+            "affection": {
+              "nana": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "text": "また、あの子だろう。……関わらないことにした。",
+      "end": true
+    },
+    {
+      "id": "d3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あたしね、実はデンキ街ナンバーワンのメイドなんだ。お店に出ると、行列ができちゃうの。"
+    },
+    {
+      "id": "d4",
+      "speaker": "player",
+      "text": "へえ。じゃあ、あれできるのか。「萌え萌えきゅん」ってやつ。"
+    },
+    {
+      "id": "d5",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "えっ。"
+    },
+    {
+      "id": "d6",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "……も、もえ……。"
+    },
+    {
+      "id": "d7",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "……今日は、お休みの日だから！　ばいばい！"
+    },
+    {
+      "id": "d8",
+      "text": "子どもたちを置いて、女の子は逃げて行った。",
+      "end": true
+    }
+  ]
+}

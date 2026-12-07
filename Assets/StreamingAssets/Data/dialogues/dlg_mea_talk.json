@@ -5,13 +5,14 @@
       "id": "a1",
       "speaker": "mea",
       "expression": "smile",
-      "text": "おかえりなさいませ〜！ ……あ、お兄さん！"
+      "text": "おかえりなさいませ〜！　……あ、お兄さん。今日も「読み」の練習？",
+      "background": "maid_cafe"
     },
     {
       "id": "a2",
       "speaker": "mea",
-      "expression": "sad",
-      "text": "ねえ、昨日送ったメッセージ、見た？ 既読つかなくて、めあ、ちょっと泣いちゃった。"
+      "expression": "normal",
+      "text": "人ってね、次の手を決めたとき、ほんのちょっとだけ肩が動くの。グーは力が入って、パーはふっと抜ける。"
     },
     {
       "id": "a3",
@@ -19,7 +20,7 @@
       "text": "どう答える？",
       "choices": [
         {
-          "text": "ごめん、寝てた。今日はちゃんと来たよ",
+          "text": "もう一回、見せてくれ",
           "next": "g1",
           "effects": {
             "affection": {
@@ -28,9 +29,8 @@
           }
         },
         {
-          "text": "……泣くほどのこと？",
-          "next": "b1",
-          "effects": {}
+          "text": "……そんなの分かるかよ",
+          "next": "b1"
         }
       ]
     },
@@ -38,19 +38,14 @@
       "id": "g1",
       "speaker": "mea",
       "expression": "smile",
-      "text": "……うん。来てくれたから、いいの。",
+      "text": "いいよ〜。じゃあ、めあの肩、よーく見ててね。……ほら、今のはチョキ！",
       "end": true
     },
     {
       "id": "b1",
       "speaker": "mea",
-      "expression": "sad",
-      "text": "……そうだよね。ごめんね、めあ、重いよね。"
-    },
-    {
-      "id": "b2",
-      "speaker": null,
-      "text": "笑っている顔が、少しだけ引きつって見えた。",
+      "expression": "smile",
+      "text": "分かるようになるって。めあの先生歴、まだ一日目だよ？",
       "end": true
     }
   ]

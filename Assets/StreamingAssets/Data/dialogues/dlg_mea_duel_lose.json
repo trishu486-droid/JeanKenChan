@@ -1,0 +1,26 @@
+{
+  "id": "dlg_mea_duel_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "master",
+      "expression": "smile",
+      "text": "……勝負あり、だね。"
+    },
+    {
+      "id": "l2",
+      "speaker": "mea",
+      "expression": "forced",
+      "text": "……お兄さん、ありがとう。ここまでしてくれて、うれしかった。"
+    },
+    {
+      "id": "l3",
+      "text": "めあは、ご主人様のあとについて、黒い車に乗りこんだ。"
+    },
+    {
+      "id": "l4",
+      "text": "それから、水曜のメイドカフェに、めあが来ることはなかった。",
+      "end": true
+    }
+  ]
+}

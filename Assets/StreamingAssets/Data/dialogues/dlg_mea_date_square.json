@@ -1,0 +1,28 @@
+{
+  "id": "dlg_mea_date_square",
+  "nodes": [
+    {
+      "id": "q1",
+      "text": "めあと、駅前広場の野良試合を見た。",
+      "background": "street_square"
+    },
+    {
+      "id": "q2",
+      "speaker": "mea",
+      "expression": "serious",
+      "text": "あの人、次はパー。……ね？　お兄さんもやってみて。"
+    },
+    {
+      "id": "q3",
+      "speaker": "player",
+      "text": "……グー、か？"
+    },
+    {
+      "id": "q4",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "せいかーい！　お兄さん、筋がいいよ。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "dlg_nana_couple",
+  "nodes": [
+    {
+      "id": "p1",
+      "text": "夜の病室。窓辺に、トロフィーと、本物のアクスタと、メイドの日の写真が並んでいた。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "p2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ナンバーワンメイドも、限定グッズも、チャンピオンも。……ぜんぶ、本当になっちゃった。"
+    },
+    {
+      "id": "p3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ねえ、お兄さん。最後に、ひとつだけ。"
+    },
+    {
+      "id": "p4",
+      "speaker": "nana",
+      "expression": "blush",
+      "text": "……一生のお願い。あたしの、彼氏になって。"
+    },
+    {
+      "id": "p5",
+      "speaker": "player",
+      "text": "……それは、嘘じゃないよな。"
+    },
+    {
+      "id": "p6",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……うん。これだけは、最初から、ほんと。"
+    },
+    {
+      "id": "p7",
+      "text": "なーちゃんの手首で、ジャケッチのチャームが小さく揺れた。チャーム「一生のお願い」をもらった。",
+      "se": "se_exp_up"
+    },
+    {
+      "id": "p8",
+      "speaker": "player",
+      "text": "……RSPトーナメント。絶対に優勝してくるから。見てろよ。"
+    },
+    {
+      "id": "p9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。……テレビの前で、いちばん大きい声で応援する！",
+      "end": true
+    }
+  ]
+}

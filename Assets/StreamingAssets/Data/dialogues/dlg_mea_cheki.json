@@ -1,0 +1,23 @@
+{
+  "id": "dlg_mea_cheki",
+  "nodes": [
+    {
+      "id": "k1",
+      "text": "水曜のメイドカフェ。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "k2",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "……またきたの？　お兄さん。"
+    },
+    {
+      "id": "k3",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "口止め料なら、ないよ？　……じゃあ、じゃんけんチェキしよっか。めあ、こう見えて強いよ。",
+      "end": true
+    }
+  ]
+}

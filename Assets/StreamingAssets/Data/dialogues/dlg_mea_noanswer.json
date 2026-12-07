@@ -1,0 +1,16 @@
+{
+  "id": "dlg_mea_noanswer",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "めあに LIME で電話をかけた。",
+      "call": "mea"
+    },
+    {
+      "id": "n2",
+      "text": "……呼び出し音が鳴り続けるだけで、めあは出なかった。",
+      "call": "end",
+      "end": true
+    }
+  ]
+}

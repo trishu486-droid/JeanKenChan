@@ -37,6 +37,7 @@
 | ジャン王子 | 白と金 | 白いジャケットと、口にくわえた赤いバラ |
 | 数見 | 白と青緑 | 白衣と、手にしたタブレット |
 | ご主人様（富豪） | 黒とワインレッド | 宝石を鑑定するルーペ（人も「品定め」する目） |
+| すず | 灰色 | もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔 |
 | 厄介オタ | パステルブルー | 水色のペンライト1本（指のあいだにはさまず、拳で握って持つ） |
 | 店員 | オレンジ | 注文用の端末 |
 
@@ -124,7 +125,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 
 #### めあ（芦田 愛（仮）・22）
 
-- 攻略対象・メイド喫茶のキャスト（富豪の屋敷の住み込みメイド）
+- 攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）
 - イメージカラー：ピンク
 - ワンポイント：ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）
 
@@ -135,7 +136,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her chest, as if greeting a customer.
 
-Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
+Character: a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
@@ -256,7 +257,7 @@ Character: a cheerful, adorable 20-year-old woman who loves rock-paper-scissors 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**入院着：病室・屋上の勝負。通常の立ち絵を貼って（hospital_normal）**
+**入院着：病室の場面。通常の立ち絵を貼って（hospital_normal）**
 
 ```
 Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a loose light-blue pajama-style hospital gown top and matching pants with a faint check pattern, a pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her back, leaning forward a little with a cheeky grin, as if nothing were wrong. A slightly paler complexion, but still bright and cute, not sickly. Plain solid light gray background.
@@ -613,12 +614,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き（計算が外れた）（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: surprised, eyes wide behind his glasses, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his tablet, glasses slipping down his nose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: serious and sharp, focused on the viewer, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: tablet lowered, pointing at the viewer with the stylus. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-#### ご主人様（富豪）（（名前は未定）・28）
+#### ご主人様（富豪）（鳳 麗司（おおとり れいじ）（仮）・28）
 
-- 攻略対象外・めあを住み込みのメイドにしている若い富豪（見た目は仮）
+- 攻略対象外・めあを住み込みのメイドにしている、貴族気取りの若い富豪。犬が大好き
 - イメージカラー：黒とワインレッド
 - ワンポイント：宝石を鑑定するルーペ（人も「品定め」する目）
-- めあの話の「ご主人様」。かっこいい若い富豪（20代後半）。人物像と名前はまだ仮（何でも集めるコレクターで、人もコレクションとして扱う）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る
+- めあの話の「ご主人様」。貴族気取りの日本の若い富豪（20代後半）。人もコレクションとして扱うが、犬にだけは別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場のジャンブレの勝負で使う
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -636,6 +637,26 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 薄笑い（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: a thin, polite smile that does not reach his eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on his chest in a slight, theatrical bow, the loupe dangling from a gold chain in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: cold, emotionless eyes looking down at the viewer, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: slowly pulling on one white glove, chin raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+#### すず（すず（しゃるの犬・シュナウザー））
+
+- 攻略対象外・しゃるの飼い犬。めあを連れ出す作戦で、ご主人様を屋敷の外へおびき出す
+- イメージカラー：灰色
+- ワンポイント：もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔
+- 2026-12-07 本人：しゃるの犬。シュナウザーのすずちゃん。だいぶポンコツな、愛らしい間抜けなおじいちゃんの顔。ご主人様が思わずなでに出てくる。立ち絵だけ（ちびキャラは要らない）
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Not chibi, not semi-realistic. This is not a human character; do not give it a human body.
+
+Full-body illustration of an original visual novel character, sitting on the ground facing the viewer, head tilted slightly, mouth a little open, looking up blankly.
+
+Character: an original pet dog: an elderly miniature schnauzer with salt-and-pepper gray fur. Huge, bushy white eyebrows that droop over its eyes and a long, shaggy white beard and mustache, which make it look like a dopey, lovable old grandpa. Small, round, sleepy black eyes half hidden under the eyebrows, a slightly crooked expression with the tip of its pink tongue sticking out, one ear flopped a little differently from the other. A plain orange collar with a small round silver tag (no letters). Clumsy, goofy and endearing, a bit of a 'ponkotsu' face, but clearly well loved and well groomed. A real dog, not anthropomorphic: four legs, no clothes, no human pose. Not based on any famous dog character or mascot.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
 
 #### 厄介オタ（（名前なし）・27）
 
@@ -740,7 +761,7 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 #### デンキ街の裏路地（夜・めあ／るん）
 
 ```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with maid cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ゲーセン（デンキ街・りぼん）
@@ -751,10 +772,10 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 
 りぼんのいる場所。音ゲーの台は実在の機種に似せない。1回目はクレーンゲームに実在の商標の文字が入り、音ゲーの台が丸い画面の実在機種に似たので、「文字なし」「四角い画面＋ボタン1列」と書き足した。ファイル名：Backgrounds/game_center.png
 
-#### コンカフェ（夜・めあ）
+#### メイドカフェ（夜・めあ）
 
 ```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small maid café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ライブハウス（夜・るん）
@@ -788,12 +809,6 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 ```
 
 なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。1回目は窓の中に有名キャラに似たぬいぐるみが入り、看板に英字が出たので書き足した。ファイル名：Backgrounds/anime_shop.png
-
-#### 病院の屋上（夕方・なーちゃんの山場）
-
-```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
-```
 
 #### 留置所の面会室（ワフワフさんとの面会）
 
@@ -1051,7 +1066,7 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Night in a narrow back alley of an Akihabara-like electric town. The shabby tanuki mascot costume from the attached image crouches at the back door of an electronics shop, holding stolen circuit boards, and slowly turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. Creepy, but a little sad.
 ```
 
-コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png
+メイドカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png
 
 ##### 逮捕のニュース
 
@@ -1170,54 +1185,6 @@ Early summer morning, just after dawn, in front of the tall black wrought-iron g
 ```
 
 解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png
-
-##### 1日だけアイドル（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A small underground live venue with a low stage, pastel stage lights and haze. The young woman from the attached image stands alone at the center of the stage in a cute homemade idol costume: a yellow frilly dress with sunflower decorations, her light brown side ponytail with the big yellow scrunchie, a microphone in her hand, singing her heart out with a nervous but radiant smile. The thin white hospital wristband is still on her left wrist. Only a handful of people in the audience, dark silhouettes seen from behind; one of them, the hero, raises a single yellow glow stick. No text or logos.
-```
-
-嘘「元アイドル」を1日だけ本当にする場面。ファイル名：Backgrounds/cg_nana_idol.png
-
-##### 峠の流れ星（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A mountain pass viewpoint above a huge, glittering city at night, a deep blue sky full of stars. The young woman from the attached image and the hero sit side by side on the guardrail, seen from behind at a slight angle, looking up as a shooting star streaks across the sky. She points up at it with one hand; her other hand rests on the rail close to his. The thin white hospital wristband on her left wrist catches the faint light. Quiet, beautiful and a little lonely. No text or logos.
-```
-
-嘘「宇宙人の生き残り」の場面。「迎え、来なかったね」。ファイル名：Backgrounds/cg_nana_star.png
-
-##### 屋上の本気勝負（なーちゃん）
-
-貼るもの：なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-The rooftop of a large city hospital at sunset in late summer: white sheets swaying on laundry lines, a chain-link fence, the city skyline below under an orange and purple sky. The young woman from the attached image, in a light-blue hospital gown with a pale-yellow cardigan over her shoulders, faces the hero across the rooftop. Both hold out a clenched fist at the same moment, at the count just before throwing their hands in rock-paper-scissors. Her eyes are fierce, joyful and completely serious, tears at the corners, grinning to show her small fang; the wind blows her ponytail. The hero is seen from behind over his shoulder. Dynamic and emotional, like the final match of a sports anime. No text or logos.
-```
-
-山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png
-
-##### 来年の夏も（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines with one small capsule in her other hand, and holds out her fist toward the viewer as if challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.
-```
-
-結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png
 
 #### 節目の一枚絵
 
@@ -1345,7 +1312,7 @@ Night city theme with pink and cyan neon, cool city-pop groove, smooth synth pad
 Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with sampled piano, catchy and precise, feels like chasing a perfect combo, 150 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
 
-##### コンカフェ（めあ）（Pastel Welcome）
+##### メイドカフェ（めあ）（Pastel Welcome）
 
 ```
 Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, adorable on the surface with a slightly lonely undertone, 118 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals

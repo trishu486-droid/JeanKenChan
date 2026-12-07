@@ -1,0 +1,90 @@
+{
+  "id": "dlg_mea_rescue",
+  "nodes": [
+    {
+      "id": "r1",
+      "text": "その夜。丘の上の屋敷の門の前に、すずを座らせた。",
+      "background": "mansion"
+    },
+    {
+      "id": "r2",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "……わふ。"
+    },
+    {
+      "id": "r3",
+      "text": "門の前の防犯カメラが、ゆっくりとこちらを向いた。……しばらくして、玄関の扉が開いた。"
+    },
+    {
+      "id": "r4",
+      "speaker": "master",
+      "expression": "normal",
+      "text": "……おお。"
+    },
+    {
+      "id": "r5",
+      "speaker": "master",
+      "expression": "smile",
+      "text": "なんと……なんと味わい深い顔だ！　この眉、このひげ！　君はどこの子だい？　迷子かい？"
+    },
+    {
+      "id": "r6",
+      "text": "ご主人様は門の外にしゃがみこんで、すずをなで回し始めた。"
+    },
+    {
+      "id": "r7",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "……ぶふっ。"
+    },
+    {
+      "id": "r8",
+      "text": "そのすきに、生け垣の裏から塀を越えて、明かりのついた二階の窓の下へ走った。"
+    },
+    {
+      "id": "r9",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "……お兄さん!?　なんで……。"
+    },
+    {
+      "id": "r10",
+      "speaker": "player",
+      "text": "迎えに来た。来い、めあ。"
+    },
+    {
+      "id": "r11",
+      "speaker": "mea",
+      "expression": "troubled",
+      "text": "……で、でも、ご主人様が……お母さんの手術代が……。"
+    },
+    {
+      "id": "r12",
+      "speaker": "player",
+      "text": "それは、あとで一緒に考える。今は、ここを出るんだ。"
+    },
+    {
+      "id": "r13",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……うん。"
+    },
+    {
+      "id": "r14",
+      "text": "窓から手を伸ばして、めあを連れ出した。門の前では、まだご主人様がすずに夢中だった。"
+    },
+    {
+      "id": "r15",
+      "text": "その夜、めあを家にかくまった。",
+      "background": "room_night"
+    },
+    {
+      "id": "r16",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……ありがと。ほんとに、来てくれるなんて思わなかった。",
+      "end": true
+    }
+  ]
+}

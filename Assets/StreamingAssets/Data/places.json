@@ -89,8 +89,14 @@
     "trainsHand": "pa"
   },
   {
+    "id": "anime_shop",
+    "name": "アニメショップ",
+    "parent": "denkigai",
+    "gain": {}
+  },
+  {
     "id": "maid_cafe",
-    "name": "コンカフェ",
+    "name": "メイドカフェ",
     "parent": "denkigai",
     "gain": {}
   },

@@ -31,7 +31,7 @@ namespace JeanKenChan.Core.Training
     ///
     /// ぶらつき先は2段になっている。
     ///   エリア（デンキ街・郊外など）: <see cref="Parent"/> が null。最初に選ぶ
-    ///   行き先（ゲーセン・コンカフェなど）: <see cref="Parent"/> にエリアのIDを持つ。エリアを選んだあとに選ぶ
+    ///   行き先（ゲーセン・メイドカフェなど）: <see cref="Parent"/> にエリアのIDを持つ。エリアを選んだあとに選ぶ
     /// </summary>
     public sealed class PlaceDef
     {

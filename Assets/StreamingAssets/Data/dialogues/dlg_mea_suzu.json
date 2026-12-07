@@ -1,0 +1,72 @@
+{
+  "id": "dlg_mea_suzu",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "駅前広場。しゃるが、犬を連れて撮影していた。",
+      "background": "street_square"
+    },
+    {
+      "id": "s2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　しゃるずキッチン、今日はうちのすずちゃんの散歩回です！"
+    },
+    {
+      "id": "s3",
+      "text": "足もとに、灰色のシュナウザーがいた。まゆ毛とひげがもじゃもじゃで、どこかぽかんとした、間の抜けたおじいちゃんのような顔をしている。"
+    },
+    {
+      "id": "s4",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "……ぶふっ。"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "しゃる。頼みがある。一晩だけ、その犬を貸してくれないか。",
+      "flagsRequired": [
+        "met_shal"
+      ]
+    },
+    {
+      "id": "s6",
+      "speaker": "player",
+      "text": "あの、すみません。頼みがあります。一晩だけ、その犬を貸してくれませんか。",
+      "flagsForbidden": [
+        "met_shal"
+      ]
+    },
+    {
+      "id": "s7",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "え、すずちゃんを!?　……何に使うんです？"
+    },
+    {
+      "id": "s8",
+      "speaker": "player",
+      "text": "人を、助けたいんだ。"
+    },
+    {
+      "id": "s9",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "……ふーん。めあちゃんのこと、ですか？　最近お店にいないって、ファンのあいだで話題なんです。"
+    },
+    {
+      "id": "s10",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "いいですよ〜。すずちゃん、こう見えて人懐っこいんで。ちゃんと返してくださいね！"
+    },
+    {
+      "id": "s11",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "……ぶふっ。",
+      "end": true
+    }
+  ]
+}
