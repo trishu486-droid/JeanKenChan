@@ -156,6 +156,8 @@ namespace JeanKenChan.Game.Battle
         private int _slotIndex;
         private VisualElement _openModal;
         private bool _statusShowsEnemy;
+        private string _playAsEnemyId;
+        private bool _heroIsEnemy;
         private int _fleeChoice;
 
         // バトルの案内（チュートリアル。events.json の "battleGuide"）
@@ -177,6 +179,11 @@ namespace JeanKenChan.Game.Battle
         /// <param name="backgroundId">背景（Art/Backgrounds のファイル名）。null なら背景なし。</param>
         /// <param name="canFlee">「逃げる」を使えるか。大会の試合では false。逃げると負け扱い。</param>
         /// <param name="guide">バトルの案内（1ターン目から順に。null か空なら案内なし）。</param>
+        /// <param name="playAsEnemyId">
+        /// プレイヤーが主人公ではなくこの敵（enemies.json の id）を操作するとき、その id（ちびキャラの絵に使う。player もその敵で組んで渡す）。
+        /// そのときは enemyId に <see cref="GameDatabase.PlayerAsEnemyId"/>（"player"）を書くと、主人公が相手になる（opponent に主人公を組んで渡す）。
+        /// </param>
+        /// <param name="opponent">相手を組み立て済みで渡すとき（主人公が相手のとき）。null なら enemyId から組む。</param>
         public void Begin(
             GameDatabase database,
             Fighter player,
@@ -187,7 +194,9 @@ namespace JeanKenChan.Game.Battle
             BattleRecord record = null,
             bool canFlee = true,
             IReadOnlyCollection<string> flags = null,
-            IReadOnlyList<BattleGuideStep> guide = null)
+            IReadOnlyList<BattleGuideStep> guide = null,
+            string playAsEnemyId = null,
+            Fighter opponent = null)
         {
             if (database == null)
             {
@@ -200,15 +209,24 @@ namespace JeanKenChan.Game.Battle
             _onFinished = onFinished;
             _record = record ?? new BattleRecord();
             _engine = new BattleEngine(random);
-            // 宇宙人は、ジャケッチにカバーが無いと手を全部読む（flags に jakecchi_cover が無いとき）
-            _enemyStrategy = AlienRules.CreateStrategy(database.Enemy(enemyId), flags, random);
-            var enemy = database.BuildEnemyFighter(enemyId);
+            // 宇宙人は、ジャケッチにカバーが無いと手を全部読む（flags に jakecchi_cover が無いとき）。
+            // 主人公が相手のとき（なーちゃんの駅前カップ）は、ふつうの AI が主人公を動かす
+            var opponentIsPlayer = enemyId == GameDatabase.PlayerAsEnemyId;
+            _playAsEnemyId = playAsEnemyId;
+            _heroIsEnemy = opponentIsPlayer;
+            _enemyStrategy = opponentIsPlayer
+                ? BattleStrategies.Create(null, random)
+                : AlienRules.CreateStrategy(database.Enemy(enemyId), flags, random);
+            var enemy = opponent ?? (opponentIsPlayer
+                ? throw new ArgumentException("主人公が相手のときは opponent を渡してください。", nameof(opponent))
+                : database.BuildEnemyFighter(enemyId));
             _state = _engine.Start(player, enemy);
             _canFlee = canFlee;
             _fled = false;
 
-            _playerFace = _art != null ? _art.Character("player", ChibiExpression) : null;
-            _enemyFace = EnemyPortrait(enemyId);
+            var playerChibi = _art != null ? _art.Character("player", ChibiExpression) : null;
+            _playerFace = playAsEnemyId != null ? EnemyPortrait(playAsEnemyId) : playerChibi;
+            _enemyFace = opponentIsPlayer ? playerChibi : EnemyPortrait(enemyId);
             SetImage(_background, _art != null ? _art.Background(backgroundId) : null);
             SetImage(_playerPortrait, _playerFace);
             SetImage(_enemyPortrait, _enemyFace);
@@ -1828,7 +1846,9 @@ namespace JeanKenChan.Game.Battle
 
             _statusHp.text = Mathf.Max(0, fighter.Hp) + " / " + fighter.MaxHp;
             _statusAbility.text = fighter.Ability != null ? fighter.Ability.Name + " — " + fighter.Ability.Description : "なし";
-            _statusCost.text = fighter.Deck.TotalCost + " / " + fighter.Stats.CostCapacity;
+            // メモリの上限があるのは主人公だけ（敵のデッキは上限なしで組んである）。敵は使っている量だけ出す
+            var hero = enemy ? _heroIsEnemy : !_heroIsEnemy && _playAsEnemyId == null;
+            _statusCost.text = hero ? fighter.Deck.TotalCost + " / " + fighter.Stats.CostCapacity : fighter.Deck.TotalCost.ToString();
             _statusCritical.text = DamageCalculator.CriticalRateOf(fighter, _engine.Rules) + "%";
             var effects = EffectsOf(fighter);
             var effectLines = new List<string>();

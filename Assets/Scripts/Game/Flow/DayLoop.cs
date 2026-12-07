@@ -8,6 +8,7 @@ using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Text;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
@@ -406,6 +407,9 @@ namespace JeanKenChan.Game.Flow
                 _screen.SetHud(WeekdayColors.HudLabel(calendar)); // 土日は曜日の字に色
                 PlayMusic(MusicIds.Morning(calendar));
 
+                // 出かける先が増えていたら知らせる（セーブを読んだ・やり直した最初は、今の状態を覚えるだけ）
+                yield return AnnounceNewPlaces();
+
                 if (_resumeAtAction)
                 {
                     // セーブから始めた日：朝のイベントはもう済んでいる
@@ -724,6 +728,9 @@ namespace JeanKenChan.Game.Flow
 
             // バトルのあとの会話の選択肢などで上がった分
             yield return FlushLevelUps();
+
+            // イベントで出かける先が増えたら、その場で知らせる
+            yield return AnnounceNewPlaces();
         }
 
         private IEnumerator PlayBattles(VisitResult result, string background)
@@ -731,14 +738,23 @@ namespace JeanKenChan.Game.Flow
             var enemies = result.BattleEnemyIds;
             var record = new BattleRecord();
             var won = true;
+            // ほかのキャラを操作するバトル（なーちゃんの駅前カップ。イベントの "playAs"）：
+            // プレイヤーはそのキャラで戦い、相手の "player" は今の主人公（ジャケッチの編成）
+            var playAs = result.PlayAsEnemyId;
+            if (playAs != null)
+            {
+                yield return Pages(Announcement("ここからは、" + _database.Enemy(playAs).Name + "を操作します"));
+            }
+
             for (var i = 0; i < enemies.Count; i++)
             {
-                var enemy = _database.Enemy(enemies[i]);
+                var opponentIsPlayer = enemies[i] == GameDatabase.PlayerAsEnemyId;
+                var enemyName = BattleEnemyName(enemies[i]);
                 _screen.SetBackground(background);
                 var round = enemies.Count > 1
                     ? (i == enemies.Count - 1 ? "―― 決勝 ――\n" : "―― " + (i + 1) + "回戦 ――\n")
                     : string.Empty;
-                yield return Message(round + enemy.Name + "とジャンブレ！");
+                yield return Message(round + enemyName + "とジャンブレ！");
 
                 var finished = false;
                 var roundWon = false;
@@ -746,8 +762,8 @@ namespace JeanKenChan.Game.Flow
                 PlayBattleMusic(result.Event); // 大会の連戦では同じ曲が続く（同じ曲なら流し直さない）
                 _battle.Begin(
                     _database,
-                    PlayerLoadout.BuildFighter(_database, _session.Progress),
-                    enemy.Id,
+                    playAs != null ? _database.BuildEnemyFighter(playAs) : PlayerLoadout.BuildFighter(_database, _session.Progress),
+                    enemies[i],
                     _random,
                     background,
                     (w, _) =>
@@ -758,7 +774,9 @@ namespace JeanKenChan.Game.Flow
                     record,
                     canFlee: enemies.Count == 1, // 大会（連戦）の試合では逃げられない
                     flags: _session.Progress.Flags,
-                    guide: i == 0 ? result.Event?.BattleGuide : null); // チュートリアルの案内は最初の試合だけ
+                    guide: i == 0 ? result.Event?.BattleGuide : null, // チュートリアルの案内は最初の試合だけ
+                    playAsEnemyId: playAs,
+                    opponent: opponentIsPlayer ? PlayerLoadout.BuildFighter(_database, _session.Progress) : null);
                 while (!finished)
                 {
                     yield return null;
@@ -782,7 +800,7 @@ namespace JeanKenChan.Game.Flow
             if (!won && result.Event != null && (result.Event.GameOverOnLose || DevAnyLossIsGameOver))
             {
                 _gameOver = true;
-                _gameOverEnemyName = _database.Enemy(enemies[enemies.Count - 1]).Name;
+                _gameOverEnemyName = BattleEnemyName(enemies[enemies.Count - 1]);
             }
             var lines = new MessageLines();
             lines.Add(won ? "勝った！" : "負けた……");
@@ -795,6 +813,14 @@ namespace JeanKenChan.Game.Flow
             {
                 yield return PlayDialogue(finish.Dialogue, background);
             }
+        }
+
+        /// <summary>バトルの相手の名前。"player"（主人公が相手）なら主人公の名前。</summary>
+        private string BattleEnemyName(string enemyId)
+        {
+            return enemyId == GameDatabase.PlayerAsEnemyId
+                ? _session.Progress.PlayerDisplayName
+                : _database.Enemy(enemyId).Name;
         }
 
         // ---- ジャケッチ ----
@@ -928,6 +954,12 @@ namespace JeanKenChan.Game.Flow
                     lines.Add((_database.SpeakerName(pair.Key) ?? pair.Key) + "の好感度 " +
                               (pair.Value > 0 ? "+" : string.Empty) + pair.Value, pair.Value > 0 ? SeIds.ExpUp : SeIds.ExpDown);
                 }
+            }
+
+            // 好感度の画面に新しい人が出るようになったら、アナウンス（ピンポーン・かっこ書き・緑。2026-12-08）
+            if (outcome.UnlockedAffectionHeroine != null)
+            {
+                lines.AddRange(Announcement("好感度に『" + SpeakerName(outcome.UnlockedAffectionHeroine) + "』が追加されました"));
             }
 
             return lines;
@@ -1152,7 +1184,7 @@ namespace JeanKenChan.Game.Flow
             {
                 var count = Mathf.Min(LinesPerPage, lines.Count - i);
                 SePlayer.Play(lines.PageSe(i, count));
-                yield return Message(string.Join("\n", lines.Texts.Skip(i).Take(count)));
+                yield return Message(string.Join("\n", Enumerable.Range(i, count).Select(lines.Colored)));
             }
         }
 
@@ -1160,6 +1192,10 @@ namespace JeanKenChan.Game.Flow
         private sealed class MessageLines
         {
             private static readonly string[] SePriority = { SeIds.Notice, SeIds.ExpUp, SeIds.ExpDown };
+
+            private const string GainColor = "#7CC8FF";
+            private const string LossColor = "#FF7A7A";
+            private const string AnnounceColor = "#4CD66A";
 
             public readonly List<string> Texts = new List<string>();
             private readonly List<string> _ses = new List<string>();
@@ -1177,6 +1213,20 @@ namespace JeanKenChan.Game.Flow
             }
 
             public int Count => Texts.Count;
+
+            /// <summary>
+            /// その行を、効果音の種類で色を付けて返す（2026-12-08・本人）：手に入れた・上がった（se_exp_up）は青、
+            /// 失った・下がった（se_exp_down）は赤、アナウンス（se_notice）は緑。禁則はここで先に通す（色のタグを入れると画面では通さないため）。
+            /// </summary>
+            public string Colored(int index)
+            {
+                var text = Kinsoku.Apply(Texts[index]);
+                var color = _ses[index] == SeIds.ExpUp ? GainColor
+                    : _ses[index] == SeIds.ExpDown ? LossColor
+                    : _ses[index] == SeIds.Notice ? AnnounceColor
+                    : null;
+                return color == null ? text : "<color=" + color + ">" + text + "</color>";
+            }
 
             public void Add(string text, string se = null)
             {
@@ -1205,6 +1255,64 @@ namespace JeanKenChan.Game.Flow
 
                 return null;
             }
+        }
+
+        /// <summary>
+        /// アナウンス（2026-12-08・本人）：ゲームからのお知らせは、かっこ書きで、ピンポーン（se_notice）を鳴らして緑の字で出す。
+        /// </summary>
+        private static MessageLines Announcement(params string[] texts)
+        {
+            return new MessageLines(texts.Select(t => "（" + t + "）"), SeIds.Notice);
+        }
+
+        private GameSession _placesSession;
+        private HashSet<string> _openPlaces;
+
+        /// <summary>
+        /// フラグで行けるようになった出かける先（places.json の requiredFlags を満たし、forbiddenFlags に当たらない）が増えていたら、
+        /// 「（出かける先に『峠』が追加されました）」と知らせる。日や時間帯で閉まっているかは見ない。
+        /// セーブを読んだ・やり直したあとの最初は、今の状態を覚えるだけ。
+        /// </summary>
+        private IEnumerator AnnounceNewPlaces()
+        {
+            if (_session == null)
+            {
+                yield break;
+            }
+
+            var open = new HashSet<string>(_database.PlaceList
+                .Where(p => !p.DateOnly && p.RequiredFlags != null && p.RequiredFlags.Count > 0 && FlagsOpen(p))
+                .Select(p => p.Id));
+            if (_placesSession != _session || _openPlaces == null)
+            {
+                _placesSession = _session;
+                _openPlaces = open;
+                yield break;
+            }
+
+            var added = _database.PlaceList.Where(p => open.Contains(p.Id) && !_openPlaces.Contains(p.Id)).ToList();
+            _openPlaces = open;
+            if (added.Count == 0)
+            {
+                yield break;
+            }
+
+            var texts = added.Select(p =>
+            {
+                var name = PlainName(p.Name);
+                var parent = p.IsArea ? null : _database.PlaceList.FirstOrDefault(a => a.Id == p.Parent);
+                return parent != null
+                    ? "出かける先の" + PlainName(parent.Name) + "に『" + name + "』が追加されました"
+                    : "出かける先に『" + name + "』が追加されました";
+            }).ToArray();
+            yield return Pages(Announcement(texts));
+        }
+
+        private bool FlagsOpen(PlaceDef place)
+        {
+            var flags = _session.Progress.Flags;
+            return place.RequiredFlags.All(flags.Contains) &&
+                   (place.ForbiddenFlags == null || !place.ForbiddenFlags.Any(flags.Contains));
         }
 
         private IEnumerator Menu(string prompt, IReadOnlyList<string> options)
