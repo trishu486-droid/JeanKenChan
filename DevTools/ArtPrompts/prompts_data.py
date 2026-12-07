@@ -510,6 +510,7 @@ CHARACTERS = [
               "thin, with neatly combed-back silver hair, a thin silver mustache and pale gray eyes. A polite, "
               "refined smile that never reaches his eyes; elegant but quietly unsettling. An immaculate ivory three-piece "
               "suit with a gold pocket-watch chain, a dark wine-red cravat, white gloves, and polished black shoes. "
+              "He clearly looks his age, not young: fine lines around his eyes and mouth, slightly hollow cheeks. "
               "Realistic, dignified older-man features, not a cartoon villain and not grotesque. An original design, "
               "not resembling any famous anime or manga character."),
         expressions=[],
