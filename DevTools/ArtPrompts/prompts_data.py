@@ -1581,7 +1581,7 @@ EXPRESSION_SETS = {
         ("怒り", "angry", "red-faced and indignant, shouting, glasses glinting",
          "stamping one foot, thrusting the single glow stick at the viewer like a sword, still gripped in his right fist by its black handle, left hand clenched in a fist"),
         ("ニヤリ", "grin", "a smug, know-it-all grin",
-         "pushing his round glasses up with one finger of his left hand, his right fist holding the single glow stick by its handle and resting it on his shoulder"),
+         "left hand resting on his hip, right fist holding the single glow stick by its handle and resting it on his right shoulder, chin slightly raised; both hands stay away from his face and glasses"),
     ],
     "master": [
         ("薄笑い", "smile", "a thin, polite smile that does not reach his eyes",
