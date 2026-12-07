@@ -136,8 +136,8 @@ CHARACTERS = [
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
     dict(
-        id="mea", name="めあ", full="芦田 愛（旧姓：春日）", age=22, role="攻略対象・コンカフェ嬢",
-        color=("ピンク", "#E85A9B"), point="ハートの髪留め（指輪の跡は立ち絵には描かない。店の外で会うイベントで気づく）",
+        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイド喫茶のキャスト（富豪の屋敷の住み込みメイド）",
+        color=("ピンク", "#E85A9B"), point="ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
@@ -150,7 +150,19 @@ CHARACTERS = [
               "hair clip. Nothing on her fingers: no rings and no bandages."),
         expressions=[("驚き", "surprised, eyes wide open"), ("泣きそう", "sad, on the verge of tears"),
                      ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
-        extras=[],
+        extras=[("私服（デート・屋敷の外・独り立ちのあと。通常の立ち絵を貼って）",
+                 "Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, "
+                 "black twin tails with pink tips, heart hair clip, body proportions, art style, and full-body framing at "
+                 "the same size. Change only her outfit to plain, modest everyday clothes that look a little old and "
+                 "carefully looked after: a loose white blouse with long sleeves buttoned at the wrists even though it is "
+                 "summer, a long dusty-pink flared skirt, simple black flat shoes, and a small, worn black shoulder bag. Tie "
+                 "her twin tails with plain black hair ties instead of the ribbon bows. Change the pose to standing quietly "
+                 "with both hands holding the strap of her shoulder bag in front of her, a small, reserved smile. No "
+                 "bruises or marks anywhere. Plain solid light gray background."),
+                ("私服：表情（私服の絵を貼って）",
+                 "私服でも表情が要る場面は、私服の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。"
+                 "最初は「通常・笑顔・悲しみ・作り笑い」の4つで足りる。ファイル名は mea_casual_normal・mea_casual_smile・"
+                 "mea_casual_sad・mea_casual_forced。真夏なのに長袖なのは、腕のアザを隠しているから（絵には描かない）")],
         chibi=("the same black twin tails with pink tips and ribbon bows, the same café uniform, and the heart hair clip", "gu"),
     ),
     dict(
@@ -233,7 +245,19 @@ CHARACTERS = [
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
                      ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
                      ("泣き笑い", "crying, but smiling")],
-        extras=[],
+        extras=[("入院着（病室・屋上の勝負。通常の立ち絵を貼って）",
+                 "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
+                 "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
+                 "same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a "
+                 "loose light-blue pajama-style hospital gown top and matching pants with a faint check pattern, a "
+                 "pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin "
+                 "white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her "
+                 "back, leaning forward a little with a cheeky grin, as if nothing were wrong. A slightly paler complexion, "
+                 "but still bright and cute, not sickly. Plain solid light gray background."),
+                ("入院着：表情（入院着の絵を貼って）",
+                 "入院着でも表情が要る場面は、入院着の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。"
+                 "「通常・笑顔・真剣・泣き笑い」の4つ。ファイル名は nana_hospital_normal・nana_hospital_smile・"
+                 "nana_hospital_serious・nana_hospital_tearsmile")],
         chibi=("the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
@@ -476,7 +500,73 @@ CHARACTERS = [
         chibi=("the same lab coat, rectangular glasses and the tablet", "choki"),
         note="",
     ),
+    dict(
+        id="master", name="ご主人様（富豪）", full="（名前は未定）", age=58, role="攻略対象外・めあを住み込みのメイドにしている富豪（見た目は仮）",
+        color=("象牙色と金", "#C9B37E"), point="宝石を鑑定するルーペ（人も「品定め」する目）",
+        pos="his",
+        pose=("standing very straight with one hand resting on the silver head of a black walking cane, the other hand "
+              "holding a small jeweler's loupe up near one eye, looking at the viewer as if appraising an object."),
+        body=("a wealthy, eccentric collector in his late 50s who treats people like items in his collection. Tall and "
+              "thin, with neatly combed-back silver hair, a thin silver mustache and pale gray eyes. A polite, "
+              "refined smile that never reaches his eyes; elegant but quietly unsettling. An immaculate ivory three-piece "
+              "suit with a gold pocket-watch chain, a dark wine-red cravat, white gloves, and polished black shoes. "
+              "Realistic, dignified older-man features, not a cartoon villain and not grotesque. An original design, "
+              "not resembling any famous anime or manga character."),
+        expressions=[],
+        extras=[],
+        chibi=("the same silver hair and mustache, the ivory three-piece suit, the walking cane and the loupe", "pa"),
+        note=("めあの話の「ご主人様」。人物像と名前はまだ仮（何でも集めるコレクターで、人もコレクションとして扱う）。"
+              "暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る"),
+    ),
+    dict(
+        id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
+        color=("パステルブルー", "#7FB7E6"), point="ペンライトを指のあいだに何本もはさんだ手",
+        pos="his",
+        pose="standing with his feet apart, holding glow sticks between the fingers of both hands like claws, grinning smugly at the viewer.",
+        body=("a pushy, self-important idol superfan in his late 20s, comical rather than creepy. Messy hair under a "
+              "pastel-blue bandana, round glasses, a smug grin. A pastel-blue happi coat with only star patterns (no "
+              "letters) over a T-shirt covered in round pin badges that show only stars and hearts, cargo pants, and a "
+              "bulging backpack with rolled-up posters sticking out. Several glow sticks held between his fingers. An "
+              "original design, not making fun of any real person or group."),
+        expressions=[],
+        extras=[],
+        chibi=("the same bandana, round glasses, pastel-blue happi coat, and glow sticks between his fingers", "choki"),
+        note="るんのルートで、グッズ売り場の帰りに絡んでくる相手（バトルあり）。",
+    ),
+    dict(
+        id="announcer", name="実況", full="（名前なし）", age=35, role="攻略対象外・駅前カップとRSPトーナメントの実況",
+        color=("赤と白", "#D93A3A"), point="ヘッドセットのマイクと、派手な蝶ネクタイ",
+        pos="his",
+        pose="leaning forward with one fist raised high, shouting with excitement into his headset microphone.",
+        body=("an energetic tournament announcer in his mid-30s with a booming voice. Short, neatly styled brown hair, "
+              "bright eyes, a wide open mouth mid-shout. A red blazer over a white shirt, a big red-and-white striped bow "
+              "tie, black slacks, and a slim headset microphone. Fun and over the top, like a sports-show host."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="大会の場面で何度も出る（22回）。バトルはしないので、ちびキャラは要らない。",
+    ),
+    dict(
+        id="clerk", name="店員", full="（名前なし）", age=24, role="攻略対象外・ファミレスの店員",
+        color=("オレンジ", "#F08A24"), point="注文用の端末",
+        pos="her",
+        pose="standing politely, holding an order tablet against her chest with both hands, a friendly customer-service smile.",
+        body=("a friendly 24-year-old family-restaurant server. Brown hair tied in a neat low bun, warm brown eyes. An "
+              "original restaurant uniform: a white short-sleeve blouse, an orange apron with no logo, a black skirt, "
+              "black shoes, and a small blank name badge. Ordinary and approachable."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="井上が来なくなったときに、ファミレスで話を聞く相手。",
+    ),
 ]
+
+GYM_REF = ("Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same "
+           "art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with "
+           "long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a "
+           "different spot inside this same gym, seen at eye level, with the equipment large and near the center of the "
+           "picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no "
+           "numbers. 16:9 landscape. The spot: ")
 
 BACKGROUNDS = [
     ("主人公の部屋（昼）", "room",
@@ -582,6 +672,51 @@ BACKGROUNDS = [
      "A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright "
      "spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No "
      "people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.", None),
+    ("ジムのメニュー：ベンチプレス（グー）", "gym_bench",
+     GYM_REF + "the free-weight corner. In the center, a flat black padded bench-press bench, seen slightly from the side, "
+     "with a barbell loaded with red weight plates resting on its rack. Behind it, a large wall mirror and a long rack of "
+     "black dumbbells. A chalk bucket and a folded towel on the floor nearby. Do not draw treadmills.",
+     "日常画面でジムのメニューを選んでいるときに右に出る絵（2026-12-07 に、同じジムの別の場所を4枚描く、に決めた）。"
+     "取り込めば、選んだあとの場面の背景（特訓の枠の後ろ）もこの絵になる。昼夜の切り替えは無いので夜版は要らない。"
+     "新しい会話で、取り込み済みのジムの絵（Assets/Art/Backgrounds/training.png）を貼ってから送る。ファイル名：Backgrounds/gym_bench.png"),
+    ("ジムのメニュー：サンドバッグ（チョキ）", "gym_sandbag",
+     GYM_REF + "the boxing corner. In the center, a heavy red punching bag hanging straight down from a chain on a ceiling "
+     "bracket, clearly the focus. Behind it, a padded wall with a smaller second bag and a speed bag, a pair of red boxing "
+     "gloves and a jump rope hanging on hooks. Do not draw a boxing ring or treadmills.",
+     "ベンチプレスと同じ会話で続けて送る。絵柄やジムの様子がずれてきたら、ジムの絵をもう一度貼る。ファイル名：Backgrounds/gym_sandbag.png"),
+    ("ジムのメニュー：スパーリング（パー）", "gym_sparring",
+     GYM_REF + "the boxing ring. A raised boxing ring with a blue canvas floor, red ropes and red corner pads, seen from "
+     "outside the ring at a slight angle from one corner, so the whole ring fits in the picture. Spotlights hang above the "
+     "ring, and the tall windows with the city view are behind it. The ring is empty.",
+     "同じ会話で続けて送る。ファイル名：Backgrounds/gym_sparring.png"),
+    ("ジムのメニュー：ランニング（メモリ）", "gym_running",
+     GYM_REF + "the cardio area by the windows. A row of three modern treadmills facing the tall windows, seen from behind "
+     "and a little to the side, so both the running belts and the city view beyond the windows are clearly visible. A "
+     "water cooler and a small potted plant at the side. This must look like a different camera angle from the attached "
+     "picture, not a copy of it.",
+     "今のジムの絵にもランニングマシンが写っているので、同じ構図にならないよう「後ろから」と指定している。ファイル名：Backgrounds/gym_running.png"),
+    ("病室（昼・なーちゃん）", "hospital_room",
+     "A private room in a large, modern city hospital in Japan on a bright summer afternoon. A single hospital bed with "
+     "white sheets and a light-yellow blanket, an IV stand beside it, a bedside table with a single sunflower in a paper cup, "
+     "a few packets of cheap colorful candy from a dagashiya and a smartphone, a folding chair for visitors, and a big "
+     "window with a sheer curtain showing the city skyline and tall summer clouds. Calm and bright, not gloomy. No people. "
+     "No readable text, no logos. 16:9 landscape.",
+     "なーちゃんが倒れたあと。病室の場面は明るく、重さは会話で出す。ファイル名：Backgrounds/hospital_room.png"),
+    ("富豪の屋敷の門（夜・めあ）", "mansion",
+     "The front gate of a huge, old Western-style mansion in an exclusive residential district on a hill above the city, "
+     "on a summer night. A tall black wrought-iron gate, a high stone wall with a small security camera, and a long "
+     "driveway lined with trimmed trees leading to a grand mansion where only a few windows are lit. A long black luxury "
+     "sedan with tinted windows is parked inside the gate. The glittering city spreads out far below. Beautiful but cold "
+     "and oppressive, like a gilded cage. No people. No readable text, no logos, no real car brands. 16:9 landscape.",
+     "めあが住み込みで働いている屋敷。屋敷の中は描かない（外から見るだけ）。夜明けの版は「Turn this exact same gate into "
+     "early morning just after dawn...」と同じ会話で頼めば、独り立ちの場面にも使える。ファイル名：Backgrounds/mansion.png"),
+    ("めあの新しい部屋（朝・独り立ちのあと）", "mea_room",
+     "A tiny, freshly rented one-room apartment (a Japanese 1K flat) in an ordinary building in a big Japanese city, on a "
+     "bright summer morning. Almost empty: bare white walls, light wood-look flooring, a few unopened cardboard boxes, a "
+     "folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a "
+     "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line under a "
+     "blue sky. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
+     "めあが自分のお金で借りた部屋。エピローグで使う。ファイル名：Backgrounds/mea_room.png"),
 ]
 
 FINISHING = [
@@ -622,6 +757,10 @@ STANDING_ORDER = [
     ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
     ("prince", "本戦1回戦。ネタ寄り"),
     ("kazumi", "準決勝"),
+    ("master", "めあの「ご主人様」。見た目は仮。悪人顔にしすぎない"),
+    ("otaku", "るんのルートの相手。実在の人や団体をからかう感じにしない"),
+    ("announcer", "大会の実況"),
+    ("clerk", "ファミレスの店員"),
 ]
 
 WORKFLOW = [
@@ -1060,6 +1199,60 @@ SCREEN_GROUPS = [
                "attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy "
                "smile. Soft orange light.",
                kind="cg", attach="井上の「メガネを外す」"),
+        screen("cg_mea_car", "迎えの黒い車（めあ）",
+               "Night at the edge of the electric town, pink and cyan neon reflected on the wet road. A long black luxury "
+               "sedan with tinted windows has pulled up at the curb, its rear door held open by a chauffeur in a dark suit "
+               "whose face is out of frame. The young woman from the attached image, in her plain everyday clothes, stands "
+               "frozen beside the open door: the bright smile she wore a moment ago has drained from her face, leaving it "
+               "blank and empty, both hands gripping the strap of her shoulder bag. In the foreground, seen from behind, "
+               "the hero stands a few steps away. Cold white light from inside the car. No bruises or marks on her. Keep the "
+               "bottom quarter of the picture simple, because a dialogue box will be placed there. No text or logos.",
+               kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
+               note="初めてのデートの帰り。「ご主人様」の存在が分かる場面。ファイル名：Backgrounds/cg_mea_car.png"),
+        screen("cg_mea_leave", "屋敷を出ていく（めあ）",
+               "Early summer morning, just after dawn, in front of the tall black wrought-iron gate of a huge mansion on a "
+               "quiet hill. The young woman from the attached image, in her plain everyday clothes, walks out through the "
+               "half-open gate by herself, pulling a small, worn suitcase, chin up, eyes still a little red from crying but "
+               "with a small, determined smile; her twin tails sway in the breeze. The hero waits a little way down the "
+               "road, leaning on a guardrail, not reaching out to pull her, just there for her. Soft golden morning light, "
+               "the city waking up below. Hopeful. No text or logos.",
+               kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
+               note="解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png"),
+        screen("cg_nana_idol", "1日だけアイドル（なーちゃん）",
+               "A small underground live venue with a low stage, pastel stage lights and haze. The young woman from the "
+               "attached image stands alone at the center of the stage in a cute homemade idol costume: a yellow frilly dress "
+               "with sunflower decorations, her light brown side ponytail with the big yellow scrunchie, a microphone in her "
+               "hand, singing her heart out with a nervous but radiant smile. The thin white hospital wristband is still on "
+               "her left wrist. Only a handful of people in the audience, dark silhouettes seen from behind; one of them, the "
+               "hero, raises a single yellow glow stick. No text or logos.",
+               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
+               note="嘘「元アイドル」を1日だけ本当にする場面。ファイル名：Backgrounds/cg_nana_idol.png"),
+        screen("cg_nana_star", "峠の流れ星（なーちゃん）",
+               "A mountain pass viewpoint above a huge, glittering city at night, a deep blue sky full of stars. The young "
+               "woman from the attached image and the hero sit side by side on the guardrail, seen from behind at a slight "
+               "angle, looking up as a shooting star streaks across the sky. She points up at it with one hand; her other "
+               "hand rests on the rail close to his. The thin white hospital wristband on her left wrist catches the faint "
+               "light. Quiet, beautiful and a little lonely. No text or logos.",
+               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
+               note="嘘「宇宙人の生き残り」の場面。「迎え、来なかったね」。ファイル名：Backgrounds/cg_nana_star.png"),
+        screen("cg_nana_rooftop", "屋上の本気勝負（なーちゃん）",
+               "The rooftop of a large city hospital at sunset in late summer: white sheets swaying on laundry lines, a "
+               "chain-link fence, the city skyline below under an orange and purple sky. The young woman from the attached "
+               "image, in a light-blue hospital gown with a pale-yellow cardigan over her shoulders, faces the hero across the "
+               "rooftop. Both hold out a clenched fist at the same moment, at the count just before throwing their hands in "
+               "rock-paper-scissors. Her eyes are fierce, joyful and completely serious, tears at the corners, grinning to "
+               "show her small fang; the wind blows her ponytail. The hero is seen from behind over his shoulder. Dynamic and "
+               "emotional, like the final match of a sports anime. No text or logos.",
+               kind="cg", attach="なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿",
+               note="山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png"),
+        screen("cg_nana_promise", "来年の夏も（なーちゃん）",
+               "A late-summer evening in front of an old dagashiya candy shop on a quiet back street: a faded awning, a "
+               "wind chime, a small bench, warm orange light. The young woman from the attached image, in her usual yellow "
+               "T-shirt and denim overall skirt, stands on the shop's step and holds out her fist toward the viewer as if "
+               "challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. "
+               "The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.",
+               kind="cg", attach="なーちゃんの立ち絵",
+               note="結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png"),
     ]),
     ("節目の一枚絵", [
         screen("couple", "恋人になった瞬間",
@@ -1360,6 +1553,30 @@ EXPRESSION_SETS = {
         ("あせる（あきれる）", "sweat", "an awkward, exasperated face with a drop of sweat on his temple",
          "holding a pink paper fan (uchiwa) limply in one hand, other hand scratching the back of his head"),
     ],
+    "player": [
+        ("ふっと笑う", "smile", "a small, cool half-smile; his eyes stay hidden by his bangs",
+         "one hand in his pants pocket, the other hand raised in a casual wave"),
+        ("ショック", "shock", "shocked, mouth hanging open; his eyes stay hidden by his bangs",
+         "frozen stiffly with both hands half-raised, shoulders hunched, a big drop of sweat on his temple"),
+    ],
+    "yankee": [
+        ("怒り", "angry", "furious, teeth bared, the toothpick clenched in his teeth",
+         "leaning forward and pointing at the viewer, other fist clenched at his side"),
+        ("ニヤリ", "grin", "a cocky, confident grin with the toothpick tilted up",
+         "arms crossed, chin raised, leaning back with his weight on one leg"),
+    ],
+    "otaku": [
+        ("怒り", "angry", "red-faced and indignant, shouting, glasses glinting",
+         "stamping one foot, shaking a fist full of glow sticks at the viewer"),
+        ("ニヤリ", "grin", "a smug, know-it-all grin",
+         "pushing his round glasses up with one finger, the other hand fanning out glow sticks"),
+    ],
+    "master": [
+        ("薄笑い", "smile", "a thin, polite smile that does not reach his eyes",
+         "both hands resting on the head of his cane in front of him"),
+        ("冷たい", "cold", "cold, emotionless eyes looking down at the viewer, no smile at all",
+         "slowly pulling on one white glove, the cane hooked over his arm"),
+    ],
     "champion": [
         ("わずかに笑う", "calm", "a thin, almost invisible smile", "arms still crossed, chin slightly raised"),
         ("冷たい目", "cold", "cold, sharp eyes, no smile at all",
@@ -1439,6 +1656,10 @@ KEEP_DETAILS = {
     "prince": ("wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink "
                "scarf; white gloves; white boots; one red rose"),
     "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
+    "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch",
+    "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
+    "otaku": "messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters",
+    "master": "neatly combed-back silver hair; thin silver mustache; pale gray eyes; ivory three-piece suit; gold pocket-watch chain; wine-red cravat; white gloves; black walking cane",
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
 

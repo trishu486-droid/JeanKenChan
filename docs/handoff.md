@@ -96,12 +96,15 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - `ArtLibrary.Background` は、`〇〇_night` が無ければ昼の `〇〇` を返すようにした（`room_night` は絵が入った。ほかの `_night` が無い場所は昼の絵が出る）。→ 2026-12-06 に Unity でコンパイルを確かめた。行動のあとのイベントの、会話に背景が書いていないときの背景も `room_night` にした
 - 新しく取り込んだ背景（`junk_shop`・`junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night`・`detention_room`・`arena` ほか）は、ArtLibrary を作り直さないと出ない
 
-**足りない絵（2026-12-06 に、データが使っている物と `Assets/Art` を突き合わせた）**
-- 立ち絵：`prince` ジャン王子・`kazumi` 数見（全部取り込んだ）、`edgar`（全部取り込んだ）、`girl` 風船の女の子（happy・sad。normal は取り込んだ）、`koyama`（全部取り込んだ）
-- バトルのちびキャラ：（`prince_chibi`・`kazumi_chibi`・`koyama_chibi` は取り込んだ）`wafuwafu_chibi`（たぬきの着ぐるみ姿）。前からあるもの：`otaku_chibi` と駅前広場の野良の9人
-- 背景：（`junk_shop`・`detention_room`・`arena`・`riverbank`・`family_restaurant`・`live_house`・`training` は 2026-12-06 に取り込んだ。夜の版 `junk_shop_night`・`riverbank_night`・`family_restaurant_night`・`training_night` もある。昼夜の切り替えは無いので、今は会話で名前を指定したときだけ出る）まだ：`park`、`dagashiya`・`hospital_rooftop`（なーちゃん。保留）、`festival`、`menu`
-- 一枚絵（イベントCG）：`prologue_rain`（雨の主人公と、去っていく女性の後ろ姿）→ 取り込み済み（2026-12-06）
-- ジムのメニュー（`gym_bench` など）は絵が無いので、エリア `training` の絵が出る。使わなくなった `boxing_gym`・`sewing_class`・`sumo_dojo`・`gym` の絵を、スパーリングやランニングに回してもよい
+**足りない絵（2026-12-07 に、データ・決まった流れと `Assets/Art` を突き合わせ直した。プロンプトは全部 art-direction.md にある）**
+- 立ち絵（仮の絵のまま、またはまだ無い。データが使っている物）：主人公 `player_smile`・`player_shock`、ヤンキー `yankee_angry`・`yankee_grin`、りぼん `ribbon_tired`、チャンピオン `champion_calm`・`champion_cold`、あき `aki_sweat`、風船の女の子 `girl_happy`・`girl_sad`、厄介オタ `otaku_normal`・`otaku_angry`・`otaku_grin`、実況 `announcer_normal`、ファミレスの店員 `clerk_normal`
+- 服の差分（新しい流れ用）：めあの私服 `mea_casual_normal`・`_smile`・`_sad`・`_forced`、なーちゃんの入院着 `nana_hospital_normal`・`_smile`・`_serious`・`_tearsmile`
+- 新しいキャラ：めあの「ご主人様」`master`（normal・smile・cold。見た目は仮。山場にバトルを入れるならちびも）
+- バトルのちびキャラ：`wafuwafu_chibi`・`otaku_chibi`・駅前広場の野良の9人（`street_*_chibi`）
+- 背景：`dagashiya`・`hospital_rooftop`・`hospital_room`（なーちゃん）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
+- 仮の絵のままの背景：`game_center`・`park`・`call_run`・`phone`（`boxing_gym`・`sewing_class`・`sumo_dojo`・`gym`・`outskirts` は使っていない）
+- 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）、めあ（`cg_mea_car`・`cg_mea_leave`）、なーちゃん（`cg_nana_idol`・`cg_nana_star`・`cg_nana_rooftop`・`cg_nana_promise`）
+- 元カノ `ex_girlfriend_normal` は仮の絵だが、立ち絵は出さない決まり（会話では名前だけ）
 
 ## Unity 側で対応が要ること（チェックリスト）
 
