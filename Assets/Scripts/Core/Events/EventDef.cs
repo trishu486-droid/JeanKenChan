@@ -91,6 +91,13 @@ namespace JeanKenChan.Core.Events
 
         public int DayMin { get; set; } = 1;
 
+        /// <summary>
+        /// 何日おきに起きるか（"everyDays"。2026-12-07）。1（既定）なら毎日。
+        /// 3なら dayMin の日から数えて3日に1回（dayMin、dayMin+3、…の日）だけ起き、ほかの日は起きない。
+        /// 同じ場所のくり返しイベント（野良試合）の合間に、ときどき別の会話をはさむのに使う。
+        /// </summary>
+        public int EveryDays { get; set; } = 1;
+
         public int DayMax { get; set; } = int.MaxValue;
 
         public EventConditions Conditions { get; set; } = new EventConditions();

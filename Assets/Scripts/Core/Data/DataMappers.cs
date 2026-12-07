@@ -231,6 +231,7 @@ namespace JeanKenChan.Core.Data
                 Weekdays = ParseWeekdays(JsonFields.StringList(json, "weekdays", itemPath), itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
+                EveryDays = JsonFields.OptionalInt(json, "everyDays", itemPath, 1),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
                 WinDialogueId = JsonFields.OptionalString(json, "winDialogueId", itemPath),
@@ -260,6 +261,11 @@ namespace JeanKenChan.Core.Data
             if (def.DayMin > def.DayMax)
             {
                 throw new DataLoadException("\"dayMin\" が \"dayMax\" を超えています。", itemPath);
+            }
+
+            if (def.EveryDays < 1)
+            {
+                throw new DataLoadException("\"everyDays\" は1以上で書きます。", itemPath);
             }
 
             if (def.BattleEnemyIds.Count > 0 && def.BattlePool.Count > 0)

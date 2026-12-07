@@ -37,7 +37,7 @@
 | ジャン王子 | 白と金 | 白いジャケットと、口にくわえた赤いバラ |
 | 数見 | 白と青緑 | 白衣と、手にしたタブレット |
 | ご主人様（富豪） | 黒とワインレッド | 宝石を鑑定するルーペ（人も「品定め」する目） |
-| 厄介オタ | パステルブルー | ペンライトを指のあいだに何本もはさんだ手 |
+| 厄介オタ | パステルブルー | 水色のペンライト1本（指のあいだにはさまず、拳で握って持つ） |
 | 実況 | 赤と白 | ヘッドセットのマイクと、派手な蝶ネクタイ |
 | 店員 | オレンジ | 注文用の端末 |
 
@@ -105,34 +105,10 @@ Character: a cute 20-year-old woman who works part-time at an arcade and is secr
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**かわいく直す（怖い・地味に出たとき、同じ会話で）**
-
-```
-Make her much cuter and more appealing, like the heroine of a popular dating sim. Bigger, brighter eyes with sparkling highlights and long lashes, a softer and rounder face, a faint smile and a light blush, glossier hair. Keep her hairstyle, colors, outfit, and pose the same.
-```
-
-**服とヘッドホンだけ直す（気に入った絵を活かすとき、同じ会話で）**
-
-```
-Keep her face, hair, expression, pose, and art style exactly the same. Change only these: remove the wrist support and bandage completely, nothing on her wrists. Make the headphones much bigger and chunkier, over-ear gaming headphones in white with glowing cyan accents. Make the outfit more fashionable Japanese street style, still built around the hoodie: a slightly cropped oversized gray hoodie with a small cyan graphic on one sleeve, a black pleated mini skirt with a thin cyan trim and a slim belt with a small chain, knee socks with a cyan line, chunky platform sneakers, and a small black crossbody bag. Add a thin cyan ribbon tied in a small bow in her hair.
-```
-
-**店員の服（ゲーセンの制服・通常の立ち絵を貼って）**
+**店員の服：通常の立ち絵を貼って（staff_normal）**
 
 ```
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
-```
-
-**店員の服：表情（店員の服の絵を貼って、表情の差分と同じ文で）**
-
-```
-店員の服でも表情が要る場面は、店員の服の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。最初は「通常・笑顔・驚き・真剣」の4つくらいで足りる。
-```
-
-**手首を痛めたあと（ルートの後半、同じ会話で）**
-
-```
-Same character, same outfit and art style. Add a white wrist support on her right wrist with her cyan hair ribbon tied around it in a bow. She looks exhausted and is holding her right wrist in pain, wincing.
 ```
 
 表情差分:
@@ -165,16 +141,28 @@ Character: a cute 22-year-old woman who works at a concept café, sweet and clin
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**私服（デート・屋敷の外・独り立ちのあと。通常の立ち絵を貼って）**
+**私服：デート・屋敷の外・独り立ちのあと。通常の立ち絵を貼って（casual_normal）**
 
 ```
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, black twin tails with pink tips, heart hair clip, body proportions, art style, and full-body framing at the same size. Change only her outfit to plain, modest everyday clothes that look a little old and carefully looked after: a loose white blouse with long sleeves buttoned at the wrists even though it is summer, a long dusty-pink flared skirt, simple black flat shoes, and a small, worn black shoulder bag. Tie her twin tails with plain black hair ties instead of the ribbon bows. Change the pose to standing quietly with both hands holding the strap of her shoulder bag in front of her, a small, reserved smile. No bruises or marks anywhere. Plain solid light gray background.
 ```
 
-**私服：表情（私服の絵を貼って）**
+**私服：笑顔（casual_smile）**
 
 ```
-私服でも表情が要る場面は、私服の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。最初は「通常・笑顔・悲しみ・作り笑い」の4つで足りる。ファイル名は mea_casual_normal・mea_casual_smile・mea_casual_sad・mea_casual_forced。真夏なのに長袖なのは、腕のアザを隠しているから（絵には描かない）
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips tied with plain black hair ties (no ribbon bows); heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a soft, genuine smile, a little shy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands holding the strap of her shoulder bag in front of her, head tilted slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+**私服：悲しみ（casual_sad）**
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips tied with plain black hair ties (no ribbon bows); heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: sad, eyes downcast, on the verge of tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hugging herself, her right hand gently holding the long sleeve of her left arm. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+**私服：作り笑い（casual_forced）**
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips tied with plain black hair ties (no ribbon bows); heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a forced, hollow smile with sad eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands clasped stiffly together in front of her, shoulders tense. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
 表情差分:
@@ -208,48 +196,6 @@ Character: an adorable 20-year-old underground idol, the center of her group, wi
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**泣きぼくろだけ直す（通常の立ち絵を貼って）**
-
-```
-Edit only a small area of the attached image: the cheek just below the eye on the left side of the picture as the viewer sees it. Everything else in the image stays pixel-for-pixel identical. In that small area, replace the mark with one tiny, round, dark-brown dot, like a small mole, about the size of the white highlight in her eye.
-```
-
-**るい（素顔）— るんの通常の立ち絵を貼って、新しい会話で**
-
-```
-Draw the same person as in the attached image, as he looks in private when he is off duty. The twin tails were a wig. Keep exactly the same face shape, the same large sparkling light-blue eyes with star-shaped highlights and long lashes, and the same tiny round dark dot-shaped mole below the eye on the left side of the picture, exactly where it is in the attached image. He is a pretty, slender young man with a gentle face, but clearly a boy: a slightly sharper jaw, straight eyebrows, flat chest, and squarer shoulders than the idol version. His real hair: short black hair, messy and layered, cut above his collar and not touching his shoulders, with bangs falling just over his eyebrows. No makeup. An off-duty idol's disguise: a plain black baseball cap worn low, a black face mask pulled down under his chin, one small silver star stud earring, an oversized charcoal hoodie with pastel light-blue drawstrings over a white T-shirt, loose straight-leg black pants (not leggings), and white sneakers with pastel light-blue soles. He stands with his hands in the hoodie's front pocket and his shoulders slightly hunched, with a calm, guarded, slightly lonely expression. Full body from the top of the cap to the shoes, nothing cut off. Same art style. No text and no logos anywhere. Plain solid light gray background. Portrait orientation, 2:3.
-```
-
-**るい：女の子に見えたとき（同じ会話で）**
-
-```
-Good, but he must clearly read as a boy. Keep the same face, eyes, mole, cap, mask, earring, hoodie, pose, and art style. Change only these: cut his hair short, messy and layered, above the collar, not touching his shoulders; make the cap a black baseball cap; make his eyelashes lighter and his eyebrows straighter, with a slightly sharper jaw; give him a flat chest and slightly squarer shoulders; replace the leggings with loose straight-leg black pants. He should look like a pretty boy, not a girl.
-```
-
-**るい：笑顔（rui_smile）**
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; loose black pants; white sneakers; short black hair above the collar; clearly a boy. Change only his facial expression to: a small, gentle smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands in his hoodie pocket, head tilted slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-**るい：照れ（rui_blush）**
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; loose black pants; white sneakers; short black hair above the collar; clearly a boy. Change only his facial expression to: blushing and looking away, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pulling the brim of his cap down with one hand to hide his eyes. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-**るい：悲しみ（rui_sad）**
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; loose black pants; white sneakers; short black hair above the collar; clearly a boy. Change only his facial expression to: sad, eyes downcast, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms wrapped around himself, shoulders hunched. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-**るい：驚き（rui_surprised）**
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: sparkling light-blue eyes with star-shaped highlights; one tiny round dark dot-shaped mole below the eye on the left side of the picture; short messy black hair above the collar; black baseball cap; black mask pulled down under his chin; silver star stud earring; oversized charcoal hoodie with pastel light-blue drawstrings; loose black pants; white sneakers; short black hair above the collar; clearly a boy. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands out of his pocket, taking a half step back. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
 表情差分:
 
 - 笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: a bright, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: a perfect idol pose, winking and making a finger heart toward the viewer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
@@ -278,12 +224,6 @@ Full-body standing illustration of an original visual novel character, facing th
 Character: a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather shoulder bag.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
-```
-
-**メガネを外す（山場の解決）**
-
-```
-Same character, same outfit and art style, but she has taken off her glasses. A fierce, determined look, as if facing an opponent at last. Both hands are empty, clenched into loose fists at her sides. Exactly one small leather shoulder bag, worn the same way as in the attached image (never a second bag), and nothing else added.
 ```
 
 表情差分:
@@ -317,16 +257,28 @@ Character: a cheerful, adorable 20-year-old woman who loves rock-paper-scissors 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**入院着（病室・屋上の勝負。通常の立ち絵を貼って）**
+**入院着：病室・屋上の勝負。通常の立ち絵を貼って（hospital_normal）**
 
 ```
 Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a loose light-blue pajama-style hospital gown top and matching pants with a faint check pattern, a pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her back, leaning forward a little with a cheeky grin, as if nothing were wrong. A slightly paler complexion, but still bright and cute, not sickly. Plain solid light gray background.
 ```
 
-**入院着：表情（入院着の絵を貼って）**
+**入院着：笑顔（hospital_smile）**
 
 ```
-入院着でも表情が要る場面は、入院着の絵を貼ってから、上の表情差分のプロンプトをそのまま使う。「通常・笑顔・真剣・泣き笑い」の4つ。ファイル名は nana_hospital_normal・nana_hospital_smile・nana_hospital_serious・nana_hospital_tearsmile
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and no sunflower clips; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: a bright, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: making a small peace sign (scissors) beside her face. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+**入院着：真剣（hospital_serious）**
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and no sunflower clips; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: serious and determined, a focused gaze, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding out her fist toward the viewer as a challenge, ready to play rock-paper-scissors. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+**入院着：泣き笑い（hospital_tearsmile）**
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and no sunflower clips; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: crying, but smiling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, the other hand making a small peace sign. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
 表情差分:
@@ -360,7 +312,7 @@ Character: a handsome, cool 20-year-old university student, the protagonist of a
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**後ろ姿（バトル・イベントCG用）**
+**後ろ姿：イベントCGに貼る用（back）**
 
 ```
 Same character, same outfit and art style, seen from behind at a slight angle, standing with his right fist clenched at his side, facing an unseen opponent.
@@ -439,36 +391,12 @@ Character: an original, slightly shabby homemade-looking mascot costume of a rou
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**子どもに向けるポーズ（同じ会話で）**
-
-```
-Same costume, same art style. Change only the pose: bouncing happily with both arms raised, handing a red balloon down to someone small.
-```
-
-**大人に向けるポーズ（同じ会話で）**
-
-```
-Same costume, same art style. Change only the pose: turned half away with arms crossed, cold and dismissive body language.
-```
-
-**洗脳（同じ会話で）**
-
-```
-Same costume, same art style. Change only this: it stands perfectly still, arms hanging, and its big eyes glow a faint eerie blue.
-```
-
-**中の人（事情聴取）**
+**中の人：面会室の一枚絵に貼る用（inner）**
 
 ```
 The man who wears the costume, without it: a short, gentle-looking man in his 50s with thinning hair, sweat-damp hair stuck to his forehead, a plain gray T-shirt, sitting tired and sad on a metal chair. Same anime art style.
 ```
 
-
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same shabby, matted tanuki costume, the fixed round black eyes and the small red bow tie. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### ヤンキー（（名前なし）・19）
 
@@ -710,17 +638,11 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 薄笑い（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: a thin, polite smile that does not reach his eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on his chest in a slight, theatrical bow, the loupe dangling from a gold chain in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: cold, emotionless eyes looking down at the viewer, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: slowly pulling on one white glove, chin raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, the coat over his shoulders, and the loupe. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### 厄介オタ（（名前なし）・27）
 
 - 対戦相手・るんのライブの厄介なファン
 - イメージカラー：パステルブルー
-- ワンポイント：ペンライトを指のあいだに何本もはさんだ手
+- ワンポイント：水色のペンライト1本（指のあいだにはさまず、拳で握って持つ）
 - るんのルートで、グッズ売り場の帰りに絡んでくる相手（バトルあり）。
 
 ```
@@ -728,23 +650,17 @@ Match the art style of the attached image exactly: the same line weight, cel sha
 
 Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
 
-Full-body standing illustration of an original visual novel character, standing with his feet apart, holding glow sticks between the fingers of both hands like claws, grinning smugly at the viewer.
+Full-body standing illustration of an original visual novel character, standing with his feet apart, his right fist raised to shoulder height holding the single glow stick upright, his left hand on his hip, grinning smugly at the viewer.
 
-Character: a pushy, self-important idol superfan in his late 20s, comical rather than creepy. Messy hair under a pastel-blue bandana, round glasses, a smug grin. A pastel-blue happi coat with only star patterns (no letters) over a T-shirt covered in round pin badges that show only stars and hearts, cargo pants, and a bulging backpack with rolled-up posters sticking out. Several glow sticks held between his fingers. An original design, not making fun of any real person or group.
+Character: a pushy, self-important idol superfan in his late 20s, comical rather than creepy. Messy hair under a pastel-blue bandana, round glasses, a smug grin. A pastel-blue happi coat with only star patterns (no letters) over a T-shirt covered in round pin badges that show only stars and hearts, cargo pants, and a bulging backpack with rolled-up posters sticking out. He holds exactly one light-blue glow stick: a simple straight glowing light-blue tube with a short plain black handle, gripped by the handle in his closed right fist like a torch, all four fingers wrapped around the handle and the thumb on top, the glowing tube pointing straight up. Only one glow stick in the whole picture, nothing held between his fingers, no other glow sticks in his backpack or pockets. An original design, not making fun of any real person or group.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
 表情差分:
 
-- 怒り（angry）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters. Change only his facial expression to: red-faced and indignant, shouting, glasses glinting, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stamping one foot, shaking a fist full of glow sticks at the viewer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-- ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters. Change only his facial expression to: a smug, know-it-all grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pushing his round glasses up with one finger, the other hand fanning out glow sticks. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-バトル用ちびキャラ（チョキ）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same bandana, round glasses, pastel-blue happi coat, and glow sticks between his fingers. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
+- 怒り（angry）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: red-faced and indignant, shouting, glasses glinting, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stamping one foot, thrusting the single glow stick at the viewer like a sword, still gripped in his right fist by its black handle, left hand clenched in a fist. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+- ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: a smug, know-it-all grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: left hand resting on his hip, right fist holding the single glow stick by its handle and resting it on his right shoulder, chin slightly raised; both hands stay away from his face and glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
 #### 実況（（名前なし）・35）
 
@@ -809,7 +725,7 @@ No text, letters, numbers, logos, signs with writing, user interface, buttons or
 #### 主人公の部屋（昼）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The room of a 20-year-old male university student in a modern one-room apartment (a Japanese 1K flat built in the 2020s) on an upper floor in a big Japanese city, on a bright summer afternoon. Clean white walls, light wood-look flooring (no tatami), a wall-mounted air conditioner, a flat LED ceiling light, and a large aluminum-framed window with a sheer white curtain moving in the breeze. Simple modern furniture: a white desk with a laptop, a gaming monitor, a wireless mouse, a smartphone on a charging stand, an open notebook, university textbooks, and a battered training glove; a low bed with gray bedding; a small bookshelf; a simple black backpack and a pair of headphones; a game controller on a floor cushion; a small white circulator fan; a wall calendar and a few sticky notes; a subtle LED strip light behind the monitor. Through the window: a dense city view of apartment buildings, office towers and an elevated train line under a blue sky with tall summer clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The room of a 20-year-old male university student in a modern one-room apartment (a Japanese 1K flat built in the 2020s) on an upper floor in a big Japanese city, on a bright summer afternoon. Clean white walls, light wood-look flooring (no tatami), a wall-mounted air conditioner, a flat LED ceiling light, and a large aluminum-framed window with a sheer white curtain moving in the breeze. Simple modern furniture: a white desk with a laptop, a gaming monitor, a wireless mouse, a smartphone on a charging stand, an open notebook, university textbooks, and a battered training glove; a low bed with gray bedding; a small bookshelf; a simple black backpack and a pair of headphones; a game controller on a floor cushion; a small white circulator fan; a wall calendar and a few sticky notes; a subtle LED strip light behind the monitor. Through the window: a dense city view of apartment buildings, office towers and an elevated train line under a blue sky with tall summer clouds. It must look like a present-day young adult's room: not retro, not Showa-era, no school satchel, no randoseru, no children's items. No people. Posters show only abstract shapes; posters and books have no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 日常画面の背景になる。夜版は下の「部屋を夜にする」を同じ会話で送る。
@@ -825,7 +741,7 @@ Turn this exact same room into a summer night. Keep the layout, furniture and ca
 #### デンキ街（昼）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated railway crossing in the background, a game center entrance with crane game machines on the right, electronics and hobby shops with goods spilling onto the sidewalk, a narrow back alley leading off to the side. Deep blue sky with tall summer clouds. No people. Billboards and signs show only colorful abstract shapes and anime-like silhouettes: no readable text, no logos, no brand names, no real characters. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The main street of a busy electric town in Japan, in the style of Akihabara, on a bright summer afternoon. Tall, narrow buildings packed with shops, every wall covered in colorful billboards and vertical banners, an elevated railway crossing in the background, a game center entrance with crane game machines on the right, electronics and hobby shops with goods spilling onto the sidewalk, a narrow back alley leading off to the side. Deep blue sky with tall summer clouds. No people. Billboards and signs show only colorful abstract shapes and anime-like silhouettes: no readable text, no logos, no brand names, no real characters. Eye-level camera. 16:9 landscape.
 ```
 
 #### デンキ街を夜にする（同じ会話で）
@@ -839,75 +755,71 @@ Turn this exact same street into a summer night. Keep the layout, buildings, and
 #### 駅前広場（野良試合・日曜は大会）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The busy plaza in front of a large train station in a big Japanese city on a summer afternoon, surrounded by tall buildings with big screens. A paved square with a clock pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The busy plaza in front of a large train station in a big Japanese city on a summer afternoon, surrounded by tall buildings with big screens. A paved square with a clock pole, benches, and planters, and a small temporary outdoor stage on one side with a blank cloth banner. Bright and lively, the kind of place where people gather. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### デンキ街の裏路地（夜・めあ／るん）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ゲーセン（デンキ街・りぼん）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a big, lively game center (video arcade) on the ground floor of a building in an Akihabara-like electric town, on a summer afternoon. Rows of glowing arcade cabinets, crane game machines full of plush toys near the entrance, and in the center a row of original rhythm-game cabinets with big round glowing buttons and bright screens showing only colorful abstract shapes. Colorful LED lights reflecting on the dark polished floor, a few stools, a change machine against the wall. Exciting and noisy-looking, but clean and modern. No people. Screens and signs show only abstract shapes: no readable text, no logos, no real game machines or characters. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a big, lively game center (video arcade) on the ground floor of a building in an Akihabara-like electric town, on a summer afternoon. Rows of glowing arcade cabinets, crane game machines full of plush toys near the entrance (plain colored frames with no words on them), and in the center a row of original rhythm-game cabinets, each with one flat rectangular upright screen and a single straight row of square buttons below it (not a round screen, not a ring of buttons around the screen), screens showing only colorful abstract shapes. Colorful LED lights reflecting on the dark polished floor, a few stools, a change machine against the wall. Exciting and noisy-looking, but clean and modern. No people. Screens and signs show only abstract shapes: no readable text, no words in English or Japanese, no logos, no real game machines or characters. 16:9 landscape.
 ```
 
-りぼんのいる場所。音ゲーの台は実在の機種に似せない。ファイル名：Backgrounds/game_center.png
+りぼんのいる場所。音ゲーの台は実在の機種に似せない。1回目はクレーンゲームに実在の商標の文字が入り、音ゲーの台が丸い画面の実在機種に似たので、「文字なし」「四角い画面＋ボタン1列」と書き足した。ファイル名：Backgrounds/game_center.png
 
 #### コンカフェ（夜・めあ）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ライブハウス（夜・るん）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small underground live music venue in the basement of a building in a Japanese electric town, seen from the audience floor. A low stage with pastel blue and pink stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before the show. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small underground live music venue in the basement of a building in a Japanese electric town, seen from the audience floor. A low stage with pastel blue and pink stage lights, haze in the air, speakers stacked on both sides, a microphone stand in the center. Empty, just before the show. No people. No readable text, no logos. 16:9 landscape.
 ```
 
 #### 河原（昼・るい）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A wide riverbank of a big river running through a Japanese city on a hot summer afternoon, the city skyline in the distance. A grassy embankment, a calm river, a long concrete bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A wide riverbank of a big river running through a Japanese city on a hot summer afternoon, the city skyline in the distance. A grassy embankment, a calm river, a long concrete bridge in the distance, tall summer clouds in a deep blue sky. Quiet and peaceful. No people. No readable text. 16:9 landscape.
 ```
 
 #### 峠（夜）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.
-```
-
-#### 公園（昼・しゃる）
-
-```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small park tucked behind the main street of a Japanese electric town on a bright summer day, tall buildings visible over the trees. A bench under a large tree, a drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No readable text. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.
 ```
 
 #### ファミレス（昼・井上）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-#### 駄菓子屋（昼・なーちゃん）
+#### アニメショップの店先（昼・なーちゃん）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. An old-fashioned Japanese candy shop (dagashiya) on a quiet back street behind a busy electric town, on a hot summer afternoon. Colorful cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The street-level storefront of an original anime goods shop in a busy Japanese electric town on a bright summer afternoon, seen from the sidewalk. In front of the shop, under a short awning, a long row of colorful capsule toy vending machines (gashapon) stacked two high, their clear domes full of small colorful capsules. A small bench at the end of the row. Through the big glass windows, shelves of figures, plush toys, acrylic stands and character goods are visible; the plush toys are simple original animals (round bunnies, bears, cats) and none of them looks like any famous character. Posters on the windows show only colorful abstract illustrations of anime characters, with no letters. The shop sign above the awning shows only an abstract colorful pattern, no letters. No trains, no cables lying on the ground. Lively, bright and modern, present-day Japan. Not modeled on any real shop chain: no real store design, colors or logos. No people. No readable text, no logos. 16:9 landscape.
 ```
+
+なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。1回目は窓の中に有名キャラに似たぬいぐるみが入り、看板に英字が出たので書き足した。ファイル名：Backgrounds/anime_shop.png
 
 #### 病院の屋上（夕方・なーちゃんの山場）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
 ```
 
 #### 留置所の面会室（ワフワフさんとの面会）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The visitor's side of an ordinary, slightly old visiting room in a Japanese police station (keisatsusho no menkaishitsu), in the morning. A small, plain, everyday room, not futuristic and not a prison cell. Walls painted flat pale mint green, a beige vinyl tile floor with a brown baseboard. On the left, a wide horizontal window of thick glass in a simple silver aluminum frame divides the room; through the glass you can see the detainee's side, a smaller identical mint-green room with a cream-colored door that has a frosted glass panel. In the middle of the glass is a small round speaking hole made of concentric clear plastic rings, about the size of a hand. Under the window runs a long, white, rounded counter shelf fixed to the wall. One black folding pipe chair stands at the counter facing the glass, and a second folding chair leans against the right wall. On the right wall, a cream door with a small frosted window, a light switch, and a plain round wall clock high up near the ceiling, a small air vent above the window. Flat, slightly greenish fluorescent light; quiet and a little lonely, realistic and mundane. No bars, no sci-fi glass booth, no grille plates, no people. No readable text. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The visitor's side of an ordinary, slightly old visiting room in a Japanese police station (keisatsusho no menkaishitsu), in the morning. A small, plain, everyday room, not futuristic and not a prison cell. Walls painted flat pale mint green, a beige vinyl tile floor with a brown baseboard. On the left, a wide horizontal window of thick glass in a simple silver aluminum frame divides the room; through the glass you can see the detainee's side, a smaller identical mint-green room with a cream-colored door that has a frosted glass panel. In the middle of the glass is a small round speaking hole made of concentric clear plastic rings, about the size of a hand. Under the window runs a long, white, rounded counter shelf fixed to the wall. One black folding pipe chair stands at the counter facing the glass, and a second folding chair leans against the right wall. On the right wall, a cream door with a small frosted window, a light switch, and a plain round wall clock high up near the ceiling, a small air vent above the window. Flat, slightly greenish fluorescent light; quiet and a little lonely, realistic and mundane. No bars, no sci-fi glass booth, no grille plates, no people. No readable text. 16:9 landscape.
 ```
 
 未来的なガラスの箱になりやすいので、ふつうの警察署の面会室（ミントグリーンの壁・横長の窓・丸い通話穴・白いカウンター・パイプ椅子）と細かく書いた。イメージの写真があれば一緒に貼って「この写真のような部屋を、ほかの背景と同じアニメ調で」と足すとよい
@@ -915,25 +827,25 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### 夏祭り（夜・35日目）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no logos. 16:9 landscape.
 ```
 
 #### ジャンク屋の店内（エドガーの店）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The cramped interior of a tiny junk electronics shop down a back alley of an Akihabara-like electric town. Shelves crammed to the ceiling with old circuit boards, cables, radios, vacuum tubes and disassembled gadgets; a messy workbench with a soldering iron, a magnifying lamp and an opened smartwatch; a hanging bare bulb mixed with modern LED strips. Warm, cluttered and a little mysterious, but friendly. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The cramped interior of a tiny junk electronics shop down a back alley of an Akihabara-like electric town. Shelves crammed to the ceiling with old circuit boards, cables, radios, vacuum tubes and disassembled gadgets; a messy workbench with a soldering iron, a magnifying lamp and an opened smartwatch; a hanging bare bulb mixed with modern LED strips. Warm, cluttered and a little mysterious, but friendly. No people. No readable text, no logos. 16:9 landscape.
 ```
 
 #### RSPトーナメントの会場（本戦・準決勝・決勝）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.
 ```
 
 #### ジムのメニュー：ベンチプレス（グー）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the free-weight corner. In the center, a flat black padded bench-press bench, seen slightly from the side, with a barbell loaded with red weight plates resting on its rack. Behind it, a large wall mirror and a long rack of black dumbbells. A chalk bucket and a folded towel on the floor nearby. Do not draw treadmills.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the free-weight corner. In the center, a flat black padded bench-press bench, seen slightly from the side, with a barbell loaded with red weight plates resting on its rack. Behind it, a large wall mirror and a long rack of black dumbbells. A chalk bucket and a folded towel on the floor nearby. Do not draw treadmills.
 ```
 
 日常画面でジムのメニューを選んでいるときに右に出る絵（2026-12-07 に、同じジムの別の場所を4枚描く、に決めた）。取り込めば、選んだあとの場面の背景（特訓の枠の後ろ）もこの絵になる。昼夜の切り替えは無いので夜版は要らない。新しい会話で、取り込み済みのジムの絵（Assets/Art/Backgrounds/training.png）を貼ってから送る。ファイル名：Backgrounds/gym_bench.png
@@ -941,7 +853,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### ジムのメニュー：サンドバッグ（チョキ）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing corner. In the center, a heavy red punching bag hanging straight down from a chain on a ceiling bracket, clearly the focus. Behind it, a padded wall with a smaller second bag and a speed bag, a pair of red boxing gloves and a jump rope hanging on hooks. Do not draw a boxing ring or treadmills.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing corner. In the center, a heavy red punching bag hanging straight down from a chain on a ceiling bracket, clearly the focus. Behind it, a padded wall with a smaller second bag and a speed bag, a pair of red boxing gloves and a jump rope hanging on hooks. Do not draw a boxing ring or treadmills.
 ```
 
 ベンチプレスと同じ会話で続けて送る。絵柄やジムの様子がずれてきたら、ジムの絵をもう一度貼る。ファイル名：Backgrounds/gym_sandbag.png
@@ -949,7 +861,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### ジムのメニュー：スパーリング（パー）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing ring. A raised boxing ring with a blue canvas floor, red ropes and red corner pads, seen from outside the ring at a slight angle from one corner, so the whole ring fits in the picture. Spotlights hang above the ring, and the tall windows with the city view are behind it. The ring is empty.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing ring. A raised boxing ring with a blue canvas floor, red ropes and red corner pads, seen from outside the ring at a slight angle from one corner, so the whole ring fits in the picture. Spotlights hang above the ring, and the tall windows with the city view are behind it. The ring is empty.
 ```
 
 同じ会話で続けて送る。ファイル名：Backgrounds/gym_sparring.png
@@ -957,7 +869,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### ジムのメニュー：ランニング（メモリ）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the cardio area by the windows. A row of three modern treadmills facing the tall windows, seen from behind and a little to the side, so both the running belts and the city view beyond the windows are clearly visible. A water cooler and a small potted plant at the side. This must look like a different camera angle from the attached picture, not a copy of it.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the cardio area by the windows. A row of three modern treadmills facing the tall windows, seen from behind and a little to the side, so both the running belts and the city view beyond the windows are clearly visible. A water cooler and a small potted plant at the side. This must look like a different camera angle from the attached picture, not a copy of it.
 ```
 
 今のジムの絵にもランニングマシンが写っているので、同じ構図にならないよう「後ろから」と指定している。ファイル名：Backgrounds/gym_running.png
@@ -965,7 +877,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### 病室（昼・なーちゃん）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A private room in a large, modern city hospital in Japan on a bright summer afternoon. A single hospital bed with white sheets and a light-yellow blanket, an IV stand beside it, a bedside table with a single sunflower in a paper cup, a few packets of cheap colorful candy from a dagashiya and a smartphone, a folding chair for visitors, and a big window with a sheer curtain showing the city skyline and tall summer clouds. Calm and bright, not gloomy. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A private room in a large, modern city hospital in Japan on a bright summer afternoon. A single hospital bed with white sheets and a light-yellow blanket, an IV stand beside it, a bedside table with a single sunflower in a paper cup, a few small colorful capsule toys lined up in a row and a smartphone, a folding chair for visitors, and a big window with a sheer curtain showing the city skyline and tall summer clouds. Calm and bright, not gloomy. No people. No readable text, no logos. 16:9 landscape.
 ```
 
 なーちゃんが倒れたあと。病室の場面は明るく、重さは会話で出す。ファイル名：Backgrounds/hospital_room.png
@@ -973,7 +885,7 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### 富豪の屋敷の門（夜・めあ）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The front gate of a huge, old Western-style mansion in an exclusive residential district on a hill above the city, on a summer night. A tall black wrought-iron gate, a high stone wall with a small security camera, and a long driveway lined with trimmed trees leading to a grand mansion where only a few windows are lit. A long black luxury sedan with tinted windows is parked inside the gate. The glittering city spreads out far below. Beautiful but cold and oppressive, like a gilded cage. No people. No readable text, no logos, no real car brands. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The front gate of a huge, old Western-style mansion in an exclusive residential district on a hill above the city, on a summer night. A tall black wrought-iron gate, a high stone wall with a small security camera, and a long driveway lined with trimmed trees leading to a grand mansion where only a few windows are lit. A long black luxury sedan with tinted windows is parked inside the gate. The glittering city spreads out far below. Beautiful but cold and oppressive, like a gilded cage. No people. No readable text, no logos, no real car brands. 16:9 landscape.
 ```
 
 めあが住み込みで働いている屋敷。屋敷の中は描かない（外から見るだけ）。夜明けの版は「Turn this exact same gate into early morning just after dawn...」と同じ会話で頼めば、独り立ちの場面にも使える。ファイル名：Backgrounds/mansion.png
@@ -981,10 +893,10 @@ Anime film background art with realistic lighting and rich detail. The story is 
 #### めあの新しい部屋（朝・独り立ちのあと）
 
 ```
-Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A tiny, freshly rented one-room apartment (a Japanese 1K flat) in an ordinary building in a big Japanese city, on a bright summer morning. Almost empty: bare white walls, light wood-look flooring, a few unopened cardboard boxes, a folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line under a blue sky. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small, freshly rented Japanese one-room apartment with light wood-look flooring (no tatami) on a bright summer morning. Camera and room shape: a simple rectangular, box-shaped room seen in straight one-point perspective from the doorway, at standing eye level, looking straight at the back wall. The back wall is a flat rectangle that faces the viewer directly, parallel to the picture, in the center of the image; the left wall, the right wall, the floor and the ceiling recede evenly toward it, so the room looks like an ordinary box, not a trapezoid. All vertical lines are perfectly vertical, the floor and ceiling are level, normal lens, no wide-angle or fisheye distortion. All walls are solid. The back wall has one ordinary aluminum-framed sliding glass window in its center, with a single pink curtain pushed by the breeze; through the glass, only the upper floors of nearby apartment buildings and a blue sky with tall summer clouds. Almost empty: a folded futon with a light-blue cover against the left wall, three unopened cardboard boxes stacked in the back right corner, a small low wooden table in the middle of the floor with a mug and a pink notebook on it, one small potted plant on the windowsill, and a simple round LED ceiling light. Nothing else: no kitchen, no front door, no balcony, no railing, no open gaps; the room is fully enclosed by walls except for the one window. Simple and modest, but full of morning light and new beginnings. No people. No readable text, no logos. 16:9 landscape.
 ```
 
-めあが自分のお金で借りた部屋。エピローグで使う。ファイル名：Backgrounds/mea_room.png
+めあが自分のお金で借りた部屋。エピローグで使う。絵柄の見本として主人公の部屋（room.png）を貼ってから、新しい会話で送る。2026-12-07：1回目は写真のようにリアル、2回目は正面の壁が抜けて部屋が台形にゆがんだので、カメラの向き（奥の壁に正面から向く）と部屋の形（ただの箱）を細かく書き、窓の外の電車（実在の路線の色に似やすい）と台所・玄関は描かないことにした。ファイル名：Backgrounds/mea_room.png
 
 ### 画面イメージ
 
@@ -1109,142 +1021,6 @@ The attached image is one frame of a running animation of this chibi character, 
 ```
 
 1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。2026-12-06 に2コマ目だけ頼み直したが、また同じ形だったので使っていない（急がない）。今は1コマを上下に弾ませて走らせているので、無くても演出は成り立つ。2コマ目ができたら交互に出す。土ぼこりや集中線はコードで足すので、絵には入れない。ファイル名：Characters/player/player_run2.png
-
-##### 主人公のちびキャラ（ベッドで寝る・2枚）
-
-貼るもの：主人公のちびキャラ（player_chibi）
-
-```
-Using the attached chibi character, draw the same character fast asleep in a single bed, seen from the front at a slight angle from above: lying on his back with his head on a white pillow, tucked under a navy and light-gray striped blanket up to his chest, one arm flopped out over the blanket, mouth slightly open, a carefree, goofy sleeping face. His long bangs still cover his eyes. Draw the whole bed: a simple light wooden frame, mattress, pillow and blanket. Make two images with exactly the same size and layout, for a breathing animation: (1) breathing in, chest and blanket slightly raised; (2) breathing out, blanket slightly lower. No snot bubble, no Zzz, no text. Plain white background.
-```
-
-日付が変わるときの場面。前の場面からパッと夜の部屋（日常画面と同じ部屋の夜の版）に切り替わり、画面下のななめの札の中でこのちびがスピースピー寝ている。窓の外で月が沈んで日が昇り、部屋が朝になると、左上の日付がめくれて日常画面になる。鼻ちょうちんや「スピー」の文字はコードで出すので、絵には入れない。ファイル名：Characters/player/player_sleep1.png・player_sleep2.png
-
-##### 寝ている枠の背景（夜）
-
-貼るもの：寝ているちびの絵（player_sleep1）
-
-```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached picture (clean lineart, flat cel shading, soft colors). Do not draw the character or the bed from the attached picture; they will be layered on top later. Aspect ratio 4:3. A close-up of one wall of a young man's small Japanese apartment bedroom, seen straight on: a large aluminum-framed window in the upper middle, with a sheer white curtain pulled to one side. Through the window: the city at night under a deep blue sky with a few stars, apartment buildings with some lit windows, and a faint pink and cyan neon glow in the distance. Below the window: only the plain wall and a strip of wooden floor. Keep the lower half of the picture simple and empty, because a bed will be placed in front of it. Night lighting: the room is dim blue, lit only by the city light from the window. No people, no bed, no furniture, no text.
-```
-
-日付が変わる演出（B：枠の中の窓）。夜の部屋の上にこの枠が出て、中で寝ているちびの後ろの窓が夜から朝に変わる。下の「朝」と同じ会話で続けて作る。ファイル名：Backgrounds/sleep_panel_night.png
-
-##### 寝ている枠の背景（朝・同じ会話で）
-
-貼るもの：（貼らない。夜の絵の続きで送る）
-
-```
-Now draw exactly the same picture in the early morning: the same window, curtain, buildings, wall, floor and composition, but with bright morning sunlight, a clear light-blue sky with a few white clouds, the city in the sun, and warm sunlight falling into the room. The lower half stays simple and empty. Still no people, no bed, no text.
-```
-
-夜の絵と重ねて、ゆっくり入れ替える。窓の位置や建物がずれると目立つので、ずれていたら作り直す。ファイル名：Backgrounds/sleep_panel.png
-
-#### ボタンのアイコン
-
-##### ジムの特訓4つのアイコン（ベンチプレス・サンドバッグ・スパーリング・ランニング）
-
-貼るもの：前のアイコンの一覧（gemini_icons.jpg）
-
-```
-Make four new button icons in exactly the same style as the attached icon sheet: each icon is one simple object drawn in cream off-white with thick black outlines and a little comic halftone-dot shading, centered on its own slightly tilted square color card with a thick black border and a hard black drop shadow. All four cards are the same purple. Put the four cards in one row from left to right, evenly spaced, with plenty of white space between them, on a plain white background. Keep every object bold, chunky and simple so it still reads at a very small size. No text, no letters, no numbers, no people, no hands.
-1. Bench press: a flat weight bench seen from the side, with a barbell resting on its rack above it; the barbell has two big round weight plates on each end.
-2. Punching bag: a tall, fat cylindrical punching bag hanging from a short chain, swinging slightly, with two short motion lines beside it.
-3. Sparring: a pair of boxing gloves, one in front of the other, the front one punching to the right with three short motion lines behind it.
-4. Treadmill: a small treadmill seen from the side, the running belt at the bottom and an upright handle bar with a small blank display on the right, with two short motion lines on the belt. Do not draw a shoe.
-```
-
-ジムのメニュー（ベンチプレス＝グー、サンドバッグ＝チョキ、スパーリング＝パー、ランニング＝メモリ）のボタンの左に出す絵。ほかのボタンのアイコンと同じ描き方（クリーム色の絵に太い黒のふちと網点、色のカードの上）にそろえるため、前に作ったアイコンの一覧を貼る。種類の色は「育てる＝紫」なので4つとも紫のカード（色の面はゲームで塗るので、絵だけ切り抜いて使う）。ランニングは、くつにすると「出かける」のアイコンと同じになるので、ランニングマシンにする。2026-12-06 に取り込み済み（4つとも紫のカードで出てきたが、色の面はゲームで上がるものの色に塗るので、そのまま使う）。ファイル名：UI/Icons/icon_bench.png・UI/Icons/icon_sandbag.png・UI/Icons/icon_sparring.png・UI/Icons/icon_running.png
-
-#### 演出用（ジムの特訓・LIME）
-
-##### 主人公のちびキャラ（ベンチプレス・2コマ）
-
-貼るもの：主人公のちびキャラ（player_chibi）
-
-```
-Using the attached chibi character, make a two-frame workout animation of the same character for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same character at exactly the same size and scale, seen from the same angle, standing on the same ground line, in the same outfit (keep his long bangs hiding his eyes). The two poses must be clearly different, because they alternate quickly to show the movement. A few sweat drops are fine. No speed lines, no dust, no floor shadow, no text. Plain white background. The workout: bench press. He lies on his back on a black padded gym bench, seen from the side, holding a barbell with red weight plates with both hands. Frame 1: the barbell lowered to his chest, elbows bent, cheeks puffed with effort. Frame 2: the barbell pushed straight up with arms fully extended, gritting his teeth. Draw the bench and the barbell in both frames.
-```
-
-ジムで「ベンチプレス」（グー）を選んだときの枠の中。2コマを0.28秒ずつ交互に出す。枠の中の背景はジムの絵を拡大して使うので、絵には入れない。2コマが同じ形で出てきたら「The two frames must show different poses: ...」と、片方の形だけもう一度書いて頼む。ファイル名：Characters/player/player_bench1.png・player_bench2.png
-
-##### 主人公のちびキャラ（サンドバッグ・2コマ）
-
-貼るもの：主人公のちびキャラ（player_chibi）
-
-```
-Using the attached chibi character, make a two-frame workout animation of the same character for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same character at exactly the same size and scale, seen from the same angle, standing on the same ground line, in the same outfit (keep his long bangs hiding his eyes). The two poses must be clearly different, because they alternate quickly to show the movement. A few sweat drops are fine. No speed lines, no dust, no floor shadow, no text. Plain white background. The workout: hitting a heavy punching bag. He wears red boxing gloves; a tall red-brown punching bag hangs from a short chain on the right side of each frame. Frame 1: fighting stance, gloves up by his face, the bag hanging still. Frame 2: a strong straight punch with his right glove sinking into the bag, the bag swinging away and dented where it is hit, his body leaning into the punch. Draw the bag in both frames.
-```
-
-ジムで「サンドバッグ」（チョキ）を選んだときの枠の中。2コマを交互に出す。ファイル名：Characters/player/player_sandbag1.png・player_sandbag2.png
-
-##### 主人公のちびキャラ（スパーリング・2コマ）
-
-貼るもの：主人公のちびキャラ（player_chibi）
-
-```
-Using the attached chibi character, make a two-frame workout animation of the same character for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same character at exactly the same size and scale, seen from the same angle, standing on the same ground line, in the same outfit (keep his long bangs hiding his eyes). The two poses must be clearly different, because they alternate quickly to show the movement. A few sweat drops are fine. No speed lines, no dust, no floor shadow, no text. Plain white background. The workout: sparring practice. He wears blue boxing gloves and a red padded headgear, facing right toward an opponent who is outside the picture. Frame 1: light on his feet in a guard stance, gloves up, ready. Frame 2: a quick jab to the right with his left arm fully extended, the other glove guarding his chin, leaning forward. Do not draw the opponent.
-```
-
-ジムで「スパーリング」（パー）を選んだときの枠の中。相手は描かない（枠の外にいる想定）。2コマを交互に出す。ファイル名：Characters/player/player_sparring1.png・player_sparring2.png
-
-##### 主人公のちびキャラ（ランニングマシン・3コマ）
-
-貼るもの：主人公のちびキャラ（player_chibi）
-
-```
-Using the attached chibi character, make a three-frame running animation of the same character for a small cut-in panel in a game. One wide image with the three frames side by side, left to right, with plenty of empty white space between them so they can be cut apart. Every frame shows the same character at exactly the same size and scale, seen exactly from the side, facing right, in the same outfit (keep his long bangs hiding his eyes), running on the same simple dark-gray treadmill, drawn identically and in the same place in every frame. This is a fast, energetic sprint, not a walk or a jog. In every frame: his upper body leans clearly forward, both elbows are bent at a sharp right angle with fists clenched, the arms swing opposite to the legs, his hair and the hem of his open shirt flutter backward, his mouth is gritted with effort, and a few sweat drops fly off behind him. The three frames must look clearly different: Frame 1 (flying stride): both feet are in the air above the belt. The leg nearer to the viewer is in front, knee raised high to hip level, foot reaching forward; the far leg is behind, with the heel kicked up toward his bottom. The near arm is swung back, the far arm forward. His body is at its highest point. Frame 2 (landing): his body is at its lowest point, slightly crouched. One foot is planted flat on the belt right under his hips with the knee bent; the other leg is swinging through, knee bent, its foot beside the supporting knee. Both arms are close to the body, in mid-swing. Frame 3 (flying stride, legs swapped): the exact opposite of frame 1. Both feet are in the air; now the far leg is in front with the knee raised high, and the near leg is behind with the heel kicked up toward his bottom. The near arm is forward, the far arm back. His body is at its highest point. No speed lines, no dust, no floor shadow, no text. Plain white background.
-```
-
-ジムで「ランニング」（コスト）を選んだときの枠の中。1回目の2コマ（足を開いた形と片ひざを上げた形）は、体がまっすぐ立っていて両足が床についていたので、歩いているように見えた。走って見えるのは、体が前に傾いている・ひじを直角に曲げて腕を振る・両足が浮く瞬間がある・後ろの足のかかとがお尻のほうへ跳ね上がる・髪とシャツが後ろになびく、の5つなので、それを全部のコマに入れて、両足が浮いた形を左右入れ替えた2つと、着地して沈んだ形の3コマにした。1→2→3→2 の順に0.18秒くらいで回す。3コマがうまく出ないときは、1と3（足が左右入れ替わった2つ）だけでも走って見える。ファイル名：Characters/player/player_treadmill1.png・Characters/player/player_treadmill2.png・Characters/player/player_treadmill3.png（3コマとも置き換える）
-
-##### ジムの枠の背景（ベンチプレス）
-
-貼るもの：ベンチプレスのちび（player_bench1）
-
-```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: a wall with a large wall mirror and a rack of colorful dumbbells, and a big window in the upper part showing a few city buildings and a blue sky.
-```
-
-特訓の枠の中の背景。今はジムの絵を拡大しているが、ちびと絵柄が合わないので、ちびと同じ絵柄で描いてもらう。4枚とも同じ会話で続けて頼むと、同じジムらしくそろう（2枚目からは「Now draw another spot of the same gym in the same style: ...」の形で、下の各プロンプトの「The spot:」から後ろを送る）。ファイル名：Backgrounds/gym_panel_bench.png
-
-##### ジムの枠の背景（サンドバッグ）
-
-貼るもの：ベンチプレスの枠の背景（gym_panel_bench）
-
-```
-Draw another background in exactly the same art style as the attached background picture: the same flat, simple, picture-book look, clean dark lineart, flat cel shading, soft bright colors and no realistic texture or lighting. It is the same bright, modern city gym in the daytime, a close-up of another spot seen straight on. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). Keep the lower half simple and fairly empty (mostly plain dark-gray rubber floor, like the attached picture), because a character will stand in front of it. No people, no text, no numbers, no logos. The spot: the boxing corner of the gym: a plain wall with a pair of red boxing gloves and a jump rope hanging on hooks, a simple round wall clock without numbers, and a small high window with sunlight. Do not draw a punching bag.
-```
-
-1回目はリアルな絵柄・縦長・白い余白つきで出てきたので、取り込み済みのベンチプレスの背景を貼って、その絵柄に合わせてもらう。サンドバッグはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_sandbag.png
-
-##### ジムの枠の背景（スパーリング）
-
-貼るもの：スパーリングのちび（player_sparring1）
-
-```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: inside a boxing ring: the ring's blue canvas floor in the lower half, red ropes running across behind, a corner post with a red pad on one side, and the gym wall with spotlights above.
-```
-
-スパーリングの相手は枠の外にいる想定。取り込み済みだが、ほかより少しリアル寄り。気になったら、サンドバッグと同じように、ベンチプレスの背景を貼って絵柄を合わせてもらう形で作り直せる。ファイル名：Backgrounds/gym_panel_sparring.png
-
-##### ジムの枠の背景（ランニング）
-
-貼るもの：ランニングマシンのちび（player_treadmill1）
-
-```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character or the equipment from the attached picture; they will be layered on top later. Aspect ratio 4:3. The inside of a bright, modern city gym in the daytime, a close-up of one spot seen straight on. Keep the lower half of the picture simple and fairly empty (mostly plain dark-gray rubber floor), because the character will stand in front of it. No people, no text, no numbers, no logos. The spot: a row of big windows along the wall with a bright city view outside, a small potted plant and a water cooler at the side. Do not draw a treadmill.
-```
-
-ランニングマシンはちびの絵に入っているので、背景には描かない。ファイル名：Backgrounds/gym_panel_running.png
-
-##### LIME の通話のスマホ（画面は空っぽ）
-
-```
-A modern smartphone seen straight from the front, standing upright, for a game UI. Simple anime-style illustration with clean dark outlines and flat cel shading, like an item icon in a Japanese mobile game. A slim black body with thin bezels and rounded corners, tall 9:19.5 proportions, a small punch-hole camera at the top center, and a subtle highlight along the frame. The screen is completely blank: one flat, solid white area with no reflections, no gradient, no icons, no clock and no text, because the call screen will be drawn on top of it in the game. No hand holding it, no case, no brand logos. Plain white background around the phone.
-```
-
-LIME であきに電話するときに、まん中の白い縁の枠に出すスマホ（A に決めた形）。画面の中身（LIME の帯・アイコン・名前・通話時間・切るボタン）はゲームで重ねる。画面が白い背景と見分けにくければ、「The screen is solid light gray.」に変えて頼む。ファイル名：UI/lime_phone.png
 
 #### イベントCG（物語の山場）
 
@@ -1459,7 +1235,7 @@ The rooftop of a large city hospital at sunset in late summer: white sheets sway
 ```
 Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
 
-A late-summer evening in front of an old dagashiya candy shop on a quiet back street: a faded awning, a wind chime, a small bench, warm orange light. The young woman from the attached image, in her usual yellow T-shirt and denim overall skirt, stands on the shop's step and holds out her fist toward the viewer as if challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.
+A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines with one small capsule in her other hand, and holds out her fist toward the viewer as if challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.
 ```
 
 結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png

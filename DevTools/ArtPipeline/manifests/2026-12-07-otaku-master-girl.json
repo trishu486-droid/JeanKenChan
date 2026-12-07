@@ -1,0 +1,13 @@
+{
+ "characters": {
+  "otaku": "UPLOADS/608ac3ba-image.jpg",
+  "announcer": "UPLOADS/7cd0efb9-image.jpg",
+  "clerk": "UPLOADS/f1f99fa7-image.jpg",
+  "master": "UPLOADS/541a64a8-image.jpg"
+ },
+ "variants": {
+  "otaku": {"angry": "UPLOADS/638cfdb7-image.jpg", "grin": "UPLOADS/7eabca99-image.jpg"},
+  "master": {"smile": "UPLOADS/25acb1be-image.jpg", "cold": "UPLOADS/776da679-image.jpg"},
+  "girl": {"happy": "UPLOADS/70562e81-image.jpg", "sad": "UPLOADS/235b55df-image.jpg"}
+ }
+}
