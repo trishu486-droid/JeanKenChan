@@ -28,6 +28,9 @@ namespace JeanKenChan.Core.Training
 
         public bool LeveledUp => LevelsGained > 0;
 
+        /// <summary>上がる前のレベル。</summary>
+        public int OldLevel => NewLevel - LevelsGained;
+
         /// <summary>
         /// ほかの手にも少し入った経験値（2026-12-07。<see cref="TrainingGain.SideExp"/>）。手ごとに1件。
         /// 鍛える手が無い場所（ランニング）では3つの手全部。無ければ空。
@@ -49,6 +52,12 @@ namespace JeanKenChan.Core.Training
 
         /// <summary>この結果か <see cref="SideResults"/> のどれかで、レベルが上がった。</summary>
         public bool AnyLeveledUp => HandResults().Exists(r => r.LeveledUp);
+
+        /// <summary>この結果で上がった手（ほかの手の分も含む。グー・チョキ・パーの順）。演出の札に使う。</summary>
+        public List<HandLevelUp> LevelUps()
+        {
+            return LevelUpSummary.Collect(new[] { this });
+        }
     }
 
     /// <summary>ぶらつき先でのトレーニングをステータスに反映する。</summary>

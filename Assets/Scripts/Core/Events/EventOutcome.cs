@@ -31,5 +31,11 @@ namespace JeanKenChan.Core.Events
 
         /// <summary>ごほうびで伸びたステータス（手ごと）。</summary>
         public IReadOnlyList<Training.TrainingResult> TrainingResults => TrainingResultsList;
+
+        /// <summary>このごほうびで上がった手（同じ手は1つにまとめる。グー・チョキ・パーの順）。演出の札に使う。</summary>
+        public List<Training.HandLevelUp> LevelUps()
+        {
+            return Training.LevelUpSummary.Collect(TrainingResultsList);
+        }
     }
 }

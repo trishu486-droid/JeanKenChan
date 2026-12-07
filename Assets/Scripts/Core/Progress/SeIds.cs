@@ -29,6 +29,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>経験値が減った（能力が下がった）。</summary>
         public const string ExpDown = "se_exp_down";
 
+        /// <summary>
+        /// 手のレベルが上がった（レベルアップの演出。2026-12-07）。音はまだ。作ったら取り込んで All に足す。
+        /// 無いあいだは <see cref="ExpUp"/> で代わりに鳴らす。
+        /// </summary>
+        public const string LevelUp = "se_level_up";
+
         // ---- ジャケッチ（2026-12-06。音はまだ。本人が選んだら取り込んで All に足す） ----
 
         /// <summary>ジャケッチの画面に切り替わる（開く・閉じる。横じまのノイズの転換に合わせる）。</summary>

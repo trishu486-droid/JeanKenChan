@@ -46,6 +46,18 @@ namespace JeanKenChan.Core
         /// <summary>トレーニングの結果。イベントが起きた場合は null。</summary>
         public TrainingResult Training { get; internal set; }
 
+        /// <summary>
+        /// この行動で上がった手（トレーニング・イベントやデートのごほうびの両方。グー・チョキ・パーの順）。
+        /// バトルの勝ち負けの分は <see cref="BattleFinish.LevelUps"/>。まとめて1回の演出にするときは
+        /// <see cref="LevelUpSummary.Merge"/> で合わせる。
+        /// </summary>
+        public List<HandLevelUp> LevelUps()
+        {
+            return LevelUpSummary.Merge(
+                Training?.LevelUps(),
+                EventOutcome?.LevelUps());
+        }
+
         internal readonly List<WeaponDef> UnlockedWeaponList = new List<WeaponDef>();
 
         /// <summary>この行動で新しく手に入れたウェポン（レベルアップ・イベントの両方）。</summary>
@@ -152,6 +164,12 @@ namespace JeanKenChan.Core
 
         /// <summary>バトルのあとに再生する会話（勝ち・負けで別）。無ければ null。</summary>
         public DialogueDef Dialogue { get; internal set; }
+
+        /// <summary>勝ち負けのごほうびで上がった手（グー・チョキ・パーの順）。演出の札に使う。</summary>
+        public List<HandLevelUp> LevelUps()
+        {
+            return Outcome?.LevelUps() ?? new List<HandLevelUp>();
+        }
     }
 
     /// <summary>
