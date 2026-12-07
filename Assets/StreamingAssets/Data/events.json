@@ -926,7 +926,10 @@
       ]
     },
     "effects": {},
-    "repeatable": true
+    "repeatable": true,
+    "weekdays": [
+      "wed"
+    ]
   },
   {
     "id": "ev_wafu_arrest_news",
@@ -1552,65 +1555,6 @@
       "train": [
         {
           "exp": 4
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_mea_meet",
-    "type": "romance",
-    "heroine": "mea",
-    "place": "denkigai",
-    "dayMin": 10,
-    "dayMax": 45,
-    "conditions": {
-      "flagsRequired": [],
-      "flagsForbidden": [
-        "met_mea"
-      ],
-      "affectionMin": null
-    },
-    "priority": 100,
-    "dialogueId": "dlg_mea_meet",
-    "effects": {
-      "setFlags": [
-        "met_mea"
-      ],
-      "unlockAffectionMeter": "mea",
-      "train": [
-        {
-          "exp": 2,
-          "cost": 1
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_mea_talk",
-    "type": "romance",
-    "heroine": "mea",
-    "place": "maid_cafe",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "met_mea"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_mea_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "mea": 6
-      },
-      "train": [
-        {
-          "hand": "gu",
-          "exp": 12,
-          "critical": 4
         }
       ]
     }
@@ -2739,7 +2683,10 @@
           "exp": 6
         }
       ]
-    }
+    },
+    "weekdays": [
+      "wed"
+    ]
   },
   {
     "id": "ev_nana_trade_shal",
@@ -3003,6 +2950,472 @@
       ],
       "grantAbilities": [
         "ab_isshou"
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_meet",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "denkigai",
+    "dayMin": 10,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "met_mea"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_mea_meet",
+    "effects": {
+      "setFlags": [
+        "met_mea"
+      ],
+      "unlockAffectionMeter": "mea",
+      "train": [
+        {
+          "exp": 2,
+          "cost": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_cafe",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "weekdays": [
+      "wed"
+    ],
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_mea"
+      ],
+      "flagsForbidden": [
+        "mea_secret"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "dialogueId": "dlg_mea_cafe",
+    "effects": {
+      "setFlags": [
+        "mea_secret"
+      ],
+      "affection": {
+        "mea": 3
+      }
+    }
+  },
+  {
+    "id": "ev_mea_cheki",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "weekdays": [
+      "wed"
+    ],
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_secret"
+      ],
+      "flagsForbidden": [
+        "lime_mea"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "repeatable": true,
+    "dialogueId": "dlg_mea_cheki",
+    "battle": "en_mea",
+    "winDialogueId": "dlg_mea_cheki_win",
+    "loseDialogueId": "dlg_mea_cheki_lose",
+    "effects": {},
+    "onLose": {
+      "setFlags": [
+        "lime_mea"
+      ],
+      "affection": {
+        "mea": 5
+      },
+      "train": [
+        {
+          "exp": 4
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ]
+    },
+    "onWin": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_talk",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "weekdays": [
+      "wed"
+    ],
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_mea"
+      ],
+      "flagsForbidden": [
+        "mea_grounded"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "repeatable": true,
+    "dialogueId": "dlg_mea_talk",
+    "effects": {
+      "affection": {
+        "mea": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 12,
+          "critical": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_offday",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "weekdays": [
+      "mon",
+      "tue",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_mea"
+      ],
+      "flagsForbidden": [
+        "mea_grounded"
+      ],
+      "affectionMin": null
+    },
+    "priority": 1,
+    "repeatable": true,
+    "dialogueId": "dlg_mea_offday",
+    "effects": {}
+  },
+  {
+    "id": "ev_mea_absent",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "maid_cafe",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_grounded"
+      ],
+      "flagsForbidden": [
+        "mea_rescued"
+      ],
+      "affectionMin": null
+    },
+    "priority": 6,
+    "repeatable": true,
+    "dialogueId": "dlg_mea_absent",
+    "effects": {}
+  },
+  {
+    "id": "ev_mea_dog",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "riverbank",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_mea"
+      ],
+      "flagsForbidden": [
+        "mea_dog_known"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_mea_dog",
+    "effects": {
+      "setFlags": [
+        "mea_dog_known"
+      ],
+      "affection": {
+        "mea": 4
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_bruise",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_mea"
+      ],
+      "flagsForbidden": [
+        "mea_bruise"
+      ],
+      "affectionMin": 20
+    },
+    "priority": 50,
+    "dialogueId": "dlg_mea_bruise",
+    "effects": {
+      "setFlags": [
+        "mea_bruise"
+      ],
+      "affection": {
+        "mea": 4
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_mother",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_bruise"
+      ],
+      "flagsForbidden": [
+        "mea_mother"
+      ],
+      "affectionMin": 30
+    },
+    "priority": 100,
+    "dialogueId": "dlg_mea_mother",
+    "effects": {
+      "setFlags": [
+        "mea_mother"
+      ],
+      "affection": {
+        "mea": 5
+      }
+    }
+  },
+  {
+    "id": "ev_mea_grounded",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "dayMin": 20,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "mea_dog_known",
+        "mea_mother"
+      ],
+      "flagsForbidden": [
+        "mea_grounded"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 100,
+    "dialogueId": "dlg_mea_grounded",
+    "effects": {
+      "setFlags": [
+        "mea_grounded"
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_noanswer",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_grounded"
+      ],
+      "flagsForbidden": [
+        "mea_rescued"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "repeatable": true,
+    "dialogueId": "dlg_mea_noanswer",
+    "effects": {}
+  },
+  {
+    "id": "ev_mea_suzu",
+    "type": "romance",
+    "heroine": "mea",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_grounded"
+      ],
+      "flagsForbidden": [
+        "mea_suzu"
+      ],
+      "affectionMin": null
+    },
+    "priority": 160,
+    "dialogueId": "dlg_mea_suzu",
+    "effects": {
+      "setFlags": [
+        "mea_suzu",
+        "met_shal"
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_rescue",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "after",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_suzu"
+      ],
+      "flagsForbidden": [
+        "mea_rescued"
+      ],
+      "affectionMin": null
+    },
+    "priority": 750,
+    "dialogueId": "dlg_mea_rescue",
+    "effects": {
+      "setFlags": [
+        "mea_rescued"
+      ],
+      "affection": {
+        "mea": 8
+      }
+    }
+  },
+  {
+    "id": "ev_mea_master",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "before",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_rescued"
+      ],
+      "flagsForbidden": [
+        "mea_master_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 860,
+    "dialogueId": "dlg_mea_master",
+    "effects": {
+      "setFlags": [
+        "mea_master_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_mea_duel",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "before",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "mea_master_done"
+      ],
+      "flagsForbidden": [
+        "mea_bad",
+        "mea_duel_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 870,
+    "endsDay": true,
+    "dialogueId": "dlg_mea_duel",
+    "battle": "en_master",
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_mea_duel_win",
+    "loseDialogueId": "dlg_mea_duel_lose",
+    "effects": {
+      "setFlags": [
+        "mea_duel_done"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "couple_mea",
+        "mea_end"
+      ],
+      "affection": {
+        "mea": 10
+      },
+      "train": [
+        {
+          "exp": 13,
+          "cost": 3
+        }
+      ],
+      "grantAbilities": [
+        "ab_heavylove"
+      ]
+    },
+    "onLose": {
+      "setFlags": [
+        "mea_bad",
+        "mea_end"
       ]
     }
   }

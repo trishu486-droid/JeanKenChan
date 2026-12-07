@@ -8,15 +8,27 @@
     },
     {
       "id": "m2",
-      "speaker": "mea",
+      "flagsRequired": [
+        "nana_maid_done"
+      ],
+      "speaker": "nana",
       "expression": "smile",
-      "text": "あっ、なーちゃん先輩だ〜！　今日はお客さん側？"
+      "text": "えへへ。……ここのメイドさんたち、みんなあたしの後輩なんだよ。ほんとの話。"
     },
     {
       "id": "m3",
+      "flagsForbidden": [
+        "nana_maid_done"
+      ],
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "……めあさん、今日はいないね。水曜日なら、いるのかな。"
+    },
+    {
+      "id": "m4",
       "speaker": "nana",
       "expression": "smile",
-      "text": "えへへ。……先輩って、なんかいいね。ほんとの先輩だもん。",
+      "text": "オムライス、おいしい！",
       "end": true
     }
   ]

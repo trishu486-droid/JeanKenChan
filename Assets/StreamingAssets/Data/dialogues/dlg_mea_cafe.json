@@ -1,0 +1,55 @@
+{
+  "id": "dlg_mea_cafe",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "メイドカフェ『ぱすてる』。ドアを開けると、ベルがからんと鳴った。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "c2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "おかえりなさいませ、ご主人様〜！　めあです！"
+    },
+    {
+      "id": "c3",
+      "speaker": "player",
+      "text": "……あれ。君、この前デンキ街で、貴族みたいな人に仕えてた人じゃない？"
+    },
+    {
+      "id": "c4",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "……っ！"
+    },
+    {
+      "id": "c5",
+      "text": "めあは笑顔のまま、ぐいっと俺の腕を引いて、店のすみまで連れて行った。"
+    },
+    {
+      "id": "c6",
+      "speaker": "mea",
+      "expression": "troubled",
+      "text": "……お願い。お店のみんなには、言わないで。本物のメイドってこと、内緒で働いてるの。"
+    },
+    {
+      "id": "c7",
+      "speaker": "mea",
+      "expression": "troubled",
+      "text": "週に一度、水曜だけ。それが、ご主人様との約束なの。"
+    },
+    {
+      "id": "c8",
+      "speaker": "player",
+      "text": "……分かった。言わないよ。"
+    },
+    {
+      "id": "c9",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "……ありがと。じゃ、気を取り直して〜、萌え萌えきゅん♡",
+      "end": true
+    }
+  ]
+}

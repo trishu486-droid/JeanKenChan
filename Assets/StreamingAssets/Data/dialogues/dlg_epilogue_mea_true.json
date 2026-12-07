@@ -1,0 +1,44 @@
+{
+  "id": "dlg_epilogue_mea_true",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "夏休みが終わって、しばらくしたある朝。",
+      "background": "mea_room"
+    },
+    {
+      "id": "e2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "見て見て、お兄さん！　段ボール、やっと全部あいた！"
+    },
+    {
+      "id": "e3",
+      "text": "めあが自分のお金で借りた、小さなワンルーム。窓ぎわの鉢植えが、朝の光を浴びていた。"
+    },
+    {
+      "id": "e4",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "今月から、お店は週5で入ってるの。お母さんにも、ちょっとずつ返してるんだよ。……お兄さんの賞金も、ありがとね。"
+    },
+    {
+      "id": "e5",
+      "speaker": "mea",
+      "expression": "blush",
+      "text": "今日は水曜じゃないけど、……おかえりなさいませ、ご主人様♡"
+    },
+    {
+      "id": "e6",
+      "speaker": "player",
+      "text": "……それ、俺に言うのか。"
+    },
+    {
+      "id": "e7",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "ふふ。だって、めあの帰る場所は、もうここだもん。",
+      "end": true
+    }
+  ]
+}

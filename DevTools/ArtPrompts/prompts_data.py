@@ -439,7 +439,7 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="master", name="ご主人様（富豪）", full="（名前は未定）", age=28, role="攻略対象外・めあを住み込みのメイドにしている若い富豪（見た目は仮）",
+        id="master", name="ご主人様（富豪）", full="鳳 麗司（おおとり れいじ）（仮）", age=28, role="攻略対象外・めあを住み込みのメイドにしている、貴族気取りの若い富豪。犬が大好き",
         color=("黒とワインレッド", "#6E1F2E"), point="宝石を鑑定するルーペ（人も「品定め」する目）",
         pos="his",
         pose=("standing elegantly with his weight on one leg, one gloved hand in his trouser pocket, the other hand "
@@ -455,9 +455,26 @@ CHARACTERS = [
         extras=[],
         chibi=("the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, "
                "the coat over his shoulders, and the loupe", "pa"),
-        note=("めあの話の「ご主人様」。かっこいい若い富豪（20代後半）。人物像と名前はまだ仮（何でも集めるコレクターで、"
-              "人もコレクションとして扱う）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
-              "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る"),
+        note=("めあの話の「ご主人様」。貴族気取りの日本の若い富豪（20代後半）。人もコレクションとして扱うが、犬にだけは"
+              "別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
+              "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場のジャンブレの勝負で使う"),
+    ),
+    dict(
+        id="suzu", name="すず", full="すず（しゃるの犬・シュナウザー）", age=0, role="攻略対象外・しゃるの飼い犬。めあを連れ出す作戦で、ご主人様を屋敷の外へおびき出す", nonhuman=True,
+        color=("灰色", "#9A9A9A"), point="もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔",
+        pos="its",
+        pose="sitting on the ground facing the viewer, head tilted slightly, mouth a little open, looking up blankly.",
+        body=("an original pet dog: an elderly miniature schnauzer with salt-and-pepper gray fur. Huge, bushy white "
+              "eyebrows that droop over its eyes and a long, shaggy white beard and mustache, which make it look like a "
+              "dopey, lovable old grandpa. Small, round, sleepy black eyes half hidden under the eyebrows, a slightly "
+              "crooked expression with the tip of its pink tongue sticking out, one ear flopped a little differently "
+              "from the other. A plain orange collar with a small round silver tag (no letters). Clumsy, goofy and "
+              "endearing, a bit of a 'ponkotsu' face, but clearly well loved and well groomed. A real dog, not "
+              "anthropomorphic: four legs, no clothes, no human pose. Not based on any famous dog character or mascot."),
+        expressions=[],
+        extras=[],
+        chibi=None,
+        note="2026-12-07 本人：しゃるの犬。シュナウザーのすずちゃん。だいぶポンコツな、愛らしい間抜けなおじいちゃんの顔。ご主人様が思わずなでに出てくる。立ち絵だけ（ちびキャラは要らない）",
     ),
     dict(
         id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
@@ -706,7 +723,8 @@ STANDING_ORDER = [
     ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
     ("prince", "本戦1回戦。ネタ寄り"),
     ("kazumi", "準決勝"),
-    ("master", "めあの「ご主人様」。かっこいい20代後半。見た目は仮"),
+    ("master", "めあの「ご主人様」。貴族気取りの20代後半。犬好き"),
+    ("suzu", "しゃるの犬（シュナウザー）。ポンコツなおじいちゃん顔"),
     ("otaku", "るんのルートの相手。実在の人や団体をからかう感じにしない"),
     ("clerk", "ファミレスの店員"),
 ]

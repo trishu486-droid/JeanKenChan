@@ -1,0 +1,21 @@
+{
+  "id": "dlg_mea_date_call",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "めあに LIME で電話をかけた。",
+      "call": "mea"
+    },
+    {
+      "id": "c2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "もしもし、お兄さん？　……うん、今日なら少し出られる！"
+    },
+    {
+      "id": "c3",
+      "speaker": "player",
+      "text": "どこか行こうぜ。"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dlg_mea_offday",
+  "nodes": [
+    {
+      "id": "o1",
+      "text": "メイドカフェ『ぱすてる』。……めあの姿は見えない。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "o2",
+      "speaker": "player",
+      "text": "（そうか。めあが出るのは、水曜だけだったな）",
+      "end": true
+    }
+  ]
+}

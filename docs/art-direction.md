@@ -37,6 +37,7 @@
 | ジャン王子 | 白と金 | 白いジャケットと、口にくわえた赤いバラ |
 | 数見 | 白と青緑 | 白衣と、手にしたタブレット |
 | ご主人様（富豪） | 黒とワインレッド | 宝石を鑑定するルーペ（人も「品定め」する目） |
+| すず | 灰色 | もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔 |
 | 厄介オタ | パステルブルー | 水色のペンライト1本（指のあいだにはさまず、拳で握って持つ） |
 | 店員 | オレンジ | 注文用の端末 |
 
@@ -613,12 +614,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き（計算が外れた）（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: surprised, eyes wide behind his glasses, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his tablet, glasses slipping down his nose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: serious and sharp, focused on the viewer, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: tablet lowered, pointing at the viewer with the stylus. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-#### ご主人様（富豪）（（名前は未定）・28）
+#### ご主人様（富豪）（鳳 麗司（おおとり れいじ）（仮）・28）
 
-- 攻略対象外・めあを住み込みのメイドにしている若い富豪（見た目は仮）
+- 攻略対象外・めあを住み込みのメイドにしている、貴族気取りの若い富豪。犬が大好き
 - イメージカラー：黒とワインレッド
 - ワンポイント：宝石を鑑定するルーペ（人も「品定め」する目）
-- めあの話の「ご主人様」。かっこいい若い富豪（20代後半）。人物像と名前はまだ仮（何でも集めるコレクターで、人もコレクションとして扱う）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る
+- めあの話の「ご主人様」。貴族気取りの日本の若い富豪（20代後半）。人もコレクションとして扱うが、犬にだけは別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場のジャンブレの勝負で使う
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -636,6 +637,26 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 薄笑い（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: a thin, polite smile that does not reach his eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on his chest in a slight, theatrical bow, the loupe dangling from a gold chain in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: cold, emotionless eyes looking down at the viewer, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: slowly pulling on one white glove, chin raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+#### すず（すず（しゃるの犬・シュナウザー））
+
+- 攻略対象外・しゃるの飼い犬。めあを連れ出す作戦で、ご主人様を屋敷の外へおびき出す
+- イメージカラー：灰色
+- ワンポイント：もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔
+- 2026-12-07 本人：しゃるの犬。シュナウザーのすずちゃん。だいぶポンコツな、愛らしい間抜けなおじいちゃんの顔。ご主人様が思わずなでに出てくる。立ち絵だけ（ちびキャラは要らない）
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Not chibi, not semi-realistic. This is not a human character; do not give it a human body.
+
+Full-body illustration of an original visual novel character, sitting on the ground facing the viewer, head tilted slightly, mouth a little open, looking up blankly.
+
+Character: an original pet dog: an elderly miniature schnauzer with salt-and-pepper gray fur. Huge, bushy white eyebrows that droop over its eyes and a long, shaggy white beard and mustache, which make it look like a dopey, lovable old grandpa. Small, round, sleepy black eyes half hidden under the eyebrows, a slightly crooked expression with the tip of its pink tongue sticking out, one ear flopped a little differently from the other. A plain orange collar with a small round silver tag (no letters). Clumsy, goofy and endearing, a bit of a 'ponkotsu' face, but clearly well loved and well groomed. A real dog, not anthropomorphic: four legs, no clothes, no human pose. Not based on any famous dog character or mascot.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
 
 #### 厄介オタ（（名前なし）・27）
 

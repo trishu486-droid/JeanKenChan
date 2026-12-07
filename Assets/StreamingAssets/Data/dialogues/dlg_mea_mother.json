@@ -1,0 +1,58 @@
+{
+  "id": "dlg_mea_mother",
+  "nodes": [
+    {
+      "id": "m1",
+      "text": "めあに LIME で電話をかけた。",
+      "call": "mea"
+    },
+    {
+      "id": "m2",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "あ、お兄さん。……ごめん、今日はお母さんのお見舞いなの。"
+    },
+    {
+      "id": "m3",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "……よかったら、一緒に来る？",
+      "call": "end"
+    },
+    {
+      "id": "m4",
+      "text": "星見総合病院。めあのお母さんは、窓ぎわのベッドで静かに眠っていた。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "m5",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "わたしの家、お父さんがいなくて、お金もなくて。お母さんが倒れたとき、手術代なんてとても払えなかった。"
+    },
+    {
+      "id": "m6",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "そのとき、お金を出してくれたのが、ご主人様のお家なの。だから、わたしはお屋敷で働いてる。"
+    },
+    {
+      "id": "m7",
+      "speaker": "player",
+      "text": "……それって、あの手首のあざとも、関係あるのか。"
+    },
+    {
+      "id": "m8",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……。"
+    },
+    {
+      "id": "m9",
+      "speaker": "mea",
+      "expression": "forced",
+      "text": "いつか、自分で働いて、お金を返して、独り立ちするの。お母さんのためにも。……だから、平気。",
+      "end": true
+    }
+  ]
+}

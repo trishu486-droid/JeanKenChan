@@ -3,76 +3,38 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "デンキ街の裏路地。ピンクのネオンで『メイドカフェ ぱすてる』と光っている。"
+      "text": "デンキ街の大通り。人ごみが、さっと左右に割れた。",
+      "background": "denkigai"
     },
     {
       "id": "a2",
-      "speaker": null,
-      "text": "呼び込みの女の子に腕を引かれて、気づけば店の中にいた。"
+      "text": "黒いコートを肩にはおった男が、ゆうゆうと歩いてくる。そのうしろに、本物のメイド服の女の子が一人。"
     },
     {
       "id": "a3",
-      "speaker": "mea",
+      "speaker": "master",
       "expression": "smile",
-      "text": "おかえりなさいませ〜！ めあです！ はじめてさん？"
+      "text": "愛、日傘を。……日差しが強い。僕の肌は、コレクションの中でもいちばんデリケートなんだ。"
     },
     {
       "id": "a4",
       "speaker": "mea",
-      "expression": "smile",
-      "text": "じゃあ、じゃんけんチェキしよ！ めあに勝ったら、ツーショット撮れるよ〜。"
+      "expression": "normal",
+      "text": "はい、ご主人様。"
     },
     {
       "id": "a5",
-      "speaker": null,
-      "text": "三回続けて負けた。"
+      "text": "男は通りの前に止めてあった黒い車に乗りこみ、女の子もあとに続いた。"
     },
     {
       "id": "a6",
-      "speaker": "mea",
-      "expression": "surprised",
-      "text": "え、待って。弱すぎない？ ……ふふ、逆にかわいい。"
+      "speaker": "player",
+      "text": "……すげー人だな。貴族ってやつか？"
     },
     {
       "id": "a7",
-      "speaker": "mea",
-      "expression": "normal",
-      "text": "お兄さん、最初はぜったいグー出すでしょ。顔に書いてあるもん。"
-    },
-    {
-      "id": "a8",
       "speaker": "player",
-      "text": "どう答える？",
-      "choices": [
-        {
-          "text": "……また来たら、勝てるかな",
-          "next": "g1",
-          "effects": {
-            "affection": {
-              "mea": 5
-            }
-          }
-        },
-        {
-          "text": "顔で分かるわけないだろ",
-          "next": "b1",
-          "effects": {}
-        }
-      ]
-    },
-    {
-      "id": "g1",
-      "speaker": "mea",
-      "expression": "smile",
-      "text": "来て来て！ めあ、ずっと待ってるから。……ずっとね。",
-      "end": true
-    },
-    {
-      "id": "b1",
-      "speaker": "mea",
-      "expression": "normal",
-      "text": "分かるよ。めあ、人の顔を見るの、得意だから。",
+      "text": "俺とは、住む世界が違うんだろうなー。",
       "end": true
     }
   ]

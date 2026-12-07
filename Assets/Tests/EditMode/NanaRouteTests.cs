@@ -172,12 +172,6 @@ namespace JeanKenChan.Tests
             Play(session, call.Result, 0);
             Assert.That(session.Progress.Flags.Contains("nana_hospital"), Is.True);
 
-            // やりきる1：メイドになる（めあのサイン入りチェキ）
-            NextDay(session, 17);
-            var work = DateAt(session, "maid_cafe");
-            Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
-            Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
-
             // やりきる3：駅前カップ。なーちゃんを操作して、決勝の相手は主人公
             NextDay(session, 18);
             var cup = session.ChooseArea("street_square").Result;
@@ -187,6 +181,14 @@ namespace JeanKenChan.Tests
             var me = session.Database.BuildOpponentFighter(cup.BattleEnemyIds.Last(), session.Progress);
             Assert.That(me, Is.Not.Null, "決勝の相手は主人公（今の装備）");
             Assert.That(session.FinishBattle(cup, false).Dialogue.Id, Is.EqualTo("dlg_nana_cup_lose"));
+
+            // やりきる1：メイドになる（めあが出る水曜だけ。めあのサイン入りチェキ）
+            NextDay(session, 20);
+            Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "火曜はめあがいない");
+            NextDay(session, 21);
+            var work = DateAt(session, "maid_cafe");
+            Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
+            Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
 
             NextDay(session, 25);
             var again = session.ChooseArea("street_square").Result;

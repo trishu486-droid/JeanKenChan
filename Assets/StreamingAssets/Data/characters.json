@@ -27,8 +27,18 @@
   {
     "id": "mea",
     "name": "めあ",
-    "fullName": "芦田 愛（旧姓：春日）",
+    "fullName": "春日 愛（かすが あい）",
     "romanceable": true
+  },
+  {
+    "id": "master",
+    "name": "ご主人様",
+    "fullName": "鳳 麗司（おおとり れいじ）"
+  },
+  {
+    "id": "suzu",
+    "name": "すず",
+    "fullName": "すず（しゃるの犬・シュナウザー）"
   },
   {
     "id": "run",

@@ -1,0 +1,67 @@
+{
+  "id": "dlg_mea_grounded",
+  "nodes": [
+    {
+      "id": "g1",
+      "text": "めあに LIME で電話をかけた。",
+      "call": "mea"
+    },
+    {
+      "id": "g2",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……もしもし。ごめん、小さい声で話すね。"
+    },
+    {
+      "id": "g3",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "ご主人様に、外出禁止って言われちゃった。最近、出かけすぎだって。お店にも、何回も入れてもらってたから……調子に乗ってるって。"
+    },
+    {
+      "id": "g4",
+      "speaker": "mea",
+      "expression": "forced",
+      "text": "しばらく、お店にも行けない。……だいじょうぶ、ほとぼりが冷めたら、また——"
+    },
+    {
+      "id": "g5",
+      "text": "電話の向こうで、何かが倒れる大きな音がした。"
+    },
+    {
+      "id": "g6",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……ごめん、切るね。",
+      "call": "end"
+    },
+    {
+      "id": "g7",
+      "speaker": "player",
+      "text": "……放っておけるかよ。"
+    },
+    {
+      "id": "g8",
+      "speaker": "player",
+      "text": "屋敷から、連れ出すしかない。……ご主人様は、犬が大好き、だったな。"
+    },
+    {
+      "id": "g9",
+      "speaker": "player",
+      "text": "しゃるが、犬を飼ってるって言ってたな。駅前広場で、頼んでみるか。",
+      "flagsRequired": [
+        "met_shal"
+      ],
+      "end": true
+    },
+    {
+      "id": "g10",
+      "speaker": "player",
+      "text": "駅前広場で犬を連れてる配信者がいたな。……頼んでみるか。",
+      "flagsForbidden": [
+        "met_shal"
+      ],
+      "end": true
+    }
+  ]
+}

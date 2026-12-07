@@ -80,5 +80,35 @@
         ]
       }
     ]
+  },
+  {
+    "heroine": "mea",
+    "requiredFlags": [
+      "lime_mea"
+    ],
+    "forbiddenFlags": [
+      "mea_bad"
+    ],
+    "callDialogueId": "dlg_mea_date_call",
+    "spots": [
+      {
+        "place": "denkigai",
+        "dialogueId": "dlg_mea_date_denkigai",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "riverbank",
+        "dialogueId": "dlg_mea_date_river",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "street_square",
+        "dialogueId": "dlg_mea_date_square",
+        "affection": 4,
+        "exp": 8
+      }
+    ]
   }
 ]

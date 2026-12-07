@@ -543,5 +543,55 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_mea",
+    "name": "めあ",
+    "maxHp": 140,
+    "hands": {
+      "gu": {
+        "level": 4
+      },
+      "choki": {
+        "level": 4
+      },
+      "pa": {
+        "level": 4
+      }
+    },
+    "critical": 20,
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_master",
+    "name": "ご主人様",
+    "maxHp": 300,
+    "hands": {
+      "gu": {
+        "level": 7
+      },
+      "choki": {
+        "level": 7
+      },
+      "pa": {
+        "level": 8
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]

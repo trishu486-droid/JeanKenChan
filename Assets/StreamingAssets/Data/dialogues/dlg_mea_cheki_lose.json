@@ -1,0 +1,50 @@
+{
+  "id": "dlg_mea_cheki_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "はい、めあの勝ち〜！"
+    },
+    {
+      "id": "l2",
+      "speaker": "player",
+      "text": "……強いな。なんで分かるんだよ。"
+    },
+    {
+      "id": "l3",
+      "speaker": "mea",
+      "expression": "normal",
+      "text": "顔、見てたら分かるよ。……人の顔色を見るの、慣れてるから。"
+    },
+    {
+      "id": "l4",
+      "speaker": "player",
+      "text": "なあ。内緒にしてる代わりってわけじゃないけど、そのコツ、教えてくれないか。"
+    },
+    {
+      "id": "l5",
+      "speaker": "mea",
+      "expression": "surprised",
+      "text": "え、めあに？"
+    },
+    {
+      "id": "l6",
+      "speaker": "player",
+      "text": "RSPトーナメントで、優勝したいんだ。"
+    },
+    {
+      "id": "l7",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "……ふふ。いいよ、教えてあげる。じゃあ、LIME。お店の外でも、聞きたいことあったら送って。"
+    },
+    {
+      "id": "l8",
+      "text": "めあと LIME を交換した。",
+      "se": "se_exp_up",
+      "end": true
+    }
+  ]
+}

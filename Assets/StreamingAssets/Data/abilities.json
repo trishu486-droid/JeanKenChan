@@ -187,12 +187,13 @@
   {
     "id": "ab_heavylove",
     "name": "ヘビーラブ",
-    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあの特典（ルートはこれから）。",
+    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあを屋敷から連れ出して、ご主人様にジャンブレで勝つともらえる。",
     "cost": 6,
     "trigger": "winHeal",
     "percent": 35,
     "obtain": {
-      "type": "none"
+      "type": "event",
+      "eventId": "ev_mea_duel"
     }
   },
   {
