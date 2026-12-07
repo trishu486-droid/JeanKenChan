@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "f1",
+      "background": "arena",
       "speaker": null,
       "text": "RSPトーナメント決勝。会場は、夏休みの終わりとは思えない熱気だった。"
     },

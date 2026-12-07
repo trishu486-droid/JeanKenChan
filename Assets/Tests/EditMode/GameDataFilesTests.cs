@@ -917,6 +917,11 @@ namespace JeanKenChan.Tests
             Assert.That(session.AvailablePlaces().Exists(a => a.Id == "touge"), Is.False, "峠はフライに会うまで行けない");
             var meet = session.ReadyToAct().Visit("street_square");
             Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"), "フライには駅前広場の野良試合で会う");
+            var fly = session.Database.Events["ev_fly_meet"];
+            var match = session.Database.Events["ev_street_match_1"];
+            Assert.That(fly.Effects.Trains, Is.Empty, "経験値はバトルの前には入らない");
+            Assert.That(fly.WinEffects.Trains.Select(t => t.Gain.Exp), Is.EqualTo(match.WinEffects.Trains.Select(t => t.Gain.Exp)), "勝ったときは野良試合と同じ");
+            Assert.That(fly.LoseEffects.Trains.Select(t => t.Gain.Exp), Is.EqualTo(match.LoseEffects.Trains.Select(t => t.Gain.Exp)), "負けたときも野良試合と同じ");
             session.FinishBattle(meet, true);
 
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_star"), "1回目は流れ星を楽しむ（曜日は問わない）");
