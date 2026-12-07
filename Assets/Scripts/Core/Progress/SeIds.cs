@@ -37,6 +37,15 @@ namespace JeanKenChan.Core.Progress
         /// <summary>ジャケッチの画面に切り替わる（開く・閉じる。横じまのノイズの転換に合わせる）。</summary>
         public const string Jakecchi = "se_jakecchi";
 
+        /// <summary>
+        /// ジャケッチの画面に切り替わる（開く）。2026-12-07：開くと閉じるで別の音にできるようにした。
+        /// 無ければ <see cref="Jakecchi"/>、それも無ければ <see cref="Scene"/> を鳴らす。
+        /// </summary>
+        public const string JakecchiOpen = "se_jakecchi_open";
+
+        /// <summary>ジャケッチから戻る（閉じる）。無ければ <see cref="Jakecchi"/>、それも無ければ <see cref="Scene"/>。</summary>
+        public const string JakecchiClose = "se_jakecchi_close";
+
         /// <summary>ジャケッチでアーツ・チャームをセットした（はずしたときも）。</summary>
         public const string ArtSet = "se_art_set";
 
@@ -68,6 +77,15 @@ namespace JeanKenChan.Core.Progress
 
         /// <summary>パーのメインとサブ（同じ音）。</summary>
         public const string PaMainSub = "se_pa_main_sub";
+
+        /// <summary>
+        /// 「ぽん！」で手を出した瞬間（2026-12-07・本人「じゃんけんぽんと、出してぶつかった瞬間も効果音あってもいい」）。
+        /// 音のファイルはまだ無い（Assets/Audio/SE/se_janken_pon.wav を入れれば鳴る。無いあいだは鳴らない）。ファイルを入れたら <see cref="All"/> にも足す。
+        /// </summary>
+        public const string JankenPon = "se_janken_pon";
+
+        /// <summary>出した手の札がぶつかった瞬間。ファイルはまだ無い（se_clash.wav。<see cref="JankenPon"/> と同じ）。</summary>
+        public const string Clash = "se_clash";
 
         // ---- 会話の場面 ----
 

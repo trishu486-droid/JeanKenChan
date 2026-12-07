@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JeanKenChan.Core.Training;
 
 namespace JeanKenChan.Core.Progress
@@ -100,12 +101,23 @@ namespace JeanKenChan.Core.Progress
             }
         }
 
+        /// <summary>好感度画面に出す子：メーターが開いている攻略対象（並びは決めない）。</summary>
+        public IEnumerable<string> KnownHeroines()
+        {
+            var rules = Calendar.Rules;
+            return AffectionUnlocked.Where(rules.IsHeroine);
+        }
+
         public int AffectionOf(string heroineId)
         {
             return heroineId != null && Affection.TryGetValue(heroineId, out var value) ? value : 0;
         }
 
-        /// <summary>好感度を増減する。0 〜 <see cref="GameRules.AffectionMax"/> の範囲に収める。</summary>
+        /// <summary>
+        /// 好感度を増減する。0 〜 <see cref="GameRules.AffectionMax"/> の範囲に収める。
+        /// 上がったときは、攻略対象（<see cref="GameRules.HeroineIds"/>）ならメーターも開く
+        /// （2026-12-07。出会いのイベントに unlockAffectionMeter が無い子も、好感度画面に出る）。
+        /// </summary>
         public void AddAffection(string heroineId, int delta)
         {
             if (string.IsNullOrEmpty(heroineId) || delta == 0)
@@ -115,6 +127,10 @@ namespace JeanKenChan.Core.Progress
 
             var max = Calendar.Rules.AffectionMax;
             Affection[heroineId] = Math.Max(0, Math.Min(max, AffectionOf(heroineId) + delta));
+            if (delta > 0 && Calendar.Rules.IsHeroine(heroineId))
+            {
+                AffectionUnlocked.Add(heroineId);
+            }
         }
 
         internal void SetCalendar(GameCalendar calendar)

@@ -131,6 +131,12 @@ namespace JeanKenChan.Game.Flow
                 return;
             }
 
+            // 会話の途中でジャケッチの案内を開く（会話のノードの "jakecchiGuide"）
+            if (_screen != null)
+            {
+                _screen.JakecchiGuideRunner = (database, progress, guide) => OpenJakecchi(database, progress, guide);
+            }
+
             StartCoroutine(Run());
         }
 
@@ -190,10 +196,11 @@ namespace JeanKenChan.Game.Flow
                     NewGame(choice.PlayerName);
                 }
 
-                if (quitWithoutSaving)
+                // ブチ切りのあきの一言は、つづきからのときだけ（はじめからなら言わない。2026-12-07・本人）
+                if (quitWithoutSaving && continued)
                 {
                     _screen.SetHud(null);
-                    yield return PlayDialogue(Talks.QuitTaunt(continued, _random), _roomBackgroundId);
+                    yield return PlayDialogue(Talks.QuitTaunt(_random), _roomBackgroundId);
                 }
 
                 while (true)
@@ -792,14 +799,24 @@ namespace JeanKenChan.Game.Flow
 
         // ---- ジャケッチ ----
 
-        /// <summary>ジャケッチを開く・閉じる音。se_jakecchi がまだ無いあいだは、場面転換の音で代わりにする。</summary>
-        private static void PlayJakecchiSe()
+        /// <summary>
+        /// ジャケッチを開く・閉じる音（開く se_jakecchi_open、閉じる se_jakecchi_close）。
+        /// 無いあいだは se_jakecchi、それも無ければ場面転換の音で代わりにする。
+        /// </summary>
+        private static void PlayJakecchiSe(bool open)
         {
-            SePlayer.Play(SePlayer.Has(SeIds.Jakecchi) ? SeIds.Jakecchi : SeIds.Scene);
+            var id = open ? SeIds.JakecchiOpen : SeIds.JakecchiClose;
+            SePlayer.Play(SePlayer.Has(id) ? id : SePlayer.Has(SeIds.Jakecchi) ? SeIds.Jakecchi : SeIds.Scene);
         }
 
         /// <summary>ジャケッチ（アーツとチャームの付け替え）を開いて、とじるまで待つ。</summary>
         private IEnumerator OpenJakecchi()
+        {
+            return OpenJakecchi(_database, _session.Progress, null);
+        }
+
+        /// <summary>ジャケッチを開いて、とじるまで待つ。guide があれば案内つき（全部済むまでとじられない）。</summary>
+        private IEnumerator OpenJakecchi(GameDatabase database, GameProgress progress, IReadOnlyList<JakecchiGuideStep> guide)
         {
             if (_jakecchi == null)
             {
@@ -814,10 +831,17 @@ namespace JeanKenChan.Game.Flow
             }
 
             var closed = false;
-            PlayJakecchiSe();
+            PlayJakecchiSe(true);
             _screen.SetScreenVisible(false);
             _jakecchi.StaysVisibleOnClose = _transition != null;
-            _jakecchi.Open(_database, _session.Progress, () => closed = true);
+            if (guide != null && guide.Count > 0)
+            {
+                _jakecchi.OpenGuided(database, progress, guide, _screen.Art, () => closed = true);
+            }
+            else
+            {
+                _jakecchi.Open(database, progress, () => closed = true);
+            }
             if (_transition != null)
             {
                 yield return _transition.Noise();
@@ -835,7 +859,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             _jakecchi.HideScreen();
-            PlayJakecchiSe();
+            PlayJakecchiSe(false);
             _screen.SetScreenVisible(true);
             if (_transition != null)
             {
@@ -858,7 +882,7 @@ namespace JeanKenChan.Game.Flow
             lines.Add("最大HP " + stats.MaxHp + "　メモリ " + deck.TotalCost + " / " + stats.CostCapacity + "　会心 " + stats.Critical + "%" +
                       "　チャーム " + (deck.Ability != null ? deck.Ability.Name : "なし"));
 
-            var hearts = progress.AffectionUnlocked
+            var hearts = progress.KnownHeroines()
                 .OrderBy(id => id, System.StringComparer.Ordinal)
                 .Select(id => (_database.SpeakerName(id) ?? id) + " " + progress.AffectionOf(id))
                 .ToList();
@@ -875,7 +899,7 @@ namespace JeanKenChan.Game.Flow
         {
             var progress = _session.Progress;
             var max = progress.Calendar.Rules.AffectionMax;
-            var lines = progress.AffectionUnlocked
+            var lines = progress.KnownHeroines()
                 .OrderBy(id => id, System.StringComparer.Ordinal)
                 .Select(id =>
                 {
@@ -900,8 +924,9 @@ namespace JeanKenChan.Game.Flow
             {
                 if (pair.Value != 0)
                 {
+                    // 手に入れる・上がるものの音は、経験値・アーツ・チャーム・好感度でみんな同じ（2026-12-07・本人）
                     lines.Add((_database.SpeakerName(pair.Key) ?? pair.Key) + "の好感度 " +
-                              (pair.Value > 0 ? "+" : string.Empty) + pair.Value);
+                              (pair.Value > 0 ? "+" : string.Empty) + pair.Value, pair.Value > 0 ? SeIds.ExpUp : SeIds.ExpDown);
                 }
             }
 
@@ -1018,15 +1043,15 @@ namespace JeanKenChan.Game.Flow
             {
                 if (outcome != null && outcome.GrantedWeaponIds.Contains(weapon.Id))
                 {
-                    lines.Add("アーツチップをもらった！　ジャケッチにかざした……", SeIds.Notice);
+                    lines.Add("アーツチップをもらった！　ジャケッチにかざした……", SeIds.ExpUp);
                 }
 
-                lines.Add(weapon.Name + " を覚えた！", SeIds.Notice);
+                lines.Add(weapon.Name + " を覚えた！", SeIds.ExpUp);
             }
 
             foreach (var ability in abilities)
             {
-                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description, SeIds.Notice);
+                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description, SeIds.ExpUp);
             }
 
             return lines;

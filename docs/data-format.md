@@ -83,6 +83,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
 - `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要
+- `unlockAffectionMeter` は好感度画面にその子を出す。書かなくても、**好感度が上がったときにメーターは開く**（2026-12-07）。開くのは攻略対象の5人（`GameRules.HeroineIds`）だけ。好感度が上がる前から画面に出したいときだけ書く
+- 好感度画面の名前は `characters.json` の名前、顔は `{id}_smile` の立ち絵。好感度が上がる子は `characters.json` にも入れる
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
 - `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
 - `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
@@ -252,6 +254,17 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   （読み込み時に検出して止めるようにしてある）
 - `speaker` を省くとナレーション
 - `expression` は立ち絵の表情差分ID（絵が決まるまでは好きな名前でよい）
+- `jakecchiGuide` を書くと、**そのノードから進めたところでジャケッチが開き**、吹き出しで1つずつ操作してもらう（2026-12-07。チュートリアル用）。全部済んでジャケッチをとじたら、次のノードへ進む。選択肢のあるノードには書けない
+  ```json
+  { "id": "a7", "speaker": "aki", "text": "じゃあ、実際にジャケッチを開いてみろ。", "jakecchiGuide": [
+    { "task": "charm", "text": "まずはさっき渡したチャームを付けてみろ！" },
+    { "task": "art", "hand": "gu", "slot": "main" },
+    { "task": "close" }
+  ] }
+  ```
+  - `task`（要る）：`charm` チャームを付ける／`art` アーツをセットする（`hand`：`gu`・`choki`・`pa`、省くと `gu`。`slot`：`main`・`sub`・`special`、省くと `main`。この2つは `art` にだけ書ける）／`close` とじる
+  - `text`：吹き出しの一言（省くと「チャームを付けてみろ！」「グーのメインアーツをセットしろ！」「よし、とじていいぞ。」）。`speaker`：言う人（省くと `aki`。顔は `smile`）
+  - もう付けているものを選び直しても済む。付けられるものを持っていない歩は飛ばす。全部済むまで、とじられない（`close` を最後に書くと「とじていいぞ」と言わせられる）
 - `background` を書くと、**そのノードから背景が切り替わる**（背景のID。`Art/Backgrounds` のファイル名）。書かなければ直前の背景のまま。プロローグのように会話の途中で場面が変わるときに使う
 - 選択肢の `effects` は `events.json` の `effects` と同じ形
 

@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace JeanKenChan.Core.Progress
 {
     /// <summary>
@@ -38,6 +42,18 @@ namespace JeanKenChan.Core.Progress
 
         /// <summary>好感度の上限。メーターの満タン。</summary>
         public int AffectionMax { get; set; } = 100;
+
+        /// <summary>
+        /// 攻略対象（彼女になれる子）。好感度のメーターが開くのは、この子たちだけ（2026-12-07・本人。しゃるなどは出さない）。
+        /// 並びは好感度画面の並び（characters.json の順）とは関係ない。
+        /// </summary>
+        public IReadOnlyList<string> HeroineIds { get; set; } = new[] { "mea", "run", "ribbon", "inoue", "nana" };
+
+        /// <summary>攻略対象か。</summary>
+        public bool IsHeroine(string id)
+        {
+            return id != null && HeroineIds.Contains(id, StringComparer.Ordinal);
+        }
 
         /// <summary>総行動回数。</summary>
         public int TotalActions => TotalDays * SlotsPerDay;

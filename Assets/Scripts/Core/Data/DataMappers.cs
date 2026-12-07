@@ -32,6 +32,70 @@ namespace JeanKenChan.Core.Data
             return steps;
         }
 
+        /// <summary>
+        /// 会話のノードの "jakecchiGuide": [{ "task": "charm" }, { "task": "art", "hand": "gu", "slot": "main", "text": "…" }, { "task": "close" }]。
+        /// </summary>
+        private static IReadOnlyList<JakecchiGuideStep> JakecchiGuide(JsonValue json, string path)
+        {
+            var steps = new List<JakecchiGuideStep>();
+            var members = JsonFields.ArrayMembers(json, "jakecchiGuide", path);
+            for (var i = 0; i < members.Count; i++)
+            {
+                var stepPath = path + " jakecchiGuide[" + i + "]";
+                var taskId = JsonFields.RequiredString(members[i], "task", stepPath);
+                JakecchiGuideTask task;
+                switch (taskId)
+                {
+                    case "charm":
+                        task = JakecchiGuideTask.Charm;
+                        break;
+                    case "art":
+                        task = JakecchiGuideTask.Art;
+                        break;
+                    case "close":
+                        task = JakecchiGuideTask.Close;
+                        break;
+                    default:
+                        throw new DataLoadException(
+                            "\"task\" は charm / art / close のいずれかにしてください（指定値: " + taskId + "）。", stepPath);
+                }
+
+                var step = new JakecchiGuideStep
+                {
+                    Task = task,
+                    Speaker = JsonFields.OptionalString(members[i], "speaker", stepPath, "aki"),
+                    Text = JsonFields.OptionalString(members[i], "text", stepPath),
+                };
+
+                var handId = JsonFields.OptionalString(members[i], "hand", stepPath);
+                var slotId = JsonFields.OptionalString(members[i], "slot", stepPath);
+                if (task != JakecchiGuideTask.Art && (handId != null || slotId != null))
+                {
+                    throw new DataLoadException("\"hand\" と \"slot\" は \"task\": \"art\" の歩にだけ書けます。", stepPath);
+                }
+
+                if (handId != null)
+                {
+                    step.Hand = ParseHand(handId, stepPath);
+                }
+
+                if (slotId != null)
+                {
+                    if (!WeaponSlotId.TryParse(slotId, out var slot))
+                    {
+                        throw new DataLoadException(
+                            "\"slot\" は main / sub / special のいずれかにしてください（指定値: " + slotId + "）。", stepPath);
+                    }
+
+                    step.Slot = slot;
+                }
+
+                steps.Add(step);
+            }
+
+            return steps;
+        }
+
         public static Hand ParseHand(string id, string path, string field = "hand")
         {
             if (!HandId.TryParse(id, out var hand))
@@ -597,8 +661,15 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("背景の音 \"" + ambience + "\" はありません（SeIds.Ambience にある id か \"none\" を書く）。", itemPath);
                 }
 
+                var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
+                if (jakecchiGuide.Count > 0 && choices.Count > 0)
+                {
+                    throw new DataLoadException("\"jakecchiGuide\" は選択肢のあるノードには書けません。", itemPath + " ノード \"" + nodeId + "\"");
+                }
+
                 nodes.Add(new DialogueNode
                 {
+                    JakecchiGuide = jakecchiGuide,
                     Id = nodeId,
                     Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),

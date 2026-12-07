@@ -20,6 +20,9 @@ namespace JeanKenChan.Core.Dialogue
             Current = SkipHidden(def.StartNode);
         }
 
+        /// <summary>選択肢の効果などを書き込む進行状況。</summary>
+        public GameProgress Progress => _progress;
+
         /// <summary>今表示すべきノード。会話が終わると null。</summary>
         public DialogueNode Current { get; private set; }
 

@@ -81,7 +81,6 @@ namespace JeanKenChan.Game.Daily
         private static readonly Color Shadow = Rgba(0, 0, 0, 0.55f);
 
         private static readonly string[] TopItems = { "出かける", "ジャケッチ", "ステータス", "好感度", "LIME", "セーブ" };
-        private static readonly string[] TopSubs = { null, "アーツとチャーム", "手のレベル・メモリ", "知り合った子", "電話・デート", "ここまでを記録" };
 
         /// <summary>「出かける」以外の項目で選ぶもの（TopItems と同じ並び。0 番の出かけるは使わない）。</summary>
         private static readonly DailyChoiceKind[] TopKinds =
@@ -134,6 +133,7 @@ namespace JeanKenChan.Game.Daily
         private FramedPanel _sleepPanel;
         private CalendarPanel _calendar;
         private StatusPanel _status;
+        private AffectionPanel _affection;
         private VisualElement _sleepMessage;
         private VisualElement _sleepWindowDay;
         private VisualElement _sleeper;
@@ -222,6 +222,11 @@ namespace JeanKenChan.Game.Daily
             if (_status != null && _status.IsShown)
             {
                 _status.Close();
+            }
+
+            if (_affection != null && _affection.IsShown)
+            {
+                _affection.Close();
             }
 
             _session = null;
@@ -446,6 +451,12 @@ namespace JeanKenChan.Game.Daily
                 return;
             }
 
+            if (_affection.IsShown)
+            {
+                _affection.DevKey(key);
+                return;
+            }
+
             if (key == "cal")
             {
                 OpenCalendar();
@@ -490,6 +501,12 @@ namespace JeanKenChan.Game.Daily
             if (_status.IsShown)
             {
                 _status.HandleKeys(keyboard);
+                return;
+            }
+
+            if (_affection.IsShown)
+            {
+                _affection.HandleKeys(keyboard);
                 return;
             }
 
@@ -587,6 +604,11 @@ namespace JeanKenChan.Game.Daily
                     {
                         // ステータスは見るだけなので、日常の画面に重ねて出す（行動は使わない）
                         _status.Show(_session.Database, _session.Progress, null);
+                    }
+                    else if (TopKinds[_cursor[0]] == DailyChoiceKind.Affection)
+                    {
+                        // 好感度も見るだけなので、日常の画面に重ねて出す
+                        _affection.Show(_session, _art, null);
                     }
                     else if (!GoingOut)
                     {
@@ -709,7 +731,7 @@ namespace JeanKenChan.Game.Daily
             var column1 = MakeColumn("dl-col1");
             for (var i = 0; i < TopItems.Length; i++)
             {
-                column1.Add(MakeCard(0, i, TopItems[i], TopSubs[i], null, null, true, TopIcons[i]));
+                column1.Add(MakeCard(0, i, TopItems[i], null, null, null, true, TopIcons[i]));
             }
 
             // どこへ？
@@ -722,9 +744,9 @@ namespace JeanKenChan.Game.Daily
                     column2.Add(MakeCard(1, i, ShortName(area.Name), SubName(area.Name), _art != null ? _art.Background(area.Id) : null, area.Name, false));
                 }
 
-                // エリアの中の行き先
+                // エリアの中の行き先。「どこへ？」の列を選んでいるときだけ出す（1列目で「出かける」にカーソルを当てただけでは開かない。2026-12-07・本人）
                 var spots = CurrentSpots;
-                if (spots.Count > 0)
+                if (spots.Count > 0 && _focus >= 1)
                 {
                     var column3 = MakeColumn("dl-col3");
                     for (var i = 0; i < spots.Count; i++)
@@ -1173,6 +1195,8 @@ namespace JeanKenChan.Game.Daily
             _root.Add(_calendar.Root);
             _status = new StatusPanel();
             _root.Add(_status.Root);
+            _affection = new AffectionPanel();
+            _root.Add(_affection.Root);
 
             _root.RegisterCallback<PointerMoveEvent>(evt => _pointerMoved = PointerMoved(evt.position), TrickleDown.TrickleDown);
             _root.RegisterCallback<PointerDownEvent>(evt =>

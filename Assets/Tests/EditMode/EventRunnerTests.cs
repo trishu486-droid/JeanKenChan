@@ -67,6 +67,39 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 好感度が上がるとメーターが開き下がっただけでは開かない()
+        {
+            var progress = new GameProgress();
+
+            progress.AddAffection("mea", -5);
+            Assert.That(progress.AffectionUnlocked.Contains("mea"), Is.False, "下がっただけでは開かない");
+
+            progress.AddAffection("ribbon", 3);
+            Assert.That(progress.AffectionUnlocked.Contains("ribbon"), Is.True);
+
+            progress.AddAffection("shal", 3);
+            Assert.That(progress.AffectionUnlocked.Contains("shal"), Is.False, "攻略対象でない子は開かない");
+        }
+
+        [Test]
+        public void メーターの開いていない古いセーブでも好感度のある子は開く()
+        {
+            var loaded = Core.Save.SaveSerializer.FromJson(@"{ ""version"": 1, ""day"": 4, ""affection"": { ""ribbon"": 12, ""mea"": 0, ""shal"": 5 } }");
+
+            Assert.That(loaded.AffectionUnlocked, Is.EquivalentTo(new[] { "ribbon" }));
+        }
+
+        [Test]
+        public void 好感度画面に出るのはメーターの開いた攻略対象だけ()
+        {
+            var progress = new GameProgress();
+            progress.AffectionUnlocked.Add("run");
+            progress.AffectionUnlocked.Add("shal");
+
+            Assert.That(progress.KnownHeroines(), Is.EquivalentTo(new[] { "run" }));
+        }
+
+        [Test]
         public void フラグを消す効果も効く()
         {
             var progress = new GameProgress();

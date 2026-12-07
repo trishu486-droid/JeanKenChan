@@ -28,7 +28,7 @@ namespace JeanKenChan.Game.Jakecchi
     /// ななめの形は <see cref="JkShape"/> が描く。組み合わせの扱いは <see cref="PlayerLoadout"/>。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class JakecchiScreen : MonoBehaviour
+    public sealed partial class JakecchiScreen : MonoBehaviour
     {
         private const string HiddenClass = "is-hidden";
         private const string CursorClass = "is-cursor";
@@ -126,6 +126,7 @@ namespace JeanKenChan.Game.Jakecchi
             _leftCursor = 0;
             _listFocused = false;
             SetVisible(_root, true);
+            SkipImpossibleSteps();
             RefreshAll(-1);
         }
 
@@ -152,6 +153,7 @@ namespace JeanKenChan.Game.Jakecchi
                 return;
             }
 
+            GuideClosed();
             _database = null;
             _progress = null;
             if (!StaysVisibleOnClose)
@@ -318,6 +320,11 @@ namespace JeanKenChan.Game.Jakecchi
                 SePlayer.Play(SeIds.Cursor);
                 RefreshAll(-1);
             }
+            else if (!GuideAllowsClose)
+            {
+                // 案内の途中はとじられない
+                SePlayer.Play(SeIds.Cursor);
+            }
             else
             {
                 Close();
@@ -383,6 +390,7 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 // もうセットしているものを選んだら、何も変えずに左の列へもどる
                 _listFocused = false;
+                GuideAfterApply(row);
                 RefreshAll(-1);
                 return;
             }
@@ -415,12 +423,13 @@ namespace JeanKenChan.Game.Jakecchi
             }
 
             _listFocused = false;
+            GuideAfterApply(row);
             RefreshAll(-1);
         }
 
         private void ResetToAuto()
         {
-            if (!PlayerLoadout.IsManual(_progress))
+            if (!PlayerLoadout.IsManual(_progress) || Guiding)
             {
                 return;
             }
@@ -464,6 +473,7 @@ namespace JeanKenChan.Game.Jakecchi
             BuildList(deck, listCursor);
             RefreshDetail();
             RefreshFocus();
+            RefreshGuide();
         }
 
         /// <summary>左と真ん中のどちらを操作しているかで変わるもの（左のカーソルの光り方、左下のボタン）。</summary>
@@ -476,7 +486,7 @@ namespace JeanKenChan.Game.Jakecchi
 
             // おまかせで組むのは、自分でセットしているときだけ
             var manual = _progress != null && PlayerLoadout.IsManual(_progress);
-            _autoButton.EnableInClassList(DisabledClass, !manual);
+            _autoButton.EnableInClassList(DisabledClass, !manual || Guiding);
             StyleFooterButton(_autoButton, false);
         }
 
@@ -875,6 +885,12 @@ namespace JeanKenChan.Game.Jakecchi
                 // 作ったばかりの行は大きさがまだ決まっていないので、並びが決まってから動かす
                 _list.schedule.Execute(() =>
                 {
+                    // そのあいだに一覧を作り直していたら、古い行には動かさない
+                    if (target.parent != _list.contentContainer)
+                    {
+                        return;
+                    }
+
                     _list.ScrollTo(target);
                     UpdateScrollBar();
                 });
@@ -1245,6 +1261,7 @@ namespace JeanKenChan.Game.Jakecchi
             var buttons = root.Q<VisualElement>("buttons");
             var backButton = MakeFooterButton("もどる", "jk-footbtn--back", Back);
             _autoButton = MakeFooterButton("おまかせで組む", "jk-footbtn--auto", ResetToAuto);
+            _backButton = backButton;
             buttons.Add(backButton);
             buttons.Add(_autoButton);
 

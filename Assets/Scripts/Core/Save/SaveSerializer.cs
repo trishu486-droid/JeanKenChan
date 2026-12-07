@@ -140,6 +140,12 @@ namespace JeanKenChan.Core.Save
             foreach (var pair in JsonFields.IntMap(root, "affection", path))
             {
                 progress.Affection[pair.Key] = pair.Value;
+
+                // 好感度が上がるとメーターが開くようにする前のセーブ（2026-12-07）でも、好感度のある子は出す
+                if (pair.Value > 0 && progress.Calendar.Rules.IsHeroine(pair.Key))
+                {
+                    progress.AffectionUnlocked.Add(pair.Key);
+                }
             }
 
             // カレンダーのメモ（"日": "文"。無い古いセーブは、メモなし）

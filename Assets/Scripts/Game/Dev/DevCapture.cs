@@ -95,6 +95,9 @@ namespace JeanKenChan.Game.Dev
 
             var loop = FindAnyObjectByType<DayLoop>();
             var screen = loop != null ? loop.Screen : FindAnyObjectByType<DialogueScreen>();
+
+            // 会話だけを流すときの進行状況（learn-all はこれにも効く）
+            GameProgress dialogueProgress = null;
             if (DialogueId != null && screen != null)
             {
                 if (loop != null)
@@ -105,7 +108,8 @@ namespace JeanKenChan.Game.Dev
 
                 var database = StreamingAssetsDataSource.LoadDatabase();
                 screen.SetHud(null);
-                screen.Play(database, new DialoguePlayer(database.Dialogue(DialogueId), new GameProgress()), BackgroundId);
+                dialogueProgress = new GameProgress();
+                screen.Play(database, new DialoguePlayer(database.Dialogue(DialogueId), dialogueProgress), BackgroundId);
             }
 
             for (var i = 0; i < Steps.Length; i++)
@@ -163,21 +167,22 @@ namespace JeanKenChan.Game.Dev
                 {
                     loop.Session.Progress.AutoDeck = true;
                 }
-                else if (step == "learn-all" && loop != null && loop.Session != null)
+                else if (step == "learn-all" && (dialogueProgress != null || (loop != null && loop.Session != null)))
                 {
+                    var target = dialogueProgress ?? loop.Session.Progress;
                     // 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
                     var database = StreamingAssetsDataSource.LoadDatabase();
                     foreach (var weapon in database.WeaponList)
                     {
                         if (weapon.Obtain != null && weapon.Obtain.Type != "none")
                         {
-                            loop.Session.Progress.OwnedWeaponIds.Add(weapon.Id);
+                            target.OwnedWeaponIds.Add(weapon.Id);
                         }
                     }
 
                     foreach (var ability in database.AbilityList)
                     {
-                        loop.Session.Progress.OwnedAbilityIds.Add(ability.Id);
+                        target.OwnedAbilityIds.Add(ability.Id);
                     }
                 }
                 else if (step.StartsWith("d:", StringComparison.Ordinal))

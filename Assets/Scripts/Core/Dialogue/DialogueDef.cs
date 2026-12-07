@@ -57,6 +57,14 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary><see cref="Call"/> に書くと電話が切れる値。</summary>
         public const string CallEnd = "end";
 
+        /// <summary>
+        /// ジャケッチの案内（"jakecchiGuide"。2026-12-07）。空でなければ、このノードのセリフから進めたところでジャケッチが開き、
+        /// 吹き出しで1歩ずつ操作してもらう。全部済んでジャケッチをとじたら、会話の次のノードへ進む。
+        /// </summary>
+        public IReadOnlyList<JakecchiGuideStep> JakecchiGuide { get; set; } = Array.Empty<JakecchiGuideStep>();
+
+        public bool HasJakecchiGuide => JakecchiGuide != null && JakecchiGuide.Count > 0;
+
         /// <summary>次に進むノードID。null なら定義順で次のノードへ。</summary>
         public string Next { get; set; }
 

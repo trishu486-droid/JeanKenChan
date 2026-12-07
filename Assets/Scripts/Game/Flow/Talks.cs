@@ -240,7 +240,7 @@ namespace JeanKenChan.Game.Flow
         // ---- ブチ切りのあと ----
 
         /// <summary>セーブせずにゲームを終わらせたあと、次に始めたときのあき。基本は煽り。</summary>
-        public static DialogueDef QuitTaunt(bool continued, IRandomSource random)
+        public static DialogueDef QuitTaunt(IRandomSource random)
         {
             string[][] taunts =
             {
@@ -255,9 +255,7 @@ namespace JeanKenChan.Game.Flow
             {
                 Line(Aki, taunt[0]),
                 Line(Aki, taunt[1]),
-                Line(Aki, continued
-                    ? "セーブしてないところまでは、なかったことになってるからな。"
-                    : "で、また最初からか。……お前らしいな。"),
+                Line(Aki, "セーブしてないところまでは、なかったことになってるからな。"),
             };
             return Make("talk_quit_taunt", nodes);
         }

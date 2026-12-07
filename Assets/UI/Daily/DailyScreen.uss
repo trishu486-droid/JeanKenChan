@@ -837,3 +837,120 @@
     color: rgb(255, 255, 255);
     -unity-text-align: middle-center;
 }
+
+/* ---- 好感度（AffectionPanel）。ステータスより明るい色 ---- */
+
+.dl-af {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.dl-af-panel {
+    position: absolute;
+    left: 80px;
+    top: 130px;
+    width: 1760px;
+    height: 830px;
+}
+
+.dl-af-title {
+    position: absolute;
+    left: 40px;
+    top: -38px;
+    width: 320px;
+    height: 76px;
+    justify-content: center;
+    padding-left: 60px;
+}
+
+.dl-af-title-text {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+}
+
+.dl-af-cards {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 90px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.dl-af-card {
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 44px;
+}
+
+.dl-af-face {
+    border-width: 5px;
+    border-color: rgb(21, 20, 27);
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: rgb(255, 228, 238);
+}
+
+.dl-af-face-image {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.dl-screen .dl-af-name {
+    font-size: 48px;
+    color: rgb(21, 20, 27);
+    margin: 22px 0 14px 0;
+}
+
+.dl-screen .dl-af-value {
+    font-size: 32px;
+    color: rgb(21, 20, 27);
+    margin: 12px 0 0 0;
+}
+
+.dl-screen .dl-af-note {
+    font-size: 24px;
+    color: rgb(214, 40, 110);
+    margin: 10px 0 0 0;
+}
+
+.dl-screen .dl-af-empty {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 360px;
+    font-size: 36px;
+    color: rgb(21, 20, 27);
+    -unity-text-align: middle-center;
+}
+
+.dl-af-close {
+    position: absolute;
+    right: 60px;
+    bottom: 34px;
+    width: 220px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(255, 77, 94);
+    border-width: 4px;
+    border-radius: 0;
+    border-color: rgb(21, 20, 27);
+    justify-content: center;
+}
+
+.dl-af-close:hover {
+    background-color: rgb(255, 110, 124);
+    border-color: rgb(21, 20, 27);
+}
+
+.dl-af-close-text {
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}

@@ -95,6 +95,12 @@ namespace JeanKenChan.Game.Dialogue
         public bool IsWaitingForChoice => _onMenuChosen != null || (_player != null && _player.IsWaitingForChoice);
 
         /// <summary>
+        /// ジャケッチの案内（ノードの "jakecchiGuide"）を開いて、とじるまで待つ処理。1日の進行（DayLoop）が入れる。
+        /// 案内のあるノードから進めると、これを流し終えてから次のノードへ進む。null なら案内は飛ばす。
+        /// </summary>
+        public Func<GameDatabase, GameProgress, IReadOnlyList<JakecchiGuideStep>, IEnumerator> JakecchiGuideRunner { get; set; }
+
+        /// <summary>
         /// 会話を最初から再生する。最後まで進んだら onFinished を呼ぶ。
         /// </summary>
         /// <param name="player">再生する会話（GameSession.CreateDialoguePlayer で作る。選択肢の効果は進行状況に反映される）。</param>
@@ -242,8 +248,29 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
+            // ジャケッチの案内のあるノード：ジャケッチを開いて、とじてから次へ
+            if (_player.Current.HasJakecchiGuide && JakecchiGuideRunner != null)
+            {
+                StartCoroutine(RunJakecchiGuide(_player.Current));
+                return;
+            }
+
             _player.Advance();
             Render();
+        }
+
+        private IEnumerator RunJakecchiGuide(DialogueNode node)
+        {
+            _switching = true;
+            SetVisible(_nextIndicator, false);
+            var player = _player;
+            yield return JakecchiGuideRunner(_database, player.Progress, node.JakecchiGuide);
+            _switching = false;
+            if (_player == player && player.Current == node)
+            {
+                player.Advance();
+                Render();
+            }
         }
 
         /// <summary>選択肢を選ぶ（0 始まり）。会話の選択肢にもメニューにも使える。</summary>

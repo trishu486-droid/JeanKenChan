@@ -671,3 +671,47 @@
     white-space: normal;
     max-width: 480px;
 }
+
+/* ---- ジャケッチの案内（チュートリアル。会話のノードの "jakecchiGuide"。2026-12-07） ----
+   上の題字の右に吹き出し（バトルの案内と同じ形）。やってほしいところは脈打つ。 */
+.jk-guide-bubble {
+    position: absolute;
+    left: 680px;
+    top: 30px;
+    width: 760px;
+    height: 164px;
+}
+
+.jk-guide-texts {
+    position: absolute;
+    left: 232px;
+    right: 20px;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+}
+
+.jk-guide-name {
+    margin: 0 0 4px 0;
+    padding: 0;
+    font-size: 24px;
+    color: rgb(76, 214, 106);
+}
+
+.jk-guide-text {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    white-space: normal;
+}
+
+.jk-guide-pick {
+    transition-property: scale;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.jk-guide-pick.jk-guide-pulse {
+    scale: 1.06 1.06;
+}

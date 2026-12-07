@@ -823,6 +823,7 @@ namespace JeanKenChan.Game.Battle
             }
 
             var pon = _effects.Callout("ぽん！");
+            SePlayer.Play(SeIds.JankenPon);
             yield return Wait(0.24f);
             pon.RemoveFromHierarchy();
 
@@ -916,8 +917,8 @@ namespace JeanKenChan.Game.Battle
             _effects.MoveCard(right, cx + 150f, 0.22f);
             yield return Wait(0.23f);
 
-            // 手がぶつかったところで、技の音（勝った側の技。あいこなら自分の技）
-            SePlayer.Play(AttackSe(show));
+            // 手がぶつかった音。技の音は、勝ち負けが分かって相手に当たったときに鳴らす（Hit・DrawHit。2026-12-07・本人）
+            SePlayer.Play(SeIds.Clash);
             _effects.Burst(cx, 505f, Color.white, 30, 22f);
             _effects.Shake(false);
             yield return Wait(0.16f);
@@ -970,6 +971,9 @@ namespace JeanKenChan.Game.Battle
 
             var x = playerAttacks ? _effects.EnemyX : _effects.PlayerX;
             var hand = playerAttacks ? show.PlayerHand : show.EnemyHand;
+
+            // 当たった瞬間に、勝った側の技の音
+            SePlayer.Play(AttackSe(show));
             _effects.HandHit(HandKeys[HandIndex(hand)], x, playerAttacks ? 1 : -1);
             _effects.Burst(x, 520f, show.Critical ? new Color(1f, 0.82f, 0.25f) : Color.white, show.Critical ? 90 : 30, show.Critical ? 30f : 20f);
             _effects.Shake(show.Critical);
@@ -1006,6 +1010,9 @@ namespace JeanKenChan.Game.Battle
         {
             _effects.Exchange();
             yield return Wait(0.14f);
+
+            // 両方に当たった瞬間に、技の音（あいこは自分の技の音）
+            SePlayer.Play(AttackSe(show));
 
             _effects.HandHit(HandKeys[HandIndex(show.PlayerHand)], _effects.EnemyX, 1);
             _effects.HandHit(HandKeys[HandIndex(show.EnemyHand)], _effects.PlayerX, -1);
