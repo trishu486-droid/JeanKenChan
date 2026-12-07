@@ -1,0 +1,18 @@
+{
+  "id": "dlg_fly_meet_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "まあ、そんなもんか。"
+    },
+    {
+      "id": "l2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "おれはフライ。夜は峠を走ってる。……悔しかったら峠まで来な。いつでも相手してやる。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dlg_fly_meet_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "fly",
+      "expression": "surprised",
+      "text": "……やるじゃねえか。"
+    },
+    {
+      "id": "w2",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "おれはフライ。夜は峠を走ってる。この街じゃ、走り屋も勝負はジャンブレで決めんだ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "車で勝負じゃないのかよ。"
+    },
+    {
+      "id": "w4",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "車は傷つくだろうが。……暇なら夜、峠に来いよ。景色だけはいいぜ。",
+      "end": true
+    }
+  ]
+}

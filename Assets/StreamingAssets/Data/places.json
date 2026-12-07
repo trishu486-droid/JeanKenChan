@@ -7,17 +7,26 @@
   {
     "id": "street_square",
     "name": "駅前広場（野良試合）",
-    "gain": {}
+    "gain": {},
+    "requiredFlags": [
+      "town_tour_done"
+    ]
   },
   {
     "id": "denkigai",
     "name": "デンキ街",
-    "gain": {}
+    "gain": {},
+    "requiredFlags": [
+      "town_tour_done"
+    ]
   },
   {
     "id": "touge",
     "name": "峠",
-    "gain": {}
+    "gain": {},
+    "requiredFlags": [
+      "met_fly"
+    ]
   },
   {
     "id": "riverbank",

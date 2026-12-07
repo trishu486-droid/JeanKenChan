@@ -236,7 +236,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
             session.Progress.SetCalendar(new GameCalendar(null, day, TimeSlot.Day));
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "met_inoue" }.Concat(flags))
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "town_tour_done", "met_inoue" }.Concat(flags))
             {
                 session.Progress.Flags.Add(flag);
             }
@@ -309,6 +309,7 @@ namespace JeanKenChan.Tests
             session.Progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             session.Progress.Flags.Add("prologue_done");
             session.Progress.Flags.Add("tutorial_done");
+            session.Progress.Flags.Add("town_tour_done");
             session.Progress.Flags.Add("met_inoue");
 
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
@@ -348,7 +349,9 @@ namespace JeanKenChan.Tests
 
                 if (!start.SkipsAction)
                 {
-                    PlayAndWin(session, action());
+                    // 土曜（3日目）にあきと町を回るまでは、出かけられるのはジムだけ
+                    var townOpen = session.Progress.Flags.Contains("town_tour_done");
+                    PlayAndWin(session, townOpen ? action() : GoTo(session, "training", "gym_bench"));
                 }
 
                 var end = session.EndDay();
@@ -445,6 +448,7 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("prologue_done");
             session.Progress.Flags.Add("tutorial_done");
             session.Progress.Flags.Add("aki_guide_done");
+            session.Progress.Flags.Add("town_tour_done");
             foreach (var flag in flags)
             {
                 session.Progress.Flags.Add(flag);
@@ -716,7 +720,7 @@ namespace JeanKenChan.Tests
         {
             var session = new GameSession(Load());
             session.Progress.SetCalendar(new GameCalendar(null, 30));
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "met_inoue", "inoue_bill_done" })
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "town_tour_done", "met_inoue", "inoue_bill_done" })
             {
                 session.Progress.Flags.Add(flag);
             }
@@ -936,7 +940,7 @@ namespace JeanKenChan.Tests
         private static GameSession SessionWith(int day, params string[] flags)
         {
             var session = new GameSession(Load());
-            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "semi_won" })
+            foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "town_tour_done", "semi_won" })
             {
                 session.Progress.Flags.Add(flag);
             }
@@ -965,8 +969,9 @@ namespace JeanKenChan.Tests
         {
             var session = SessionWith(8); // 8日目は木曜
 
-            var meet = session.ReadyToAct().Visit("touge");
-            Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"));
+            Assert.That(session.AvailablePlaces().Exists(a => a.Id == "touge"), Is.False, "峠はフライに会うまで行けない");
+            var meet = session.ReadyToAct().Visit("street_square");
+            Assert.That(meet.Event.Id, Is.EqualTo("ev_fly_meet"), "フライには駅前広場の野良試合で会う");
             session.FinishBattle(meet, true);
 
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_star"), "1回目は流れ星を楽しむ（曜日は問わない）");
@@ -1063,7 +1068,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 五十九日目の峠で小山と宇宙人に勝つと真エンド()
         {
-            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
+            var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
             var koyama = session.ReadyToAct().Visit("touge");
             Assert.That(koyama.Event.Id, Is.EqualTo("ev_touge_koyama"));
             Assert.That(koyama.BattleEnemyId, Is.EqualTo("en_koyama"));
@@ -1083,7 +1088,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 五十九日目に負けると夢オチで通常エンド()
         {
-            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect");
+            var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect");
             var koyama = session.ReadyToAct().Visit("touge");
             Assert.That(session.FinishBattle(koyama, false).Dialogue.Id, Is.EqualTo("dlg_touge_lost"));
             var night = session.EndDay();
@@ -1097,7 +1102,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 五十九日目に峠へ行かなければ気づかないエンド()
         {
-            var session = SessionWith(59, "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
+            var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
             session.ReadyToAct().Visit(GymSpot);
             var night = session.EndDay();
             Assert.That(night.Event == null || night.Event.Event.Id != "ev_alien_invasion", Is.True);
@@ -1126,7 +1131,12 @@ namespace JeanKenChan.Tests
                     return GoTo(session, "denkigai", "junk_shop");
                 }
 
-                if (!f.Contains("met_fly") || (!f.Contains("ufo_seen") && IsSaturday(session)))
+                if (!f.Contains("met_fly"))
+                {
+                    return GoTo(session, "street_square", null);
+                }
+
+                if (!f.Contains("ufo_seen") && IsSaturday(session))
                 {
                     return GoTo(session, "touge", null);
                 }
@@ -1167,6 +1177,42 @@ namespace JeanKenChan.Tests
             Assert.That(done.Contains("jakecchi_cover"), Is.True, "ロボの顔のカバーをもらっていない");
             Assert.That(done.Contains("alien_defeated"), Is.True, "宇宙人に勝っていない");
             Assert.That(done.Contains("end_true"), Is.True, "真エンドになっていない");
+        }
+
+        [Test]
+        public void チュートリアルは金曜にジャケッチとジム_土曜にあきと町を回って行き先が開く()
+        {
+            var session = new GameSession(Load());
+            session.Progress.SetCalendar(new GameCalendar(null, 2));
+            session.Progress.Flags.Add("prologue_done");
+            session.Progress.Flags.Add("tutorial_done");
+
+            // 金曜：あきが家に来て、ジャケッチの使い方を1つずつ。チャームは案内より前に持っている
+            var friday = session.BeginDay();
+            Assert.That(friday.Event.Event.Id, Is.EqualTo("ev_aki_guide"));
+            Assert.That(friday.SkipsAction, Is.False);
+            Assert.That(session.Progress.OwnedAbilityIds, Does.Contain("ab_okawari"), "ラーメン屋のチャーム「おかわり」");
+            var guide = friday.Event.Dialogue.Nodes.Single(n => n.HasJakecchiGuide);
+            Assert.That(guide.JakecchiGuide.Select(s => s.Task), Is.EqualTo(new[] { JakecchiGuideTask.Charm, JakecchiGuideTask.Art, JakecchiGuideTask.Close }));
+
+            // 出かけられるのはジムだけ
+            Assert.That(session.AvailablePlaces().Select(p => p.Id), Is.EqualTo(new[] { "training" }));
+            session.Visit(GymSpot);
+            session.EndDay();
+
+            // 土曜：あきと駅前広場とデンキ街を回って、その日は終わる
+            var saturday = session.BeginDay();
+            Assert.That(saturday.Event.Event.Id, Is.EqualTo("ev_aki_tour"));
+            Assert.That(saturday.SkipsAction, Is.True);
+            Assert.That(session.Progress.Flags.Contains("town_tour_done"), Is.True);
+            var places = session.AvailablePlaces().Select(p => p.Id).ToList();
+            Assert.That(places, Does.Contain("street_square"));
+            Assert.That(places, Does.Contain("denkigai"));
+            Assert.That(places, Does.Not.Contain("touge"), "峠はフライに会ってから");
+            session.EndDay();
+
+            // 日曜：駅前カップ
+            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_cup_champion"));
         }
 
         [Test]

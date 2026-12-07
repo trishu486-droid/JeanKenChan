@@ -61,12 +61,12 @@
     }
   },
   {
-    "id": "ab_baigaeshi",
-    "name": "倍返し",
-    "description": "負けた次のターンに勝つと、威力 +50%。（あきに教わる）",
-    "cost": 3,
-    "trigger": "comeback",
-    "percent": 50,
+    "id": "ab_okawari",
+    "name": "おかわり",
+    "description": "勝つたびに、HP が 5 回復する。（ラーメン屋の大将のおまけ）",
+    "cost": 2,
+    "trigger": "winHeal",
+    "amount": 5,
     "obtain": {
       "type": "event",
       "eventId": "ev_aki_guide"

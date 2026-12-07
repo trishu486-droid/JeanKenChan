@@ -83,7 +83,36 @@
         "aki_guide_done"
       ],
       "grantAbilities": [
-        "ab_baigaeshi"
+        "ab_okawari"
+      ]
+    }
+  },
+  {
+    "id": "ev_aki_tour",
+    "type": "story",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 3,
+    "dayMax": 3,
+    "conditions": {
+      "flagsRequired": [
+        "aki_guide_done"
+      ],
+      "flagsForbidden": [
+        "town_tour_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 800,
+    "dialogueId": "dlg_aki_tour",
+    "effects": {
+      "setFlags": [
+        "town_tour_done"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
       ]
     }
   },
@@ -2482,11 +2511,13 @@
   {
     "id": "ev_fly_meet",
     "type": "story",
-    "place": "touge",
-    "dayMin": 3,
+    "place": "street_square",
+    "dayMin": 5,
     "dayMax": 50,
     "conditions": {
-      "flagsRequired": [],
+      "flagsRequired": [
+        "town_tour_done"
+      ],
       "flagsForbidden": [
         "met_fly"
       ],
@@ -2505,7 +2536,9 @@
           "cost": 1
         }
       ]
-    }
+    },
+    "winDialogueId": "dlg_fly_meet_win",
+    "loseDialogueId": "dlg_fly_meet_lose"
   },
   {
     "id": "ev_fly_talk",

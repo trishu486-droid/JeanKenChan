@@ -1,0 +1,95 @@
+{
+  "id": "dlg_aki_tour",
+  "nodes": [
+    {
+      "id": "t1",
+      "text": "土曜の朝。約束どおり、あきが迎えに来た。",
+      "background": "room"
+    },
+    {
+      "id": "t2",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "よし、町を案内してやる。まずは駅前だ。"
+    },
+    {
+      "id": "t3",
+      "text": "駅前広場。あちこちで、ジャケッチを着けた人たちが向かい合っている。",
+      "background": "street_square"
+    },
+    {
+      "id": "t4",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "ここが駅前広場。毎日だれかが、野良でジャンブレしてる。腕試しならここだ。"
+    },
+    {
+      "id": "t5",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "いろんなクセのやつがいるからな。勝っても負けても、経験値は入る。"
+    },
+    {
+      "id": "t6",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "それと、日曜には商店街の小さい大会がある。……明日だな。"
+    },
+    {
+      "id": "t7",
+      "speaker": "player",
+      "text": "明日？"
+    },
+    {
+      "id": "t8",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "明日のことは明日だ。次、行くぞ。"
+    },
+    {
+      "id": "t9",
+      "text": "デンキ街。電器店と、ゲームやアニメの店が、ぎっしり並んでいる。",
+      "background": "denkigai"
+    },
+    {
+      "id": "t10",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "ここがデンキ街。ゲーセン、カフェ、よく分かんねえ店。ぶらついてるだけで、だれかに会う。"
+    },
+    {
+      "id": "t11",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "ジャンブレは、結局は人を見るゲームだ。いろんなやつに会っとけ。仲良くなったら、LIME で誘って出かけるのもありだ。"
+    },
+    {
+      "id": "t12",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "あと、店や人から「アーツチップ」をもらえることがある。ジャケッチに差せば、その場でアーツを覚える。"
+    },
+    {
+      "id": "t13",
+      "speaker": "player",
+      "text": "……遊んでる場合か？"
+    },
+    {
+      "id": "t14",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "遊びじゃねえよ。……ま、今日は遊びだけどな。"
+    },
+    {
+      "id": "t15",
+      "text": "結局、日が暮れるまでデンキ街をぶらついて、あのラーメン屋で晩飯を食べた。今度はちゃんと店で、替え玉もおかわりした。"
+    },
+    {
+      "id": "t16",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "これで駅前もデンキ街も、いつでも行けるな。困ったら LIME しろ。",
+      "end": true
+    }
+  ]
+}

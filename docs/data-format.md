@@ -111,9 +111,9 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 ## abilities.json（特殊能力）
 
 ```json
-{ "id": "ab_baigaeshi", "name": "倍返し", "description": "負けた次のターンに勝つと、威力 +50%。",
-  "cost": 3, "trigger": "comeback", "percent": 50,
-  "obtain": { "type": "event", "eventId": "ev_aki_guide" } }
+{ "id": "ab_kiai", "name": "気合い", "description": "あいこの次のターンに勝つと、威力 +40%。",
+  "cost": 3, "trigger": "afterDraw", "percent": 40,
+  "obtain": { "type": "event", "eventId": "ev_street_cup_4" } }
 ```
 
 | `trigger` | 中身 | 使う数値 |
