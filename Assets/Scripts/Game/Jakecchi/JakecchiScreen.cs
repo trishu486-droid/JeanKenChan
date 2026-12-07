@@ -63,6 +63,9 @@ namespace JeanKenChan.Game.Jakecchi
             public AbilityDef Charm;
             public bool IsCurrent;
             public bool Fits;
+
+            /// <summary>セットすると入れ替わって外れる、ほかの手のスペシャルアーツ（スペシャルの一覧だけ）。</summary>
+            public List<WeaponDef> Replaces;
             public JkShape Element;
 
             public bool IsRemove => Weapon == null && Charm == null;
@@ -85,6 +88,9 @@ namespace JeanKenChan.Game.Jakecchi
         private readonly JkShape[] _tabs = new JkShape[3];
         private readonly Label[] _levels = new Label[3];
         private readonly VisualElement[] _tabArts = new VisualElement[3];
+
+        /// <summary>手のタブの、スペシャルアーツが入っている印（流れ星）。</summary>
+        private readonly VisualElement[] _tabSpecials = new VisualElement[3];
         private readonly JkShape[] _slotCards = new JkShape[4];
 
         private GameDatabase _database;
@@ -388,17 +394,24 @@ namespace JeanKenChan.Game.Jakecchi
             }
 
             SePlayer.Play(SeIds.ArtSet);
+            List<WeaponDef> removed;
             if (CharmSelected)
             {
-                PlayerLoadout.SetCharm(_database, _progress, row.Charm);
+                removed = PlayerLoadout.SetCharm(_database, _progress, row.Charm);
                 _message.text = row.Charm != null ? "チャーム「" + row.Charm.Name + "」を付けた" : "チャームをはずした";
             }
             else
             {
-                PlayerLoadout.SetArt(_database, _progress, _hand, Slot, row.Weapon);
+                removed = PlayerLoadout.SetArt(_database, _progress, _hand, Slot, row.Weapon);
                 _message.text = row.Weapon != null && !row.Weapon.IsBareHand
                     ? row.Weapon.Name + " をセットした"
                     : ArtsText.SlotLabel(Slot) + "をはずした";
+            }
+
+            // スペシャルアーツは1つだけなので、ほかの手のものが外れたら書き添える
+            if (removed.Count > 0)
+            {
+                _message.text += "　" + PlayerLoadout.RemovedSpecialsText(removed);
             }
 
             _listFocused = false;
@@ -442,6 +455,7 @@ namespace JeanKenChan.Game.Jakecchi
                 _tabs[i].GlowSize = selected ? 18 : 0;
                 _tabs[i].Redraw();
                 _tabArts[i].style.display = selected ? DisplayStyle.Flex : DisplayStyle.None;
+                _tabSpecials[i].style.display = deck.Get(Hands[i], WeaponSlot.Special) != null ? DisplayStyle.Flex : DisplayStyle.None;
                 var handStats = _progress.Stats[Hands[i]];
                 _levels[i].text = "Lv" + handStats.Level + " 攻撃力" + handStats.Attack;
             }
@@ -668,6 +682,7 @@ namespace JeanKenChan.Game.Jakecchi
                         Weapon = weapon,
                         IsCurrent = isCurrent,
                         Fits = isCurrent || PlayerLoadout.FitsArt(_database, _progress, _hand, slot, weapon),
+                        Replaces = isCurrent ? null : PlayerLoadout.SpecialsReplacedBy(_database, _progress, weapon),
                     });
                 }
             }
@@ -750,6 +765,11 @@ namespace JeanKenChan.Game.Jakecchi
             if (!row.Fits)
             {
                 sub += "　メモリ不足";
+            }
+            else if (row.Replaces != null && row.Replaces.Count > 0)
+            {
+                // スペシャルアーツは1つだけ。ほかの手のものと入れ替わる
+                sub += "　" + string.Join("・", row.Replaces.Select(w => ArtsText.HandLabel(w.Hand))) + "と入れ替え";
             }
 
             texts.Add(MakeLabel(title, "jk-row-title", "f-head"));
@@ -901,11 +921,10 @@ namespace JeanKenChan.Game.Jakecchi
                 charm = row.Charm;
                 if (!row.IsCurrent)
                 {
-                    var old = CharmSelected
-                        ? (deck.Ability != null ? deck.Ability.Cost : 0)
-                        : (deck.Get(_hand, Slot)?.Cost ?? 0);
-                    var cost = weapon != null ? weapon.Cost : charm != null ? charm.Cost : 0;
-                    after = total - old + cost;
+                    // スペシャルの入れ替えやチャームを外して外れる分も引く
+                    after = CharmSelected
+                        ? PlayerLoadout.CostAfterCharm(_database, _progress, charm)
+                        : PlayerLoadout.CostAfterArt(_database, _progress, _hand, Slot, weapon);
                 }
             }
             else
@@ -960,6 +979,12 @@ namespace JeanKenChan.Game.Jakecchi
                     "jk-effect", "f-bold"));
             }
 
+            if (row != null && row.Replaces != null && row.Replaces.Count > 0)
+            {
+                var names = string.Join("・", row.Replaces.Select(w => ArtsText.HandLabel(w.Hand) + "の「" + w.Name + "」"));
+                _detail.Add(MakeLabel("スペシャルアーツは1つだけ。セットすると、" + names + "と入れ替わる", "jk-swap", "f-bold"));
+            }
+
             if (row != null && after.HasValue)
             {
                 var afterLabel = MakeLabel(
@@ -967,6 +992,11 @@ namespace JeanKenChan.Game.Jakecchi
                     + " メモリ " + total + " → " + after.Value + " / " + capacity,
                     "jk-after", "f-bold");
                 afterLabel.EnableInClassList("is-over", after.Value > capacity);
+                if (row.Replaces != null && row.Replaces.Count > 0)
+                {
+                    afterLabel.style.marginTop = 0; // 入れ替えの一言のすぐ下に
+                }
+
                 _detail.Add(afterLabel);
             }
             else
@@ -1246,7 +1276,13 @@ namespace JeanKenChan.Game.Jakecchi
                 tab.Add(_tabArts[i]);
                 tab.Add(MakeIcon("jk-tab-icon", "jk-icon--" + HandKeys[i]));
                 var texts = new VisualElement { pickingMode = PickingMode.Ignore };
-                texts.Add(MakeLabel(ArtsText.HandLabel(hand), "jk-tab-name", "f-bold"));
+                // 名前のすぐ右に、スペシャルアーツが入っている印
+                var nameRow = new VisualElement { pickingMode = PickingMode.Ignore };
+                nameRow.AddToClassList("jk-tab-name-row");
+                nameRow.Add(MakeLabel(ArtsText.HandLabel(hand), "jk-tab-name", "f-bold"));
+                _tabSpecials[i] = MakeIcon("jk-tab-special", "jk-icon--" + SlotIcons[2]);
+                nameRow.Add(_tabSpecials[i]);
+                texts.Add(nameRow);
                 _levels[i] = MakeLabel(string.Empty, "jk-tab-lv", "f-bold");
                 texts.Add(_levels[i]);
                 tab.Add(texts);

@@ -273,7 +273,12 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
-            _player.Choose(index);
+            // 選択肢でもらった経験値でレベルが上がったら、行動の終わりの演出にまとめる（DayLoop が取り出す）
+            var outcome = _player.Choose(index);
+            if (outcome != null)
+            {
+                _choiceLevelUps.AddRange(outcome.LevelUps());
+            }
             Render();
         }
 

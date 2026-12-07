@@ -29,9 +29,12 @@ namespace JeanKenChan.Game.Dev
     ///   anyloss    … このあと、どのバトルで負けてもゲームオーバーにする（ゲームオーバーと反省会を確かめる用）
     ///   m&lt;段階&gt;   … バトルの下のメニューを、その段階まで開く（0 = コマンドだけ … 3 = 技の詳細まで）
     ///   o:&lt;名前&gt;  … バトルで重ねて出す画面を開く（status / status-enemy / log / flee / tip / result）
+    ///   lvup:&lt;手&gt; … レベルアップの演出だけを流す（lvup:gu+pa2 ＝ グーが1つ・パーが2つ上がった）。続けて t0.3 などで途中を撮る
     ///   fx:&lt;名前&gt; … バトルの勝負の演出だけを流す（win / slash / crit / lose / tie / draw / special / enemy-special / enemy-ability / ko / defeat / double-ko）。
     ///               流れている途中を撮るには、続けて t0.3 などで少しずつ待つ
     ///   learn-all  … 入手できるアーツとチャームを全部覚えたことにする（ジャケッチの一覧を確かめる用）
+    ///   cap:&lt;数&gt; … メモリの上限をその数にする（スペシャルアーツが入る組み方を確かめる用）
+    ///   auto       … ジャケッチを「おまかせ」にする（はじめからのセーブで、覚えたアーツをバトルで使わせる用）
     ///   k:&lt;キー&gt;  … ジャケッチの画面でキーを押したことにする（up / down / enter / right / left / esc / q / e / r。back / auto は左下のボタン）
     ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc。cal でカレンダーを開く。開いているあいだはカレンダーのキーになり、memo:&lt;文&gt; で選んでいる日のメモを書く）
     ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
@@ -139,6 +142,11 @@ namespace JeanKenChan.Game.Dev
                 {
                     battle?.DevStep(step[1] - '0');
                 }
+                else if (step.StartsWith("lvup:", StringComparison.Ordinal) && screen != null)
+                {
+                    // レベルアップの演出だけを流す（lvup:gu+pa2 ＝ グーが1つ・パーが2つ上がった）。続けて t0.3 などで途中を撮る
+                    StartCoroutine(screen.PlayLevelUp(DevLevelUps(step.Substring(5))));
+                }
                 else if (step.StartsWith("fx:", StringComparison.Ordinal))
                 {
                     battle?.DevEffect(step.Substring(3));
@@ -146,6 +154,14 @@ namespace JeanKenChan.Game.Dev
                 else if (step.StartsWith("o:", StringComparison.Ordinal))
                 {
                     battle?.DevOpen(step.Substring(2));
+                }
+                else if (step.StartsWith("cap:", StringComparison.Ordinal) && loop != null && loop.Session != null)
+                {
+                    loop.Session.Progress.Stats.CostCapacity = int.Parse(step.Substring(4));
+                }
+                else if (step == "auto" && loop != null && loop.Session != null)
+                {
+                    loop.Session.Progress.AutoDeck = true;
                 }
                 else if (step == "learn-all" && loop != null && loop.Session != null)
                 {
@@ -209,6 +225,32 @@ namespace JeanKenChan.Game.Dev
         }
 
         /// <summary>撮るたびに、会話画面に出ている文を text.log に書く（お知らせの文を確かめる用）。</summary>
+        /// <summary>開発用：仮の進行で経験値を入れて、レベルアップの一覧を作る（"gu+pa2" ＝ グー1つ・パー2つ）。</summary>
+        private static System.Collections.Generic.List<Core.Training.HandLevelUp> DevLevelUps(string spec)
+        {
+            var progress = new GameProgress();
+            var results = new System.Collections.Generic.List<Core.Training.TrainingResult>();
+            foreach (var token in spec.Split(new[] { '+' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var key = token.TrimEnd('1', '2', '3', '4', '5', '6', '7', '8', '9');
+                var levels = key.Length < token.Length ? int.Parse(token.Substring(key.Length)) : 1;
+                if (!Core.Janken.HandId.TryParse(key, out var hand))
+                {
+                    continue;
+                }
+
+                var exp = 0;
+                for (var i = 0; i < levels; i++)
+                {
+                    exp += Core.Training.LevelCurve.ExpToNext(progress.Stats[hand].Level + i);
+                }
+
+                results.Add(Core.Training.TrainingService.ApplyToHand(progress, hand, new Core.Training.TrainingGain { Exp = exp }));
+            }
+
+            return Core.Training.LevelUpSummary.Collect(results);
+        }
+
         private void LogText(int index, string step, DialogueScreen screen)
         {
             var document = screen != null ? screen.GetComponent<UIDocument>() : null;

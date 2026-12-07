@@ -15,6 +15,7 @@ namespace JeanKenChan.Game.Jakecchi
     /// - 選んだアーツは <see cref="GameProgress.DeckWeaponIds"/>、チャームは <see cref="GameProgress.EquippedAbilityId"/> に入れる（どちらもセーブされる）
     /// - 「おまかせ」（<see cref="GameProgress.AutoDeck"/>）にすると、持っているものから自動で組む（<see cref="GameDatabase.BuildPlayerDeck"/>）。
     ///   おまかせのあいだに1つでも付け替えたら、そのときのおまかせの組み合わせを写して、以後は選んだとおりにする
+    /// - スペシャルアーツは、ふつうはどれか1つの手にだけ（Deck.SpecialLimit。2026-12-07）。別の手のスペシャルをセットすると、前のものと入れ替わる
     /// </summary>
     public static class PlayerLoadout
     {
@@ -46,6 +47,8 @@ namespace JeanKenChan.Game.Jakecchi
                 deck.Ability = database.Ability(progress.EquippedAbilityId);
             }
 
+            // 古いセーブでスペシャルが多すぎるときは、威力の低いものから使わない（セットし直したときに保存される）
+            deck.TrimSpecials();
             return deck;
         }
 
@@ -79,47 +82,85 @@ namespace JeanKenChan.Game.Jakecchi
         /// <summary>このアーツをセットしたら、メモリの上限に収まるか。null は「はずす」。</summary>
         public static bool FitsArt(GameDatabase database, GameProgress progress, Hand hand, WeaponSlot slot, WeaponDef weapon)
         {
+            return CostAfterArt(database, progress, hand, slot, weapon) <= progress.Stats.CostCapacity;
+        }
+
+        /// <summary>このアーツをセットしたあとのメモリの合計（スペシャルの入れ替えで外れる分も引く）。null は「はずす」。</summary>
+        public static int CostAfterArt(GameDatabase database, GameProgress progress, Hand hand, WeaponSlot slot, WeaponDef weapon)
+        {
             var deck = Build(database, progress);
-            var current = deck.Get(hand, slot);
-            var total = deck.TotalCost - (current != null ? current.Cost : 0) + (weapon != null ? weapon.Cost : 0);
-            return total <= progress.Stats.CostCapacity;
+            Put(deck, hand, slot, weapon);
+            return deck.TotalCost;
+        }
+
+        /// <summary>このアーツをセットすると入れ替わって外れる、ほかの手のスペシャルアーツ（無ければ空）。</summary>
+        public static List<WeaponDef> SpecialsReplacedBy(GameDatabase database, GameProgress progress, WeaponDef weapon)
+        {
+            if (weapon == null || weapon.IsBareHand || weapon.Slot != WeaponSlot.Special)
+            {
+                return new List<WeaponDef>();
+            }
+
+            return Build(database, progress).SetKeepingSpecialLimit(weapon);
         }
 
         /// <summary>このチャームを付けたら、メモリの上限に収まるか。null は「はずす」。</summary>
         public static bool FitsCharm(GameDatabase database, GameProgress progress, AbilityDef ability)
         {
-            var deck = Build(database, progress);
-            var total = deck.TotalCost - (deck.Ability != null ? deck.Ability.Cost : 0) + (ability != null ? ability.Cost : 0);
-            return total <= progress.Stats.CostCapacity;
+            return CostAfterCharm(database, progress, ability) <= progress.Stats.CostCapacity;
         }
 
-        /// <summary>アーツをセットする。weapon が null なら、その枠をはずす（メインアーツをはずした手は素手で戦う）。</summary>
-        public static void SetArt(GameDatabase database, GameProgress progress, Hand hand, WeaponSlot slot, WeaponDef weapon)
+        /// <summary>このチャームを付けたあとのメモリの合計（スペシャルが多すぎになって外れる分も引く）。null は「はずす」。</summary>
+        public static int CostAfterCharm(GameDatabase database, GameProgress progress, AbilityDef ability)
         {
-            if (weapon != null && weapon.IsBareHand)
-            {
-                weapon = null;
-            }
-
-            var deck = MakeManual(database, progress);
-            if (weapon != null)
-            {
-                deck.Set(weapon);
-            }
-            else
-            {
-                deck.Clear(hand, slot);
-            }
-
-            Save(progress, deck);
+            var deck = Build(database, progress);
+            deck.Ability = ability;
+            deck.TrimSpecials();
+            return deck.TotalCost;
         }
 
-        /// <summary>チャームを付ける。null ならはずす。</summary>
-        public static void SetCharm(GameDatabase database, GameProgress progress, AbilityDef ability)
+        /// <summary>
+        /// アーツをセットする。weapon が null なら、その枠をはずす（メインアーツをはずした手は素手で戦う）。
+        /// スペシャルアーツは入れ替えになることがある。外れたほかの手のスペシャルアーツを返す（無ければ空）。
+        /// </summary>
+        public static List<WeaponDef> SetArt(GameDatabase database, GameProgress progress, Hand hand, WeaponSlot slot, WeaponDef weapon)
+        {
+            var deck = MakeManual(database, progress);
+            var removed = Put(deck, hand, slot, weapon);
+            Save(progress, deck);
+            return removed;
+        }
+
+        /// <summary>チャームを付ける。null ならはずす。スペシャルアーツが多すぎになって外れたものを返す（無ければ空）。</summary>
+        public static List<WeaponDef> SetCharm(GameDatabase database, GameProgress progress, AbilityDef ability)
         {
             var deck = MakeManual(database, progress);
             deck.Ability = ability;
+            var removed = deck.TrimSpecials();
             Save(progress, deck);
+            return removed;
+        }
+
+        /// <summary>外れたスペシャルアーツの一言（「グーのスペシャルアーツ『〇〇』を外した」）。無ければ空の文字。</summary>
+        public static string RemovedSpecialsText(IReadOnlyList<WeaponDef> removed)
+        {
+            if (removed == null || removed.Count == 0)
+            {
+                return string.Empty;
+            }
+
+            return string.Join("・", removed.Select(w => ArtsText.HandLabel(w.Hand) + "の「" + w.Name + "」")) + "を外した";
+        }
+
+        private static List<WeaponDef> Put(Deck deck, Hand hand, WeaponSlot slot, WeaponDef weapon)
+        {
+            if (weapon == null || weapon.IsBareHand)
+            {
+                deck.Clear(hand, slot);
+                return new List<WeaponDef>();
+            }
+
+            return deck.SetKeepingSpecialLimit(weapon);
         }
 
         /// <summary>おまかせにする（選んだ組み合わせを消して、持っているものから自動で組む）。</summary>

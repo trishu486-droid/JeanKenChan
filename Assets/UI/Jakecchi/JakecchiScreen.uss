@@ -412,7 +412,9 @@
 .jk-hero {
     width: 440px;
     height: 280px;
-    flex-shrink: 0;
+    /* 入れ替えの一言などで詰まるときは、数字の枠ではなく絵を小さくする */
+    flex-shrink: 1;
+    min-height: 180px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -459,6 +461,7 @@
 
 .jk-stats {
     flex-direction: row;
+    flex-shrink: 0;
     margin-top: 14px;
 }
 
@@ -492,6 +495,7 @@
 .jk-damage {
     width: 416px;
     height: 72px;
+    flex-shrink: 0;
     margin-top: 10px;
 }
 
@@ -644,4 +648,26 @@
 
 .jk-art--pa {
     background-image: url("/Assets/Art/UI/hand_pa.png");
+}
+
+/* スペシャルアーツは1つだけ（2026-12-07）。入っている手のタブの名前の横に流れ星、入れ替わるときは詳細に一言 */
+.jk-tab-name-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.jk-tab-special {
+    width: 30px;
+    height: 30px;
+    margin-left: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.jk-screen .jk-swap {
+    margin-top: auto;
+    margin-bottom: 6px;
+    font-size: 20px;
+    color: rgb(255, 196, 92);
+    white-space: normal;
+    max-width: 480px;
 }

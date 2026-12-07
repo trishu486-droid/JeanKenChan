@@ -2285,3 +2285,32 @@
 .bt-btn.bt-guide-pick.bt-guide-pulse {
     scale: 1.08 1.08;
 }
+
+/* スペシャルアーツをセットしている手（ゲージの「スペシャル」の横。2026-12-07） */
+.bt-gauge-hands {
+    flex-direction: row;
+    margin: 0 0 0 8px;
+}
+
+.bt-gauge-row--enemy .bt-gauge-hands {
+    margin: 0 8px 0 0;
+}
+
+.bt-gauge-hand {
+    width: 28px;
+    height: 28px;
+    margin: -8px 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-gauge-hand--gu {
+    background-image: url("/Assets/Art/UI/hand_icon_gu.png");
+}
+
+.bt-gauge-hand--choki {
+    background-image: url("/Assets/Art/UI/hand_icon_choki.png");
+}
+
+.bt-gauge-hand--pa {
+    background-image: url("/Assets/Art/UI/hand_icon_pa.png");
+}

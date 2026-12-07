@@ -2042,6 +2042,13 @@ namespace JeanKenChan.Game.Battle
             private readonly VisualElement _gaugeFill;
             private readonly Label _gaugeText;
 
+            /// <summary>
+            /// スペシャルアーツをセットしている手（ゲージの「スペシャル」の字の横に手の絵。2026-12-07）。
+            /// スペシャルはふつう1つの手にだけなので、ゲージが溜まったら「次はこの手が来るかも」と読める。
+            /// </summary>
+            private readonly VisualElement _specialHands;
+            private string _specialKey;
+
             public FighterView(VisualElement root, string prefix)
             {
                 _name = root.Q<Label>(prefix + "-name");
@@ -2051,6 +2058,33 @@ namespace JeanKenChan.Game.Battle
                 _hpText = root.Q<Label>(prefix + "-hp-text");
                 _gaugeFill = root.Q(prefix + "-gauge-fill");
                 _gaugeText = root.Q<Label>(prefix + "-gauge-text");
+
+                _specialHands = new VisualElement { pickingMode = PickingMode.Ignore };
+                _specialHands.AddToClassList("bt-gauge-hands");
+                var row = _gaugeFill.parent.parent;
+                row.Insert(1, _specialHands);
+            }
+
+            private void ShowSpecialHands(Fighter fighter)
+            {
+                var specials = fighter.Deck != null ? fighter.Deck.Specials() : new List<WeaponDef>();
+                var key = string.Join(",", specials.ConvertAll(w => w.Hand.ToString()));
+                if (key == _specialKey)
+                {
+                    return;
+                }
+
+                _specialKey = key;
+                _specialHands.Clear();
+                foreach (var weapon in specials)
+                {
+                    var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+                    icon.AddToClassList("bt-gauge-hand");
+                    icon.AddToClassList("bt-gauge-hand--" + HandId.ToId(weapon.Hand));
+                    _specialHands.Add(icon);
+                }
+
+                _specialHands.style.display = specials.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
             public void Show(Fighter fighter, int gaugeMax, int criticalRate)
@@ -2066,6 +2100,7 @@ namespace JeanKenChan.Game.Battle
                 SetHp(fighter.Hp, fighter.MaxHp);
                 _gaugeFill.style.width = Length.Percent(gaugeMax > 0 ? Mathf.Min(100f, 100f * fighter.Gauge / gaugeMax) : 0f);
                 _gaugeText.text = fighter.Gauge + " / " + gaugeMax;
+                ShowSpecialHands(fighter);
             }
 
             /// <summary>HP だけを出す（演出の途中で、当たった瞬間に減らすときにも使う）。減った分は黄色い帯が少し遅れて追いかける。</summary>

@@ -331,6 +331,7 @@
     -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
     color: rgb(255, 244, 220);
     white-space: nowrap;
+    -unity-text-align: upper-center;
 }
 
 /* ---- LIME の電話（白い縁の枠の中のスマホ。画面の中身はここで描く） ---- */
@@ -469,4 +470,164 @@
 
 .is-hidden {
     display: none;
+}
+
+/* ---- レベルアップの演出（DialogueScreen.LevelUp.cs。2026-12-07） ---- */
+.dlg-lv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.dlg-lv-dim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.dlg-lv-flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(255, 255, 255);
+}
+
+.dlg-lv-aura {
+    position: absolute;
+    left: 672px;
+    top: 461px;
+    width: 576px;
+    height: 576px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.dlg-lv-chibi {
+    position: absolute;
+    left: 810px;
+    top: 470px;
+    width: 300px;
+    height: 400px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-position-y: bottom;
+}
+
+.dlg-lv-arrow-band {
+    position: absolute;
+    height: 134px;
+    rotate: -48deg;
+    transform-origin: left center;
+}
+
+.dlg-lv-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100px;
+    align-items: center;
+    rotate: -4deg;
+}
+
+.dlg-lv-title-box {
+    overflow: hidden;
+    padding: 0 30px 14px 30px;
+}
+
+.dlg-lv-title-text {
+    margin: 0;
+    padding: 0;
+    font-size: 184px;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 211, 77);
+    -unity-text-outline-width: 10px;
+    -unity-text-outline-color: rgb(59, 34, 0);
+    text-shadow: 0 10px 0 rgb(122, 74, 0);
+    white-space: nowrap;
+}
+
+/* 上の半分だけ白っぽい字（金のグラデーションの代わり） */
+.dlg-lv-title-top {
+    position: absolute;
+    left: 30px;
+    top: 0;
+    right: 30px;
+    height: 46%;
+    overflow: hidden;
+}
+
+.dlg-lv-title-text--light {
+    color: rgb(255, 245, 200);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.dlg-lv-shine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+/* 走る光：白い字（ふちは下の金の字のものを使う） */
+.dlg-lv-title-text--shine {
+    position: absolute;
+    top: 0;
+    color: rgba(255, 255, 255, 0.85);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.dlg-lv-badges {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 400px;
+    flex-direction: row;
+    justify-content: center;
+    rotate: -4deg;
+}
+
+.dlg-lv-badge {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 15px;
+    padding: 12px 38px 12px 12px;
+    background-color: rgb(22, 22, 29);
+    border-width: 9px;
+    border-radius: 96px;
+}
+
+.dlg-lv-badge Label {
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    white-space: nowrap;
+}
+
+.dlg-lv-badge .dlg-lv-hand {
+    padding: 10px 26px;
+    border-radius: 96px;
+    font-size: 42px;
+    color: rgb(22, 22, 29);
+}
+
+.dlg-lv-badge .dlg-lv-from {
+    margin-left: 20px;
+    font-size: 50px;
+    color: rgb(244, 239, 228);
+}
+
+.dlg-lv-badge .dlg-lv-arrow {
+    margin: 0 16px;
+    font-size: 42px;
+    color: rgb(207, 199, 184);
+}
+
+.dlg-lv-badge .dlg-lv-to {
+    font-size: 62px;
 }

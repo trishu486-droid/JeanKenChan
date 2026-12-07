@@ -102,6 +102,9 @@ namespace JeanKenChan.Game.Flow
         /// <summary>ゲームオーバーになった。<see cref="Summer"/> を抜けて反省会へ。</summary>
         private bool _gameOver;
 
+        /// <summary>この行動で上がって、まだレベルアップの演出に出していない手（FlushLevelUps でまとめて出す）。</summary>
+        private readonly List<HandLevelUp> _pendingLevelUps = new List<HandLevelUp>();
+
         private string _gameOverEnemyName;
 
         public DialogueScreen Screen => _screen;
@@ -649,13 +652,8 @@ namespace JeanKenChan.Game.Flow
             {
                 TrainingCard(result.Training, out var cardMain, out var cardSub);
                 yield return _screen.PlayTraining(gym, cardMain, cardSub);
-                var rest = LevelUpLines(result.Training);
-                rest.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
-                if (rest.Count > 0)
-                {
-                    yield return Pages(rest);
-                }
-
+                yield return ShowResults(new MessageLines(), result.LevelUps(),
+                    UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
                 yield break;
             }
 
@@ -666,8 +664,8 @@ namespace JeanKenChan.Game.Flow
                 lines.AddRange(TrainingLines(new[] { result.Training }));
             }
 
-            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
-            yield return Pages(lines);
+            yield return ShowResults(lines, result.LevelUps(),
+                UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
         }
 
         /// <summary>
@@ -685,12 +683,8 @@ namespace JeanKenChan.Game.Flow
                 yield return Message(SpeakerName(result.DateHeroine) + "と" + PlainName(place.Name) + "で楽しくすごした。");
             }
 
-            var lines = OutcomeLines(result.EventOutcome);
-            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
-            if (lines.Count > 0)
-            {
-                yield return Pages(lines);
-            }
+            yield return ShowResults(OutcomeLines(result.EventOutcome), result.LevelUps(),
+                UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
         }
 
         // ---- イベント・バトル ----
@@ -706,18 +700,23 @@ namespace JeanKenChan.Game.Flow
             // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
             background = _screen.CurrentBackgroundId ?? background;
 
-            var lines = OutcomeLines(result.EventOutcome);
-            lines.AddRange(UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
-            if (lines.Count > 0)
+            var expLines = OutcomeLines(result.EventOutcome);
+            var unlockLines = UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome);
+            if (expLines.Count + unlockLines.Count > 0)
             {
                 _screen.SetBackground(background);
-                    yield return Pages(lines);
             }
+
+            // バトルが続くときは、レベルアップはバトルのごほうびのあとにまとめて出す
+            yield return ShowResults(expLines, result.LevelUps(), unlockLines, deferLevelUps: result.HasBattle);
 
             if (result.HasBattle)
             {
                 yield return PlayBattles(result, background);
             }
+
+            // バトルのあとの会話の選択肢などで上がった分
+            yield return FlushLevelUps();
         }
 
         private IEnumerator PlayBattles(VisitResult result, string background)
@@ -781,9 +780,9 @@ namespace JeanKenChan.Game.Flow
             var lines = new MessageLines();
             lines.Add(won ? "勝った！" : "負けた……");
             lines.AddRange(OutcomeLines(finish.Outcome));
-            lines.AddRange(UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
             _screen.SetBackground(background);
-            yield return Pages(lines);
+            yield return ShowResults(lines, finish.LevelUps(),
+                UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
 
             if (finish.Dialogue != null)
             {
@@ -924,25 +923,62 @@ namespace JeanKenChan.Game.Flow
                     lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts), up ? SeIds.ExpUp : SeIds.ExpDown);
                 }
 
-                lines.AddRange(LevelUpLines(t));
+                // レベルが上がったことは文にせず、行動の終わりのレベルアップの演出で出す（2026-12-07）
             }
 
             return lines;
         }
 
-        /// <summary>レベルが上がったお知らせ（上がっていなければ空）。</summary>
-        private static MessageLines LevelUpLines(TrainingResult t)
+        /// <summary>
+        /// 行動の結果を出す：経験値の文 → レベルアップの演出 → 覚えたアーツ・手に入れたチャームの文（decisions.md「レベルアップの演出」）。
+        /// deferLevelUps なら、上がった手は覚えておくだけで、あとの <see cref="FlushLevelUps"/>（バトルのごほうびのあとなど）でまとめて出す。
+        /// </summary>
+        private IEnumerator ShowResults(MessageLines expLines, IEnumerable<HandLevelUp> levelUps, MessageLines unlockLines, bool deferLevelUps = false)
         {
-            var lines = new MessageLines();
-            if (t.LeveledUp && t.Hand.HasValue)
+            if (levelUps != null)
             {
-                lines.Add(HandLabel(t.Hand.Value) + "がレベル" + t.NewLevel + "になった！ 攻撃力 +" + t.LevelsGained * LevelCurve.AttackPerLevel + "、最大HP +" + t.MaxHpGained, SeIds.ExpUp);
+                _pendingLevelUps.AddRange(levelUps);
             }
 
-            return lines;
+            if (deferLevelUps)
+            {
+                expLines.AddRange(unlockLines);
+                if (expLines.Count > 0)
+                {
+                    yield return Pages(expLines);
+                }
+
+                yield break;
+            }
+
+            if (expLines.Count > 0)
+            {
+                yield return Pages(expLines);
+            }
+
+            yield return FlushLevelUps();
+            if (unlockLines.Count > 0)
+            {
+                yield return Pages(unlockLines);
+            }
         }
 
-        /// <summary>ジムの経験値の札の文。大きい行は「グー　経験値 +9」、小さい行は残り（「会心 +1」など）。</summary>
+        /// <summary>この行動でまだ出していないレベルアップ（会話の選択肢の分も）を、手ごとにまとめて1回だけ出す。</summary>
+        private IEnumerator FlushLevelUps()
+        {
+            _pendingLevelUps.AddRange(_screen.TakeChoiceLevelUps());
+            var ups = LevelUpSummary.Merge(_pendingLevelUps);
+            _pendingLevelUps.Clear();
+            if (ups.Count > 0)
+            {
+                yield return _screen.PlayLevelUp(ups);
+            }
+        }
+
+        /// <summary>
+        /// ジムの経験値の札の文。大きい行は「グー　経験値 +9」、小さい行は残り（「会心 +1」など）と、
+        /// ほかの手に入った経験値（「チョキ・パー　経験値 +2」。ランニングは「グー・チョキ・パー　経験値 +2」。2026-12-07）。
+        /// </summary>
         private static void TrainingCard(TrainingResult t, out string main, out string sub)
         {
             var parts = new List<string>();
@@ -950,15 +986,23 @@ namespace JeanKenChan.Game.Flow
             if (t.CriticalGained != 0) parts.Add("会心 " + Signed(t.CriticalGained));
             if (t.CostGained != 0) parts.Add("メモリ上限 " + Signed(t.CostGained));
             var hand = t.Hand.HasValue ? HandLabel(t.Hand.Value) : null;
-            if (parts.Count == 0)
+
+            var subLines = new List<string>();
+            if (parts.Count > 1)
             {
-                main = hand ?? string.Empty;
-                sub = null;
-                return;
+                subLines.Add(string.Join("　", parts.Skip(1)));
             }
 
-            main = (hand != null ? hand + "　" : string.Empty) + parts[0];
-            sub = parts.Count > 1 ? string.Join("　", parts.Skip(1)) : null;
+            // ほかの手の経験値。同じ量の手はまとめて1行に
+            foreach (var group in t.SideResults
+                         .Where(r => r.Hand.HasValue && r.ExpGained != 0)
+                         .GroupBy(r => r.ExpGained))
+            {
+                subLines.Add(string.Join("・", group.Select(r => HandLabel(r.Hand.Value))) + "　経験値 " + Signed(group.Key));
+            }
+
+            main = parts.Count == 0 ? hand ?? string.Empty : (hand != null ? hand + "　" : string.Empty) + parts[0];
+            sub = subLines.Count > 0 ? string.Join("\n", subLines) : null;
         }
 
         private static string Signed(int value) => (value > 0 ? "+" : string.Empty) + value;
