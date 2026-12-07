@@ -848,6 +848,14 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
+#### ゲーセン（デンキ街・りぼん）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a big, lively game center (video arcade) on the ground floor of a building in an Akihabara-like electric town, on a summer afternoon. Rows of glowing arcade cabinets, crane game machines full of plush toys near the entrance, and in the center a row of original rhythm-game cabinets with big round glowing buttons and bright screens showing only colorful abstract shapes. Colorful LED lights reflecting on the dark polished floor, a few stools, a change machine against the wall. Exciting and noisy-looking, but clean and modern. No people. Screens and signs show only abstract shapes: no readable text, no logos, no real game machines or characters. 16:9 landscape.
+```
+
+りぼんのいる場所。音ゲーの台は実在の機種に似せない。ファイル名：Backgrounds/game_center.png
+
 #### コンカフェ（夜・めあ）
 
 ```

@@ -615,6 +615,15 @@ BACKGROUNDS = [
      "buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
      "signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no "
      "logos. Eye-level camera. 16:9 landscape.", None),
+    ("ゲーセン（デンキ街・りぼん）", "game_center",
+     "The inside of a big, lively game center (video arcade) on the ground floor of a building in an Akihabara-like "
+     "electric town, on a summer afternoon. Rows of glowing arcade cabinets, crane game machines full of plush toys "
+     "near the entrance, and in the center a row of original rhythm-game cabinets with big round glowing buttons and "
+     "bright screens showing only colorful abstract shapes. Colorful LED lights reflecting on the dark polished floor, "
+     "a few stools, a change machine against the wall. Exciting and noisy-looking, but clean and modern. No people. "
+     "Screens and signs show only abstract shapes: no readable text, no logos, no real game machines or characters. "
+     "16:9 landscape.",
+     "りぼんのいる場所。音ゲーの台は実在の機種に似せない。ファイル名：Backgrounds/game_center.png"),
     ("コンカフェ（夜・めあ）", "maid_cafe",
      "The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small "
      "counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely "
