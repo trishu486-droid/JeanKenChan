@@ -33,6 +33,60 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void ジムで鍛えるとほかの手にも少し経験値が入る()
+        {
+            var progress = new GameProgress();
+            var bench = new PlaceDef
+            {
+                Id = "gym_bench", Name = "ベンチプレス", TrainsHand = Hand.Gu,
+                Gain = new TrainingGain { Exp = 9, SideExp = 2 },
+            };
+
+            var result = TrainingService.Train(progress, bench);
+
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(9));
+            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Pa].Exp, Is.EqualTo(2));
+            Assert.That(result.Hand, Is.EqualTo(Hand.Gu));
+            Assert.That(result.SideResults.ConvertAll(r => r.Hand), Is.EqualTo(new Hand?[] { Hand.Choki, Hand.Pa }));
+            Assert.That(result.HandResults().Count, Is.EqualTo(3), "鍛えた手が先");
+        }
+
+        [Test]
+        public void ランニングはメモリと3つの手に少しずつ入る()
+        {
+            var progress = new GameProgress();
+            var capacity = progress.Stats.CostCapacity;
+            var running = new PlaceDef { Id = "gym_running", Name = "ランニング", Gain = new TrainingGain { Cost = 2, SideExp = 2 } };
+
+            var result = TrainingService.Train(progress, running);
+
+            Assert.That(progress.Stats.CostCapacity, Is.EqualTo(capacity + 2));
+            foreach (var hand in JankenRule.AllHands())
+            {
+                Assert.That(progress.Stats[hand].Exp, Is.EqualTo(2));
+            }
+
+            Assert.That(result.ExpGained, Is.EqualTo(0));
+            Assert.That(result.SideResults.Count, Is.EqualTo(3));
+            Assert.That(result.HandResults().Count, Is.EqualTo(3), "ランニングそのものには手が無いので入らない");
+        }
+
+        [Test]
+        public void ほかの手に入った分でもレベルが上がる()
+        {
+            var progress = new GameProgress();
+            progress.Stats[Hand.Pa].Exp = LevelCurve.ExpToNext(1) - 1;
+            var bench = new PlaceDef { Id = "gym_bench", Name = "ベンチプレス", TrainsHand = Hand.Gu, Gain = new TrainingGain { Exp = 1, SideExp = 2 } };
+
+            var result = TrainingService.Train(progress, bench);
+
+            Assert.That(result.LeveledUp, Is.False, "鍛えた手（グー）は上がっていない");
+            Assert.That(result.AnyLeveledUp, Is.True);
+            Assert.That(result.SideResults.Find(r => r.Hand == Hand.Pa).NewLevel, Is.EqualTo(2));
+        }
+
+        [Test]
         public void レベルが上がると攻撃力も上がる()
         {
             var progress = new GameProgress();

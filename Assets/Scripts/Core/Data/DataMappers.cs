@@ -482,6 +482,7 @@ namespace JeanKenChan.Core.Data
                     : new TrainingGain
                     {
                         Exp = JsonFields.OptionalInt(gainJson, "exp", itemPath),
+                        SideExp = JsonFields.OptionalInt(gainJson, "sideExp", itemPath),
                         Critical = JsonFields.OptionalInt(gainJson, "critical", itemPath),
                         Cost = JsonFields.OptionalInt(gainJson, "cost", itemPath),
                     },

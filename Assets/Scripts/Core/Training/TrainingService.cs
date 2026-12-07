@@ -27,6 +27,28 @@ namespace JeanKenChan.Core.Training
         public int MaxHpGained { get; internal set; }
 
         public bool LeveledUp => LevelsGained > 0;
+
+        /// <summary>
+        /// ほかの手にも少し入った経験値（2026-12-07。<see cref="TrainingGain.SideExp"/>）。手ごとに1件。
+        /// 鍛える手が無い場所（ランニング）では3つの手全部。無ければ空。
+        /// </summary>
+        public List<TrainingResult> SideResults { get; } = new List<TrainingResult>();
+
+        /// <summary>この結果と <see cref="SideResults"/> のうち、手に経験値が入ったもの（鍛える手が先）。</summary>
+        public List<TrainingResult> HandResults()
+        {
+            var list = new List<TrainingResult>();
+            if (Hand.HasValue && ExpGained > 0)
+            {
+                list.Add(this);
+            }
+
+            list.AddRange(SideResults);
+            return list;
+        }
+
+        /// <summary>この結果か <see cref="SideResults"/> のどれかで、レベルが上がった。</summary>
+        public bool AnyLeveledUp => HandResults().Exists(r => r.LeveledUp);
     }
 
     /// <summary>ぶらつき先でのトレーニングをステータスに反映する。</summary>
@@ -58,12 +80,29 @@ namespace JeanKenChan.Core.Training
             progress.Stats.Critical += gain.Critical;
             if (!place.TrainsHand.HasValue)
             {
-                // 手を問わない練習（ジムのランニングなど）。経験値は入らない
+                // 手を問わない練習（ジムのランニングなど）。exp は入らず、sideExp が3つの手全部に入る
                 result.ExpGained = 0;
-                return result;
+            }
+            else
+            {
+                GainExp(progress, place.TrainsHand.Value, gain.Exp, result);
             }
 
-            GainExp(progress, place.TrainsHand.Value, gain.Exp, result);
+            if (gain.SideExp > 0)
+            {
+                foreach (var hand in JankenRule.AllHands())
+                {
+                    if (hand == place.TrainsHand)
+                    {
+                        continue;
+                    }
+
+                    var side = new TrainingResult { PlaceId = place.Id, Hand = hand, ExpGained = gain.SideExp };
+                    GainExp(progress, hand, gain.SideExp, side);
+                    result.SideResults.Add(side);
+                }
+            }
+
             return result;
         }
 

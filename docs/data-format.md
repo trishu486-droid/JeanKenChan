@@ -135,6 +135,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## places.json
 
+- `gain`：`exp`（鍛える手 `trainsHand` の経験値）・`sideExp`（ほかの手の経験値。`trainsHand` が無ければ3つの手全部。2026-12-07）・`critical`（会心、全体）・`cost`（メモリの上限）
+
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
 
 ```json

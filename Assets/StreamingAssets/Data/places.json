@@ -32,6 +32,7 @@
     "trainsHand": "gu",
     "gain": {
       "exp": 9,
+      "sideExp": 2,
       "critical": 1
     }
   },
@@ -42,6 +43,7 @@
     "trainsHand": "choki",
     "gain": {
       "exp": 9,
+      "sideExp": 2,
       "critical": 3
     }
   },
@@ -52,6 +54,7 @@
     "trainsHand": "pa",
     "gain": {
       "exp": 9,
+      "sideExp": 2,
       "critical": 0
     }
   },
@@ -60,6 +63,7 @@
     "name": "ランニング",
     "parent": "training",
     "gain": {
+      "sideExp": 2,
       "cost": 2
     }
   },

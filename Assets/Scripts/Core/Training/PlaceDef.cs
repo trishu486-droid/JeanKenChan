@@ -13,6 +13,12 @@ namespace JeanKenChan.Core.Training
     {
         public int Exp { get; set; }
 
+        /// <summary>
+        /// 鍛える手（<see cref="PlaceDef.TrainsHand"/>）以外の手に入る経験値（2026-12-07。places.json の "sideExp"）。
+        /// 鍛える手が無い場所（ジムのランニングなど）では、グー・チョキ・パー全部に入る。
+        /// </summary>
+        public int SideExp { get; set; }
+
         /// <summary>会心率の上昇値。手ごとではなく全体に入る。</summary>
         public int Critical { get; set; }
 

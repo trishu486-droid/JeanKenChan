@@ -399,6 +399,15 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **バトル**：お互いの**スペシャルの手**を、HP の札のスペシャルゲージの横に手の絵で出してほしい（`fighter.Deck.Specials()` の手。無ければ出さない）。ゲージが溜まると「次はこの手が来るかも」と読めるようにするため
 - おまかせ編成（`GameDatabase.BuildPlayerDeck`）と対戦相手のデータは Core とデータで対応済み
 
+### 22. ジムでほかの手にも少し経験値が入る（2026-12-07 に決めた。Core とデータはスマホ側で直した。PC 側で表示を直してほしい）
+
+くわしくは decisions.md の「ジムの特訓の演出」の最後。テストは `TrainingServiceTests`（`ジムで鍛えるとほかの手にも…` など）。
+
+- ベンチプレス・サンドバッグ・スパーリングは、鍛える手に 9、**ほかの2つの手に 2**。ランニングはメモリ上限 +2 と、**3つの手に 2 ずつ**（`places.json` の `gain.sideExp`）
+- `VisitResult.Training`（`TrainingResult`）に **`SideResults`**（ほかの手の結果。手ごとに1件。ランニングでは3件）を足した。`HandResults()` で鍛えた手とほかの手をまとめて取れる。`AnyLeveledUp` はどれかの手のレベルが上がったか
+- **経験値の札**（`DayLoop.TrainingCard`）：「グー　経験値 +9」の下に「チョキ・パー　経験値 +2」の行を足す。ランニングは「メモリ上限 +2」の下に「グー・チョキ・パー　経験値 +2」
+- **レベルアップの文**（`DayLoop.LevelUpLines`）：鍛えた手だけでなく `SideResults` のレベルアップも出す（ほかの手に入った 2 でレベルが上がることがある）。レベルアップの演出は、決まったら別の番号で書く
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
