@@ -786,6 +786,42 @@ Anime film background art with realistic lighting and rich detail. The story is 
 Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A large indoor tournament arena in Japan just before the grand final. A raised square stage under bright spotlights, big screens above it, rows of seats rising in the dark, light haze in the air. Grand and tense. No people. Screens and banners show only abstract shapes: no readable text, no logos. 16:9 landscape.
 ```
 
+#### ジムのメニュー4つ（同じジムの別の場所）
+
+日常画面で、ジムのメニューを選んでいるときに右に出る絵（2026-12-07 に A＝新しく4枚描く、に決めた）。今は4つとも、メニューの絵が無いのでジム全体の絵（`training`）に戻っている。取り込めば、選んだあとの場面の背景（特訓の枠の後ろ）もこの絵になる。昼夜の切り替えは無いので、夜版は要らない。
+
+##### ベンチプレス（グー）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the free-weight corner. In the center, a flat black padded bench-press bench, seen slightly from the side, with a barbell loaded with red weight plates resting on its rack. Behind it, a large wall mirror and a long rack of black dumbbells. A chalk bucket and a folded towel on the floor nearby. Do not draw treadmills.
+```
+
+1枚目。新しい会話で、取り込み済みのジムの絵（`Assets/Art/Backgrounds/training.png`）を貼ってから送る。 ファイル名：Backgrounds/gym_bench.png
+
+##### サンドバッグ（チョキ）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing corner. In the center, a heavy red punching bag hanging straight down from a chain on a ceiling bracket, clearly the focus. Behind it, a padded wall with a smaller second bag and a speed bag, a pair of red boxing gloves and a jump rope hanging on hooks. Do not draw a boxing ring or treadmills.
+```
+
+2枚目から4枚目は、同じ会話で続けて送る。絵柄やジムの様子がずれてきたら、ジムの絵をもう一度貼る。 ファイル名：Backgrounds/gym_sandbag.png
+
+##### スパーリング（パー）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the boxing ring. A raised boxing ring with a blue canvas floor, red ropes and red corner pads, seen from outside the ring at a slight angle from one corner, so the whole ring fits in the picture. Spotlights hang above the ring, and the tall windows with the city view are behind it. The ring is empty.
+```
+
+ファイル名：Backgrounds/gym_sparring.png
+
+##### ランニング（メモリ）
+
+```
+Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. Match the attached picture exactly: it is the same modern city gym on the same bright summer afternoon, in the same art style, with the same lighting and colors, the same dark rubber floor, bare concrete pillars, black ceiling with long LED light strips, and tall windows looking out on dense city buildings and an elevated railway. Draw a different spot inside this same gym, seen at eye level, with the equipment large and near the center of the picture so it is easy to recognize even when the picture is cropped. No people. No readable text, no logos, no numbers. 16:9 landscape. The spot: the cardio area by the windows. A row of three modern treadmills facing the tall windows, seen from behind and a little to the side, so both the running belts and the city view beyond the windows are clearly visible. A water cooler and a small potted plant at the side. This must look like a different camera angle from the attached picture, not a copy of it.
+```
+
+今のジムの絵にもランニングマシンが写っているので、同じ構図にならないように「後ろから」と指定している。 ファイル名：Backgrounds/gym_running.png
+
 ### 画面イメージ
 
 タイトル：ジャンブレ！。主人公は顔を見せない。バトルは格闘ゲーム風。日常画面は主人公の部屋。まず「日常・夜」を作り、気に入った1枚を「UIの見本」として毎回貼る。
