@@ -133,6 +133,7 @@ namespace JeanKenChan.Game.Daily
         private VisualElement _dayLayer;
         private FramedPanel _sleepPanel;
         private CalendarPanel _calendar;
+        private StatusPanel _status;
         private VisualElement _sleepMessage;
         private VisualElement _sleepWindowDay;
         private VisualElement _sleeper;
@@ -216,6 +217,11 @@ namespace JeanKenChan.Game.Daily
             if (_calendar != null && _calendar.IsShown)
             {
                 _calendar.Close();
+            }
+
+            if (_status != null && _status.IsShown)
+            {
+                _status.Close();
             }
 
             _session = null;
@@ -434,6 +440,12 @@ namespace JeanKenChan.Game.Daily
                 return;
             }
 
+            if (_status.IsShown)
+            {
+                _status.DevKey(key);
+                return;
+            }
+
             if (key == "cal")
             {
                 OpenCalendar();
@@ -471,6 +483,13 @@ namespace JeanKenChan.Game.Daily
             if (_calendar.IsShown)
             {
                 _calendar.HandleKeys(keyboard);
+                return;
+            }
+
+            // ステータスも同じ（とじるだけ）
+            if (_status.IsShown)
+            {
+                _status.HandleKeys(keyboard);
                 return;
             }
 
@@ -563,6 +582,11 @@ namespace JeanKenChan.Game.Daily
                         _cursor[1] = Mathf.Clamp(_cursor[1], 0, ContactCount - 1);
                         SePlayer.Play(SeIds.Cursor);
                         Refresh();
+                    }
+                    else if (TopKinds[_cursor[0]] == DailyChoiceKind.Status)
+                    {
+                        // ステータスは見るだけなので、日常の画面に重ねて出す（行動は使わない）
+                        _status.Show(_session.Database, _session.Progress, null);
                     }
                     else if (!GoingOut)
                     {
@@ -1147,6 +1171,8 @@ namespace JeanKenChan.Game.Daily
             dateRow.RegisterCallback<ClickEvent>(_ => OpenCalendar());
             _calendar = new CalendarPanel();
             _root.Add(_calendar.Root);
+            _status = new StatusPanel();
+            _root.Add(_status.Root);
 
             _root.RegisterCallback<PointerMoveEvent>(evt => _pointerMoved = PointerMoved(evt.position), TrickleDown.TrickleDown);
             _root.RegisterCallback<PointerDownEvent>(evt =>

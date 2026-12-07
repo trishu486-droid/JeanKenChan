@@ -598,3 +598,242 @@
     color: rgb(255, 255, 255);
     -unity-text-align: middle-center;
 }
+
+/* ---- ステータス（StatusPanel） ---- */
+
+.dl-st {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.62);
+}
+
+.dl-st-panel {
+    position: absolute;
+    left: 80px;
+    top: 130px;
+    width: 1760px;
+    height: 830px;
+}
+
+.dl-st-title {
+    position: absolute;
+    left: 40px;
+    top: -38px;
+    width: 320px;
+    height: 76px;
+    justify-content: center;
+    padding-left: 44px;
+}
+
+.dl-st-title-text {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+}
+
+.dl-st-summary {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 70px;
+    height: 120px;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: rgb(18, 17, 24);
+    padding: 16px 30px;
+}
+
+.dl-st-box {
+    margin-right: 56px;
+    justify-content: center;
+}
+
+.dl-st-box--charm {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 0;
+}
+
+.dl-screen .dl-st-box-caption {
+    font-size: 22px;
+    color: rgb(190, 184, 205);
+    margin: 0;
+}
+
+.dl-screen .dl-st-box-value {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+    margin: 2px 0 0 0;
+}
+
+.dl-screen .dl-st-box--charm .dl-st-box-value {
+    font-size: 30px;
+}
+
+.dl-screen .dl-st-box-sub {
+    font-size: 20px;
+    color: rgb(255, 244, 220);
+    white-space: normal;
+    margin: 2px 0 0 0;
+}
+
+.dl-st-cards {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 222px;
+    height: 470px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.dl-st-card {
+    width: 520px;
+    padding: 20px 26px 10px 26px;
+}
+
+.dl-st-card-head {
+    height: 72px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 26px 0 16px;
+}
+
+.dl-st-card-icon {
+    width: 54px;
+    height: 54px;
+    margin-right: 12px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.dl-st-card-icon--gu {
+    background-image: url("/Assets/Art/UI/hand_icon_gu.png");
+}
+
+.dl-st-card-icon--choki {
+    background-image: url("/Assets/Art/UI/hand_icon_choki.png");
+}
+
+.dl-st-card-icon--pa {
+    background-image: url("/Assets/Art/UI/hand_icon_pa.png");
+}
+
+.dl-screen .dl-st-card-name {
+    flex-grow: 1;
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    margin: 0;
+}
+
+.dl-screen .dl-st-card-level {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+    margin: 0;
+}
+
+.dl-st-exp {
+    margin: 22px 4px 8px 4px;
+}
+
+.dl-st-exp-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.dl-screen .dl-st-exp-caption {
+    font-size: 22px;
+    color: rgb(190, 184, 205);
+    margin: 0;
+}
+
+.dl-screen .dl-st-exp-value {
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    margin: 0;
+}
+
+.dl-st-exp-track {
+    height: 18px;
+    margin-top: 8px;
+    background-color: rgb(18, 17, 24);
+    border-width: 3px;
+    border-color: rgb(21, 20, 27);
+}
+
+.dl-st-exp-fill {
+    height: 100%;
+}
+
+.dl-st-art {
+    flex-direction: row;
+    align-items: center;
+    min-height: 92px;
+    padding: 8px 4px;
+    border-top-width: 2px;
+    border-color: rgb(60, 55, 75);
+}
+
+.dl-st-art--first {
+    margin-top: 10px;
+}
+
+.dl-screen .dl-st-art-slot {
+    width: 132px;
+    font-size: 22px;
+    color: rgb(190, 184, 205);
+    margin: 0;
+}
+
+.dl-st-art-main {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dl-screen .dl-st-art-name {
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    margin: 0;
+}
+
+.dl-screen .dl-st-art-meta {
+    font-size: 21px;
+    color: rgb(255, 244, 220);
+    margin: 2px 0 0 0;
+}
+
+.dl-screen .dl-st-none {
+    color: rgb(120, 114, 138);
+}
+
+.dl-st-close {
+    position: absolute;
+    right: 60px;
+    bottom: 34px;
+    width: 220px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(255, 77, 94);
+    border-width: 4px;
+    border-radius: 0;
+    border-color: rgb(21, 20, 27);
+    justify-content: center;
+}
+
+.dl-st-close:hover {
+    background-color: rgb(255, 110, 124);
+    border-color: rgb(21, 20, 27);
+}
+
+.dl-st-close-text {
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
