@@ -662,13 +662,23 @@ BACKGROUNDS = [
      "めあが住み込みで働いている屋敷。屋敷の中は描かない（外から見るだけ）。夜明けの版は「Turn this exact same gate into "
      "early morning just after dawn...」と同じ会話で頼めば、独り立ちの場面にも使える。ファイル名：Backgrounds/mansion.png"),
     ("めあの新しい部屋（朝・独り立ちのあと）", "mea_room",
-     "A tiny, freshly rented one-room apartment (a Japanese 1K flat) in an ordinary building in a big Japanese city, on a "
-     "bright summer morning. Almost empty: bare white walls, light wood-look flooring, a few unopened cardboard boxes, a "
-     "folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a "
-     "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line with a plain silver commuter train with "
-     "no colored stripe, under a "
-     "blue sky. The room is fully enclosed by solid walls: the only openings are one ordinary glass window with a frame and the front door; no open gaps, no balcony opening, nothing open to the outside. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
-     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジや水色の帯など）にしない。2026-12-07 の2回目は絵柄は良かったが、正面の壁が抜けて外につながっていたので使わない。ファイル名：Backgrounds/mea_room.png"),
+     "The inside of a small, freshly rented Japanese one-room apartment with light wood-look flooring (no tatami) on a "
+     "bright summer morning. Camera and room shape: a simple rectangular, box-shaped room seen in straight one-point "
+     "perspective from the doorway, at standing eye level, looking straight at the back wall. The back wall is a flat "
+     "rectangle that faces the viewer directly, parallel to the picture, in the center of the image; the left wall, the "
+     "right wall, the floor and the ceiling recede evenly toward it, so the room looks like an ordinary box, not a "
+     "trapezoid. All vertical lines are perfectly vertical, the floor and ceiling are level, normal lens, no wide-angle "
+     "or fisheye distortion. All walls are solid. The back wall has one ordinary aluminum-framed sliding glass window in "
+     "its center, with a single pink curtain pushed by the breeze; through the glass, only the upper floors of nearby "
+     "apartment buildings and a blue sky with tall summer clouds. Almost empty: a folded futon with a light-blue cover "
+     "against the left wall, three unopened cardboard boxes stacked in the back right corner, a small low wooden table "
+     "in the middle of the floor with a mug and a pink notebook on it, one small potted plant on the windowsill, and a "
+     "simple round LED ceiling light. Nothing else: no kitchen, no front door, no balcony, no railing, no open gaps; the "
+     "room is fully enclosed by walls except for the one window. Simple and modest, but full of morning light and new "
+     "beginnings. No people. No readable text, no logos. 16:9 landscape.",
+     "めあが自分のお金で借りた部屋。エピローグで使う。絵柄の見本として主人公の部屋（room.png）を貼ってから、新しい会話で送る。"
+     "2026-12-07：1回目は写真のようにリアル、2回目は正面の壁が抜けて部屋が台形にゆがんだので、カメラの向き（奥の壁に正面から向く）と"
+     "部屋の形（ただの箱）を細かく書き、窓の外の電車（実在の路線の色に似やすい）と台所・玄関は描かないことにした。ファイル名：Backgrounds/mea_room.png"),
 ]
 
 FINISHING = [
