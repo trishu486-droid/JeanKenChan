@@ -63,7 +63,7 @@
   {
     "id": "ab_okawari",
     "name": "おかわり",
-    "description": "勝つたびに、HP が 5 回復する。（ラーメン屋の大将のおまけ）",
+    "description": "勝つたびに、HP が 5 回復する。",
     "cost": 2,
     "trigger": "winHeal",
     "amount": 5,

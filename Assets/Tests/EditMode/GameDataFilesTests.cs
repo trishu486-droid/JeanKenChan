@@ -845,7 +845,7 @@ namespace JeanKenChan.Tests
             foreach (var id in new[] { prologue.WinDialogueId, prologue.LoseDialogueId })
             {
                 Assert.That(database.Dialogues.ContainsKey(id), Is.True, id);
-                Assert.That(database.Dialogues[id].Nodes[0].Background, Is.EqualTo("room"), id);
+                Assert.That(database.Dialogues[id].Nodes[0].Background, Is.EqualTo("room_night"), id + "（持ち帰った焼き鳥を食べる夜の部屋）");
             }
 
             // 勝ったほうが経験値が多い
@@ -1139,7 +1139,7 @@ namespace JeanKenChan.Tests
             var friday = session.BeginDay();
             Assert.That(friday.Event.Event.Id, Is.EqualTo("ev_aki_guide"));
             Assert.That(friday.SkipsAction, Is.False);
-            Assert.That(session.Progress.OwnedAbilityIds, Does.Contain("ab_okawari"), "ラーメン屋のチャーム「おかわり」");
+            Assert.That(session.Progress.OwnedAbilityIds, Does.Contain("ab_okawari"), "焼き鳥屋のチャーム「おかわり」");
             var guide = friday.Event.Dialogue.Nodes.Single(n => n.HasJakecchiGuide);
             Assert.That(guide.JakecchiGuide.Select(s => s.Task), Is.EqualTo(new[] { JakecchiGuideTask.Charm, JakecchiGuideTask.Art, JakecchiGuideTask.Close }));
 
