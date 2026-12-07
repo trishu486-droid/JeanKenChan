@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Text;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Jakecchi;
@@ -418,7 +419,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_portrait, false);
             _window.AddToClassList(NarrationClass);
             _speakerName.text = string.Empty;
-            _message.text = text ?? string.Empty;
+            _message.text = Kinsoku.Apply(text ?? string.Empty);
         }
 
         private void Render()
@@ -570,7 +571,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_face, face != null);
             _face.style.backgroundImage = face != null ? new StyleBackground(face) : StyleKeyword.None;
 
-            _message.text = PlayerNames.Fill(node.Text, PlayerName) ?? string.Empty;
+            _message.text = Kinsoku.Apply(PlayerNames.Fill(node.Text, PlayerName) ?? string.Empty);
             SetVisible(_nextIndicator, !node.HasChoices);
         }
 

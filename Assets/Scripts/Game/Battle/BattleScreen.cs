@@ -6,6 +6,7 @@ using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Text;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Game.Jakecchi;
@@ -1551,7 +1552,7 @@ namespace JeanKenChan.Game.Battle
             }
 
             _guideName.text = _database != null ? _database.SpeakerName(guided.Speaker) : guided.Speaker;
-            _guideText.text = string.IsNullOrEmpty(guided.Text) ? HandLabel(guided.PlayerHand) + "を出してみろ！" : guided.Text;
+            _guideText.text = Kinsoku.Apply(string.IsNullOrEmpty(guided.Text) ? HandLabel(guided.PlayerHand) + "を出してみろ！" : guided.Text);
             if (_guideFaceId != guided.Speaker)
             {
                 _guideFaceId = guided.Speaker;

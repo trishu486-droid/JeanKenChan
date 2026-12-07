@@ -1051,7 +1051,8 @@ namespace JeanKenChan.Game.Flow
 
             foreach (var ability in abilities)
             {
-                lines.Add("チャーム『" + ability.Name + "』を手に入れた！　" + ability.Description, SeIds.ExpUp);
+                // 何をもらったかは名前だけ。効き目はジャケッチの一覧で見る楽しみに取っておく（2026-12-08・本人）
+                lines.Add("チャーム『" + ability.Name + "』を手に入れた！", SeIds.ExpUp);
             }
 
             return lines;

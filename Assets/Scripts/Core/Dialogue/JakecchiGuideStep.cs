@@ -18,7 +18,8 @@ namespace JeanKenChan.Core.Dialogue
 
     /// <summary>
     /// ジャケッチの案内の1歩（会話のノードの "jakecchiGuide"。2026-12-07）。
-    /// 吹き出しで一言出して、プレイヤーがそのとおりに操作したら次の歩へ進む。
+    /// 2026-12-08（本人「ここをクリック、ここで選択してくれ、これでOKだ！までやっちゃっていい」）から、1歩を細かく分けて、
+    /// 次にやることだけを受けつける：手のタブを選ぶ（ちがう手のとき）→ 枠を選ぶ → 一覧で選んで決定 → 「これでOKだ！」。
     /// 全部済むまでジャケッチはとじられない（"close" の歩は、とじたら済む）。
     /// </summary>
     public sealed class JakecchiGuideStep
@@ -26,16 +27,34 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>やってもらうこと（"task"）。</summary>
         public JakecchiGuideTask Task { get; set; }
 
-        /// <summary>アーツをセットする手（"hand"。"art" だけ。省くと "gu"）。</summary>
+        /// <summary>
+        /// 選んでほしいもの（"id"）。チャームならチャームの id、アーツならアーツの id。省くと、その枠に入るものなら何でもよい。
+        /// アーツの id を書いて "hand" / "slot" を省くと、そのアーツの手と枠になる。
+        /// </summary>
+        public string Id { get; set; }
+
+        /// <summary>アーツをセットする手（"hand"。"art" だけ。省くと "id" のアーツの手か "gu"）。</summary>
         public Hand Hand { get; set; } = Hand.Gu;
 
-        /// <summary>アーツをセットする枠（"slot"。"art" だけ。省くと "main"）。</summary>
+        /// <summary>アーツをセットする枠（"slot"。"art" だけ。省くと "id" のアーツの枠か "main"）。</summary>
         public WeaponSlot Slot { get; set; } = WeaponSlot.Main;
+
+        /// <summary>"hand" を書いたか（書いていなければ "id" のアーツに合わせる）。</summary>
+        public bool HandGiven { get; set; }
+
+        /// <summary>"slot" を書いたか。</summary>
+        public bool SlotGiven { get; set; }
 
         /// <summary>案内する人（"speaker"。キャラクターの id）。省くと "aki"。</summary>
         public string Speaker { get; set; } = "aki";
 
-        /// <summary>吹き出しの一言（"text"）。省くと決まった言い方（「チャームを付けてみろ！」など）。</summary>
+        /// <summary>最初に出す一言（"text"。タブや枠を選んでもらうところ）。省くと決まった言い方（「左の『チャーム』の枠を選んでくれ。」など）。</summary>
         public string Text { get; set; }
+
+        /// <summary>一覧で選んでもらうところの一言（"selectText"）。省くと「一覧から『おかわり』を選んで、決定だ。」など。</summary>
+        public string SelectText { get; set; }
+
+        /// <summary>できたときの一言（"doneText"）。省くと「これでOKだ！」。決定キーかクリックで次へ。</summary>
+        public string DoneText { get; set; }
     }
 }

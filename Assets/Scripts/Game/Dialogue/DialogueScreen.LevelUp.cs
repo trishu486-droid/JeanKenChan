@@ -49,6 +49,9 @@ namespace JeanKenChan.Game.Dialogue
         private static readonly Color LevelUpBadgeFill = Rgba(22, 22, 29);
 
         private VisualElement _levelUpLayer;
+
+        /// <summary>会話の欄の後ろに置く層（暗幕・後光・黄色い矢印）。矢印が会話の欄の上に出ないように分ける（2026-12-08・本人）。</summary>
+        private VisualElement _levelUpBack;
         private VisualElement _levelUpDim;
         private VisualElement _levelUpFlash;
         private VisualElement _levelUpAura;
@@ -100,6 +103,8 @@ namespace JeanKenChan.Game.Dialogue
             SetLevelUpBadges(ups);
             SetVisible(_nextIndicator, false);
             _levelUpLayer.BringToFront();
+            _levelUpBack.PlaceBehind(_window);
+            SetVisible(_levelUpBack, true);
             SetVisible(_levelUpLayer, true);
             SePlayer.Play(SeIds.LevelUp);
 
@@ -119,6 +124,7 @@ namespace JeanKenChan.Game.Dialogue
 
             _onSystemMessageClicked = null;
             SetVisible(_levelUpLayer, false);
+            SetVisible(_levelUpBack, false);
         }
 
         // ---- 1コマ分 ----
@@ -308,15 +314,19 @@ namespace JeanKenChan.Game.Dialogue
             _levelUpLayer = new VisualElement { pickingMode = PickingMode.Ignore };
             _levelUpLayer.AddToClassList("dlg-lv");
 
+            // 会話の欄の後ろ：暗幕・後光・黄色い矢印。前：ちび・「レベルアップ！」・手の札・白い光
+            _levelUpBack = new VisualElement { pickingMode = PickingMode.Ignore };
+            _levelUpBack.AddToClassList("dlg-lv");
+
             _levelUpDim = new VisualElement { pickingMode = PickingMode.Ignore };
             _levelUpDim.AddToClassList("dlg-lv-dim");
-            _levelUpLayer.Add(_levelUpDim);
+            _levelUpBack.Add(_levelUpDim);
 
             // 後光（まるいぼかしの絵をその場で作る）
             _levelUpAura = new VisualElement { pickingMode = PickingMode.Ignore };
             _levelUpAura.AddToClassList("dlg-lv-aura");
             _levelUpAura.style.backgroundImage = new StyleBackground(MakeAuraTexture());
-            _levelUpLayer.Add(_levelUpAura);
+            _levelUpBack.Add(_levelUpAura);
 
             _levelUpChibi = new VisualElement { pickingMode = PickingMode.Ignore };
             _levelUpChibi.AddToClassList("dlg-lv-chibi");
@@ -339,7 +349,7 @@ namespace JeanKenChan.Game.Dialogue
                 arrow.style.top = spec.y * ScreenHeight - LevelUpArrow.Thickness / 2f;
                 arrow.style.width = spec.z * ScreenWidth;
                 _levelUpArrows[i] = arrow;
-                _levelUpLayer.Add(arrow);
+                _levelUpBack.Add(arrow);
             }
 
             // 「レベルアップ！」：金の字。上の半分だけ白っぽい字を重ねて、上が明るいグラデーションに見せる
@@ -371,7 +381,9 @@ namespace JeanKenChan.Game.Dialogue
             _levelUpLayer.Add(_levelUpFlash);
 
             SetVisible(_levelUpLayer, false);
+            SetVisible(_levelUpBack, false);
             _screen.Add(_levelUpLayer);
+            _screen.Insert(_screen.IndexOf(_window), _levelUpBack);
         }
 
         private static Label MakeLevelUpLabel(string text, params string[] classes)
