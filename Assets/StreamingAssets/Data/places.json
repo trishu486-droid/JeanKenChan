@@ -90,7 +90,7 @@
   },
   {
     "id": "maid_cafe",
-    "name": "コンカフェ",
+    "name": "メイドカフェ",
     "parent": "denkigai",
     "gain": {}
   },

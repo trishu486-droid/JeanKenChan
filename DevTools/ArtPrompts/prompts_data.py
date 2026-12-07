@@ -118,12 +118,12 @@ CHARACTERS = [
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
     dict(
-        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイド喫茶のキャスト（富豪の屋敷の住み込みメイド）",
+        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）",
         color=("ピンク", "#E85A9B"), point="ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
-        body=("a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too "
+        body=("a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too "
               "eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink "
               "ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
@@ -537,7 +537,7 @@ BACKGROUNDS = [
      "16:9 landscape.", None),
     ("デンキ街の裏路地（夜・めあ／るん）", "denkigai_alley",
      "A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant "
-     "buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
+     "buildings with maid cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon "
      "signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no "
      "logos. Eye-level camera. 16:9 landscape.", None),
     ("ゲーセン（デンキ街・りぼん）", "game_center",
@@ -551,8 +551,8 @@ BACKGROUNDS = [
      "game machines or characters. 16:9 landscape.",
      "りぼんのいる場所。音ゲーの台は実在の機種に似せない。1回目はクレーンゲームに実在の商標の文字が入り、音ゲーの台が丸い画面の実在機種に似たので、"
      "「文字なし」「四角い画面＋ボタン1列」と書き足した。ファイル名：Backgrounds/game_center.png"),
-    ("コンカフェ（夜・めあ）", "maid_cafe",
-     "The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small "
+    ("メイドカフェ（夜・めあ）", "maid_cafe",
+     "The inside of a small maid café in a Japanese electric town at night. Pastel pink and black interior, a small "
      "counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely "
      "atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.", None),
     ("ライブハウス（夜・るん）", "live_house",
@@ -967,7 +967,7 @@ SCREEN_GROUPS = [
                "turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. "
                "Creepy, but a little sad.",
                kind="cg", attach="ワフワフさんの立ち絵",
-               note="コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
+               note="メイドカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
         screen("cg_wafu_news", "逮捕のニュース",
                "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
                "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
@@ -1182,7 +1182,7 @@ MUSIC_GROUPS = [
         music("game_center", "High Score Girl", "ゲーセン（りぼん）",
               "Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with "
               "sampled piano, catchy and precise, feels like chasing a perfect combo", bpm=150),
-        music("maid_cafe", "Pastel Welcome", "コンカフェ（めあ）",
+        music("maid_cafe", "Pastel Welcome", "メイドカフェ（めあ）",
               "Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, "
               "adorable on the surface with a slightly lonely undertone", bpm=118),
         music("live_house", "Center Stage Starlight", "ライブハウス（るん）",
@@ -1293,7 +1293,7 @@ HEROINE_POSES = {
         "troubled": "scratching the back of her head, the other hand hanging loosely at her side",
         "eyesclosed": "both hands behind her head, swaying slightly as if listening to music",
     },
-    # めあ：甘えんぼのコンカフェ嬢。ハートの仕草
+    # めあ：甘えんぼのメイドカフェのメイド。ハートの仕草
     "mea": {
         "smile": "making a heart shape with both hands in front of her chest, leaning in",
         "blush": "both hands covering her mouth, twisting her body shyly",

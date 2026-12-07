@@ -124,7 +124,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 
 #### めあ（芦田 愛（仮）・22）
 
-- 攻略対象・メイド喫茶のキャスト（富豪の屋敷の住み込みメイド）
+- 攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）
 - イメージカラー：ピンク
 - ワンポイント：ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）
 
@@ -135,7 +135,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her chest, as if greeting a customer.
 
-Character: a cute 22-year-old woman who works at a concept café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
+Character: a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
@@ -740,7 +740,7 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 #### デンキ街の裏路地（夜・めあ／るん）
 
 ```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with concept cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A narrow back alley in a Japanese electric town in the style of Akihabara, on a summer night. Small multi-tenant buildings with maid cafés and a basement live venue, stairs going down to a glowing door, pink and purple neon signs, wet pavement reflecting the lights. No people. Neon signs show only abstract shapes: no readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ゲーセン（デンキ街・りぼん）
@@ -751,10 +751,10 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 
 りぼんのいる場所。音ゲーの台は実在の機種に似せない。1回目はクレーンゲームに実在の商標の文字が入り、音ゲーの台が丸い画面の実在機種に似たので、「文字なし」「四角い画面＋ボタン1列」と書き足した。ファイル名：Backgrounds/game_center.png
 
-#### コンカフェ（夜・めあ）
+#### メイドカフェ（夜・めあ）
 
 ```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small concept café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a small maid café in a Japanese electric town at night. Pastel pink and black interior, a small counter, cute decorations, string lights, and a neon heart sign glowing softly on the wall. Cozy but slightly lonely atmosphere. No people. No readable text, no logos. Eye-level camera. 16:9 landscape.
 ```
 
 #### ライブハウス（夜・るん）
@@ -1051,7 +1051,7 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Night in a narrow back alley of an Akihabara-like electric town. The shabby tanuki mascot costume from the attached image crouches at the back door of an electronics shop, holding stolen circuit boards, and slowly turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. Creepy, but a little sad.
 ```
 
-コンカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png
+メイドカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png
 
 ##### 逮捕のニュース
 
@@ -1345,7 +1345,7 @@ Night city theme with pink and cyan neon, cool city-pop groove, smooth synth pad
 Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with sampled piano, catchy and precise, feels like chasing a perfect combo, 150 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
 
-##### コンカフェ（めあ）（Pastel Welcome）
+##### メイドカフェ（めあ）（Pastel Welcome）
 
 ```
 Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, adorable on the surface with a slightly lonely undertone, 118 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals

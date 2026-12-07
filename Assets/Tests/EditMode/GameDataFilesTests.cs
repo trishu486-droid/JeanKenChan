@@ -1018,7 +1018,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void メイド喫茶で張り込んでたぬきに勝つと次の日に面会する()
+        public void メイドカフェで張り込んでたぬきに勝つと次の日に面会する()
         {
             var session = SessionWith(26, "met_wafu", "wafu_second", "knows_wafu_cafe",
                 "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi");
