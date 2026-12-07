@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "s1",
-      "speaker": null,
-      "text": "閉店間際のファミレス。今日はなぜか、井上の方から話しかけてきた。"
+      "text": "閉店間際のファミレス。今日はなぜか、井上の方から話しかけてきた。",
+      "background": "family_restaurant"
     },
     {
       "id": "s2",
@@ -15,50 +15,36 @@
     {
       "id": "s3",
       "speaker": "player",
-      "text": "……振られたんだよ。ジャンブレが弱いからって。"
-    },
-    {
-      "id": "s4",
-      "speaker": "inoue",
-      "expression": "normal",
-      "text": "……それで？ 見返すため？"
-    },
-    {
-      "id": "s5",
-      "speaker": "player",
       "text": "どう答える？",
       "choices": [
         {
-          "text": "そうだよ。勝てば全部チャラだ",
-          "next": "x1",
-          "effects": {
-            "affection": {
-              "inoue": -5
-            }
-          }
-        },
-        {
-          "text": "井上もやればいいのに。向いてそうだし",
-          "next": "b1",
-          "effects": {
-            "affection": {
-              "inoue": -15
-            },
-            "setFlags": [
-              "inoue_bad"
-            ]
-          }
-        },
-        {
-          "text": "最初はな。でも今は、負けても相手のこと考えるのが楽しいんだ",
+          "text": "……振られたんだよ。見返してやりたいんだ",
           "next": "g1",
           "effects": {
             "affection": {
               "inoue": 10
             },
             "setFlags": [
-              "inoue_resolved"
+              "inoue_honest"
             ]
+          }
+        },
+        {
+          "text": "賞金が欲しいからだよ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "inoue": -3
+            }
+          }
+        },
+        {
+          "text": "……なんとなく",
+          "next": "y1",
+          "effects": {
+            "affection": {
+              "inoue": -3
+            }
           }
         }
       ]
@@ -67,54 +53,64 @@
       "id": "x1",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……そう。"
+      "text": "……そう。",
+      "next": "x2"
+    },
+    {
+      "id": "y1",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……ふうん。",
+      "next": "x2"
     },
     {
       "id": "x2",
-      "speaker": null,
       "text": "井上はそれ以上、何も聞かなかった。",
-      "end": true
-    },
-    {
-      "id": "b1",
-      "speaker": "inoue",
-      "expression": "cold",
-      "text": "……やらないって、言ったよね。"
-    },
-    {
-      "id": "b2",
-      "speaker": "inoue",
-      "expression": "sad",
-      "text": "みんなそう。私が何かできると分かると、やらせようとする。"
-    },
-    {
-      "id": "b3",
-      "speaker": null,
-      "text": "その日を最後に、井上はファミレスに来なくなった。",
       "end": true
     },
     {
       "id": "g1",
       "speaker": "inoue",
       "expression": "surprised",
-      "text": "……。"
+      "text": "……振られた？"
     },
     {
       "id": "g2",
-      "speaker": "inoue",
-      "expression": "normal",
-      "text": "……負けても、楽しい、か。"
+      "speaker": "player",
+      "text": "ジャンブレが弱いからって。だから、優勝して見返す。"
     },
     {
       "id": "g3",
-      "speaker": null,
-      "text": "井上はしばらくグラスの氷を見ていた。それから伝票を持って、黙って立ち上がった。"
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……ダサ。"
     },
     {
       "id": "g4",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "今日は、私がおごる。",
+      "text": "……ふふっ。あはは。ごめん、でも、ダサい。"
+    },
+    {
+      "id": "g5",
+      "text": "井上が声を出して笑うのを、はじめて見た。"
+    },
+    {
+      "id": "g6",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "でも、正直でいいね。……日曜の駅前のカップ、出るの？"
+    },
+    {
+      "id": "g7",
+      "speaker": "player",
+      "text": "ああ。"
+    },
+    {
+      "id": "g8",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……ちょっとだけ、見に行ってみようかな。",
       "end": true
     }
   ]

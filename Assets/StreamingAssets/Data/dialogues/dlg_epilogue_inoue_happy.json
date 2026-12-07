@@ -1,0 +1,25 @@
+{
+  "id": "dlg_epilogue_inoue_happy",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "夏休みが明けた、大学のゼミ室。",
+      "background": "family_restaurant"
+    },
+    {
+      "id": "e2",
+      "text": "……いや、ゼミのあとの、いつものファミレス。窓際の席に、伊達メガネをかけていない井上がいた。"
+    },
+    {
+      "id": "e3",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "遅い。……今日は、課題の前にプリンね。"
+    },
+    {
+      "id": "e4",
+      "text": "テーブルの上には、課題のノートと、ジャンブレのノートが並んでいた。どちらも、ふたりの字で埋まっていた。",
+      "end": true
+    }
+  ]
+}

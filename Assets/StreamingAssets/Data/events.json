@@ -2286,7 +2286,10 @@
       "flagsRequired": [
         "met_inoue"
       ],
-      "flagsForbidden": [],
+      "flagsForbidden": [
+        "inoue_bad",
+        "inoue_seen"
+      ],
       "affectionMin": null
     },
     "priority": 5,
@@ -2325,8 +2328,12 @@
     "dialogueId": "dlg_inoue_bill",
     "effects": {
       "setFlags": [
-        "inoue_bill_done"
-      ]
+        "inoue_bill_done",
+        "lime_inoue"
+      ],
+      "affection": {
+        "inoue": 5
+      }
     }
   },
   {
@@ -2335,13 +2342,14 @@
     "heroine": "inoue",
     "place": "family_restaurant",
     "dayMin": 20,
-    "dayMax": 52,
+    "dayMax": 45,
     "conditions": {
       "flagsRequired": [
-        "inoue_bill_done"
+        "lime_inoue"
       ],
       "flagsForbidden": [
-        "inoue_story_done"
+        "inoue_story_done",
+        "inoue_bad"
       ],
       "affectionMin": 35
     },
@@ -2423,7 +2431,17 @@
       ]
     },
     "winDialogueId": "dlg_inoue_confess",
-    "gameOverOnLose": true
+    "gameOverOnLose": false,
+    "loseDialogueId": "dlg_inoue_rival",
+    "onLose": {
+      "setFlags": [
+        "inoue_rival",
+        "inoue_end"
+      ],
+      "affection": {
+        "inoue": 5
+      }
+    }
   },
   {
     "id": "ev_wafu_meet",
@@ -3418,5 +3436,312 @@
         "mea_end"
       ]
     }
+  },
+  {
+    "id": "ev_inoue_sweets",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_inoue"
+      ],
+      "flagsForbidden": [
+        "inoue_sweets"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_inoue_sweets",
+    "effects": {
+      "setFlags": [
+        "inoue_sweets"
+      ],
+      "affection": {
+        "inoue": 5
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_cup_4",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "street_square",
+    "dayMin": 25,
+    "dayMax": 25,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_honest"
+      ],
+      "flagsForbidden": [
+        "inoue_seen",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 140,
+    "dialogueId": "dlg_inoue_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_inoue_cup_win",
+    "loseDialogueId": "dlg_inoue_cup_lose",
+    "effects": {
+      "setFlags": [
+        "inoue_seen"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "street_cup_4_won"
+      ],
+      "train": [
+        {
+          "exp": 7,
+          "cost": 1
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ],
+      "grantAbilities": [
+        "ab_kiai"
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_cup_5",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "street_square",
+    "dayMin": 32,
+    "dayMax": 32,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_honest"
+      ],
+      "flagsForbidden": [
+        "inoue_seen",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 140,
+    "dialogueId": "dlg_inoue_cup",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_street_oldman"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_inoue_cup_win",
+    "loseDialogueId": "dlg_inoue_cup_lose",
+    "effects": {
+      "setFlags": [
+        "inoue_seen"
+      ]
+    },
+    "onWin": {
+      "setFlags": [
+        "street_cup_5_won"
+      ],
+      "train": [
+        {
+          "exp": 7,
+          "cost": 1
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ],
+      "grantAbilities": [
+        "ab_renshou"
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_article",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_seen"
+      ],
+      "flagsForbidden": [
+        "inoue_article_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 100,
+    "dialogueId": "dlg_inoue_article",
+    "effects": {
+      "setFlags": [
+        "inoue_article_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_noanswer",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_article_done"
+      ],
+      "flagsForbidden": [
+        "inoue_faced",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "repeatable": true,
+    "dialogueId": "dlg_inoue_noanswer",
+    "effects": {}
+  },
+  {
+    "id": "ev_inoue_shal",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_believe"
+      ],
+      "flagsForbidden": [
+        "inoue_video"
+      ],
+      "affectionMin": null
+    },
+    "priority": 110,
+    "dialogueId": "dlg_inoue_shal",
+    "effects": {
+      "setFlags": [
+        "inoue_video",
+        "met_shal"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_face",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_video"
+      ],
+      "flagsForbidden": [
+        "inoue_faced"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_inoue_face",
+    "effects": {
+      "setFlags": [
+        "inoue_faced"
+      ]
+    }
+  },
+  {
+    "id": "ev_inoue_busy",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "finals_done",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "repeatable": true,
+    "dialogueId": "dlg_inoue_busy",
+    "effects": {}
+  },
+  {
+    "id": "ev_inoue_empty",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_seen"
+      ],
+      "flagsForbidden": [
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 4,
+    "repeatable": true,
+    "dialogueId": "dlg_inoue_empty",
+    "effects": {}
+  },
+  {
+    "id": "ev_inoue_gone",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "family_restaurant",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_bad"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "priority": 4,
+    "repeatable": true,
+    "dialogueId": "dlg_inoue_empty",
+    "effects": {}
   }
 ]

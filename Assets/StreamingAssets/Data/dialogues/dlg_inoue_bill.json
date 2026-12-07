@@ -3,79 +3,50 @@
   "nodes": [
     {
       "id": "b1",
-      "speaker": null,
-      "text": "課題が終わって、伝票が一枚。"
+      "text": "課題が終わって、伝票が一枚。",
+      "background": "family_restaurant"
     },
     {
       "id": "b2",
       "speaker": "player",
-      "text": "よし、ジャンブレで決めようぜ。負けた方がおごり。"
+      "text": "よし、じゃんけんで決め——"
     },
     {
       "id": "b3",
-      "speaker": "inoue",
-      "expression": "cold",
-      "text": "……やらない。"
+      "text": "井上のペンが、ぴたりと止まった。"
     },
     {
       "id": "b4",
       "speaker": "player",
-      "text": "ジュース代だぞ？"
+      "text": "……いや、いいや。課題に付き合ってくれたし、ここは俺がおごるよ。"
     },
     {
       "id": "b5",
       "speaker": "inoue",
-      "expression": "cold",
-      "text": "やらないって言ってるでしょ。"
+      "expression": "normal",
+      "text": "……。"
     },
     {
       "id": "b6",
-      "speaker": "player",
-      "text": "どうする？",
-      "choices": [
-        {
-          "text": "なんでそこまで嫌なんだよ",
-          "next": "x1",
-          "effects": {
-            "affection": {
-              "inoue": -3
-            }
-          }
-        },
-        {
-          "text": "……じゃあ、割り勘にするか",
-          "next": "g1",
-          "effects": {
-            "affection": {
-              "inoue": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "x1",
-      "speaker": "inoue",
-      "expression": "cold",
-      "text": "……別に。あなたに関係ない。"
-    },
-    {
-      "id": "x2",
-      "speaker": null,
-      "text": "井上は自分のぶんだけ払って、先に店を出ていった。",
-      "end": true
-    },
-    {
-      "id": "g1",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……うん。"
+      "text": "……じゃあ、借りができた。"
     },
     {
-      "id": "g2",
+      "id": "b7",
       "speaker": "inoue",
-      "expression": "smile",
-      "text": "ありがと。聞かないでくれて。",
+      "expression": "shy",
+      "text": "この近くに、おすすめのスイーツのお店があるの。今度、そこでご馳走する。"
+    },
+    {
+      "id": "b8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……連絡用に、LIME。それ以上の意味はないから。"
+    },
+    {
+      "id": "b9",
+      "text": "井上と LIME を交換した。",
       "end": true
     }
   ]

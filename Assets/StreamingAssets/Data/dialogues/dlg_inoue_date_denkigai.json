@@ -1,0 +1,28 @@
+{
+  "id": "dlg_inoue_date_denkigai",
+  "nodes": [
+    {
+      "id": "d1",
+      "text": "井上と、デンキ街の本屋をぶらついた。",
+      "background": "denkigai"
+    },
+    {
+      "id": "d2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……人の多いところ、あんまり好きじゃない。帽子とメガネ、取らないでね。"
+    },
+    {
+      "id": "d3",
+      "speaker": "player",
+      "text": "そのメガネ、伊達だよな。"
+    },
+    {
+      "id": "d4",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……見えすぎるから、かけてるの。",
+      "end": true
+    }
+  ]
+}

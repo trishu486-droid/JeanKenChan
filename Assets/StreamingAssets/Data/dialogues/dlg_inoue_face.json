@@ -1,0 +1,131 @@
+{
+  "id": "dlg_inoue_face",
+  "nodes": [
+    {
+      "id": "f1",
+      "text": "最初に会ったファミレス。窓際の席に、井上がいた。",
+      "background": "family_restaurant"
+    },
+    {
+      "id": "f2",
+      "speaker": "inoue",
+      "expression": "troubled",
+      "text": "……来ると思った。"
+    },
+    {
+      "id": "f3",
+      "speaker": "player",
+      "text": "10年前のこと、全部聞いた。元の動画も、見た。"
+    },
+    {
+      "id": "f4",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "……そう。じゃあ、分かったでしょ。私がいると、また燃える。あなたまで、変な目で見られる。"
+    },
+    {
+      "id": "f5",
+      "speaker": "player",
+      "text": "……。",
+      "choices": [
+        {
+          "text": "ネットで言い返してやる",
+          "next": "b1",
+          "effects": {
+            "setFlags": [
+              "inoue_bad"
+            ]
+          }
+        },
+        {
+          "text": "周りのやつらの言うことなんて、気にすんな",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "inoue": 10
+            },
+            "setFlags": [
+              "inoue_resolved"
+            ]
+          }
+        },
+        {
+          "text": "もう、ジャンブレのことは忘れろ",
+          "next": "x1",
+          "effects": {
+            "affection": {
+              "inoue": -5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……やめて。言い返したら、また燃えるだけ。"
+    },
+    {
+      "id": "b2",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "……あなたも、私を使って何かしたいだけなんだね。"
+    },
+    {
+      "id": "b3",
+      "text": "それきり、井上はファミレスに来なくなった。大学で会っても、目を合わせなくなった。",
+      "end": true
+    },
+    {
+      "id": "x1",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "……そうだね。忘れる。"
+    },
+    {
+      "id": "x2",
+      "text": "井上は、伊達メガネをかけ直した。その奥の目は、もう何も見ていないようだった。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "player",
+      "text": "お前はなんにも悪くない。周りのやつらの言うことなんて、気にすんな。"
+    },
+    {
+      "id": "g2",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "g3",
+      "speaker": "player",
+      "text": "それに、俺が優勝して、見返してやるから。あの動画の続きが、本当だったってことも。"
+    },
+    {
+      "id": "g4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……あなたが、優勝？"
+    },
+    {
+      "id": "g5",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "……ダサいくせに。"
+    },
+    {
+      "id": "g6",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "……でも、そっか。見返す、か。"
+    },
+    {
+      "id": "g7",
+      "text": "井上はしばらく、自分の右手を見つめていた。",
+      "end": true
+    }
+  ]
+}

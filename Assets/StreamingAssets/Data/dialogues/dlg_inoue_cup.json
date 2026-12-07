@@ -1,0 +1,26 @@
+{
+  "id": "dlg_inoue_cup",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "日曜の駅前広場。駅前ジャンブレカップの日だ。",
+      "background": "street_square"
+    },
+    {
+      "id": "c2",
+      "text": "人だかりのうしろに、帽子を深くかぶった伊達メガネが見えた。"
+    },
+    {
+      "id": "c3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……来ちゃった。見てるだけだから、気にしないで。"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "気にするだろ。……見てろよ。",
+      "end": true
+    }
+  ]
+}

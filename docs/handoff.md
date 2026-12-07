@@ -482,6 +482,16 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 外出禁止のあいだは、誘うと「電話に出ない」（`ev_mea_noanswer`。るんの電話に出ないと同じ形で、行動を使う）
 - エピローグの会話：`dlg_epilogue_mea_true`（`couple_mea`）・`dlg_epilogue_mea_bad`（`mea_bad`）。24 のなーちゃんと同じく、エピローグの仕組みができたらフラグで選ぶ
 
+### 26. 井上のルート・決勝で負けてもゲームオーバーにならない決勝（2026-12-07。データはスマホ側で入れた。PC 側で作ってほしい）
+
+井上の話を本人の案で組み直した（流れとフラグは [heroines.md](heroines.md) の「4. 井上」）。データ・会話・テスト（`InoueRouteTests.cs`）は入れてある。古い井上のテスト（本音・無理に勧める・夏休みを通しで遊ぶ）は消した。
+
+- **井上のルートの決勝（`ev_finals_inoue`）は `gameOverOnLose: false`**。負けたら `loseDialogueId`（`dlg_inoue_rival`、井上が優勝するノーマルエンド）を流して、**勝ったときと同じように、そのまま60日目の終わり（エンディングへ）に進めてほしい**。いまの Unity 側が「決勝で負けたら必ずゲームオーバー」になっていないか見てほしい
+- 優勝インタビューの会話（`dlg_inoue_confess`）と `dlg_inoue_rival` の背景は `arena`
+- 井上にも LIME・デートが付いた（`dates.json`。行き先はデンキ街・河原）。誘ったときのイベントが3つ（記事 `ev_inoue_article`・電話に出ない `ev_inoue_noanswer`・忙しい `ev_inoue_busy`）
+- 駅前カップの日（25・32日目）に、条件がそろうと `ev_inoue_cup_4`／`_5` がふつうのカップの代わりに起きる。中身（3人抜き・ごほうびのチャーム）はふつうのカップと同じで、会話だけ違う
+- エピローグの会話：`dlg_epilogue_inoue_happy`（`couple_inoue`）・`_normal`（`inoue_rival`）・`_bad`（`inoue_bad`）。24・25 と同じく、エピローグの仕組みができたらフラグで選ぶ
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

@@ -1,0 +1,19 @@
+{
+  "id": "dlg_epilogue_inoue_bad",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "次の年の夏。",
+      "background": "family_restaurant"
+    },
+    {
+      "id": "e2",
+      "text": "ファミレスの窓際の席には、知らない人が座っていた。"
+    },
+    {
+      "id": "e3",
+      "text": "井上が大学をやめたと聞いたのは、ずっとあとのことだった。",
+      "end": true
+    }
+  ]
+}

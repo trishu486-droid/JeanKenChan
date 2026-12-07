@@ -1,0 +1,116 @@
+{
+  "id": "dlg_inoue_article",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "井上に LIME で電話をかけた。",
+      "call": "inoue"
+    },
+    {
+      "id": "n2",
+      "text": "……つながらない。メッセージにも、既読がつかない。",
+      "call": "end"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "……あの日のこと、調べてみるか。"
+    },
+    {
+      "id": "n4",
+      "text": "駅前広場。野良試合の常連に、あの日のことを聞いてみた。",
+      "background": "street_square"
+    },
+    {
+      "id": "n5",
+      "text": "「ああ、あの子？　10年前のジュニア大会の優勝者だよ。インタビューで、とんでもないこと言ってさ」"
+    },
+    {
+      "id": "n6",
+      "text": "常連が、スマホで古いニュース記事を見せてくれた。"
+    },
+    {
+      "id": "n7",
+      "text": "『10歳のジュニア王者「負ける人は、相手を見てないだけ」　発言に批判殺到』"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "……。",
+      "choices": [
+        {
+          "text": "井上は、そんなこと言うはずがない",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "inoue": 5
+            },
+            "setFlags": [
+              "inoue_believe"
+            ]
+          }
+        },
+        {
+          "text": "あいつ、そんなこと言ったのか",
+          "next": "b1",
+          "effects": {
+            "setFlags": [
+              "inoue_bad"
+            ]
+          }
+        },
+        {
+          "text": "強かったってことは……俺のこと、嘲笑ってたのか",
+          "next": "b1",
+          "effects": {
+            "setFlags": [
+              "inoue_bad"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "text": "それきり、井上に電話をかけることはなかった。"
+    },
+    {
+      "id": "b2",
+      "text": "ファミレスの窓際の席は、ずっと空いたままだった。大学で会っても、井上は目を合わせなくなった。",
+      "end": true
+    },
+    {
+      "id": "g1",
+      "speaker": "player",
+      "text": "……井上は、そんなこと言うやつじゃない。何かの間違いだ。"
+    },
+    {
+      "id": "g2",
+      "text": "その夜。",
+      "background": "room_night"
+    },
+    {
+      "id": "g3",
+      "speaker": "player",
+      "text": "……切り抜きなら、元の動画があるはずだ。当時のインタビューの動画、持ってるやつ、いないかな。"
+    },
+    {
+      "id": "g4",
+      "speaker": "player",
+      "text": "……そういえば、しゃるはデンキ街で古い配信の話をしてたな。",
+      "flagsRequired": [
+        "met_shal"
+      ],
+      "end": true
+    },
+    {
+      "id": "g5",
+      "speaker": "player",
+      "text": "……配信者なら、古い動画も持ってるかもしれない。デンキ街で、聞いてみるか。",
+      "flagsForbidden": [
+        "met_shal"
+      ],
+      "end": true
+    }
+  ]
+}

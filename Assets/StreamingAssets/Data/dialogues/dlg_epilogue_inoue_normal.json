@@ -1,0 +1,32 @@
+{
+  "id": "dlg_epilogue_inoue_normal",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "次の年の夏。駅前広場。",
+      "background": "street_square"
+    },
+    {
+      "id": "e2",
+      "text": "ジャンブレの教室の看板の前で、子どもたちが井上を囲んでいた。「せんせー、次なに出すかわかる？」"
+    },
+    {
+      "id": "e3",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "分かるよ。……ちゃんと見てればね。"
+    },
+    {
+      "id": "e4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……あ、来た。今日こそ、私に勝てるの？"
+    },
+    {
+      "id": "e5",
+      "speaker": "player",
+      "text": "今年は、負けない。",
+      "end": true
+    }
+  ]
+}

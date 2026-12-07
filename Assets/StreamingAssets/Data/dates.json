@@ -110,5 +110,29 @@
         "exp": 8
       }
     ]
+  },
+  {
+    "heroine": "inoue",
+    "requiredFlags": [
+      "lime_inoue"
+    ],
+    "forbiddenFlags": [
+      "inoue_bad"
+    ],
+    "callDialogueId": "dlg_inoue_date_call",
+    "spots": [
+      {
+        "place": "denkigai",
+        "dialogueId": "dlg_inoue_date_denkigai",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "riverbank",
+        "dialogueId": "dlg_inoue_date_river",
+        "affection": 4,
+        "exp": 8
+      }
+    ]
   }
 ]

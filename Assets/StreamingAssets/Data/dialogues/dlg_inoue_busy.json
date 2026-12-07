@@ -1,0 +1,24 @@
+{
+  "id": "dlg_inoue_busy",
+  "nodes": [
+    {
+      "id": "b1",
+      "text": "井上に LIME で電話をかけた。",
+      "call": "inoue"
+    },
+    {
+      "id": "b2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……ごめん。今、ちょっと忙しい。"
+    },
+    {
+      "id": "b3",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "あなたは、トーナメントに集中して。……じゃあね。",
+      "call": "end",
+      "end": true
+    }
+  ]
+}

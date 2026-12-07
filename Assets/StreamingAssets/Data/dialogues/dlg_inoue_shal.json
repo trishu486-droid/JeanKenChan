@@ -1,0 +1,78 @@
+{
+  "id": "dlg_inoue_shal",
+  "nodes": [
+    {
+      "id": "v1",
+      "text": "デンキ街。電器店の前で、しゃるが新しいカメラを眺めていた。",
+      "background": "denkigai"
+    },
+    {
+      "id": "v2",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "あれ、どうしたんですか、そんな顔して。",
+      "flagsRequired": [
+        "met_shal"
+      ]
+    },
+    {
+      "id": "v3",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "え、ぼくに用ですか？　しゃるずキッチンのしゃるです。",
+      "flagsForbidden": [
+        "met_shal"
+      ]
+    },
+    {
+      "id": "v4",
+      "speaker": "player",
+      "text": "10年前のジャンブレのジュニア大会。優勝した子のインタビューの動画、持ってないか。"
+    },
+    {
+      "id": "v5",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "……井上一花さん、ですよね。"
+    },
+    {
+      "id": "v6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "ぼく、あの子と同い年なんです。あの大会、家で配信を見てて。すごいなって、ずっと憧れてました。"
+    },
+    {
+      "id": "v7",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "でも、ネットで出回ったのは、途中で切られた動画だけで。あっという間に炎上して、あの子、それっきりいなくなっちゃった。"
+    },
+    {
+      "id": "v8",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "元の配信、ぼく、録画して取ってあります。……ずっと、誰かに見てほしかったんです。"
+    },
+    {
+      "id": "v9",
+      "text": "しゃるのスマホで、10年前の動画を見せてもらった。"
+    },
+    {
+      "id": "v10",
+      "text": "『負ける人は、相手を見てないだけ。……だから、わたしは、相手のことを一生懸命見るの。そしたらね、じゃんけんって、すっごく楽しいよ。みんなも、やってみて！』"
+    },
+    {
+      "id": "v11",
+      "speaker": "player",
+      "text": "……続き、あったんじゃないか。"
+    },
+    {
+      "id": "v12",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "この動画、送りますね。……井上さんに、よろしくお願いします。",
+      "se": "se_exp_up",
+      "end": true
+    }
+  ]
+}

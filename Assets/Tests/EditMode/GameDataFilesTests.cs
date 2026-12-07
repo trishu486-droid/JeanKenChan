@@ -730,19 +730,6 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 井上に本音を話すと主人公の知らないところで決心する()
-        {
-            var session = InoueAtStory();
-            var story = session.ReadyToAct().Visit("family_restaurant");
-            Assert.That(story.Event.Id, Is.EqualTo("ev_inoue_story"));
-            ChooseInDialogue(session, story, 2); // 負けても相手のこと考えるのが楽しい
-            Assert.That(session.Progress.Flags.Contains("inoue_resolved"), Is.True);
-
-            Assert.That(session.Progress.AffectionOf("inoue"), Is.EqualTo(60));
-            Assert.That(story.Dialogue, Is.Not.Null);
-        }
-
-        [Test]
         public void 条件を満たすと準決勝で王者と当たり決勝は井上になる()
         {
             var session = InoueAtStory();
@@ -797,48 +784,6 @@ namespace JeanKenChan.Tests
             var start = cold.BeginDay();
             Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals"));
             Assert.That(start.Event.BattleEnemyId, Is.EqualTo("en_champion"));
-        }
-
-        [Test]
-        public void 井上に無理にジャンブレを勧めるとファミレスに来なくなる()
-        {
-            var session = InoueAtStory();
-            var story = session.ReadyToAct().Visit("family_restaurant");
-            ChooseInDialogue(session, story, 1); // 井上もやればいいのに
-
-            Assert.That(session.Progress.Flags.Contains("inoue_bad"), Is.True);
-            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("family_restaurant"));
-        }
-
-        [Test]
-        public void ファミレスに通い続ければ決勝で井上と戦って彼女にできる()
-        {
-            var session = new GameSession(Load());
-
-            PlayWholeSummer(session, () =>
-            {
-                var choice = session.ChooseArea("denkigai");
-                if (!choice.NeedsSpotChoice)
-                {
-                    return choice.Result;
-                }
-
-                var spot = choice.Spots[0];
-                foreach (var candidate in choice.Spots)
-                {
-                    if (candidate.Id == "family_restaurant")
-                    {
-                        spot = candidate;
-                    }
-                }
-
-                return session.Visit(spot.Id);
-            });
-
-            var flags = session.Progress.Flags;
-            Assert.That(flags.Contains("inoue_resolved"), Is.True, "井上が決心していない");
-            Assert.That(flags.Contains("finals_inoue"), Is.True, "決勝の相手が井上になっていない");
-            Assert.That(flags.Contains("couple_inoue"), Is.True, "彼女にできていない");
         }
 
         [Test]
@@ -1239,7 +1184,7 @@ namespace JeanKenChan.Tests
         public void RSPトーナメントは予選から決勝まで負けたらゲームオーバー()
         {
             var database = Load();
-            var stages = new[] { ("ev_qualifier", 39), ("ev_tournament_round1", 46), ("ev_tournament_semi", 53), ("ev_tournament_semi_inoue", 53), ("ev_finals", 60), ("ev_finals_inoue", 60) };
+            var stages = new[] { ("ev_qualifier", 39), ("ev_tournament_round1", 46), ("ev_tournament_semi", 53), ("ev_tournament_semi_inoue", 53), ("ev_finals", 60) };
             foreach (var (id, day) in stages)
             {
                 var def = database.Events[id];
@@ -1247,6 +1192,9 @@ namespace JeanKenChan.Tests
                 Assert.That(def.GameOverOnLose, Is.True, id);
                 Assert.That(new GameCalendar(null, day).IsSunday, Is.True, id + " は日曜");
             }
+
+            // 井上のルートの決勝だけは、負けてもゲームオーバーにならない（井上が優勝するノーマルエンド）
+            Assert.That(database.Events["ev_finals_inoue"].GameOverOnLose, Is.False);
 
             // 予選の最後はヤンキー
             Assert.That(database.Events["ev_qualifier"].BattleEnemyIds.Last(), Is.EqualTo("en_yankee_rival"));

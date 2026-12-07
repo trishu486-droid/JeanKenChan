@@ -1,0 +1,32 @@
+{
+  "id": "dlg_inoue_sweets",
+  "nodes": [
+    {
+      "id": "s1",
+      "text": "井上に連れられて、デンキ街の路地裏の小さなカフェに入った。",
+      "background": "denkigai"
+    },
+    {
+      "id": "s2",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "ここのプリン、固めなの。スプーンが立つくらい。"
+    },
+    {
+      "id": "s3",
+      "speaker": "player",
+      "text": "……ほんとに立った。"
+    },
+    {
+      "id": "s4",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "でしょ。……誰にも教えたことない店だから、内緒ね。"
+    },
+    {
+      "id": "s5",
+      "text": "伊達メガネの奥の目が、ゼミで見るよりずっとやわらかかった。",
+      "end": true
+    }
+  ]
+}

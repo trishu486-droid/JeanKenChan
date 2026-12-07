@@ -1,0 +1,27 @@
+{
+  "id": "dlg_inoue_date_call",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "井上に LIME で電話をかけた。",
+      "call": "inoue"
+    },
+    {
+      "id": "c2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……はい。課題の話？"
+    },
+    {
+      "id": "c3",
+      "speaker": "player",
+      "text": "いや。どっか行かないか。"
+    },
+    {
+      "id": "c4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……いいよ。どこ？"
+    }
+  ]
+}
