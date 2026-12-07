@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: SeLibrary
   m_EditorClassIdentifier: JeanKenChan.Game::JeanKenChan.Game.Audio.SeLibrary
   _effects:
+  - Key: se_art_set
+    Clip: {fileID: 8300000, guid: c67ed265204c471499747731556366d9, type: 3}
   - Key: se_choki_main
     Clip: {fileID: 8300000, guid: 055f35606f7c06e4b8bc49de538e8239, type: 3}
   - Key: se_choki_special
     Clip: {fileID: 8300000, guid: d152ef2be62f50b45af40b60c121dc3d, type: 3}
   - Key: se_choki_sub
     Clip: {fileID: 8300000, guid: 9ffed978077dae24995aebc6dd523506, type: 3}
+  - Key: se_clash
+    Clip: {fileID: 8300000, guid: 803ca4626b7aabc4ab6720de22d3758f, type: 3}
   - Key: se_cursor
     Clip: {fileID: 8300000, guid: e01a8a76b6c60354291af4b19974d43e, type: 3}
   - Key: se_exp_down
@@ -33,6 +37,10 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 1369144febc6ef84bb4645d9f1f6d245, type: 3}
   - Key: se_gu_sub
     Clip: {fileID: 8300000, guid: 5bf8cd654004be243a56eff12282293e, type: 3}
+  - Key: se_jakecchi_close
+    Clip: {fileID: 8300000, guid: 2c2ef6f86f7305a469b46c367a23c60c, type: 3}
+  - Key: se_jakecchi_open
+    Clip: {fileID: 8300000, guid: 5db954ee9935e9f4290df24affe61b4f, type: 3}
   - Key: se_level_up
     Clip: {fileID: 8300000, guid: ef2fa0b329ec41d4947a491a1d6b8aeb, type: 3}
   - Key: se_lime_answer

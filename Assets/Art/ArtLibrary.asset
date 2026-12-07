@@ -29,8 +29,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 10607b9f6b149c34092b45725c9308b1, type: 3}
   - Key: alien_normal
     Texture: {fileID: 2800000, guid: fe0911207008d9b4fa45ed862b5cd9d7, type: 3}
-  - Key: announcer_normal
-    Texture: {fileID: 2800000, guid: bed7f16102fc73f4383c20d9ea4fc90e, type: 3}
   - Key: champion_calm
     Texture: {fileID: 2800000, guid: 468cb00583c425b4497f1b35c0a8ceb9, type: 3}
   - Key: champion_chibi

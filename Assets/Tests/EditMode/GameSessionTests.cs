@@ -456,5 +456,28 @@ namespace JeanKenChan.Tests
                 .Add("dialogues/dlg_win.json", @"{ ""id"": ""dlg_win"", ""nodes"": [ { ""id"": ""n"", ""text"": ""勝った"" } ] }");
             Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
         }
+
+        [Test]
+        public void 今のデータから消えたアーツとチャームは前のセーブを読んでも持っていないことになる()
+        {
+            var database = GameDatabaseLoader.Load(new MemoryDataSource()
+                .Add("weapons.json", @"[ { ""id"": ""wp_gu_jab"", ""hand"": ""gu"", ""slot"": ""main"", ""name"": ""ジャブ"", ""power"": 10 } ]")
+                .Add("abilities.json", @"[ { ""id"": ""ab_okawari"", ""name"": ""おかわり"", ""trigger"": ""criticalUp"", ""amount"": 5 } ]"));
+            var progress = new GameProgress();
+            progress.OwnedWeaponIds.Add("wp_gu_jab");
+            progress.OwnedWeaponIds.Add("wp_gone");
+            progress.DeckWeaponIds.Add("wp_gone");
+            progress.OwnedAbilityIds.Add("ab_okawari");
+            progress.OwnedAbilityIds.Add("ab_baigaeshi");
+            progress.EquippedAbilityId = "ab_baigaeshi";
+
+            var session = new GameSession(database, progress);
+
+            Assert.That(progress.OwnedWeaponIds, Is.EquivalentTo(new[] { "wp_gu_jab" }));
+            Assert.That(progress.DeckWeaponIds, Is.Empty);
+            Assert.That(progress.OwnedAbilityIds, Is.EquivalentTo(new[] { "ab_okawari" }));
+            Assert.That(progress.EquippedAbilityId, Is.Null);
+            Assert.That(() => session.Database.BuildPlayerDeck(progress), Throws.Nothing);
+        }
     }
 }
