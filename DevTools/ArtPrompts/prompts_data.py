@@ -648,10 +648,15 @@ BACKGROUNDS = [
      "The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, "
      "sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. "
      "No people. No readable text, no logos. 16:9 landscape.", None),
-    ("駄菓子屋（昼・なーちゃん）", "dagashiya",
-     "An old-fashioned Japanese candy shop (dagashiya) on a quiet back street behind a busy electric town, on a hot summer afternoon. Colorful "
-     "cheap sweets in glass jars, a small bench out front, a faded awning, a vending machine, and a wind chime hanging at "
-     "the entrance. Nostalgic and warm. No people. No readable text, no logos. 16:9 landscape.", None),
+    ("アニメショップの店先（昼・なーちゃん）", "anime_shop",
+     "The street-level storefront of an original anime goods shop in a busy Japanese electric town on a bright summer "
+     "afternoon, seen from the sidewalk. In front of the shop, under a short awning, a long row of colorful capsule toy "
+     "vending machines (gashapon) stacked two high, their clear domes full of small colorful capsules. A small bench at "
+     "the end of the row. Through the big glass windows, shelves of figures, plush toys, acrylic stands and character "
+     "goods are visible. Posters on the windows show only colorful abstract illustrations of anime characters, with no "
+     "letters. Lively, bright and modern, present-day Japan. Not modeled on any real shop chain: no real store design, "
+     "colors or logos. No people. No readable text, no logos. 16:9 landscape.",
+     "なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。ファイル名：Backgrounds/anime_shop.png"),
     ("病院の屋上（夕方・なーちゃんの山場）", "hospital_rooftop",
      "The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and "
      "swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. "
@@ -710,7 +715,7 @@ BACKGROUNDS = [
     ("病室（昼・なーちゃん）", "hospital_room",
      "A private room in a large, modern city hospital in Japan on a bright summer afternoon. A single hospital bed with "
      "white sheets and a light-yellow blanket, an IV stand beside it, a bedside table with a single sunflower in a paper cup, "
-     "a few packets of cheap colorful candy from a dagashiya and a smartphone, a folding chair for visitors, and a big "
+     "a few small colorful capsule toys lined up in a row and a smartphone, a folding chair for visitors, and a big "
      "window with a sheer curtain showing the city skyline and tall summer clouds. Calm and bright, not gloomy. No people. "
      "No readable text, no logos. 16:9 landscape.",
      "なーちゃんが倒れたあと。病室の場面は明るく、重さは会話で出す。ファイル名：Backgrounds/hospital_room.png"),
@@ -1258,9 +1263,10 @@ SCREEN_GROUPS = [
                kind="cg", attach="なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿",
                note="山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png"),
         screen("cg_nana_promise", "来年の夏も（なーちゃん）",
-               "A late-summer evening in front of an old dagashiya candy shop on a quiet back street: a faded awning, a "
-               "wind chime, a small bench, warm orange light. The young woman from the attached image, in her usual yellow "
-               "T-shirt and denim overall skirt, stands on the shop's step and holds out her fist toward the viewer as if "
+               "A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule "
+               "toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from "
+               "the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines "
+               "with one small capsule in her other hand, and holds out her fist toward the viewer as if "
                "challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. "
                "The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.",
                kind="cg", attach="なーちゃんの立ち絵",

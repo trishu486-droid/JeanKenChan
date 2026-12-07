@@ -101,7 +101,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - 服の差分（新しい流れ用）：めあの私服 `mea_casual_normal`・`_smile`・`_sad`・`_forced`、なーちゃんの入院着 `nana_hospital_normal`・`_smile`・`_serious`・`_tearsmile`
 - 新しいキャラ：めあの「ご主人様」`master`（normal・smile・cold。見た目は仮。山場にバトルを入れるならちびも）
 - バトルのちびキャラ：`wafuwafu_chibi`・`otaku_chibi`・駅前広場の野良の9人（`street_*_chibi`）
-- 背景：`dagashiya`・`hospital_rooftop`・`hospital_room`（なーちゃん）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
+- 背景：`anime_shop`（アニメショップの店先とガチャの列。前の `dagashiya` から変えた）・`hospital_rooftop`・`hospital_room`（なーちゃん）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
 - 仮の絵のままの背景：`game_center`（りぼん。2026-12-07 にプロンプトを足した）・`park`（しゃる）。`call_run`・`phone`・`boxing_gym`・`sewing_class`・`sumo_dojo`・`gym`・`outskirts` は今のデータでは使っていない
 - 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）、めあ（`cg_mea_car`・`cg_mea_leave`）、なーちゃん（`cg_nana_idol`・`cg_nana_star`・`cg_nana_rooftop`・`cg_nana_promise`）
 - 元カノ `ex_girlfriend_normal` は仮の絵だが、立ち絵は出さない決まり（会話では名前だけ）
