@@ -196,7 +196,7 @@ CHARACTERS = [
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
                      ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
                      ("泣き笑い", "crying, but smiling")],
-        extras=[("入院着：病室・屋上の勝負。通常の立ち絵を貼って（hospital_normal）",
+        extras=[("入院着：病室の場面。通常の立ち絵を貼って（hospital_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
                  "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
                  "same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a "
@@ -582,10 +582,6 @@ BACKGROUNDS = [
      "No trains, no cables lying on the ground. Lively, bright and modern, present-day Japan. Not modeled on any real shop chain: no real store design, "
      "colors or logos. No people. No readable text, no logos. 16:9 landscape.",
      "なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。1回目は窓の中に有名キャラに似たぬいぐるみが入り、看板に英字が出たので書き足した。ファイル名：Backgrounds/anime_shop.png"),
-    ("病院の屋上（夕方・なーちゃんの山場）", "hospital_rooftop",
-     "The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and "
-     "swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. "
-     "Quiet and bittersweet. No people. No readable text. 16:9 landscape.", None),
     ("留置所の面会室（ワフワフさんとの面会）", "detention_room",
      "The visitor's side of an ordinary, slightly old visiting room in a Japanese police station (keisatsusho no "
      "menkaishitsu), in the morning. A small, plain, everyday room, not futuristic and not a prison cell. "
@@ -1038,42 +1034,6 @@ SCREEN_GROUPS = [
                "the city waking up below. Hopeful. No text or logos.",
                kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
                note="解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png"),
-        screen("cg_nana_idol", "1日だけアイドル（なーちゃん）",
-               "A small underground live venue with a low stage, pastel stage lights and haze. The young woman from the "
-               "attached image stands alone at the center of the stage in a cute homemade idol costume: a yellow frilly dress "
-               "with sunflower decorations, her light brown side ponytail with the big yellow scrunchie, a microphone in her "
-               "hand, singing her heart out with a nervous but radiant smile. The thin white hospital wristband is still on "
-               "her left wrist. Only a handful of people in the audience, dark silhouettes seen from behind; one of them, the "
-               "hero, raises a single yellow glow stick. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
-               note="嘘「元アイドル」を1日だけ本当にする場面。ファイル名：Backgrounds/cg_nana_idol.png"),
-        screen("cg_nana_star", "峠の流れ星（なーちゃん）",
-               "A mountain pass viewpoint above a huge, glittering city at night, a deep blue sky full of stars. The young "
-               "woman from the attached image and the hero sit side by side on the guardrail, seen from behind at a slight "
-               "angle, looking up as a shooting star streaks across the sky. She points up at it with one hand; her other "
-               "hand rests on the rail close to his. The thin white hospital wristband on her left wrist catches the faint "
-               "light. Quiet, beautiful and a little lonely. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵 ＋ 主人公の後ろ姿",
-               note="嘘「宇宙人の生き残り」の場面。「迎え、来なかったね」。ファイル名：Backgrounds/cg_nana_star.png"),
-        screen("cg_nana_rooftop", "屋上の本気勝負（なーちゃん）",
-               "The rooftop of a large city hospital at sunset in late summer: white sheets swaying on laundry lines, a "
-               "chain-link fence, the city skyline below under an orange and purple sky. The young woman from the attached "
-               "image, in a light-blue hospital gown with a pale-yellow cardigan over her shoulders, faces the hero across the "
-               "rooftop. Both hold out a clenched fist at the same moment, at the count just before throwing their hands in "
-               "rock-paper-scissors. Her eyes are fierce, joyful and completely serious, tears at the corners, grinning to "
-               "show her small fang; the wind blows her ponytail. The hero is seen from behind over his shoulder. Dynamic and "
-               "emotional, like the final match of a sports anime. No text or logos.",
-               kind="cg", attach="なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿",
-               note="山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png"),
-        screen("cg_nana_promise", "来年の夏も（なーちゃん）",
-               "A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule "
-               "toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from "
-               "the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines "
-               "with one small capsule in her other hand, and holds out her fist toward the viewer as if "
-               "challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. "
-               "The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.",
-               kind="cg", attach="なーちゃんの立ち絵",
-               note="結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png"),
     ]),
     ("節目の一枚絵", [
         screen("couple", "恋人になった瞬間",

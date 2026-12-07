@@ -119,9 +119,9 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - 服の差分（新しい流れ用）：めあの私服 `mea_casual_normal`・`_smile`・`_sad`・`_forced`、なーちゃんの入院着 `nana_hospital_normal`・`_smile`・`_serious`・`_tearsmile`
 - 新しいキャラ：めあの「ご主人様」`master`（normal・smile・cold。見た目は仮。山場にバトルを入れるならちびも）
 - バトルのちびキャラ：`wafuwafu_chibi`・`otaku_chibi`・駅前広場の野良の9人（`street_*_chibi`）
-- 背景：`anime_shop`（アニメショップの店先とガチャの列。前の `dagashiya` から変えた）・`hospital_rooftop`・`hospital_room`（なーちゃん）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
+- 背景：`anime_shop`（アニメショップの店先とガチャの列。前の `dagashiya` から変えた）・`hospital_room`（なーちゃん。屋上 `hospital_rooftop` は 2026-12-07 に話から外したので消した）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
 - 仮の絵のままの背景：`game_center`（りぼん。2026-12-07 にプロンプトを足した）。`call_run`・`phone`・`boxing_gym`・`sewing_class`・`sumo_dojo`・`gym`・`outskirts` は今のデータでは使っていない
-- 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）、めあ（`cg_mea_car`・`cg_mea_leave`）、なーちゃん（`cg_nana_idol`・`cg_nana_star`・`cg_nana_rooftop`・`cg_nana_promise`）
+- 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）、めあ（`cg_mea_car`・`cg_mea_leave`）（なーちゃんの4枚は 2026-12-07 に話を組み直したので消した）
 - 元カノ `ex_girlfriend_normal` は仮の絵だが、立ち絵は出さない決まり（会話では名前だけ）
 
 ## Unity 側で対応が要ること（チェックリスト）
@@ -449,6 +449,22 @@ if (!end.HasNextDay) { 夏休みおわり }
   6. 3秒ごろから全部すっと消える
 - **音**：`SeIds.LevelUp`（`se_level_up`）を、演出の始まりに1回鳴らす（1.85秒。0.3秒ごろに「シャキーン」が文字の止まるところに合わせて入っている）。音は `Assets/Audio/SE/se_level_up.wav` に入れて、`SeLibrary.asset` にも足した（2026-12-07）
 - 攻撃力・最大HP などの詳細は出さない（ステータス画面で見る）
+
+### 24. なーちゃんのルート・ほかのキャラを操作するバトル・エピローグの会話（2026-12-07。データと Core はスマホ側で入れた。PC 側で作ってほしい）
+
+なーちゃんの話を本人の案で組み直した（流れとフラグは [heroines.md](heroines.md) の「5. なーちゃん」）。データ・会話・テスト（`NanaRouteTests.cs`）は入れてある。PC 側にお願いしたいのは次の3つ。
+
+1. **行き先「アニメショップ」**（`anime_shop`、デンキ街の中。背景 `anime_shop` は取り込み済み）。`places.json` に足しただけなので、行き先の一覧に出るか確かめてほしい
+2. **ほかのキャラを操作するバトル（新しい仕組み）**：なーちゃんの駅前カップ（`ev_nana_cup_3`・`_4`・`_5`）
+   - イベントの `"playAs": "en_nana_cup"` ＝ **プレイヤーが操作するのは主人公ではなく、なーちゃん**。`VisitResult.PlayAsEnemyId` に入る。操作する側のファイターは `Database.BuildEnemyFighter(PlayAsEnemyId)`（デッキも `enemies.json` のなーちゃんのもの。プレイヤーが手を選ぶ）
+   - 相手の一覧（`battles`）の `"player"`（`GameDatabase.PlayerAsEnemyId`）は**主人公**。`Database.BuildOpponentFighter(id, Progress)` で、`"player"` なら今の主人公の装備（アーツ・チャーム・レベル）で組み立てて返す（ほかの id はいつもどおり敵）。主人公は AI が動かす
+   - 立ち絵・名前・HP の欄は、プレイヤー側がなーちゃん、相手側が主人公になる。`playAs` が無いイベントはいままでどおり
+   - 勝ち負けの `onWin` / `onLose` と会話（`winDialogueId` / `loseDialogueId`）はいつもどおり。**負けてもゲームオーバーにはならない**（次の日曜にまた出る）
+   - 読み込みのチェック：`"player"` は `playAs` のあるイベントにしか書けない、`playAs` は `enemies.json` にいる id で、バトルのあるイベントにだけ書ける
+3. **エピローグの会話**：`dlg_epilogue_nana_true`（`couple_nana`）・`dlg_epilogue_nana_normal`（`nana_hospital` で `couple_nana` が無い）・`dlg_epilogue_nana_bad`（`nana_bad`）。**パワポケ式のエピローグの仕組みはまだ無い**（overview.md）ので、会話だけ先に書いた。仕組みを作るときに、フラグでどれを流すか選ぶ形にしてほしい（りぼんの音ゲー大会のエピローグもこれから）
+
+- デートの行き先は、なーちゃんは**アニメショップ・河原・駅前広場**、入院を確かめてからは**メイドカフェ**も（`dates.json` の `requiredFlags`）。入院の電話（`ev_nana_hospital`）は、誘ったときに起きるイベント（最初のノードに `"call": "nana"`）
+- 特典のチャーム「一生のお願い」（`ab_isshou`）は、彼女になる夜（`ev_nana_couple`、行動のあと）にもらう
 
 ## 物語で決まったこと（要約）
 

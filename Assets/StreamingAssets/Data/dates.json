@@ -40,5 +40,45 @@
         "exp": 8
       }
     ]
+  },
+  {
+    "heroine": "nana",
+    "requiredFlags": [
+      "lime_nana"
+    ],
+    "forbiddenFlags": [
+      "nana_closed",
+      "nana_bad"
+    ],
+    "callDialogueId": "dlg_nana_date_call",
+    "spots": [
+      {
+        "place": "anime_shop",
+        "dialogueId": "dlg_nana_date_shop",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "riverbank",
+        "dialogueId": "dlg_nana_date_river",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "street_square",
+        "dialogueId": "dlg_nana_date_square",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "maid_cafe",
+        "dialogueId": "dlg_nana_date_maid",
+        "affection": 4,
+        "exp": 8,
+        "requiredFlags": [
+          "nana_hospital"
+        ]
+      }
+    ]
   }
 ]

@@ -1,0 +1,29 @@
+{
+  "id": "dlg_nana_cup_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "優勝は……飛び入りのお兄さんです！　なーちゃん、惜しかったー！"
+    },
+    {
+      "id": "l2",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "……負けちゃった。"
+    },
+    {
+      "id": "l3",
+      "speaker": "player",
+      "text": "来週も、カップはある。"
+    },
+    {
+      "id": "l4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……うん。次は、ぜったい勝つ。",
+      "end": true
+    }
+  ]
+}

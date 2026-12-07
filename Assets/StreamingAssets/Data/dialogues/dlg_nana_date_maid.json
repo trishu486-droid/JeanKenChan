@@ -1,0 +1,23 @@
+{
+  "id": "dlg_nana_date_maid",
+  "nodes": [
+    {
+      "id": "m1",
+      "text": "なーちゃんと、メイドカフェ『ぱすてる』でオムライスを食べた。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "m2",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "あっ、なーちゃん先輩だ〜！　今日はお客さん側？"
+    },
+    {
+      "id": "m3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "えへへ。……先輩って、なんかいいね。ほんとの先輩だもん。",
+      "end": true
+    }
+  ]
+}

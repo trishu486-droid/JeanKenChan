@@ -1,0 +1,139 @@
+{
+  "id": "dlg_nana_alone",
+  "nodes": [
+    {
+      "id": "a1",
+      "text": "デンキ街の通り。ガードレールに腰かけて、あの子がしょんぼりしていた。まわりに、子どもたちはいない。",
+      "background": "denkigai"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "今日は、ひとりぼっちなんだな。"
+    },
+    {
+      "id": "a3",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "……うるさい。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "どうしたんだよ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "みんな、「ねーちゃんは嘘つきだ」って。……もう、来なくなっちゃった。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "まあ、そりゃそうだ。……なんで嘘なんかつくんだよ。"
+    },
+    {
+      "id": "a7",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "だって……すごい人じゃないと、だれも見てくれないもん。人気者になるには、しかたないの。"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "じゃあ、嘘じゃなくて、本当の話で人気者になればいいだけだろ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "a10",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "じゃあ、あなたが教えてよ。",
+      "choices": [
+        {
+          "text": "嫌だね",
+          "next": "x1",
+          "effects": {
+            "setFlags": [
+              "nana_closed"
+            ]
+          }
+        },
+        {
+          "text": "はぁ",
+          "next": "x2",
+          "effects": {
+            "setFlags": [
+              "nana_closed"
+            ]
+          }
+        },
+        {
+          "text": "仕方ないな",
+          "next": "a11",
+          "effects": {
+            "affection": {
+              "nana": 5
+            },
+            "setFlags": [
+              "lime_nana"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "……だよね。知ってた。",
+      "next": "x3"
+    },
+    {
+      "id": "x2",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "……いいよ、もう。",
+      "next": "x3"
+    },
+    {
+      "id": "x3",
+      "text": "女の子は立ち上がって、人ごみの中に消えていった。……それきり、あの子を見かけることはなかった。",
+      "end": true
+    },
+    {
+      "id": "a11",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "……えっ、ほんとに？"
+    },
+    {
+      "id": "a12",
+      "speaker": "player",
+      "text": "まあ、まずは世の中のことを、いろいろ知ることからかな。"
+    },
+    {
+      "id": "a13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……じゃあ、LIME。教えて。"
+    },
+    {
+      "id": "a14",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あたし、なーちゃん。七海 夏希。……これは、ほんとの名前だよ。"
+    },
+    {
+      "id": "a15",
+      "text": "なーちゃんと LIME を交換した。アイコンは、ガチャのカプセルの写真だった。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dlg_nana_date_river",
+  "nodes": [
+    {
+      "id": "r1",
+      "text": "なーちゃんと、河原の土手を歩いた。",
+      "background": "riverbank"
+    },
+    {
+      "id": "r2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ねえ、ジャンブレしよ！　負けたほうがアイスおごりね！"
+    },
+    {
+      "id": "r3",
+      "text": "何本か勝負して、結局アイスは2本とも俺が買った。"
+    },
+    {
+      "id": "r4",
+      "speaker": "player",
+      "text": "ここ、夏の終わりに花火大会があるんだってさ。来年は、もっと前のほうで見ようぜ。"
+    },
+    {
+      "id": "r5",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "……来年、かぁ。"
+    },
+    {
+      "id": "r6",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……うん。そうだね。",
+      "end": true
+    }
+  ]
+}

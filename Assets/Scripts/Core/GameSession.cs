@@ -34,6 +34,12 @@ namespace JeanKenChan.Core
         /// <summary>最初に戦う相手のID。バトルが無ければ null。</summary>
         public string BattleEnemyId => BattleEnemyIdList.Count > 0 ? BattleEnemyIdList[0] : null;
 
+        /// <summary>
+        /// プレイヤーが操作するキャラ（enemies.json の id）。ふつうは null（主人公で戦う）。
+        /// なーちゃんの駅前カップなど（<see cref="EventDef.PlayAs"/>）。相手が <see cref="GameDatabase.PlayerAsEnemyId"/> なら主人公と戦う。
+        /// </summary>
+        public string PlayAsEnemyId => Event?.PlayAs;
+
         /// <summary>会話がある。</summary>
         public bool HasDialogue => Dialogue != null;
 

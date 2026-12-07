@@ -1,0 +1,62 @@
+{
+  "id": "dlg_nana_trade_otaku",
+  "nodes": [
+    {
+      "id": "o1",
+      "text": "アニメショップの店先。水色のペンライトを持った男が、限定アクスタを自慢げに眺めていた。",
+      "background": "anime_shop"
+    },
+    {
+      "id": "o2",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あっ……『まじかる☆すぴか』の限定アクスタ。……本物だ。"
+    },
+    {
+      "id": "o3",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "フッ。世界に100個しかない一品でござる。譲る気は、毛頭ないでござるよ。"
+    },
+    {
+      "id": "o4",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "……これと、交換してくれない？"
+    },
+    {
+      "id": "o5",
+      "text": "なーちゃんが、るんの非売品ステッカーを差し出した。"
+    },
+    {
+      "id": "o6",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "な、なななな……！　るんたんの、ライブ取材限定ステッカー!?　なぜそれを!?"
+    },
+    {
+      "id": "o7",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "……くっ。持ってけでござる！"
+    },
+    {
+      "id": "o8",
+      "text": "本物の限定アクスタを手に入れた。",
+      "se": "se_exp_up"
+    },
+    {
+      "id": "o9",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……ほんとに、本物だ。"
+    },
+    {
+      "id": "o10",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "チェキが、ステッカーになって、アクスタになった。……わらしべ長者みたい。",
+      "end": true
+    }
+  ]
+}

@@ -2564,5 +2564,446 @@
         }
       ]
     }
+  },
+  {
+    "id": "ev_nana_meet",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "anime_shop",
+    "dayMin": 5,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "town_tour_done"
+      ],
+      "flagsForbidden": [
+        "met_nana",
+        "nana_closed"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "repeatable": true,
+    "dialogueId": "dlg_nana_meet",
+    "battle": "en_nana",
+    "winDialogueId": "dlg_nana_meet_win",
+    "loseDialogueId": "dlg_nana_meet_lose",
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "met_nana"
+      ],
+      "affection": {
+        "nana": 3
+      },
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_goods",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "anime_shop",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_nana"
+      ],
+      "flagsForbidden": [
+        "nana_closed",
+        "nana_goods_heard"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_goods",
+    "effects": {
+      "setFlags": [
+        "nana_goods_heard"
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_maid",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_goods_heard"
+      ],
+      "flagsForbidden": [
+        "nana_closed",
+        "nana_maid_heard"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_maid",
+    "effects": {
+      "setFlags": [
+        "nana_maid_heard"
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_alone",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "denkigai",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_maid_heard"
+      ],
+      "flagsForbidden": [
+        "nana_closed",
+        "nana_alone_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_alone",
+    "effects": {
+      "setFlags": [
+        "nana_alone_done"
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_hospital",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "dayMin": 16,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "lime_nana"
+      ],
+      "flagsForbidden": [
+        "nana_hospital",
+        "nana_bad"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 100,
+    "dialogueId": "dlg_nana_hospital",
+    "effects": {}
+  },
+  {
+    "id": "ev_nana_maid_work",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "maid_cafe",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_maid_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_maid_work",
+    "effects": {
+      "setFlags": [
+        "nana_maid_done",
+        "nana_item_cheki"
+      ],
+      "affection": {
+        "nana": 5
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_trade_shal",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_item_cheki"
+      ],
+      "flagsForbidden": [
+        "nana_item_sticker"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_trade_shal",
+    "effects": {
+      "setFlags": [
+        "nana_item_sticker"
+      ],
+      "affection": {
+        "nana": 4
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_trade_otaku",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "anime_shop",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_item_sticker"
+      ],
+      "flagsForbidden": [
+        "nana_goods_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_nana_trade_otaku",
+    "effects": {
+      "setFlags": [
+        "nana_goods_done"
+      ],
+      "affection": {
+        "nana": 5
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_cup_3",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 18,
+    "dayMax": 18,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_cup_4",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 25,
+    "dayMax": 25,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_cup_5",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 32,
+    "dayMax": 32,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {},
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_couple",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "after",
+    "dayMin": 1,
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "nana_maid_done",
+        "nana_goods_done",
+        "nana_cup_won"
+      ],
+      "flagsForbidden": [
+        "couple_nana"
+      ],
+      "affectionMin": null
+    },
+    "priority": 700,
+    "dialogueId": "dlg_nana_couple",
+    "effects": {
+      "setFlags": [
+        "couple_nana"
+      ],
+      "affection": {
+        "nana": 10
+      },
+      "train": [
+        {
+          "exp": 13,
+          "cost": 3
+        }
+      ],
+      "grantAbilities": [
+        "ab_isshou"
+      ]
+    }
   }
 ]

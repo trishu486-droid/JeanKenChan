@@ -350,8 +350,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: fbc41f51640daca49a392796bdff23f3, type: 3}
   - Key: gym_sparring
     Texture: {fileID: 2800000, guid: 0f3af7064f263ce44a40351fc2e53628, type: 3}
-  - Key: hospital_rooftop
-    Texture: {fileID: 2800000, guid: 9282102bd75bed24dac08c5f668703f9, type: 3}
   - Key: hospital_room
     Texture: {fileID: 2800000, guid: 354adf8ff1a8b914ea7df48888996524, type: 3}
   - Key: junk_shop

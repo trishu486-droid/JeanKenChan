@@ -256,7 +256,7 @@ Character: a cheerful, adorable 20-year-old woman who loves rock-paper-scissors 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**入院着：病室・屋上の勝負。通常の立ち絵を貼って（hospital_normal）**
+**入院着：病室の場面。通常の立ち絵を貼って（hospital_normal）**
 
 ```
 Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a loose light-blue pajama-style hospital gown top and matching pants with a faint check pattern, a pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her back, leaning forward a little with a cheeky grin, as if nothing were wrong. A slightly paler complexion, but still bright and cute, not sickly. Plain solid light gray background.
@@ -789,12 +789,6 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 
 なーちゃんと出会う場所。架空のアニメショップと、店先のガチャの列。実在のチェーン（店名・ロゴ・店の色）に似せない。1回目は窓の中に有名キャラに似たぬいぐるみが入り、看板に英字が出たので書き足した。ファイル名：Backgrounds/anime_shop.png
 
-#### 病院の屋上（夕方・なーちゃんの山場）
-
-```
-Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The rooftop of a large city hospital in Japan at sunset in late summer. White laundry sheets drying on lines and swaying in the wind, a chain-link fence, a bench, and the city skyline spread out below under an orange and purple sky. Quiet and bittersweet. No people. No readable text. 16:9 landscape.
-```
-
 #### 留置所の面会室（ワフワフさんとの面会）
 
 ```
@@ -1170,54 +1164,6 @@ Early summer morning, just after dawn, in front of the tall black wrought-iron g
 ```
 
 解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png
-
-##### 1日だけアイドル（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A small underground live venue with a low stage, pastel stage lights and haze. The young woman from the attached image stands alone at the center of the stage in a cute homemade idol costume: a yellow frilly dress with sunflower decorations, her light brown side ponytail with the big yellow scrunchie, a microphone in her hand, singing her heart out with a nervous but radiant smile. The thin white hospital wristband is still on her left wrist. Only a handful of people in the audience, dark silhouettes seen from behind; one of them, the hero, raises a single yellow glow stick. No text or logos.
-```
-
-嘘「元アイドル」を1日だけ本当にする場面。ファイル名：Backgrounds/cg_nana_idol.png
-
-##### 峠の流れ星（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A mountain pass viewpoint above a huge, glittering city at night, a deep blue sky full of stars. The young woman from the attached image and the hero sit side by side on the guardrail, seen from behind at a slight angle, looking up as a shooting star streaks across the sky. She points up at it with one hand; her other hand rests on the rail close to his. The thin white hospital wristband on her left wrist catches the faint light. Quiet, beautiful and a little lonely. No text or logos.
-```
-
-嘘「宇宙人の生き残り」の場面。「迎え、来なかったね」。ファイル名：Backgrounds/cg_nana_star.png
-
-##### 屋上の本気勝負（なーちゃん）
-
-貼るもの：なーちゃんの入院着の立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-The rooftop of a large city hospital at sunset in late summer: white sheets swaying on laundry lines, a chain-link fence, the city skyline below under an orange and purple sky. The young woman from the attached image, in a light-blue hospital gown with a pale-yellow cardigan over her shoulders, faces the hero across the rooftop. Both hold out a clenched fist at the same moment, at the count just before throwing their hands in rock-paper-scissors. Her eyes are fierce, joyful and completely serious, tears at the corners, grinning to show her small fang; the wind blows her ponytail. The hero is seen from behind over his shoulder. Dynamic and emotional, like the final match of a sports anime. No text or logos.
-```
-
-山場。手を出す直前のこぶし同士にして、勝ち負けを絵で決めない。ファイル名：Backgrounds/cg_nana_rooftop.png
-
-##### 来年の夏も（なーちゃん）
-
-貼るもの：なーちゃんの立ち絵
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-A late-summer evening in front of an anime goods shop in the electric town: a long row of colorful capsule toy machines under the awning, their domes glowing in warm orange light, a small bench. The young woman from the attached image, in her usual yellow T-shirt and denim overall skirt, stands beside the capsule machines with one small capsule in her other hand, and holds out her fist toward the viewer as if challenging them to rock-paper-scissors, just like when they first met, smiling brightly with teary eyes. The thin white hospital wristband is on her left wrist. Bittersweet and warm. No text or logos.
-```
-
-結末の案A（「来年の夏も勝負しようね」）。結末が変わったら直す。ファイル名：Backgrounds/cg_nana_promise.png
 
 #### 節目の一枚絵
 

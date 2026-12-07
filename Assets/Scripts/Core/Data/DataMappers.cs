@@ -303,6 +303,7 @@ namespace JeanKenChan.Core.Data
                 BattleEnemyIds = BattleSequence(json, itemPath),
                 BattlePool = JsonFields.StringList(json, "battlePool", itemPath),
                 BattleMusic = JsonFields.OptionalString(json, "battleMusic", itemPath),
+                PlayAs = JsonFields.OptionalString(json, "playAs", itemPath),
                 BattleGuide = BattleGuide(json, itemPath),
                 WinEffects = Effects(JsonFields.ObjectMember(json, "onWin", itemPath), itemPath),
                 LoseEffects = Effects(JsonFields.ObjectMember(json, "onLose", itemPath), itemPath),
@@ -315,6 +316,11 @@ namespace JeanKenChan.Core.Data
             if (def.BattleMusic != null && !def.HasBattle)
             {
                 throw new DataLoadException("\"battleMusic\" はバトルのあるイベントにだけ書けます。", itemPath);
+            }
+
+            if (def.PlayAs != null && !def.HasBattle)
+            {
+                throw new DataLoadException("\"playAs\" はバトルのあるイベントにだけ書けます。", itemPath);
             }
 
             if (def.BattleGuide.Count > 0 && !def.HasBattle)

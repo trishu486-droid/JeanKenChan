@@ -138,6 +138,25 @@ namespace JeanKenChan.Core.Data
             return enemy;
         }
 
+        /// <summary>
+        /// イベントの相手に書くと「主人公が相手になる」id（<see cref="Events.EventDef.PlayAs"/> のあるイベントだけ）。
+        /// </summary>
+        public const string PlayerAsEnemyId = "player";
+
+        /// <summary>
+        /// 相手の <see cref="Fighter"/>。<see cref="PlayerAsEnemyId"/> なら、今の主人公（おまかせ編成）を相手にする。
+        /// 画面で主人公の手組みを使うなら、Unity 側でジャケッチの編成から作ってよい。
+        /// </summary>
+        public Fighter BuildOpponentFighter(string enemyId, GameProgress progress)
+        {
+            if (enemyId == PlayerAsEnemyId)
+            {
+                return BuildPlayerFighter(progress, progress.PlayerDisplayName);
+            }
+
+            return BuildEnemyFighter(enemyId);
+        }
+
         /// <summary>固定データから対戦相手の <see cref="Fighter"/> を組み立てる。</summary>
         public Fighter BuildEnemyFighter(string enemyId)
         {

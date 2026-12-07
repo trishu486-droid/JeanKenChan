@@ -198,12 +198,13 @@
   {
     "id": "ab_isshou",
     "name": "一生のお願い",
-    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの特典（ルートはこれから）。",
+    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの彼氏になるともらえる。",
     "cost": 6,
     "trigger": "lastStand",
     "percent": 50,
     "obtain": {
-      "type": "none"
+      "type": "event",
+      "eventId": "ev_nana_couple"
     }
   }
 ]

@@ -118,8 +118,23 @@ namespace JeanKenChan.Core.Data
                     errors.Add("イベント " + def.Id + ": ぶらつき先 " + def.Place + " がありません。");
                 }
 
+                if (def.PlayAs != null && !database.Enemies.ContainsKey(def.PlayAs))
+                {
+                    errors.Add("イベント " + def.Id + ": 操作するキャラ（playAs）" + def.PlayAs + " が enemies.json にいません。");
+                }
+
                 foreach (var enemyId in def.BattleEnemyIds.Concat(def.BattlePool))
                 {
+                    if (enemyId == GameDatabase.PlayerAsEnemyId)
+                    {
+                        if (def.PlayAs == null)
+                        {
+                            errors.Add("イベント " + def.Id + ": 相手の \"player\"（主人公）は、\"playAs\" のあるイベントにだけ書けます。");
+                        }
+
+                        continue;
+                    }
+
                     if (!database.Enemies.ContainsKey(enemyId))
                     {
                         errors.Add("イベント " + def.Id + ": 対戦相手 " + enemyId + " がありません。");

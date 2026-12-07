@@ -1,0 +1,45 @@
+{
+  "id": "dlg_nana_cup",
+  "nodes": [
+    {
+      "id": "c1",
+      "text": "日曜の駅前広場。今日の駅前ジャンブレカップには、なーちゃんが出る。",
+      "background": "street_square"
+    },
+    {
+      "id": "c2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　本日の駅前ジャンブレカップ、病院から外出許可をもぎ取ってきた挑戦者がいます！"
+    },
+    {
+      "id": "c3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "七海 夏希！　……今日は、嘘じゃなくて、ほんとに優勝しにきました！"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "俺も出る。……決勝で待ってるからな。"
+    },
+    {
+      "id": "c5",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "えっ、お兄さんも出るの!?"
+    },
+    {
+      "id": "c6",
+      "speaker": "player",
+      "text": "手加減したら、本当の優勝にならないだろ。"
+    },
+    {
+      "id": "c7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……うん。じゃあ、本気でいくから！",
+      "end": true
+    }
+  ]
+}

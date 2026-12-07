@@ -1,0 +1,32 @@
+{
+  "id": "dlg_epilogue_nana_normal",
+  "nodes": [
+    {
+      "id": "e1",
+      "text": "夏休みの終わり。病室の窓の外で、遠くの花火が上がっていた。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "e2",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "……結局、ぜんぶは本当にできなかったね。"
+    },
+    {
+      "id": "e3",
+      "speaker": "player",
+      "text": "まだ、終わってないだろ。"
+    },
+    {
+      "id": "e4",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……うん。じゃあ、続きは、またあした。"
+    },
+    {
+      "id": "e5",
+      "text": "ベッドの横の椅子で、花火が終わるまで、ずっと手をにぎっていた。",
+      "end": true
+    }
+  ]
+}

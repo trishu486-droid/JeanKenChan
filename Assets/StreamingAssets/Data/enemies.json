@@ -494,5 +494,54 @@
       "wp_pa_harite"
     ],
     "strategy": "counting"
+  },
+  {
+    "id": "en_nana",
+    "name": "なーちゃん",
+    "maxHp": 70,
+    "hands": {
+      "gu": {
+        "level": 2
+      },
+      "choki": {
+        "level": 1
+      },
+      "pa": {
+        "level": 2
+      }
+    },
+    "critical": 5,
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push"
+    ],
+    "strategy": "simple"
+  },
+  {
+    "id": "en_nana_cup",
+    "name": "なーちゃん",
+    "maxHp": 220,
+    "hands": {
+      "gu": {
+        "level": 6
+      },
+      "choki": {
+        "level": 5
+      },
+      "pa": {
+        "level": 6
+      }
+    },
+    "critical": 10,
+    "deck": [
+      "wp_gu_jab",
+      "wp_gu_straight",
+      "wp_choki_cut",
+      "wp_choki_bind",
+      "wp_pa_push",
+      "wp_pa_harite"
+    ],
+    "strategy": "simple"
   }
 ]
