@@ -665,10 +665,10 @@ BACKGROUNDS = [
      "A tiny, freshly rented one-room apartment (a Japanese 1K flat) in an ordinary building in a big Japanese city, on a "
      "bright summer morning. Almost empty: bare white walls, light wood-look flooring, a few unopened cardboard boxes, a "
      "folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a "
-     "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line with a plain silver commuter train with a "
-     "thin sky-blue stripe, under a "
+     "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line with a plain silver commuter train with "
+     "no colored stripe, under a "
      "blue sky. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
-     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジの帯など）にしない。ファイル名：Backgrounds/mea_room.png"),
+     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジや水色の帯など）にしない。2026-12-07 に取り込んだ絵は電車が銀に水色の帯で出た（ロゴも文字も無いのでそのまま使う）。ファイル名：Backgrounds/mea_room.png"),
 ]
 
 FINISHING = [
