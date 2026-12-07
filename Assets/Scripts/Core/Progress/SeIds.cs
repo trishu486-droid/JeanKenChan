@@ -29,10 +29,7 @@ namespace JeanKenChan.Core.Progress
         /// <summary>経験値が減った（能力が下がった）。</summary>
         public const string ExpDown = "se_exp_down";
 
-        /// <summary>
-        /// 手のレベルが上がった（レベルアップの演出。2026-12-07）。音はまだ。作ったら取り込んで All に足す。
-        /// 無いあいだは <see cref="ExpUp"/> で代わりに鳴らす。
-        /// </summary>
+        /// <summary>手のレベルが上がった（レベルアップの演出。2026-12-07）。</summary>
         public const string LevelUp = "se_level_up";
 
         // ---- ジャケッチ（2026-12-06。音はまだ。本人が選んだら取り込んで All に足す） ----
@@ -94,7 +91,7 @@ namespace JeanKenChan.Core.Progress
         /// <summary>効果音の id すべて。</summary>
         public static readonly IReadOnlyList<string> All = new[]
         {
-            Cursor, Scene, Notice, ExpUp, ExpDown,
+            Cursor, Scene, Notice, ExpUp, ExpDown, LevelUp,
             LimeMessage, LimeCall, LimeAnswer, LimeHangup,
             GuMain, GuSub, GuPaSpecial, ChokiMain, ChokiSub, ChokiSpecial, PaMainSub,
             Fall, RunAway, TanukiSneak,

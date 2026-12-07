@@ -6,6 +6,7 @@
     {"id": "se_notice",        "src": "UPLOADS/f52378c5-____________________.mp3", "label": "お知らせ（何かが解放された）", "group": "se", "from": "魔王魂「チャイム13」(maou_se_chime13)"},
     {"id": "se_exp_up",        "src": "UPLOADS/234d82af-_____.mp3",                "label": "経験値獲得",              "group": "se", "from": "効果音ラボ"},
     {"id": "se_exp_down",      "src": "UPLOADS/633a8cac-_____.mp3",                "label": "経験値消失",              "group": "se",   "from": "効果音ラボ「クイズ不正解1」"},
+    {"id": "se_level_up",      "src": "UPLOADS/se_level_up_mix.wav",               "label": "レベルアップ",             "group": "se",   "from": "効果音ラボ「ステータス上昇魔法2」（頭の無音0.045秒を切る）に「シャキーン1」を0.3秒あと・音量70%で重ね、1.9秒から0.25秒でフェードアウト（ffmpeg の amix）。重ねた音は Art/Source/audio/se_level_up.wav、元の2つは se_level_up_part_*.mp3"},
     {"id": "se_lime_message",  "src": "UPLOADS/69aeab96-_______.mp3",              "label": "ライムの着信音",           "group": "se",   "from": "効果音ラボ「携帯電話の着信音」"},
     {"id": "se_lime_call",     "src": "UPLOADS/b5765722-_________.mp3",            "label": "ライムの呼び出し",          "group": "se",   "loop": true, "from": "効果音ラボ"},
     {"id": "se_lime_answer",   "src": "UPLOADS/421d8e76-LINE___.mp3",              "label": "LINEに出る",              "group": "ui", "from": "効果音ラボ"},

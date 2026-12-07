@@ -33,6 +33,8 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 1369144febc6ef84bb4645d9f1f6d245, type: 3}
   - Key: se_gu_sub
     Clip: {fileID: 8300000, guid: 5bf8cd654004be243a56eff12282293e, type: 3}
+  - Key: se_level_up
+    Clip: {fileID: 8300000, guid: ef2fa0b329ec41d4947a491a1d6b8aeb, type: 3}
   - Key: se_lime_answer
     Clip: {fileID: 8300000, guid: 71fb3843314be6447b0b09be53030ced, type: 3}
   - Key: se_lime_call
