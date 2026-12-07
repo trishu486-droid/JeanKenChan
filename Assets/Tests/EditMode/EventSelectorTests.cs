@@ -65,6 +65,28 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void everyDaysの日だけ起き_ほかの日は次の候補になる()
+        {
+            var shal = Event("ev_shal", priority: 10, dayMin: 7, repeatable: true);
+            shal.EveryDays = 3;
+            var match = Event("ev_match", priority: 5, repeatable: true);
+            var selector = new EventSelector(new List<EventDef> { shal, match });
+            var progress = new GameProgress();
+
+            foreach (var day in new[] { 7, 10, 13 })
+            {
+                progress.SetCalendar(new GameCalendar(null, day));
+                Assert.That(selector.Select("convenience_store", progress).Id, Is.EqualTo("ev_shal"), "day " + day);
+            }
+
+            foreach (var day in new[] { 1, 6, 8, 9, 11, 12 })
+            {
+                progress.SetCalendar(new GameCalendar(null, day));
+                Assert.That(selector.Select("convenience_store", progress).Id, Is.EqualTo("ev_match"), "day " + day);
+            }
+        }
+
+        [Test]
         public void 昼夜の2行動制では昼夜の指定を守る()
         {
             var selector = new EventSelector(new List<EventDef> { Event("ev_night", slot: TimeSlot.Night) });

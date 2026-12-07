@@ -1475,7 +1475,7 @@
   {
     "id": "ev_shal_meet",
     "type": "story",
-    "place": "denkigai",
+    "place": "street_square",
     "dayMin": 7,
     "dayMax": 50,
     "conditions": {
@@ -1505,9 +1505,10 @@
   {
     "id": "ev_shal_talk",
     "type": "story",
-    "place": "park",
+    "place": "street_square",
     "dayMin": 1,
     "dayMax": 60,
+    "everyDays": 3,
     "conditions": {
       "flagsRequired": [
         "met_shal"
@@ -1515,7 +1516,7 @@
       "flagsForbidden": [],
       "affectionMin": null
     },
-    "priority": 5,
+    "priority": 10,
     "dialogueId": "dlg_shal_talk",
     "repeatable": true,
     "effects": {

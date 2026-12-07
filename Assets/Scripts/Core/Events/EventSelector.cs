@@ -110,6 +110,11 @@ namespace JeanKenChan.Core.Events
                 return false;
             }
 
+            if (def.EveryDays > 1 && (calendar.Day - def.DayMin) % def.EveryDays != 0)
+            {
+                return false;
+            }
+
             if (def.Weekdays != null && def.Weekdays.Count > 0)
             {
                 var matchesWeekday = false;

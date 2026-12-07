@@ -80,15 +80,6 @@
     "trainsHand": "pa"
   },
   {
-    "id": "park",
-    "name": "公園",
-    "parent": "denkigai",
-    "requiredFlags": [
-      "met_shal"
-    ],
-    "gain": {}
-  },
-  {
     "id": "maid_cafe",
     "name": "コンカフェ",
     "parent": "denkigai",

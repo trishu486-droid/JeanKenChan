@@ -640,10 +640,6 @@ BACKGROUNDS = [
      "A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports "
      "cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with "
      "stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.", None),
-    ("公園（昼・しゃる）", "park",
-     "A small park tucked behind the main street of a Japanese electric town on a bright summer day, tall buildings visible over the trees. A bench under a large tree, a "
-     "drinking fountain, pigeons on the ground, dappled sunlight through the leaves. Cheerful and warm. No people. No "
-     "readable text. 16:9 landscape.", None),
     ("ファミレス（昼・井上）", "family_restaurant",
      "The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, "
      "sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. "

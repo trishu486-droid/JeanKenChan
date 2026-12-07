@@ -603,8 +603,10 @@ namespace JeanKenChan.Tests
             var selector = new EventSelector(database.EventList);
             var progress = new GameProgress();
             progress.Flags.Add("tutorial_done");
+            progress.Flags.Add("met_shal"); // 出会う前は、7日目以降の最初の駅前広場がしゃるとの出会いになる（下の別のテスト）
 
             var cups = 0;
+            var shalTalks = 0;
             for (var day = 1; day <= 60; day++)
             {
                 progress.SetCalendar(new GameCalendar(null, day, TimeSlot.Day));
@@ -618,7 +620,13 @@ namespace JeanKenChan.Tests
                 // 最初の日曜（4日目）は王者が飛び入りする強制イベント、39・46・53・60日目は RSPトーナメントなので、カップは無い
                 var isCup = def.Id.StartsWith("ev_street_cup_");
                 Assert.That(isCup, Is.EqualTo(day == 11 || day == 18 || day == 25 || day == 32), day + "日目");
-                if (isCup)
+                if (def.Id == "ev_shal_talk")
+                {
+                    // しゃるの撮影は3日に1回（1・4・7…日目）。大会の日は大会が先
+                    Assert.That((day - 1) % 3, Is.EqualTo(0), day + "日目にしゃるの会話");
+                    shalTalks++;
+                }
+                else if (isCup)
                 {
                     cups++;
                     Assert.That(def.BattleEnemyIds.Count, Is.EqualTo(3), "3人抜き");
@@ -630,6 +638,29 @@ namespace JeanKenChan.Tests
             }
 
             Assert.That(cups, Is.EqualTo(4));
+            Assert.That(shalTalks, Is.GreaterThan(10));
+        }
+
+        [Test]
+        public void しゃるとは7日目以降の駅前広場で出会い_そのあとは3日に1回撮影の会話になる()
+        {
+            var database = Load();
+            var selector = new EventSelector(database.EventList);
+            var progress = new GameProgress();
+            progress.Flags.Add("tutorial_done");
+
+            progress.SetCalendar(new GameCalendar(null, 6, TimeSlot.Day));
+            Assert.That(selector.Select("street_square", progress).Id, Does.StartWith("ev_street_match_"), "6日目はまだ出会わない");
+
+            progress.SetCalendar(new GameCalendar(null, 8, TimeSlot.Day));
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_meet"));
+            Assert.That(database.Places.ContainsKey("park"), Is.False, "公園はやめた");
+
+            progress.Flags.Add("met_shal");
+            progress.SetCalendar(new GameCalendar(null, 9, TimeSlot.Day));
+            Assert.That(selector.Select("street_square", progress).Id, Does.StartWith("ev_street_match_"));
+            progress.SetCalendar(new GameCalendar(null, 10, TimeSlot.Day));
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_talk"));
         }
 
         [Test]
@@ -639,6 +670,7 @@ namespace JeanKenChan.Tests
             var selector = new EventSelector(database.EventList);
             var progress = new GameProgress();
             progress.Flags.Add("tutorial_done");
+            progress.Flags.Add("met_shal");
 
             int MaxHpAt(int day)
             {
@@ -652,7 +684,8 @@ namespace JeanKenChan.Tests
                 return max;
             }
 
-            Assert.That(MaxHpAt(10), Is.LessThan(MaxHpAt(30)));
+            // しゃるの撮影（3日に1回）にならない日で比べる
+            Assert.That(MaxHpAt(12), Is.LessThan(MaxHpAt(30)));
             Assert.That(MaxHpAt(30), Is.LessThan(MaxHpAt(50)));
         }
 
