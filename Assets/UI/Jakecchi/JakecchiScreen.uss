@@ -677,9 +677,9 @@
 .jk-guide-bubble {
     position: absolute;
     left: 680px;
-    top: 30px;
+    top: 20px;
     width: 760px;
-    height: 164px;
+    height: 150px;
 }
 
 .jk-guide-texts {

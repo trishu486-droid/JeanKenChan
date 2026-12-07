@@ -216,8 +216,29 @@ namespace JeanKenChan.Core
             Progress = progress ?? new GameProgress();
             _random = random ?? new XorShiftRandom(unchecked((int)DateTime.Now.Ticks));
             _selector = new EventSelector(Database.EventList);
+            ForgetRemovedData(Database, Progress);
             WeaponUnlockService.GrantInitial(Database.WeaponList, Progress);
             AbilityUnlockService.GrantInitial(Database.AbilityList, Progress);
+        }
+
+        /// <summary>
+        /// 前のセーブにあって、今のデータから消えたアーツ・チャームを持っていないことにする（2026-12-08）。
+        /// 例：チャーム「倍返し」（ab_baigaeshi）を「おかわり」に替えたとき。残っているとデッキを組むところで止まる。
+        /// </summary>
+        public static void ForgetRemovedData(GameDatabase database, GameProgress progress)
+        {
+            if (database == null || progress == null)
+            {
+                return;
+            }
+
+            progress.OwnedWeaponIds.RemoveWhere(id => !database.Weapons.ContainsKey(id));
+            progress.DeckWeaponIds.RemoveAll(id => !database.Weapons.ContainsKey(id));
+            progress.OwnedAbilityIds.RemoveWhere(id => !database.Abilities.ContainsKey(id));
+            if (progress.EquippedAbilityId != null && !database.Abilities.ContainsKey(progress.EquippedAbilityId))
+            {
+                progress.EquippedAbilityId = null;
+            }
         }
 
         public GameDatabase Database { get; }
