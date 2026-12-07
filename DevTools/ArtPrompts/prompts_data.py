@@ -501,23 +501,25 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="master", name="ご主人様（富豪）", full="（名前は未定）", age=58, role="攻略対象外・めあを住み込みのメイドにしている富豪（見た目は仮）",
-        color=("象牙色と金", "#C9B37E"), point="宝石を鑑定するルーペ（人も「品定め」する目）",
+        id="master", name="ご主人様（富豪）", full="（名前は未定）", age=28, role="攻略対象外・めあを住み込みのメイドにしている若い富豪（見た目は仮）",
+        color=("黒とワインレッド", "#6E1F2E"), point="宝石を鑑定するルーペ（人も「品定め」する目）",
         pos="his",
-        pose=("standing very straight with one hand resting on the silver head of a black walking cane, the other hand "
+        pose=("standing elegantly with his weight on one leg, one gloved hand in his trouser pocket, the other hand "
               "holding a small jeweler's loupe up near one eye, looking at the viewer as if appraising an object."),
-        body=("a wealthy, eccentric collector in his late 50s who treats people like items in his collection. Tall and "
-              "thin, with neatly combed-back silver hair, a thin silver mustache and pale gray eyes. A polite, "
-              "refined smile that never reaches his eyes; elegant but quietly unsettling. An immaculate ivory three-piece "
-              "suit with a gold pocket-watch chain, a dark wine-red cravat, white gloves, and polished black shoes. "
-              "He clearly looks his age, not young: fine lines around his eyes and mouth, slightly hollow cheeks. "
-              "Realistic, dignified older-man features, not a cartoon villain and not grotesque. An original design, "
-              "not resembling any famous anime or manga character."),
+        body=("a strikingly handsome, wealthy young heir in his late 20s and an eccentric collector who treats people "
+              "like items in his collection. Tall and slim. Glossy black hair, a little long, swept back with a few loose "
+              "strands falling over his forehead and tied in a short low ponytail. Sharp, cool pale-gray eyes and a "
+              "polite, charming smile that never reaches his eyes; elegant, magnetic and quietly unsettling. A tailored "
+              "black three-piece suit with a dark wine-red waistcoat, a gold pocket-watch chain, a black silk cravat with "
+              "a small wine-red jewel pin, white gloves, polished black shoes, and a long black coat draped over his "
+              "shoulders like a cape. An original design, not resembling any famous anime or manga character."),
         expressions=[],
         extras=[],
-        chibi=("the same silver hair and mustache, the ivory three-piece suit, the walking cane and the loupe", "pa"),
-        note=("めあの話の「ご主人様」。人物像と名前はまだ仮（何でも集めるコレクターで、人もコレクションとして扱う）。"
-              "暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る"),
+        chibi=("the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, "
+               "the coat over his shoulders, and the loupe", "pa"),
+        note=("めあの話の「ご主人様」。かっこいい若い富豪（20代後半）。人物像と名前はまだ仮（何でも集めるコレクターで、"
+              "人もコレクションとして扱う）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
+              "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場でジャンブレの勝負を入れるときだけ要る"),
     ),
     dict(
         id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
@@ -758,7 +760,7 @@ STANDING_ORDER = [
     ("koyama", "かっこいい若社長。悪人顔にしない。59日目の目が青く光る差分も作る"),
     ("prince", "本戦1回戦。ネタ寄り"),
     ("kazumi", "準決勝"),
-    ("master", "めあの「ご主人様」。見た目は仮。悪人顔にしすぎない"),
+    ("master", "めあの「ご主人様」。かっこいい20代後半。見た目は仮"),
     ("otaku", "るんのルートの相手。実在の人や団体をからかう感じにしない"),
     ("announcer", "大会の実況"),
     ("clerk", "ファミレスの店員"),
@@ -1574,9 +1576,9 @@ EXPRESSION_SETS = {
     ],
     "master": [
         ("薄笑い", "smile", "a thin, polite smile that does not reach his eyes",
-         "both hands resting on the head of his cane in front of him"),
+         "one hand on his chest in a slight, theatrical bow, the loupe dangling from a gold chain in the other hand"),
         ("冷たい", "cold", "cold, emotionless eyes looking down at the viewer, no smile at all",
-         "slowly pulling on one white glove, the cane hooked over his arm"),
+         "slowly pulling on one white glove, chin raised"),
     ],
     "champion": [
         ("わずかに笑う", "calm", "a thin, almost invisible smile", "arms still crossed, chin slightly raised"),
@@ -1660,7 +1662,7 @@ KEEP_DETAILS = {
     "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch",
     "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
     "otaku": "messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters",
-    "master": "neatly combed-back silver hair; thin silver mustache; pale gray eyes; ivory three-piece suit; gold pocket-watch chain; wine-red cravat; white gloves; black walking cane",
+    "master": "glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders",
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
 
