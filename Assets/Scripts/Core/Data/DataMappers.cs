@@ -63,9 +63,17 @@ namespace JeanKenChan.Core.Data
                 var step = new JakecchiGuideStep
                 {
                     Task = task,
+                    Id = JsonFields.OptionalString(members[i], "id", stepPath),
                     Speaker = JsonFields.OptionalString(members[i], "speaker", stepPath, "aki"),
                     Text = JsonFields.OptionalString(members[i], "text", stepPath),
+                    SelectText = JsonFields.OptionalString(members[i], "selectText", stepPath),
+                    DoneText = JsonFields.OptionalString(members[i], "doneText", stepPath),
                 };
+
+                if (task == JakecchiGuideTask.Close && (step.Id != null || step.SelectText != null || step.DoneText != null))
+                {
+                    throw new DataLoadException("\"close\" の歩に書けるのは \"text\" と \"speaker\" だけです。", stepPath);
+                }
 
                 var handId = JsonFields.OptionalString(members[i], "hand", stepPath);
                 var slotId = JsonFields.OptionalString(members[i], "slot", stepPath);
@@ -77,6 +85,7 @@ namespace JeanKenChan.Core.Data
                 if (handId != null)
                 {
                     step.Hand = ParseHand(handId, stepPath);
+                    step.HandGiven = true;
                 }
 
                 if (slotId != null)
@@ -88,6 +97,7 @@ namespace JeanKenChan.Core.Data
                     }
 
                     step.Slot = slot;
+                    step.SlotGiven = true;
                 }
 
                 steps.Add(step);

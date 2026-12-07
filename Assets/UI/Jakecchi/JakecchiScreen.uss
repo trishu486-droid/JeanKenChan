@@ -706,6 +706,17 @@
     white-space: normal;
 }
 
+/* 「これでOKだ！」のところ：右下の ▼（決定キーかクリックで次へ） */
+.jk-guide-next {
+    position: absolute;
+    right: 22px;
+    bottom: 10px;
+    margin: 0;
+    padding: 0;
+    font-size: 26px;
+    color: rgb(76, 214, 106);
+}
+
 .jk-guide-pick {
     transition-property: scale;
     transition-duration: 0.4s;

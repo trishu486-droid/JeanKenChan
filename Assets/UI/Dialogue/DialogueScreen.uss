@@ -499,21 +499,22 @@
     background-color: rgb(255, 255, 255);
 }
 
+/* 2026-12-08：ちびと後光は会話の欄（上の端 770）より上に収める（本人「下のチャットに被っちゃってる」） */
 .dlg-lv-aura {
     position: absolute;
-    left: 672px;
-    top: 461px;
-    width: 576px;
-    height: 576px;
+    left: 740px;
+    top: 400px;
+    width: 440px;
+    height: 440px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
 .dlg-lv-chibi {
     position: absolute;
-    left: 810px;
-    top: 470px;
-    width: 300px;
-    height: 400px;
+    left: 855px;
+    top: 482px;
+    width: 210px;
+    height: 280px;
     -unity-background-scale-mode: scale-to-fit;
     background-position-y: bottom;
 }
@@ -529,7 +530,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 100px;
+    top: 60px;
     align-items: center;
     rotate: -4deg;
 }
@@ -586,7 +587,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 400px;
+    top: 340px;
     flex-direction: row;
     justify-content: center;
     rotate: -4deg;

@@ -126,7 +126,7 @@ namespace JeanKenChan.Game.Jakecchi
             _leftCursor = 0;
             _listFocused = false;
             SetVisible(_root, true);
-            SkipImpossibleSteps();
+            StartStep();
             RefreshAll(-1);
         }
 
@@ -263,6 +263,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void MoveCursor(int delta)
         {
+            if (!GuideAllowsMove)
+            {
+                return;
+            }
+
             if (_listFocused)
             {
                 if (_rows.Count > 0)
@@ -278,6 +283,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void Confirm()
         {
+            if (GuideTakeDone())
+            {
+                return;
+            }
+
             if (!_listFocused)
             {
                 FocusList();
@@ -299,28 +309,28 @@ namespace JeanKenChan.Game.Jakecchi
             }
         }
 
-        /// <summary>←：左の列なら前の手へ。一覧の中なら左の列へもどる。</summary>
+        /// <summary>←：左の列なら前の手へ。一覧の中なら左の列へもどる（案内の途中はもどらない）。</summary>
         private void Left()
         {
-            if (_listFocused)
-            {
-                Back();
-            }
-            else
+            if (!_listFocused)
             {
                 SwitchHand(-1);
             }
-        }
-
-        private void Back()
-        {
-            if (_listFocused)
+            else if (GuideAllowsLeaveList)
             {
                 _listFocused = false;
                 SePlayer.Play(SeIds.Cursor);
                 RefreshAll(-1);
             }
-            else if (!GuideAllowsClose)
+        }
+
+        /// <summary>
+        /// もどる（「もどる」ボタン・Esc・Backspace・右クリック）：どこにカーソルがあっても、ジャケッチをとじて前の画面へ
+        /// （2026-12-08・本人「元の画面固定でいい」。前は一覧の中だと左の列へもどるだけだった）。案内の途中はとじない。
+        /// </summary>
+        private void Back()
+        {
+            if (!GuideAllowsClose)
             {
                 // 案内の途中はとじられない
                 SePlayer.Play(SeIds.Cursor);
@@ -345,6 +355,11 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void SelectHand(Hand hand)
         {
+            if (!GuideAllowsHand(hand))
+            {
+                return;
+            }
+
             if (hand != _hand)
             {
                 SePlayer.Play(SeIds.Cursor);
@@ -363,12 +378,28 @@ namespace JeanKenChan.Game.Jakecchi
 
         private void SwitchHand(int delta)
         {
+            if (Guiding)
+            {
+                // 案内の途中は、選んでほしい手へまっすぐ切りかえる（それ以外のときは動かない）
+                if (Phase == GuidePhase.Hand)
+                {
+                    SelectHand(CurrentStep.Hand);
+                }
+
+                return;
+            }
+
             var index = (HandIndex(_hand) + delta + Hands.Length) % Hands.Length;
             SelectHand(Hands[index]);
         }
 
         private void FocusList()
         {
+            if (!_listFocused && !GuideAllowsSlot(_leftCursor))
+            {
+                return;
+            }
+
             if (_rows.Count == 0)
             {
                 _message.text = CharmSelected ? "まだチャームを持っていない" : "まだ覚えた" + ArtsText.SlotLabel(Slot) + "がない";
@@ -382,10 +413,16 @@ namespace JeanKenChan.Game.Jakecchi
 
             _listFocused = true;
             RefreshAll(-1);
+            GuideCursorToTarget();
         }
 
         private void Apply(Row row)
         {
+            if (!GuideAllowsRow(row))
+            {
+                return;
+            }
+
             if (row.IsCurrent)
             {
                 // もうセットしているものを選んだら、何も変えずに左の列へもどる
@@ -586,7 +623,12 @@ namespace JeanKenChan.Game.Jakecchi
                     return;
                 }
 
-                // クリックした枠の一覧へ
+                // クリックした枠の一覧へ（案内の途中は、選んでほしい枠だけ）
+                if (!GuideAllowsSlot(index))
+                {
+                    return;
+                }
+
                 _leftCursor = index;
                 _listFocused = false;
                 RefreshAll(-1);
@@ -819,7 +861,12 @@ namespace JeanKenChan.Game.Jakecchi
 
             element.RegisterCallback<PointerEnterEvent>(_ =>
             {
-                // マウスを乗せた行の詳細を右に出す
+                // マウスを乗せた行の詳細を右に出す（案内の途中は、一覧で選ぶところでだけ）
+                if (Guiding && !_listFocused)
+                {
+                    return;
+                }
+
                 if (!_listFocused)
                 {
                     _listFocused = true;
@@ -830,7 +877,7 @@ namespace JeanKenChan.Game.Jakecchi
             });
             element.RegisterCallback<ClickEvent>(evt =>
             {
-                if (evt.button != 0)
+                if (evt.button != 0 || (Guiding && !_listFocused))
                 {
                     return;
                 }

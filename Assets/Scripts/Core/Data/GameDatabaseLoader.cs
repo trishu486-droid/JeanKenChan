@@ -183,6 +183,13 @@ namespace JeanKenChan.Core.Data
             CheckPlaces(database, errors);
             CheckDates(database, errors);
             CheckSpeakers(database, errors);
+            foreach (var dialogue in database.DialogueList)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    CheckJakecchiGuide(database, dialogue, node, errors);
+                }
+            }
 
             foreach (var enemy in database.EnemyList)
             {
@@ -364,6 +371,46 @@ namespace JeanKenChan.Core.Data
                                    " が characters.json にいません（\"call\" はキャラの id か \"end\"）。");
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// ジャケッチの案内の "id" が、あるチャーム・アーツか。アーツの id を書いて手や枠を省いたら、そのアーツの手と枠にする。
+        /// </summary>
+        private static void CheckJakecchiGuide(GameDatabase database, DialogueDef dialogue, DialogueNode node, List<string> errors)
+        {
+            foreach (var step in node.JakecchiGuide)
+            {
+                if (string.IsNullOrEmpty(step.Id))
+                {
+                    continue;
+                }
+
+                var where = "会話 " + dialogue.Id + ": ノード " + node.Id + " のジャケッチの案内";
+                if (step.Task == JakecchiGuideTask.Charm)
+                {
+                    if (!database.Abilities.ContainsKey(step.Id))
+                    {
+                        errors.Add(where + "：チャーム " + step.Id + " がありません。");
+                    }
+
+                    continue;
+                }
+
+                if (!database.Weapons.TryGetValue(step.Id, out var weapon))
+                {
+                    errors.Add(where + "：アーツ " + step.Id + " がありません。");
+                    continue;
+                }
+
+                if ((step.HandGiven && step.Hand != weapon.Hand) || (step.SlotGiven && step.Slot != weapon.Slot))
+                {
+                    errors.Add(where + "：アーツ " + step.Id + " は \"hand\" / \"slot\" の手や枠には入りません。");
+                    continue;
+                }
+
+                step.Hand = weapon.Hand;
+                step.Slot = weapon.Slot;
             }
         }
 
