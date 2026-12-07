@@ -8,13 +8,15 @@
     },
     {
       "id": "s2",
-      "speaker": "announcer",
-      "text": "準決勝！　ここを勝てば、王者の待つ決勝です！"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "準決勝です！　ここを勝てば、王者の待つ決勝ですよ〜！"
     },
     {
       "id": "s3",
-      "speaker": "announcer",
-      "text": "対するは、本戦まで一度も「あいこ」を出していない男！　理学部大学院、数見 理ーー！"
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "対するは、本戦まで一度も「あいこ」を出していない男！　理学部大学院、数見 理さんですー！　……あいこ、出さないってどういうこと!?"
     },
     {
       "id": "s4",

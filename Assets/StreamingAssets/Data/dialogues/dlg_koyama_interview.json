@@ -8,8 +8,9 @@
     },
     {
       "id": "i2",
-      "speaker": "announcer",
-      "text": "『大会の公式ウォッチ、ジャケッチを作る星見電機の、小山 昴社長にお話を伺います』"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "『はい、どうも〜！　今日は大会の公式ウォッチ、ジャケッチを作っている星見電機の、小山 昴社長に来ていただきました〜！』"
     },
     {
       "id": "i3",
@@ -19,8 +20,9 @@
     },
     {
       "id": "i4",
-      "speaker": "announcer",
-      "text": "『お休みの日は、何を？』"
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "『社長、お休みの日は何をされてるんですか？』"
     },
     {
       "id": "i5",

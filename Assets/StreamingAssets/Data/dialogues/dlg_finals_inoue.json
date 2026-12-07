@@ -57,13 +57,15 @@
     },
     {
       "id": "f2",
-      "speaker": "announcer",
-      "text": "さあ、決勝の相手は……ノーシードから、一度も手を読まれずに勝ち上がってきた挑戦者！"
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "さあ、決勝の相手は……ノーシードから、一度も手を読まれずに勝ち上がってきた挑戦者です！"
     },
     {
       "id": "f3",
-      "speaker": "announcer",
-      "text": "10年前のジュニア王者が、帰ってきた！ 井上 一花！"
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "10年前のジュニア王者が、帰ってきたー！　井上 一花さんですー！"
     },
     {
       "id": "f4",

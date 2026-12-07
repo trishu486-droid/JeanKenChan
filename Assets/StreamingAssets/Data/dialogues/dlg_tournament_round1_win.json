@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "w1",
-      "speaker": "announcer",
-      "text": "決まったーー！　まさかの……王子、敗退ーー！！",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "き、決まったーー！　まさかの……王子、敗退ですーー！！",
       "background": "arena"
     },
     {

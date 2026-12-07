@@ -27,13 +27,21 @@
     },
     {
       "id": "c5",
-      "speaker": "announcer",
-      "text": "さあ、本日の駅前ジャンブレカップ！　なんと、飛び入りの参加者がいます！"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　本日の司会は、しゃるずキッチンでおなじみ、しゃるです！　……商店街の会長さんに頼まれました！"
+    },
+    {
+      "id": "c5b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "えー、本日の駅前ジャンブレカップ、なんと……飛び入りの参加者がいます！"
     },
     {
       "id": "c6",
-      "speaker": "announcer",
-      "text": "RSPトーナメント、現チャンピオン！"
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "RSPトーナメント、現チャンピオンです！　えっ、本物!?　ぼくの動画より再生されてる人だ……！"
     },
     {
       "id": "c7",

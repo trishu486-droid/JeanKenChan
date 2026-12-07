@@ -38,7 +38,6 @@
 | 数見 | 白と青緑 | 白衣と、手にしたタブレット |
 | ご主人様（富豪） | 黒とワインレッド | 宝石を鑑定するルーペ（人も「品定め」する目） |
 | 厄介オタ | パステルブルー | 水色のペンライト1本（指のあいだにはさまず、拳で握って持つ） |
-| 実況 | 赤と白 | ヘッドセットのマイクと、派手な蝶ネクタイ |
 | 店員 | オレンジ | 注文用の端末 |
 
 ### 気をつけること
@@ -661,26 +660,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 怒り（angry）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: red-faced and indignant, shouting, glasses glinting, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stamping one foot, thrusting the single glow stick at the viewer like a sword, still gripped in his right fist by its black handle, left hand clenched in a fist. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: a smug, know-it-all grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: left hand resting on his hip, right fist holding the single glow stick by its handle and resting it on his right shoulder, chin slightly raised; both hands stay away from his face and glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-#### 実況（（名前なし）・35）
-
-- 攻略対象外・駅前カップとRSPトーナメントの実況
-- イメージカラー：赤と白
-- ワンポイント：ヘッドセットのマイクと、派手な蝶ネクタイ
-- 大会の場面で何度も出る（22回）。バトルはしないので、ちびキャラは要らない。
-
-```
-Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
-
-Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
-
-Full-body standing illustration of an original visual novel character, leaning forward with one fist raised high, shouting with excitement into his headset microphone.
-
-Character: an energetic tournament announcer in his mid-30s with a booming voice. Short, neatly styled brown hair, bright eyes, a wide open mouth mid-shout. A red blazer over a white shirt, a big red-and-white striped bow tie, black slacks, and a slim headset microphone. Fun and over the top, like a sports-show host.
-
-No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
-```
-
 
 #### 店員（（名前なし）・24）
 

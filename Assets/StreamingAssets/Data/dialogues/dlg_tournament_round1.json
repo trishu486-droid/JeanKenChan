@@ -18,13 +18,15 @@
     },
     {
       "id": "r4",
-      "speaker": "announcer",
-      "text": "本戦1回戦！　まずは、この人の登場だー！"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　RSPトーナメント本戦、実況はなぜか呼ばれました、しゃるずキッチンのしゃるです！　1回戦、まずはこの人の登場だー！"
     },
     {
       "id": "r5",
-      "speaker": "announcer",
-      "text": "ジャンブレ界に舞い降りた王子様！　「ジャン王子」こと、王寺 煌ーー！！"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "ジャンブレ界に舞い降りた王子様！　「ジャン王子」こと、王寺 煌さんですー！！"
     },
     {
       "id": "r6",
@@ -76,8 +78,9 @@
     },
     {
       "id": "r15",
-      "speaker": "announcer",
-      "text": "会場の9割が敵！　この空気で戦えるかー！？",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "会場の9割が王子のファン！　この空気で戦えるのかー!?　ぼくは無理です！",
       "end": true
     }
   ]

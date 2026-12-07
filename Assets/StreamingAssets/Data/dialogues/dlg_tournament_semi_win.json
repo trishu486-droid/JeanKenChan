@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "w1",
-      "speaker": "announcer",
-      "text": "決勝進出！　60日目、王者への挑戦権をつかみました！",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "決勝進出ーー！　60日目、王者への挑戦権をつかみました！　すごい、すごいですよ〜！",
       "background": "arena"
     },
     {

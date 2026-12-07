@@ -48,6 +48,12 @@
     "romanceable": true
   },
   {
+    "id": "nana",
+    "name": "なーちゃん",
+    "fullName": "七海 夏希（ななみ なつき）",
+    "romanceable": true
+  },
+  {
     "id": "shal",
     "name": "しゃる",
     "fullName": "朝倉 灯（あさくら ともる）"
@@ -73,10 +79,6 @@
   {
     "id": "clerk",
     "name": "店員"
-  },
-  {
-    "id": "announcer",
-    "name": "実況"
   },
   {
     "id": "fly",

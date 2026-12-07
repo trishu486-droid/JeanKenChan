@@ -40,11 +40,11 @@ Unity 側で作業を始める前、または区切りのいいところで、�
    - **PC 側に見てほしいこと**：誘ったときのイベント（りぼんの 7・9、るんの断られる・出ない）は、最初のノードに `"call"` があるので、かける電話として流してほしい。**行き先 `phone`（電話をかける）と `call_run` は消した**。`riverbank`（河原）は `dateOnly` にしたので、「どこへ？」の一覧に出なくなる。ゲーセンの閉店（`dayMax`）も外した。消した会話：`dlg_ribbon_night`・`_closing`・`_lastsong`・`dlg_run_stalker`・`_contact`・`_call`
      - → **PC 側で確かめた（2026-12-07）**：誘ったときのイベントは `DayLoop` が `PlayEvent(..., outgoingCall: true)` で流すので、かける電話になる。開発ビルドで、りぼんの 9（`ev_ribbon_search`）を「発信中…」→「通話中」→「通話終了」で確かめた。河原が「どこへ？」に出ないことも見た。直したところは無い
    - 進化する前のチャームの名前と効果は、本人が後で考える（今は「音符のチャーム」をもらう場面だけ）
-14. [ ] **実況はしゃるにする・ニュースは名前も絵も出さない**（2026-12-07・本人「実況と解説はしゃるがやれば、赤い（実況の絵）使わなくていい」）
-   - 大会の実況とインタビューの話し手 `announcer` を `shal` にする：`dlg_cup_champion`・`dlg_cup_champion_win`・`dlg_tournament_round1`・`_round1_win`・`_semi`・`_semi_inoue`・`_semi_win`・`dlg_finals_inoue`・`dlg_koyama_interview`・`_interview_known`・`dlg_end_normal`。しゃるの口調に直す
-   - テレビのニュースの読み上げ（『』の文）は、話し手を書かない（名前の札も立ち絵も出ない）：`dlg_theft_news`・`dlg_theft_news_known`・`dlg_wafu_arrest_news`・`dlg_koyama_article`
-   - 終わったら `characters.json` の `announcer` と、絵 `Characters/announcer/announcer_normal.png`、art-direction.md の実況のプロンプトを消してよい。battle-effects.md の決勝の「実況のひとこと」もしゃるに
-   - あわせて：なーちゃん（`nana`）を `characters.json` に入れる（好感度画面の名前に使う。上の「Unity 側の対応状況」の 29）
+14. [x] ~~**実況はしゃるにする・ニュースは名前も絵も出さない**（2026-12-07・本人「実況と解説はしゃるがやれば、赤い（実況の絵）使わなくていい」）~~ → **済（2026-12-07）**：
+   - 実況とインタビューの話し手を `shal` にして、しゃるの口調（「はい、どうも〜！」、です・ます、「〜!?」）に直した：`dlg_cup_champion`・`_win`・`dlg_tournament_round1`・`_round1_win`・`_semi`・`_semi_inoue`・`_semi_win`・`dlg_finals_inoue`・`dlg_koyama_interview`・`_interview_known`・`dlg_end_normal`。駅前カップ（4日目）は、しゃるに会う前なので「商店街の会長さんに頼まれた司会」として名乗る（`dlg_cup_champion` にノード `c5b` を足した）。そのため `dlg_shal_meet` で主人公が「駅前カップで司会してた人だよな？」と気づくようにした
+   - ニュース・記事の『』の文は `speaker` を消した：`dlg_theft_news`・`_known`・`dlg_wafu_arrest_news`・`dlg_koyama_article`
+   - `characters.json` の `announcer`、絵 `Characters/announcer/`（と `.meta`）、元の絵 `Art/Source/characters/announcer.jpg`、実況のプロンプトを消した。battle-effects.md の決勝の実況もしゃるに。**PC 側へ**：`ArtLibrary.asset` に `announcer_normal` が残っていれば、作り直しで消えるはず
+   - なーちゃん（`nana`、「なーちゃん」、七海 夏希、`romanceable`）を `characters.json` に入れた
 15. [ ] **チュートリアルを1つずつにする**（2026-12-07・本人「全部だーーーーって言いすぎててもうなんのチュートリアルかわからない、ひとつずつやって欲しい」。decisions.md の「チュートリアルを1つずつにした」）。仕組みは PC 側で作った（下の「Unity 側の対応状況」の 30）
    - **金曜の朝（2日目）**：今の `ev_aki_guide`（`dlg_aki_guide`）を書き直す
      - あきから LIME の電話（`"call": "aki"`）で「今から家行くからな」→ 電話を切って（`"call": "end"`）、あきが家（`room`）に来る
@@ -186,7 +186,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 
 ### 5. 増えたデータ
 
-- **キャラ（話し手）**：`inoue`（井上）、`wafuwafu`（ワフワフさん）、`detective`（刑事）、`clerk`（店員）、`announcer`（実況）
+- **キャラ（話し手）**：`inoue`（井上）、`wafuwafu`（ワフワフさん）、`detective`（刑事）、`clerk`（店員）（実況の `announcer` は 2026-12-07 にやめた。実況はしゃる）
   - 使っている表情：井上 `normal` `cold` `smile` `shy` `surprised` `sad`、ワフワフさん `normal` `cold` `happy` `blank` `sad`
   - 仮画像は `Assets/Art/Characters/` に作ってある（`DevTools/Placeholders/make_placeholders.py`）
 - **行き先**：`family_restaurant`（ファミレス。デンキ街の中、井上と出会うと行ける）。仮の背景あり

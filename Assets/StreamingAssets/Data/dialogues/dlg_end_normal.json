@@ -22,8 +22,9 @@
     },
     {
       "id": "e5",
-      "speaker": "announcer",
-      "text": "『チャンピオン、最後にひとことお願いします』"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "『チャンピオン、最後にひとことお願いします〜！』"
     },
     {
       "id": "e6",

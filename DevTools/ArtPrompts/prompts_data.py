@@ -475,19 +475,6 @@ CHARACTERS = [
         note="るんのルートで、グッズ売り場の帰りに絡んでくる相手（バトルあり）。",
     ),
     dict(
-        id="announcer", name="実況", full="（名前なし）", age=35, role="攻略対象外・駅前カップとRSPトーナメントの実況",
-        color=("赤と白", "#D93A3A"), point="ヘッドセットのマイクと、派手な蝶ネクタイ",
-        pos="his",
-        pose="leaning forward with one fist raised high, shouting with excitement into his headset microphone.",
-        body=("an energetic tournament announcer in his mid-30s with a booming voice. Short, neatly styled brown hair, "
-              "bright eyes, a wide open mouth mid-shout. A red blazer over a white shirt, a big red-and-white striped bow "
-              "tie, black slacks, and a slim headset microphone. Fun and over the top, like a sports-show host."),
-        expressions=[],
-        extras=[],
-        chibi=None,
-        note="大会の場面で何度も出る（22回）。バトルはしないので、ちびキャラは要らない。",
-    ),
-    dict(
         id="clerk", name="店員", full="（名前なし）", age=24, role="攻略対象外・ファミレスの店員",
         color=("オレンジ", "#F08A24"), point="注文用の端末",
         pos="her",
@@ -725,7 +712,6 @@ STANDING_ORDER = [
     ("kazumi", "準決勝"),
     ("master", "めあの「ご主人様」。かっこいい20代後半。見た目は仮"),
     ("otaku", "るんのルートの相手。実在の人や団体をからかう感じにしない"),
-    ("announcer", "大会の実況"),
     ("clerk", "ファミレスの店員"),
 ]
 
