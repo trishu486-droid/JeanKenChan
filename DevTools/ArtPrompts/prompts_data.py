@@ -118,13 +118,13 @@ CHARACTERS = [
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
     dict(
-        id="mea", name="めあ", full="芦田 愛（仮）", age=22, role="攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）",
+        id="mea", name="めあ", full="春日 愛（かすが あい）", age=22, role="攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）",
         color=("ピンク", "#E85A9B"), point="ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
-        body=("a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too "
-              "eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink "
+        body=("a cute 22-year-old woman who works at a maid café, cheerful and sweet, with a bright smile and eyes that "
+              "quietly read people. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink "
               "ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
@@ -847,7 +847,7 @@ KEY_CAST = (
 
 KEY_POSES = (
     "Each girl has a pose that fits her personality: Ribbon, cool and a little smug, flashing a V sign with her "
-    "headphones around her neck; Mea, sweet and clingy, making a heart shape with both hands; Run, a sparkling idol, "
+    "headphones around her neck; Mea, cheerful and sweet, making a heart shape with both hands; Run, a sparkling idol, "
     "winking and pointing at the viewer; Inoue, standing slightly apart at the edge of the group, holding her notebook "
     "to her chest with a small, reserved smile; Nana, bursting with energy, jumping with one fist raised high like "
     "\"rock\" in rock-paper-scissors.")
@@ -1033,27 +1033,6 @@ SCREEN_GROUPS = [
                "attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy "
                "smile. Soft orange light.",
                kind="cg", attach="井上の「メガネを外す」"),
-        screen("cg_mea_car", "迎えの黒い車（めあ）",
-               "Night at the edge of the electric town, pink and cyan neon reflected on the wet road. A long black luxury "
-               "sedan with tinted windows has pulled up at the curb, its rear door held open by a chauffeur in a dark suit "
-               "whose face is out of frame. The young woman from the attached image, in her plain everyday clothes, stands "
-               "frozen beside the open door: the bright smile she wore a moment ago has drained from her face, leaving it "
-               "blank and empty, both hands gripping the strap of her shoulder bag. In the foreground, seen from behind, "
-               "the hero stands a few steps away. Cold white light from inside the car. No bruises or marks on her. Keep the "
-               "bottom quarter of the picture simple, because a dialogue box will be placed there. No text or logos.",
-               kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
-               note="初めてのデートの帰り。「ご主人様」の存在が分かる場面。ファイル名：Backgrounds/cg_mea_car.png"),
-        screen("cg_mea_leave", "屋敷を出ていく（めあ）",
-               "Early summer morning, just after dawn, in front of the tall black wrought-iron gate of a huge mansion on a "
-               "quiet hill. The young woman from the attached image, in her plain everyday clothes, walks out through the "
-               "half-open gate by herself, pulling a small, worn suitcase, chin up, eyes still a little red from crying but "
-               "with a small, determined smile; her twin tails sway in the breeze. The hero waits a little way down the "
-               "road, leaning on a guardrail, not reaching out to pull her, just there for her. Soft golden morning light, "
-               "the city waking up below. Hopeful. No text or logos.",
-               kind="cg", attach="めあの私服の立ち絵 ＋ 主人公の後ろ姿",
-               note="解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png"),
-    ]),
-    ("節目の一枚絵", [
         screen("couple", "恋人になった瞬間",
                "The moment two characters become a couple: the character from the attached image, blushing, under soft "
                "summer evening light, with an elegant banner \"恋人になった\" and a gentle glow.",

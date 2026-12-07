@@ -123,7 +123,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands behind her head, swaying slightly as if listening to music. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 疲れ（手首を押さえる）（tired）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: exhausted, wincing in pain, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hunched slightly, holding her right wrist tightly with her left hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
-#### めあ（芦田 愛（仮）・22）
+#### めあ（春日 愛（かすが あい）・22）
 
 - 攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）
 - イメージカラー：ピンク
@@ -136,7 +136,7 @@ Japanese anime-style character illustration in the style of a modern Japanese da
 
 Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her chest, as if greeting a customer.
 
-Character: a cute 22-year-old woman who works at a maid café, sweet and clingy, with a smile that is a little too eager to please. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
+Character: a cute 22-year-old woman who works at a maid café, cheerful and sweet, with a bright smile and eyes that quietly read people. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart hair clip. Nothing on her fingers: no rings and no bandages.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
@@ -1161,32 +1161,6 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 
 Behind the tournament arena after the award ceremony, late summer evening. The young woman from the attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy smile. Soft orange light.
 ```
-
-##### 迎えの黒い車（めあ）
-
-貼るもの：めあの私服の立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-Night at the edge of the electric town, pink and cyan neon reflected on the wet road. A long black luxury sedan with tinted windows has pulled up at the curb, its rear door held open by a chauffeur in a dark suit whose face is out of frame. The young woman from the attached image, in her plain everyday clothes, stands frozen beside the open door: the bright smile she wore a moment ago has drained from her face, leaving it blank and empty, both hands gripping the strap of her shoulder bag. In the foreground, seen from behind, the hero stands a few steps away. Cold white light from inside the car. No bruises or marks on her. Keep the bottom quarter of the picture simple, because a dialogue box will be placed there. No text or logos.
-```
-
-初めてのデートの帰り。「ご主人様」の存在が分かる場面。ファイル名：Backgrounds/cg_mea_car.png
-
-##### 屋敷を出ていく（めあ）
-
-貼るもの：めあの私服の立ち絵 ＋ 主人公の後ろ姿
-
-```
-Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and cel shading with soft highlights. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Cinematic composition. 16:9.
-
-Early summer morning, just after dawn, in front of the tall black wrought-iron gate of a huge mansion on a quiet hill. The young woman from the attached image, in her plain everyday clothes, walks out through the half-open gate by herself, pulling a small, worn suitcase, chin up, eyes still a little red from crying but with a small, determined smile; her twin tails sway in the breeze. The hero waits a little way down the road, leaning on a guardrail, not reaching out to pull her, just there for her. Soft golden morning light, the city waking up below. Hopeful. No text or logos.
-```
-
-解決の場面。主人公は手を引かずに待っている（「助けすぎない」が正解の話なので）。ファイル名：Backgrounds/cg_mea_leave.png
-
-#### 節目の一枚絵
 
 ##### 恋人になった瞬間
 

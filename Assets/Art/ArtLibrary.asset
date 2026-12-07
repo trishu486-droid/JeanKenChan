@@ -310,10 +310,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: c1913458fd8636e43bd16f9ff7141880, type: 3}
   - Key: arena
     Texture: {fileID: 2800000, guid: 34e5bf4cfe8f34f4096dd49e73b3bc50, type: 3}
-  - Key: boxing_gym
-    Texture: {fileID: 2800000, guid: b1dd740e84ffa5849b44c822075cde81, type: 3}
-  - Key: call_run
-    Texture: {fileID: 2800000, guid: eb50bf7e2c609cd4299bf362bc439b91, type: 3}
   - Key: denkigai
     Texture: {fileID: 2800000, guid: 266386ac060e4fe48a00792aa00b3910, type: 3}
   - Key: denkigai_alley
@@ -330,8 +326,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: d9517e42e6791bd42ae812c3f66a564a, type: 3}
   - Key: game_center
     Texture: {fileID: 2800000, guid: a652663dcbf18ed459dcc958db0b38a8, type: 3}
-  - Key: gym
-    Texture: {fileID: 2800000, guid: 31b8b048d0a1fb94689a89c6b5274d66, type: 3}
   - Key: gym_bench
     Texture: {fileID: 2800000, guid: 098a7fc3194efc64699860f2658c0ba1, type: 3}
   - Key: gym_panel_bench
@@ -362,10 +356,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 1a3020ab92580954e8e5d5a5c2dba5b8, type: 3}
   - Key: mea_room
     Texture: {fileID: 2800000, guid: a07a23926f72ed14d8089f79def69ebc, type: 3}
-  - Key: outskirts
-    Texture: {fileID: 2800000, guid: 80dea7ad213f1f64d9c4d8f2a9bcc1bc, type: 3}
-  - Key: phone
-    Texture: {fileID: 2800000, guid: 7cad63d211395e740a9d15aa730fbdfb, type: 3}
   - Key: prologue_rain
     Texture: {fileID: 2800000, guid: b86e674467adbdc4baeb6b349eaace2f, type: 3}
   - Key: riverbank
@@ -376,16 +366,12 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6b43d9a7ced143a4187c9c81ce6791a2, type: 3}
   - Key: room_night
     Texture: {fileID: 2800000, guid: dee67d3e06daa914b9f4742a0cc2a064, type: 3}
-  - Key: sewing_class
-    Texture: {fileID: 2800000, guid: cd240ff5d05df594a8a9fb3df9e9d4fb, type: 3}
   - Key: sleep_panel
     Texture: {fileID: 2800000, guid: f0fa3e00a47d26644a19467df8d30c03, type: 3}
   - Key: sleep_panel_night
     Texture: {fileID: 2800000, guid: 1735cb4aba3700848843d1652c879147, type: 3}
   - Key: street_square
     Texture: {fileID: 2800000, guid: 1e55354636ff40945b77b3270419ae2a, type: 3}
-  - Key: sumo_dojo
-    Texture: {fileID: 2800000, guid: 4ae45aa9c85b3694eb0195b4aa2d47de, type: 3}
   - Key: title
     Texture: {fileID: 2800000, guid: e5a25f8a67bc1d041874722ef1e0faeb, type: 3}
   - Key: touge

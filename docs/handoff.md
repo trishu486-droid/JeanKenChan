@@ -126,7 +126,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 - バトルのちびキャラ：`wafuwafu_chibi`・`otaku_chibi`・駅前広場の野良の9人（`street_*_chibi`）
 - 背景：`anime_shop`（アニメショップの店先とガチャの列。前の `dagashiya` から変えた）・`hospital_room`（なーちゃん。屋上 `hospital_rooftop` は 2026-12-07 に話から外したので消した）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
 - 仮の絵のままの背景：`game_center`（りぼん。2026-12-07 にプロンプトを足した）。`call_run`・`phone`・`boxing_gym`・`sewing_class`・`sumo_dojo`・`gym`・`outskirts` は今のデータでは使っていない
-- 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）、めあ（`cg_mea_car`・`cg_mea_leave`）（なーちゃんの4枚は 2026-12-07 に話を組み直したので消した）
+- 一枚絵（イベントCG）：取り込み済みは `prologue_rain` だけ。プロンプトがあってまだ無いもの：るんの正体・ワフワフさん（3枚）・峠のアンテナ・峠の上の小山・宇宙人襲来・駅前カップの王者・ジャン王子の入場・井上（2枚）（めあの2枚 `cg_mea_car`・`cg_mea_leave` と、なーちゃんの4枚は、話を組み直したので消した。ヒロインの一枚絵は全エンドがそろってからまとめて書く）
 - 元カノ `ex_girlfriend_normal` は仮の絵だが、立ち絵は出さない決まり（会話では名前だけ）
 
 ## Unity 側で対応が要ること（チェックリスト）
