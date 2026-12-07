@@ -667,8 +667,8 @@ BACKGROUNDS = [
      "folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a "
      "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line with a plain silver commuter train with "
      "no colored stripe, under a "
-     "blue sky. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
-     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジや水色の帯など）にしない。2026-12-07 に取り込んだ絵は電車が銀に水色の帯で出た（ロゴも文字も無いのでそのまま使う）。ファイル名：Backgrounds/mea_room.png"),
+     "blue sky. The room is fully enclosed by solid walls: the only openings are one ordinary glass window with a frame and the front door; no open gaps, no balcony opening, nothing open to the outside. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
+     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジや水色の帯など）にしない。2026-12-07 の2回目は絵柄は良かったが、正面の壁が抜けて外につながっていたので使わない。ファイル名：Backgrounds/mea_room.png"),
 ]
 
 FINISHING = [
