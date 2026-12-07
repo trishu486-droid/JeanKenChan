@@ -523,17 +523,17 @@ CHARACTERS = [
     ),
     dict(
         id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
-        color=("パステルブルー", "#7FB7E6"), point="ペンライトを指のあいだに何本もはさんだ手",
+        color=("パステルブルー", "#7FB7E6"), point="水色のペンライト1本（指のあいだにはさまず、拳で握って持つ）",
         pos="his",
-        pose="standing with his feet apart, holding glow sticks between the fingers of both hands like claws, grinning smugly at the viewer.",
+        pose="standing with his feet apart, his right fist raised to shoulder height holding the single glow stick upright, his left hand on his hip, grinning smugly at the viewer.",
         body=("a pushy, self-important idol superfan in his late 20s, comical rather than creepy. Messy hair under a "
               "pastel-blue bandana, round glasses, a smug grin. A pastel-blue happi coat with only star patterns (no "
               "letters) over a T-shirt covered in round pin badges that show only stars and hearts, cargo pants, and a "
-              "bulging backpack with rolled-up posters sticking out. Several glow sticks held between his fingers. An "
+              "bulging backpack with rolled-up posters sticking out. He holds exactly one light-blue glow stick: a simple straight glowing light-blue tube with a short plain black handle, gripped by the handle in his closed right fist like a torch, all four fingers wrapped around the handle and the thumb on top, the glowing tube pointing straight up. Only one glow stick in the whole picture, nothing held between his fingers, no other glow sticks in his backpack or pockets. An "
               "original design, not making fun of any real person or group."),
         expressions=[],
         extras=[],
-        chibi=("the same bandana, round glasses, pastel-blue happi coat, and glow sticks between his fingers", "choki"),
+        chibi=("the same bandana, round glasses, pastel-blue happi coat, and one light-blue glow stick gripped in his other fist by its black handle (only one, nothing between his fingers)", "choki"),
         note="るんのルートで、グッズ売り場の帰りに絡んでくる相手（バトルあり）。",
     ),
     dict(
@@ -1579,9 +1579,9 @@ EXPRESSION_SETS = {
     ],
     "otaku": [
         ("怒り", "angry", "red-faced and indignant, shouting, glasses glinting",
-         "stamping one foot, shaking a fist full of glow sticks at the viewer"),
+         "stamping one foot, thrusting the single glow stick at the viewer like a sword, still gripped in his right fist by its black handle, left hand clenched in a fist"),
         ("ニヤリ", "grin", "a smug, know-it-all grin",
-         "pushing his round glasses up with one finger, the other hand fanning out glow sticks"),
+         "pushing his round glasses up with one finger of his left hand, his right fist holding the single glow stick by its handle and resting it on his shoulder"),
     ],
     "master": [
         ("薄笑い", "smile", "a thin, polite smile that does not reach his eyes",
@@ -1670,7 +1670,7 @@ KEEP_DETAILS = {
     "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
     "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch",
     "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
-    "otaku": "messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters",
+    "otaku": "messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers",
     "master": "glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders",
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
