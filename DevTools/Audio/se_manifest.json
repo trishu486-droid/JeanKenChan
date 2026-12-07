@@ -21,6 +21,10 @@
     {"id": "se_fall",          "src": "UPLOADS/e0e8c48c-___.mp3",                  "label": "倒れる",                 "group": "se", "from": "効果音ラボ"},
     {"id": "se_run_away",      "src": "UPLOADS/ffd153be-________.mp3",             "label": "走って逃げる時",           "group": "se", "from": "効果音ラボ"},
     {"id": "se_tanuki_sneak",  "src": "UPLOADS/0fd417f3-___________.mp3",          "label": "たぬきが泥棒に入る時",       "group": "se", "from": "効果音ラボ"},
-    {"id": "amb_prologue_rain","src": "UPLOADS/f3b35f8c-___________.mp3",          "label": "プロローグの雨",           "group": "ambience", "loop": true, "from": "効果音ラボ"}
+    {"id": "amb_prologue_rain","src": "UPLOADS/f3b35f8c-___________.mp3",          "label": "プロローグの雨",           "group": "ambience", "loop": true, "from": "効果音ラボ"},
+    {"id": "se_clash", "src": "UPLOADS/d955c25d-__________.mp3", "label": "手の札がぶつかる", "group": "se", "from": "効果音ラボ「パンチを受け止める」"},
+    {"id": "se_jakecchi_open", "src": "UPLOADS/29101997-_______.mp3", "label": "ジャケッチを開く", "group": "se", "from": "効果音ラボ「メニューを開く」"},
+    {"id": "se_jakecchi_close", "src": "UPLOADS/eb39bd8c-_________.mp3", "label": "ジャケッチを閉じる", "group": "se", "from": "効果音ラボ「メニューを閉じる」"},
+    {"id": "se_art_set", "src": "UPLOADS/3e2e52b6-____.mp3", "label": "アーツ・チャームをセット", "group": "ui", "from": "効果音ラボ「装備変更」"}
   ]
 }
