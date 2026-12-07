@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "aki": {"sweat": "UPLOADS/f5abe4df-image.jpg"},
+  "champion": {"cold": "UPLOADS/eb9e9414-image.jpg", "calm": "UPLOADS/86c75313-image.jpg"},
+  "yankee": {"grin": "UPLOADS/acf340bf-image.jpg", "angry": "UPLOADS/923ebaf6-image.jpg"},
+  "player": {"shock": "UPLOADS/0f66974a-image.jpg", "smile": "UPLOADS/f59cf11a-image.jpg"},
+  "nana": {"serious": "UPLOADS/cac451a1-image.jpg"},
+  "ribbon": {"tired": "UPLOADS/d257731a-image.jpg"}
+ }
+}

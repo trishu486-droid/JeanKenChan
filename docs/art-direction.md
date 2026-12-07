@@ -464,12 +464,6 @@ The man who wears the costume, without it: a short, gentle-looking man in his 50
 ```
 
 
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same shabby, matted tanuki costume, the fixed round black eyes and the small red bow tie. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
-
 #### ヤンキー（（名前なし）・19）
 
 - 対戦相手・チュートリアルの相手

@@ -36,6 +36,9 @@ FAR = 70
 # 灰色の服が欠けるキャラは、manifest の keepEnclosed に入れるとすき間を消さない
 ENCLOSED_NEAR = 4
 ENCLOSED_MIN_AREA = 800
+# 外周の薄い枠線を消す幅と、残す不透明さ（0〜1）
+EDGE = 4
+EDGE_KEEP = 0.8
 
 
 def cutout(src, remove_enclosed=True):
@@ -65,6 +68,13 @@ def cutout(src, remove_enclosed=True):
     band = ndimage.binary_dilation(background, iterations=3) & ~background
     soft = np.clip((dist - NEAR) / (FAR - NEAR), 0.0, 1.0)
     alpha[band] = np.minimum(alpha[band], soft[band])
+
+    # Gemini の編集画像は、ふちに薄い線（枠）が残ることがある。暗い背景に置くと縦線に見えるので、
+    # 外周 EDGE ピクセルのうち半透明のものは消す（キャラ本体が端に触れているところは不透明なので残る）
+    frame = np.zeros((h, w), bool)
+    frame[:EDGE] = frame[-EDGE:] = True
+    frame[:, :EDGE] = frame[:, -EDGE:] = True
+    alpha[frame & (alpha < EDGE_KEEP)] = 0.0
 
     # 半透明のふちから背景の灰色を抜く（暗い背景に置いたときに白っぽく縁取られないように）
     a = alpha[..., None]
