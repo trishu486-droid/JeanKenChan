@@ -117,12 +117,18 @@ namespace JeanKenChan.Core.Data
                 Amount = JsonFields.OptionalInt(json, "amount", itemPath),
                 Percent = JsonFields.OptionalInt(json, "percent", itemPath),
                 Max = JsonFields.OptionalInt(json, "max", itemPath),
+                ExtraSpecialSlots = JsonFields.OptionalInt(json, "extraSpecialSlots", itemPath),
                 Obtain = Obtain(JsonFields.ObjectMember(json, "obtain", itemPath), itemPath),
             };
 
             if (ability.Cost < 0)
             {
                 throw new DataLoadException("\"cost\" は 0 以上にしてください。", itemPath);
+            }
+
+            if (ability.ExtraSpecialSlots < 0 || ability.ExtraSpecialSlots > 2)
+            {
+                throw new DataLoadException("\"extraSpecialSlots\" は 0〜2 にしてください（スペシャルアーツは手の数の3つまで）。", itemPath);
             }
 
             return ability;

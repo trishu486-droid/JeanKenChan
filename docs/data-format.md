@@ -129,6 +129,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `lastStand` | 1バトルに1回、倒れずに HP 1 で耐え、最大 HP の `percent`% まで回復 | `percent` |
 
 - `obtain` はウェポンと同じ（`initial` / `levelUp`（`hand` と `level`）/ `event` / `none`）
+- `extraSpecialSlots`（任意、0〜2）：付けていると、スペシャルアーツをこの数だけ多くセットできる（ふつうは1つだけ。2026-12-07）。どの `trigger` のチャームにも付けられる。メモリはチャームの `cost` とスペシャルアーツの分を両方払う。今これを持つチャームはまだ無い
+- `enemies.json` の `deck` のスペシャルアーツも1つまで（`ability` のチャームに `extraSpecialSlots` があればその分まで）。超えていると読み込みでエラー
 - イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
 
 ## places.json

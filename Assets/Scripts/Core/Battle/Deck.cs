@@ -23,9 +23,15 @@ namespace JeanKenChan.Core.Battle
     /// 3つの手 × 3種類のスロットにウェポンを割り当てたデッキ。
     /// メインウェポンは各手に必須、サブ・スペシャルは任意。
     /// ほかに特殊能力を1つだけ装備できる（コストはウェポンと同じ上限から払う）。
+    ///
+    /// スペシャルアーツは、ふつうは**どれか1つの手にだけ**セットできる（2026-12-07。読み合いのため）。
+    /// チャームによっては <see cref="AbilityDef.ExtraSpecialSlots"/> だけ多くセットできる（<see cref="SpecialLimit"/>）。
     /// </summary>
     public sealed class Deck
     {
+        /// <summary>チャームが無いときにセットできるスペシャルアーツの数。</summary>
+        public const int DefaultSpecialLimit = 1;
+
         private readonly Dictionary<Hand, Dictionary<WeaponSlot, WeaponDef>> _slots =
             new Dictionary<Hand, Dictionary<WeaponSlot, WeaponDef>>();
 
@@ -63,6 +69,74 @@ namespace JeanKenChan.Core.Battle
             }
 
             _slots[weapon.Hand][weapon.Slot] = weapon;
+        }
+
+        /// <summary>
+        /// アーツをセットする。スペシャルアーツで、セットすると <see cref="SpecialLimit"/> を超えるときは、
+        /// ほかの手のスペシャルアーツを外して入れ替える（威力の低いものから）。外したものを返す（無ければ空）。
+        /// ジャケッチの画面で付け替えるときはこちらを使う。
+        /// </summary>
+        public List<WeaponDef> SetKeepingSpecialLimit(WeaponDef weapon)
+        {
+            Set(weapon);
+            return weapon.Slot == WeaponSlot.Special ? TrimSpecials(weapon) : new List<WeaponDef>();
+        }
+
+        /// <summary>
+        /// スペシャルアーツが <see cref="SpecialLimit"/> を超えていたら、威力の低いものから外す
+        /// （チャームを外したとき、古いセーブを読んだときなど）。keep は外さない。外したものを返す。
+        /// </summary>
+        public List<WeaponDef> TrimSpecials(WeaponDef keep = null)
+        {
+            var removed = new List<WeaponDef>();
+            var specials = Specials();
+            specials.Remove(keep);
+            specials.Sort((a, b) =>
+            {
+                var byPower = a.Power.CompareTo(b.Power);
+                return byPower != 0 ? byPower : string.CompareOrdinal(b.Id, a.Id);
+            });
+            foreach (var weapon in specials)
+            {
+                if (SpecialCount <= SpecialLimit)
+                {
+                    break;
+                }
+
+                Clear(weapon.Hand, WeaponSlot.Special);
+                removed.Add(weapon);
+            }
+
+            return removed;
+        }
+
+        /// <summary>セットしているスペシャルアーツ（グー・チョキ・パーの順）。</summary>
+        public List<WeaponDef> Specials()
+        {
+            var list = new List<WeaponDef>();
+            foreach (var hand in JankenRule.AllHands())
+            {
+                var weapon = Get(hand, WeaponSlot.Special);
+                if (weapon != null)
+                {
+                    list.Add(weapon);
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>セットしているスペシャルアーツの数。</summary>
+        public int SpecialCount => Specials().Count;
+
+        /// <summary>セットできるスペシャルアーツの数。ふつうは1つ。チャームで増える（3つまで）。</summary>
+        public int SpecialLimit
+        {
+            get
+            {
+                var limit = DefaultSpecialLimit + (Ability != null ? Ability.ExtraSpecialSlots : 0);
+                return Math.Min(limit, 3);
+            }
         }
 
         public void Clear(Hand hand, WeaponSlot slot)
@@ -119,6 +193,11 @@ namespace JeanKenChan.Core.Battle
                 {
                     result.Add(HandId.ToId(hand) + " のメインアーツがセットされていません。");
                 }
+            }
+
+            if (SpecialCount > SpecialLimit)
+            {
+                result.Add("スペシャルアーツは " + SpecialLimit + " つまでです（今は " + SpecialCount + " つ）。");
             }
 
             var total = TotalCost;

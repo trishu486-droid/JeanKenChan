@@ -186,10 +186,7 @@ namespace JeanKenChan.Core.Data
             var capacity = progress.Stats.CostCapacity;
             if (progress.EquippedAbilityId != null)
             {
-                var equipped = Ability(progress.EquippedAbilityId);
-                var deck = DeckBuilder.BuildWithinCost(owned, capacity - equipped.Cost);
-                deck.Ability = equipped;
-                return deck;
+                return DeckBuilder.BuildWithinCost(owned, capacity, null, Ability(progress.EquippedAbilityId));
             }
 
             var abilities = new List<AbilityDef>();

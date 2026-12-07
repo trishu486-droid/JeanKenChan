@@ -64,6 +64,12 @@ namespace JeanKenChan.Core.Battle
 
         public int Max { get; set; }
 
+        /// <summary>
+        /// 付けていると、スペシャルアーツをこの数だけ多くセットできる（2026-12-07。ふつうは1つだけ）。
+        /// どの効果（<see cref="Trigger"/>）のチャームにも付けられる。abilities.json の "extraSpecialSlots"。
+        /// </summary>
+        public int ExtraSpecialSlots { get; set; }
+
         /// <summary>入手条件。ウェポンと同じ形（initial / levelUp / event / none）。</summary>
         public WeaponObtain Obtain { get; set; } = new WeaponObtain();
 

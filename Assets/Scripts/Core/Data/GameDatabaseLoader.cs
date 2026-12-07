@@ -171,12 +171,26 @@ namespace JeanKenChan.Core.Data
 
             foreach (var enemy in database.EnemyList)
             {
+                var specials = 0;
                 foreach (var weaponId in enemy.DeckWeaponIds)
                 {
-                    if (!database.Weapons.ContainsKey(weaponId))
+                    if (!database.Weapons.TryGetValue(weaponId, out var weapon))
                     {
                         errors.Add("対戦相手 " + enemy.Id + ": ウェポン " + weaponId + " がありません。");
                     }
+                    else if (weapon.Slot == WeaponSlot.Special)
+                    {
+                        specials++;
+                    }
+                }
+
+                var extra = enemy.AbilityId != null && database.Abilities.TryGetValue(enemy.AbilityId, out var ability)
+                    ? ability.ExtraSpecialSlots
+                    : 0;
+                if (specials > Deck.DefaultSpecialLimit + extra)
+                {
+                    errors.Add("対戦相手 " + enemy.Id + ": スペシャルアーツは " + (Deck.DefaultSpecialLimit + extra) +
+                               " つまでです（" + specials + " つ入っています）。");
                 }
             }
 
