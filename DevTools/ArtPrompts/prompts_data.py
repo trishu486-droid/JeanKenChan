@@ -14,7 +14,7 @@ HIS_STYLE = ("Good-looking in the way male characters in Japanese dating sims ar
 STYLE_REF = ("Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, "
              "and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.")
 
-BG_STYLE = ("Anime film background art with realistic lighting and rich detail. The story is set in Hoshimi, a "
+BG_STYLE = ("Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a "
             "fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, "
             "convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the "
             "2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, "
@@ -667,7 +667,7 @@ BACKGROUNDS = [
      "folded futon, a small low table with a mug and a pink notebook, one small potted plant on the windowsill, and a "
      "single pink curtain moving in the breeze. Through the window: apartment buildings and an elevated train line under a "
      "blue sky. Simple and modest, but full of light and new beginnings. No people. No readable text, no logos. 16:9 landscape.",
-     "めあが自分のお金で借りた部屋。エピローグで使う。ファイル名：Backgrounds/mea_room.png"),
+     "めあが自分のお金で借りた部屋。エピローグで使う。2026-12-07 の1回目は写真のようにリアルに出たので、絵柄の見本として主人公の部屋（room.png）を貼ってから送る。窓の外の電車は実在の路線の色（銀にオレンジの帯など）にしない。ファイル名：Backgrounds/mea_room.png"),
 ]
 
 FINISHING = [
