@@ -394,6 +394,8 @@
     - 宇宙人のバトル `battle_alien`「Last Stand Against the Sky」：本人「もうちょい迫力が欲しい。めっちゃ真剣な戦いにしたい」→ ふざけた要素をやめ、重く迫力のある曲に
     - 決勝 `battle_finals`「Crown of the Summer」・井上との決勝 `battle_inoue`「Two Hands, One Answer」：本人「もっとかっこよく」。井上の方はピアノが主役で切なさを足す
     - 本戦の日常 `daily_tournament`「Focus Before the Bell」：本人「もっと真剣な感じの日常に」
+  - 作り直した3曲を取り込んだ：`battle_finals`：The Final Ascent／`battle_inoue`：Iron and Ivory／`battle_alien`：Titan of the Shattered Sky
+  - 本戦の日常は、本人「一生思ったのができない」→ プロンプト集に別の方向の案を3つ足した（A：朝の曲の真剣な版、B：静かな覚悟、C：作戦会議のクールな曲）。Suno なら朝の曲を Cover して真剣な版にする手もある
   - 迫力が要る3曲（決勝・井上・宇宙人）は、共通部分を「小さな編成・ローファイ」から「厚い音（バンドとオーケストラ）」に変えた（`MUSIC_BASE_EPIC`）
 
 ### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）

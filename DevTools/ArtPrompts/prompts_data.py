@@ -1093,8 +1093,14 @@ MUSIC_BASE_EPIC = ("2000s video game soundtrack, polished and powerful full-band
                    "loopable background music, instrumental, no vocals")
 
 
-def music(key, title, scene, prompt, bpm=None, loop=True, note=None, epic=False):
-    return dict(key=key, title=title, scene=scene, prompt=prompt, bpm=bpm, loop=loop, note=note, epic=epic)
+def music(key, title, scene, prompt, bpm=None, loop=True, note=None, epic=False, alts=()):
+    """alts：うまくいかないときに試す別の方向の案。(見出し, 曲名, プロンプト, BPM) のならび"""
+    return dict(key=key, title=title, scene=scene, prompt=prompt, bpm=bpm, loop=loop, note=note, epic=epic, alts=alts)
+
+
+def music_alt_prompt(mu, alt):
+    _label, title, prompt, bpm = alt
+    return music_prompt(dict(mu, title=title, prompt=prompt, bpm=bpm, alts=()))
 
 
 def music_prompt(mu):
@@ -1133,7 +1139,23 @@ MUSIC_GROUPS = [
               "changed, steady driving piano ostinato, determined string melody, low brass swells, muted electric guitar "
               "pulse, steady kick drum and tight snare, tense but hopeful, quiet resolve before the next match, minor key "
               "that lifts to major at the end of each phrase", bpm=120,
-              note="本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで"),
+              note="本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで。"
+                   "うまくいかないときは、下の A〜C の別の方向も試す。Suno なら、日常・朝の曲（Seven O'Clock Sun）を「Cover」して、"
+                   "スタイルに A のプロンプトを入れると、同じメロディのまま真剣な版にできることがある",
+              alts=(
+                  ("A：朝の曲の真剣な版（熱い）", "Same Town, New Fire",
+                   "Serious, driven version of a cheerful summer-town morning theme, sports-anime training-day feeling, "
+                   "steady eighth-note electric guitar and piano, bold flute and brass melody, pumping bass, tight rock "
+                   "drums, focused and determined, not sad, not dark, major key with strong minor chords", 132),
+                  ("B：静かな覚悟（落ち着いた）", "Quiet Resolve",
+                   "Calm but serious everyday theme, the hero quietly preparing for a big match, solo piano melody over a "
+                   "steady pulsing synth pad, soft strings, light ticking percussion like a clock, a heartbeat-like bass, "
+                   "focused and restrained, minor key, no big drums", 96),
+                  ("C：試合の前の作戦会議（クール）", "Game Plan",
+                   "Cool and tense strategy theme between tournament matches, tight funk-rock groove, clean electric "
+                   "guitar riff, slap-style bass, crisp drums, short synth stabs, confident and focused like planning "
+                   "the next move, minor key, stylish rather than dramatic", 116),
+              )),
         music("daily_night", "After Today", "1日の終わり（夜のふりかえり）",
               "Quiet late-night room theme, warm lo-fi electric piano chords, soft music-box melody, mellow bass, gentle "
               "lo-fi drums, crickets-like calm, peaceful and a little wistful, major key", bpm=80),

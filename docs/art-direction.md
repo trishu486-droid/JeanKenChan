@@ -1266,7 +1266,31 @@ Title: Focus Before the Bell
 Serious and focused slice-of-life theme during a big tournament, the same summer town but the mood has changed, steady driving piano ostinato, determined string melody, low brass swells, muted electric guitar pulse, steady kick drum and tight snare, tense but hopeful, quiet resolve before the next match, minor key that lifts to major at the end of each phrase, 120 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
 
-本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで
+
+別の案 A：朝の曲の真剣な版（熱い）：
+
+```
+Title: Same Town, New Fire
+Serious, driven version of a cheerful summer-town morning theme, sports-anime training-day feeling, steady eighth-note electric guitar and piano, bold flute and brass melody, pumping bass, tight rock drums, focused and determined, not sad, not dark, major key with strong minor chords, 132 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+
+別の案 B：静かな覚悟（落ち着いた）：
+
+```
+Title: Quiet Resolve
+Calm but serious everyday theme, the hero quietly preparing for a big match, solo piano melody over a steady pulsing synth pad, soft strings, light ticking percussion like a clock, a heartbeat-like bass, focused and restrained, minor key, no big drums, 96 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+
+別の案 C：試合の前の作戦会議（クール）：
+
+```
+Title: Game Plan
+Cool and tense strategy theme between tournament matches, tight funk-rock groove, clean electric guitar riff, slap-style bass, crisp drums, short synth stabs, confident and focused like planning the next move, minor key, stylish rather than dramatic, 116 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで。うまくいかないときは、下の A〜C の別の方向も試す。Suno なら、日常・朝の曲（Seven O'Clock Sun）を「Cover」して、スタイルに A のプロンプトを入れると、同じメロディのまま真剣な版にできることがある
 
 ##### 1日の終わり（夜のふりかえり）（After Today）
 

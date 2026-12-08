@@ -124,6 +124,8 @@ def build_markdown():
         for mu in items:
             w("##### " + mu["scene"] + "（" + mu["title"] + "）\n")
             w("```\n" + P.music_prompt(mu) + "\n```\n")
+            for alt in mu.get("alts") or ():
+                w("\n別の案 " + alt[0] + "：\n\n```\n" + P.music_alt_prompt(mu, alt) + "\n```\n")
             if mu["note"]:
                 w(mu["note"] + "\n")
     w("#### ジングル・効果音（Claude が作る）\n")
@@ -328,8 +330,10 @@ def build_html():
                 continue
             todo_mus.append('<li><a href="#' + k + '">' + esc(mu["scene"]) + '</a></li>')
             meta = "曲名：" + mu["title"] + "　／　ゲームでの名前：" + mu["key"] + ("　／　ループ" if mu["loop"] else "　／　ループしない")
-            mus.append(card(k, esc(mu["scene"]), '<p class="how">' + esc(meta) + '</p>' + prompt_block("m-" + mu["key"], P.music_prompt(mu))
-                            + ('<p class="note">' + esc(mu["note"]) + '</p>' if mu["note"] else ''), d))
+            alts = "".join(prompt_block("m-" + mu["key"] + "-" + str(i), P.music_alt_prompt(mu, a), a[0])
+                           for i, a in enumerate(mu.get("alts") or ()))
+            mus.append(card(k, esc(mu["scene"]), '<p class="how">' + esc(meta) + '</p>' + prompt_block("m-" + mu["key"], P.music_prompt(mu), "本命" if alts else None)
+                            + ('<p class="note">' + esc(mu["note"]) + '</p>' if mu["note"] else '') + alts, d))
     mustips = "".join('<li>' + esc(t) + '</li>' for t in P.MUSIC_TIPS)
     jingles = "".join('<li><b>' + esc(n) + '</b>：' + esc(w_) + '</li>' for n, w_ in P.JINGLES)
 
