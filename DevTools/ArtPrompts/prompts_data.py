@@ -1540,3 +1540,104 @@ for _c in CHARACTERS:
         _c["extras"] = list(_c["extras"]) + [
             (_name + "：" + _label + "（" + _prefix + "_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + _keep))
             for _label, _key, _face, _pose in _rows]
+
+
+# =====================================================================
+# アーツの絵（ジャケッチでアーツを選んだときの、右の詳細の大きな絵）。2026-12-08
+# 今の手の絵（UI/hand_gu.png など。素手のときに出る絵）を貼って、同じ描き方でアーツごとに1枚ずつ。
+# 名前は docs/arts-plan.md の45個の案（本人がまだ選んでいない。決まったら差し替え）
+# =====================================================================
+
+ART_HANDS = {
+    "gu": ("グー", "rock (a tightly clenched fist)", "the same red cloth hand wraps around the hand and wrist", "red and orange",
+           "UI/hand_gu.png（今のグーの絵）"),
+    "choki": ("チョキ", "scissors (a V sign with the index and middle fingers)", "the same small yellow tape measure wrapped loosely around the wrist",
+              "yellow and gold", "UI/hand_choki.png（今のチョキの絵）"),
+    "pa": ("パー", "paper (an open palm with all five fingers spread)", "a bare hand, like the attached picture", "blue and cyan",
+           "UI/hand_pa.png（今のパーの絵）"),
+}
+
+ART_TIER = {
+    "main": ("メイン", "This is a basic move, so keep the effect simple and compact around the hand."),
+    "sub": ("サブ", "This is a strong move, so the effect is bigger and more dynamic than a basic move."),
+    "special": ("スペシャル", "This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, "
+                "filling most of the picture behind the hand."),
+}
+
+
+def art_prompt(hand, slot, effect):
+    _jp, shape, accessory, color, _ref = ART_HANDS[hand]
+    return ("Using the attached hand illustration as the reference, draw a new illustration in exactly the same art "
+            "style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the "
+            "same skin tone, and " + accessory + ". One hand making " + shape + " in rock-paper-scissors, shown large in "
+            "the center, with a special-move effect around it: " + effect + " The main effect color is " + color + ". "
+            + ART_TIER[slot][1] + " Square 1:1 picture. The hand and the effect stay inside the picture with a little "
+            "margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no "
+            "bodies: only one hand, the forearm and the effect.")
+
+
+# (id, 名前, 枠, 絵の中身)。並びと名前は arts-plan.md の表と同じ
+ARTS = {
+    "gu": [
+        ("rapid_blow", "ラピッドブロウ", "main", "a quick straight jab thrusting forward, with short sharp speed streaks and a small impact burst at the knuckles."),
+        ("twin_blow", "ツインブロウ", "main", "a one-two punch: the fist and a slightly transparent afterimage of the same fist side by side, each with its own small impact ring."),
+        ("crescent_knuckle", "クレセントナックル", "main", "the fist swinging in an arc, leaving a glowing crescent-moon-shaped trail of light behind it."),
+        ("break_shot", "ブレイクショット", "main", "the fist smashing through a thin glowing pane of glass, with sharp shards bursting outward."),
+        ("buster_knuckle", "バスターナックル", "sub", "a heavy fist wrapped in a thick burst of red energy, sending out a big round shockwave ring."),
+        ("rising_blow", "ライジングブロウ", "sub", "an uppercut rising straight up, trailing a tall vertical pillar of light and a spray of sparks."),
+        ("revenge_blow", "リベンジブロウ", "sub", "a scuffed fist with torn wraps, clenched hard, with a dark red aura flaring up around it like a comeback."),
+        ("gatling_rush", "ガトリングラッシュ", "sub", "a rapid flurry of many overlapping fist afterimages punching at once, with lots of small impact bursts."),
+        ("blaze_knuckle", "ブレイズナックル", "sub", "a fist engulfed in roaring flames so fierce that glowing cracks of fire run up the wrist as well."),
+        ("iron_guard", "アイアンガード", "sub", "the fist and forearm raised in a defensive guard, covered in glinting steel-gray armor plates, with small sparks bouncing off."),
+        ("crash_blow", "クラッシュブロウ", "sub", "the fist slamming down with heavy crack lines and chunks of debris radiating from the point of impact."),
+        ("final_impact", "ファイナルインパクト", "special", "an enormous fist at the center of a gigantic explosion of red and gold light, with several shockwave rings spreading outward."),
+        ("reversal_strike", "リバーサルストライク", "special", "the fist bursting out of a dark shadow into brilliant light, with a big spiral of light curving back around it, turning the tables."),
+        ("blazing_rush", "ブレイジングラッシュ", "special", "a storm of blazing fists raining forward like a meteor shower, each trailing fire."),
+        ("titan_breaker", "タイタンブレイカー", "special", "a colossal fist like a giant's shattering huge stone pillars, so powerful that cracks of light run back up its own arm."),
+    ],
+    "choki": [
+        ("edge_slash", "エッジスラッシュ", "main", "a single clean, sharp golden slash line cutting across in front of the fingers."),
+        ("needle_shot", "ニードルショット", "main", "a few small glowing needles flicked forward from the fingertips, with thin light trails."),
+        ("zigzag_edge", "ジグザグエッジ", "main", "a zigzag slash trail like a lightning bolt, cutting across in front of the fingers."),
+        ("spirit_cut", "スピリットカット", "main", "the fingers slicing through a wispy, glowing ribbon of spirit energy, which scatters into sparkles."),
+        ("bind_thread", "バインドスレッド", "sub", "glowing golden threads shooting out from the fingertips and coiling into a tight spiral, ready to bind."),
+        ("bleeding_edge", "ブリーディングエッジ", "sub", "a deep, sharp slash with glowing red-gold cut marks that linger in the air."),
+        ("cross_cutter", "クロスカッター", "sub", "two big glowing slashes crossing each other to form a large X."),
+        ("soul_ripper", "ソウルリッパー", "sub", "the fingers ripping a glowing ball of energy in two, with wisps of light scattering away."),
+        ("quick_scissor", "クイックシザー", "sub", "a lightning-fast snip shown as a blur of motion with sharp speed lines and a tiny flash."),
+        ("shadow_stitch", "シャドウステッチ", "sub", "a long needle pulling a thread of dark shadow, stitching zigzag seams through the air."),
+        ("blade_dance", "ブレードダンス", "sub", "several thin glowing golden blades swirling around the hand in a graceful ring, like a dance."),
+        ("guillotine_edge", "ギロチンエッジ", "special", "a huge, towering golden blade of light slicing straight down from above, with a dramatic flash."),
+        ("thousand_needle", "サウザンドニードル", "special", "a storm of countless glowing needles fanning out forward from the fingertips, filling the sky."),
+        ("shadow_bind", "シャドウバインド", "special", "massive dark shadow threads and chains erupting and binding everything, lit by glowing golden sigils without any letters."),
+        ("time_slicer", "タイムスライサー", "special", "a slash cutting a giant glowing clock face (with no numbers) cleanly in half, with ripples of time spreading out."),
+    ],
+    "pa": [
+        ("palm_shot", "パームショット", "main", "an open palm thrusting forward with a round blue impact wave bursting from it."),
+        ("shield_palm", "シールドパーム", "main", "an open palm held forward with a small round translucent blue shield glowing in front of it."),
+        ("push_wave", "プッシュウェーブ", "main", "the palm pushing forward a wide ripple of rushing wind, like a wave."),
+        ("breeze_palm", "ブリーズパーム", "main", "a gentle palm surrounded by a soft blue-green breeze, a few leaves and small healing sparkles."),
+        ("aura_palm", "オーラパーム", "sub", "the palm blazing with a strong blue aura that flickers upward like flames."),
+        ("drain_hand", "ドレインハンド", "sub", "the palm drawing in streams of glowing particles from all around, pulling them into its center."),
+        ("twist_throw", "ツイストスロー", "sub", "the hand gripping and twisting, with a strong spiral swirl of blue energy around it."),
+        ("reflect_wall", "リフレクトウォール", "sub", "the palm facing forward behind a hexagonal, mirror-like barrier that bounces a beam of light away."),
+        ("ground_smash", "グラウンドスマッシュ", "sub", "the palm slamming down into the ground, with cracked earth and rocks bursting upward."),
+        ("last_stand", "ラストスタンド", "sub", "a battered, bandaged palm raised firmly, with a bright blue aura blazing defiantly around it."),
+        ("mirror_grapple", "ミラーグラップ", "sub", "the palm pressed against a glowing sheet of glass, with its mirror image pressing back from the other side."),
+        ("gigant_throw", "ギガントスロー", "special", "a giant hand grabbing and hurling with tremendous force, surrounded by a huge blue whirlwind."),
+        ("reversal_throw", "リバーサルスロー", "special", "the palm sweeping in a huge circular arc of light, as if flipping the whole world upside down."),
+        ("grand_drain", "グランドドレイン", "special", "the palm planted on the ground, pulling a gigantic vortex of glowing light in from every direction."),
+        ("aegis_wall", "イージスウォール", "special", "the palm raised behind an enormous glowing blue shield wall made of layered hexagons."),
+    ],
+}
+
+ART_GROUPS = []
+for _hand, _rows in ARTS.items():
+    _jp, _shape, _acc, _color, _ref = ART_HANDS[_hand]
+    ART_GROUPS.append(("アーツの絵（" + _jp + "）", [
+        screen("art_" + _id, _name + "（" + _jp + "・" + ART_TIER[_slot][0] + "）", art_prompt(_hand, _slot, _desc),
+               attach=_ref, kind="art",
+               note="ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_" + _id + ".png")
+        for _id, _name, _slot, _desc in _rows]))
+SCREEN_GROUPS = SCREEN_GROUPS + ART_GROUPS
+assert sum(len(i) for _, i in ART_GROUPS) == 45

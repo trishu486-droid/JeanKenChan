@@ -1243,6 +1243,462 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Wide panoramic background with no text and no characters: a busy district of a big Japanese city on a summer evening, elevated train tracks, a station plaza with a small stage, and the neon glow of an Akihabara-like electric town.
 ```
 
+#### アーツの絵（グー）
+
+##### ラピッドブロウ（グー・メイン）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a quick straight jab thrusting forward, with short sharp speed streaks and a small impact burst at the knuckles. The main effect color is red and orange. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_rapid_blow.png
+
+##### ツインブロウ（グー・メイン）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a one-two punch: the fist and a slightly transparent afterimage of the same fist side by side, each with its own small impact ring. The main effect color is red and orange. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_twin_blow.png
+
+##### クレセントナックル（グー・メイン）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fist swinging in an arc, leaving a glowing crescent-moon-shaped trail of light behind it. The main effect color is red and orange. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_crescent_knuckle.png
+
+##### ブレイクショット（グー・メイン）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fist smashing through a thin glowing pane of glass, with sharp shards bursting outward. The main effect color is red and orange. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_break_shot.png
+
+##### バスターナックル（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a heavy fist wrapped in a thick burst of red energy, sending out a big round shockwave ring. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_buster_knuckle.png
+
+##### ライジングブロウ（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: an uppercut rising straight up, trailing a tall vertical pillar of light and a spray of sparks. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_rising_blow.png
+
+##### リベンジブロウ（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a scuffed fist with torn wraps, clenched hard, with a dark red aura flaring up around it like a comeback. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_revenge_blow.png
+
+##### ガトリングラッシュ（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a rapid flurry of many overlapping fist afterimages punching at once, with lots of small impact bursts. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_gatling_rush.png
+
+##### ブレイズナックル（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a fist engulfed in roaring flames so fierce that glowing cracks of fire run up the wrist as well. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blaze_knuckle.png
+
+##### アイアンガード（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fist and forearm raised in a defensive guard, covered in glinting steel-gray armor plates, with small sparks bouncing off. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_iron_guard.png
+
+##### クラッシュブロウ（グー・サブ）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fist slamming down with heavy crack lines and chunks of debris radiating from the point of impact. The main effect color is red and orange. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_crash_blow.png
+
+##### ファイナルインパクト（グー・スペシャル）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: an enormous fist at the center of a gigantic explosion of red and gold light, with several shockwave rings spreading outward. The main effect color is red and orange. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_final_impact.png
+
+##### リバーサルストライク（グー・スペシャル）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fist bursting out of a dark shadow into brilliant light, with a big spiral of light curving back around it, turning the tables. The main effect color is red and orange. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reversal_strike.png
+
+##### ブレイジングラッシュ（グー・スペシャル）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a storm of blazing fists raining forward like a meteor shower, each trailing fire. The main effect color is red and orange. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blazing_rush.png
+
+##### タイタンブレイカー（グー・スペシャル）
+
+貼るもの：UI/hand_gu.png（今のグーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same red cloth hand wraps around the hand and wrist. One hand making rock (a tightly clenched fist) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a colossal fist like a giant's shattering huge stone pillars, so powerful that cracks of light run back up its own arm. The main effect color is red and orange. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_titan_breaker.png
+
+#### アーツの絵（チョキ）
+
+##### エッジスラッシュ（チョキ・メイン）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a single clean, sharp golden slash line cutting across in front of the fingers. The main effect color is yellow and gold. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_edge_slash.png
+
+##### ニードルショット（チョキ・メイン）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a few small glowing needles flicked forward from the fingertips, with thin light trails. The main effect color is yellow and gold. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_needle_shot.png
+
+##### ジグザグエッジ（チョキ・メイン）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a zigzag slash trail like a lightning bolt, cutting across in front of the fingers. The main effect color is yellow and gold. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_zigzag_edge.png
+
+##### スピリットカット（チョキ・メイン）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fingers slicing through a wispy, glowing ribbon of spirit energy, which scatters into sparkles. The main effect color is yellow and gold. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_spirit_cut.png
+
+##### バインドスレッド（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: glowing golden threads shooting out from the fingertips and coiling into a tight spiral, ready to bind. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_bind_thread.png
+
+##### ブリーディングエッジ（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a deep, sharp slash with glowing red-gold cut marks that linger in the air. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_bleeding_edge.png
+
+##### クロスカッター（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: two big glowing slashes crossing each other to form a large X. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_cross_cutter.png
+
+##### ソウルリッパー（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the fingers ripping a glowing ball of energy in two, with wisps of light scattering away. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_soul_ripper.png
+
+##### クイックシザー（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a lightning-fast snip shown as a blur of motion with sharp speed lines and a tiny flash. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_quick_scissor.png
+
+##### シャドウステッチ（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a long needle pulling a thread of dark shadow, stitching zigzag seams through the air. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shadow_stitch.png
+
+##### ブレードダンス（チョキ・サブ）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: several thin glowing golden blades swirling around the hand in a graceful ring, like a dance. The main effect color is yellow and gold. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blade_dance.png
+
+##### ギロチンエッジ（チョキ・スペシャル）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a huge, towering golden blade of light slicing straight down from above, with a dramatic flash. The main effect color is yellow and gold. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_guillotine_edge.png
+
+##### サウザンドニードル（チョキ・スペシャル）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a storm of countless glowing needles fanning out forward from the fingertips, filling the sky. The main effect color is yellow and gold. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_thousand_needle.png
+
+##### シャドウバインド（チョキ・スペシャル）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: massive dark shadow threads and chains erupting and binding everything, lit by glowing golden sigils without any letters. The main effect color is yellow and gold. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shadow_bind.png
+
+##### タイムスライサー（チョキ・スペシャル）
+
+貼るもの：UI/hand_choki.png（今のチョキの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and the same small yellow tape measure wrapped loosely around the wrist. One hand making scissors (a V sign with the index and middle fingers) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a slash cutting a giant glowing clock face (with no numbers) cleanly in half, with ripples of time spreading out. The main effect color is yellow and gold. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_time_slicer.png
+
+#### アーツの絵（パー）
+
+##### パームショット（パー・メイン）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: an open palm thrusting forward with a round blue impact wave bursting from it. The main effect color is blue and cyan. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_palm_shot.png
+
+##### シールドパーム（パー・メイン）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: an open palm held forward with a small round translucent blue shield glowing in front of it. The main effect color is blue and cyan. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shield_palm.png
+
+##### プッシュウェーブ（パー・メイン）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm pushing forward a wide ripple of rushing wind, like a wave. The main effect color is blue and cyan. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_push_wave.png
+
+##### ブリーズパーム（パー・メイン）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a gentle palm surrounded by a soft blue-green breeze, a few leaves and small healing sparkles. The main effect color is blue and cyan. This is a basic move, so keep the effect simple and compact around the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_breeze_palm.png
+
+##### オーラパーム（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm blazing with a strong blue aura that flickers upward like flames. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_aura_palm.png
+
+##### ドレインハンド（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm drawing in streams of glowing particles from all around, pulling them into its center. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_drain_hand.png
+
+##### ツイストスロー（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the hand gripping and twisting, with a strong spiral swirl of blue energy around it. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_twist_throw.png
+
+##### リフレクトウォール（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm facing forward behind a hexagonal, mirror-like barrier that bounces a beam of light away. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reflect_wall.png
+
+##### グラウンドスマッシュ（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm slamming down into the ground, with cracked earth and rocks bursting upward. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_ground_smash.png
+
+##### ラストスタンド（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a battered, bandaged palm raised firmly, with a bright blue aura blazing defiantly around it. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_last_stand.png
+
+##### ミラーグラップ（パー・サブ）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm pressed against a glowing sheet of glass, with its mirror image pressing back from the other side. The main effect color is blue and cyan. This is a strong move, so the effect is bigger and more dynamic than a basic move. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_mirror_grapple.png
+
+##### ギガントスロー（パー・スペシャル）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: a giant hand grabbing and hurling with tremendous force, surrounded by a huge blue whirlwind. The main effect color is blue and cyan. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_gigant_throw.png
+
+##### リバーサルスロー（パー・スペシャル）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm sweeping in a huge circular arc of light, as if flipping the whole world upside down. The main effect color is blue and cyan. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reversal_throw.png
+
+##### グランドドレイン（パー・スペシャル）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm planted on the ground, pulling a gigantic vortex of glowing light in from every direction. The main effect color is blue and cyan. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_grand_drain.png
+
+##### イージスウォール（パー・スペシャル）
+
+貼るもの：UI/hand_pa.png（今のパーの絵）
+
+```
+Using the attached hand illustration as the reference, draw a new illustration in exactly the same art style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the same skin tone, and a bare hand, like the attached picture. One hand making paper (an open palm with all five fingers spread) in rock-paper-scissors, shown large in the center, with a special-move effect around it: the palm raised behind an enormous glowing blue shield wall made of layered hexagons. The main effect color is blue and cyan. This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, filling most of the picture behind the hand. Square 1:1 picture. The hand and the effect stay inside the picture with a little margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no bodies: only one hand, the forearm and the effect.
+```
+
+ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_aegis_wall.png
+
 ### 曲（BGM）
 
 - どのプロンプトも1行目が曲名（Title: …）。できた曲をダウンロードしたとき、どの曲か分かるように、曲名を付けたまま保存する
