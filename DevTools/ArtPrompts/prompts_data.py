@@ -1575,8 +1575,8 @@ ART_STYLE = ("Make a very cool, stylish illustration of a special move for a Jap
 ART_STYLE_REF = ("Make another special-move illustration for the same Japanese rock-paper-scissors battle game, matching "
                  "the attached illustration exactly: the same very cool, dramatic action-game key-art style, the same "
                  "bold clean lineart, vivid cel shading, glow and light streaks, the same young man's bare hand and "
-                 "forearm with no accessories, coming in from the bottom of the picture at a slight angle, and the same "
-                 "size of the hand in the picture. Only the hand shape, the effect and the color change.")
+                 "forearm with no accessories and the same warm skin tone, coming in from the lower left corner and "
+                 "reaching diagonally toward the upper right, and the same size and position of the hand in the picture. Only the hand shape, the effect and the color change.")
 
 
 def art_prompt(hand, slot, effect, first=False):
@@ -1597,7 +1597,7 @@ ARTS = {
         ("break_shot", "ブレイクショット", "main", "the fist smashing through a thin glowing pane of glass, with sharp shards bursting outward."),
         ("buster_knuckle", "バスターナックル", "sub", "a heavy fist wrapped in a thick burst of red energy, sending out a big round shockwave ring."),
         ("rising_blow", "ライジングブロウ", "sub", "an uppercut rising straight up, trailing a tall vertical pillar of light and a spray of sparks."),
-        ("revenge_blow", "リベンジブロウ", "sub", "a scuffed fist with torn wraps, clenched hard, with a dark red aura flaring up around it like a comeback."),
+        ("revenge_blow", "リベンジブロウ", "sub", "a scuffed, scraped fist clenched hard, with a dark red aura flaring up around it like a comeback."),
         ("gatling_rush", "ガトリングラッシュ", "sub", "a rapid flurry of many overlapping fist afterimages punching at once, with lots of small impact bursts."),
         ("blaze_knuckle", "ブレイズナックル", "sub", "a fist engulfed in roaring flames so fierce that glowing cracks of fire run up the wrist as well."),
         ("iron_guard", "アイアンガード", "sub", "the fist and forearm raised in a defensive guard, covered in glinting steel-gray armor plates, with small sparks bouncing off."),

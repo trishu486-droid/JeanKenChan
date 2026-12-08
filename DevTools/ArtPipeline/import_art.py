@@ -36,6 +36,8 @@ FAR = 70
 # 灰色の服が欠けるキャラは、manifest の keepEnclosed に入れるとすき間を消さない
 ENCLOSED_NEAR = 4
 ENCLOSED_MIN_AREA = 800
+# アーツの絵の大きさ（正方形）
+ARTS_SIZE = 1024
 # 外周の薄い枠線を消す幅と、残す不透明さ（0〜1）
 EDGE = 4
 EDGE_KEEP = 0.8
@@ -129,6 +131,22 @@ def main(manifest_path):
         dest.parent.mkdir(parents=True, exist_ok=True)
         img.save(dest, optimize=True)
         print("ui", uid, img.size, "->", dest.relative_to(ROOT))
+    # アーツの絵（ジャケッチの詳細の大きな絵）： {"rapid_blow": "path"}
+    # 45枚で手の大きさ・位置をそろえるため、切り詰めずに正方形のまま 1024 にする
+    for aid, src in manifest.get("arts", {}).items():
+        src = Path(src)
+        keep = ROOT / "Art" / "Source" / "arts" / (aid + src.suffix.lower())
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, keep)
+        img = cutout(src, remove_enclosed=True)
+        if img.size != (ARTS_SIZE, ARTS_SIZE):
+            side = min(img.size)
+            left, top = (img.width - side) // 2, (img.height - side) // 2
+            img = img.crop((left, top, left + side, top + side)).resize((ARTS_SIZE, ARTS_SIZE), Image.LANCZOS)
+        dest = ROOT / "Assets" / "Art" / "UI" / "Arts" / ("art_" + aid + ".png")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        img.save(dest, optimize=True)
+        print("art", aid, img.size, "->", dest.relative_to(ROOT))
     for name, src in manifest.get("concepts", {}).items():
         src = Path(src)
         dest = ROOT / "Art" / "Concept" / (name + src.suffix.lower())
