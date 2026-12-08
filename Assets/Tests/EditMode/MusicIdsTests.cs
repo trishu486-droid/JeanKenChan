@@ -8,11 +8,13 @@ namespace JeanKenChan.Tests
     public class MusicIdsTests
     {
         [TestCase(1, "daily_morning")]
-        [TestCase(56, "daily_morning")]
+        [TestCase(45, "daily_morning")]
+        [TestCase(46, "daily_tournament")]
+        [TestCase(56, "daily_tournament")]
         [TestCase(57, "summer_end")]
         [TestCase(59, "summer_end")]
         [TestCase(60, "summer_end")]
-        public void 朝の曲は決勝の3日前から夏の終わりになる(int day, string expected)
+        public void 朝の曲は本戦の1回戦から勢いのある曲_決勝の3日前から夏の終わりになる(int day, string expected)
         {
             Assert.That(MusicIds.Morning(new GameCalendar(day: day)), Is.EqualTo(expected));
         }
@@ -21,7 +23,7 @@ namespace JeanKenChan.Tests
         public void 夏の終わりの日数はルールで変えられる()
         {
             var rules = new GameRules { SummerEndDays = 5 };
-            Assert.That(MusicIds.Morning(new GameCalendar(rules, 54)), Is.EqualTo(MusicIds.DailyMorning));
+            Assert.That(MusicIds.Morning(new GameCalendar(rules, 54)), Is.EqualTo(MusicIds.DailyTournament));
             Assert.That(MusicIds.Morning(new GameCalendar(rules, 55)), Is.EqualTo(MusicIds.SummerEnd));
         }
 
@@ -52,6 +54,60 @@ namespace JeanKenChan.Tests
             var source = new MemoryDataSource()
                 .Add("events.json", @"[ { ""id"": ""ev_x"", ""battleMusic"": ""battle_cup"" } ]");
             Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
+
+        [Test]
+        public void 本戦の曲に変わる日は1回戦のイベントの日と同じ()
+        {
+            var database = GameDataFilesTests.Load();
+            var round1 = database.Events["ev_tournament_round1"];
+            Assert.That(round1.DayMin, Is.EqualTo(GameRules.Default.TournamentStartDay));
+            Assert.That(MusicIds.Morning(new GameCalendar(day: round1.DayMin - 1)), Is.EqualTo(MusicIds.DailyMorning));
+            Assert.That(MusicIds.Morning(new GameCalendar(day: round1.DayMin)), Is.EqualTo(MusicIds.DailyTournament));
+        }
+
+        [Test]
+        public void 会話の曲はノードに書ける()
+        {
+            var source = new MemoryDataSource()
+                .Add("dialogues/dlg_a.json", @"{ ""id"": ""dlg_a"", ""nodes"": [
+                    { ""id"": ""n1"", ""text"": ""デート。"", ""music"": ""date"" },
+                    { ""id"": ""n2"", ""text"": ""……。"", ""music"": ""talk_sad"" },
+                    { ""id"": ""n3"", ""text"": ""もどる。"", ""music"": ""day"" },
+                    { ""id"": ""n4"", ""text"": ""そのまま。"" } ] }");
+            var dialogue = GameDatabaseLoader.Load(source).Dialogues["dlg_a"];
+
+            Assert.That(dialogue.Nodes[0].Music, Is.EqualTo(MusicIds.Date));
+            Assert.That(dialogue.Nodes[1].Music, Is.EqualTo(MusicIds.TalkSad));
+            Assert.That(dialogue.Nodes[2].Music, Is.EqualTo(MusicIds.DayMusic));
+            Assert.That(dialogue.Nodes[3].Music, Is.Null);
+        }
+
+        [TestCase("battle_cup")]
+        [TestCase("daily_morning")]
+        [TestCase("dat")]
+        public void 会話に書けない曲は読み込みでエラーになる(string music)
+        {
+            var source = new MemoryDataSource()
+                .Add("dialogues/dlg_a.json", @"{ ""id"": ""dlg_a"", ""nodes"": [ { ""id"": ""n1"", ""text"": ""あ"", ""music"": """ + music + @""" } ] }");
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
+
+        [Test]
+        public void ふつうのデートの会話は汎用のデートの曲で始まる()
+        {
+            var database = GameDataFilesTests.Load();
+            var count = 0;
+            foreach (var heroine in database.Dates.Values)
+            {
+                foreach (var spot in heroine.Spots)
+                {
+                    Assert.That(database.Dialogues[spot.DialogueId].Nodes[0].Music, Is.EqualTo(MusicIds.Date), spot.DialogueId);
+                    count++;
+                }
+            }
+
+            Assert.That(count, Is.GreaterThan(0));
         }
 
         [TestCase(1)]

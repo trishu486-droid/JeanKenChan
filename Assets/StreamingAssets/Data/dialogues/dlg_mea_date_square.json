@@ -4,7 +4,8 @@
     {
       "id": "q1",
       "text": "めあと、駅前広場の野良試合を見た。",
-      "background": "street_square"
+      "background": "street_square",
+      "music": "date"
     },
     {
       "id": "q2",

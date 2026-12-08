@@ -21,6 +21,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>裏ボス（宇宙人襲来）の発生日。</summary>
         public int AlienDay { get; set; } = 59;
 
+        /// <summary>本戦（RSP トーナメント）の1回戦の日。この日から、日常の曲が勢いのある曲になる（events.json の ev_tournament_round1 と同じ日）。</summary>
+        public int TournamentStartDay { get; set; } = 46;
+
         /// <summary>決勝前の「夏の終わり」の日数。この日数ぶん前から、日常の曲が夏の終わりの曲になる。</summary>
         public int SummerEndDays { get; set; } = 3;
 

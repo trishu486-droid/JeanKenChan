@@ -4,7 +4,8 @@
     {
       "id": "r1",
       "text": "めあと、河原の土手に座った。",
-      "background": "riverbank"
+      "background": "riverbank",
+      "music": "date"
     },
     {
       "id": "r2",

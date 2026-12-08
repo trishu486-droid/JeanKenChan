@@ -683,6 +683,12 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("背景の音 \"" + ambience + "\" はありません（SeIds.Ambience にある id か \"none\" を書く）。", itemPath);
                 }
 
+                var music = JsonFields.OptionalString(nodeJson, "music", itemPath);
+                if (music != null && !MusicIds.IsDialogueMusic(music))
+                {
+                    throw new DataLoadException("曲 \"" + music + "\" は会話に書けません（MusicIds.Dialogue にある id か \"day\" を書く）。", itemPath);
+                }
+
                 var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (jakecchiGuide.Count > 0 && choices.Count > 0)
                 {
@@ -699,6 +705,7 @@ namespace JeanKenChan.Core.Data
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
                     Se = se,
                     Ambience = ambience,
+                    Music = music,
                     Call = JsonFields.OptionalString(nodeJson, "call", itemPath),
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),

@@ -1079,8 +1079,9 @@ MUSIC_BASE = ("2000s handheld video game soundtrack, small sampled-instrument en
               "slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals")
 
 MUSIC_TIPS = [
-    "Gemini：下の「コピー」でプロンプト全体を貼って送る。気に入るまで何回か作り直してOK",
-    "Suno：Custom モードで Instrumental をオンにし、プロンプトを Style of Music に貼る。曲名は Title に",
+    "どのプロンプトも1行目が曲名（Title: …）。できた曲をダウンロードしたとき、どの曲か分かるように、曲名を付けたまま保存する",
+    "Gemini：下の「コピー」でプロンプト全体（曲名ごと）を貼って送る。気に入るまで何回か作り直してOK",
+    "Suno：Custom モードで Instrumental をオンにし、1行目の曲名を Title に、2行目を Style of Music に貼る",
     "作品名・ゲーム機・作曲者の名前は入れない（弾かれたり、似すぎて問題になるため）",
     "できた曲はここ（Claude）に送れば、始まりと終わりを切ってループ用に加工し、ゲームに入れる",
     "勝利・レベルアップなどの数秒のジングルや効果音は、AI より Claude が作る方が合わせやすい（下の「ジングル」）",
@@ -1096,7 +1097,7 @@ def music_prompt(mu):
     if mu["bpm"]:
         tail.append(str(mu["bpm"]) + " BPM")
     tail.append(MUSIC_BASE if mu["loop"] else MUSIC_BASE.replace("loopable background music, ", "short piece, "))
-    return mu["prompt"] + ", " + ", ".join(tail)
+    return "Title: " + mu["title"] + "\n" + mu["prompt"] + ", " + ", ".join(tail)
 
 
 MUSIC_GROUPS = [
@@ -1121,6 +1122,12 @@ MUSIC_GROUPS = [
               "melody, vibraphone and electric piano offbeat chords, warm finger bass, light pop drums, gentle strings, "
               "major key", bpm=128,
               note="うまくいった曲のプロンプト。作り直すときもこれをもとにする"),
+        music("daily_tournament", "Road to the Final", "日常・本戦が始まってから（1回戦の日〜決勝の4日前）",
+              "Energetic and hopeful slice-of-life town theme, the tournament has begun, same bright summer town "
+              "feeling as the morning theme but faster and more driven, punchy brass hook and flute melody, "
+              "electric guitar backing, pumping finger bass, upbeat pop drums with fills, excited and determined, "
+              "major key", bpm=144,
+              note="日常・朝の曲と同じ町の雰囲気のまま、勢いを足した曲。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで"),
         music("daily_night", "After Today", "1日の終わり（夜のふりかえり）",
               "Quiet late-night room theme, warm lo-fi electric piano chords, soft music-box melody, mellow bass, gentle "
               "lo-fi drums, crickets-like calm, peaceful and a little wistful, major key", bpm=80),
@@ -1129,42 +1136,12 @@ MUSIC_GROUPS = [
               "melody with soft strings and acoustic guitar, golden evening light, nostalgic, major key with a few minor "
               "chords", bpm=92),
     ]),
-    ("街と行き先", [
-        music("denkigai_day", "Electric Town Afternoon", "デンキ街（昼）",
-              "Lively city theme for a busy electric town full of anime shops and arcades, bouncy synth pop, bright synth "
-              "lead and electric piano, slap-style bass, upbeat drums, crowded and exciting, major key", bpm=134),
-        music("denkigai_night", "Neon Alley", "デンキ街（夜）・裏路地",
-              "Night city theme with pink and cyan neon, cool city-pop groove, smooth synth pads, electric piano, funky "
-              "bass, light four-on-the-floor drums, a little mysterious but stylish", bpm=112),
-        music("game_center", "High Score Girl", "ゲーセン（りぼん）",
-              "Arcade rhythm-game style track, crisp electronic beat, bright square-ish synth arpeggios mixed with "
-              "sampled piano, catchy and precise, feels like chasing a perfect combo", bpm=150),
-        music("maid_cafe", "Pastel Welcome", "メイドカフェ（めあ）",
-              "Cute pastel café theme, sweet music box and glockenspiel, soft strings, bouncy bass, light handclaps, "
-              "adorable on the surface with a slightly lonely undertone", bpm=118),
-        music("live_house", "Center Stage Starlight", "ライブハウス（るん）",
-              "Sparkling idol-pop instrumental, energetic synth lead, bright guitars, big pop drums, glittering bells, "
-              "feels like a small underground idol live show", bpm=160),
-        music("family_restaurant", "Drink Bar Study", "ファミレス（井上）",
-              "Laid-back bossa nova style study theme, nylon guitar, soft electric piano, upright bass, brushed drums, "
-              "cool and a little dry, relaxed afternoon", bpm=100),
-        music("riverbank", "Riverside Breeze", "河原（るい）",
-              "Gentle riverside theme, fingerpicked acoustic guitar, soft flute melody, light strings, quiet and honest, "
-              "warm summer breeze, major key", bpm=88),
-        music("touge", "Midnight Pass", "峠（フライ）",
-              "Night street-racing theme on a mountain pass, driving rock with synth lead and electric guitar riffs, "
-              "punchy bass and drums, cool and confident, city lights far below", bpm=150),
-        music("street_square", "Station Plaza", "駅前広場（野良試合の前）",
-              "Busy station plaza theme, cheerful brass and claps, street-performance feeling, light funk bass, "
-              "inviting and competitive", bpm=126),
-        music("training", "Practice Makes Perfect", "トレーニング",
-              "Upbeat training montage theme, punchy brass stabs, pumping bass, steady drums, motivating and a bit "
-              "comical, major key", bpm=138),
-    ]),
     ("会話・イベント", [
-        music("talk_normal", "Small Talk", "会話（通常）",
-              "Light everyday conversation theme, soft acoustic guitar and clarinet, bouncy bass, light percussion, "
-              "friendly and relaxed, major key", bpm=104),
+        music("date", "Hanging Out Today", "デート（汎用。ふつうのデート）",
+              "Light and sweet dating theme, hanging out together on a summer day, soft electric piano and acoustic "
+              "guitar, playful glockenspiel melody, bouncy bass, light shuffle drums, a little shy and happy, "
+              "major key", bpm=108,
+              note="ふつうのデートで毎回流れる曲。話の転換点のデートには使わない。何度聞いても飽きない控えめな曲に"),
         music("talk_sad", "Unspoken", "会話（しんみり・重い場面）",
               "Sad and tender theme for heavy emotional scenes, solo piano with soft strings, slow and quiet, minor "
               "key, gentle rather than dramatic", bpm=70),
@@ -1174,9 +1151,6 @@ MUSIC_GROUPS = [
         music("mystery", "Something in the Sky", "怪しい場面（ワフワフさん・UFO）",
               "Mysterious and slightly funny sci-fi theme, theremin-like synth, eerie music box, soft pulsing bass, "
               "quiet suspense with a playful twist, minor key", bpm=90),
-        music("festival", "Summer Festival Night", "夏祭り",
-              "Japanese summer festival theme, shinobue bamboo flute melody, taiko and small drums, shamisen, "
-              "festive and nostalgic, fireworks feeling", bpm=120),
         music("romance", "Just the Two of Us", "告白・恋人になった瞬間",
               "Romantic confession theme, warm piano and strings, soft acoustic guitar, gentle and heartfelt, summer "
               "evening, major key", bpm=76),
@@ -1199,7 +1173,7 @@ MUSIC_GROUPS = [
               "drums, strange but catchy, alien invasion comedy", bpm=164),
     ]),
     ("節目", [
-        music("game_over", "Not Over Yet", "ゲームオーバー（決勝で負け）",
+        music("game_over", "Not Over Yet", "ゲームオーバー（大会で負けたとき）",
               "Short, quiet game over theme, slow piano with soft strings, disappointed but leaving room for hope, ends "
               "softly", bpm=72, loop=False),
         music("ending", "End of Summer", "エンディング",

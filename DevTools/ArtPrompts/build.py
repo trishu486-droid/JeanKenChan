@@ -327,7 +327,7 @@ def build_html():
             if d:
                 continue
             todo_mus.append('<li><a href="#' + k + '">' + esc(mu["scene"]) + '</a></li>')
-            meta = "曲名：" + mu["title"] + ("　／　ループ" if mu["loop"] else "　／　ループしない")
+            meta = "曲名：" + mu["title"] + "　／　ゲームでの名前：" + mu["key"] + ("　／　ループ" if mu["loop"] else "　／　ループしない")
             mus.append(card(k, esc(mu["scene"]), '<p class="how">' + esc(meta) + '</p>' + prompt_block("m-" + mu["key"], P.music_prompt(mu))
                             + ('<p class="note">' + esc(mu["note"]) + '</p>' if mu["note"] else ''), d))
     mustips = "".join('<li>' + esc(t) + '</li>' for t in P.MUSIC_TIPS)

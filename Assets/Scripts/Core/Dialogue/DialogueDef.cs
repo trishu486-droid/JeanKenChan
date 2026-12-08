@@ -47,6 +47,12 @@ namespace JeanKenChan.Core.Dialogue
         public string Ambience { get; set; }
 
         /// <summary>
+        /// このノードから流す曲の id（<see cref="Progress.MusicIds.Dialogue"/>）。
+        /// "day" ならその日の曲（朝・夜）に戻す。null なら今の曲のまま。会話が終わったら、その日の曲に戻る。
+        /// </summary>
+        public string Music { get; set; }
+
+        /// <summary>
         /// LIME の電話（2026-12-06：LIME のやりとりは電話だけ。メッセージは無し）。
         /// キャラの id なら、このノードでその人から電話がかかってくる（着信。スマホの枠が出て呼び出し音、出たら通話中）。
         /// <see cref="CallEnd"/>（"end"）なら、このノードを出す前に電話が切れる。null なら今のまま。

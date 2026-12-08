@@ -537,6 +537,18 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **セーブ**：`stamina` を足した。無い古いセーブは満タンで読む
 - テストの `PlayWholeSummer` などでジムに通い続けるところは、体力が 30 より少なければ休むようにした
 
+### 30. 本戦が始まってからの日常の曲・会話の途中の曲（2026-12-08 に決めた。Core とデータはスマホ側で入れた。PC 側で鳴らしてほしい）
+
+決まりは decisions.md の「曲（BGM）の整理」。
+
+- **朝の曲**：`MusicIds.Morning(calendar)` が、本戦の1回戦の日（46日目、`GameRules.TournamentStartDay`）から `daily_tournament` を返すようになった（57日目からは今までどおり `summer_end`）。今の `DayLoop` は `MusicIds.Morning` を呼んでいるので、コードの変更は要らないはず。曲のファイルが無いあいだは今の曲のまま
+- **会話の途中の曲**：会話のノードに `"music"` を書けるようにした（`DialogueNode.Music`）
+  - 曲の id なら、そのノードからその曲に切り替える（`MusicPlayer.Play`）。書ける id は `MusicIds.Dialogue`：`date`、`talk_sad`、`talk_comedy`、`mystery`、`romance`、`game_over`、`ending`
+  - `"day"`（`MusicIds.DayMusic`）なら、会話の途中でその日の曲（朝・夜）に戻す
+  - null なら今の曲のまま
+  - **会話が終わったら、その日の曲に戻す**（バトルの曲のあとと同じ）。会話のあとにバトルが続くときは、バトルの曲が受け持つ
+- **データ**：ふつうのデートの会話（dates.json の行き先の会話 12 本）の最初のノードに `"music": "date"` を入れた。曲のファイルはまだ無いので、今は鳴らない（曲が無い id なら今の曲のまま、の決まりのとおり）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

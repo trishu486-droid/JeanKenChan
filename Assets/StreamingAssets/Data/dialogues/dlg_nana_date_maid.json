@@ -4,7 +4,8 @@
     {
       "id": "m1",
       "text": "なーちゃんと、メイドカフェ『ぱすてる』でオムライスを食べた。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "music": "date"
     },
     {
       "id": "m2",
