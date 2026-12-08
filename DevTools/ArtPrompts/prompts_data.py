@@ -960,7 +960,7 @@ SCREEN_GROUPS = [
                note="日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。"
                     "色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。"
                     "2026-12-08 に取り込んだ（草と Zz の絵）。ファイル名：UI/Icons/icon_rest.png"),
-        dict(screen("rest_panel", "休むときの枠の背景（河原・昼）※作り直し",
+        screen("rest_panel", "休むときの枠の背景（河原・昼）",
                "Redraw the attached background picture in exactly the same art style (clean dark lineart, flat cel "
                "shading, soft bright colors, simple shapes, not realistic), but change the composition. A landscape 4:3 "
                "picture that fills the whole image edge to edge (no white margins, no frame). A peaceful grassy riverbank "
@@ -973,8 +973,9 @@ SCREEN_GROUPS = [
                "big fluffy white clouds. No people, no text, no numbers, no logos.",
                attach="今の河原の枠の背景（rest_panel。絵柄をそろえるため）", kind="art",
                note="1枚目は川が画面の真ん中を横切っていて、寝ころんだちびの頭が川にかかってしまった（本人「川に被ってない？」）。"
-                    "下の3分の2を草だけにして、川は遠くの細い帯にする。今の1枚目は仮でゲームに入っている。"
-                    "ファイル名：Backgrounds/rest_panel.png（できたら上書き）"), redo=True),
+                    "下の3分の2を草だけにして、川は遠くの細い帯にする。"
+                    "2枚目（作り直し）は川が描かれず、草原になった。ちびが草の上にきれいに収まるので、これを使う（2026-12-08）。"
+                    "ファイル名：Backgrounds/rest_panel.png"),
         screen("player_nap", "主人公のちびキャラ（河原で昼寝・2コマ）",
                "Using the attached chibi character, make a two-frame napping animation of the same character for a small "
                "cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 "

@@ -1029,7 +1029,7 @@ The object: a straw sun hat lying on a small tuft of grass, as if someone is nap
 
 日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。2026-12-08 に取り込んだ（草と Zz の絵）。ファイル名：UI/Icons/icon_rest.png
 
-##### 休むときの枠の背景（河原・昼）※作り直し
+##### 休むときの枠の背景（河原・昼）
 
 貼るもの：今の河原の枠の背景（rest_panel。絵柄をそろえるため）
 
@@ -1037,7 +1037,7 @@ The object: a straw sun hat lying on a small tuft of grass, as if someone is nap
 Redraw the attached background picture in exactly the same art style (clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic), but change the composition. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). A peaceful grassy riverbank on a bright summer afternoon, seen from close to the ground, as if lying in the grass. The lower two thirds of the picture must be only a wide, gently sloping lawn of plain, soft green grass with a few small wildflowers scattered near the bottom edge: no water, no path, no stairs, no trees and nothing tall in this area, because a chibi character lying on his back will be placed across the middle and lower part of the picture. The river is only a thin, sparkling strip far away near the horizon, at about one third from the top, with a tiny bridge and a few small distant houses and trees. Above it, a wide blue sky with big fluffy white clouds. No people, no text, no numbers, no logos.
 ```
 
-1枚目は川が画面の真ん中を横切っていて、寝ころんだちびの頭が川にかかってしまった（本人「川に被ってない？」）。下の3分の2を草だけにして、川は遠くの細い帯にする。今の1枚目は仮でゲームに入っている。ファイル名：Backgrounds/rest_panel.png（できたら上書き）
+1枚目は川が画面の真ん中を横切っていて、寝ころんだちびの頭が川にかかってしまった（本人「川に被ってない？」）。下の3分の2を草だけにして、川は遠くの細い帯にする。2枚目（作り直し）は川が描かれず、草原になった。ちびが草の上にきれいに収まるので、これを使う（2026-12-08）。ファイル名：Backgrounds/rest_panel.png
 
 ##### 主人公のちびキャラ（河原で昼寝・2コマ）
 
