@@ -382,11 +382,19 @@
 - **2026-12-08 に残りの13曲を取り込んで、19曲そろった**。生成サービスが付けた曲名・テンポ・明るさ・打楽器の多さから当てた（★は当て推量が強いもの。違っていたらファイル名を入れ替えるだけ）
   - `battle_normal`：Rapid Fire Showdown／`battle_cup`：Champion's Last Bell（約172 BPM）／`battle_alien`：Dodging the Mothership（約161 BPM）
   - ★`battle_finals`：Gold Medal Sprint ／ ★`battle_inoue`：Before the Final Strike（打楽器が少なめでしっとりしている方を井上にした）
-  - `daily_tournament`：Last Save Before Sleep（約144 BPM。`daily_night` と同じ曲名だが別の曲）
+  - ~~`daily_tournament`：Last Save Before Sleep~~（→ ドタバタにした。下の「本人が聞いて直した」）
   - `date`：Park Bench Promises／`talk_sad`：Winter at the Train Station／`talk_comedy`：Oops, Wrong Switch／`romance`：Porch Light Confessions
   - ★`mystery`：Pocket Watch Horizon（約90 BPM。残った中でいちばん静か）
   - `game_over`：Last Save State（約58秒）／`ending`：Summer's Final Page（約1分56秒）
-- 曲のファイルが全部あるかは、テスト（`MusicIdsTests`）で確かめる。id の一覧は `MusicIds.All`
+- 置いてある曲のファイルの名前が、どれも曲の id になっているかはテスト（`MusicIdsTests`）で確かめる（作り直し中の曲は無くてよい）。id の一覧は `MusicIds.All`
+- **2026-12-08 本人が聞いて直した**
+  - Last Save Before Sleep は**ドタバタ**（`talk_comedy`）にする
+  - Oops, Wrong Switch は**にぎやかな場所のデート**（`date_lively`。デンキ街・ゲーセン・アニメショップ・駅前・メイドカフェ）に使う。河原のデートは Park Bench Promises（`date`）のまま
+  - **作り直す4曲**（ファイルは消した。プロンプトを書き直した）：
+    - 宇宙人のバトル `battle_alien`「Last Stand Against the Sky」：本人「もうちょい迫力が欲しい。めっちゃ真剣な戦いにしたい」→ ふざけた要素をやめ、重く迫力のある曲に
+    - 決勝 `battle_finals`「Crown of the Summer」・井上との決勝 `battle_inoue`「Two Hands, One Answer」：本人「もっとかっこよく」。井上の方はピアノが主役で切なさを足す
+    - 本戦の日常 `daily_tournament`「Focus Before the Bell」：本人「もっと真剣な感じの日常に」
+  - 迫力が要る3曲（決勝・井上・宇宙人）は、共通部分を「小さな編成・ローファイ」から「厚い音（バンドとオーケストラ）」に変えた（`MUSIC_BASE_EPIC`）
 
 ### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）
 - 曲の一覧 `Assets/Audio/MusicLibrary.asset` を、絵の一覧と同じく自動で作る（`Audio/Music` に mp3 / ogg / wav を置くと更新）。曲は長いので読み込みは Streaming にそろえる

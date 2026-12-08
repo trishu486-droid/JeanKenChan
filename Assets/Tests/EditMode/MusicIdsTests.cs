@@ -94,7 +94,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void ふつうのデートの会話は汎用のデートの曲で始まる()
+        public void ふつうのデートの会話はデートの曲で始まる()
         {
             var database = GameDataFilesTests.Load();
             var count = 0;
@@ -102,7 +102,8 @@ namespace JeanKenChan.Tests
             {
                 foreach (var spot in heroine.Spots)
                 {
-                    Assert.That(database.Dialogues[spot.DialogueId].Nodes[0].Music, Is.EqualTo(MusicIds.Date), spot.DialogueId);
+                    var expected = spot.Place == "riverbank" ? MusicIds.Date : MusicIds.DateLively;
+                    Assert.That(database.Dialogues[spot.DialogueId].Nodes[0].Music, Is.EqualTo(expected), spot.DialogueId);
                     count++;
                 }
             }
@@ -111,12 +112,15 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 曲のファイルが全部ある()
+        public void 曲のファイルはどれも曲の_id_の名前になっている()
         {
+            // 曲が無い id は今の曲のまま流れる決まりなので、作り直し中の曲は無くてよい。
+            // 置いてあるファイルは、どれも MusicIds にある id の名前でないといけない（名前の付け間違いで鳴らないのを防ぐ）
             var assets = System.IO.Directory.GetParent(GameDataFilesTests.FindDataDirectory()).Parent.FullName;
-            foreach (var id in MusicIds.All)
+            foreach (var file in System.IO.Directory.GetFiles(System.IO.Path.Combine(assets, "Audio", "Music"), "*.mp3"))
             {
-                Assert.That(System.IO.File.Exists(System.IO.Path.Combine(assets, "Audio", "Music", id + ".mp3")), Is.True, id);
+                var id = System.IO.Path.GetFileNameWithoutExtension(file);
+                Assert.That(MusicIds.All, Does.Contain(id), id);
             }
 
             Assert.That(System.Linq.Enumerable.Count(System.Linq.Enumerable.Distinct(MusicIds.All)), Is.EqualTo(MusicIds.All.Count));

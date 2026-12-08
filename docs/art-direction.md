@@ -1259,14 +1259,14 @@ Cheerful slice-of-life town theme, summer vacation morning, bright and nostalgic
 
 うまくいった曲のプロンプト。作り直すときもこれをもとにする
 
-##### 日常・本戦が始まってから（1回戦の日〜決勝の4日前）（Road to the Final）
+##### 日常・本戦が始まってから（1回戦の日〜決勝の4日前）（Focus Before the Bell）
 
 ```
-Title: Road to the Final
-Energetic and hopeful slice-of-life town theme, the tournament has begun, same bright summer town feeling as the morning theme but faster and more driven, punchy brass hook and flute melody, electric guitar backing, pumping finger bass, upbeat pop drums with fills, excited and determined, major key, 144 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+Title: Focus Before the Bell
+Serious and focused slice-of-life theme during a big tournament, the same summer town but the mood has changed, steady driving piano ostinato, determined string melody, low brass swells, muted electric guitar pulse, steady kick drum and tight snare, tense but hopeful, quiet resolve before the next match, minor key that lifts to major at the end of each phrase, 120 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
 
-日常・朝の曲と同じ町の雰囲気のまま、勢いを足した曲。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで
+本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで
 
 ##### 1日の終わり（夜のふりかえり）（After Today）
 
@@ -1293,6 +1293,15 @@ Light and sweet dating theme, hanging out together on a summer day, soft electri
 
 ふつうのデートで毎回流れる曲。話の転換点のデートには使わない。何度聞いても飽きない控えめな曲に
 
+##### デート（にぎやかな場所：デンキ街・ゲーセン・駅前など）（Oops, Wrong Switch）
+
+```
+Title: Oops, Wrong Switch
+Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle accents, goofy and lively, 132 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+```
+
+ドタバタのプロンプトで作った Oops, Wrong Switch を、にぎやかな場所のデートに使う。河原など落ち着いた場所は Hanging Out Today（date）
+
 ##### 会話（しんみり・重い場面）（Unspoken）
 
 ```
@@ -1306,6 +1315,8 @@ Sad and tender theme for heavy emotional scenes, solo piano with soft strings, s
 Title: What Just Happened
 Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle accents, goofy and lively, 132 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
+
+取り込み済みの曲は Last Save Before Sleep（もとは本戦の日常のプロンプトで作った曲）
 
 ##### 怪しい場面（ワフワフさん・UFO）（Something in the Sky）
 
@@ -1337,26 +1348,32 @@ Title: Station Cup Bracket
 Upbeat tournament battle theme, heroic brass and synth lead, rock guitar, crowd-pumping drums, a step more serious than a street match, 172 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
 ```
 
-##### バトル（RSPトーナメント決勝）（RSP Grand Final）
+##### バトル（RSPトーナメント本戦・決勝）（Crown of the Summer）
 
 ```
-Title: RSP Grand Final
-Epic final battle theme for a grand tournament final, dramatic strings and brass, electric guitar lead, pounding drums and timpani, intense and heroic, minor key that turns hopeful, 176 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+Title: Crown of the Summer
+Cool and heroic grand final battle theme on the biggest stage of the summer, a bold catchy guitar riff that opens the track, soaring lead electric guitar, punchy synth brass stabs, dramatic fast string runs, driving rock drums with double kick, thick synth bass, stylish and confident, minor key building to a triumphant, chant-like chorus, makes the player feel like the main character, 178 BPM, 2000s video game soundtrack, polished and powerful full-band and orchestral sound, catchy main riff, loopable background music, instrumental, no vocals
 ```
 
-##### バトル（決勝の相手が井上）（One Last Opponent）
+とにかくかっこよく。最初の数秒のリフで「本番だ」と分かる曲
+
+##### バトル（決勝の相手が井上）（Two Hands, One Answer）
 
 ```
-Title: One Last Opponent
-Emotional final duel theme, fast piano arpeggios with strings and electric guitar, driving drums, tense but heartfelt, a rival you care about, minor key, 170 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+Title: Two Hands, One Answer
+Cool and emotional rival final battle theme, a fast, sharp piano riff over driving rock drums, electric guitar lead trading phrases with soaring strings, heavy synth bass, intense and stylish, two rivals who understand each other giving everything, bittersweet minor key that breaks into a hopeful, soaring chorus, 172 BPM, 2000s video game soundtrack, polished and powerful full-band and orchestral sound, catchy main riff, loopable background music, instrumental, no vocals
 ```
 
-##### バトル（裏ボス・宇宙人）（Invader from the Sky）
+決勝の曲と同じくらいかっこよく、そこに切なさを足す。ピアノが主役
+
+##### バトル（裏ボス・宇宙人）（Last Stand Against the Sky）
 
 ```
-Title: Invader from the Sky
-Bizarre and funny sci-fi boss battle theme, wobbly synths, theremin-like lead, heavy synth bass, fast drums, strange but catchy, alien invasion comedy, 164 BPM, 2000s handheld video game soundtrack, small sampled-instrument ensemble, few instruments, clean and slightly lo-fi, catchy simple melody, loopable background music, instrumental, no vocals
+Title: Last Stand Against the Sky
+Deadly serious final boss battle against an alien invader threatening the whole town, overwhelming and intense, dark orchestral strings and choir-like synth pads, heavy distorted guitar riffs, pounding taiko and timpani, aggressive pulsing synth bass, an eerie otherworldly synth lead, relentless fast drums, desperate and heroic, the fate of everything on the line, minor key, 170 BPM, 2000s video game soundtrack, polished and powerful full-band and orchestral sound, catchy main riff, loopable background music, instrumental, no vocals
 ```
+
+ふざけた感じは入れない。いちばん迫力のある、真剣な戦いの曲
 
 #### 節目
 

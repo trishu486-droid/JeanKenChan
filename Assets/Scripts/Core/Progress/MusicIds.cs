@@ -22,9 +22,11 @@ namespace JeanKenChan.Core.Progress
 
         /// <summary>
         /// 会話の途中で流す曲（2026-12-08）。会話のノードの "music" に書く。会話が終わったら、その日の曲に戻る。
-        /// <see cref="Date"/> はふつうのデートの汎用の曲（話の転換点のデートには使わない）。
+        /// <see cref="Date"/> はふつうのデートの汎用の曲（話の転換点のデートには使わない）。河原など落ち着いた場所。
+        /// <see cref="DateLively"/> はにぎやかな場所（デンキ街・ゲーセン・駅前など）のデートの曲。
         /// </summary>
         public const string Date = "date";
+        public const string DateLively = "date_lively";
         public const string TalkSad = "talk_sad";
         public const string TalkComedy = "talk_comedy";
         public const string Mystery = "mystery";
@@ -36,13 +38,13 @@ namespace JeanKenChan.Core.Progress
         public const string DayMusic = "day";
 
         /// <summary>会話のノードの "music" に書ける曲の id（<see cref="DayMusic"/> は含まない）。</summary>
-        public static readonly IReadOnlyList<string> Dialogue = new[] { Date, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending };
+        public static readonly IReadOnlyList<string> Dialogue = new[] { Date, DateLively, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending };
 
         /// <summary>曲の id すべて。どれも Assets/Audio/Music/&lt;id&gt;.mp3 がある（テストで確かめる）。</summary>
         public static readonly IReadOnlyList<string> All = new[]
         {
             Title, Menu, NameEntry, DailyMorning, DailyTournament, DailyNight, SummerEnd,
-            Date, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending,
+            Date, DateLively, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending,
             BattleNormal, BattleCup, BattleFinals, BattleInoue, BattleAlien,
         };
 

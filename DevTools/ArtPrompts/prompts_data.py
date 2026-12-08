@@ -1088,15 +1088,21 @@ MUSIC_TIPS = [
 ]
 
 
-def music(key, title, scene, prompt, bpm=None, loop=True, note=None):
-    return dict(key=key, title=title, scene=scene, prompt=prompt, bpm=bpm, loop=loop, note=note)
+# 迫力が要る曲（決勝・宇宙人など）の共通部分。小さな編成・ローファイをやめ、音を厚くする
+MUSIC_BASE_EPIC = ("2000s video game soundtrack, polished and powerful full-band and orchestral sound, catchy main riff, "
+                   "loopable background music, instrumental, no vocals")
+
+
+def music(key, title, scene, prompt, bpm=None, loop=True, note=None, epic=False):
+    return dict(key=key, title=title, scene=scene, prompt=prompt, bpm=bpm, loop=loop, note=note, epic=epic)
 
 
 def music_prompt(mu):
     tail = []
     if mu["bpm"]:
         tail.append(str(mu["bpm"]) + " BPM")
-    tail.append(MUSIC_BASE if mu["loop"] else MUSIC_BASE.replace("loopable background music, ", "short piece, "))
+    base = MUSIC_BASE_EPIC if mu.get("epic") else MUSIC_BASE
+    tail.append(base if mu["loop"] else base.replace("loopable background music, ", "short piece, "))
     return "Title: " + mu["title"] + "\n" + mu["prompt"] + ", " + ", ".join(tail)
 
 
@@ -1122,12 +1128,12 @@ MUSIC_GROUPS = [
               "melody, vibraphone and electric piano offbeat chords, warm finger bass, light pop drums, gentle strings, "
               "major key", bpm=128,
               note="うまくいった曲のプロンプト。作り直すときもこれをもとにする"),
-        music("daily_tournament", "Road to the Final", "日常・本戦が始まってから（1回戦の日〜決勝の4日前）",
-              "Energetic and hopeful slice-of-life town theme, the tournament has begun, same bright summer town "
-              "feeling as the morning theme but faster and more driven, punchy brass hook and flute melody, "
-              "electric guitar backing, pumping finger bass, upbeat pop drums with fills, excited and determined, "
-              "major key", bpm=144,
-              note="日常・朝の曲と同じ町の雰囲気のまま、勢いを足した曲。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで"),
+        music("daily_tournament", "Focus Before the Bell", "日常・本戦が始まってから（1回戦の日〜決勝の4日前）",
+              "Serious and focused slice-of-life theme during a big tournament, the same summer town but the mood has "
+              "changed, steady driving piano ostinato, determined string melody, low brass swells, muted electric guitar "
+              "pulse, steady kick drum and tight snare, tense but hopeful, quiet resolve before the next match, minor key "
+              "that lifts to major at the end of each phrase", bpm=120,
+              note="本戦の日々。明るい日常の曲から、真剣で張りつめた空気に変える（ふざけた感じは入れない）。1回戦の日（46日目）から、決勝の3日前に夏の終わりの曲になるまで"),
         music("daily_night", "After Today", "1日の終わり（夜のふりかえり）",
               "Quiet late-night room theme, warm lo-fi electric piano chords, soft music-box melody, mellow bass, gentle "
               "lo-fi drums, crickets-like calm, peaceful and a little wistful, major key", bpm=80),
@@ -1142,12 +1148,17 @@ MUSIC_GROUPS = [
               "guitar, playful glockenspiel melody, bouncy bass, light shuffle drums, a little shy and happy, "
               "major key", bpm=108,
               note="ふつうのデートで毎回流れる曲。話の転換点のデートには使わない。何度聞いても飽きない控えめな曲に"),
+        music("date_lively", "Oops, Wrong Switch", "デート（にぎやかな場所：デンキ街・ゲーセン・駅前など）",
+              "Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle "
+              "accents, goofy and lively", bpm=132,
+              note="ドタバタのプロンプトで作った Oops, Wrong Switch を、にぎやかな場所のデートに使う。河原など落ち着いた場所は Hanging Out Today（date）"),
         music("talk_sad", "Unspoken", "会話（しんみり・重い場面）",
               "Sad and tender theme for heavy emotional scenes, solo piano with soft strings, slow and quiet, minor "
               "key, gentle rather than dramatic", bpm=70),
         music("talk_comedy", "What Just Happened", "会話（ドタバタ・ギャグ）",
               "Comical slapstick theme, bassoon and pizzicato strings, tuba bass, wood blocks and slide whistle "
-              "accents, goofy and lively", bpm=132),
+              "accents, goofy and lively", bpm=132,
+              note="取り込み済みの曲は Last Save Before Sleep（もとは本戦の日常のプロンプトで作った曲）"),
         music("mystery", "Something in the Sky", "怪しい場面（ワフワフさん・UFO）",
               "Mysterious and slightly funny sci-fi theme, theremin-like synth, eerie music box, soft pulsing bass, "
               "quiet suspense with a playful twist, minor key", bpm=90),
@@ -1162,15 +1173,24 @@ MUSIC_GROUPS = [
         music("battle_cup", "Station Cup Bracket", "バトル（駅前ジャンブレカップ）",
               "Upbeat tournament battle theme, heroic brass and synth lead, rock guitar, crowd-pumping drums, a step "
               "more serious than a street match", bpm=172),
-        music("battle_finals", "RSP Grand Final", "バトル（RSPトーナメント決勝）",
-              "Epic final battle theme for a grand tournament final, dramatic strings and brass, electric guitar lead, "
-              "pounding drums and timpani, intense and heroic, minor key that turns hopeful", bpm=176),
-        music("battle_inoue", "One Last Opponent", "バトル（決勝の相手が井上）",
-              "Emotional final duel theme, fast piano arpeggios with strings and electric guitar, driving drums, tense "
-              "but heartfelt, a rival you care about, minor key", bpm=170),
-        music("battle_alien", "Invader from the Sky", "バトル（裏ボス・宇宙人）",
-              "Bizarre and funny sci-fi boss battle theme, wobbly synths, theremin-like lead, heavy synth bass, fast "
-              "drums, strange but catchy, alien invasion comedy", bpm=164),
+        music("battle_finals", "Crown of the Summer", "バトル（RSPトーナメント本戦・決勝）",
+              "Cool and heroic grand final battle theme on the biggest stage of the summer, a bold catchy guitar riff "
+              "that opens the track, soaring lead electric guitar, punchy synth brass stabs, dramatic fast string runs, "
+              "driving rock drums with double kick, thick synth bass, stylish and confident, minor key building to a "
+              "triumphant, chant-like chorus, makes the player feel like the main character", bpm=178, epic=True,
+              note="とにかくかっこよく。最初の数秒のリフで「本番だ」と分かる曲"),
+        music("battle_inoue", "Two Hands, One Answer", "バトル（決勝の相手が井上）",
+              "Cool and emotional rival final battle theme, a fast, sharp piano riff over driving rock drums, electric "
+              "guitar lead trading phrases with soaring strings, heavy synth bass, intense and stylish, two rivals who "
+              "understand each other giving everything, bittersweet minor key that breaks into a hopeful, soaring "
+              "chorus", bpm=172, epic=True,
+              note="決勝の曲と同じくらいかっこよく、そこに切なさを足す。ピアノが主役"),
+        music("battle_alien", "Last Stand Against the Sky", "バトル（裏ボス・宇宙人）",
+              "Deadly serious final boss battle against an alien invader threatening the whole town, overwhelming "
+              "and intense, dark orchestral strings and choir-like synth pads, heavy distorted guitar riffs, pounding "
+              "taiko and timpani, aggressive pulsing synth bass, an eerie otherworldly synth lead, relentless fast "
+              "drums, desperate and heroic, the fate of everything on the line, minor key", bpm=170, epic=True,
+              note="ふざけた感じは入れない。いちばん迫力のある、真剣な戦いの曲"),
     ]),
     ("節目", [
         music("game_over", "Not Over Yet", "ゲームオーバー（大会で負けたとき）",
