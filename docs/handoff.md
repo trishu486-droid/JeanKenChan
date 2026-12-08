@@ -543,13 +543,13 @@ if (!end.HasNextDay) { 夏休みおわり }
 
 - **朝の曲**：`MusicIds.Morning(calendar)` が、本戦の1回戦の日（46日目、`GameRules.TournamentStartDay`）から `daily_tournament` を返すようになった（57日目からは今までどおり `summer_end`）。今の `DayLoop` は `MusicIds.Morning` を呼んでいるので、コードの変更は要らないはず。曲のファイルが無いあいだは今の曲のまま
 - **会話の途中の曲**：会話のノードに `"music"` を書けるようにした（`DialogueNode.Music`）
-  - 曲の id なら、そのノードからその曲に切り替える（`MusicPlayer.Play`）。書ける id は `MusicIds.Dialogue`：`date`、`talk_sad`、`talk_comedy`、`mystery`、`romance`、`game_over`、`ending`
+  - 曲の id なら、そのノードからその曲に切り替える（`MusicPlayer.Play`）。書ける id は `MusicIds.Dialogue`：`date`、`date_lively`、`talk_sad`、`talk_comedy`、`mystery`、`romance`、`game_over`、`ending`
   - `"day"`（`MusicIds.DayMusic`）なら、会話の途中でその日の曲（朝・夜）に戻す
   - null なら今の曲のまま
   - **会話が終わったら、その日の曲に戻す**（バトルの曲のあとと同じ）。会話のあとにバトルが続くときは、バトルの曲が受け持つ
 - **データ**：ふつうのデートの会話（dates.json の行き先の会話 12 本）の最初のノードに、デートの曲を入れた。河原は `"date"`、にぎやかな場所（デンキ街・ゲーセン・アニメショップ・駅前・メイドカフェ）は `"date_lively"`
 - **曲のファイル**：残りの13曲（バトル5・本戦の日常・デート・会話4・ゲームオーバー・エンディング）を `Assets/Audio/Music` に入れた（.meta はほかの曲と同じ設定で作った）。Unity を開いたら `MusicLibrary` が更新されるか見てほしい。`game_over`・`ending` はループしない曲。ゲームオーバーとエンディングの画面で流してほしい
-- **曲の入れ替え（2026-12-08）**：`date_lively` を足した。`battle_finals`・`battle_inoue`・`battle_alien`・`daily_tournament` は作り直すのでファイルを消した（届くまでは、今の曲のまま流れる決まりのとおり）。`MusicLibrary` から消えた曲が残っていたら作り直してほしい
+- **曲の入れ替え（2026-12-08）**：`date_lively` を足した。`battle_finals`・`battle_inoue`・`battle_alien`・`daily_tournament` は作り直した曲に差し替えた。**今は `MusicIds.All` の20曲がすべてそろっている**。`MusicLibrary` を作り直して、20曲が入っているか見てほしい
 
 ### 31. 「休む」の絵（2026-12-08 に決めた。スマホ側で絵を作ってほしい。Unity 側は絵が届いてから作る）
 
