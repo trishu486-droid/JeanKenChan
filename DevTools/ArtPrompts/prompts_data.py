@@ -1551,28 +1551,37 @@ for _c in CHARACTERS:
 # =====================================================================
 
 ART_HANDS = {
-    "gu": ("グー", "rock (a tightly clenched fist)", "the same red cloth hand wraps around the hand and wrist", "red and orange",
-           "UI/hand_gu.png（今のグーの絵）"),
-    "choki": ("チョキ", "scissors (a V sign with the index and middle fingers)", "the same small yellow tape measure wrapped loosely around the wrist",
-              "yellow and gold", "UI/hand_choki.png（今のチョキの絵）"),
-    "pa": ("パー", "paper (an open palm with all five fingers spread)", "a bare hand, like the attached picture", "blue and cyan",
-           "UI/hand_pa.png（今のパーの絵）"),
+    "gu": ("グー", "rock (a tightly clenched fist)", "red and orange"),
+    "choki": ("チョキ", "scissors (a V sign with the index and middle fingers)", "yellow and gold"),
+    "pa": ("パー", "paper (an open palm with all five fingers spread)", "blue and cyan"),
 }
 
 ART_TIER = {
-    "main": ("メイン", "This is a basic move, so keep the effect simple and compact around the hand."),
-    "sub": ("サブ", "This is a strong move, so the effect is bigger and more dynamic than a basic move."),
+    "main": ("メイン", "This is a basic move, so keep the effect compact around the hand, but still sharp and cool."),
+    "sub": ("サブ", "This is a strong move, so the effect is bigger, more dynamic and more powerful than a basic move."),
     "special": ("スペシャル", "This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, "
                 "filling most of the picture behind the hand."),
 }
 
+# いちばん最初の1枚（ラピッドブロウ）で絵柄を決める。今の手の絵（hand_gu.png など）は使わない（2026-12-08 本人）
+ART_STYLE = ("Make a very cool, stylish illustration of a special move for a Japanese rock-paper-scissors battle game. "
+             "It should look like high-quality key art for a modern action game or a sports battle anime: dynamic and "
+             "dramatic, with a strong sense of speed and power, bold clean lineart, vivid cel shading with sharp "
+             "highlights, intense glowing energy effects, light streaks and sparks. Make it look cool and heroic, not "
+             "cute and not childish. The hand is a young man's bare hand and forearm, drawn with strong, confident "
+             "anatomy, coming in from the bottom of the picture at a slight angle. No gloves, no sleeves, no rings, no "
+             "accessories.")
+ART_STYLE_REF = ("Make another special-move illustration for the same Japanese rock-paper-scissors battle game, matching "
+                 "the attached illustration exactly: the same very cool, dramatic action-game key-art style, the same "
+                 "bold clean lineart, vivid cel shading, glow and light streaks, the same young man's bare hand and "
+                 "forearm with no accessories, coming in from the bottom of the picture at a slight angle, and the same "
+                 "size of the hand in the picture. Only the hand shape, the effect and the color change.")
 
-def art_prompt(hand, slot, effect):
-    _jp, shape, accessory, color, _ref = ART_HANDS[hand]
-    return ("Using the attached hand illustration as the reference, draw a new illustration in exactly the same art "
-            "style: the same bold comic look, thick dark outlines, cel shading, saturated colors and glowing effects, the "
-            "same skin tone, and " + accessory + ". One hand making " + shape + " in rock-paper-scissors, shown large in "
-            "the center, with a special-move effect around it: " + effect + " The main effect color is " + color + ". "
+
+def art_prompt(hand, slot, effect, first=False):
+    _jp, shape, color = ART_HANDS[hand]
+    return ((ART_STYLE if first else ART_STYLE_REF) + " The hand makes " + shape + " in rock-paper-scissors, shown large "
+            "in the center, with a special-move effect around it: " + effect + " The main effect color is " + color + ". "
             + ART_TIER[slot][1] + " Square 1:1 picture. The hand and the effect stay inside the picture with a little "
             "margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no "
             "bodies: only one hand, the forearm and the effect.")
@@ -1634,12 +1643,16 @@ ARTS = {
 }
 
 ART_GROUPS = []
+_FIRST = ARTS["gu"][0][0]
 for _hand, _rows in ARTS.items():
-    _jp, _shape, _acc, _color, _ref = ART_HANDS[_hand]
+    _jp = ART_HANDS[_hand][0]
     ART_GROUPS.append(("アーツの絵（" + _jp + "）", [
-        screen("art_" + _id, _name + "（" + _jp + "・" + ART_TIER[_slot][0] + "）", art_prompt(_hand, _slot, _desc),
-               attach=_ref, kind="art",
-               note="ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_" + _id + ".png")
+        screen("art_" + _id, _name + "（" + _jp + "・" + ART_TIER[_slot][0] + "）" + ("　★最初にこれ" if _id == _FIRST else ""),
+               art_prompt(_hand, _slot, _desc, first=(_id == _FIRST)),
+               attach=None if _id == _FIRST else "最初に作ったラピッドブロウの絵（絵柄をそろえるため）", kind="art",
+               note=("いちばん最初に作る1枚。何も貼らずに送り、気に入るまで作り直す。この絵で45枚の絵柄が決まるので、かっこよさを最優先に選ぶ。"
+                     if _id == _FIRST else "ラピッドブロウの絵を貼って、絵柄をそろえる。")
+                    + "ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_" + _id + ".png")
         for _id, _name, _slot, _desc in _rows]))
 SCREEN_GROUPS = SCREEN_GROUPS + ART_GROUPS
 assert sum(len(i) for _, i in ART_GROUPS) == 45
