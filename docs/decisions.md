@@ -396,6 +396,7 @@
     - 本戦の日常 `daily_tournament`「Focus Before the Bell」：本人「もっと真剣な感じの日常に」
   - 作り直した3曲を取り込んだ：`battle_finals`：The Final Ascent／`battle_inoue`：Iron and Ivory／`battle_alien`：Titan of the Shattered Sky
   - 本戦の日常は、本人「一生思ったのができない」→ プロンプト集に別の方向の案を3つ足した（A：朝の曲の真剣な版、B：静かな覚悟、C：作戦会議のクールな曲）。Suno なら朝の曲を Cover して真剣な版にする手もある
+  - そのあと本人が作った Pre-Match Protocol を `daily_tournament` に入れた（2026-12-08）
   - 迫力が要る3曲（決勝・井上・宇宙人）は、共通部分を「小さな編成・ローファイ」から「厚い音（バンドとオーケストラ）」に変えた（`MUSIC_BASE_EPIC`）
 
 ### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）

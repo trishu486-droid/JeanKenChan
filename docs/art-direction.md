@@ -1027,7 +1027,7 @@ Make one new button icon in exactly the same style as the attached icon sheet: o
 The object: a straw sun hat lying on a small tuft of grass, as if someone is napping under it, with three small zigzag sleep marks floating up from it on the upper right (simple zigzag shapes, not real letters).
 ```
 
-日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。今は PC 側で仮に描いた月と Zz の絵が入っているので、できたら同じ名前（icon_rest.png、UI の Icons のフォルダ）で上書きする
+日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。2026-12-08 に取り込んだ（草と Zz の絵）。ファイル名：UI/Icons/icon_rest.png
 
 ##### 休むときの枠の背景（河原・昼）
 

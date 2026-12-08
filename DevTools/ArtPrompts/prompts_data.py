@@ -959,7 +959,7 @@ SCREEN_GROUPS = [
                attach="前のアイコンの一覧（gemini_icons.jpg か、ジムの4つのアイコンの画像）", kind="art",
                note="日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。"
                     "色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。"
-                    "今は PC 側で仮に描いた月と Zz の絵が入っているので、できたら同じ名前（icon_rest.png、UI の Icons のフォルダ）で上書きする"),
+                    "2026-12-08 に取り込んだ（草と Zz の絵）。ファイル名：UI/Icons/icon_rest.png"),
         screen("rest_panel", "休むときの枠の背景（河原・昼）",
                "Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the "
                "attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not "
