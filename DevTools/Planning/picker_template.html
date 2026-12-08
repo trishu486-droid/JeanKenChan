@@ -1,0 +1,177 @@
+<title>ジャンブレ！候補えらび</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a working pick-list for the game's author
+   IDEA the game's own sticker cards (manga panels with thick black edges and offset shadows)
+   PICTURE the list itself, one sticker panel per character, with a tally board on top
+   COLOUR warm paper ground, black ink, each character's own colour on their panel
+   TYPE Dela Gothic One + M PLUS Rounded 1c (the game's UI fonts)
+   LAYOUT title and tally across the top, tabs, then panels in one or two columns; sticky bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#17151c);--card:light-dark(#fffdf7,#221f29);--ink:light-dark(#1b1a1f,#f3eee4);--sub:light-dark(#5d5866,#b9b2c4);--line:light-dark(#1b1a1f,#d8d0e2);--shadow:light-dark(#1b1a1f,#000);--soft:light-dark(#efe6d2,#2c2834)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.band{padding-block:clamp(20px,3vw,40px) 8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.08 "Dela Gothic One",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.tab{font:400 17px/1 "Dela Gothic One",sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer}
+.tab small{font:700 13px "M PLUS Rounded 1c",sans-serif;margin-left:6px;color:var(--sub)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.tab[aria-selected=true] small{color:var(--bg)}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-weight:700;font-size:14px}
+.chip i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.chip b{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:700}
+.chip.on b{color:var(--ink)}
+.opts{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:15px;color:var(--sub)}
+.opts input{width:20px;height:20px;accent-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;scroll-margin-top:16px}
+.ph{background:var(--c);color:#fff;padding:12px 16px;border-bottom:3px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ph h2{margin:0;font:400 24px/1.1 "Dela Gothic One",sans-serif;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.ph span{font-size:13px;font-weight:700;opacity:.95}
+.ph .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin:0;padding:8px 16px;font-size:13px;color:var(--sub);background:var(--soft);border-bottom:2px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li+li{border-top:1.5px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+label.row{display:grid;grid-template-columns:28px 2.2em 1fr;gap:10px;padding:12px 16px;cursor:pointer;align-items:start}
+label.row:hover{background:var(--soft)}
+.row input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--c)}
+.num{font:400 20px/1.2 "Dela Gothic One",sans-serif;color:var(--c);text-align:right}
+.t{font-weight:800;line-height:1.4}
+.b{font-size:14.5px;color:var(--sub);margin-top:2px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg span{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--card)}
+.tg .k-連続{background:#fff3b0;color:#1b1a1f}
+.tg .k-つながる{background:#d7ecff;color:#1b1a1f}
+.tg .k-ごほうび{background:#ffd9e6;color:#1b1a1f}
+.tg .k-いつ{background:var(--soft)}
+li.sel label.row{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);margin-top:4px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.now{font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.slot{font-size:12px;font-weight:800;border:1.5px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.empty{padding:16px;color:var(--sub);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);border-top:3px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar .cnt{font:400 18px "Dela Gothic One",sans-serif;margin-right:auto;white-space:nowrap}
+.bar button{font:800 15px "M PLUS Rounded 1c",sans-serif;border:2px solid var(--bg);border-radius:10px;padding:10px 14px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.bar button.ghost{background:transparent;color:var(--bg)}
+.out{position:fixed;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--shadow);padding:14px;z-index:6}
+.out textarea{width:100%;min-height:180px;font:15px/1.6 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.out p{margin:0 0 8px;font-weight:700}
+.out .msg{font-size:13px;color:var(--sub);margin:8px 0 0;font-weight:400}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){label.row{grid-template-columns:24px 1.8em 1fr;gap:8px;padding:12px}.ph h2{font-size:21px}}
+</style>
+
+<div class="band">
+  <h1>ジャンブレ！候補えらび</h1>
+  <p class="lead">気に入ったものに印を付けて、下の「選んだものを見る」から文をコピーして送ってください。印はこのブラウザに残ります。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tally" id="tally"></div>
+  <label class="opts"><input type="checkbox" id="onlySel"> 印を付けたものだけ出す</label>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="out" id="out" hidden>
+  <p>選んだもの</p>
+  <textarea id="outText" readonly></textarea>
+  <div class="confirm" style="margin-top:10px"><button id="copyBtn" class="tab" style="font-size:15px;padding:10px 14px">コピーする</button><button id="closeBtn" class="tab" style="font-size:15px;padding:10px 14px">閉じる</button></div>
+  <p class="msg" id="copyMsg"></p>
+</div>
+
+<div class="bar">
+  <span class="cnt" id="cnt">0 個えらんだ</span>
+  <span id="resetBox" class="confirm"><button class="ghost" id="resetBtn">全部消す</button></span>
+  <button id="showBtn">選んだものを見る</button>
+</div>
+
+<script>
+{
+const DATA = /*DATA*/null;
+const TABS = [["date","デートのサブイベント"],["side","仲間のサブイベント"],["art","アーツの名前"]];
+const KEY = "jb-picker-v1";
+let sel = new Set(), tab = "date";
+try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); tab = localStorage.getItem(KEY + "-tab") || "date"; } catch (e) {}
+if (!DATA[tab]) tab = "date";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...sel])); localStorage.setItem(KEY + "-tab", tab); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const total = k => DATA[k].reduce((n, g) => n + g.items.length, 0);
+const picked = (k, g) => (g ? g.items : DATA[k].flatMap(x => x.items)).filter(i => sel.has(i.id)).length;
+
+function tabsHtml() {
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" aria-selected="${k === tab}" data-tab="${k}">${l}<small>${picked(k)} / ${total(k)}</small></button>`).join("");
+}
+function tallyHtml() {
+  $("tally").innerHTML = DATA[tab].map(g => { const n = picked(tab, g); return `<a class="chip${n ? " on" : ""}" style="--c:${g.color}" href="#p-${g.key}"><i></i>${esc(g.name)} <b>${n} / ${g.items.length}</b></a>`; }).join("");
+}
+function itemHtml(i, g) {
+  const on = sel.has(i.id);
+  let body;
+  if (tab === "art") {
+    body = `<div class="t"><span class="slot">${esc(i.slot)}</span>${esc(i.name)}${i.now ? '<span class="now">今ある</span>' : ""}</div>
+      <div class="b">${esc(i.body === "—" ? "効果なし" : i.body)}</div>
+      <div class="stats"><span>威力 <b>${esc(i.power)}</b></span><span>メモリ <b>${esc(i.cost)}</b></span><span>${i.slot === "スペシャル" ? "ゲージ" : "休み"} <b>${esc(i.wait)}</b></span><span>入手 <b>${esc(i.get)}</b></span></div>`;
+  } else {
+    const tg = i.tags.map(([k, v]) => `<span class="k-${k}">${k === "いつ" ? esc(v) : esc(k) + (v ? "：" + esc(v) : "")}</span>`).join("");
+    body = `<div class="t">${esc(i.name)}</div><div class="b">${esc(i.body)}</div>${tg ? `<div class="tg">${tg}</div>` : ""}`;
+  }
+  return `<li class="${on ? "sel" : ""}" style="--c:${g.color}"><label class="row"><input type="checkbox" data-id="${i.id}" ${on ? "checked" : ""}><span class="num">${i.no}</span><span>${body}</span></label></li>`;
+}
+function gridHtml() {
+  const only = $("onlySel").checked;
+  $("grid").innerHTML = DATA[tab].map(g => {
+    const items = g.items.filter(i => !only || sel.has(i.id));
+    return `<section class="panel" id="p-${g.key}" style="--c:${g.color}"><div class="ph"><h2>${esc(g.name)}</h2><span class="n" data-n="${g.key}">${picked(tab, g)} / ${g.items.length} えらんだ</span></div>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}
+      ${items.length ? `<ul>${items.map(i => itemHtml(i, g)).join("")}</ul>` : '<p class="empty">まだ印がありません</p>'}</section>`;
+  }).join("");
+}
+function counts() {
+  const n = sel.size;
+  $("cnt").textContent = n + " 個えらんだ";
+  tabsHtml(); tallyHtml();
+  DATA[tab].forEach(g => { const el = document.querySelector(`[data-n="${g.key}"]`); if (el) el.textContent = `${picked(tab, g)} / ${g.items.length} えらんだ`; });
+}
+function render() { tabsHtml(); tallyHtml(); gridHtml(); counts(); }
+function summary() {
+  const lines = [];
+  TABS.forEach(([k, l]) => {
+    const parts = DATA[k].map(g => {
+      const its = g.items.filter(i => sel.has(i.id));
+      if (!its.length) return null;
+      return k === "art" ? `${g.name}：${its.map(i => i.name).join("、")}` : `${g.name}：${its.map(i => i.no).join(", ")}`;
+    }).filter(Boolean);
+    if (parts.length) lines.push(`【${l}】`, ...parts, "");
+  });
+  return lines.length ? lines.join("\n").trim() : "まだ何も選んでいません";
+}
+
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; save(); render(); window.scrollTo({ top: 0 }); });
+$("grid").addEventListener("change", e => {
+  const c = e.target.closest("input[data-id]"); if (!c) return;
+  c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id);
+  c.closest("li").classList.toggle("sel", c.checked);
+  save(); counts();
+  if ($("onlySel").checked && !c.checked) gridHtml();
+});
+$("onlySel").addEventListener("change", gridHtml);
+$("showBtn").addEventListener("click", () => { $("outText").value = summary(); $("copyMsg").textContent = ""; $("out").hidden = false; });
+$("closeBtn").addEventListener("click", () => { $("out").hidden = true; });
+$("copyBtn").addEventListener("click", async () => {
+  const ta = $("outText");
+  try { await navigator.clipboard.writeText(ta.value); $("copyMsg").textContent = "コピーしました。そのまま貼り付けて送ってください。"; }
+  catch (e) { ta.focus(); ta.select(); $("copyMsg").textContent = "自動でコピーできませんでした。文を選んであるので、長押しかコピーの操作でコピーしてください。"; }
+});
+$("resetBox").addEventListener("click", e => {
+  if (e.target.id === "yes") { sel.clear(); save(); render(); }
+  if (e.target.id === "yes" || e.target.id === "no") $("resetBox").innerHTML = '<button class="ghost" id="resetBtn">全部消す</button>';
+  if (e.target.id === "resetBtn") $("resetBox").innerHTML = '<span>本当に消す？</span><button id="yes">消す</button><button class="ghost" id="no">やめる</button>';
+});
+render();
+}
+</script>

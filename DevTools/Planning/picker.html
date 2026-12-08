@@ -1,0 +1,177 @@
+<title>ジャンブレ！候補えらび</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a working pick-list for the game's author
+   IDEA the game's own sticker cards (manga panels with thick black edges and offset shadows)
+   PICTURE the list itself, one sticker panel per character, with a tally board on top
+   COLOUR warm paper ground, black ink, each character's own colour on their panel
+   TYPE Dela Gothic One + M PLUS Rounded 1c (the game's UI fonts)
+   LAYOUT title and tally across the top, tabs, then panels in one or two columns; sticky bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#17151c);--card:light-dark(#fffdf7,#221f29);--ink:light-dark(#1b1a1f,#f3eee4);--sub:light-dark(#5d5866,#b9b2c4);--line:light-dark(#1b1a1f,#d8d0e2);--shadow:light-dark(#1b1a1f,#000);--soft:light-dark(#efe6d2,#2c2834)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.band{padding-block:clamp(20px,3vw,40px) 8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.08 "Dela Gothic One",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--sub)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.tab{font:400 17px/1 "Dela Gothic One",sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer}
+.tab small{font:700 13px "M PLUS Rounded 1c",sans-serif;margin-left:6px;color:var(--sub)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.tab[aria-selected=true] small{color:var(--bg)}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-weight:700;font-size:14px}
+.chip i{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.chip b{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:700}
+.chip.on b{color:var(--ink)}
+.opts{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:15px;color:var(--sub)}
+.opts input{width:20px;height:20px;accent-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;scroll-margin-top:16px}
+.ph{background:var(--c);color:#fff;padding:12px 16px;border-bottom:3px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ph h2{margin:0;font:400 24px/1.1 "Dela Gothic One",sans-serif;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.ph span{font-size:13px;font-weight:700;opacity:.95}
+.ph .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin:0;padding:8px 16px;font-size:13px;color:var(--sub);background:var(--soft);border-bottom:2px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li+li{border-top:1.5px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+label.row{display:grid;grid-template-columns:28px 2.2em 1fr;gap:10px;padding:12px 16px;cursor:pointer;align-items:start}
+label.row:hover{background:var(--soft)}
+.row input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--c)}
+.num{font:400 20px/1.2 "Dela Gothic One",sans-serif;color:var(--c);text-align:right}
+.t{font-weight:800;line-height:1.4}
+.b{font-size:14.5px;color:var(--sub);margin-top:2px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg span{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--card)}
+.tg .k-連続{background:#fff3b0;color:#1b1a1f}
+.tg .k-つながる{background:#d7ecff;color:#1b1a1f}
+.tg .k-ごほうび{background:#ffd9e6;color:#1b1a1f}
+.tg .k-いつ{background:var(--soft)}
+li.sel label.row{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);margin-top:4px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.now{font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.slot{font-size:12px;font-weight:800;border:1.5px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.empty{padding:16px;color:var(--sub);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);border-top:3px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar .cnt{font:400 18px "Dela Gothic One",sans-serif;margin-right:auto;white-space:nowrap}
+.bar button{font:800 15px "M PLUS Rounded 1c",sans-serif;border:2px solid var(--bg);border-radius:10px;padding:10px 14px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.bar button.ghost{background:transparent;color:var(--bg)}
+.out{position:fixed;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--shadow);padding:14px;z-index:6}
+.out textarea{width:100%;min-height:180px;font:15px/1.6 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.out p{margin:0 0 8px;font-weight:700}
+.out .msg{font-size:13px;color:var(--sub);margin:8px 0 0;font-weight:400}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){label.row{grid-template-columns:24px 1.8em 1fr;gap:8px;padding:12px}.ph h2{font-size:21px}}
+</style>
+
+<div class="band">
+  <h1>ジャンブレ！候補えらび</h1>
+  <p class="lead">気に入ったものに印を付けて、下の「選んだものを見る」から文をコピーして送ってください。印はこのブラウザに残ります。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tally" id="tally"></div>
+  <label class="opts"><input type="checkbox" id="onlySel"> 印を付けたものだけ出す</label>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="out" id="out" hidden>
+  <p>選んだもの</p>
+  <textarea id="outText" readonly></textarea>
+  <div class="confirm" style="margin-top:10px"><button id="copyBtn" class="tab" style="font-size:15px;padding:10px 14px">コピーする</button><button id="closeBtn" class="tab" style="font-size:15px;padding:10px 14px">閉じる</button></div>
+  <p class="msg" id="copyMsg"></p>
+</div>
+
+<div class="bar">
+  <span class="cnt" id="cnt">0 個えらんだ</span>
+  <span id="resetBox" class="confirm"><button class="ghost" id="resetBtn">全部消す</button></span>
+  <button id="showBtn">選んだものを見る</button>
+</div>
+
+<script>
+{
+const DATA = {"date":[{"name":"めあ","key":"mea","color":"#E85A9B","note":"明るい・人の顔を読む・住み込みのメイド・門限がある","items":[{"id":"date:mea:1","no":1,"name":"読みの練習①：人間観察","body":"駅前広場のベンチで、通る人が次にどっちへ曲がるか当て合う。めあは全部当てる","tags":[["連続",""]]},{"id":"date:mea:2","no":2,"name":"読みの練習②：自販機","body":"自販機の前の人が何を買うか当てる。主人公がはじめて当てて、めあが本気で悔しがる","tags":[["連続",""]]},{"id":"date:mea:3","no":3,"name":"読みの練習③：100本じゃんけん","body":"100本勝負。「グーのときは肩、チョキのときは指、パーのときは息」。最後に「もう教えることないかも。……ちょっとだけ」","tags":[["連続",""]]},{"id":"date:mea:4","no":4,"name":"プリクラ","body":"「盛れてない！」と撮り直し続ける。主人公が「盛ってないほうがいい」と言うと黙る","tags":[]},{"id":"date:mea:5","no":5,"name":"門限","body":"楽しくて時間を忘れる。「7時までに帰らないと」。駅まで走る（体力 -5）。ご主人様の家の決まりの伏線","tags":[["つながる","めあのルート"]]},{"id":"date:mea:6","no":6,"name":"お見舞いのおみやげ","body":"お母さんに持っていく小さなラジオを探して、デンキ街の裏のジャンク屋へ。エドガーが安く直してくれる","tags":[["つながる","エドガー"]]},{"id":"date:mea:7","no":7,"name":"河原の犬","body":"散歩の犬に次々あいさつ。名前を当てるゲーム。「ご主人様も、犬にだけは優しいの」","tags":[["つながる","すず"]]},{"id":"date:mea:8","no":8,"name":"カラオケ","body":"アイドルソングを振り付きで完璧に。でも「いちばん好きな歌は？」と聞くと、お母さんがよく歌っていた古い歌を小さく歌う","tags":[]},{"id":"date:mea:9","no":9,"name":"私服を選ぶ","body":"「いつも決められた服だから、自分で選ぶの苦手」。古着屋で主人公が選ぶ（選択肢で好感度が少し変わる）","tags":[]},{"id":"date:mea:10","no":10,"name":"オムライスの練習","body":"お店のケチャップ文字の練習台にされる。「たぬきの常連さん、いつもオムライスなの」","tags":[["つながる","ワフワフさん"]]},{"id":"date:mea:11","no":11,"name":"新メニューの試食","body":"水曜でない日、店長に内緒でぱすてるの試作のパフェを食べさせてくれる","tags":[]},{"id":"date:mea:12","no":12,"name":"チェキのポーズ講座","body":"「ポーズにもクセが出るの」。主人公のピースが毎回同じだと笑われる","tags":[["つながる","ジャンブレ"]]},{"id":"date:mea:13","no":13,"name":"貴族の猫のガチャ","body":"貴族みたいな猫のガチャ。ご主人様にそっくりで、ふたりで笑いが止まらない","tags":[["つながる","ご主人様"]]},{"id":"date:mea:14","no":14,"name":"ホラー映画","body":"めあは全然こわがらない。「人の顔のほうが、ずっとこわいもん」","tags":[]},{"id":"date:mea:15","no":15,"name":"こっそりクレープ","body":"「メイドは外で甘いもの禁止なの」。路地裏で隠れて食べる","tags":[]},{"id":"date:mea:16","no":16,"name":"迷子の子","body":"デンキ街の迷子の親を、まわりの大人の顔色だけで見つけ出す","tags":[]},{"id":"date:mea:17","no":17,"name":"夕方の展望台","body":"門限の前に、駅ビルの屋上から町を見る。「屋敷、ここからだと小さいね」","tags":[["つながる","めあのルート"]]},{"id":"date:mea:18","no":18,"name":"お店の夢","body":"「いつか自分のお店を開きたい。メイドじゃなくて、店長で」","tags":[]},{"id":"date:mea:19","no":19,"name":"手紙の相談","body":"お母さんへの手紙の書き方を聞かれる。「ありがとう、って何回書いてもいいのかな」","tags":[]},{"id":"date:mea:20","no":20,"name":"配信に映りかける","body":"しゃるの配信のカメラに映りそうになり、メイドだとばれないよう主人公の背中に隠れる","tags":[["つながる","しゃる"]]}]},{"name":"るい","key":"rui","color":"#4FA8DB","note":"るん。かわいいものが好き・正体を隠している・そのままの自分に自信がない","items":[{"id":"date:rui:1","no":1,"name":"推し語り","body":"ふたりで「るん」のいいところを語る。るいの言うことが妙に細かい（「あの日は喉の調子が悪かったはず」）","tags":[["いつ","明かされる前"]]},{"id":"date:rui:2","no":2,"name":"缶バッジのガチャ","body":"るんの缶バッジのガチャ。るいが引くと、るんが出る。「……自引きした」と変な顔","tags":[["いつ","明かされる前"]]},{"id":"date:rui:3","no":3,"name":"コスメの店","body":"「妹に頼まれて」と、すごく真剣にリップの色を選ぶ","tags":[["いつ","明かされる前"]]},{"id":"date:rui:4","no":4,"name":"カラオケ","body":"るんの曲を入れると、うますぎる。振りまで完璧","tags":[["いつ","明かされる前"]]},{"id":"date:rui:5","no":5,"name":"映画","body":"恋愛映画で、るいが先に泣く。「男が泣くの、変？」「変じゃない」","tags":[["いつ","どちらでも"]]},{"id":"date:rui:6","no":6,"name":"クレーンゲーム","body":"かわいいぬいぐるみを取ってあげる。「……かわいいもの好きなの、引かない？」","tags":[["いつ","どちらでも"]]},{"id":"date:rui:7","no":7,"name":"見つかりそう","body":"ファンの子に「るんちゃんに似てる」と言われ、高架下まで走って逃げる（体力 -5）。笑い合う","tags":[["いつ","明かされた後"]]},{"id":"date:rui:8","no":8,"name":"服屋","body":"メンズとレディースの売り場の間で、どっちにも行けずに立ち止まる。「今日は、るいの服を選んで」","tags":[["いつ","明かされた後"]]},{"id":"date:rui:9","no":9,"name":"本当に歌いたい歌","body":"カラオケで、男性ボーカルの曲を地声で歌う。「アイドルの曲より、こっちが好きなんだ」","tags":[["いつ","明かされた後"]]},{"id":"date:rui:10","no":10,"name":"しゃるの取材","body":"ライブハウスの前で、取材に来たしゃるにばったり。るいが非売品ステッカーの話をする","tags":[["つながる","しゃる・なーちゃん"]]},{"id":"date:rui:11","no":11,"name":"ダンスの練習","body":"公園で「友だちの」ダンスの練習を見学。なぜか本人が一番うまい","tags":[["いつ","明かされる前"]]},{"id":"date:rui:12","no":12,"name":"帽子選び","body":"顔を隠せる帽子を探す。「目立たないやつ」と言いながら、かわいいのばかり手に取る","tags":[["いつ","明かされる前"]]},{"id":"date:rui:13","no":13,"name":"のど飴","body":"るいがずっとのどを気にしている。ライブの前の日らしい","tags":[["いつ","明かされる前"]]},{"id":"date:rui:14","no":14,"name":"プリクラ","body":"撮る瞬間だけ、表情が完璧なアイドルになる","tags":[["いつ","どちらでも"]]},{"id":"date:rui:15","no":15,"name":"メンバーとばったり","body":"ぷりずむ☆りっぷのメンバーに会う。メンバーはずっと前から知っていた","tags":[["いつ","明かされた後"]]},{"id":"date:rui:16","no":16,"name":"るいの推し","body":"るいにも推しがいた。男性のシンガー。語りだすと止まらない","tags":[["いつ","明かされた後"]]},{"id":"date:rui:17","no":17,"name":"手作りのお弁当","body":"見た目がかわいすぎるお弁当。「キャラ弁じゃないよ、ふつうだよ」","tags":[["いつ","どちらでも"]]},{"id":"date:rui:18","no":18,"name":"高架下のジャンブレ","body":"るいにジャンブレを教わる。意外に強い。「ステージで、お客さんの顔を見てたから」","tags":[["つながる","ジャンブレ"]]},{"id":"date:rui:19","no":19,"name":"妹の話","body":"コスメの「妹」は本当にいた。妹だけは、ずっと知っていた","tags":[["連続","3のあと"]]},{"id":"date:rui:20","no":20,"name":"引退のあと","body":"「次は、歌詞を書く人になりたい」。ノートに書きかけの歌詞","tags":[["いつ","明かされた後"]]}]},{"name":"りぼん","key":"ribbon","color":"#12A9C4","note":"無口・音ゲー・手首・河川敷の思い出","items":[{"id":"date:ribbon:1","no":1,"name":"音ゲー講座①：見るな、聞け","body":"「目で追うから遅れる。耳で叩くの」","tags":[["連続",""]]},{"id":"date:ribbon:2","no":2,"name":"音ゲー講座②：左手","body":"左手が遅れるクセ。「じゃんけんのときも、左を使う手だけ遅いよ」","tags":[["連続",""],["つながる","ジャンブレ"]]},{"id":"date:ribbon:3","no":3,"name":"音ゲー講座③：はじめてのフルコンボ","body":"簡単な曲で、はじめてフルコンボ。りぼんが少しだけ笑う","tags":[["連続",""]]},{"id":"date:ribbon:4","no":4,"name":"クレーンゲームの裏技","body":"店員だから知っている、アームのクセ。取ったぬいぐるみを「いらない」とくれる","tags":[]},{"id":"date:ribbon:5","no":5,"name":"新作のアイス","body":"無口なのに、コンビニの新作アイスだけは異様に詳しい","tags":[]},{"id":"date:ribbon:6","no":6,"name":"手首をさわる","body":"話しながら、何度も手首をさわっている。聞いても「なんでもない」（手首のイベントより前だけ）","tags":[["つながる","りぼんのルート"]]},{"id":"date:ribbon:7","no":7,"name":"片方のイヤホン","body":"河原でイヤホンを片方貸してくれる。昔、誰かとよく聞いた曲らしい（名前は言わない）","tags":[["つながる","BONBORI"]]},{"id":"date:ribbon:8","no":8,"name":"閉店後の掃除","body":"閉店後のゲーセンで、筐体を拭くのを手伝う。ランキングの古い名前を消せない話","tags":[]},{"id":"date:ribbon:9","no":9,"name":"対戦ゲーム","body":"格闘ゲームで主人公に完勝。「じゃんけんより簡単」","tags":[]},{"id":"date:ribbon:10","no":10,"name":"映画で寝る","body":"音楽の映画に行くと、りぼんが開始10分で寝る。肩にもたれてくる","tags":[]},{"id":"date:ribbon:11","no":11,"name":"リズムでじゃんけん","body":"「じゃんけんも、リズムで出すと読まれにくいよ」。一定の拍で手を出す練習","tags":[["つながる","ジャンブレ"]]},{"id":"date:ribbon:12","no":12,"name":"自販機の当たり","body":"自販機で当たりが出ても無表情。もう一本を主人公にくれる","tags":[]},{"id":"date:ribbon:13","no":13,"name":"常連に紹介される","body":"ゲーセンの常連たちに「りぼんさんの彼氏？」と囲まれる。りぼんは否定しない","tags":[]},{"id":"date:ribbon:14","no":14,"name":"イヤホンの断線","body":"大事なイヤホンが断線。デンキ街のジャンク屋でエドガーに直してもらう","tags":[["つながる","エドガー・BONBORI"]]},{"id":"date:ribbon:15","no":15,"name":"雨のゲーセン","body":"雨で客がいない。ふたりで太鼓のゲームを延々と","tags":[]},{"id":"date:ribbon:16","no":16,"name":"河原の石切り","body":"「リズムで投げると、よく跳ねる」。石が7回跳ねる","tags":[]},{"id":"date:ribbon:17","no":17,"name":"新曲の解禁日","body":"朝から開店前に並ぶ。りぼんは店員なのに並ぶ","tags":[]},{"id":"date:ribbon:18","no":18,"name":"店長に怒られる","body":"休憩時間を過ぎて、店長に怒られる。はじめて「ごめん」と言うのを聞く","tags":[]},{"id":"date:ribbon:19","no":19,"name":"パーカーの色","body":"なぜいつも灰色のパーカーか聞く。「目立たないから」。新しい色を選ぶ","tags":[]},{"id":"date:ribbon:20","no":20,"name":"写真ぎらい","body":"プリクラを断られ続けて、最後に1枚だけ。目を閉じている","tags":[]}]},{"name":"井上","key":"inoue","color":"#3A5296","note":"ドライ・甘いもの・人の多い所が苦手・人のクセを読む","items":[{"id":"date:inoue:1","no":1,"name":"甘いものノート①：かき氷","body":"固めのプリンのあと。井上の「甘いものノート」を見せてもらう。採点が厳しい","tags":[["連続",""]]},{"id":"date:inoue:2","no":2,"name":"甘いものノート②：パフェ","body":"ノートに主人公の採点欄ができている","tags":[["連続",""]]},{"id":"date:inoue:3","no":3,"name":"甘いものノート③：自分で作る","body":"「作るほうが、点つけやすい」。家で作った固めのプリンを持ってくる","tags":[["連続",""]]},{"id":"date:inoue:4","no":4,"name":"伊達メガネを選ぶ","body":"「顔を覚えられにくいやつ」。ふざけて丸メガネをかけさせる","tags":[["つながる","井上のルート（明かされる前"]]},{"id":"date:inoue:5","no":5,"name":"レイトショー","body":"人の少ない夜の映画館で、B級映画に小声でツッコミ合う","tags":[]},{"id":"date:inoue:6","no":6,"name":"ボードゲームカフェ","body":"じゃんけん以外のゲームでは、すごい負けず嫌い。主人公の手のクセを全部読む","tags":[["つながる","ジャンブレ"]]},{"id":"date:inoue:7","no":7,"name":"ゼミの発表練習","body":"主人公の発表を聞いて、話し方のクセを全部指摘する","tags":[]},{"id":"date:inoue:8","no":8,"name":"ガチャガチャ","body":"子どものころ好きだったアニメのガチャ。「10歳のころ、これ……」と言いかけてやめる","tags":[["つながる","井上のルート"]]},{"id":"date:inoue:9","no":9,"name":"ひとりカラオケ","body":"「人前で歌うのは無理」。隣の部屋に分かれて入ると、壁ごしに井上の歌がうっすら聞こえる","tags":[]},{"id":"date:inoue:10","no":10,"name":"雨宿り","body":"コンビニの軒下で、何も話さない時間。沈黙が気まずくない","tags":[]},{"id":"date:inoue:11","no":11,"name":"ノートの余白","body":"ノートを借りると、余白に手の絵がたくさん描いてある。すぐ取り返される","tags":[["つながる","井上のルート"]]},{"id":"date:inoue:12","no":12,"name":"古本屋","body":"古いジャンブレの雑誌の棚の前で、井上が早足になる","tags":[["つながる","井上のルート"]]},{"id":"date:inoue:13","no":13,"name":"自販機の読み","body":"主人公が何を買うか、井上が先に当てる。3回とも当たる","tags":[["つながる","ジャンブレ"]]},{"id":"date:inoue:14","no":14,"name":"夏の課題の計画表","body":"夏休みの課題の計画表を作ってくれる。主人公の分だけ、なぜか細かい","tags":[]},{"id":"date:inoue:15","no":15,"name":"猫カフェ","body":"井上だけ猫に避けられる。「……読まれてる」","tags":[]},{"id":"date:inoue:16","no":16,"name":"ゼミの先生","body":"ゼミの先生の口ぐせのものまね大会。井上が意外にうまい","tags":[]},{"id":"date:inoue:17","no":17,"name":"新メニュー全部","body":"ちがう店のファミレスで、新しいデザートを全部たのむ。採点つき","tags":[["連続","甘いものノートのあと"]]},{"id":"date:inoue:18","no":18,"name":"図書館","body":"図書館で、となりで黙って本を読むだけ。帰りに「今日、よかった」","tags":[]},{"id":"date:inoue:19","no":19,"name":"線香花火の勝負","body":"河原で線香花火。どっちが長く持つか、じゃんけんの代わりの勝負","tags":[]},{"id":"date:inoue:20","no":20,"name":"駅の改札","body":"帰りの改札で「また、ゼミで」と言いかけて、今は夏休みだと気づく","tags":[]}]},{"name":"なーちゃん","key":"nana","color":"#E0A100","note":"嘘つき・アニメ『まじかる☆すぴか』・ガチャ・子どもたち・病気","items":[{"id":"date:nana:1","no":1,"name":"ガチャで決める","body":"「今日の私はガチャで決めた」。出たカプセルの色で、その日の行き先を決める","tags":[]},{"id":"date:nana:2","no":2,"name":"すぴか語り","body":"推しの話を早口で。主人公が適当に相づちを打つと、全部ばれる","tags":[]},{"id":"date:nana:3","no":3,"name":"ジャンブレ教室","body":"アニメショップの前で、子どもたちに本当にジャンブレを教える（嘘なしで）","tags":[["つながる","なーちゃんのルート"]]},{"id":"date:nana:4","no":4,"name":"やりたいことリスト①","body":"ノートの「やりたいことリスト」を見せてもらう。「世界チャンピオン」「声優」「メイド」……","tags":[["連続",""]]},{"id":"date:nana:5","no":5,"name":"やりたいことリスト②：プリクラ","body":"リストの「友だちとプリクラ」をやる。落書きで「世界チャンピオン」と書く","tags":[["連続",""]]},{"id":"date:nana:6","no":6,"name":"やりたいことリスト③：カラオケ","body":"アニソンを全力で歌って、途中で息が切れる（入院より前は、病気の伏線）","tags":[["連続",""],["つながる","なーちゃんのルート"]]},{"id":"date:nana:7","no":7,"name":"アニメ映画","body":"すぴかの映画で号泣。「来年の続編も見ようね」と言うと、目をそらす","tags":[["つながる","なーちゃんのルート"]]},{"id":"date:nana:8","no":8,"name":"しゃるの配信に飛び入り","body":"嘘を言わずに配信に出られるか挑戦。けっきょく一つだけ盛る","tags":[["つながる","しゃる（TRUE エンドの伏線"]]},{"id":"date:nana:9","no":9,"name":"なりたかったもの","body":"河原で「声優」「パン屋」「宇宙飛行士」……なりたかったものを全部言う。最後は「今は、ないしょ」","tags":[]},{"id":"date:nana:10","no":10,"name":"ペンライト","body":"「るんのライブ、行ってみたい」。ライブハウスの前でペンライトを買う","tags":[["つながる","るん"]]},{"id":"date:nana:11","no":11,"name":"嘘のあやまりツアー","body":"前に嘘をついた子どもたちのところへ、ひとりずつあやまりに行く","tags":[["つながる","なーちゃんのルート"]]},{"id":"date:nana:12","no":12,"name":"病院食の文句","body":"外出許可の日。病院食の文句を、世界チャンピオンみたいな勢いで言う（入院のあと）","tags":[["つながる","なーちゃんのルート"]]},{"id":"date:nana:13","no":13,"name":"たこ焼き","body":"外出許可の日に、たこ焼きを半分こ。「熱っ」と言いながら全部食べる（入院のあと）","tags":[["つながる","なーちゃんのルート"]]},{"id":"date:nana:14","no":14,"name":"声まね","body":"すぴかの声まねが本物そっくり。声優になりたかったのは本当だった","tags":[]},{"id":"date:nana:15","no":15,"name":"ガチャのダブり","body":"子どもたちと、ダブったカプセルの交換会を開く","tags":[]},{"id":"date:nana:16","no":16,"name":"自撮りの練習","body":"配信者みたいな自撮りの練習。主人公が毎回見切れる","tags":[["つながる","しゃる"]]},{"id":"date:nana:17","no":17,"name":"雲の形","body":"河原に寝転がって、雲の形を当て合う。全部「すぴか」に見えると言い張る","tags":[]},{"id":"date:nana:18","no":18,"name":"駅前のピアノ","body":"駅前広場の、誰でも弾けるピアノで、すぴかの歌を片手で弾く","tags":[]},{"id":"date:nana:19","no":19,"name":"未来への手紙","body":"「来年の夏の自分へ」手紙を書く。開けるのは来年の夏","tags":[["つながる","なーちゃんのエピローグ"]]},{"id":"date:nana:20","no":20,"name":"応援うちわ","body":"主人公の RSP トーナメントの応援うちわを作る。字が大きすぎる","tags":[["つながる","ジャンブレ"]]}]}],"side":[{"name":"あき","key":"aki","color":"#7A7A3A","note":"幼なじみ・相棒・付箋だらけのジャンブレノート","items":[{"id":"side:aki:1","no":1,"name":"あきのノート","body":"付箋だらけのノートを見せてもらう。主人公のデータが小学生のころから全部ある。「最初はグー」の回数まで","tags":[["つながる","プロローグ"]]},{"id":"side:aki:2","no":2,"name":"練習試合","body":"駅前広場で、あきとジャンブレ。主人公は昔から一度も勝ったことがない（バトル。勝つと驚かれる）","tags":[["ごほうび",""]]},{"id":"side:aki:3","no":3,"name":"焼き鳥屋で反省会","body":"大将の店で、今日までの負けを全部ふり返る。大将が「ねぎま、おかわり」","tags":[["つながる","おかわり"]]},{"id":"side:aki:4","no":4,"name":"あきのバイト先","body":"あきのコンビニのバイト中にばったり。客のクセを全部ノートにつけている","tags":[]},{"id":"side:aki:5","no":5,"name":"古いジャケッチ","body":"あきのジャケッチだけ古い型。「新しいのは、なんか気に入らねえ」","tags":[["つながる","真ルート"]]},{"id":"side:aki:6","no":6,"name":"小学校の校庭","body":"ふたりが初めてジャンブレをした校庭へ。主人公が最初に負けた場所","tags":[]},{"id":"side:aki:7","no":7,"name":"恋の作戦会議","body":"気になる子の話をすると、あきが急に真面目な顔でノートを開く","tags":[["つながる","ヒロインの好感度の目安"]]},{"id":"side:aki:8","no":8,"name":"あきの昔の話","body":"あきもジャンブレの大会に出たことがある。1回戦負け。それ以来、見る側になった","tags":[["つながる","「あきの裏の顔」の候補"]]},{"id":"side:aki:9","no":9,"name":"夏休みの課題","body":"大学の課題を写させてもらう約束が、いつのまにかジャンブレの話になって終わる","tags":[]},{"id":"side:aki:10","no":10,"name":"決勝の前の夜","body":"河原で缶ジュース。「お前が決勝に出るとか、小学生の俺に言っても信じねえよ」（決勝の前だけ）","tags":[]}]},{"name":"フライ","key":"fly","color":"#D93A2B","note":"峠の走り屋・口は悪いが面倒見がいい・星が好き","items":[{"id":"side:fly:1","no":1,"name":"助手席","body":"フライの車（またはバイク）の助手席で峠を一周。こわすぎて声も出ない（体力 -5）","tags":[]},{"id":"side:fly:2","no":2,"name":"缶コーヒーの銘柄当て","body":"投げてよこす缶コーヒーの銘柄を当てるゲーム。フライは目をつぶっても分かる","tags":[]},{"id":"side:fly:3","no":3,"name":"星座の名前","body":"口は悪いのに、星座の名前と神話をやたら知っている","tags":[]},{"id":"side:fly:4","no":4,"name":"車の整備","body":"車の調子が悪い。デンキ街の裏のジャンク屋で、エドガーが部品を直してくれる","tags":[["つながる","エドガー"]]},{"id":"side:fly:5","no":5,"name":"走り屋仲間","body":"峠の常連たちとジャンブレ（バトル）。フライが横で野次を飛ばす","tags":[["ごほうび",""]]},{"id":"side:fly:6","no":6,"name":"フラれた話","body":"フライも昔、フラれたことがある。「だから峠に来るんだよ。ここなら誰もいねえ」","tags":[]},{"id":"side:fly:7","no":7,"name":"夜明け","body":"話しこんで、峠で朝日を見る（体力 -10）","tags":[]},{"id":"side:fly:8","no":8,"name":"流れ星の願いごと","body":"流れ星に「こいつがトーナメントで優勝しますように」と言っているのを聞いてしまう","tags":[]},{"id":"side:fly:9","no":9,"name":"UFO のあと","body":"光る物を見たあと、フライが妙に強がる。「べつに怖くなかったけどな」（峠の3回目のあとだけ）","tags":[["つながる","真ルート"]]},{"id":"side:fly:10","no":10,"name":"昼のフライ","body":"デンキ街で、配達のバイト中のフライにばったり。制服が似合わない","tags":[]}]},{"name":"ワフワフさん","key":"wafu","color":"#8A6A4A","note":"たぬきの着ぐるみ・子どもにだけ優しい・大人には冷たい","items":[{"id":"side:wafu:1","no":1,"name":"風船の結び方","body":"「大人には教えない」と言いながら、結び方を見せてくれる。手つきが異様にうまい","tags":[]},{"id":"side:wafu:2","no":2,"name":"着ぐるみの洗濯","body":"コインランドリーで、たぬきの着ぐるみが回っている。横に、小柄なおじさん","tags":[]},{"id":"side:wafu:3","no":3,"name":"女の子とのじゃんけん","body":"女の子とのじゃんけんを見る。たぬきは毎回負ける。わざとかどうか聞くと黙る","tags":[["つながる","風船の女の子"]]},{"id":"side:wafu:4","no":4,"name":"暑さ","body":"真夏の着ぐるみで倒れかける。主人公が水を渡すと「……大人のくせに、気がきくな」","tags":[]},{"id":"side:wafu:5","no":5,"name":"ケンカの仲裁","body":"子どもたちのケンカを、じゃんけんで仲裁する。大人の主人公には審判をさせる","tags":[]},{"id":"side:wafu:6","no":6,"name":"木に引っかかった風船","body":"風船が木に引っかかる。着ぐるみでは登れないので、主人公が取る","tags":[]},{"id":"side:wafu:7","no":7,"name":"昔のおもちゃ屋","body":"昔はデンキ街でおもちゃ屋をやっていた。店はもう無い","tags":[]},{"id":"side:wafu:8","no":8,"name":"アメの仕入れ","body":"問屋で、アメを箱で買っている。「子どもは、甘いのが好きだからな」","tags":[]},{"id":"side:wafu:9","no":9,"name":"名前の話","body":"本名は「犬飼」なのに、たぬき。「犬の着ぐるみは、売り切れてた」","tags":[]},{"id":"side:wafu:10","no":10,"name":"雨の日","body":"雨の日も、傘をさして立っている。風船は配れないので、アメだけ","tags":[]}]},{"name":"エドガー","key":"edgar","color":"#3E9E2A","note":"ジャンク屋・軽いカタコト・機械の話だけ流暢","items":[{"id":"side:edgar:1","no":1,"name":"じゃんけんロボ①：グー・グー・パー","body":"ロボのテスト相手（バトル）。順番に出すだけなので勝つ。「同じ順番で出してるヨ」と教えると直してくれる","tags":[["連続",""],["ごほうび",""]]},{"id":"side:edgar:2","no":2,"name":"じゃんけんロボ②：逆向きのカメラ","body":"改良版（バトル）。相手の手を見て後出しするはずが、カメラが逆向きで自分の手を見ている","tags":[["連続",""],["ごほうび",""]]},{"id":"side:edgar:3","no":3,"name":"じゃんけんロボ③：作り直し","body":"盗難のあと、残った部品で作り直す。「次は、チャンピオンに勝つネ」（真エンドのエピローグにつながる）","tags":[["連続",""],["つながる","真ルート"]]},{"id":"side:edgar:4","no":4,"name":"ふるさとの料理","body":"どこの国の料理か分からない料理をごちそうになる。おいしい","tags":[]},{"id":"side:edgar:5","no":5,"name":"ジャケッチの調整","body":"ジャケッチのバンドを調整してくれる。少しだけ軽くなる","tags":[["ごほうび","メモリ上限 +1 など"]]},{"id":"side:edgar:6","no":6,"name":"壊れたゲーム機","body":"ゲーセンの古い音ゲーの部品を直している。りぼんの店のものらしい","tags":[["つながる","りぼん"]]},{"id":"side:edgar:7","no":7,"name":"世界のラジオ","body":"古いラジオで、いろんな国の放送を聞いている。どの国の言葉にも、少しずつ反応する","tags":[]},{"id":"side:edgar:8","no":8,"name":"値段はじゃんけん","body":"値札が無い。値段はじゃんけんで決める。勝つと半額","tags":[["つながる","ジャンブレ"]]},{"id":"side:edgar:9","no":9,"name":"おもちゃの修理","body":"子どもの壊れたおもちゃを、タダで直してあげている","tags":[["つながる","風船の女の子"]]},{"id":"side:edgar:10","no":10,"name":"店番","body":"店番をたのまれる。変な客（宇宙の通信機を探している、など）が来る","tags":[["つながる","真ルート"]]}]}],"art":[{"name":"グー","key":"gu","color":"#D93A2B","note":"打撃）：攻めて押し切る。連打・逆転・反動","items":[{"id":"art:gu:1","no":1,"slot":"メイン","name":"ラピッドブロウ","now":true,"power":"10","cost":"2","wait":"0","body":"—","get":"最初から"},{"id":"art:gu:2","no":2,"slot":"メイン","name":"ツインブロウ","now":false,"power":"8","cost":"2","wait":"0","body":"連打：続けて勝つたびに +4","get":"Lv2"},{"id":"art:gu:3","no":3,"slot":"メイン","name":"クレセントナックル","now":false,"power":"11","cost":"3","wait":"0","body":"会心 +15%","get":"イベント"},{"id":"art:gu:4","no":4,"slot":"メイン","name":"ブレイクショット","now":false,"power":"9","cost":"3","wait":"0","body":"ゲージ削り 10","get":"Lv5"},{"id":"art:gu:5","no":5,"slot":"サブ","name":"バスターナックル","now":true,"power":"26","cost":"5","wait":"2","body":"—","get":"Lv3"},{"id":"art:gu:6","no":6,"slot":"サブ","name":"ライジングブロウ","now":false,"power":"28","cost":"6","wait":"3","body":"会心 +25%","get":"Lv7"},{"id":"art:gu:7","no":7,"slot":"サブ","name":"リベンジブロウ","now":false,"power":"16","cost":"4","wait":"2","body":"逆転：前のターンに負けていたら +100%","get":"イベント"},{"id":"art:gu:8","no":8,"slot":"サブ","name":"ガトリングラッシュ","now":false,"power":"12","cost":"5","wait":"2","body":"連打：続けて勝つたびに +8","get":"Lv9"},{"id":"art:gu:9","no":9,"slot":"サブ","name":"ブレイズナックル","now":false,"power":"36","cost":"5","wait":"3","body":"反動：自分も 8 ダメージ","get":"イベント"},{"id":"art:gu:10","no":10,"slot":"サブ","name":"アイアンガード","now":false,"power":"8","cost":"4","wait":"2","body":"ガード：負けたとき −50%","get":"イベント"},{"id":"art:gu:11","no":11,"slot":"サブ","name":"クラッシュブロウ","now":false,"power":"22","cost":"5","wait":"2","body":"弱体：相手の攻撃力 −3（2 ターン）","get":"イベント"},{"id":"art:gu:12","no":12,"slot":"スペシャル","name":"ファイナルインパクト","now":true,"power":"60","cost":"8","wait":"100","body":"—","get":"Lv6"},{"id":"art:gu:13","no":13,"slot":"スペシャル","name":"リバーサルストライク","now":false,"power":"45","cost":"8","wait":"100","body":"逆転：前のターンに負けていたら +80%","get":"イベント"},{"id":"art:gu:14","no":14,"slot":"スペシャル","name":"ブレイジングラッシュ","now":false,"power":"50","cost":"9","wait":"100","body":"連打の数を残したまま撃てる（連打 1 回ごとに +10）","get":"Lv12"},{"id":"art:gu:15","no":15,"slot":"スペシャル","name":"タイタンブレイカー","now":false,"power":"70","cost":"10","wait":"100","body":"反動：自分も 15 ダメージ","get":"イベント"}]},{"name":"チョキ","key":"choki","color":"#D99A00","note":"斬撃）：じわじわ崩す。封じ・傷・会心・ゲージ削り","items":[{"id":"art:choki:1","no":1,"slot":"メイン","name":"エッジスラッシュ","now":true,"power":"9","cost":"2","wait":"0","body":"—","get":"最初から"},{"id":"art:choki:2","no":2,"slot":"メイン","name":"ニードルショット","now":false,"power":"7","cost":"2","wait":"0","body":"傷：2 ターン、毎ターン 2 ダメージ","get":"Lv2"},{"id":"art:choki:3","no":3,"slot":"メイン","name":"ジグザグエッジ","now":false,"power":"8","cost":"3","wait":"0","body":"会心 +20%","get":"イベント"},{"id":"art:choki:4","no":4,"slot":"メイン","name":"スピリットカット","now":false,"power":"7","cost":"3","wait":"0","body":"ゲージ削り 15","get":"Lv5"},{"id":"art:choki:5","no":5,"slot":"サブ","name":"バインドスレッド","now":true,"power":"12","cost":"5","wait":"3","body":"封じ（相手が直前に出した手を 1 ターン）","get":"Lv3"},{"id":"art:choki:6","no":6,"slot":"サブ","name":"ブリーディングエッジ","now":false,"power":"14","cost":"4","wait":"2","body":"傷：3 ターン、毎ターン 4 ダメージ","get":"Lv7"},{"id":"art:choki:7","no":7,"slot":"サブ","name":"クロスカッター","now":false,"power":"24","cost":"5","wait":"2","body":"会心 +30%","get":"イベント"},{"id":"art:choki:8","no":8,"slot":"サブ","name":"ソウルリッパー","now":false,"power":"12","cost":"4","wait":"2","body":"ゲージ削り 30","get":"イベント"},{"id":"art:choki:9","no":9,"slot":"サブ","name":"クイックシザー","now":false,"power":"10","cost":"4","wait":"1","body":"休み短縮","get":"Lv9"},{"id":"art:choki:10","no":10,"slot":"サブ","name":"シャドウステッチ","now":false,"power":"16","cost":"6","wait":"3","body":"封じ（グー・チョキ・パーのうち、相手がいちばん多く出している手を 1 ターン）","get":"イベント"},{"id":"art:choki:11","no":11,"slot":"サブ","name":"ブレードダンス","now":false,"power":"18","cost":"5","wait":"2","body":"自分の攻撃力 +4（2 ターン）","get":"イベント"},{"id":"art:choki:12","no":12,"slot":"スペシャル","name":"ギロチンエッジ","now":true,"power":"55","cost":"8","wait":"100","body":"—","get":"Lv6"},{"id":"art:choki:13","no":13,"slot":"スペシャル","name":"サウザンドニードル","now":false,"power":"40","cost":"8","wait":"100","body":"傷：4 ターン、毎ターン 8 ダメージ","get":"イベント"},{"id":"art:choki:14","no":14,"slot":"スペシャル","name":"シャドウバインド","now":false,"power":"45","cost":"9","wait":"100","body":"封じ 2 ターン＋相手のゲージを 0 に","get":"Lv12"},{"id":"art:choki:15","no":15,"slot":"スペシャル","name":"タイムスライサー","now":false,"power":"50","cost":"9","wait":"100","body":"自分のアーツの休みを全部 0 に","get":"イベント"}]},{"name":"パー","key":"pa","color":"#2D6FD0","note":"掌打・投げ）：受けて押し返す。ガード・吸収・弱体・あいこ","items":[{"id":"art:pa:1","no":1,"slot":"メイン","name":"パームショット","now":true,"power":"11","cost":"2","wait":"0","body":"—","get":"最初から"},{"id":"art:pa:2","no":2,"slot":"メイン","name":"シールドパーム","now":false,"power":"9","cost":"2","wait":"0","body":"ガード：負けたとき −25%","get":"Lv2"},{"id":"art:pa:3","no":3,"slot":"メイン","name":"プッシュウェーブ","now":false,"power":"10","cost":"3","wait":"0","body":"あいこ強化：受けるダメージ −30%","get":"イベント"},{"id":"art:pa:4","no":4,"slot":"メイン","name":"ブリーズパーム","now":false,"power":"8","cost":"3","wait":"0","body":"回復 5","get":"Lv5"},{"id":"art:pa:5","no":5,"slot":"サブ","name":"オーラパーム","now":true,"power":"20","cost":"4","wait":"2","body":"自分の攻撃力 +5（2 ターン）","get":"Lv3"},{"id":"art:pa:6","no":6,"slot":"サブ","name":"ドレインハンド","now":false,"power":"22","cost":"5","wait":"2","body":"吸収 40%","get":"Lv7"},{"id":"art:pa:7","no":7,"slot":"サブ","name":"ツイストスロー","now":false,"power":"18","cost":"5","wait":"2","body":"弱体：相手の攻撃力 −4（2 ターン）","get":"イベント"},{"id":"art:pa:8","no":8,"slot":"サブ","name":"リフレクトウォール","now":false,"power":"6","cost":"4","wait":"3","body":"ガード：負けたとき −70%、勝てばゲージ +20","get":"イベント"},{"id":"art:pa:9","no":9,"slot":"サブ","name":"グラウンドスマッシュ","now":false,"power":"30","cost":"6","wait":"3","body":"—","get":"Lv9"},{"id":"art:pa:10","no":10,"slot":"サブ","name":"ラストスタンド","now":false,"power":"14","cost":"4","wait":"2","body":"自分の HP が半分以下なら威力 +100%","get":"イベント"},{"id":"art:pa:11","no":11,"slot":"サブ","name":"ミラーグラップ","now":false,"power":"16","cost":"5","wait":"2","body":"あいこ強化：与えるダメージ +50%・受けるダメージ −50%","get":"イベント"},{"id":"art:pa:12","no":12,"slot":"スペシャル","name":"ギガントスロー","now":true,"power":"58","cost":"8","wait":"100","body":"—","get":"Lv6"},{"id":"art:pa:13","no":13,"slot":"スペシャル","name":"リバーサルスロー","now":false,"power":"45","cost":"8","wait":"100","body":"逆転：前のターンに負けていたら +80%","get":"イベント"},{"id":"art:pa:14","no":14,"slot":"スペシャル","name":"グランドドレイン","now":false,"power":"55","cost":"9","wait":"100","body":"吸収 50%","get":"Lv12"},{"id":"art:pa:15","no":15,"slot":"スペシャル","name":"イージスウォール","now":false,"power":"40","cost":"9","wait":"100","body":"3 ターンのあいだ、受けるダメージ −50%","get":"イベント"}]}]};
+const TABS = [["date","デートのサブイベント"],["side","仲間のサブイベント"],["art","アーツの名前"]];
+const KEY = "jb-picker-v1";
+let sel = new Set(), tab = "date";
+try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); tab = localStorage.getItem(KEY + "-tab") || "date"; } catch (e) {}
+if (!DATA[tab]) tab = "date";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...sel])); localStorage.setItem(KEY + "-tab", tab); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const total = k => DATA[k].reduce((n, g) => n + g.items.length, 0);
+const picked = (k, g) => (g ? g.items : DATA[k].flatMap(x => x.items)).filter(i => sel.has(i.id)).length;
+
+function tabsHtml() {
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" aria-selected="${k === tab}" data-tab="${k}">${l}<small>${picked(k)} / ${total(k)}</small></button>`).join("");
+}
+function tallyHtml() {
+  $("tally").innerHTML = DATA[tab].map(g => { const n = picked(tab, g); return `<a class="chip${n ? " on" : ""}" style="--c:${g.color}" href="#p-${g.key}"><i></i>${esc(g.name)} <b>${n} / ${g.items.length}</b></a>`; }).join("");
+}
+function itemHtml(i, g) {
+  const on = sel.has(i.id);
+  let body;
+  if (tab === "art") {
+    body = `<div class="t"><span class="slot">${esc(i.slot)}</span>${esc(i.name)}${i.now ? '<span class="now">今ある</span>' : ""}</div>
+      <div class="b">${esc(i.body === "—" ? "効果なし" : i.body)}</div>
+      <div class="stats"><span>威力 <b>${esc(i.power)}</b></span><span>メモリ <b>${esc(i.cost)}</b></span><span>${i.slot === "スペシャル" ? "ゲージ" : "休み"} <b>${esc(i.wait)}</b></span><span>入手 <b>${esc(i.get)}</b></span></div>`;
+  } else {
+    const tg = i.tags.map(([k, v]) => `<span class="k-${k}">${k === "いつ" ? esc(v) : esc(k) + (v ? "：" + esc(v) : "")}</span>`).join("");
+    body = `<div class="t">${esc(i.name)}</div><div class="b">${esc(i.body)}</div>${tg ? `<div class="tg">${tg}</div>` : ""}`;
+  }
+  return `<li class="${on ? "sel" : ""}" style="--c:${g.color}"><label class="row"><input type="checkbox" data-id="${i.id}" ${on ? "checked" : ""}><span class="num">${i.no}</span><span>${body}</span></label></li>`;
+}
+function gridHtml() {
+  const only = $("onlySel").checked;
+  $("grid").innerHTML = DATA[tab].map(g => {
+    const items = g.items.filter(i => !only || sel.has(i.id));
+    return `<section class="panel" id="p-${g.key}" style="--c:${g.color}"><div class="ph"><h2>${esc(g.name)}</h2><span class="n" data-n="${g.key}">${picked(tab, g)} / ${g.items.length} えらんだ</span></div>${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}
+      ${items.length ? `<ul>${items.map(i => itemHtml(i, g)).join("")}</ul>` : '<p class="empty">まだ印がありません</p>'}</section>`;
+  }).join("");
+}
+function counts() {
+  const n = sel.size;
+  $("cnt").textContent = n + " 個えらんだ";
+  tabsHtml(); tallyHtml();
+  DATA[tab].forEach(g => { const el = document.querySelector(`[data-n="${g.key}"]`); if (el) el.textContent = `${picked(tab, g)} / ${g.items.length} えらんだ`; });
+}
+function render() { tabsHtml(); tallyHtml(); gridHtml(); counts(); }
+function summary() {
+  const lines = [];
+  TABS.forEach(([k, l]) => {
+    const parts = DATA[k].map(g => {
+      const its = g.items.filter(i => sel.has(i.id));
+      if (!its.length) return null;
+      return k === "art" ? `${g.name}：${its.map(i => i.name).join("、")}` : `${g.name}：${its.map(i => i.no).join(", ")}`;
+    }).filter(Boolean);
+    if (parts.length) lines.push(`【${l}】`, ...parts, "");
+  });
+  return lines.length ? lines.join("\n").trim() : "まだ何も選んでいません";
+}
+
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; tab = b.dataset.tab; save(); render(); window.scrollTo({ top: 0 }); });
+$("grid").addEventListener("change", e => {
+  const c = e.target.closest("input[data-id]"); if (!c) return;
+  c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id);
+  c.closest("li").classList.toggle("sel", c.checked);
+  save(); counts();
+  if ($("onlySel").checked && !c.checked) gridHtml();
+});
+$("onlySel").addEventListener("change", gridHtml);
+$("showBtn").addEventListener("click", () => { $("outText").value = summary(); $("copyMsg").textContent = ""; $("out").hidden = false; });
+$("closeBtn").addEventListener("click", () => { $("out").hidden = true; });
+$("copyBtn").addEventListener("click", async () => {
+  const ta = $("outText");
+  try { await navigator.clipboard.writeText(ta.value); $("copyMsg").textContent = "コピーしました。そのまま貼り付けて送ってください。"; }
+  catch (e) { ta.focus(); ta.select(); $("copyMsg").textContent = "自動でコピーできませんでした。文を選んであるので、長押しかコピーの操作でコピーしてください。"; }
+});
+$("resetBox").addEventListener("click", e => {
+  if (e.target.id === "yes") { sel.clear(); save(); render(); }
+  if (e.target.id === "yes" || e.target.id === "no") $("resetBox").innerHTML = '<button class="ghost" id="resetBtn">全部消す</button>';
+  if (e.target.id === "resetBtn") $("resetBox").innerHTML = '<span>本当に消す？</span><button id="yes">消す</button><button class="ghost" id="no">やめる</button>';
+});
+render();
+}
+</script>
