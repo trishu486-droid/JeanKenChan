@@ -1547,113 +1547,291 @@ for _c in CHARACTERS:
 
 # =====================================================================
 # アーツの絵（ジャケッチでアーツを選んだときの、右の詳細の大きな絵）。2026-12-08
-# 今の手の絵（UI/hand_gu.png など。素手のときに出る絵）を貼って、同じ描き方でアーツごとに1枚ずつ。
+# 2026-12-08 作り直し（本人「全部同じような腕の同じようなエフェクトしか生まれない」「戦ってるところの1シーンで
+# 臨場感が伝わればいい。どういう技か分からなくても、迫力や、他のとは違うってのが分からないとまずい」）。
+# 対戦カードの絵のように、戦いの1場面を描く。使い手は後ろ姿（顔は見せない）、相手は描く、場所も描く。
+# 45枚で「カメラの向き・場所と時間・相手・動き」を全部ばらばらにして、小さく見ても見分けられるようにする。
+# 前の絵を貼ると構図までまねされて同じ絵になるので、何も貼らずにプロンプトだけで送る。
 # 名前は docs/arts-plan.md の45個の案（本人がまだ選んでいない。決まったら差し替え）
 # =====================================================================
 
 ART_HANDS = {
     "gu": ("グー", "rock (a tightly clenched fist)", "red and orange"),
-    "choki": ("チョキ", "scissors (a V sign with the index and middle fingers)", "yellow and gold"),
+    "choki": ("チョキ", "scissors (a V sign with the index and middle fingers, used like two blades)", "yellow and gold"),
     "pa": ("パー", "paper (an open palm with all five fingers spread)", "blue and cyan"),
 }
 
 ART_TIER = {
-    "main": ("メイン", "This is a basic move, so keep the effect compact around the hand, but still sharp and cool."),
-    "sub": ("サブ", "This is a strong move, so the effect is bigger, more dynamic and more powerful than a basic move."),
-    "special": ("スペシャル", "This is an ultimate finishing move, so the effect is huge, dramatic and spectacular, "
-                "filling most of the picture behind the hand."),
+    "main": ("メイン", "This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight."),
+    "sub": ("サブ", "This is a strong move: the impact is big and the rival is clearly overwhelmed."),
+    "special": ("スペシャル", "This is an ultimate finishing move: an overwhelming, spectacular scene where the move "
+                "dominates the whole picture and changes the scenery around it."),
 }
 
-# いちばん最初の1枚（ラピッドブロウ）で絵柄を決める。今の手の絵（hand_gu.png など）は使わない（2026-12-08 本人）
-ART_STYLE = ("Make a very cool, stylish illustration of a special move for a Japanese rock-paper-scissors battle game. "
-             "It should look like high-quality key art for a modern action game or a sports battle anime: dynamic and "
-             "dramatic, with a strong sense of speed and power, bold clean lineart, vivid cel shading with sharp "
-             "highlights, intense glowing energy effects, light streaks and sparks. Make it look cool and heroic, not "
-             "cute and not childish. The hand is a young man's bare hand and forearm, drawn with strong, confident "
-             "anatomy, coming in from the bottom of the picture at a slight angle. No gloves, no sleeves, no rings, no "
-             "accessories.")
-ART_STYLE_REF = ("Make another special-move illustration for the same Japanese rock-paper-scissors battle game, matching "
-                 "the attached illustration exactly: the same very cool, dramatic action-game key-art style, the same "
-                 "bold clean lineart, vivid cel shading, glow and light streaks, the same young man's bare hand and "
-                 "forearm with no accessories and the same warm skin tone, coming in from the lower left corner and "
-                 "reaching diagonally toward the upper right, and the same size and position of the hand in the picture. Only the hand shape, the effect and the color change.")
+ART_STYLE = ("A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the "
+             "picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension "
+             "and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. "
+             "Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic "
+             "lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not "
+             "childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The "
+             "fighter using the move is a young man seen from behind or over his shoulder, so his face is never "
+             "shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, "
+             "bare hands with no gloves and no accessories. His hand clearly makes ")
 
 
-def art_prompt(hand, slot, effect, first=False):
+def art_prompt(hand, slot, scene, camera, place):
     _jp, shape, color = ART_HANDS[hand]
-    return ((ART_STYLE if first else ART_STYLE_REF) + " The hand makes " + shape + " in rock-paper-scissors, shown large "
-            "in the center, with a special-move effect around it: " + effect + " The main effect color is " + color + ". "
-            + ART_TIER[slot][1] + " Square 1:1 picture. The hand and the effect stay inside the picture with a little "
-            "margin, on a plain white background. No text, no letters, no numbers, no logos, no people, no faces, no "
-            "bodies: only one hand, the forearm and the effect.")
+    return (ART_STYLE + shape + ", and that hand is the focal point of the picture. The moment: " + scene + " Camera: "
+            + camera + ". Place: " + place + ". The glow and energy of the move are " + color + ". " + ART_TIER[slot][1]
+            + " Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. "
+            "No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.")
 
 
-# (id, 名前, 枠, 絵の中身)。並びと名前は arts-plan.md の表と同じ
+# (id, 名前, 枠, 場面, カメラ, 場所)。並びと名前は arts-plan.md の表と同じ
 ARTS = {
     "gu": [
-        ("rapid_blow", "ラピッドブロウ", "main", "a quick straight jab thrusting forward, with short sharp speed streaks and a small impact burst at the knuckles."),
-        ("twin_blow", "ツインブロウ", "main", "a one-two punch: the fist and a slightly transparent afterimage of the same fist side by side, each with its own small impact ring."),
-        ("crescent_knuckle", "クレセントナックル", "main", "the fist swinging in an arc, leaving a glowing crescent-moon-shaped trail of light behind it."),
-        ("break_shot", "ブレイクショット", "main", "the fist smashing through a thin glowing pane of glass, with sharp shards bursting outward."),
-        ("buster_knuckle", "バスターナックル", "sub", "a heavy fist wrapped in a thick burst of red energy, sending out a big round shockwave ring."),
-        ("rising_blow", "ライジングブロウ", "sub", "an uppercut rising straight up, trailing a tall vertical pillar of light and a spray of sparks."),
-        ("revenge_blow", "リベンジブロウ", "sub", "a scuffed, scraped fist clenched hard, with a dark red aura flaring up around it like a comeback."),
-        ("gatling_rush", "ガトリングラッシュ", "sub", "a rapid flurry of many overlapping fist afterimages punching at once, with lots of small impact bursts."),
-        ("blaze_knuckle", "ブレイズナックル", "sub", "a fist engulfed in roaring flames so fierce that glowing cracks of fire run up the wrist as well."),
-        ("iron_guard", "アイアンガード", "sub", "the fist and forearm raised in a defensive guard, covered in glinting steel-gray armor plates, with small sparks bouncing off."),
-        ("crash_blow", "クラッシュブロウ", "sub", "the fist slamming down with heavy crack lines and chunks of debris radiating from the point of impact."),
-        ("final_impact", "ファイナルインパクト", "special", "an enormous fist at the center of a gigantic explosion of red and gold light, with several shockwave rings spreading outward."),
-        ("reversal_strike", "リバーサルストライク", "special", "the fist bursting out of a dark shadow into brilliant light, with a big spiral of light curving back around it, turning the tables."),
-        ("blazing_rush", "ブレイジングラッシュ", "special", "a storm of blazing fists raining forward like a meteor shower, each trailing fire."),
-        ("titan_breaker", "タイタンブレイカー", "special", "a colossal fist like a giant's shattering huge stone pillars, so powerful that cracks of light run back up its own arm."),
+        ("rapid_blow", "ラピッドブロウ", "main",
+         "a lightning-fast straight jab snaps the rival's head back before his guard can come up; the rival is a "
+         "lean street fighter in a hoodie.",
+         "over-the-shoulder close-up from just behind the fighter, his fist big in the foreground with motion blur",
+         "a narrow back alley at night under a flickering street light, puddles on the ground"),
+        ("twin_blow", "ツインブロウ", "main",
+         "a one-two combo: the first jab has just landed and the second straight punch is hitting home, the afterimage "
+         "of the first fist still hanging in the air; the rival, a stocky guy with a buzz cut, staggers back.",
+         "three-quarter view from behind the fighter, both fighters fully in the picture",
+         "a riverbank at sunset with tall grass blowing in the wind"),
+        ("crescent_knuckle", "クレセントナックル", "main",
+         "a hooking punch swings in a wide arc and leaves a crescent-shaped trail of red light as it slams into the "
+         "side of the rival's guard; the rival is a tall fighter with a long ponytail.",
+         "low angle from the ground, looking up at both fighters",
+         "a rooftop at night with a huge full moon behind them"),
+        ("break_shot", "ブレイクショット", "main",
+         "a punch smashes straight through the rival's crossed-arm guard, which breaks open with a burst of sparks "
+         "like shattering glass; the rival is a confident fighter in a varsity jacket, now shocked.",
+         "dramatic close-up over the fighter's shoulder, the broken guard right in front of the camera",
+         "inside a game arcade with colorful neon lights and rows of machines"),
+        ("buster_knuckle", "バスターナックル", "sub",
+         "a heavy full-power straight punch lands in the rival's stomach; a huge round shockwave ring blasts out of "
+         "his back and his feet lift off the ground; the rival is a big muscular man in a tank top.",
+         "wide shot from slightly above and behind the fighter",
+         "a station square at noon, with pigeons scattering into the sky"),
+        ("rising_blow", "ライジングブロウ", "sub",
+         "an uppercut launches the rival high into the air, and a pillar of red light shoots up to the sky behind "
+         "him; the rival is a wiry fighter in a track jacket.",
+         "extreme low angle from the ground, looking almost straight up",
+         "an empty parking lot under a bright blue summer sky with tall white clouds"),
+        ("revenge_blow", "リベンジブロウ", "sub",
+         "scuffed and battered, the fighter rises from one knee and counterpunches as a dark red aura flares up "
+         "around him; the rival, a smug tall man in a long coat who was sure he had won, looks shocked.",
+         "low shot from behind the fighter, the rival towering above",
+         "a street in heavy rain at night, water splashing up"),
+        ("gatling_rush", "ガトリングラッシュ", "sub",
+         "a rapid barrage of dozens of punches: countless fist afterimages hit the rival all at once and he cannot "
+         "even raise his arms; the rival is a fighter with a bandana.",
+         "straight-on from right behind the fighter, the fists filling the picture",
+         "a tournament ring under a single bright spotlight, with a dark crowd around it"),
+        ("blaze_knuckle", "ブレイズナックル", "sub",
+         "a punch wrapped in roaring flames blows the rival back, the fire spreading out in a fan behind him; the "
+         "rival is a fighter in a summer festival happi coat.",
+         "tilted diagonal camera (Dutch angle) for a sense of chaos",
+         "a summer festival street at night with paper lanterns and food stalls"),
+        ("iron_guard", "アイアンガード", "sub",
+         "the fighter blocks the rival's massive punch with his raised fist and forearm, which shine like polished "
+         "steel; sparks fly at the point of impact and the ground cracks under his feet; the rival is a huge brawler.",
+         "close-up from the side and slightly behind the fighter",
+         "under a highway overpass with big concrete pillars"),
+        ("crash_blow", "クラッシュブロウ", "sub",
+         "a hammer punch slams downward; the rival jumps back at the last moment and the fist smashes the ground "
+         "into a crater with rocks flying up; the rival is a nimble fighter in a cap.",
+         "high angle from above, looking down at the crater",
+         "a dusty construction site with steel beams and a crane"),
+        ("final_impact", "ファイナルインパクト", "special",
+         "the fighter's final punch meets the rival's punch head-on, and the collision creates a gigantic explosion "
+         "of red and gold light with layered shockwave rings that blow the clouds away; the rival is a champion-like "
+         "fighter with a cape-like jacket.",
+         "epic wide shot, both fighters small against the giant explosion",
+         "the top of a mountain pass at dusk"),
+        ("reversal_strike", "リバーサルストライク", "special",
+         "caught in the rival's overwhelming dark attack, the fighter breaks out of the shadow with a blazing fist, "
+         "and light tears the darkness apart behind him; the rival is a menacing fighter surrounded by a dark aura.",
+         "low angle with strong backlight, the fighter as a dark silhouette edged with light",
+         "a huge stadium at night with searchlight beams crossing the sky"),
+        ("blazing_rush", "ブレイジングラッシュ", "special",
+         "the fighter dashes forward through a rain of blazing fist-shaped meteors that pour down on the rival like "
+         "a meteor shower; the rival tries to run.",
+         "far behind and above the fighter, looking out over the city",
+         "a city street at twilight, with the skyline glowing orange"),
+        ("titan_breaker", "タイタンブレイカー", "special",
+         "with a single punch, a giant phantom fist of red light as big as a building forms behind the fighter's fist "
+         "and smashes the rival together with the stone pillars around him.",
+         "low wide angle, the phantom fist towering into the sky",
+         "old stone ruins on a hill under dark storm clouds"),
     ],
     "choki": [
-        ("edge_slash", "エッジスラッシュ", "main", "a single clean, sharp golden slash line cutting across in front of the fingers."),
-        ("needle_shot", "ニードルショット", "main", "a few small glowing needles flicked forward from the fingertips, with thin light trails."),
-        ("zigzag_edge", "ジグザグエッジ", "main", "a zigzag slash trail like a lightning bolt, cutting across in front of the fingers."),
-        ("spirit_cut", "スピリットカット", "main", "the fingers slicing through a wispy, glowing ribbon of spirit energy, which scatters into sparkles."),
-        ("bind_thread", "バインドスレッド", "sub", "glowing golden threads shooting out from the fingertips and coiling into a tight spiral, ready to bind."),
-        ("bleeding_edge", "ブリーディングエッジ", "sub", "a deep, sharp slash with glowing red-gold cut marks that linger in the air."),
-        ("cross_cutter", "クロスカッター", "sub", "two big glowing slashes crossing each other to form a large X."),
-        ("soul_ripper", "ソウルリッパー", "sub", "the fingers ripping a glowing ball of energy in two, with wisps of light scattering away."),
-        ("quick_scissor", "クイックシザー", "sub", "a lightning-fast snip shown as a blur of motion with sharp speed lines and a tiny flash."),
-        ("shadow_stitch", "シャドウステッチ", "sub", "a long needle pulling a thread of dark shadow, stitching zigzag seams through the air."),
-        ("blade_dance", "ブレードダンス", "sub", "several thin glowing golden blades swirling around the hand in a graceful ring, like a dance."),
-        ("guillotine_edge", "ギロチンエッジ", "special", "a huge, towering golden blade of light slicing straight down from above, with a dramatic flash."),
-        ("thousand_needle", "サウザンドニードル", "special", "a storm of countless glowing needles fanning out forward from the fingertips, filling the sky."),
-        ("shadow_bind", "シャドウバインド", "special", "massive dark shadow threads and chains erupting and binding everything, lit by glowing golden sigils without any letters."),
-        ("time_slicer", "タイムスライサー", "special", "a slash cutting a giant glowing clock face (with no numbers) cleanly in half, with ripples of time spreading out."),
+        ("edge_slash", "エッジスラッシュ", "main",
+         "the fighter flicks his V-sign fingers across and a single sharp golden slash line cuts the air right past "
+         "the rival's cheek; a few strands of the rival's hair are cut and float away; the rival is a cool fighter "
+         "with glasses.",
+         "close-up over the fighter's shoulder",
+         "a quiet train platform in the evening, a train passing in a blur"),
+        ("needle_shot", "ニードルショット", "main",
+         "the fighter flicks his V-sign fingers and fires glowing golden needles that pin the rival's sleeve to the "
+         "wooden wall behind him; the rival is a fighter in a baseball jacket.",
+         "three-quarter view from behind the fighter",
+         "a covered shopping street with closed shutters at night"),
+        ("zigzag_edge", "ジグザグエッジ", "main",
+         "the fighter dashes past the rival in a zigzag, leaving a lightning-shaped golden slash trail; the rival "
+         "spins around too late; the rival is a fighter in a sports jersey.",
+         "top-down bird's-eye view",
+         "a big pedestrian crossing at night with car headlights streaking"),
+        ("spirit_cut", "スピリットカット", "main",
+         "the V-sign fingers slice through the rival's glowing fighting-spirit aura, which splits and scatters into "
+         "sparkles; the rival's eyes go wide; the rival is a serious fighter with a headband.",
+         "close over-the-shoulder shot",
+         "a stone path lined with stone lanterns at dusk"),
+        ("bind_thread", "バインドスレッド", "sub",
+         "golden threads shoot from the fighter's fingertips and wrap around the rival's arms and legs, stopping him "
+         "mid-step; the rival is a fast fighter with spiky hair.",
+         "wide shot from behind the fighter",
+         "an electronics town street at night with tangled overhead power lines and glowing shop lights"),
+        ("bleeding_edge", "ブリーディングエッジ", "sub",
+         "a deep diagonal slash cuts across the rival's guard and leaves glowing red-gold slash marks hanging in the "
+         "air; the rival is knocked back, his jacket torn; the rival is a fighter in a leather jacket.",
+         "dramatic diagonal composition, the slash marks crossing the picture",
+         "a rooftop parking lot in the rain at night"),
+        ("cross_cutter", "クロスカッター", "sub",
+         "the fighter crosses his V-sign fingers and two huge glowing slashes form a big X that hits the rival; the "
+         "rival is a heavy fighter with a beard.",
+         "straight-on from behind the fighter, the X in the center",
+         "a riverbank under an iron railway bridge at sunset"),
+        ("soul_ripper", "ソウルリッパー", "sub",
+         "the rival fires a ball of energy and the fighter's V-sign fingers rip it cleanly in two; the halves fly "
+         "past on both sides; the rival is a fighter in a long scarf.",
+         "low angle from behind the fighter",
+         "a dark warehouse with beams of light through broken windows"),
+        ("quick_scissor", "クイックシザー", "sub",
+         "faster than the eye can follow, the fighter is already standing behind the rival with his V-sign fingers "
+         "raised, and only now a golden flash cuts across where the rival stands; the rival is a fighter in a cap, "
+         "frozen mid-step.",
+         "wide side view, the two fighters back to back",
+         "a field of tall summer grass with the wind blowing"),
+        ("shadow_stitch", "シャドウステッチ", "sub",
+         "with a needle of light the fighter pulls a thread of shadow and stitches the rival's long shadow to the "
+         "ground, so the rival cannot move; the rival is a fighter in a coat.",
+         "high angle looking down at the long shadows",
+         "a quiet street at sunset with very long shadows"),
+        ("blade_dance", "ブレードダンス", "sub",
+         "the fighter spins, and several thin golden blades of light swirl around him like a dance, deflecting the "
+         "rival's punches; the rival is a fighter with braided hair.",
+         "from above at an angle, the circle of blades clear",
+         "a plaza with a fountain at night"),
+        ("guillotine_edge", "ギロチンエッジ", "special",
+         "a gigantic golden blade of light falls from the sky like a guillotine toward the rival, who looks up in "
+         "shock; the fighter's V-sign hand is raised high, calling it down.",
+         "extreme low angle, the giant blade filling the sky",
+         "a deserted highway under a thunderstorm, lightning in the clouds"),
+        ("thousand_needle", "サウザンドニードル", "special",
+         "countless glowing needles fill the sky like a storm of shooting stars, all aimed at the rival far below.",
+         "very wide shot from behind the fighter",
+         "a mountain pass at night under a sky full of stars"),
+        ("shadow_bind", "シャドウバインド", "special",
+         "huge chains and threads of shadow erupt from the ground and bind the rival in midair, lit by glowing golden "
+         "circles of light with no letters or symbols.",
+         "low dramatic angle, the bound rival above",
+         "an abandoned amusement park at night with a dark Ferris wheel"),
+        ("time_slicer", "タイムスライサー", "special",
+         "the fighter slashes and time itself freezes: falling raindrops stop in midair, and a gigantic glowing clock "
+         "face with no numbers behind the rival is cut cleanly in half.",
+         "symmetrical shot from straight behind the fighter",
+         "a city intersection in the rain at night"),
     ],
     "pa": [
-        ("palm_shot", "パームショット", "main", "an open palm thrusting forward with a round blue impact wave bursting from it."),
-        ("shield_palm", "シールドパーム", "main", "an open palm held forward with a small round translucent blue shield glowing in front of it."),
-        ("push_wave", "プッシュウェーブ", "main", "the palm pushing forward a wide ripple of rushing wind, like a wave."),
-        ("breeze_palm", "ブリーズパーム", "main", "a gentle palm surrounded by a soft blue-green breeze, a few leaves and small healing sparkles."),
-        ("aura_palm", "オーラパーム", "sub", "the palm blazing with a strong blue aura that flickers upward like flames."),
-        ("drain_hand", "ドレインハンド", "sub", "the palm drawing in streams of glowing particles from all around, pulling them into its center."),
-        ("twist_throw", "ツイストスロー", "sub", "the hand gripping and twisting, with a strong spiral swirl of blue energy around it."),
-        ("reflect_wall", "リフレクトウォール", "sub", "the palm facing forward behind a hexagonal, mirror-like barrier that bounces a beam of light away."),
-        ("ground_smash", "グラウンドスマッシュ", "sub", "the palm slamming down into the ground, with cracked earth and rocks bursting upward."),
-        ("last_stand", "ラストスタンド", "sub", "a battered, bandaged palm raised firmly, with a bright blue aura blazing defiantly around it."),
-        ("mirror_grapple", "ミラーグラップ", "sub", "the palm pressed against a glowing sheet of glass, with its mirror image pressing back from the other side."),
-        ("gigant_throw", "ギガントスロー", "special", "a giant hand grabbing and hurling with tremendous force, surrounded by a huge blue whirlwind."),
-        ("reversal_throw", "リバーサルスロー", "special", "the palm sweeping in a huge circular arc of light, as if flipping the whole world upside down."),
-        ("grand_drain", "グランドドレイン", "special", "the palm planted on the ground, pulling a gigantic vortex of glowing light in from every direction."),
-        ("aegis_wall", "イージスウォール", "special", "the palm raised behind an enormous glowing blue shield wall made of layered hexagons."),
+        ("palm_shot", "パームショット", "main",
+         "an open palm strike hits the rival's chest and a round blue shockwave bursts out of his back; the rival is a "
+         "fighter in a tracksuit.",
+         "close-up over the fighter's shoulder",
+         "a training gym with hanging sandbags"),
+        ("shield_palm", "シールドパーム", "main",
+         "the fighter holds up his open palm and a round translucent blue shield catches the rival's punch with a "
+         "ripple; the rival is a fighter with dyed blond hair.",
+         "three-quarter view from the side and behind",
+         "a bus stop in the rain"),
+        ("push_wave", "プッシュウェーブ", "main",
+         "the fighter pushes his palm forward and a wave of rushing wind sends the rival sliding back, dust and "
+         "leaves flying; the rival is a short, tough fighter.",
+         "wide low shot",
+         "a dirt path along a river in the afternoon"),
+        ("breeze_palm", "ブリーズパーム", "main",
+         "the fighter steadies his breathing with his open palm held calmly forward; a gentle blue-green breeze with "
+         "leaves and small sparkles heals his scrapes while the rival hesitates; the rival is a fighter in a hoodie.",
+         "over-the-shoulder shot",
+         "a park under big trees in the morning sunlight"),
+        ("aura_palm", "オーラパーム", "sub",
+         "a blue aura blazes upward from the fighter's open palm like flames, so strong that the rival raises his "
+         "arms to shield his face; the rival is a fighter in a long coat.",
+         "low angle",
+         "a rooftop in strong wind with the city behind"),
+        ("drain_hand", "ドレインハンド", "sub",
+         "the fighter's open palm pulls streams of glowing blue particles out of the rival, who weakens and drops to "
+         "one knee; the rival is a muscular fighter.",
+         "side view from behind the fighter",
+         "a dim underground passage with fluorescent lights"),
+        ("twist_throw", "ツイストスロー", "sub",
+         "the fighter catches the rival's punch with his open hand and twists, flipping the rival through the air "
+         "in a spiral of blue energy; the rival is a fighter in a tank top.",
+         "dynamic overhead shot",
+         "a sandy beach at noon with waves"),
+        ("reflect_wall", "リフレクトウォール", "sub",
+         "a hexagonal mirror-like barrier appears in front of the fighter's palm and bounces the rival's energy beam "
+         "straight back at him; the rival is a fighter with a mohawk.",
+         "from right behind the fighter",
+         "a multi-story parking garage at night"),
+        ("ground_smash", "グラウンドスマッシュ", "sub",
+         "the fighter slams his open palm into the ground; the earth cracks in a line and rocks burst up under the "
+         "rival's feet, knocking him off balance; the rival is a big fighter in work clothes.",
+         "low wide angle close to the ground",
+         "a dry riverbed full of stones"),
+        ("last_stand", "ラストスタンド", "sub",
+         "battered and barely standing, the fighter raises his scraped open palm firmly, a bright blue aura blazing "
+         "defiantly, facing three rivals who surround him.",
+         "low shot from behind the fighter",
+         "a back street at dusk"),
+        ("mirror_grapple", "ミラーグラップ", "sub",
+         "the fighter's palm presses against the rival's palm; a sheet of glowing glass appears between them and the "
+         "rival's own move is reflected back at him; the rival is a fighter in a white jacket.",
+         "close side view from behind the fighter",
+         "a glass-walled station corridor at night"),
+        ("gigant_throw", "ギガントスロー", "special",
+         "the fighter grabs the rival and hurls him high into the sky; a giant phantom hand of blue light and a huge "
+         "whirlwind carry the rival up through the clouds.",
+         "from the ground looking up",
+         "a wide open field under a vast sky"),
+        ("reversal_throw", "リバーサルスロー", "special",
+         "the fighter sweeps his palm in a giant circle of light and flips the rival upside down, and the whole "
+         "scenery, buildings and sky, seems to turn upside down with him.",
+         "rotated, tilted camera",
+         "a downtown street at noon"),
+        ("grand_drain", "グランドドレイン", "special",
+         "the fighter plants his palm on the ground and a gigantic vortex of glowing light swirls in from every "
+         "direction, dragging the rival toward it.",
+         "high bird's-eye view of the spiral",
+         "a wide plaza at night"),
+        ("aegis_wall", "イージスウォール", "special",
+         "an enormous blue shield wall of layered hexagons rises in front of the fighter's raised palm and blocks a "
+         "colossal attack from the rival; the impact lights up the whole sky.",
+         "wide shot from behind the fighter",
+         "the finals stage of a big tournament in a stadium at night"),
     ],
 }
 
 ART_GROUPS = []
-_FIRST = ARTS["gu"][0][0]
 for _hand, _rows in ARTS.items():
     _jp = ART_HANDS[_hand][0]
     ART_GROUPS.append(("アーツの絵（" + _jp + "）", [
-        screen("art_" + _id, _name + "（" + _jp + "・" + ART_TIER[_slot][0] + "）" + ("　★最初にこれ" if _id == _FIRST else ""),
-               art_prompt(_hand, _slot, _desc, first=(_id == _FIRST)),
-               attach=None if _id == _FIRST else "最初に作ったラピッドブロウの絵（絵柄をそろえるため）", kind="art",
-               note=("いちばん最初に作る1枚。何も貼らずに送り、気に入るまで作り直す。この絵で45枚の絵柄が決まるので、かっこよさを最優先に選ぶ。"
-                     if _id == _FIRST else "ラピッドブロウの絵を貼って、絵柄をそろえる。")
-                    + "ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_" + _id + ".png")
-        for _id, _name, _slot, _desc in _rows]))
+        screen("art_" + _id, _name + "（" + _jp + "・" + ART_TIER[_slot][0] + "）",
+               art_prompt(_hand, _slot, _scene, _camera, _place), attach=None, kind="art",
+               note="何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。"
+                    "ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_" + _id + ".png")
+        for _id, _name, _slot, _scene, _camera, _place in _rows]))
 SCREEN_GROUPS = SCREEN_GROUPS + ART_GROUPS
 assert sum(len(i) for _, i in ART_GROUPS) == 45
