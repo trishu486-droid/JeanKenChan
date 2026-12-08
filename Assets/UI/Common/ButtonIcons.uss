@@ -75,6 +75,10 @@
     background-image: url("/Assets/Art/UI/Icons/icon_lime.png");
 }
 
+.jk-icon--rest {
+    background-image: url("/Assets/Art/UI/Icons/icon_rest.png");
+}
+
 .jk-icon--save {
     background-image: url("/Assets/Art/UI/Icons/icon_save.png");
 }

@@ -548,6 +548,18 @@ namespace JeanKenChan.Game.Flow
                         yield return PlayVisit(_session.GoOnDate(heroine, place.Id), place);
                         yield break;
                     }
+                    case DailyChoiceKind.Rest:
+                    {
+                        // 休む（2026-12-08）：1日の行動を使って体力が戻る
+                        _record.MarkUnsaved();
+                        var rest = _session.Rest();
+                        _screen.SetBackground(_roomBackgroundId);
+                        var restLines = new MessageLines();
+                        restLines.Add("今日は1日、ゆっくり休んだ。");
+                        restLines.AddRange(StaminaLines(rest.StaminaChange));
+                        yield return Pages(restLines);
+                        yield break;
+                    }
                     case DailyChoiceKind.Save:
                         _screen.SetBackground(_roomBackgroundId);
                         SaveGame();
@@ -657,13 +669,17 @@ namespace JeanKenChan.Game.Flow
                 yield break;
             }
 
-            // ジムのメニュー：白い縁の枠の中でちびが特訓 → 経験値の札（decisions.md「ジムの特訓の演出」）
+            // ジムのメニュー：白い縁の枠の中でちびが特訓 → 会話の欄に一言と、経験値・体力を1行ずつ
+            // （decisions.md「ジムの特訓の演出」。2026-12-08・本人：真ん中の札はやめて、全部チャットに出す）
             var gym = GymTrainingLook.For(place.Id, place.Parent, place.Name);
             if (result.Training != null && gym != null)
             {
-                TrainingCard(result.Training, out var cardMain, out var cardSub);
-                yield return _screen.PlayTraining(gym, cardMain, cardSub);
-                yield return ShowResults(new MessageLines(), result.LevelUps(),
+                yield return _screen.PlayTraining(gym);
+                var gymLines = new MessageLines();
+                gymLines.Add(gym.Message);
+                gymLines.AddRange(TrainingLines(new[] { result.Training }));
+                gymLines.AddRange(StaminaLines(OwnStamina(result)));
+                yield return ShowResults(gymLines, result.LevelUps(),
                     UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
                 yield break;
             }
@@ -674,6 +690,8 @@ namespace JeanKenChan.Game.Flow
             {
                 lines.AddRange(TrainingLines(new[] { result.Training }));
             }
+
+            lines.AddRange(StaminaLines(OwnStamina(result)));
 
             yield return ShowResults(lines, result.LevelUps(),
                 UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
@@ -956,6 +974,9 @@ namespace JeanKenChan.Game.Flow
                 }
             }
 
+            // 体力（2026-12-08）。イベント・バトルの勝ち負け・会話の選択肢の分
+            lines.AddRange(StaminaLines(outcome.StaminaChange));
+
             // 好感度の画面に新しい人が出るようになったら、アナウンス（ピンポーン・かっこ書き・緑。2026-12-08）
             if (outcome.UnlockedAffectionHeroine != null)
             {
@@ -965,25 +986,39 @@ namespace JeanKenChan.Game.Flow
             return lines;
         }
 
+        /// <summary>
+        /// 特訓・イベントで上がった分を、1つずつ1行にする（2026-12-08・本人「改行して見やすく」）：
+        /// 「グー 経験値 +9」「会心 +1」「メモリ上限 +1」、ほかの手に入った経験値は同じ量の手をまとめて「チョキ・パー 経験値 +2」。
+        /// </summary>
         private static MessageLines TrainingLines(IEnumerable<TrainingResult> results)
         {
             var lines = new MessageLines();
             foreach (var t in results)
             {
-                var parts = new List<string>();
-                if (t.ExpGained != 0) parts.Add("経験値+" + t.ExpGained);
-                if (t.CriticalGained != 0) parts.Add("会心+" + t.CriticalGained);
-                if (t.CostGained != 0) parts.Add("メモリ上限+" + t.CostGained);
-                if (parts.Count > 0)
+                var hand = t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty;
+                AddGain(lines, hand + "経験値", t.ExpGained);
+                AddGain(lines, "会心", t.CriticalGained);
+                AddGain(lines, "メモリ上限", t.CostGained);
+                foreach (var group in t.SideResults
+                             .Where(r => r.Hand.HasValue && r.ExpGained != 0)
+                             .GroupBy(r => r.ExpGained))
                 {
-                    var up = t.ExpGained > 0 || t.CriticalGained > 0 || t.CostGained > 0;
-                    lines.Add((t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty) + string.Join(" ", parts), up ? SeIds.ExpUp : SeIds.ExpDown);
+                    AddGain(lines, string.Join("・", group.Select(r => HandLabel(r.Hand.Value))) + " 経験値", group.Key);
                 }
 
                 // レベルが上がったことは文にせず、行動の終わりのレベルアップの演出で出す（2026-12-07）
             }
 
             return lines;
+        }
+
+        /// <summary>「〇〇 +N」の行（増えたら青と se_exp_up、減ったら赤と se_exp_down。0 なら何も出さない）。</summary>
+        private static void AddGain(MessageLines lines, string label, int value)
+        {
+            if (value != 0)
+            {
+                lines.Add(label + " " + Signed(value), value > 0 ? SeIds.ExpUp : SeIds.ExpDown);
+            }
         }
 
         /// <summary>
@@ -1032,37 +1067,25 @@ namespace JeanKenChan.Game.Flow
             }
         }
 
-        /// <summary>
-        /// ジムの経験値の札の文。大きい行は「グー　経験値 +9」、小さい行は残り（「会心 +1」など）と、
-        /// ほかの手に入った経験値（「チョキ・パー　経験値 +2」。ランニングは「グー・チョキ・パー　経験値 +2」。2026-12-07）。
-        /// </summary>
-        private static void TrainingCard(TrainingResult t, out string main, out string sub)
+        private static string Signed(int value) => (value > 0 ? "+" : string.Empty) + value;
+
+        /// <summary>「体力 -10」の行（増えたら青と se_exp_up、減ったら赤と se_exp_down。0 なら何も出さない）。</summary>
+        private static MessageLines StaminaLines(int change)
         {
-            var parts = new List<string>();
-            if (t.ExpGained != 0) parts.Add("経験値 " + Signed(t.ExpGained));
-            if (t.CriticalGained != 0) parts.Add("会心 " + Signed(t.CriticalGained));
-            if (t.CostGained != 0) parts.Add("メモリ上限 " + Signed(t.CostGained));
-            var hand = t.Hand.HasValue ? HandLabel(t.Hand.Value) : null;
-
-            var subLines = new List<string>();
-            if (parts.Count > 1)
+            var lines = new MessageLines();
+            if (change != 0)
             {
-                subLines.Add(string.Join("　", parts.Skip(1)));
+                lines.Add("体力 " + Signed(change), change > 0 ? SeIds.StaminaUp : SeIds.StaminaDown);
             }
 
-            // ほかの手の経験値。同じ量の手はまとめて1行に
-            foreach (var group in t.SideResults
-                         .Where(r => r.Hand.HasValue && r.ExpGained != 0)
-                         .GroupBy(r => r.ExpGained))
-            {
-                subLines.Add(string.Join("・", group.Select(r => HandLabel(r.Hand.Value))) + "　経験値 " + Signed(group.Key));
-            }
-
-            main = parts.Count == 0 ? hand ?? string.Empty : (hand != null ? hand + "　" : string.Empty) + parts[0];
-            sub = subLines.Count > 0 ? string.Join("\n", subLines) : null;
+            return lines;
         }
 
-        private static string Signed(int value) => (value > 0 ? "+" : string.Empty) + value;
+        /// <summary>行動そのもので変わった体力（ジムで払った・休んだ分）。イベントの分は OutcomeLines で出す。</summary>
+        private static int OwnStamina(VisitResult result)
+        {
+            return result.StaminaChange - (result.EventOutcome?.StaminaChange ?? 0);
+        }
 
         /// <summary>
         /// 手に入れたアーツ・チャームのお知らせ。イベントでもらったアーツ（outcome の GrantedWeaponIds）は、

@@ -306,6 +306,12 @@ namespace JeanKenChan.Game.Dialogue
             if (outcome != null)
             {
                 _choiceLevelUps.AddRange(outcome.LevelUps());
+
+                // 選択肢で体力が変わったら、音だけ鳴らす（2026-12-08。今のデータでは使っていない）
+                if (outcome.StaminaChange != 0)
+                {
+                    SePlayer.Play(outcome.StaminaChange > 0 ? SeIds.StaminaUp : SeIds.StaminaDown);
+                }
             }
             Render();
         }
