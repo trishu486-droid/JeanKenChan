@@ -1029,15 +1029,15 @@ The object: a straw sun hat lying on a small tuft of grass, as if someone is nap
 
 日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。2026-12-08 に取り込んだ（草と Zz の絵）。ファイル名：UI/Icons/icon_rest.png
 
-##### 休むときの枠の背景（河原・昼）
+##### 休むときの枠の背景（河原・昼）※作り直し
 
-貼るもの：ジムの枠の背景（gym_panel_bench など）か、主人公のちびキャラ
+貼るもの：今の河原の枠の背景（rest_panel。絵柄をそろえるため）
 
 ```
-Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic. Do not draw the character from the attached picture; it will be layered on top later. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). A quiet grassy riverbank in a Japanese city on a bright, peaceful summer afternoon, seen from close to the ground: a calm, sparkling river in the middle distance, a small bridge far away, a few trees, and a blue sky with big fluffy white clouds. Keep the lower half of the picture simple and fairly empty (mostly plain, soft green grass with a few small wildflowers), because a character will lie down in front of it. No people, no text, no numbers, no logos.
+Redraw the attached background picture in exactly the same art style (clean dark lineart, flat cel shading, soft bright colors, simple shapes, not realistic), but change the composition. A landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). A peaceful grassy riverbank on a bright summer afternoon, seen from close to the ground, as if lying in the grass. The lower two thirds of the picture must be only a wide, gently sloping lawn of plain, soft green grass with a few small wildflowers scattered near the bottom edge: no water, no path, no stairs, no trees and nothing tall in this area, because a chibi character lying on his back will be placed across the middle and lower part of the picture. The river is only a thin, sparkling strip far away near the horizon, at about one third from the top, with a tiny bridge and a few small distant houses and trees. Above it, a wide blue sky with big fluffy white clouds. No people, no text, no numbers, no logos.
 ```
 
-「休む」を選んだときに、ジムと同じ白い縁の枠（4:3）の中に出す。ジムの枠の背景を貼ると絵柄がそろいやすい。夜にベッドで寝る絵と見分けるため、昼の河原で昼寝にする（本人の決定）。ファイル名：Backgrounds/rest_panel.png
+1枚目は川が画面の真ん中を横切っていて、寝ころんだちびの頭が川にかかってしまった（本人「川に被ってない？」）。下の3分の2を草だけにして、川は遠くの細い帯にする。今の1枚目は仮でゲームに入っている。ファイル名：Backgrounds/rest_panel.png（できたら上書き）
 
 ##### 主人公のちびキャラ（河原で昼寝・2コマ）
 

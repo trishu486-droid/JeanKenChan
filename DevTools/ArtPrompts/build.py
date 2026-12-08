@@ -219,6 +219,8 @@ def music_done(k):
 
 
 def screen_done(sc):
+    if sc.get("redo"):
+        return False  # 作り直し中（ファイルはあるが、まだ出し直す）
     files = re.findall(r"([A-Za-z]+/[A-Za-z0-9_/]+\.png)", sc["note"] or "")
     return bool(files) and all((ROOT / "Assets" / "Art" / f).exists() for f in files)
 
