@@ -5,6 +5,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -962,6 +963,39 @@ namespace JeanKenChan.Game.Jakecchi
         }
 
         /// <summary>右の列。一覧を選んでいるあいだはカーソルの行、左の列ではいま入っているもの。</summary>
+        /// <summary>
+        /// アーツの絵の id。weapons.json の id がアーツの絵の英語の id（arts-plan.md）にそろうまでのあいだ、
+        /// 今の id から引く表（2026-12-08。handoff の「Unity 側の対応状況」の 36）。表に無ければ id のまま。
+        /// </summary>
+        private static readonly Dictionary<string, string> ArtsPictureIds = new Dictionary<string, string>
+        {
+            { "wp_gu_jab", "rapid_blow" },
+        };
+
+        /// <summary>
+        /// 右の詳細の大きな絵：アーツの絵（Art/UI/Arts/art_〈id〉.png。1024×1024、透明の背景）があればそれを切り詰めずに、
+        /// 無ければ今までどおり手の絵。
+        /// </summary>
+        private VisualElement MakeArtsHero(WeaponDef weapon, string handKey)
+        {
+            var id = weapon.Id != null && ArtsPictureIds.TryGetValue(weapon.Id, out var mapped) ? mapped : weapon.Id;
+            var picture = _art != null ? _art.ArtsPicture(id) : null;
+            if (picture == null)
+            {
+                return MakeIcon("jk-hero", "jk-art--" + handKey);
+            }
+
+            var hero = MakeIcon("jk-hero", "jk-hero--art");
+            hero.style.backgroundImage = new StyleBackground(picture);
+            return hero;
+        }
+
+        /// <summary>絵の一覧（アーツの絵を引く）。1日の進行（DayLoop）が入れる。</summary>
+        public void SetArt(ArtLibrary art)
+        {
+            _art = art;
+        }
+
         private void RefreshDetail()
         {
             _detail.Clear();
@@ -1005,7 +1039,7 @@ namespace JeanKenChan.Game.Jakecchi
 
             if (weapon != null)
             {
-                _detail.Add(MakeIcon("jk-hero", "jk-art--" + handKey));
+                _detail.Add(MakeArtsHero(weapon, handKey));
                 var name = MakeLabel(weapon.Name, "jk-dname", "f-head");
                 name.EnableInClassList("jk-dname--special", Slot == WeaponSlot.Special);
                 _detail.Add(name);

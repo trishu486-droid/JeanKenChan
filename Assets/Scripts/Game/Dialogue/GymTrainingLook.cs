@@ -2,6 +2,7 @@ namespace JeanKenChan.Game.Dialogue
 {
     /// <summary>
     /// ジムの特訓の演出で、メニューごとに出すもの（decisions.md「ジムの特訓の演出」）。
+    /// 「休む」の河原の昼寝（<see cref="Nap"/>）も、同じ白い縁の枠で出す。
     /// 枠の中の背景、ちびのコマと順番、擬音、下の会話の欄の一言。
     /// ちびのコマの絵が無いメニューは、<see cref="FallbackChibi"/> を弾ませる。
     /// </summary>
@@ -41,6 +42,38 @@ namespace JeanKenChan.Game.Dialogue
 
         /// <summary>下の会話の欄に出す一言。</summary>
         public string Message { get; private set; }
+
+        /// <summary>枠の中でちびが動いている長さ（秒）。</summary>
+        public float Seconds { get; private set; } = TrainSeconds;
+
+        /// <summary>力を入れたコマで汗のしずくを出すか。</summary>
+        public bool Sweat { get; private set; } = true;
+
+        /// <summary>ちびと擬音の置き方を変える USS のクラスの名前の後ろ（「--nap」など）。null ならジムと同じ置き方。</summary>
+        public string Variant { get; private set; }
+
+        /// <summary>昼寝の2コマを入れ替える間隔（秒。夜に寝る場面と同じく、ゆっくり息をする）。</summary>
+        public const float NapFrameSeconds = 0.75f;
+
+        /// <summary>
+        /// 「休む」の演出（2026-12-08・本人「河川敷というか、河原で昼寝かな」）：
+        /// 草原の枠（rest_panel）の中で、昼寝のちび（player_nap1・nap2）が息をする。吐くコマで「Zz」。
+        /// </summary>
+        public static GymTrainingLook Nap()
+        {
+            return new GymTrainingLook
+            {
+                PanelBackground = "rest_panel",
+                Frames = new[] { "nap1", "nap2" },
+                Order = TwoFrameOrder,
+                FrameSeconds = NapFrameSeconds,
+                Shout = "Zz",
+                Message = "河原で、1日ゆっくり昼寝した。",
+                Seconds = 1.8f,
+                Sweat = false,
+                Variant = "--nap",
+            };
+        }
 
         /// <summary>擬音を出しているコマか。2コマは2枚目だけ、ランニングは2コマ分ずつ出したり消したり。</summary>
         public bool ShoutVisible(int step)

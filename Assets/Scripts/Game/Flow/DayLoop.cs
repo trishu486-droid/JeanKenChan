@@ -81,6 +81,9 @@ namespace JeanKenChan.Game.Flow
         [SerializeField]
         private string _roomBackgroundId = "room";
 
+        /// <summary>「休む」で昼寝しに行く河原（2026-12-08）。</summary>
+        private const string RestBackgroundId = "riverbank";
+
         /// <summary>夜の主人公の部屋（行動のあとのイベントと、日付が変わる演出）。</summary>
         private string NightRoomBackgroundId => _roomBackgroundId + "_night";
 
@@ -136,6 +139,11 @@ namespace JeanKenChan.Game.Flow
             if (_screen != null)
             {
                 _screen.JakecchiGuideRunner = (database, progress, guide) => OpenJakecchi(database, progress, guide);
+                _screen.MusicRunner = PlayDialogueMusic;
+                if (_jakecchi != null)
+                {
+                    _jakecchi.SetArt(_screen.Art);
+                }
             }
 
             StartCoroutine(Run());
@@ -151,6 +159,63 @@ namespace JeanKenChan.Game.Flow
             if (_music != null)
             {
                 _music.Play(id);
+            }
+        }
+
+        /// <summary>
+        /// ゲームオーバー・エンディングの曲（ループしない）。その日の曲としては覚えない
+        /// （このあとの反省会の会話などで、その日の曲に戻さないように）。
+        /// </summary>
+        private void PlayMusicOnce(string id)
+        {
+            _dialogueChangedMusic = false;
+            if (_music != null)
+            {
+                _music.Play(id);
+            }
+        }
+
+        /// <summary>会話の途中で曲を変えた（会話が終わったら、その日の曲に戻す）。</summary>
+        private bool _dialogueChangedMusic;
+
+        /// <summary>
+        /// 会話のノードの "music"（2026-12-08）：曲の id ならその曲に、"day" ならその日の曲（朝・夜）に戻す。
+        /// </summary>
+        private void PlayDialogueMusic(string id)
+        {
+            if (_music == null)
+            {
+                return;
+            }
+
+            if (id == MusicIds.DayMusic)
+            {
+                if (_dayMusicId != null)
+                {
+                    _music.Play(_dayMusicId);
+                }
+
+                return;
+            }
+
+            if (_music.Play(id))
+            {
+                _dialogueChangedMusic = true;
+            }
+        }
+
+        /// <summary>会話で曲が変わっていたら、その日の曲に戻す。</summary>
+        private void RestoreDayMusicAfterDialogue()
+        {
+            if (!_dialogueChangedMusic)
+            {
+                return;
+            }
+
+            _dialogueChangedMusic = false;
+            if (_dayMusicId != null)
+            {
+                PlayMusic(_dayMusicId);
             }
         }
 
@@ -217,6 +282,7 @@ namespace JeanKenChan.Game.Flow
 
                 _screen.SetHud(null);
                 _screen.SetBackground(_roomBackgroundId);
+                PlayMusicOnce(MusicIds.Ending);
                 yield return Message("夏休みが終わった。\n" + StatusSummary() + "\n（クリックでタイトルへ）");
                 _record.FinishRun();
             }
@@ -362,6 +428,7 @@ namespace JeanKenChan.Game.Flow
             _screen.SetHud(null);
             _screen.SetBackground(_roomBackgroundId);
             var shown = false;
+            PlayMusicOnce(MusicIds.GameOver);
             _screen.ShowGameOver("RSPトーナメント敗退", () => shown = true);
             while (!shown)
             {
@@ -492,7 +559,7 @@ namespace JeanKenChan.Game.Flow
 
                 // 出かける・ジャケッチは場面転換するので、日常の画面を出したまま写し取っておく
                 if (_transition != null && (chosen.Kind == DailyChoiceKind.Jakecchi || chosen.Kind == DailyChoiceKind.Area ||
-                                            chosen.Kind == DailyChoiceKind.Spot))
+                                            chosen.Kind == DailyChoiceKind.Spot || chosen.Kind == DailyChoiceKind.Rest))
                 {
                     yield return _transition.Capture();
                 }
@@ -550,12 +617,21 @@ namespace JeanKenChan.Game.Flow
                     }
                     case DailyChoiceKind.Rest:
                     {
-                        // 休む（2026-12-08）：1日の行動を使って体力が戻る
+                        // 休む（2026-12-08）：1日の行動を使って体力が戻る。河原へ行って、白い縁の枠の中で昼寝
                         _record.MarkUnsaved();
                         var rest = _session.Rest();
-                        _screen.SetBackground(_roomBackgroundId);
+                        SePlayer.Play(SeIds.Scene);
+                        _screen.ClearStage();
+                        _screen.SetBackground(RestBackgroundId);
+                        if (_transition != null)
+                        {
+                            yield return _transition.Dash();
+                        }
+
+                        var nap = GymTrainingLook.Nap();
+                        yield return _screen.PlayTraining(nap);
                         var restLines = new MessageLines();
-                        restLines.Add("今日は1日、ゆっくり休んだ。");
+                        restLines.Add(nap.Message);
                         restLines.AddRange(StaminaLines(rest.StaminaChange));
                         yield return Pages(restLines);
                         yield break;
@@ -723,7 +799,7 @@ namespace JeanKenChan.Game.Flow
         {
             if (result.HasDialogue)
             {
-                yield return PlayDialogue(result.Dialogue, background, outgoingCall);
+                yield return PlayDialogue(result.Dialogue, background, outgoingCall, keepMusic: result.HasBattle);
             }
 
             // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
@@ -809,6 +885,7 @@ namespace JeanKenChan.Game.Flow
             }
 
             // バトルが終わったら、その日の曲に戻す
+            _dialogueChangedMusic = false;
             if (_dayMusicId != null)
             {
                 PlayMusic(_dayMusicId);
@@ -1173,9 +1250,12 @@ namespace JeanKenChan.Game.Flow
             {
                 yield return null;
             }
+
+            RestoreDayMusicAfterDialogue();
         }
 
-        private IEnumerator PlayDialogue(DialogueDef dialogue, string background, bool outgoingCall = false)
+        /// <param name="keepMusic">会話で変わった曲をそのままにする（会話のあとにバトルが続くとき。バトルの曲が受け持つ）。</param>
+        private IEnumerator PlayDialogue(DialogueDef dialogue, string background, bool outgoingCall = false, bool keepMusic = false)
         {
             var finished = false;
             _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), background, () => finished = true, outgoingCall);
@@ -1184,6 +1264,12 @@ namespace JeanKenChan.Game.Flow
             while (!finished || _screen.IsPhoneShowing)
             {
                 yield return null;
+            }
+
+            // 会話が終わったら、その日の曲に戻す（会話の途中で曲が変わったときだけ）
+            if (!keepMusic)
+            {
+                RestoreDayMusicAfterDialogue();
             }
         }
 

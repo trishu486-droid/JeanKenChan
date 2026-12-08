@@ -1,3 +1,4 @@
+using JeanKenChan.Core.Progress;
 using UnityEngine;
 
 namespace JeanKenChan.Game.Audio
@@ -95,6 +96,7 @@ namespace JeanKenChan.Game.Audio
                 source.Stop();
                 source.clip = clip;
                 source.time = 0f;
+                source.loop = !IsOneShot(id);
                 _weights[next] = 0f;
                 source.Play();
                 _ids[next] = id;
@@ -111,6 +113,9 @@ namespace JeanKenChan.Game.Audio
             ApplyVolumes();
             return true;
         }
+
+        /// <summary>ループしない曲（ゲームオーバー・エンディング。2026-12-08）。最後まで流れたら止まる。</summary>
+        public static bool IsOneShot(string id) => id == MusicIds.GameOver || id == MusicIds.Ending;
 
         private void Awake()
         {

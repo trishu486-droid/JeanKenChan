@@ -133,6 +133,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 4c2cfc498036a9748a762ebd927e3523, type: 3}
   - Key: mea_blush
     Texture: {fileID: 2800000, guid: f4630afbbd6c4aa4688ff8510840040c, type: 3}
+  - Key: mea_casual_forced
+    Texture: {fileID: 2800000, guid: a340d6535951a96488fecd83251d6a3b, type: 3}
+  - Key: mea_casual_normal
+    Texture: {fileID: 2800000, guid: 492055624eed54d4b8b891300ca2d38b, type: 3}
+  - Key: mea_casual_sad
+    Texture: {fileID: 2800000, guid: 5eda707b0eba67c418632e8237d8e365, type: 3}
+  - Key: mea_casual_smile
+    Texture: {fileID: 2800000, guid: c2a3dcf7ac2694f4fad1f487b8d3f1a7, type: 3}
   - Key: mea_chibi
     Texture: {fileID: 2800000, guid: a07f29371c5480c4db239438843ad221, type: 3}
   - Key: mea_eyesclosed
@@ -159,6 +167,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: a7c10974d96d0284c9e18f7b9cb08d86, type: 3}
   - Key: nana_eyesclosed
     Texture: {fileID: 2800000, guid: 931f47a5853893f4684a5dd2d3c68e7a, type: 3}
+  - Key: nana_hospital_normal
+    Texture: {fileID: 2800000, guid: e2d0c348a4052be4f8f24864aa99201d, type: 3}
+  - Key: nana_hospital_serious
+    Texture: {fileID: 2800000, guid: 2ce77370fe2f42245b87a8302aeb0245, type: 3}
+  - Key: nana_hospital_smile
+    Texture: {fileID: 2800000, guid: f29339baa8f8a7c4891de837b44b59d5, type: 3}
+  - Key: nana_hospital_tearsmile
+    Texture: {fileID: 2800000, guid: e328c61fd32fe4e42a4c4bc4533bb0e2, type: 3}
   - Key: nana_normal
     Texture: {fileID: 2800000, guid: 68d753e77caca984b88c2dea3076fe89, type: 3}
   - Key: nana_sad
@@ -187,6 +203,10 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: d62e8d5a00728c143a8428cec94f6b1b, type: 3}
   - Key: player_chibi
     Texture: {fileID: 2800000, guid: ac322c5786252db40bcf4b61fda6f100, type: 3}
+  - Key: player_nap1
+    Texture: {fileID: 2800000, guid: 5dd3059fc36782649a41c6a8af02405a, type: 3}
+  - Key: player_nap2
+    Texture: {fileID: 2800000, guid: cda2a576fde2c4b428feb58cfeea592e, type: 3}
   - Key: player_normal
     Texture: {fileID: 2800000, guid: b3aa732bc84163d4592a691b302dee74, type: 3}
   - Key: player_run1
@@ -285,6 +305,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6f15819d045a8e34f8f609aff4130210, type: 3}
   - Key: shal_surprised
     Texture: {fileID: 2800000, guid: 26976097a9c2c4a40b26729cb205e472, type: 3}
+  - Key: suzu_normal
+    Texture: {fileID: 2800000, guid: 957c8019ae29fbe4bb03924a8f710d9f, type: 3}
   - Key: wafuwafu_blank
     Texture: {fileID: 2800000, guid: d2ced1c005f00374b8c927bfafdc5bd1, type: 3}
   - Key: wafuwafu_chibi
@@ -293,6 +315,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: ce83e96afc2b24946bb75d553d0a39ae, type: 3}
   - Key: wafuwafu_happy
     Texture: {fileID: 2800000, guid: d4fd634f288d2b6479f539ce6b432b9a, type: 3}
+  - Key: wafuwafu_inner
+    Texture: {fileID: 2800000, guid: b01da6b5936488b43a458ed5476f5a41, type: 3}
   - Key: wafuwafu_normal
     Texture: {fileID: 2800000, guid: a27729b532cc79943ab07acf64a2d17e, type: 3}
   - Key: wafuwafu_sad
@@ -358,6 +382,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: a07a23926f72ed14d8089f79def69ebc, type: 3}
   - Key: prologue_rain
     Texture: {fileID: 2800000, guid: b86e674467adbdc4baeb6b349eaace2f, type: 3}
+  - Key: rest_panel
+    Texture: {fileID: 2800000, guid: 033f006c22704fb4d9f3e648592996c4, type: 3}
   - Key: riverbank
     Texture: {fileID: 2800000, guid: 17e32c02e27264d439e96706a6a83e1a, type: 3}
   - Key: riverbank_night
@@ -380,3 +406,6 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: b66b7ada67406a844b61f6eaff971e4f, type: 3}
   - Key: training_night
     Texture: {fileID: 2800000, guid: 5ca20e353273c4d4687b8c6080c75c6c, type: 3}
+  _arts:
+  - Key: art_rapid_blow
+    Texture: {fileID: 2800000, guid: 1d9664ea1569f8c48918f1386e043a3c, type: 3}

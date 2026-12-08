@@ -102,6 +102,11 @@ namespace JeanKenChan.Game.Dialogue
         public Func<GameDatabase, GameProgress, IReadOnlyList<JakecchiGuideStep>, IEnumerator> JakecchiGuideRunner { get; set; }
 
         /// <summary>
+        /// 会話のノードの "music"（曲の id か "day"）を流す処理。1日の進行（DayLoop）が入れる。null なら曲は変えない。
+        /// </summary>
+        public Action<string> MusicRunner { get; set; }
+
+        /// <summary>
         /// 会話を最初から再生する。最後まで進んだら onFinished を呼ぶ。
         /// </summary>
         /// <param name="player">再生する会話（GameSession.CreateDialoguePlayer で作る。選択肢の効果は進行状況に反映される）。</param>
@@ -482,6 +487,10 @@ namespace JeanKenChan.Game.Dialogue
         {
             _stage.Show(node);
             PlaySounds(node);
+            if (!string.IsNullOrEmpty(node.Music))
+            {
+                MusicRunner?.Invoke(node.Music);
+            }
             ShowCall();
 
             ShowPortrait();

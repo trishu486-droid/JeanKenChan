@@ -13,15 +13,43 @@ MonoBehaviour:
   m_Name: MusicLibrary
   m_EditorClassIdentifier: JeanKenChan.Game::JeanKenChan.Game.Audio.MusicLibrary
   _tracks:
+  - Key: battle_alien
+    Clip: {fileID: 8300000, guid: 5f950c97f91a4655ba623e5300e055c2, type: 3}
+  - Key: battle_cup
+    Clip: {fileID: 8300000, guid: fbf4dfba6c7243af9a65a254b6be3e84, type: 3}
+  - Key: battle_finals
+    Clip: {fileID: 8300000, guid: 534d5691af0f4d758dc6db61f584d772, type: 3}
+  - Key: battle_inoue
+    Clip: {fileID: 8300000, guid: ee8db23bdefa4f4688c2b4fcb74653d3, type: 3}
+  - Key: battle_normal
+    Clip: {fileID: 8300000, guid: a2f3064a16ea484daef673adf8c5c7d9, type: 3}
   - Key: daily_morning
     Clip: {fileID: 8300000, guid: 4a9e01aa609f9144bad45e5411459fe1, type: 3}
   - Key: daily_night
     Clip: {fileID: 8300000, guid: 298361e57fab1eb4faeb907e70578c85, type: 3}
+  - Key: daily_tournament
+    Clip: {fileID: 8300000, guid: 1d659d78af5b4dad8be094d71a764397, type: 3}
+  - Key: date
+    Clip: {fileID: 8300000, guid: 77c4a79fc2f44c679ae32e67fc6c83a6, type: 3}
+  - Key: date_lively
+    Clip: {fileID: 8300000, guid: 6d35ee3e9c87418bb153210d9c7ba441, type: 3}
+  - Key: ending
+    Clip: {fileID: 8300000, guid: c5945314196a4c9ca73517805b06631d, type: 3}
+  - Key: game_over
+    Clip: {fileID: 8300000, guid: b6c5ee752c004846a27c7d1d7642ff37, type: 3}
   - Key: menu
     Clip: {fileID: 8300000, guid: 9fd23f12cf7df8b409853e5d0b26227d, type: 3}
+  - Key: mystery
+    Clip: {fileID: 8300000, guid: cbf7ecdb1a2e483796e0626772d08fbd, type: 3}
   - Key: name_entry
     Clip: {fileID: 8300000, guid: 813e14d7c0a3cc3459750034577d4c03, type: 3}
+  - Key: romance
+    Clip: {fileID: 8300000, guid: 3a18bdfe212f41e9a46b3ca776b4e1e8, type: 3}
   - Key: summer_end
     Clip: {fileID: 8300000, guid: 3debf14558381b44f9bfb146b7b99247, type: 3}
+  - Key: talk_comedy
+    Clip: {fileID: 8300000, guid: 2c56054df6394ac4b1cb9a3d9aab925a, type: 3}
+  - Key: talk_sad
+    Clip: {fileID: 8300000, guid: 06536d7a466642f684db3d4480fdbd29, type: 3}
   - Key: title
     Clip: {fileID: 8300000, guid: c70177e70a02fd244bac56be32115c1e, type: 3}

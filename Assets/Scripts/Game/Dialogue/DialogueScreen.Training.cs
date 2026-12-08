@@ -46,9 +46,10 @@ namespace JeanKenChan.Game.Dialogue
             SetGymBackground(look.PanelBackground);
             var bounce = _art == null || _art.CharacterExact(DialogueStage.PlayerId, look.FrameAt(0)) == null;
             _gymShout.text = look.Shout ?? string.Empty;
+            SetGymVariant(look.Variant);
             _gymPanel.Show();
 
-            var total = FramedPanel.PopInSeconds + GymTrainingLook.TrainSeconds;
+            var total = FramedPanel.PopInSeconds + look.Seconds;
             for (var elapsed = 0f; elapsed < total && !skip; elapsed += Time.unscaledDeltaTime)
             {
                 _gymPanel.SetPopIn(elapsed / FramedPanel.PopInSeconds);
@@ -84,13 +85,37 @@ namespace JeanKenChan.Game.Dialogue
             var effort = look.ShoutVisible(step);
             SetVisible(_gymShout, look.Shout != null && effort);
 
-            // 汗のしずく：力を入れたコマで、頭のまわりから少し落ちながら消える
+            // 汗のしずく：力を入れたコマで、頭のまわりから少し落ちながら消える（昼寝では出さない）
             var phase = Mathf.Repeat(elapsed, look.FrameSeconds) / look.FrameSeconds;
             foreach (var drop in _gymSweat)
             {
-                SetVisible(drop, effort);
+                SetVisible(drop, effort && look.Sweat);
                 drop.style.translate = new Translate(0, phase * 22f);
                 drop.style.opacity = 1f - phase * 0.7f;
+            }
+        }
+
+        private string _gymVariant;
+
+        /// <summary>ちびと擬音の置き方を切り替える（昼寝は「--nap」：ちびは横幅の半分で下の方、「Zz」は頭の上）。</summary>
+        private void SetGymVariant(string variant)
+        {
+            if (_gymVariant == variant)
+            {
+                return;
+            }
+
+            if (_gymVariant != null)
+            {
+                _gymChibi.RemoveFromClassList("dlg-gym-chibi" + _gymVariant);
+                _gymShout.RemoveFromClassList("dlg-gym-shout" + _gymVariant);
+            }
+
+            _gymVariant = variant;
+            if (variant != null)
+            {
+                _gymChibi.AddToClassList("dlg-gym-chibi" + variant);
+                _gymShout.AddToClassList("dlg-gym-shout" + variant);
             }
         }
 

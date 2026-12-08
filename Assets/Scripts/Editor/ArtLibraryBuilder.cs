@@ -16,6 +16,7 @@ namespace JeanKenChan.EditorTools
         public const string LibraryPath = "Assets/Art/ArtLibrary.asset";
         public const string CharactersFolder = "Assets/Art/Characters";
         public const string BackgroundsFolder = "Assets/Art/Backgrounds";
+        public const string ArtsFolder = "Assets/Art/UI/Arts";
 
         [MenuItem("JeanKenChan/絵の一覧を作り直す")]
         public static ArtLibrary Rebuild()
@@ -28,10 +29,11 @@ namespace JeanKenChan.EditorTools
             }
 
             library.Replace(Collect(CharactersFolder), Collect(BackgroundsFolder));
+            library.ReplaceArtsPictures(Collect(ArtsFolder));
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();
             Debug.Log("絵の一覧を作り直しました（立ち絵 " + library.CharacterCount + " 枚、背景 " +
-                      library.BackgroundCount + " 枚）");
+                      library.BackgroundCount + " 枚、アーツ " + library.ArtsPictureCount + " 枚）");
             return library;
         }
 
@@ -90,7 +92,8 @@ namespace JeanKenChan.EditorTools
             foreach (var path in paths)
             {
                 if ((path.StartsWith(ArtLibraryBuilder.CharactersFolder + "/") ||
-                     path.StartsWith(ArtLibraryBuilder.BackgroundsFolder + "/")) &&
+                     path.StartsWith(ArtLibraryBuilder.BackgroundsFolder + "/") ||
+                     path.StartsWith(ArtLibraryBuilder.ArtsFolder + "/")) &&
                     path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
                 {
                     return true;

@@ -305,6 +305,24 @@
     rotate: -10deg;
 }
 
+/* 「休む」の昼寝（2026-12-08）：ちびは枠の横幅の半分くらいで、下の草の上に */
+.dlg-gym-chibi--nap {
+    left: 24%;
+    right: 24%;
+    bottom: 4%;
+    height: 52%;
+}
+
+/* 「Zz」は寝ている頭の上に、少し小さく */
+.dlg-gym-shout--nap {
+    right: auto;
+    left: 26%;
+    top: 22%;
+    font-size: 84px;
+    color: rgb(255, 255, 255);
+    rotate: -8deg;
+}
+
 /* ---- LIME の電話（白い縁の枠の中のスマホ。画面の中身はここで描く） ---- */
 
 .dlg-phone {

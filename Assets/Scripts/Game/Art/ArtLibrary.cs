@@ -11,6 +11,7 @@ namespace JeanKenChan.Game.Art
     /// ファイル名の決まり:
     /// - 立ち絵: Art/Characters/&lt;キャラID&gt;/&lt;キャラID&gt;_&lt;表情&gt;.png
     /// - 背景:   Art/Backgrounds/&lt;行き先ID&gt;.png
+    /// - アーツの絵: Art/UI/Arts/art_&lt;アーツの id&gt;.png（ジャケッチの右の詳細。2026-12-08）
     /// </summary>
     public sealed class ArtLibrary : ScriptableObject
     {
@@ -29,12 +30,37 @@ namespace JeanKenChan.Game.Art
         [SerializeField]
         private List<Entry> _backgrounds = new List<Entry>();
 
+        [SerializeField]
+        private List<Entry> _arts = new List<Entry>();
+
         private Dictionary<string, Texture2D> _characterIndex;
         private Dictionary<string, Texture2D> _backgroundIndex;
+        private Dictionary<string, Texture2D> _artIndex;
 
         public int CharacterCount => _characters.Count;
 
         public int BackgroundCount => _backgrounds.Count;
+
+        public int ArtsPictureCount => _arts.Count;
+
+        /// <summary>アーツの絵（art_〈id〉）。無ければ null。</summary>
+        public Texture2D ArtsPicture(string artId)
+        {
+            if (string.IsNullOrEmpty(artId))
+            {
+                return null;
+            }
+
+            var index = _artIndex ??= BuildIndex(_arts);
+            return index.TryGetValue("art_" + artId, out var texture) ? texture : null;
+        }
+
+        /// <summary>エディタからアーツの絵を差し替える（自動生成用）。</summary>
+        public void ReplaceArtsPictures(IEnumerable<Entry> arts)
+        {
+            _arts = new List<Entry>(arts);
+            _artIndex = null;
+        }
 
         /// <summary>その表情の絵だけ（通常顔で代わりにしない）。無ければ null。ちびの特訓のコマなどに使う。</summary>
         public Texture2D CharacterExact(string characterId, string expression)
@@ -100,6 +126,7 @@ namespace JeanKenChan.Game.Art
         {
             _characterIndex = null;
             _backgroundIndex = null;
+            _artIndex = null;
         }
 
         private static Dictionary<string, Texture2D> BuildIndex(List<Entry> entries)
