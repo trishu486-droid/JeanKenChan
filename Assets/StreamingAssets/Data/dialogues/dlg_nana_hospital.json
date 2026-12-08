@@ -96,7 +96,7 @@
     {
       "id": "h10",
       "speaker": "nana",
-      "expression": "surprised",
+      "expression": "hospital_normal",
       "text": "……ほんとに来た。"
     },
     {
@@ -107,19 +107,19 @@
     {
       "id": "h12",
       "speaker": "nana",
-      "expression": "tearsmile",
+      "expression": "hospital_tearsmile",
       "text": "……そっか。"
     },
     {
       "id": "h13",
       "speaker": "nana",
-      "expression": "tearsmile",
+      "expression": "hospital_tearsmile",
       "text": "嘘ばっかりついてたから、ほんとのことを言っても、もうだれも信じてくれないと思ってた。"
     },
     {
       "id": "h14",
       "speaker": "nana",
-      "expression": "sad",
+      "expression": "hospital_tearsmile",
       "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。……ほんとは、ぜんぶ、やってみたかったことなんだ。"
     },
     {
@@ -130,7 +130,7 @@
     {
       "id": "h16",
       "speaker": "nana",
-      "expression": "surprised",
+      "expression": "hospital_normal",
       "text": "……え？"
     },
     {
@@ -146,13 +146,13 @@
     {
       "id": "h19",
       "speaker": "nana",
-      "expression": "tearsmile",
+      "expression": "hospital_tearsmile",
       "text": "……あはは。むちゃくちゃだよ、お兄さん。"
     },
     {
       "id": "h20",
       "speaker": "nana",
-      "expression": "smile",
+      "expression": "hospital_serious",
       "text": "……でも、うん。やる。外出許可、もぎ取ってくる！",
       "end": true
     }

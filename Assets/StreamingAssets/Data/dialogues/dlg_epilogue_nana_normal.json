@@ -9,7 +9,7 @@
     {
       "id": "e2",
       "speaker": "nana",
-      "expression": "tearsmile",
+      "expression": "hospital_tearsmile",
       "text": "……結局、ぜんぶは本当にできなかったね。"
     },
     {
@@ -20,7 +20,7 @@
     {
       "id": "e4",
       "speaker": "nana",
-      "expression": "smile",
+      "expression": "hospital_smile",
       "text": "……うん。じゃあ、続きは、またあした。"
     },
     {

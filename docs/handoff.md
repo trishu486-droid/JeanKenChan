@@ -121,7 +121,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 
 **足りない絵（2026-12-07 に、データ・決まった流れと `Assets/Art` を突き合わせ直した。プロンプトは全部 art-direction.md にある）**
 - 立ち絵（仮の絵のまま、またはまだ無い。データが使っている物）：主人公 `player_smile`・`player_shock`、ヤンキー `yankee_angry`・`yankee_grin`、りぼん `ribbon_tired`、チャンピオン `champion_calm`・`champion_cold`、あき `aki_sweat`、風船の女の子 `girl_happy`・`girl_sad`、厄介オタ `otaku_normal`・`otaku_angry`・`otaku_grin`、実況 `announcer_normal`、ファミレスの店員 `clerk_normal`
-- 服の差分（新しい流れ用）：めあの私服 `mea_casual_normal`・`_smile`・`_sad`・`_forced`、なーちゃんの入院着 `nana_hospital_normal`・`_smile`・`_serious`・`_tearsmile`
+- 服の差分（新しい流れ用）：~~なーちゃんの入院着 `nana_hospital_normal`・`_smile`・`_serious`・`_tearsmile`~~ → 2026-12-08 に取り込んだ。病室の会話（`hospital_room`）のなーちゃんは、表情を `hospital_〇〇` にした（無い表情は近いものに：照れ→笑顔、驚き→通常、悲しみ→泣き笑い）。めあの私服は `_smile`・`_sad`・`_forced` を取り込んだが、**`mea_casual_normal` がまだ**なので、会話ではまだ使っていない（そろったら、デート・屋敷の外・独り立ちのあとの会話を `casual_〇〇` にする）。すず `suzu_normal`・ワフワフさんの中の人 `wafuwafu_inner` も取り込んだ。**ArtLibrary を作り直さないと出ない**
 - 新しいキャラ：めあの「ご主人様」`master`（normal・smile・cold。見た目は仮。山場にバトルを入れるならちびも）
 - バトルのちびキャラ：`wafuwafu_chibi`・`otaku_chibi`・駅前広場の野良の9人（`street_*_chibi`）
 - 背景：`anime_shop`（アニメショップの店先とガチャの列。前の `dagashiya` から変えた）・`hospital_room`（なーちゃん。屋上 `hospital_rooftop` は 2026-12-07 に話から外したので消した）、`mansion`・`mea_room`（めあ）、`festival`、`menu`、ジムのメニュー `gym_bench`・`gym_sandbag`・`gym_sparring`・`gym_running`（2026-12-07 に「同じジムの別の場所を4枚」に決めた）
@@ -537,7 +537,20 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **セーブ**：`stamina` を足した。無い古いセーブは満タンで読む
 - テストの `PlayWholeSummer` などでジムに通い続けるところは、体力が 30 より少なければ休むようにした
 
-### 30. 「休む」の絵（2026-12-08 に決めた。スマホ側で絵を作ってほしい。Unity 側は絵が届いてから作る）
+### 30. 本戦が始まってからの日常の曲・会話の途中の曲（2026-12-08 に決めた。Core とデータはスマホ側で入れた。PC 側で鳴らしてほしい）
+
+決まりは decisions.md の「曲（BGM）の整理」。
+
+- **朝の曲**：`MusicIds.Morning(calendar)` が、本戦の1回戦の日（46日目、`GameRules.TournamentStartDay`）から `daily_tournament` を返すようになった（57日目からは今までどおり `summer_end`）。今の `DayLoop` は `MusicIds.Morning` を呼んでいるので、コードの変更は要らないはず。曲のファイルが無いあいだは今の曲のまま
+- **会話の途中の曲**：会話のノードに `"music"` を書けるようにした（`DialogueNode.Music`）
+  - 曲の id なら、そのノードからその曲に切り替える（`MusicPlayer.Play`）。書ける id は `MusicIds.Dialogue`：`date`、`talk_sad`、`talk_comedy`、`mystery`、`romance`、`game_over`、`ending`
+  - `"day"`（`MusicIds.DayMusic`）なら、会話の途中でその日の曲（朝・夜）に戻す
+  - null なら今の曲のまま
+  - **会話が終わったら、その日の曲に戻す**（バトルの曲のあとと同じ）。会話のあとにバトルが続くときは、バトルの曲が受け持つ
+- **データ**：ふつうのデートの会話（dates.json の行き先の会話 12 本）の最初のノードに `"music": "date"` を入れた
+- **曲のファイル**：残りの13曲（バトル5・本戦の日常・デート・会話4・ゲームオーバー・エンディング）を `Assets/Audio/Music` に入れた（.meta はほかの曲と同じ設定で作った）。Unity を開いたら `MusicLibrary` が更新されるか見てほしい。`game_over`・`ending` はループしない曲。ゲームオーバーとエンディングの画面で流してほしい
+
+### 31. 「休む」の絵（2026-12-08 に決めた。スマホ側で絵を作ってほしい。Unity 側は絵が届いてから作る）
 
 本人「休むコマンドもほかのコマンドと同じように、アイコンとか、窓枠のイラストとか欲しい」「河川敷というか、河原で昼寝かな」。夜は毎日ベッドで寝る絵（`sleep_panel` と `player_sleep1/2`）が出るので、昼に休むのは**河原で昼寝**にして見分けられるようにする。
 

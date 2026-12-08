@@ -379,6 +379,14 @@
   - `daily_night`：Last Save Before Sleep（約80 BPM）
   - `summer_end`：Save Point at Sunset
 - まだループ用の切り出しはしていない（どれも3分前後の1曲まるごと）。鳴らす仕組みは Unity 側で作る
+- **2026-12-08 に残りの13曲を取り込んで、19曲そろった**。生成サービスが付けた曲名・テンポ・明るさ・打楽器の多さから当てた（★は当て推量が強いもの。違っていたらファイル名を入れ替えるだけ）
+  - `battle_normal`：Rapid Fire Showdown／`battle_cup`：Champion's Last Bell（約172 BPM）／`battle_alien`：Dodging the Mothership（約161 BPM）
+  - ★`battle_finals`：Gold Medal Sprint ／ ★`battle_inoue`：Before the Final Strike（打楽器が少なめでしっとりしている方を井上にした）
+  - `daily_tournament`：Last Save Before Sleep（約144 BPM。`daily_night` と同じ曲名だが別の曲）
+  - `date`：Park Bench Promises／`talk_sad`：Winter at the Train Station／`talk_comedy`：Oops, Wrong Switch／`romance`：Porch Light Confessions
+  - ★`mystery`：Pocket Watch Horizon（約90 BPM。残った中でいちばん静か）
+  - `game_over`：Last Save State（約58秒）／`ending`：Summer's Final Page（約1分56秒）
+- 曲のファイルが全部あるかは、テスト（`MusicIdsTests`）で確かめる。id の一覧は `MusicIds.All`
 
 ### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）
 - 曲の一覧 `Assets/Audio/MusicLibrary.asset` を、絵の一覧と同じく自動で作る（`Audio/Music` に mp3 / ogg / wav を置くと更新）。曲は長いので読み込みは Streaming にそろえる
@@ -403,6 +411,16 @@
 - 「逃げる」は**仮のルール**：逃げるとその勝負は負けになる。何人も続けて戦う勝負（大会）では逃げられない（`BattleScreen.Begin` の `canFlee`）
 - 演出は次の段落「バトル画面の演出」
 - フォントのライセンス文は `Assets/Fonts/OFL-DelaGothicOne.txt` と `OFL-MPLUSRounded1c.txt`（google/fonts から。M PLUS のフォルダには文が無いので、同じ OFL の本文に M PLUS の著作権表示を付けた）。OFL では、フォントと一緒に配るときにライセンス文を添える決まり。`Assets` の中の txt は製品のビルドには入らないので、**配るときはビルドのフォルダにもこの2つを入れる**
+
+### 曲（BGM）の整理（2026-12-08）
+- 本人「BGM のプロンプトが多い気がする。必要なものか精査したい」→ **30曲から19曲にした**。鳴らす仕組みが無い曲を外した
+  - 外した：行き先ごとの曲 10曲（デンキ街の昼・夜、ゲーセン、メイドカフェ、ライブハウス、ファミレス、河原、峠、駅前広場、トレーニング）、会話（通常）、夏祭り。行き先は日常の曲のまま。夏祭りはドタバタか日常の曲で足りる
+  - 残した：画面 3、日常 3、バトル 5、会話のしんみり・ドタバタ・怪しい、告白、ゲームオーバー、エンディング
+- 足した：
+  - **`daily_tournament`（Road to the Final）**：本人「日常も、本戦の1回戦の日から勢いのある曲に変えたい」。朝の曲は 1〜45日目 `daily_morning` → **46日目（1回戦の日）から `daily_tournament`** → 57日目（決勝の3日前）から `summer_end`。日は `GameRules.TournamentStartDay`（ev_tournament_round1 の日とそろっているかはテストで確かめる）。夜の曲は今までどおり `daily_night`
+  - **`date`（Hanging Out Today）**：本人「汎用のデートソングはあってもいい。話の転換点には使わない」。**ふつうのデートの会話の最初のノードに `"music": "date"`** を書いた（12本）。ルートのイベントのデートには書かない。デートのサブイベントを作るときも、ふつうのものには書く
+- 会話の途中で曲を変える仕組み：会話のノードの `"music"`。書けるのは `MusicIds.Dialogue`（`date`・`talk_sad`・`talk_comedy`・`mystery`・`romance`・`game_over`・`ending`）と `"day"`（その日の曲に戻す）。会話が終わったらその日の曲に戻る。書き間違いは読み込みでエラー
+- 本人「それぞれのプロンプトに曲名も書いておいて。ダウンロードしたときに分からなくなる」→ **プロンプトの1行目を `Title: 曲名`** にした（Gemini は全体を貼る、Suno は1行目を Title・2行目を Style of Music に）。プロンプト集のカードには、ゲームでの名前（id）も出す
 
 ### バトルの曲（2026-12-06）
 - イベントごとに曲を選ぶ（events.json の `"battleMusic"`）。書かなければ野良試合の曲 `battle_normal`。決まりは Core の `MusicIds.Battle(イベント)`
@@ -1010,5 +1028,5 @@ Unity の画面：`docs/mockups/jakecchi_guide_unity.png`
 - 体力が減ったら**ステータスが下がる音**（`se_exp_down`）、戻ったら**上がる音**（`se_exp_up`）。`SeIds.StaminaDown`・`StaminaUp`
 - 数値はバランスの調整でまとめて見直す
 - 画面（2026-12-08・PC 側）：日常の画面の日付の下に「体力」の緑のバーと「70 / 100」。ステータスの画面の上の段にも出す。「休む」は日常の1列目の2番目（出かけるの下）。行けないジムは消さずに暗くして「体力が足りない」と出す。増えた・減ったの行は、経験値と同じく青・赤の字
-- 休むときの絵（2026-12-08・本人「河川敷というか、河原で昼寝かな」）：夜のベッドで寝る絵と見分けられるように、昼に休むのは**河原で昼寝**。ジムと同じ白い縁の枠に、河原の背景（`rest_panel`）と昼寝のちび（`player_nap1/2`）。アイコンもほかのコマンドと同じ描き方のものにする。絵はスマホ側で作り、届いてから Unity 側を作る（handoff の 30）
+- 休むときの絵（2026-12-08・本人「河川敷というか、河原で昼寝かな」）：夜のベッドで寝る絵と見分けられるように、昼に休むのは**河原で昼寝**。ジムと同じ白い縁の枠に、河原の背景（`rest_panel`）と昼寝のちび（`player_nap1/2`）。アイコンもほかのコマンドと同じ描き方のものにする。絵はスマホ側で作り、届いてから Unity 側を作る（handoff の 31）
 

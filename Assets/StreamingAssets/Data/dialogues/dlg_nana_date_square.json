@@ -4,7 +4,8 @@
     {
       "id": "q1",
       "text": "なーちゃんと、駅前広場をぶらついた。",
-      "background": "street_square"
+      "background": "street_square",
+      "music": "date"
     },
     {
       "id": "q2",
