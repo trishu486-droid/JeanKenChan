@@ -947,6 +947,47 @@ SCREEN_GROUPS = [
                     "土ぼこりや集中線はコードで足すので、絵には入れない。"
                     "ファイル名：Characters/player/player_run2.png"),
         ]),
+    ("休む（河原で昼寝）", [
+        screen("icon_rest", "「休む」のアイコン",
+               "Make one new button icon in exactly the same style as the attached icon sheet: one simple object drawn in "
+               "cream off-white with thick black outlines and a little comic halftone-dot shading, centered on its own "
+               "slightly tilted square color card with a thick black border and a hard black drop shadow. The card is "
+               "green. Plain white background around the card. Keep the object bold, chunky and simple so it still reads "
+               "at a very small size. No text, no letters, no numbers, no people, no hands.\n"
+               "The object: a straw sun hat lying on a small tuft of grass, as if someone is napping under it, with three "
+               "small zigzag sleep marks floating up from it on the upper right (simple zigzag shapes, not real letters).",
+               attach="前のアイコンの一覧（gemini_icons.jpg か、ジムの4つのアイコンの画像）", kind="art",
+               note="日常の画面の「休む」（1列目の2番目）と、右の大きい絵に使う。ほかのボタンと同じ描き方にそろえるため、前に作ったアイコンの一覧を貼る。"
+                    "色の面はゲームで塗るので、カードの色はちがっても絵だけ切り抜いて使う。"
+                    "今は PC 側で仮に描いた月と Zz の絵が入っているので、できたら同じ名前（icon_rest.png、UI の Icons のフォルダ）で上書きする"),
+        screen("rest_panel", "休むときの枠の背景（河原・昼）",
+               "Draw a background for a small framed cut-in panel in a cute chibi-style game, in the same art style as the "
+               "attached chibi picture: clean dark lineart, flat cel shading, soft bright colors, simple shapes, not "
+               "realistic. Do not draw the character from the attached picture; it will be layered on top later. A "
+               "landscape 4:3 picture that fills the whole image edge to edge (no white margins, no frame). A quiet grassy "
+               "riverbank in a Japanese city on a bright, peaceful summer afternoon, seen from close to the ground: a calm, "
+               "sparkling river in the middle distance, a small bridge far away, a few trees, and a blue sky with big "
+               "fluffy white clouds. Keep the lower half of the picture simple and fairly empty (mostly plain, soft green "
+               "grass with a few small wildflowers), because a character will lie down in front of it. No people, no "
+               "text, no numbers, no logos.",
+               attach="ジムの枠の背景（gym_panel_bench など）か、主人公のちびキャラ", kind="art",
+               note="「休む」を選んだときに、ジムと同じ白い縁の枠（4:3）の中に出す。ジムの枠の背景を貼ると絵柄がそろいやすい。"
+                    "夜にベッドで寝る絵と見分けるため、昼の河原で昼寝にする（本人の決定）。ファイル名：Backgrounds/rest_panel.png"),
+        screen("player_nap", "主人公のちびキャラ（河原で昼寝・2コマ）",
+               "Using the attached chibi character, make a two-frame napping animation of the same character for a small "
+               "cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 "
+               "on the right half, with plenty of empty white space between them so they can be cut apart. Both frames "
+               "show the same character at exactly the same size and scale, seen from the side, in the same outfit (keep "
+               "his long bangs hiding his eyes), lying on his back on the ground for a relaxed afternoon nap: both hands "
+               "behind his head, one knee bent up, mouth slightly open, completely at ease. Everything is the same in both "
+               "frames except the breathing: in frame 1 his chest and belly are slightly raised (breathing in); in frame 2 "
+               "they are slightly lowered and his mouth is a little more open (breathing out), and the tip of his hair is "
+               "blown a little by the breeze. Do not draw grass, ground, a shadow, sleep marks or text. Plain white "
+               "background. ",
+               attach="主人公のちびキャラ（ジムの特訓のちびと同じもの）", kind="art",
+               note="2コマを交互に出して寝息を見せる。「Zz」はコードで出すので、絵には入れない。地面の草は背景（rest_panel）の方にある。"
+                    "ファイル名：Characters/player/player_nap1.png・Characters/player/player_nap2.png"),
+    ]),
     ("イベントCG（物語の山場）", [
         screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",
                "Scene: " + PROLOGUE_PLACE + " except the two of them.\n\n"
