@@ -34,7 +34,7 @@ namespace JeanKenChan.Game.Art
             { "netbattle", People }, { "lime", People },
             { "affection", Heart },
             { "jakecchi", Gear },
-            { "continue", Keep }, { "save", Keep },
+            { "continue", Keep }, { "save", Keep }, { "rest", Keep },
             { "settings", Setting }, { "volume", Setting }, { "display", Setting },
             { "quit", Back }, { "cancel", Back }, { "back", Back }, { "erase", Back }, { "flee", Back },
         };

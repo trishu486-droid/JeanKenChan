@@ -77,7 +77,7 @@
 .dl-left {
     position: absolute;
     left: 86px;
-    top: 196px;
+    top: 272px;
     height: 54px;
 }
 
@@ -98,11 +98,51 @@
     margin: 0 8px;
 }
 
+/* ---- 体力のゲージ（日付の下。2026-12-08）。バーは緑（黄色は選んでいるところ用） ---- */
+.dl-stamina {
+    position: absolute;
+    left: 78px;
+    top: 196px;
+}
+
+.dl-stamina-box {
+    height: 54px;
+    padding: 0 26px 0 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.dl-screen .dl-stamina-label {
+    font-size: 24px;
+    color: rgb(255, 244, 220);
+    margin: 0 14px 0 0;
+}
+
+.dl-stamina-bar {
+    width: 230px;
+    height: 18px;
+    background-color: rgb(60, 56, 70);
+    border-width: 2px;
+    border-color: rgb(255, 244, 220);
+}
+
+.dl-stamina-fill {
+    height: 100%;
+    background-color: rgb(76, 214, 106);
+}
+
+.dl-screen .dl-stamina-num {
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    margin: 0 0 0 14px;
+    min-width: 96px;
+}
+
 /* ---- 下：列（見出しは出さない。札の位置は見出しがあったころのまま） ---- */
 .dl-columns {
     position: absolute;
     left: 0;
-    top: 566px;
+    top: 540px;
     right: 0;
     bottom: 0;
 }
@@ -133,10 +173,10 @@
     flex-shrink: 0;
 }
 
-/* 1列目（今日は？）は項目が多いので、低いカードにする（DailyScreen.cs の高さと合わせる） */
+/* 1列目（今日は？）は項目が多いので、低いカードにする（DailyScreen.cs の高さと合わせる）。2026-12-08 に「休む」を足して7つにしたので、間をつめた */
 .dl-screen .dl-card--small {
     height: 62px;
-    margin-bottom: 9px;
+    margin-bottom: 6px;
 }
 
 .dl-card--small .dl-card-name {

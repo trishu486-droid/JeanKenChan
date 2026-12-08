@@ -120,7 +120,7 @@ namespace JeanKenChan.Game.Daily
 
             _onClosed = onClosed;
             var fighter = PlayerLoadout.BuildFighter(database, progress);
-            BuildSummary(fighter);
+            BuildSummary(fighter, progress);
             _cards.Clear();
             for (var i = 0; i < Hands.Length; i++)
             {
@@ -174,10 +174,11 @@ namespace JeanKenChan.Game.Daily
 
         // ---- 上：全体の数字 ----
 
-        private void BuildSummary(Fighter fighter)
+        private void BuildSummary(Fighter fighter, GameProgress progress)
         {
             _summary.Clear();
             _summary.Add(SummaryBox("最大HP", fighter.MaxHp.ToString(), null, "dl-st-box--num"));
+            _summary.Add(SummaryBox("体力", progress.Stamina + " / " + progress.StaminaMax, null, "dl-st-box--num"));
             _summary.Add(SummaryBox("メモリ", fighter.Deck.TotalCost + " / " + fighter.Stats.CostCapacity, null, "dl-st-box--num"));
             _summary.Add(SummaryBox("会心", DamageCalculator.CriticalRateOf(fighter) + "%", null, "dl-st-box--num"));
 

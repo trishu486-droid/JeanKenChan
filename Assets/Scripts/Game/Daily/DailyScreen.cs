@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using JeanKenChan.Core;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Text;
 using JeanKenChan.Core.Training;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
@@ -33,6 +35,9 @@ namespace JeanKenChan.Game.Daily
 
         /// <summary>セーブする。</summary>
         Save,
+
+        /// <summary>休む（1日の行動を使って、体力が戻る。2026-12-08）。</summary>
+        Rest,
 
         /// <summary>エリアそのもの（中の行き先を選ばずに行く。行き先が無いエリアや、エリアでイベントが起きるとき）。</summary>
         Area,
@@ -80,17 +85,18 @@ namespace JeanKenChan.Game.Daily
         private static readonly Color LetterBlockLit = Rgba(60, 54, 73);
         private static readonly Color Shadow = Rgba(0, 0, 0, 0.55f);
 
-        private static readonly string[] TopItems = { "出かける", "ジャケッチ", "ステータス", "好感度", "LIME", "セーブ" };
+        private static readonly string[] TopItems = { "出かける", "休む", "ジャケッチ", "ステータス", "好感度", "LIME", "セーブ" };
 
         /// <summary>「出かける」以外の項目で選ぶもの（TopItems と同じ並び。0 番の出かけるは使わない）。</summary>
         private static readonly DailyChoiceKind[] TopKinds =
         {
-            DailyChoiceKind.Area, DailyChoiceKind.Jakecchi, DailyChoiceKind.Status, DailyChoiceKind.Affection, DailyChoiceKind.Lime, DailyChoiceKind.Save,
+            DailyChoiceKind.Area, DailyChoiceKind.Rest, DailyChoiceKind.Jakecchi, DailyChoiceKind.Status, DailyChoiceKind.Affection, DailyChoiceKind.Lime, DailyChoiceKind.Save,
         };
 
         private static readonly string[] TopDescs =
         {
             null,
+            "1日ゆっくり休んで、体力を取り戻す。",
             "ジャケッチを開いて、アーツとチャームをセットする。",
             "手のレベル・メモリ・チャームを見る。",
             "知り合った子の好感度を見る。",
@@ -99,7 +105,7 @@ namespace JeanKenChan.Game.Daily
         };
 
         /// <summary>1列目の絵（ButtonIcons）。</summary>
-        private static readonly string[] TopIcons = { "goout", "jakecchi", "status", "affection", "lime", "save" };
+        private static readonly string[] TopIcons = { "goout", "rest", "jakecchi", "status", "affection", "lime", "save" };
 
         /// <summary>アイコンを付ける行き先（ジムのメニュー）。色の面は種類の色ではなく、上がるものの色（<see cref="SpotIconColor"/>）。</summary>
         private static readonly Dictionary<string, string> SpotIcons = new Dictionary<string, string>
@@ -110,10 +116,10 @@ namespace JeanKenChan.Game.Daily
         /// <summary>選んでいるカードのまわりの白い光（チョキの黄の面と、選んでいる黄色を見分けるため）。</summary>
         private static readonly Color CursorGlow = Rgba(255, 255, 255, 0.9f);
 
-        private static readonly string[] TopButtons = { null, "開く", "見る", "見る", "相手を選ぶ", "セーブする" };
+        private static readonly string[] TopButtons = { null, "休む", "開く", "見る", "見る", "相手を選ぶ", "セーブする" };
 
         /// <summary>TopItems の中の LIME の位置。</summary>
-        private const int LimeIndex = 4;
+        private const int LimeIndex = 5;
 
         /// <summary>LIME の「だれに？」の先頭（アドバイスをくれるあき）。</summary>
         private const string AdviserId = "aki";
@@ -142,6 +148,11 @@ namespace JeanKenChan.Game.Daily
         private Action<DailyChoice> _onChosen;
         private readonly List<PlaceDef> _areas = new List<PlaceDef>();
         private readonly List<List<PlaceDef>> _spots = new List<List<PlaceDef>>();
+
+        /// <summary>行けるはずだが、体力が足りなくて行けないエリア（ジム。暗くして「体力が足りない」と出す。2026-12-08）。</summary>
+        private readonly HashSet<PlaceDef> _tired = new HashSet<PlaceDef>();
+
+        private VisualElement _stamina;
 
         /// <summary>今誘える子（LIME の「だれに？」で、あきの下に並べる）。</summary>
         private readonly List<DateDef> _dates = new List<DateDef>();
@@ -183,9 +194,18 @@ namespace JeanKenChan.Game.Daily
 
             _areas.Clear();
             _spots.Clear();
-            foreach (var area in session.AvailablePlaces())
+            _tired.Clear();
+            var available = session.AvailablePlaces();
+            var tired = session.TooTiredPlaces();
+            foreach (var area in session.Database.PlaceList.Where(p => available.Contains(p) || tired.Contains(p)))
             {
                 _areas.Add(area);
+                if (tired.Contains(area))
+                {
+                    _tired.Add(area);
+                    _spots.Add(new List<PlaceDef>());
+                    continue;
+                }
 
                 // エリアでイベントが起きるときは、選んだらすぐ起きるので、中の行き先は出さない
                 _spots.Add(session.PeekEvent(area.Id) == null ? session.AvailableSpots(area.Id) : new List<PlaceDef>());
@@ -637,6 +657,11 @@ namespace JeanKenChan.Game.Daily
                         SePlayer.Play(SeIds.Cursor);
                         Refresh();
                     }
+                    else if (CurrentArea != null && _tired.Contains(CurrentArea))
+                    {
+                        // 体力が足りないので行けない
+                        SePlayer.Play(SeIds.Cursor);
+                    }
                     else if (CurrentArea != null)
                     {
                         Choose(new DailyChoice { Kind = DailyChoiceKind.Area, Area = CurrentArea });
@@ -708,6 +733,8 @@ namespace JeanKenChan.Game.Daily
             _date.text = calendar.Month + "/" + calendar.DayOfMonth;
             SetWeekday(calendar.WeekdayLabel);
 
+            BuildStamina();
+
             // 「決勝まであと何日」は出さない（2026-12-05。決勝の日は最初に伝えて、あとはカレンダーで見る）。決勝の当日だけ札を出す
             _leftHolder.Clear();
             if (calendar.Day != calendar.Rules.FinalsDay)
@@ -721,6 +748,33 @@ namespace JeanKenChan.Game.Daily
             text.Add(MakeLabel("今日は 決勝", "f-head"));
             box.Add(text);
             _leftHolder.Add(box);
+        }
+
+        /// <summary>日付の下の体力のゲージ（2026-12-08）。「体力」・バー・「70 / 100」。</summary>
+        private void BuildStamina()
+        {
+            if (_stamina == null)
+            {
+                _stamina = new VisualElement { pickingMode = PickingMode.Ignore };
+                _stamina.AddToClassList("dl-stamina");
+                // 日付と同じ層に置く（あとから開くステータスなどの板の下になるように）
+                _leftHolder.parent.Insert(_leftHolder.parent.IndexOf(_leftHolder), _stamina);
+            }
+
+            _stamina.Clear();
+            var progress = _session.Progress;
+            var box = InkShape(Ink, 4, new Vector2(6, 6), Shadow);
+            box.AddToClassList("dl-stamina-box");
+            box.Add(MakeLabel("体力", "dl-stamina-label", "f-head"));
+            var bar = new VisualElement { pickingMode = PickingMode.Ignore };
+            bar.AddToClassList("dl-stamina-bar");
+            var fill = new VisualElement { pickingMode = PickingMode.Ignore };
+            fill.AddToClassList("dl-stamina-fill");
+            fill.style.width = Length.Percent(100f * progress.Stamina / Mathf.Max(1, progress.StaminaMax));
+            bar.Add(fill);
+            box.Add(bar);
+            box.Add(MakeLabel(progress.Stamina + " / " + progress.StaminaMax, "dl-stamina-num", "f-head"));
+            _stamina.Add(box);
         }
 
         private void Refresh()
@@ -741,7 +795,15 @@ namespace JeanKenChan.Game.Daily
                 for (var i = 0; i < _areas.Count; i++)
                 {
                     var area = _areas[i];
-                    column2.Add(MakeCard(1, i, ShortName(area.Name), SubName(area.Name), _art != null ? _art.Background(area.Id) : null, area.Name, false));
+                    var tiredArea = _tired.Contains(area);
+                    var card = MakeCard(1, i, ShortName(area.Name), tiredArea ? "体力が足りない" : SubName(area.Name),
+                        _art != null ? _art.Background(area.Id) : null, area.Name, false);
+                    if (tiredArea)
+                    {
+                        card.style.opacity = 0.5f;
+                    }
+
+                    column2.Add(card);
                 }
 
                 // エリアの中の行き先。「どこへ？」の列を選んでいるときだけ出す（1列目で「出かける」にカーソルを当てただけでは開かない。2026-12-07・本人）
@@ -910,6 +972,7 @@ namespace JeanKenChan.Game.Daily
             var chips = new List<(string text, Color color, bool light)>();
             string desc = null;
             string icon = null;
+            var disabled = false;
 
             if (Calling && _focus >= 1)
             {
@@ -937,6 +1000,13 @@ namespace JeanKenChan.Game.Daily
             {
                 name = TopItems[_cursor[0]];
                 letter = name.Substring(0, 1);
+                if (TopKinds[_cursor[0]] == DailyChoiceKind.Rest)
+                {
+                    var progress = _session.Progress;
+                    var after = Mathf.Min(progress.StaminaMax, progress.Stamina + progress.Calendar.Rules.RestStamina);
+                    chips.Add(("体力 " + progress.Stamina + " → " + after, Ink, false));
+                }
+
                 desc = TopDescs[_cursor[0]];
                 button = TopButtons[_cursor[0]];
                 icon = TopIcons[_cursor[0]];
@@ -974,7 +1044,14 @@ namespace JeanKenChan.Game.Daily
                 }
 
                 var spotCount = place.IsArea ? _spots[_areas.IndexOf(place)].Count : 0;
-                if (place.IsArea && spotCount > 0)
+                if (_tired.Contains(place))
+                {
+                    chips.Add(("体力 " + _session.Progress.Stamina + " / " + place.StaminaCost + " いる", Ink, false));
+                    desc = "体力が足りない。休むと、体力が戻る。";
+                    button = "体力が足りない";
+                    disabled = true;
+                }
+                else if (place.IsArea && spotCount > 0)
                 {
                     chips.Add(("行き先 " + spotCount + "か所", Ink, false));
                     button = "行き先を選ぶ";
@@ -1046,12 +1123,12 @@ namespace JeanKenChan.Game.Daily
 
             if (desc != null)
             {
-                descRow.Add(MakeLabel(desc, "dl-desc-text", "f-bold"));
+                descRow.Add(MakeLabel(Kinsoku.Apply(desc), "dl-desc-text", "f-bold"));
             }
 
             _detail.Add(descRow);
 
-            var go = InkShape(Red, 5, new Vector2(7, 7), Ink);
+            var go = InkShape(disabled ? ButtonIcons.Back : Red, 5, new Vector2(7, 7), Ink);
             go.pickingMode = PickingMode.Position;
             go.AddToClassList("dl-go");
             go.Add(MakeLabel(button, "f-head"));
