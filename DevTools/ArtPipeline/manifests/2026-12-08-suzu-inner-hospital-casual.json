@@ -1,0 +1,11 @@
+{
+ "characters": {"suzu": "UPLOADS/4ba80341-image.jpg"},
+ "variants": {
+  "wafuwafu": {"inner": "UPLOADS/85b23bac-image.jpg"},
+  "nana": {"hospital_normal": "UPLOADS/57fae836-image.jpg", "hospital_smile": "UPLOADS/a3afebe3-image.jpg",
+           "hospital_serious": "UPLOADS/4b4935b4-image.jpg", "hospital_tearsmile": "UPLOADS/780b369d-image.jpg"},
+  "mea": {"casual_smile": "UPLOADS/2d9f8e76-image.jpg", "casual_sad": "UPLOADS/a4b5c4aa-image.jpg",
+          "casual_forced": "UPLOADS/adc9ba6b-image.jpg"}
+ },
+ "keepEnclosed": ["suzu", "wafuwafu"]
+}
