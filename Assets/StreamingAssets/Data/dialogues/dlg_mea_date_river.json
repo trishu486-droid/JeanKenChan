@@ -10,13 +10,13 @@
     {
       "id": "r2",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "風、気持ちいい〜。……こういうところ、一人じゃ来ないから。"
     },
     {
       "id": "r3",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "いつか、自分のお金で部屋を借りて、自分の好きな時間に、好きなところに行くの。それが夢。",
       "end": true
     }

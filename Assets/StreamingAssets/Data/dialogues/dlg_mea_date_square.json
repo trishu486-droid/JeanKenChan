@@ -10,7 +10,7 @@
     {
       "id": "q2",
       "speaker": "mea",
-      "expression": "serious",
+      "expression": "casual_normal",
       "text": "あの人、次はパー。……ね？　お兄さんもやってみて。"
     },
     {
@@ -21,7 +21,7 @@
     {
       "id": "q4",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "せいかーい！　お兄さん、筋がいいよ。",
       "end": true
     }

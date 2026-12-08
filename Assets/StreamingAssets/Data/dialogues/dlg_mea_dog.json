@@ -9,7 +9,7 @@
     {
       "id": "g2",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "ふふっ。犬を見ると、ご主人様のこと思い出しちゃう。"
     },
     {
@@ -20,13 +20,13 @@
     {
       "id": "g4",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "うん。ご主人様、犬が大好きなの。散歩中の犬を見つけると、車を止めて、なでに行っちゃうくらい。"
     },
     {
       "id": "g5",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "犬の前でだけは、別の人みたいににこにこするんだ。……お屋敷では、飼わせてもらえないんだって。"
     },
     {

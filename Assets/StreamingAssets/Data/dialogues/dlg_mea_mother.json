@@ -9,13 +9,13 @@
     {
       "id": "m2",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "あ、お兄さん。……ごめん、今日はお母さんのお見舞いなの。"
     },
     {
       "id": "m3",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "……よかったら、一緒に来る？",
       "call": "end"
     },
@@ -27,13 +27,13 @@
     {
       "id": "m5",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "わたしの家、お父さんがいなくて、お金もなくて。お母さんが倒れたとき、手術代なんてとても払えなかった。"
     },
     {
       "id": "m6",
       "speaker": "mea",
-      "expression": "normal",
+      "expression": "casual_normal",
       "text": "そのとき、お金を出してくれたのが、ご主人様のお家なの。だから、わたしはお屋敷で働いてる。"
     },
     {
@@ -44,13 +44,13 @@
     {
       "id": "m8",
       "speaker": "mea",
-      "expression": "sad",
+      "expression": "casual_sad",
       "text": "……。"
     },
     {
       "id": "m9",
       "speaker": "mea",
-      "expression": "forced",
+      "expression": "casual_forced",
       "text": "いつか、自分で働いて、お金を返して、独り立ちするの。お母さんのためにも。……だから、平気。",
       "end": true
     }

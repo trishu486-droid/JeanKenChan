@@ -9,7 +9,7 @@
     {
       "id": "e2",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "見て見て、お兄さん！　段ボール、やっと全部あいた！"
     },
     {
@@ -19,13 +19,13 @@
     {
       "id": "e4",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "今月から、お店は週5で入ってるの。お母さんにも、ちょっとずつ返してるんだよ。……お兄さんの賞金も、ありがとね。"
     },
     {
       "id": "e5",
       "speaker": "mea",
-      "expression": "blush",
+      "expression": "casual_smile",
       "text": "今日は水曜じゃないけど、……おかえりなさいませ、ご主人様♡"
     },
     {
@@ -36,7 +36,7 @@
     {
       "id": "e7",
       "speaker": "mea",
-      "expression": "smile",
+      "expression": "casual_smile",
       "text": "ふふ。だって、めあの帰る場所は、もうここだもん。",
       "end": true
     }

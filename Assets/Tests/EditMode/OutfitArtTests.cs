@@ -33,5 +33,39 @@ namespace JeanKenChan.Tests
 
             Assert.That(count, Is.GreaterThan(0));
         }
+
+        /// <summary>デート・屋敷の外・独り立ちのあとの会話のめあは私服。お店・お屋敷の中・決着の場面はいつもの服。</summary>
+        private static readonly string[] MeaCasualDialogues =
+        {
+            "dlg_mea_bruise", "dlg_mea_dog", "dlg_mea_date_call", "dlg_mea_date_denkigai", "dlg_mea_date_river",
+            "dlg_mea_date_square", "dlg_mea_master", "dlg_mea_mother", "dlg_epilogue_mea_true",
+        };
+
+        [Test]
+        public void 店の外のめあは私服の絵で出る()
+        {
+            var database = GameDataFilesTests.Load();
+            var characters = Directory.GetParent(GameDataFilesTests.FindDataDirectory()).Parent.FullName;
+            characters = Path.Combine(characters, "Art", "Characters", "mea");
+            foreach (var id in MeaCasualDialogues)
+            {
+                Assert.That(database.Dialogues.ContainsKey(id), Is.True, id);
+                var count = 0;
+                foreach (var node in database.Dialogues[id].Nodes)
+                {
+                    if (node.Speaker != "mea")
+                    {
+                        continue;
+                    }
+
+                    var where = id + " " + node.Id;
+                    Assert.That(node.Expression, Does.StartWith("casual_"), where);
+                    Assert.That(File.Exists(Path.Combine(characters, "mea_" + node.Expression + ".png")), Is.True, where);
+                    count++;
+                }
+
+                Assert.That(count, Is.GreaterThan(0), id);
+            }
+        }
     }
 }

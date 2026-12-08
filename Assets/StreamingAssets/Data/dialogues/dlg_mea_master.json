@@ -31,7 +31,7 @@
     {
       "id": "h6",
       "speaker": "mea",
-      "expression": "troubled",
+      "expression": "casual_sad",
       "text": "……お兄さん。",
       "choices": [
         {
@@ -58,7 +58,7 @@
     {
       "id": "x2",
       "speaker": "mea",
-      "expression": "forced",
+      "expression": "casual_forced",
       "text": "……そっか。そうだよね。……お兄さん、今までありがと。"
     },
     {
