@@ -106,6 +106,15 @@ namespace JeanKenChan.Core.Events
                 }
             }
 
+            if (effects.Stamina != 0)
+            {
+                var changed = progress.AddStamina(effects.Stamina);
+                if (outcome != null)
+                {
+                    outcome.StaminaChange += changed;
+                }
+            }
+
             if (effects.GrantWeaponIds != null)
             {
                 foreach (var weaponId in effects.GrantWeaponIds)

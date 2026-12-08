@@ -19,7 +19,8 @@
       "setFlags": [
         "prologue_done",
         "tutorial_done"
-      ]
+      ],
+      "stamina": -10
     },
     "endsDay": true,
     "winDialogueId": "dlg_prologue_home_win",
@@ -113,7 +114,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -147,7 +149,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -170,7 +173,8 @@
     "effects": {
       "setFlags": [
         "festival_done"
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -191,7 +195,8 @@
     "effects": {
       "setFlags": [
         "festival_done"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -239,7 +244,8 @@
     "effects": {
       "setFlags": [
         "cup_champion_done"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -294,7 +300,8 @@
     "effects": {
       "setFlags": [
         "qualifier_done"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -335,7 +342,8 @@
     "effects": {
       "setFlags": [
         "round1_done"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -376,7 +384,8 @@
     "effects": {
       "setFlags": [
         "semi_done"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -425,7 +434,8 @@
       "setFlags": [
         "semi_done",
         "inoue_finals"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -688,7 +698,8 @@
         {
           "exp": 3
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -741,7 +752,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -763,7 +775,8 @@
     "effects": {
       "setFlags": [
         "alien_trace"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -925,7 +938,9 @@
         }
       ]
     },
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "repeatable": true,
     "weekdays": [
       "wed"
@@ -952,7 +967,8 @@
     "effects": {
       "setFlags": [
         "wafu_arrested"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -973,7 +989,8 @@
     "effects": {
       "setFlags": [
         "wafu_visit_due"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -994,7 +1011,8 @@
     "effects": {
       "setFlags": [
         "wafu_visited"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1029,7 +1047,9 @@
         "alien_done"
       ]
     },
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_alien_invasion",
@@ -1065,7 +1085,8 @@
     "effects": {
       "setFlags": [
         "alien_done"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1154,7 +1175,8 @@
     "effects": {
       "setFlags": [
         "finals_done"
-      ]
+      ],
+      "stamina": -20
     },
     "endsDay": true,
     "gameOverOnLose": true
@@ -1402,7 +1424,8 @@
           "hand": "pa",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -1436,7 +1459,8 @@
           "hand": "pa",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -1458,7 +1482,10 @@
       "affectionMin": 40
     },
     "priority": 100,
-    "dialogueId": "dlg_ribbon_wrist"
+    "dialogueId": "dlg_ribbon_wrist",
+    "effects": {
+      "stamina": 10
+    }
   },
   {
     "id": "ev_ribbon_search",
@@ -1478,7 +1505,10 @@
       "affectionMin": null
     },
     "priority": 100,
-    "dialogueId": "dlg_ribbon_search"
+    "dialogueId": "dlg_ribbon_search",
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_ribbon_bad",
@@ -1501,7 +1531,8 @@
     "effects": {
       "setFlags": [
         "ribbon_end"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1615,7 +1646,8 @@
           "hand": "choki",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1664,7 +1696,8 @@
     "effects": {
       "setFlags": [
         "run_otaku_done"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1825,7 +1858,8 @@
     "effects": {
       "setFlags": [
         "rui_date1_done"
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -1855,7 +1889,8 @@
           "hand": "choki",
           "exp": 8
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -1879,7 +1914,8 @@
     "effects": {
       "setFlags": [
         "run_end"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1940,7 +1976,9 @@
       "en_street_salaryman",
       "en_street_obachan"
     ],
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "onWin": {
       "train": [
         {
@@ -1985,7 +2023,9 @@
       "en_street_regular",
       "en_street_gambler"
     ],
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "onWin": {
       "train": [
         {
@@ -2030,7 +2070,9 @@
       "en_street_hustler",
       "en_street_oldman"
     ],
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "onWin": {
       "train": [
         {
@@ -2075,7 +2117,9 @@
       "en_street_obachan"
     ],
     "battleMusic": "battle_cup",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "street_cup_2_won"
@@ -2123,7 +2167,9 @@
       "en_street_gambler"
     ],
     "battleMusic": "battle_cup",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "street_cup_3_won"
@@ -2171,7 +2217,9 @@
       "en_street_gambler"
     ],
     "battleMusic": "battle_cup",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "street_cup_4_won"
@@ -2219,7 +2267,9 @@
       "en_street_oldman"
     ],
     "battleMusic": "battle_cup",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "street_cup_5_won"
@@ -2416,7 +2466,8 @@
       "setFlags": [
         "finals_done",
         "finals_inoue"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -2491,7 +2542,8 @@
     "effects": {
       "setFlags": [
         "met_fly"
-      ]
+      ],
+      "stamina": -10
     },
     "onWin": {
       "train": [
@@ -2540,7 +2592,8 @@
           "hand": "pa",
           "exp": 12
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2566,7 +2619,9 @@
     "battle": "en_nana",
     "winDialogueId": "dlg_nana_meet_win",
     "loseDialogueId": "dlg_nana_meet_lose",
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "onWin": {
       "setFlags": [
         "met_nana"
@@ -2682,7 +2737,9 @@
     },
     "priority": 100,
     "dialogueId": "dlg_nana_hospital",
-    "effects": {}
+    "effects": {
+      "stamina": -5
+    }
   },
   {
     "id": "ev_nana_maid_work",
@@ -2716,7 +2773,8 @@
           "hand": "pa",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     },
     "weekdays": [
       "wed"
@@ -2753,7 +2811,8 @@
           "hand": "choki",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -2787,7 +2846,8 @@
           "hand": "gu",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -2818,7 +2878,9 @@
     "battleMusic": "battle_cup",
     "winDialogueId": "dlg_nana_cup_win",
     "loseDialogueId": "dlg_nana_cup_lose",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "nana_cup_won"
@@ -2871,7 +2933,9 @@
     "battleMusic": "battle_cup",
     "winDialogueId": "dlg_nana_cup_win",
     "loseDialogueId": "dlg_nana_cup_lose",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "nana_cup_won"
@@ -2924,7 +2988,9 @@
     "battleMusic": "battle_cup",
     "winDialogueId": "dlg_nana_cup_win",
     "loseDialogueId": "dlg_nana_cup_lose",
-    "effects": {},
+    "effects": {
+      "stamina": -20
+    },
     "onWin": {
       "setFlags": [
         "nana_cup_won"
@@ -3043,7 +3109,8 @@
       ],
       "affection": {
         "mea": 3
-      }
+      },
+      "stamina": 5
     }
   },
   {
@@ -3071,7 +3138,9 @@
     "battle": "en_mea",
     "winDialogueId": "dlg_mea_cheki_win",
     "loseDialogueId": "dlg_mea_cheki_lose",
-    "effects": {},
+    "effects": {
+      "stamina": -10
+    },
     "onLose": {
       "setFlags": [
         "lime_mea"
@@ -3213,7 +3282,8 @@
           "hand": "gu",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -3274,7 +3344,8 @@
       ],
       "affection": {
         "mea": 5
-      }
+      },
+      "stamina": -5
     }
   },
   {
@@ -3372,7 +3443,8 @@
       ],
       "affection": {
         "mea": 8
-      }
+      },
+      "stamina": -10
     }
   },
   {
@@ -3426,7 +3498,8 @@
     "effects": {
       "setFlags": [
         "mea_duel_done"
-      ]
+      ],
+      "stamina": -10
     },
     "onWin": {
       "setFlags": [
@@ -3484,7 +3557,8 @@
           "hand": "choki",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -3517,7 +3591,8 @@
     "effects": {
       "setFlags": [
         "inoue_seen"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -3575,7 +3650,8 @@
     "effects": {
       "setFlags": [
         "inoue_seen"
-      ]
+      ],
+      "stamina": -20
     },
     "onWin": {
       "setFlags": [
@@ -3624,7 +3700,8 @@
     "effects": {
       "setFlags": [
         "inoue_article_done"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {

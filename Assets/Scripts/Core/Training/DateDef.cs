@@ -25,6 +25,9 @@ namespace JeanKenChan.Core.Training
         /// <summary>汎用のデートでもらう経験値の合計。グー・チョキ・パーへの分け方は毎回ランダム。</summary>
         public int Exp { get; set; }
 
+        /// <summary>汎用のデートで戻る体力（2026-12-08。既定 10）。</summary>
+        public int Stamina { get; set; }
+
         /// <summary>この行き先を選ぶのに必要なフラグ（すべて）。</summary>
         public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
 

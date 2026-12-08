@@ -52,6 +52,18 @@ namespace JeanKenChan.Core
         /// <summary>トレーニングの結果。イベントが起きた場合は null。</summary>
         public TrainingResult Training { get; internal set; }
 
+        /// <summary>「休む」を選んだ（2026-12-08）。</summary>
+        public bool Rested { get; internal set; }
+
+        internal int OwnStaminaChange;
+
+        /// <summary>
+        /// この行動で実際に変わった体力（ジムで払った分・休んで戻った分・イベントやデートの分の合計。2026-12-08）。
+        /// 減ったら <see cref="SeIds.StaminaDown"/>、増えたら <see cref="SeIds.StaminaUp"/> を鳴らす。
+        /// バトルの勝ち負けの分は <see cref="BattleFinish.Outcome"/> の <see cref="EventOutcome.StaminaChange"/>。
+        /// </summary>
+        public int StaminaChange => OwnStaminaChange + (EventOutcome?.StaminaChange ?? 0);
+
         /// <summary>
         /// この行動で上がった手（トレーニング・イベントやデートのごほうびの両方。グー・チョキ・パーの順）。
         /// バトルの勝ち負けの分は <see cref="BattleFinish.LevelUps"/>。まとめて1回の演出にするときは
@@ -209,6 +221,7 @@ namespace JeanKenChan.Core
     ///      条件を満たすイベントがあればそれが起きる。無ければその場所のトレーニングをする
     ///   4. <see cref="EndDay"/>：行動の後のイベント（夏祭り、宇宙人など）が起きて、翌日へ進む
     ///   2〜3 の代わりに、LIME で子を誘ってデートもできる（<see cref="InviteDate"/> → <see cref="GoOnDate"/>。1日の行動を使う）
+    ///   2〜3 の代わりに、休むこともできる（<see cref="Rest"/>。体力が戻る。1日の行動を使う）
     /// </summary>
     public sealed class GameSession
     {
@@ -317,13 +330,13 @@ namespace JeanKenChan.Core
             }
         }
 
-        /// <summary>今行けるエリア。</summary>
+        /// <summary>今行けるエリア。体力が足りない場所（ジム）は入らない（<see cref="TooTiredPlaces"/>）。</summary>
         public List<PlaceDef> AvailablePlaces()
         {
             var places = new List<PlaceDef>();
             foreach (var place in Database.PlaceList)
             {
-                if (place.IsArea && !place.DateOnly && place.IsAvailable(Progress))
+                if (place.IsArea && !place.DateOnly && place.IsAvailable(Progress) && place.HasStaminaFor(Progress))
                 {
                     places.Add(place);
                 }
@@ -332,19 +345,50 @@ namespace JeanKenChan.Core
             return places;
         }
 
-        /// <summary>エリアの中で今行ける行き先。</summary>
+        /// <summary>エリアの中で今行ける行き先。体力が足りない行き先は入らない。</summary>
         public List<PlaceDef> AvailableSpots(string areaId)
         {
             var spots = new List<PlaceDef>();
             foreach (var place in Database.PlaceList)
             {
-                if (place.Parent == areaId && !place.DateOnly && place.IsAvailable(Progress))
+                if (place.Parent == areaId && !place.DateOnly && place.IsAvailable(Progress) && place.HasStaminaFor(Progress))
                 {
                     spots.Add(place);
                 }
             }
 
             return spots;
+        }
+
+        /// <summary>
+        /// 行けるはずだが、体力が足りなくて行けない場所（2026-12-08）。画面で暗くして「体力が足りない」と出すのに使う。
+        /// <paramref name="areaId"/> が null ならエリア、指定すればそのエリアの行き先。
+        /// </summary>
+        public List<PlaceDef> TooTiredPlaces(string areaId = null)
+        {
+            var places = new List<PlaceDef>();
+            foreach (var place in Database.PlaceList)
+            {
+                var inScope = areaId == null ? place.IsArea : place.Parent == areaId;
+                if (inScope && !place.DateOnly && place.IsAvailable(Progress) && !place.HasStaminaFor(Progress))
+                {
+                    places.Add(place);
+                }
+            }
+
+            return places;
+        }
+
+        /// <summary>
+        /// 休む（2026-12-08）。体力が <see cref="GameRules.RestStamina"/> 戻る。1日の行動を使うので、あとは <see cref="EndDay"/> を呼ぶ。
+        /// </summary>
+        public VisitResult Rest()
+        {
+            RequirePhase(DayPhase.Action, "Rest");
+            var result = new VisitResult { Rested = true };
+            result.OwnStaminaChange = Progress.AddStamina(Calendar.Rules.RestStamina);
+            FinishAction(result);
+            return result;
         }
 
         /// <summary>
@@ -463,6 +507,11 @@ namespace JeanKenChan.Core
                 throw new InvalidOperationException(place.Name + " には今は行けません。");
             }
 
+            if (!place.HasStaminaFor(Progress))
+            {
+                throw new InvalidOperationException(place.Name + " に行くには体力が足りません（" + Progress.Stamina + " / " + place.StaminaCost + "）。");
+            }
+
             var def = _selector.Select(place.Id, Progress);
             VisitResult result;
             if (def != null)
@@ -472,6 +521,7 @@ namespace JeanKenChan.Core
             else
             {
                 result = new VisitResult { Place = place };
+                result.OwnStaminaChange = Progress.AddStamina(-place.StaminaCost);
                 result.Training = TrainingService.Train(Progress, place);
                 result.UnlockedWeaponList.AddRange(
                     WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
@@ -595,7 +645,7 @@ namespace JeanKenChan.Core
             return spots;
         }
 
-        /// <summary>汎用のデートの効果。経験値は1ずつ、グー・チョキ・パーのどれかにランダムに入れる。</summary>
+        /// <summary>汎用のデートの効果。経験値は1ずつ、グー・チョキ・パーのどれかにランダムに入れる。体力も少し戻る。</summary>
         private EventEffects DateEffects(string heroineId, DateSpot spot)
         {
             var perHand = new int[3];
@@ -618,6 +668,7 @@ namespace JeanKenChan.Core
             {
                 Affection = new Dictionary<string, int> { { heroineId, spot.Affection } },
                 Trains = trains,
+                Stamina = spot.Stamina,
             };
         }
 

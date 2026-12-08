@@ -29,6 +29,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>経験値が減った（能力が下がった）。</summary>
         public const string ExpDown = "se_exp_down";
 
+        /// <summary>体力が減った（2026-12-08。ステータスが下がる音と同じ）。</summary>
+        public const string StaminaDown = ExpDown;
+
+        /// <summary>体力が戻った（2026-12-08。ステータスが上がる音と同じ）。</summary>
+        public const string StaminaUp = ExpUp;
+
         /// <summary>手のレベルが上がった（レベルアップの演出。2026-12-07）。</summary>
         public const string LevelUp = "se_level_up";
 

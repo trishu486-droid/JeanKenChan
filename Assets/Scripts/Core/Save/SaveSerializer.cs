@@ -61,6 +61,7 @@ namespace JeanKenChan.Core.Save
                 { "ability", progress.EquippedAbilityId == null ? JsonValue.Null : JsonValue.FromString(progress.EquippedAbilityId) },
                 { "zukan", StringArray(progress.ZukanWeaponIds) },
                 { "memos", Memos(progress.Memos) },
+                { "stamina", JsonValue.FromNumber(progress.Stamina) },
             };
 
             return JsonWriter.Write(JsonValue.NewObject(root), indent);
@@ -124,6 +125,9 @@ namespace JeanKenChan.Core.Save
 
                 progress.Stats.Critical = JsonFields.OptionalInt(statsJson, "critical", path, oldCritical);
             }
+
+            // 体力の無い古いセーブ（2026-12-08 より前）は満タン
+            progress.SetStamina(JsonFields.OptionalInt(root, "stamina", path, progress.StaminaMax));
 
             AddAll(JsonFields.StringList(root, "flags", path), progress.Flags);
             AddAll(JsonFields.StringList(root, "firedEvents", path), progress.FiredEventIds);

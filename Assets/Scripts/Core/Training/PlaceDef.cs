@@ -59,6 +59,18 @@ namespace JeanKenChan.Core.Training
         /// <summary>デートでしか行けない場所（2026-12-06）。普段のお出かけの一覧には出ない。</summary>
         public bool DateOnly { get; set; }
 
+        /// <summary>
+        /// ここで過ごすのに払う体力（2026-12-08。ジム）。足りなければ行き先の一覧に出ず、行けない。
+        /// 払うのはトレーニングをしたときだけ（イベントが起きたら、イベントの "stamina" に従う）。
+        /// </summary>
+        public int StaminaCost { get; set; }
+
+        /// <summary>体力が足りているか。</summary>
+        public bool HasStaminaFor(GameProgress progress)
+        {
+            return StaminaCost <= 0 || (progress != null && progress.Stamina >= StaminaCost);
+        }
+
         /// <summary>鍛えられる手。コスト専用の施設（ジムなど）では null。</summary>
         public Hand? TrainsHand { get; set; }
 

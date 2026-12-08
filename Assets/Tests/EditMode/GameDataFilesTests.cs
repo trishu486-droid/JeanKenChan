@@ -1119,7 +1119,8 @@ namespace JeanKenChan.Tests
                     return GoTo(session, "denkigai", "junk_shop");
                 }
 
-                return GoTo(session, "training", GymSpot);
+                // ジムに行く体力が無ければ休む（2026-12-08）
+                return session.Progress.Stamina >= 30 ? GoTo(session, "training", GymSpot) : session.Rest();
             });
 
             var done = session.Progress.Flags;

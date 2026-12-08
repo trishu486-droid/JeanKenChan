@@ -40,6 +40,15 @@ namespace JeanKenChan.Core.Progress
         /// <summary>1日目の日にち。</summary>
         public int StartDayOfMonth { get; set; } = 1;
 
+        /// <summary>
+        /// 体力の上限（2026-12-08）。HP とは別。はじめは満タン。ジムで過ごすのに体力を払う（行き先の staminaCost）。
+        /// 0 より下には減らない。0 でも何も起きない（ジムで過ごせないだけ）。
+        /// </summary>
+        public int StaminaMax { get; set; } = 100;
+
+        /// <summary>「休む」で戻る体力（1日の行動を使う）。夜に寝るだけでは戻らない。</summary>
+        public int RestStamina { get; set; } = 50;
+
         /// <summary>好感度の上限。メーターの満タン。</summary>
         public int AffectionMax { get; set; } = 100;
 

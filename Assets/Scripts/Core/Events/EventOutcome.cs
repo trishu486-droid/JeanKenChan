@@ -27,6 +27,12 @@ namespace JeanKenChan.Core.Events
 
         public IReadOnlyDictionary<string, int> AffectionChanges => AffectionChangesMap;
 
+        /// <summary>
+        /// この効果で実際に変わった体力（2026-12-08）。減ったらステータスが下がる音（<see cref="Progress.SeIds.StaminaDown"/>）、
+        /// 増えたら上がる音（<see cref="Progress.SeIds.StaminaUp"/>）。0 なら鳴らさない。
+        /// </summary>
+        public int StaminaChange { get; internal set; }
+
         internal readonly List<Training.TrainingResult> TrainingResultsList = new List<Training.TrainingResult>();
 
         /// <summary>ごほうびで伸びたステータス（手ごと）。</summary>

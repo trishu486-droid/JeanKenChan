@@ -14,6 +14,29 @@ namespace JeanKenChan.Core.Progress
         public GameProgress(GameRules rules = null)
         {
             Calendar = new GameCalendar(rules);
+            Stamina = Calendar.Rules.StaminaMax;
+        }
+
+        /// <summary>体力（2026-12-08）。0 〜 <see cref="GameRules.StaminaMax"/>。変えるときは <see cref="AddStamina"/> を使う。</summary>
+        public int Stamina { get; private set; }
+
+        /// <summary>体力の上限。</summary>
+        public int StaminaMax => Calendar.Rules.StaminaMax;
+
+        /// <summary>
+        /// 体力を増減する。0 〜 上限に収める。実際に変わった量を返す（0 のときに減らしても 0）。
+        /// </summary>
+        public int AddStamina(int delta)
+        {
+            var before = Stamina;
+            Stamina = Math.Max(0, Math.Min(StaminaMax, Stamina + delta));
+            return Stamina - before;
+        }
+
+        /// <summary>セーブから読むとき・テスト用に、体力をそのまま決める（範囲には収める）。</summary>
+        public void SetStamina(int value)
+        {
+            Stamina = Math.Max(0, Math.Min(StaminaMax, value));
         }
 
         public GameCalendar Calendar { get; private set; }

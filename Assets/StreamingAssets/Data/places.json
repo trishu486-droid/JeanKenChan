@@ -1,6 +1,7 @@
 [
   {
     "id": "training",
+    "staminaCost": 30,
     "name": "ジム",
     "gain": {}
   },
@@ -36,6 +37,7 @@
   },
   {
     "id": "gym_bench",
+    "staminaCost": 30,
     "name": "ベンチプレス",
     "parent": "training",
     "trainsHand": "gu",
@@ -47,6 +49,7 @@
   },
   {
     "id": "gym_sandbag",
+    "staminaCost": 30,
     "name": "サンドバッグ",
     "parent": "training",
     "trainsHand": "choki",
@@ -58,6 +61,7 @@
   },
   {
     "id": "gym_sparring",
+    "staminaCost": 30,
     "name": "スパーリング",
     "parent": "training",
     "trainsHand": "pa",
@@ -69,6 +73,7 @@
   },
   {
     "id": "gym_running",
+    "staminaCost": 30,
     "name": "ランニング",
     "parent": "training",
     "gain": {

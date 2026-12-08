@@ -40,6 +40,12 @@ namespace JeanKenChan.Core.Events
         /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>
         public IReadOnlyList<TrainEffect> Trains { get; set; } = Array.Empty<TrainEffect>();
+
+        /// <summary>
+        /// 体力の増減（2026-12-08）。バトル・走る・気持ちが沈むなどで減り、休まる・元気が出るなどで増える。
+        /// 0 〜 上限に収まる（0 より下にはならない）。
+        /// </summary>
+        public int Stamina { get; set; }
     }
 
     /// <summary>ごほうびを、どの手に入れるか。</summary>

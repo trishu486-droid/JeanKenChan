@@ -455,6 +455,7 @@ namespace JeanKenChan.Core.Data
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
                 GrantAbilityIds = JsonFields.StringList(json, "grantAbilities", path),
                 Trains = TrainEffects(json, path),
+                Stamina = JsonFields.OptionalInt(json, "stamina", path),
             };
         }
 
@@ -561,6 +562,7 @@ namespace JeanKenChan.Core.Data
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 DateOnly = JsonFields.OptionalBool(json, "dateOnly", itemPath),
+                StaminaCost = JsonFields.OptionalInt(json, "staminaCost", itemPath),
                 TrainsHand = handId == null ? (Hand?)null : ParseHand(handId, itemPath, "trainsHand"),
                 TimeSlots = slots,
                 Gain = gainJson == null
@@ -580,6 +582,9 @@ namespace JeanKenChan.Core.Data
 
         public const int DefaultDateExp = 6;
 
+        /// <summary>汎用のデートで戻る体力の既定値（2026-12-08）。</summary>
+        public const int DefaultDateStamina = 10;
+
         /// <summary>dates.json の1要素（1人の子とのデート）。</summary>
         public static DateDef Date(JsonValue json, string path)
         {
@@ -594,6 +599,7 @@ namespace JeanKenChan.Core.Data
                     DialogueId = JsonFields.OptionalString(spotJson, "dialogueId", itemPath),
                     Affection = JsonFields.OptionalInt(spotJson, "affection", itemPath, DefaultDateAffection),
                     Exp = JsonFields.OptionalInt(spotJson, "exp", itemPath, DefaultDateExp),
+                    Stamina = JsonFields.OptionalInt(spotJson, "stamina", itemPath, DefaultDateStamina),
                     RequiredFlags = JsonFields.StringList(spotJson, "requiredFlags", itemPath),
                     DayMin = JsonFields.OptionalInt(spotJson, "dayMin", itemPath, 1),
                     DayMax = JsonFields.OptionalInt(spotJson, "dayMax", itemPath, int.MaxValue),

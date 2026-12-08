@@ -521,6 +521,22 @@ if (!end.HasNextDay) { 夏休みおわり }
 - `AbilityUnlockService.GrantByLevel` は、バトルのデバッグ画面が呼んでいるので残してある（いつも空を返す）。要らなければ呼ぶのをやめてよい
 - アーツ（ウェポン）のレベルアップでの入手は今までどおり
 
+### 29. 体力と「休む」（2026-12-08 に決めた。Core とデータはスマホ側で入れた。PC 側で画面を作ってほしい）
+
+決まりは decisions.md の「体力」。HP とは別の数で、ジムで過ごすのに払う。
+
+- **体力の表示**：`Progress.Stamina` / `Progress.StaminaMax`（100）。日常の画面のどこかに出してほしい（ステータスの画面にも）
+- **「休む」のコマンド**：日常の画面の行動に足す。`session.Rest()` で1日の行動を使い、体力が 50 戻る（返り値は `VisitResult`。`Rested` が true）。あとはふつうに `EndDay`
+- **ジムに行けないとき**：体力が 30 より少ないと、`AvailablePlaces()`・`AvailableSpots("training")` にジムが入らない。`TooTiredPlaces()`（エリア）・`TooTiredPlaces("training")`（メニュー）で、行けない場所が分かるので、**暗くして「体力が足りない」**と出してほしい（消すだけでもよい）。`Visit` で選ぶと例外になる
+- **音**：体力が変わったら鳴らす。**減ったら `SeIds.StaminaDown`（= `se_exp_down`）、増えたら `SeIds.StaminaUp`（= `se_exp_up`）**。0 なら鳴らさない
+  - 1行動の分：`VisitResult.StaminaChange`（ジムで払った分・休んだ分・イベントやデートの分の合計）
+  - バトルの勝ち負けの分：`BattleFinish.Outcome.StaminaChange`（今のデータでは使っていない）
+  - 会話の選択肢の分：`DialoguePlayer.Choose` が返す `EventOutcome.StaminaChange`（今のデータでは使っていない）
+  - 経験値と同じように、札（「体力 -10」など）も出せるとよい
+- **イベントの体力はイベントの最初に変わる**（ほかの効果と同じく、会話より前）。バトルのあるイベントはどれも減る（野良試合・ストーリーのバトル -10、大会 -20）
+- **セーブ**：`stamina` を足した。無い古いセーブは満タンで読む
+- テストの `PlayWholeSummer` などでジムに通い続けるところは、体力が 30 より少なければ休むようにした
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
