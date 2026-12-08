@@ -110,6 +110,18 @@ namespace JeanKenChan.Tests
             Assert.That(count, Is.GreaterThan(0));
         }
 
+        [Test]
+        public void 曲のファイルが全部ある()
+        {
+            var assets = System.IO.Directory.GetParent(GameDataFilesTests.FindDataDirectory()).Parent.FullName;
+            foreach (var id in MusicIds.All)
+            {
+                Assert.That(System.IO.File.Exists(System.IO.Path.Combine(assets, "Audio", "Music", id + ".mp3")), Is.True, id);
+            }
+
+            Assert.That(System.Linq.Enumerable.Count(System.Linq.Enumerable.Distinct(MusicIds.All)), Is.EqualTo(MusicIds.All.Count));
+        }
+
         [TestCase(1)]
         [TestCase(58)]
         public void 夜の曲はいつも1日の終わりの曲(int day)

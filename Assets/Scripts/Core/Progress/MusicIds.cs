@@ -38,6 +38,14 @@ namespace JeanKenChan.Core.Progress
         /// <summary>会話のノードの "music" に書ける曲の id（<see cref="DayMusic"/> は含まない）。</summary>
         public static readonly IReadOnlyList<string> Dialogue = new[] { Date, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending };
 
+        /// <summary>曲の id すべて。どれも Assets/Audio/Music/&lt;id&gt;.mp3 がある（テストで確かめる）。</summary>
+        public static readonly IReadOnlyList<string> All = new[]
+        {
+            Title, Menu, NameEntry, DailyMorning, DailyTournament, DailyNight, SummerEnd,
+            Date, TalkSad, TalkComedy, Mystery, Romance, GameOver, Ending,
+            BattleNormal, BattleCup, BattleFinals, BattleInoue, BattleAlien,
+        };
+
         /// <summary>会話の "music" に書ける値か（<see cref="Dialogue"/> の id か <see cref="DayMusic"/>）。</summary>
         public static bool IsDialogueMusic(string id) =>
             id == DayMusic || (id != null && Array.IndexOf((string[])Dialogue, id) >= 0);

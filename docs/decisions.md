@@ -379,6 +379,14 @@
   - `daily_night`：Last Save Before Sleep（約80 BPM）
   - `summer_end`：Save Point at Sunset
 - まだループ用の切り出しはしていない（どれも3分前後の1曲まるごと）。鳴らす仕組みは Unity 側で作る
+- **2026-12-08 に残りの13曲を取り込んで、19曲そろった**。生成サービスが付けた曲名・テンポ・明るさ・打楽器の多さから当てた（★は当て推量が強いもの。違っていたらファイル名を入れ替えるだけ）
+  - `battle_normal`：Rapid Fire Showdown／`battle_cup`：Champion's Last Bell（約172 BPM）／`battle_alien`：Dodging the Mothership（約161 BPM）
+  - ★`battle_finals`：Gold Medal Sprint ／ ★`battle_inoue`：Before the Final Strike（打楽器が少なめでしっとりしている方を井上にした）
+  - `daily_tournament`：Last Save Before Sleep（約144 BPM。`daily_night` と同じ曲名だが別の曲）
+  - `date`：Park Bench Promises／`talk_sad`：Winter at the Train Station／`talk_comedy`：Oops, Wrong Switch／`romance`：Porch Light Confessions
+  - ★`mystery`：Pocket Watch Horizon（約90 BPM。残った中でいちばん静か）
+  - `game_over`：Last Save State（約58秒）／`ending`：Summer's Final Page（約1分56秒）
+- 曲のファイルが全部あるかは、テスト（`MusicIdsTests`）で確かめる。id の一覧は `MusicIds.All`
 
 ### 曲（BGM）の鳴らし方（2026-12-03、PC 側のセッション）
 - 曲の一覧 `Assets/Audio/MusicLibrary.asset` を、絵の一覧と同じく自動で作る（`Audio/Music` に mp3 / ogg / wav を置くと更新）。曲は長いので読み込みは Streaming にそろえる
