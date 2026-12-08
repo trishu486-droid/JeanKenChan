@@ -1243,371 +1243,821 @@ Anime visual novel event illustration in the style of a modern Japanese dating s
 Wide panoramic background with no text and no characters: a busy district of a big Japanese city on a summer evening, elevated train tracks, a station plaza with a small stage, and the neon glow of an Akihabara-like electric town.
 ```
 
-#### アーツの絵（グー）
+#### アーツの絵（グー）：背景は真っ白で作る（あとで透明にする）・何も貼らない・画角は全部ちがう
 
-##### ラピッドブロウ（グー・メイン）
+##### ラピッドブロウ（グー・メイン・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a lightning-fast straight jab snaps the rival's head back before his guard can come up; the rival is a lean street fighter in a hoodie. Camera: over-the-shoulder close-up from just behind the fighter, his fist big in the foreground with motion blur. Place: a narrow back alley at night under a flickering street light, puddles on the ground. The glow and energy of the move are red and orange. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: a jab so fast that dozens of crimson afterimage fists overlap in a fan around the real fist, red speed streaks everywhere. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: extreme close front view with fisheye-like foreshortening: his fist flies straight at the viewer and is huge in the foreground, his body small behind it. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_rapid_blow.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：正面のアップ。拳がこちらへ飛んでくる（魚眼っぽく拳が大きい）。ファイル名：UI/Arts/art_rapid_blow.png
 
-##### ツインブロウ（グー・メイン）
+##### ツインブロウ（グー・メイン・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a one-two combo: the first jab has just landed and the second straight punch is hitting home, the afterimage of the first fist still hanging in the air; the rival, a stocky guy with a buzz cut, staggers back. Camera: three-quarter view from behind the fighter, both fighters fully in the picture. Place: a riverbank at sunset with tall grass blowing in the wind. The glow and energy of the move are red and orange. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: a one-two combo: the left jab is snapping back while the right straight punch shoots out; a ring of red fire circles each fist. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: strict side view (profile), full body from head to feet, both arms stretched along one horizontal line. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_twin_blow.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真横（横顔）。2つの拳が横一列。ファイル名：UI/Arts/art_twin_blow.png
 
-##### クレセントナックル（グー・メイン）
+##### サンライズナックル（グー・メイン・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a hooking punch swings in a wide arc and leaves a crescent-shaped trail of red light as it slams into the side of the rival's guard; the rival is a tall fighter with a long ponytail. Camera: low angle from the ground, looking up at both fighters. Place: a rooftop at night with a huge full moon behind them. The glow and energy of the move are red and orange. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: a rising sun of orange light blazes inside his clenched fist and a pillar of orange-gold light shoots upward from it. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: worm's-eye view from directly below his fist, which is thrust straight up toward the top of the picture. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_crescent_knuckle.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真下からのあおり。突き上げた拳の後ろに太陽。ファイル名：UI/Arts/art_sunrise_knuckle.png
 
-##### ブレイクショット（グー・メイン）
+##### フロストジャブ（グー・メイン・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a punch smashes straight through the rival's crossed-arm guard, which breaks open with a burst of sparks like shattering glass; the rival is a confident fighter in a varsity jacket, now shocked. Camera: dramatic close-up over the fighter's shoulder, the broken guard right in front of the camera. Place: inside a game arcade with colorful neon lights and rows of machines. The glow and energy of the move are red and orange. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: his jab lands on the rival's raised forearm, and from the point of impact ice spreads over the rival's arm with bursts of icy blue mist. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: over the rival's shoulder: the rival's back and shoulder are large in the near foreground, cut off at the bottom edge, and the hero faces the viewer. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_break_shot.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手の肩ごし（相手の背中が手前に大きく）。主人公はこちら向き。ファイル名：UI/Arts/art_frost_jab.png
 
-##### バスターナックル（グー・サブ）
+##### バスターナックル（グー・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a heavy full-power straight punch lands in the rival's stomach; a huge round shockwave ring blasts out of his back and his feet lift off the ground; the rival is a big muscular man in a tank top. Camera: wide shot from slightly above and behind the fighter. Place: a station square at noon, with pigeons scattering into the sky. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: his punch turns into a gigantic crimson fist of fire, several times bigger than his body, blasting forward and taking up half of the picture. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: full-body wide shot from the front-left at a three-quarter angle. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_buster_knuckle.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：斜め前からの全身の引き。炎の拳が絵の半分。ファイル名：UI/Arts/art_buster_knuckle.png
 
-##### ライジングブロウ（グー・サブ）
+##### ブレイズナックル（グー・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: an uppercut launches the rival high into the air, and a pillar of red light shoots up to the sky behind him; the rival is a wiry fighter in a track jacket. Camera: extreme low angle from the ground, looking almost straight up. Place: an empty parking lot under a bright blue summer sky with tall white clouds. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: his whole arm cracks open like glowing red magma up to the shoulder, burning even himself, as he punches down; a small round patch of shattered ground with radiating red cracks lies under his feet and fades out. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: bird's-eye view looking straight down from directly above his head. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_rising_blow.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真上から見下ろし。足元に放射状のひび。ファイル名：UI/Arts/art_blaze_knuckle.png
 
-##### リベンジブロウ（グー・サブ）
+##### リベンジブロウ（グー・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: scuffed and battered, the fighter rises from one knee and counterpunches as a dark red aura flares up around him; the rival, a smug tall man in a long coat who was sure he had won, looks shocked. Camera: low shot from behind the fighter, the rival towering above. Place: a street in heavy rain at night, water splashing up. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: he springs up from a crouch that looks like he was about to fall, throwing a rising uppercut; red lightning bolts crackle around his fist and his torn clothes flap. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: ground-level camera at his feet looking up, very low and tilted. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_revenge_blow.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：地面すれすれの低い位置から見上げる。ファイル名：UI/Arts/art_revenge_blow.png
 
-##### ガトリングラッシュ（グー・サブ）
+##### アイアンガード（グー・サブ・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a rapid barrage of dozens of punches: countless fist afterimages hit the rival all at once and he cannot even raise his arms; the rival is a fighter with a bandana. Camera: straight-on from right behind the fighter, the fists filling the picture. Place: a tournament ring under a single bright spotlight, with a dark crowd around it. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: he blocks with both forearms crossed in front of him, his hands making fists, and a large orange shield emblem of glowing steel appears in front of his arms; the rival's fist, coming in from the bottom-left corner, is stopped dead by the shield with orange sparks. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: tight close-up from the front on his crossed forearms; his face is half hidden behind his arms. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_gatling_rush.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：正面のアップ。交差した腕と盾の紋章。ファイル名：UI/Arts/art_iron_guard.png
 
-##### ブレイズナックル（グー・サブ）
+##### バーニングソウル（グー・サブ・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a punch wrapped in roaring flames blows the rival back, the fire spreading out in a fan behind him; the rival is a fighter in a summer festival happi coat. Camera: tilted diagonal camera (Dutch angle) for a sense of chaos. Place: a summer festival street at night with paper lanterns and food stalls. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: he roars with both fists clenched at his sides, and golden-orange fighting spirit erupts from his whole body like a huge bonfire, his hair and shirt blown upward. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: symmetrical front view of his whole body from a slightly low angle. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blaze_knuckle.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真正面の全身。少しあおり、左右対称。ファイル名：UI/Arts/art_burning_soul.png
 
-##### アイアンガード（グー・サブ）
+##### グラビティブロウ（グー・サブ・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: the fighter blocks the rival's massive punch with his raised fist and forearm, which shine like polished steel; sparks fly at the point of impact and the ground cracks under his feet; the rival is a huge brawler. Camera: close-up from the side and slightly behind the fighter. Place: under a highway overpass with big concrete pillars. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: a black-violet sphere of gravity forms at the tip of his punch, and the rival's aura is sucked into it as violet streams spiraling inward. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: high over-the-shoulder view from above and behind his right shoulder, looking down past him. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_iron_guard.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：右肩の後ろ上から（俯瞰の肩ごし）。ファイル名：UI/Arts/art_gravity_blow.png
 
-##### クラッシュブロウ（グー・サブ）
+##### フォレストブロウ（グー・サブ・緑）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: a hammer punch slams downward; the rival jumps back at the last moment and the fist smashes the ground into a crater with rocks flying up; the rival is a nimble fighter in a cap. Camera: high angle from above, looking down at the crater. Place: a dusty construction site with steel beams and a crane. The glow and energy of the move are red and orange. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: fresh green leaves and wind whirl around his fist as he punches, and the cuts on his arm glow green and close up. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are emerald green and fresh leaf green; this color dominates the picture.
+
+Camera: medium shot of his upper body from the front-right with the camera tilted about 20 degrees (dutch angle). Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_crash_blow.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：斜め前の上半身。画面を20度かたむける。ファイル名：UI/Arts/art_forest_blow.png
 
-##### ファイナルインパクト（グー・スペシャル）
+##### ファイナルインパクト（グー・スペシャル・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: the fighter's final punch meets the rival's punch head-on, and the collision creates a gigantic explosion of red and gold light with layered shockwave rings that blow the clouds away; the rival is a champion-like fighter with a cape-like jacket. Camera: epic wide shot, both fighters small against the giant explosion. Place: the top of a mountain pass at dusk. The glow and energy of the move are red and orange. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: his falling punch becomes a crimson meteor wrapped in fire, trailing a long red tail; huge chunks of broken ground fly up around the impact point below him. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: extreme high-angle view from far above: he dives head-first downward, away from the viewer, with his fist leading. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_final_impact.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：はるか上から見下ろし。主人公が下へ急降下。ファイル名：UI/Arts/art_final_impact.png
 
-##### リバーサルストライク（グー・スペシャル）
+##### グレイシャルインパクト（グー・スペシャル・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: caught in the rival's overwhelming dark attack, the fighter breaks out of the shadow with a blazing fist, and light tears the darkness apart behind him; the rival is a menacing fighter surrounded by a dark aura. Camera: low angle with strong backlight, the fighter as a dark silhouette edged with light. Place: a huge stadium at night with searchlight beams crossing the sky. The glow and energy of the move are red and orange. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: he punches the ground and a row of giant pale-blue ice pillars bursts up toward the rival, freezing the rival halfway inside the ice. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: wide full-body shot from a low side angle. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reversal_strike.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：低い真横からの全身の引き。氷の柱が並ぶ。ファイル名：UI/Arts/art_glacial_impact.png
 
-##### ブレイジングラッシュ（グー・スペシャル）
+##### オーバードライブ（グー・スペシャル・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: the fighter dashes forward through a rain of blazing fist-shaped meteors that pour down on the rival like a meteor shower; the rival tries to run. Camera: far behind and above the fighter, looking out over the city. Place: a city street at twilight, with the skyline glowing orange. The glow and energy of the move are red and orange. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: his whole body shines like a golden sun with orange flames of light, and a ring of orange-gold energy spins around him. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: extreme low-angle heroic shot from directly in front, looking up at him. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blazing_rush.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真正面の超あおり（ヒーローの構図）。ファイル名：UI/Arts/art_overdrive.png
 
-##### タイタンブレイカー（グー・スペシャル）
+##### イクリプスブロウ（グー・スペシャル・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes rock (a tightly clenched fist), and that hand is the focal point of the picture. The moment: with a single punch, a giant phantom fist of red light as big as a building forms behind the fighter's fist and smashes the rival together with the stone pillars around him. Camera: low wide angle, the phantom fist towering into the sky. Place: old stone ruins on a hill under dark storm clouds. The glow and energy of the move are red and orange. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes rock: a tightly clenched fist, and that hand is easy to see. The move: behind them hangs a black sun with a violet ring of fire like a solar eclipse, and the strength of the punched rival flows into the hero's fist as violet light. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: back view of the hero facing the rival; the rival faces the viewer on the far side. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_titan_breaker.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：主人公の後ろ姿。相手はこちら向き。後ろに黒い日食の輪。ファイル名：UI/Arts/art_eclipse_blow.png
 
-#### アーツの絵（チョキ）
+#### アーツの絵（チョキ）：背景は真っ白で作る（あとで透明にする）・何も貼らない・画角は全部ちがう
 
-##### エッジスラッシュ（チョキ・メイン）
+##### エッジスラッシュ（チョキ・メイン・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter flicks his V-sign fingers across and a single sharp golden slash line cuts the air right past the rival's cheek; a few strands of the rival's hair are cut and float away; the rival is a cool fighter with glasses. Camera: close-up over the fighter's shoulder. Place: a quiet train platform in the evening, a train passing in a blur. The glow and energy of the move are yellow and gold. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: two crimson blades of light extend from his two fingers and leave one long red slash trail straight across the whole picture. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: wide side view, the hero mid-dash from left to right with his whole body in the picture. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_edge_slash.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真横の引き。駆け抜けた刃の軌跡が横一直線。ファイル名：UI/Arts/art_edge_slash.png
 
-##### ニードルショット（チョキ・メイン）
+##### ジグザグエッジ（チョキ・メイン・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter flicks his V-sign fingers and fires glowing golden needles that pin the rival's sleeve to the wooden wall behind him; the rival is a fighter in a baseball jacket. Camera: three-quarter view from behind the fighter. Place: a covered shopping street with closed shutters at night. The glow and energy of the move are yellow and gold. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: a red slash that bends sharply in a zigzag like lightning crackles from his two fingers. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: low angle from the front-right, composition along a strong diagonal. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_needle_shot.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：右斜め下からのあおり。対角線の構図。ファイル名：UI/Arts/art_zigzag_edge.png
 
-##### ジグザグエッジ（チョキ・メイン）
+##### ニードルショット（チョキ・メイン・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter dashes past the rival in a zigzag, leaving a lightning-shaped golden slash trail; the rival spins around too late; the rival is a fighter in a sports jersey. Camera: top-down bird's-eye view. Place: a big pedestrian crossing at night with car headlights streaking. The glow and energy of the move are yellow and gold. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: dozens of thin icy-blue needles shoot from his fingertips straight toward the viewer. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: first-person view through the rival's eyes: the hero stands facing the viewer at mid distance. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_zigzag_edge.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手の目線（主観）。針がこちらへ飛んでくる。ファイル名：UI/Arts/art_needle_shot.png
 
-##### スピリットカット（チョキ・メイン）
+##### スピリットカット（チョキ・メイン・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the V-sign fingers slice through the rival's glowing fighting-spirit aura, which splits and scatters into sparkles; the rival's eyes go wide; the rival is a serious fighter with a headband. Camera: close over-the-shoulder shot. Place: a stone path lined with stone lanterns at dusk. The glow and energy of the move are yellow and gold. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: a translucent violet blade slices only through the violet aura around the rival, not his body; the cut aura scatters like torn violet smoke. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: high angle from above and in front, about 60 degrees down. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_spirit_cut.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：斜め上前からの俯瞰（60度）。ファイル名：UI/Arts/art_spirit_cut.png
 
-##### バインドスレッド（チョキ・サブ）
+##### バインドスレッド（チョキ・サブ・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: golden threads shoot from the fighter's fingertips and wrap around the rival's arms and legs, stopping him mid-step; the rival is a fast fighter with spiky hair. Camera: wide shot from behind the fighter. Place: an electronics town street at night with tangled overhead power lines and glowing shop lights. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: glowing violet threads shoot from his two fingers and spread like a spider web, sewing the rival's arms in mid-air. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: wide full-body shot of both of them, straight on. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_bind_thread.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：引きの全身。糸がクモの巣のように広がる。ファイル名：UI/Arts/art_bind_thread.png
 
-##### ブリーディングエッジ（チョキ・サブ）
+##### クロスカッター（チョキ・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: a deep diagonal slash cuts across the rival's guard and leaves glowing red-gold slash marks hanging in the air; the rival is knocked back, his jacket torn; the rival is a fighter in a leather jacket. Camera: dramatic diagonal composition, the slash marks crossing the picture. Place: a rooftop parking lot in the rain at night. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: a cross-shaped crimson slash spins as it flies forward from his crossed two-finger blades. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: straight front view: an X-shaped slash flies at the viewer, the hero behind it at mid distance. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_bleeding_edge.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真正面。X の刃がこちらへ。ファイル名：UI/Arts/art_cross_cutter.png
 
-##### クロスカッター（チョキ・サブ）
+##### フロストバイト（チョキ・サブ・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter crosses his V-sign fingers and two huge glowing slashes form a big X that hits the rival; the rival is a heavy fighter with a beard. Camera: straight-on from behind the fighter, the X in the center. Place: a riverbank under an iron railway bridge at sunset. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: where the slash passed, ice crystals spread across the rival's body in a pale-blue line, slowly freezing him. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: three-quarter rear view of the hero just after the follow-through, the rival in front of him. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_cross_cutter.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：主人公の斜め後ろ。振り抜いたあと。相手は凍っていく。ファイル名：UI/Arts/art_frostbite.png
 
-##### ソウルリッパー（チョキ・サブ）
+##### ミストシザー（チョキ・サブ・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the rival fires a ball of energy and the fighter's V-sign fingers rip it cleanly in two; the halves fly past on both sides; the rival is a fighter in a long scarf. Camera: low angle from behind the fighter. Place: a dark warehouse with beams of light through broken windows. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: light-blue mist swirls around the rival, and several translucent phantom copies of the hero appear in the mist with their two-finger blades, confusing the rival. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: side view at eye level, mid distance. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_soul_ripper.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：横から。霧の中に幻の主人公が何人も。ファイル名：UI/Arts/art_mist_scissor.png
 
-##### クイックシザー（チョキ・サブ）
+##### クイックシザー（チョキ・サブ・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: faster than the eye can follow, the fighter is already standing behind the rival with his V-sign fingers raised, and only now a golden flash cuts across where the rival stands; the rival is a fighter in a cap, frozen mid-step. Camera: wide side view, the two fighters back to back. Place: a field of tall summer grass with the wind blowing. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: orange afterimages of the hero curve around in an arc behind him as he moves in an instant. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: extreme close-up of his V-sign hand in sharp focus in the near foreground, his body slightly blurred behind it. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_quick_scissor.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：二本指の手を手前に大きくピント、残像が後ろへカーブ。ファイル名：UI/Arts/art_quick_scissor.png
 
-##### シャドウステッチ（チョキ・サブ）
+##### シャドウステッチ（チョキ・サブ・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: with a needle of light the fighter pulls a thread of shadow and stitches the rival's long shadow to the ground, so the rival cannot move; the rival is a fighter in a coat. Camera: high angle looking down at the long shadows. Place: a quiet street at sunset with very long shadows. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: the hero stabs violet blades of light into the rival's shadow and sews it to the floor, so the rival cannot move. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: camera lying on the floor: the rival's long shadow stretches toward the viewer and both figures stand beyond it. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shadow_stitch.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：床に寝かせたカメラ。相手の影がこちらへ伸びる。ファイル名：UI/Arts/art_shadow_stitch.png
 
-##### ブレードダンス（チョキ・サブ）
+##### リーフカッター（チョキ・サブ・緑）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter spins, and several thin golden blades of light swirl around him like a dance, deflecting the rival's punches; the rival is a fighter with braided hair. Camera: from above at an angle, the circle of blades clear. Place: a plaza with a fountain at night. The glow and energy of the move are yellow and gold. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: a tornado of green leaves turns into blades around him, and the leaves that remain wrap his body in a soft green light. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are emerald green and fresh leaf green; this color dominates the picture.
+
+Camera: wide shot from slightly above, the hero at the center. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_blade_dance.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：少し上からの引き。葉の竜巻の中心に主人公。ファイル名：UI/Arts/art_leaf_cutter.png
 
-##### ギロチンエッジ（チョキ・スペシャル）
+##### ギロチンエッジ（チョキ・スペシャル・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: a gigantic golden blade of light falls from the sky like a guillotine toward the rival, who looks up in shock; the fighter's V-sign hand is raised high, calling it down. Camera: extreme low angle, the giant blade filling the sky. Place: a deserted highway under a thunderstorm, lightning in the clouds. The glow and energy of the move are yellow and gold. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: a gigantic crimson blade of light, many times his size, appears above him and swings straight down as he lowers his two fingers. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: extreme worm's-eye view looking straight up at him. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_guillotine_edge.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真下から見上げる超あおり。頭上に巨大な赤い刃。ファイル名：UI/Arts/art_guillotine_edge.png
 
-##### サウザンドニードル（チョキ・スペシャル）
+##### サウザンドニードル（チョキ・スペシャル・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: countless glowing needles fill the sky like a storm of shooting stars, all aimed at the rival far below. Camera: very wide shot from behind the fighter. Place: a mountain pass at night under a sky full of stars. The glow and energy of the move are yellow and gold. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: thousands of icy-blue needles float in the air above the rival and rain down on him. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: high angle from above and behind the hero, looking down at the rival below. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_thousand_needle.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：針の上から相手を見下ろす高い俯瞰。ファイル名：UI/Arts/art_thousand_needle.png
 
-##### シャドウバインド（チョキ・スペシャル）
+##### シャドウバインド（チョキ・スペシャル・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: huge chains and threads of shadow erupt from the ground and bind the rival in midair, lit by glowing golden circles of light with no letters or symbols. Camera: low dramatic angle, the bound rival above. Place: an abandoned amusement park at night with a dark Ferris wheel. The glow and energy of the move are yellow and gold. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: countless violet threads rise from the rival's own shadow and wrap him up, and the rival's aura drains away into the threads. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: front view of the rival, bound and struggling in the foreground; the hero stands behind him, raising his two fingers. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shadow_bind.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手が手前でこちら向き、主人公は相手の後ろ。ファイル名：UI/Arts/art_shadow_bind.png
 
-##### タイムスライサー（チョキ・スペシャル）
+##### タイムスライサー（チョキ・スペシャル・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes scissors (a V sign with the index and middle fingers, used like two blades), and that hand is the focal point of the picture. The moment: the fighter slashes and time itself freezes: falling raindrops stop in midair, and a gigantic glowing clock face with no numbers behind the rival is cut cleanly in half. Camera: symmetrical shot from straight behind the fighter. Place: a city intersection in the rain at night. The glow and energy of the move are yellow and gold. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes scissors: a V sign with only the index and middle fingers straight, used like two blades, and that hand is easy to see. The move: he slices the giant golden clock face in two along a diagonal, and orange-gold gears and clock hands fly apart. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: the hero seen through a giant clock face that fills the picture in front of him. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_time_slicer.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：大きな時計の文字盤ごし。斜めに切り裂く。ファイル名：UI/Arts/art_time_slicer.png
 
-#### アーツの絵（パー）
+#### アーツの絵（パー）：背景は真っ白で作る（あとで透明にする）・何も貼らない・画角は全部ちがう
 
-##### パームショット（パー・メイン）
+##### パームショット（パー・メイン・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: an open palm strike hits the rival's chest and a round blue shockwave bursts out of his back; the rival is a fighter in a tracksuit. Camera: close-up over the fighter's shoulder. Place: a training gym with hanging sandbags. The glow and energy of the move are blue and cyan. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: crimson shockwave rings spread out from the center of his palm. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: extreme close-up: his open palm fills the foreground, his face and body small and slightly out of focus behind it. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_palm_shot.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：掌が手前いっぱいの極端なアップ。ファイル名：UI/Arts/art_palm_shot.png
 
-##### シールドパーム（パー・メイン）
+##### シールドパーム（パー・メイン・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter holds up his open palm and a round translucent blue shield catches the rival's punch with a ripple; the rival is a fighter with dyed blond hair. Camera: three-quarter view from the side and behind. Place: a bus stop in the rain. The glow and energy of the move are blue and cyan. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a shield of orange hexagons of light assembles in front of his open palm and stops the rival's punch. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: from the rival's side: the rival's fist is large in the near foreground, hitting the shield, and the hero is behind the shield. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_shield_palm.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手の拳の側から。相手の拳が手前。ファイル名：UI/Arts/art_shield_palm.png
 
-##### プッシュウェーブ（パー・メイン）
+##### プッシュウェーブ（パー・メイン・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter pushes his palm forward and a wave of rushing wind sends the rival sliding back, dust and leaves flying; the rival is a short, tough fighter. Camera: wide low shot. Place: a dirt path along a river in the afternoon. The glow and energy of the move are blue and cyan. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: he pushes both open palms forward and an orange wave of energy pushes the rival's attack back toward him. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: wide horizontal side view with both of them in the picture. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_push_wave.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真横の横長の引き。波が右へ押し出す。ファイル名：UI/Arts/art_push_wave.png
 
-##### ブリーズパーム（パー・メイン）
+##### ブリーズパーム（パー・メイン・緑）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter steadies his breathing with his open palm held calmly forward; a gentle blue-green breeze with leaves and small sparkles heals his scrapes while the rival hesitates; the rival is a fighter in a hoodie. Camera: over-the-shoulder shot. Place: a park under big trees in the morning sunlight. The glow and energy of the move are blue and cyan. This is a basic move: the moment is quick and sharp, and the shot is fairly close and tight. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a gentle emerald-green wind flows from his open palm and wraps around his own body, and small green lights rise from him. This is a basic move: a quick, sharp moment.
+
+Main color: the whole effect, the glow and the accents are emerald green and fresh leaf green; this color dominates the picture.
+
+Camera: high angle from above and behind the hero, looking over his back. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_breeze_palm.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：主人公の後ろ上から（背中ごしの俯瞰）。ファイル名：UI/Arts/art_breeze_palm.png
 
-##### オーラパーム（パー・サブ）
+##### オーラパーム（パー・サブ・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: a blue aura blazes upward from the fighter's open palm like flames, so strong that the rival raises his arms to shield his face; the rival is a fighter in a long coat. Camera: low angle. Place: a rooftop in strong wind with the city behind. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: golden-orange aura burns on both of his open palms and the air ripples around his hands. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: low angle from the front with both open palms large in the near foreground. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_aura_palm.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：下から。両手の平が手前に大きく。ファイル名：UI/Arts/art_aura_palm.png
 
-##### ドレインハンド（パー・サブ）
+##### ドレインハンド（パー・サブ・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter's open palm pulls streams of glowing blue particles out of the rival, who weakens and drops to one knee; the rival is a muscular fighter. Camera: side view from behind the fighter. Place: a dim underground passage with fluorescent lights. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: the hero's open palm touches the rival's chest, and violet streams of light flow from the rival into his palm. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: close-up profile two-shot of both of their faces and shoulders, the hero's eyes hidden by his bangs. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_drain_hand.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：二人の横顔のアップ（主人公の目は前髪で隠す）。ファイル名：UI/Arts/art_drain_hand.png
 
-##### ツイストスロー（パー・サブ）
+##### ツイストスロー（パー・サブ・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter catches the rival's punch with his open hand and twists, flipping the rival through the air in a spiral of blue energy; the rival is a fighter in a tank top. Camera: dynamic overhead shot. Place: a sandy beach at noon with waves. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: he grabs the rival with an open hand and throws him, and a light-blue water tornado swirls around the rival in a spiral. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: top-down view from directly above both of them. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_twist_throw.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真上から。渦の模様。ファイル名：UI/Arts/art_twist_throw.png
 
-##### リフレクトウォール（パー・サブ）
+##### グラウンドスマッシュ（パー・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: a hexagonal mirror-like barrier appears in front of the fighter's palm and bounces the rival's energy beam straight back at him; the rival is a fighter with a mohawk. Camera: from right behind the fighter. Place: a multi-story parking garage at night. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a glowing crimson crack shoots across a small slab of broken ground from his palm toward the viewer, with chunks of rock flying. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: ground-level close shot at his palm as it slams the ground, the crack running toward the viewer. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reflect_wall.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：手が地面を叩くところの地面の高さ。ひびが手前へ。ファイル名：UI/Arts/art_ground_smash.png
 
-##### グラウンドスマッシュ（パー・サブ）
+##### ラストスタンド（パー・サブ・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter slams his open palm into the ground; the earth cracks in a line and rocks burst up under the rival's feet, knocking him off balance; the rival is a big fighter in work clothes. Camera: low wide angle close to the ground. Place: a dry riverbed full of stones. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: battered with torn clothes, he still stands with one open palm raised forward, and crimson flames of fighting spirit rise from his back. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: low three-quarter rear view of his whole body. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_ground_smash.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：低い位置からの斜め後ろの全身。ファイル名：UI/Arts/art_last_stand.png
 
-##### ラストスタンド（パー・サブ）
+##### フローズンパーム（パー・サブ・水色）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: battered and barely standing, the fighter raises his scraped open palm firmly, a bright blue aura blazing defiantly, facing three rivals who surround him. Camera: low shot from behind the fighter. Place: a back street at dusk. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: where his open hand grips, pale-blue frost and ice crystals spread over the rival's forearm and freeze it stiff. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are light icy blue and cyan (a clear, saturated light blue, never white); this color dominates the picture.
+
+Camera: macro close-up on the rival's forearm gripped by the hero's open hand. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_last_stand.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手の腕のアップ（つかんだ手と霜）。ファイル名：UI/Arts/art_frozen_palm.png
 
-##### ミラーグラップ（パー・サブ）
+##### スプリングヒール（パー・サブ・緑）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter's palm presses against the rival's palm; a sheet of glowing glass appears between them and the rival's own move is reflected back at him; the rival is a fighter in a white jacket. Camera: close side view from behind the fighter. Place: a glass-walled station corridor at night. The glow and energy of the move are blue and cyan. This is a strong move: the impact is big and the rival is clearly overwhelmed. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a spring of glowing green water rises in a spiral from his feet and wraps around him, healing him. This is a strong move: the effect is big and powerful.
+
+Main color: the whole effect, the glow and the accents are emerald green and fresh leaf green; this color dominates the picture.
+
+Camera: eye-level side view of his whole body. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_mirror_grapple.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：目の高さの真横。水のらせんが上へ。ファイル名：UI/Arts/art_spring_heal.png
 
-##### ギガントスロー（パー・スペシャル）
+##### ギガントスロー（パー・スペシャル・赤）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter grabs the rival and hurls him high into the sky; a giant phantom hand of blue light and a huge whirlwind carry the rival up through the clouds. Camera: from the ground looking up. Place: a wide open field under a vast sky. The glow and energy of the move are blue and cyan. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a giant crimson phantom hand, as big as a building, appears behind his open palm and hurls the rival high into the air. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are crimson red and scarlet; this color dominates the picture.
+
+Camera: very wide shot with lots of vertical space, the hero at the bottom and the rival thrown high near the top. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_gigant_throw.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：とても引いた全身。相手が上へ放り投げられる。ファイル名：UI/Arts/art_gigant_throw.png
 
-##### リバーサルスロー（パー・スペシャル）
+##### グランドドレイン（パー・スペシャル・紫）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter sweeps his palm in a giant circle of light and flips the rival upside down, and the whole scenery, buildings and sky, seems to turn upside down with him. Camera: rotated, tilted camera. Place: a downtown street at noon. The glow and energy of the move are blue and cyan. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a huge violet magic circle (only geometric shapes, no letters) glows under both of them, and the rival's strength is drawn up out of it into the hero's palm. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are violet and deep purple; this color dominates the picture.
+
+Camera: high diagonal angle from above and to the side. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_reversal_throw.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：斜め上から。魔法陣が楕円に見える。ファイル名：UI/Arts/art_grand_drain.png
 
-##### グランドドレイン（パー・スペシャル）
+##### イージスウォール（パー・スペシャル・オレンジ）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: the fighter plants his palm on the ground and a gigantic vortex of glowing light swirls in from every direction, dragging the rival toward it. Camera: high bird's-eye view of the spiral. Place: a wide plaza at night. The glow and energy of the move are blue and cyan. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: an enormous golden-orange wall of shields rises in front of the hero's raised open palm and bounces back every attack; the hero is visible through the translucent wall. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are bright orange and gold; this color dominates the picture.
+
+Camera: from behind the rival, looking up at a huge wall in front of him. The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_grand_drain.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：相手の側から見上げる。巨大な金色の壁。ファイル名：UI/Arts/art_aegis_wall.png
 
-##### イージスウォール（パー・スペシャル）
+##### ライフブルーム（パー・スペシャル・緑）
 
 ```
-A dramatic battle scene illustration for a card in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment in the middle of a fight, full of tension and impact, so anyone can feel the speed, power and danger even without knowing the name of the move. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines, flying dust and debris. Cool and intense, not cute, not childish, not chibi. In this game, fighters attack with the hand shapes of rock-paper-scissors. The fighter using the move is a young man seen from behind or over his shoulder, so his face is never shown: messy black hair, a dark navy short-sleeved shirt worn open over a white T-shirt, black pants, bare hands with no gloves and no accessories. His hand clearly makes paper (an open palm with all five fingers spread), and that hand is the focal point of the picture. The moment: an enormous blue shield wall of layered hexagons rises in front of the fighter's raised palm and blocks a colossal attack from the rival; the impact lights up the whole sky. Camera: wide shot from behind the fighter. Place: the finals stage of a big tournament in a stadium at night. The glow and energy of the move are blue and cyan. This is an ultimate finishing move: an overwhelming, spectacular scene where the move dominates the whole picture and changes the scenery around it. Square 1:1 picture; the scene fills the whole picture edge to edge, with no frame and no white border. No blood. No text, no letters, no numbers, no logos, no signs with writing, no UI.
+A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed lines. Cool and intense, not cute, not chibi. The fighter is the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants. Bare hands, no gloves, no accessories. His face may be seen, but his eyes are always hidden by his bangs.
+
+His hand clearly makes paper: an open palm with all five fingers spread, and that hand is easy to see. The move: a gigantic flower of green light blooms from his two open palms, and glowing petals swirl around him. This is an ultimate finishing move: overwhelming and spectacular, the effect is huge.
+
+Main color: the whole effect, the glow and the accents are emerald green and fresh leaf green; this color dominates the picture.
+
+Camera: symmetrical straight front view of his whole body. Draw only the hero and the effect of the move; no rival, no other people.
+
+BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate clearly from the white, and do not use white or very pale glows.
+
+Square 1:1 picture. No blood. No text, no letters, no numbers, no logos, no UI.
 ```
 
-何も貼らずに送る（前の絵を貼ると構図までまねされて、全部同じ絵になるため）。ジャケッチでアーツを選んだときの、右の詳細の大きな絵。名前はまだ案。ファイル名：UI/Arts/art_aegis_wall.png
+何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。画角：真正面の左右対称。花が絵の半分。ファイル名：UI/Arts/art_life_bloom.png
 
 ### 曲（BGM）
 

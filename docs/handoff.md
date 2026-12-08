@@ -573,7 +573,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **さらに 2026-12-08、背景なし・ふちなしに決めた**（本人「ふちなし、透過でなんとかなるかも」）。場所まで描いた四角い絵は画面で浮いて、枠を付けても「どれも微妙」だったため。**背景が透明な絵**で、今の素手の絵と同じように画面に直接のせる。**角を丸くしたり、枠の線や背景の板を付けたりはしないでほしい**（見比べのページ：https://claude.ai/artifact/AhurB6EDtLHWuV6mKejBno の 12 番）
 - 置き場所：`Assets/Art/UI/Arts/art_<アーツの id>.png`。1024×1024 の正方形で、まわりは透明（絵は正方形のまん中に、縦横の長い方いっぱいに収めてある）。詳細の枠に、切り詰めずに入れる今の出し方のままでいい。バトルの画面の右下の詳細にも、同じ絵を同じように出せるとうれしい（今は手の絵のところ）
 - 前に入れた `art_rapid_blow.png`（腕だけの絵）は消した。**今は1枚もない**。届きしだい同じ場所に入れる。絵がないアーツは、今までどおりの出し方にしてほしい
-- id は arts-plan.md の表の英語の id（例：`rapid_blow`・`final_impact`）。アーツを weapons.json に入れるときにそろえる
+- id は `DevTools/ArtsBook/arts.json` の英語の id（45個。2026-12-08 に技の試案とプロンプトができた）。アーツを weapons.json に入れるときにそろえる。今の9個は、`JakecchiScreen.ArtsPictureIds` の表に足してもらえると、絵が届きしだい出る：`wp_gu_jab`→`rapid_blow`、`wp_gu_straight`→`buster_knuckle`、`wp_gu_knuckle`→`final_impact`、`wp_choki_cut`→`edge_slash`、`wp_choki_bind`→`bind_thread`、`wp_choki_scissors`→`guillotine_edge`、`wp_pa_push`→`palm_shot`、`wp_pa_harite`→`aura_palm`、`wp_pa_yorikiri`→`gigant_throw`
 
 ## 物語で決まったこと（要約）
 
