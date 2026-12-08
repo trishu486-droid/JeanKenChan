@@ -29,9 +29,7 @@
     "trigger": "firstStrike",
     "percent": 60,
     "obtain": {
-      "type": "levelUp",
-      "hand": "gu",
-      "level": 5
+      "type": "event"
     }
   },
   {
@@ -42,9 +40,7 @@
     "trigger": "criticalUp",
     "amount": 10,
     "obtain": {
-      "type": "levelUp",
-      "hand": "choki",
-      "level": 5
+      "type": "event"
     }
   },
   {
@@ -55,9 +51,7 @@
     "trigger": "winHeal",
     "amount": 8,
     "obtain": {
-      "type": "levelUp",
-      "hand": "pa",
-      "level": 5
+      "type": "event"
     }
   },
   {

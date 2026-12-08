@@ -165,9 +165,9 @@ namespace JeanKenChan.Core.Data
             foreach (var ability in database.AbilityList)
             {
                 var obtain = ability.Obtain;
-                if (obtain != null && obtain.Type == "levelUp" && !obtain.Hand.HasValue)
+                if (obtain != null && obtain.Type == "levelUp")
                 {
-                    errors.Add("特殊能力 " + ability.Id + ": レベルアップで覚えるなら \"hand\" が必要です。");
+                    errors.Add("チャーム " + ability.Id + ": チャームはレベルアップでは手に入りません（イベントで渡してください）。");
                 }
             }
 

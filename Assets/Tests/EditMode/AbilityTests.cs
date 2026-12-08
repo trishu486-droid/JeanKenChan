@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
@@ -222,8 +223,21 @@ namespace JeanKenChan.Tests
             Assert.That(progress.OwnedAbilityIds, Does.Contain("ab_hitoiki"));
             Assert.That(progress.OwnedAbilityIds, Does.Not.Contain("ab_senkou"));
 
-            progress.Stats[Hand.Gu].Level = 5;
-            Assert.That(AbilityUnlockService.GrantByLevel(database.AbilityList, progress)[0].Id, Is.EqualTo("ab_senkou"));
+            foreach (var hand in new[] { Hand.Gu, Hand.Choki, Hand.Pa })
+            {
+                progress.Stats[hand].Level = 10;
+            }
+
+            Assert.That(AbilityUnlockService.GrantByLevel(database.AbilityList, progress), Is.Empty, "チャームはレベルアップでは手に入らない");
+            Assert.That(database.AbilityList.Where(a => a.Obtain?.Type == "levelUp"), Is.Empty);
+        }
+
+        [Test]
+        public void レベルアップで手に入るチャームは読み込みでエラーになる()
+        {
+            var database = GameDataFilesTests.Load();
+            database.Ability("ab_hitoiki").Obtain = new WeaponObtain { Type = "levelUp", Hand = Hand.Gu, Level = 5 };
+            Assert.That(() => GameDatabaseLoader.Validate(database), Throws.Exception.With.Message.Contains("ab_hitoiki"));
         }
 
         [Test]

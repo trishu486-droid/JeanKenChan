@@ -428,7 +428,6 @@ namespace JeanKenChan.Core
                 finish.UnlockedAbilityList.Add(Database.Ability(abilityId));
             }
 
-            finish.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             var afterId = playerWon ? visit.Event.WinDialogueId : visit.Event.LoseDialogueId;
             if (afterId != null)
             {
@@ -476,7 +475,6 @@ namespace JeanKenChan.Core
                 result.Training = TrainingService.Train(Progress, place);
                 result.UnlockedWeaponList.AddRange(
                     WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
-                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             }
 
             Phase = DayPhase.AfterAction;
@@ -561,7 +559,6 @@ namespace JeanKenChan.Core
                 }
 
                 result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
-                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             }
 
             result.DateHeroine = heroineId;
@@ -655,7 +652,6 @@ namespace JeanKenChan.Core
 
                 // イベントのごほうびでレベルが上がった場合も、新しいウェポンを配る
                 result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
-                result.UnlockedAbilityList.AddRange(AbilityUnlockService.GrantByLevel(Database.AbilityList, Progress));
             }
 
             foreach (var weaponId in result.EventOutcome.GrantedWeaponIds)
