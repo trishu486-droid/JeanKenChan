@@ -8,6 +8,7 @@ manifest.json の形:
      "concepts": {"battle": "path/to/battle.jpg", ...},
      "ui": {"lime_phone": "path/to/phone.jpg"},   # UI の部品。まわりの背景だけ透明にして（中の白は残す）、絵のまわりで切る
      "variants": {"ribbon": {"smile": "path/to/smile.jpg", "staff_normal": "...", "chibi": "..."}},
+     "arts": {"rapid_blow": "path/to/rapid_blow.jpg"},   # アーツの絵。白い背景を透明にして 1024 の正方形に収める
      "keepEnclosed": []}   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
 
 - 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
@@ -15,6 +16,7 @@ manifest.json の形:
 - 背景は PNG にして Assets/Art/Backgrounds/<id>.png に置く
 - 画面イメージ（見た目の参考）は Art/Concept/ に置く
 - UI の部品は Assets/Art/UI/<id>.png に置く（スマホの白い画面のように、囲まれた白は消さない）
+- アーツの絵は背景を透明にして Assets/Art/UI/Arts/art_<id>.png に置く（1024×1024、ふちなし）
 """
 import json
 import shutil
@@ -36,8 +38,9 @@ FAR = 70
 # 灰色の服が欠けるキャラは、manifest の keepEnclosed に入れるとすき間を消さない
 ENCLOSED_NEAR = 4
 ENCLOSED_MIN_AREA = 800
-# アーツの絵の大きさ（正方形）
+# アーツの絵の大きさ（正方形）と、まわりに残す透明な余白
 ARTS_SIZE = 1024
+ARTS_MARGIN = 16
 # 外周の薄い枠線を消す幅と、残す不透明さ（0〜1）
 EDGE = 4
 EDGE_KEEP = 0.8
@@ -132,20 +135,24 @@ def main(manifest_path):
         img.save(dest, optimize=True)
         print("ui", uid, img.size, "->", dest.relative_to(ROOT))
     # アーツの絵（ジャケッチの詳細の大きな絵）： {"rapid_blow": "path"}
-    # 背景まで描いた戦いの1場面なので、切り抜かずに正方形の 1024 にする（真ん中を正方形に切る）
+    # 真っ白の背景で描いた技の1場面を、背景だけ透明にして（ふちなし）、1024 の正方形のまん中に収める。
+    # 白い服のすき間が消えてしまう絵は、manifest の keepEnclosed に入れる
     for aid, src in manifest.get("arts", {}).items():
         src = Path(src)
         keep = ROOT / "Art" / "Source" / "arts" / (aid + src.suffix.lower())
         keep.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, keep)
-        img = Image.open(src).convert("RGB")
-        if img.size != (ARTS_SIZE, ARTS_SIZE):
-            side = min(img.size)
-            left, top = (img.width - side) // 2, (img.height - side) // 2
-            img = img.crop((left, top, left + side, top + side)).resize((ARTS_SIZE, ARTS_SIZE), Image.LANCZOS)
+        img = cutout(src, remove_enclosed=aid not in manifest.get("keepEnclosed", []))
+        box = img.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+        img = img.crop(box)
+        inner = ARTS_SIZE - 2 * ARTS_MARGIN
+        scale = min(inner / img.width, inner / img.height)
+        img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
+        square = Image.new("RGBA", (ARTS_SIZE, ARTS_SIZE), (0, 0, 0, 0))
+        square.alpha_composite(img, ((ARTS_SIZE - img.width) // 2, (ARTS_SIZE - img.height) // 2))
         dest = ROOT / "Assets" / "Art" / "UI" / "Arts" / ("art_" + aid + ".png")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        img.save(dest, optimize=True)
+        square.save(dest, optimize=True)
         print("art", aid, img.size, "->", dest.relative_to(ROOT))
     for name, src in manifest.get("concepts", {}).items():
         src = Path(src)
