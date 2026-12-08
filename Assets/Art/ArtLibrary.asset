@@ -406,6 +406,4 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: b66b7ada67406a844b61f6eaff971e4f, type: 3}
   - Key: training_night
     Texture: {fileID: 2800000, guid: 5ca20e353273c4d4687b8c6080c75c6c, type: 3}
-  _arts:
-  - Key: art_rapid_blow
-    Texture: {fileID: 2800000, guid: 1d9664ea1569f8c48918f1386e043a3c, type: 3}
+  _arts: []
