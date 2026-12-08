@@ -1,0 +1,201 @@
+<title>アーツ45 試案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday（ゲームの企画資料）
+   IDEA ジャケッチのアーツ一覧＝技カードのバインダー。属性の色で並ぶ
+   PICTURE 3つの手×15枠のマス目。色だけで45個の配分が一目で分かる。押すとその技へ
+   COLOUR ジャケッチと同じ深い青緑の地、白い文字、5つの属性の色が主役
+   TYPE Dela Gothic One（技名）＋ Zen Kaku Gothic New
+   LAYOUT 上にタイトルと属性の凡例、その下にマス目、下に絞り込みと技カードの格子。スマホは1列 */
+:root{color-scheme:dark;--bg:#0c1f22;--bg2:#12292d;--card:#163236;--rule:#2b4a4f;--ink:#eef6f5;--mute:#9db8b6;
+--red:#ff4b3e;--orange:#ff9a2e;--aqua:#7fdcff;--purple:#b07cff;--green:#4fe08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,5vw,48px)/1.1 "Dela Gothic One",sans-serif;margin:0;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 40px;align-items:start}
+.legend{display:grid;gap:8px;margin-top:20px}
+.lg{display:grid;grid-template-columns:18px 5.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.lg i{width:18px;height:18px;border-radius:4px;transform:translateY(3px)}
+.lg b{font-weight:900}
+.lg span{color:var(--mute);font-size:14px}
+.grid{background:var(--bg2);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.row:last-child{margin-bottom:0}
+.hand{font:400 18px "Dela Gothic One",sans-serif}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 10px repeat(7,minmax(0,1fr)) 10px repeat(4,minmax(0,1fr));gap:4px}
+.cell{aspect-ratio:1;border-radius:5px;border:0;cursor:pointer;padding:0;position:relative}
+.cell.star::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:rgba(0,0,0,.55)}
+.cell:hover,.cell:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.slots{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;margin-top:6px;font-size:13px;color:var(--mute)}
+.slots div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 10px repeat(7,minmax(0,1fr)) 10px repeat(4,minmax(0,1fr));gap:4px}
+.slots div span:nth-child(1){grid-column:1/5}.slots div span:nth-child(3){grid-column:6/13}.slots div span:nth-child(5){grid-column:14/18}
+.slots div span:nth-child(2n){display:none}
+.slots div span{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tally{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;color:var(--mute)}
+.tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar.band{padding-block:10px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding-block:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips+.chips{margin-top:6px}
+.chip{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;flex:none}
+.chip i{width:12px;height:12px;border-radius:3px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+h2{font:400 22px "Dela Gothic One",sans-serif;margin:28px 0 12px}
+h2:first-child{margin-top:0}
+.art{background:var(--card);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;scroll-margin-top:120px}
+.art header{padding:12px 16px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,var(--card)),var(--card) 80%);border-top:5px solid var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
+.meta .attr{color:var(--c);font-weight:900}
+.art h3{font:400 22px/1.25 "Dela Gothic One",sans-serif;margin:2px 0 0}
+.art h3 small{font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-left:8px;vertical-align:middle}
+.body{padding:10px 16px 14px;display:grid;gap:8px;align-content:start}
+.k{font-size:12px;font-weight:900;color:var(--mute);display:block}
+.eff{font-weight:700}
+.img{font-size:15px}
+.cam{font-size:14px;color:var(--mute)}
+.art.flash{outline:3px solid #fff}
+.note{color:var(--mute);font-size:14px;max-width:80ch}
+.note li{margin-bottom:4px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.slots{grid-template-columns:3em minmax(0,1fr)}.hand{font-size:15px}.cells{gap:3px}.chip{padding:6px 11px;min-height:36px;font-size:13px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+@media(prefers-reduced-motion:no-preference){.art{transition:outline-color .3s}}
+</style>
+
+<div class="band"><div class="wrap top">
+  <div>
+    <h1>アーツ45 試案</h1>
+    <p class="lead">グー・チョキ・パー 各15（メイン4・サブ7・スペシャル4）。色＝属性で、絵のメインの色にもする。★は今ある9個（名前だけ付け直し）。効果の数値は仮。</p>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="grid">
+    <div id="rows"></div>
+    <div class="slots"><span></span><div><span>メイン</span><span></span><span>サブ</span><span></span><span>スペシャル</span></div></div>
+    <div class="tally" id="tally"></div>
+  </div>
+</div></div>
+
+<div class="bar band"><div class="wrap">
+  <div class="chips" id="fHand"></div>
+  <div class="chips" id="fAttr"></div>
+</div></div>
+
+<div class="band" style="padding-block-start:24px"><div class="wrap" id="out"></div>
+<div class="wrap"><h2>このあと</h2><ul class="note">
+<li>決まったら、色・技のイメージ・画角をそのまま Gemini のプロンプトにする（真っ白の背景・人物もエフェクトも余白を残して収める・相手は描かないか大きく手前に）</li>
+<li>水色の「会心率ダウン」「休みを延ばす」と、赤の「HP が半分以下で威力アップ」は、計画書の効果の一覧に無かった新しい効果</li>
+<li>グーは赤とオレンジ（殴る・気合い）、チョキは水色と紫（くずす・奪う）、パーはオレンジと緑（受ける・癒す）に寄せた。緑は強いので少なめ</li>
+</ul></div></div>
+
+<script>
+{
+const ATTR={
+  red:{n:"赤",t:"通常攻撃・反動",d:"殴る強さだけ。反動・連打・逆転・会心も"},
+  orange:{n:"オレンジ",t:"自分強化",d:"攻撃力アップ・ガード・休み短縮・ゲージ増・あいこ強化"},
+  aqua:{n:"水色",t:"相手への弱体",d:"攻撃力ダウン・続くダメージ・会心率ダウン・休みを延ばす"},
+  purple:{n:"紫",t:"奪う",d:"ゲージ削り・吸収・封じ"},
+  green:{n:"緑",t:"回復",d:"回復・少しずつ回復"}
+};
+const HANDS={gu:"グー",choki:"チョキ",pa:"パー"};
+const SLOT={m:"メイン",s:"サブ",sp:"スペシャル"};
+// [手, 枠, 属性, 名前, 今の名前, 効果, 技のイメージ, 画角]
+const A=[
+["gu","m","red","ラピッドブロウ","ジャブ","なし（威力 10）","拳が速すぎて、赤い残像の拳が何十本も重なって見えるジャブ","正面。拳がこちらへ飛んでくる"],
+["gu","m","red","ツインブロウ","","連打：同じアーツで続けて勝つたびに威力 +4（3回まで）","左右の拳に赤い炎の輪。ワン・ツーの2発が交差する","真横。2つの拳の軌跡が画面を横切る"],
+["gu","m","orange","サンライズナックル","","勝つと自分のスペシャルゲージ +15","握った拳に朝日が宿り、オレンジの光の柱が拳から空へ昇る","下からのあおり。拳の後ろに太陽"],
+["gu","m","aqua","フロストジャブ","","相手の攻撃力 −2（2ターン）","当たったところから相手の腕に氷が走り、白い冷気が噴き出す","相手の肩ごし。凍った拳が迫る"],
+["gu","s","red","バスターナックル","ストレート","なし（威力 26）","拳が巨大な赤い炎の拳になり、壁ごと吹き飛ばす","引きの真横。炎の拳が画面の半分"],
+["gu","s","red","ブレイズナックル","","反動：威力が高いかわりに、勝つと自分も 8 ダメージ","腕全体がマグマのように赤く割れて燃え、自分の腕も焦げる","真上から見下ろし。地面に放射状のひび"],
+["gu","s","red","リベンジブロウ","","逆転：前のターンに負けていたら威力 +100%","倒れかけた体勢から起き上がりざまのアッパー。赤い稲妻が走る","地面すれすれ。顔は前髪で隠れたまま"],
+["gu","s","orange","アイアンガード","","このアーツを出して負けたとき、受けるダメージ −50%","腕を交差すると、オレンジに光る鋼の盾の紋章が浮かぶ","正面のアップ。盾の向こうに相手の拳"],
+["gu","s","orange","バーニングソウル","","自分の攻撃力 +5（2ターン）","全身から金色の闘気が炎のように噴き上がり、拳を握って吠える","低いあおり。闘気が画面の上まで"],
+["gu","s","purple","グラビティブロウ","","相手のスペシャルゲージ −20","拳の先に黒紫の重力の球。相手のオーラが吸い込まれていく","斜め上から。渦が画面のまん中"],
+["gu","s","green","フォレストブロウ","","自分の体力を 8 回復","拳に若葉と風がまとわりつき、打つたびに自分の傷が緑に光ってふさがる","斜め前の上半身アップ"],
+["gu","sp","red","ファイナルインパクト","鉄拳制裁","なし（威力 60）","真紅の隕石のような拳を空から叩き込み、地面が大きく割れる","はるか上空から見下ろし"],
+["gu","sp","aqua","グレイシャルインパクト","","相手の攻撃力 −5（3ターン）＋ 3ターンのあいだ毎ターン 5 ダメージ","地面を殴ると、あたり一面から巨大な氷の柱が突き出し、相手を氷漬けにする","引きの遠景。氷の柱が並ぶ"],
+["gu","sp","orange","オーバードライブ","","自分の攻撃力 +8（3ターン）","全身が黄金の太陽のように輝き、髪も服も光の風で逆立つ","真正面、超あおり"],
+["gu","sp","purple","イクリプスブロウ","","与えたダメージの 50% を吸収して回復","黒い太陽（日食）を背に、殴った相手の力が紫の光になって流れ込む","逆光のシルエット。日食が背景"],
+
+["choki","m","red","エッジスラッシュ","カット","なし（威力 9）","2本の指から赤い光の刃が伸び、一閃","真横。刃の軌跡が画面を横切る"],
+["choki","m","red","ジグザグエッジ","","このアーツの会心率 +20%","雷のようにジグザグに折れる赤い斬撃","斜め下から"],
+["choki","m","aqua","ニードルショット","","3ターンのあいだ、相手に毎ターン 2 ダメージ","指先から細い氷の針を何本も飛ばす","針の側から（相手の目線）"],
+["choki","m","purple","スピリットカット","","相手のスペシャルゲージ −15","相手の体ではなく、相手のまわりの紫のオーラだけを切る半透明の刃","真上から"],
+["choki","s","purple","バインドスレッド","しばり縫い","封じ：相手が直前に出した手を 1ターン出せなくする","紫に光る糸で、相手の腕を空中に縫いとめる","引き。糸がクモの巣のように画面に広がる"],
+["choki","s","red","クロスカッター","","このアーツの会心率 +30%","十字の赤い斬撃が回転しながら飛んでいく","正面。X の刃がこちらへ"],
+["choki","s","aqua","フロストバイト","","3ターンのあいだ、相手に毎ターン 4 ダメージ","斬った跡から氷の結晶が広がり、じわじわと凍えさせる","斜め後ろから。相手の背中に氷の線"],
+["choki","s","aqua","ミストシザー","","相手の会心率 −20%（3ターン）（新しい効果）","霧の中から、幻の刃が何本も現れて相手を惑わせる","霧ごしのシルエット"],
+["choki","s","orange","クイックシザー","","勝つと、自分のほかのアーツの休みを 1 減らす","オレンジの残像を残して、一瞬で相手の背後に回る","真上から。残像が円を描く"],
+["choki","s","purple","シャドウステッチ","","封じ：相手がいちばん多く出している手を 1ターン出せなくする","相手の影に刃を突き立て、影ごと地面に縫いとめる","地面すれすれ。影が主役"],
+["choki","s","green","リーフカッター","","自分の体力を 6 回復","舞い散る木の葉が刃になり、残った葉が自分を包んで癒す","引き。葉の渦の中心に使い手"],
+["choki","sp","red","ギロチンエッジ","大裁断","なし（威力 55）","空に巨大な赤い刃が現れ、まっすぐ振り下ろされる","超あおり。刃が空いっぱい"],
+["choki","sp","aqua","サウザンドニードル","","4ターンのあいだ、相手に毎ターン 8 ダメージ","空一面に浮かんだ氷の針が、雨のように降りそそぐ","空から見下ろし"],
+["choki","sp","purple","シャドウバインド","","封じ 2ターン ＋ 相手のスペシャルゲージを 0 に","月夜の影から、無数の紫の糸が伸びて相手を縛る","満月を背にした遠景"],
+["choki","sp","orange","タイムスライサー","","自分のアーツの休みを全部 0 に","時計の文字盤ごと時間を切り裂く。金色の歯車が飛び散る","大きな文字盤ごし"],
+
+["pa","m","red","パームショット","てつっぱり","なし（威力 11）","掌から赤い衝撃波の輪が広がって、相手を弾く","正面。掌が画面いっぱい"],
+["pa","m","orange","シールドパーム","","このアーツを出して負けたとき、受けるダメージ −25%","掌の前に、オレンジの六角形の光の盾が組み上がる","相手の拳の側から"],
+["pa","m","orange","プッシュウェーブ","","あいこのとき、受けるダメージ −30%・与えるダメージ +30%","押し出した両手から、オレンジの波が相手の攻撃ごと押し返す","真横の引き"],
+["pa","m","green","ブリーズパーム","","自分の体力を 5 回復","掌からやさしい緑の風。相手を押し返しながら自分を包む","斜め後ろの上から"],
+["pa","s","orange","オーラパーム","はりて","自分の攻撃力 +5（2ターン）","両手に金色のオーラが燃え、構えるだけで空気が震える","下から。両手が手前"],
+["pa","s","purple","ドレインハンド","","与えたダメージの 40% を吸収して回復","掌が相手の胸に触れ、紫の光の筋が掌へ吸い込まれる","二人の横顔のアップ（主人公の目は前髪で隠す）"],
+["pa","s","aqua","ツイストスロー","","相手の攻撃力 −4（2ターン）","相手を投げると、水の竜巻が相手を巻き込んで回す","真上から。渦の模様"],
+["pa","s","red","グラウンドスマッシュ","","なし（威力 30）","掌で地面を叩き、赤く光る地割れが相手まで走る","低い位置。地割れが手前へ伸びる"],
+["pa","s","red","ラストスタンド","","自分の体力が半分以下なら威力 +100%（新しい効果）","傷だらけで立ち、赤い炎のオーラが背中から燃え上がる","後ろ斜めの引き。夕日"],
+["pa","s","aqua","フローズンパーム","","相手のアーツの休みを 1 延ばす（新しい効果）","掌で触れた相手の腕が凍りつき、技が出せない","相手の腕のアップ。霜の模様"],
+["pa","s","green","スプリングヒール","","3ターンのあいだ、毎ターン体力を 5 回復","足元から泉が湧き、緑に光る水が体を包む","真上から見下ろし。水の輪"],
+["pa","sp","red","ギガントスロー","寄り切り","なし（威力 58）","巨人の掌の幻が相手をつかみ、空高く投げ飛ばす","遠景。空に放られる相手"],
+["pa","sp","purple","グランドドレイン","","与えたダメージの 50% を吸収して回復","地面いっぱいに紫の魔法陣。相手の力が地中から吸い上げられる","斜め上の引き。魔法陣が丸く見える"],
+["pa","sp","orange","イージスウォール","","3ターンのあいだ、受けるダメージ −50%","金色に光る巨大な盾の壁がそびえ、攻撃を全部はね返す","壁の外側（相手側）から見上げる"],
+["pa","sp","green","ライフブルーム","","自分の体力を 30 回復 ＋ 3ターンのあいだ毎ターン 5 回復","掌から巨大な花が咲き、光の花びらがあたりに舞う","正面の引き。花が画面の半分"]
+];
+const C=k=>`var(--${k})`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=["red","orange","aqua","purple","green"];
+document.getElementById("legend").innerHTML=order.map(k=>`<div class="lg"><i style="background:${C(k)}"></i><b>${ATTR[k].n}</b><span>${ATTR[k].t}：${ATTR[k].d}</span></div>`).join("");
+const id=i=>"a"+(i+1);
+document.getElementById("rows").innerHTML=Object.keys(HANDS).map(h=>{
+  const xs=A.map((a,i)=>[a,i]).filter(([a])=>a[0]===h);
+  const cell=([a,i])=>`<button class="cell${a[4]?" star":""}" style="background:${C(a[2])}" data-go="${i}" title="${esc(a[3])}（${ATTR[a[2]].n}）" aria-label="${esc(a[3])}"></button>`;
+  const part=s=>xs.filter(([a])=>a[1]===s).map(cell).join("");
+  return `<div class="row"><span class="hand">${HANDS[h]}</span><div class="cells">${part("m")}<span></span>${part("s")}<span></span>${part("sp")}</div></div>`;
+}).join("");
+document.getElementById("tally").innerHTML=order.map(k=>`<span>${ATTR[k].n} <b>${A.filter(a=>a[2]===k).length}</b></span>`).join("");
+let fh="all",fa="all";
+const chip=(k,label,on,dot)=>`<button class="chip${on?" on":""}" data-k="${k}">${dot?`<i style="background:${C(k)}"></i>`:""}${label}</button>`;
+function chips(){
+  document.getElementById("fHand").innerHTML=chip("all","ぜんぶ",fh==="all")+Object.keys(HANDS).map(h=>chip(h,HANDS[h],fh===h)).join("");
+  document.getElementById("fAttr").innerHTML=chip("all","すべての色",fa==="all")+order.map(k=>chip(k,ATTR[k].n,fa===k,1)).join("");
+}
+function render(){
+  chips();
+  let html="";
+  for(const h of Object.keys(HANDS)){
+    if(fh!=="all"&&fh!==h)continue;
+    const xs=A.map((a,i)=>[a,i]).filter(([a])=>a[0]===h&&(fa==="all"||a[2]===fa));
+    if(!xs.length)continue;
+    html+=`<h2>${HANDS[h]}</h2><div class="list">`+xs.map(([a,i])=>`<article class="art" id="${id(i)}" style="--c:${C(a[2])}">
+<header><div class="meta"><span>${HANDS[a[0]]}・${SLOT[a[1]]}</span><span class="attr">${ATTR[a[2]].n}・${ATTR[a[2]].t}</span></div>
+<h3>${a[4]?"★":""}${esc(a[3])}${a[4]?`<small>今は「${esc(a[4])}」</small>`:""}</h3></header>
+<div class="body"><div class="eff"><span class="k">効果（勝ったとき）</span>${esc(a[5])}</div>
+<div class="img"><span class="k">技のイメージ</span>${esc(a[6])}</div>
+<div class="cam"><span class="k">画角</span>${esc(a[7])}</div></div></article>`).join("")+`</div>`;
+  }
+  document.getElementById("out").innerHTML=html||`<p class="note">この組み合わせの技はありません。</p>`;
+}
+document.getElementById("fHand").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){fh=b.dataset.k;render();}});
+document.getElementById("fAttr").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){fa=b.dataset.k;render();}});
+document.getElementById("rows").addEventListener("click",e=>{
+  const b=e.target.closest(".cell");if(!b)return;
+  fh="all";fa="all";render();
+  const el=document.getElementById(id(+b.dataset.go));
+  el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400);
+});
+render();
+}
+</script>
