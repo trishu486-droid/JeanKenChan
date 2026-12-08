@@ -132,13 +132,13 @@ def main(manifest_path):
         img.save(dest, optimize=True)
         print("ui", uid, img.size, "->", dest.relative_to(ROOT))
     # アーツの絵（ジャケッチの詳細の大きな絵）： {"rapid_blow": "path"}
-    # 45枚で手の大きさ・位置をそろえるため、切り詰めずに正方形のまま 1024 にする
+    # 背景まで描いた戦いの1場面なので、切り抜かずに正方形の 1024 にする（真ん中を正方形に切る）
     for aid, src in manifest.get("arts", {}).items():
         src = Path(src)
         keep = ROOT / "Art" / "Source" / "arts" / (aid + src.suffix.lower())
         keep.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, keep)
-        img = cutout(src, remove_enclosed=True)
+        img = Image.open(src).convert("RGB")
         if img.size != (ARTS_SIZE, ARTS_SIZE):
             side = min(img.size)
             left, top = (img.width - side) // 2, (img.height - side) // 2
