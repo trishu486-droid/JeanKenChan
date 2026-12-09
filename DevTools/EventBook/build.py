@@ -94,58 +94,86 @@ def place_of(pid):
     return PLACES.get(pid) or BACKGROUNDS.get(pid) or pid
 
 
-# フラグ → どこで立つか
-FLAG_SOURCES = {}
 
 
-def _add_source(flag, where):
-    FLAG_SOURCES.setdefault(flag, [])
-    if where not in FLAG_SOURCES[flag]:
-        FLAG_SOURCES[flag].append(where)
+def short(text, n=24):
+    return text if len(text) <= n else text[:n] + "…"
 
 
-for _ev in EVENTS:
-    for _key, _label in (("effects", ""), ("onWin", "（勝ち）"), ("onLose", "（負け）")):
-        for _f in (_ev.get(_key) or {}).get("setFlags", []):
-            _add_source(_f, _ev["id"] + _label)
-for _d in DIALOGUES.values():
-    for _n in _d["nodes"]:
-        for _c in _n.get("choices") or []:
-            for _f in (_c.get("effects") or {}).get("setFlags", []):
-                _add_source(_f, _d["id"] + "の選択肢")
+def first_text(did):
+    d = DIALOGUES.get(did)
+    if not d:
+        return "（会話なし）"
+    for n in d["nodes"]:
+        if n.get("text"):
+            return n["text"].replace("\n", " ")
+    return ""
 
 
-# 起きる順番の目安：いちばん早くて何日目のどのきっかけで起きるか。
-# dayMin と、必要なフラグを立てるイベントの日（その日の後のきっかけなら同じ日、そうでなければ次の日）から決める。
-# 好感度の条件は見ていないので、ヒロインの後のほうのイベントは、実際にはもっと遅くなる
-TIMING_ORDER = {"before": 0, None: 1, "date": 1, "after": 2}
-_OWNER = {}
+def group_of(ev):
+    if ev.get("heroine"):
+        return ev["heroine"]
+    return "training" if ev["type"] == "training" else "story"
+
+
+def who_of(ev):
+    if ev.get("heroine"):
+        return name_of(ev["heroine"])
+    return "トレーニング" if ev["type"] == "training" else "物語"
+
+
+# ---------------------------------------------------------------------
+# フラグ → どこで立つか（イベントの結果・勝ち負け・会話の選択肢）
+# ---------------------------------------------------------------------
+BY_ID = {ev["id"]: ev for ev in EVENTS}
+OWNER = {}  # 会話 id → それを流すイベント id（デートの会話は "date:<heroine>"）
 for _ev in EVENTS:
     for _k in ("dialogueId", "winDialogueId", "loseDialogueId"):
         if _ev.get(_k):
-            _OWNER.setdefault(_ev[_k], _ev["id"])
-_SETTERS = {}
+            OWNER.setdefault(_ev[_k], _ev["id"])
+for _dt in DATES:
+    OWNER.setdefault(_dt["callDialogueId"], "date:" + _dt["heroine"])
+    for _s in _dt["spots"]:
+        OWNER.setdefault(_s["dialogueId"], "date:" + _dt["heroine"])
+
+SETTERS = {}  # flag → [(イベント id か "date:..." か None, どうすると立つか)]
+
+
+def _add_setter(flag, owner, how):
+    SETTERS.setdefault(flag, [])
+    if (owner, how) not in SETTERS[flag]:
+        SETTERS[flag].append((owner, how))
+
+
 for _ev in EVENTS:
-    for _key in ("effects", "onWin", "onLose"):
+    for _key, _how in (("effects", ""), ("onWin", "で勝つ"), ("onLose", "で負ける")):
         for _f in (_ev.get(_key) or {}).get("setFlags", []):
-            _SETTERS.setdefault(_f, set()).add(_ev["id"])
+            _add_setter(_f, _ev["id"], _how)
 for _d in DIALOGUES.values():
     for _n in _d["nodes"]:
         for _c in _n.get("choices") or []:
             for _f in (_c.get("effects") or {}).get("setFlags", []):
-                _SETTERS.setdefault(_f, set()).add(_OWNER.get(_d["id"], "*"))
-_BY_ID = {ev["id"]: ev for ev in EVENTS}
-EARLIEST = {i: (ev.get("dayMin") or 1, TIMING_ORDER.get(ev.get("timing"), 1)) for i, ev in _BY_ID.items()}
+                _add_setter(_f, OWNER.get(_d["id"]), "で「" + _c["text"] + "」を選ぶ")
+
+USERS = {}  # flag → それを前提にしているイベント id
+for _ev in EVENTS:
+    for _f in _ev["conditions"]["flagsRequired"]:
+        USERS.setdefault(_f, []).append(_ev["id"])
+
+# 起きる順の目安：いちばん早くて何日目のどのきっかけで起きるか。
+# dayMin と、前提のイベントの日（その日の後のきっかけなら同じ日、そうでなければ次の日）から決める。好感度は見ていない
+TIMING_ORDER = {"before": 0, None: 1, "date": 1, "after": 2}
+EARLIEST = {i: (ev.get("dayMin") or 1, TIMING_ORDER.get(ev.get("timing"), 1)) for i, ev in BY_ID.items()}
 for _ in range(100):
     _changed = False
-    for _i, _ev in _BY_ID.items():
+    for _i, _ev in BY_ID.items():
         _t = TIMING_ORDER.get(_ev.get("timing"), 1)
         _best = (_ev.get("dayMin") or 1, _t)
         for _f in _ev["conditions"]["flagsRequired"]:
             _cands = []
-            for _s in _SETTERS.get(_f, {"*"}):
-                if _s not in _BY_ID:
-                    _cands.append((1, _t))  # デートの会話など、日にちの決まりが無いところで立つ
+            for _s, _how in SETTERS.get(_f, [(None, "")]):
+                if _s not in BY_ID:
+                    _cands.append((1, _t))
                     continue
                 _sd, _st = EARLIEST[_s]
                 _cands.append((_sd, _t) if _st < _t else (_sd + 1, _t))
@@ -155,6 +183,232 @@ for _ in range(100):
             _changed = True
     if not _changed:
         break
+
+
+def ev_link(owner, how=""):
+    """前提のイベントを「だれ『最初の一文』（○日目以降）で勝つ」のように、押すと飛べる形で"""
+    if owner and owner.startswith("date:"):
+        return f'<span class="ref">{e(name_of(owner[5:]))}とのデート{e(how)}</span>'
+    if owner not in BY_ID:
+        return f'<span class="ref">（どこかの会話）{e(how)}</span>'
+    ev = BY_ID[owner]
+    return (f'<a class="ref" href="#{e(owner)}"><i class="dot g-{e(group_of(ev))}"></i>{e(who_of(ev))}'
+            f'「{e(short(first_text(ev["dialogueId"]), 22))}」<small class="refday">{EARLIEST[owner][0]}日目〜</small></a>'
+            f'<span class="how">{e(how)}</span>')
+
+
+def flag_needs(flag):
+    """フラグが立つ条件を読める形で。立つところが複数なら「どれか」"""
+    src = SETTERS.get(flag)
+    if not src:
+        return f'<code>{e(flag)}</code>（立つところが見つからない）'
+    items = [ev_link(o, h) for o, h in src]
+    return items[0] if len(items) == 1 else "どれか：" + " ／ ".join(items)
+
+
+def when_text(ev):
+    dmin, dmax = ev.get("dayMin"), ev.get("dayMax")
+    if dmin and dmax and dmin == dmax:
+        text = day_label(dmin) + "だけ"
+    else:
+        text = day_label(EARLIEST[ev["id"]][0]) + " 以降"
+        if dmax:
+            text += "・" + day_label(dmax) + " まで"
+    if ev.get("weekdays"):
+        text += "　" + "・".join(WEEKDAYS[WD.index(w)] for w in ev["weekdays"]) + "曜だけ"
+    if ev.get("everyDays", 1) > 1:
+        text += f"　{ev['everyDays']}日おき"
+    return text
+
+
+def day_short(ev):
+    dmin, dmax = ev.get("dayMin"), ev.get("dayMax")
+    d = EARLIEST[ev["id"]][0]
+    month, dom = (8, d) if d <= 31 else (9, d - 31)
+    fixed = dmin and dmax and dmin == dmax
+    return f'<b>{d}日目{"" if fixed else "〜"}</b><small>{month}/{dom}（{WEEKDAYS[(d - 1 + START_WEEKDAY) % 7]}）</small>'
+
+
+def effects_list(fx, self_id=None):
+    if not fx:
+        return []
+    out = []
+    for hid, v in (fx.get("affection") or {}).items():
+        out.append(f"{e(name_of(hid))}の好感度 {v:+d}")
+    if fx.get("unlockAffectionMeter"):
+        out.append(f"{e(name_of(fx['unlockAffectionMeter']))}の好感度メーターが見えるようになる")
+    if fx.get("stamina"):
+        out.append(f"体力 {fx['stamina']:+d}")
+    if fx.get("train"):
+        out.append("経験値が入る")
+    for key, label in (("grantAbilities", "チャームをもらう"), ("grantWeapons", "アーツをもらう")):
+        if fx.get(key):
+            out.append(label + "：" + e("、".join(fx[key])))
+    nexts = []
+    for f in fx.get("setFlags") or []:
+        for u in USERS.get(f, []):
+            if u != self_id and u not in nexts:
+                nexts.append(u)
+    if nexts:
+        out.append("次につながる：" + " ／ ".join(ev_link(u) for u in nexts))
+    return out
+
+
+def node_cond(n):
+    parts = []
+    for f in n.get("flagsRequired") or []:
+        parts.append("このあとなら " + flag_needs(f))
+    for f in n.get("flagsForbidden") or []:
+        parts.append("このあとでなければ " + flag_needs(f))
+    return ('<div class="ncond">' + "<br>".join(parts) + "</div>") if parts else ""
+
+
+def render_dialogue(did, label=None, self_id=None):
+    d = DIALOGUES.get(did)
+    if d is None:
+        return f'<p class="miss">会話 {e(did)} が見つからない</p>'
+    targets = {n.get("next") for n in d["nodes"]} | {c.get("next") for n in d["nodes"] for c in (n.get("choices") or [])}
+    rows = []
+    for n in d["nodes"]:
+        if n.get("background"):
+            rows.append(f'<div class="scene">場面：{e(place_of(n["background"]))}</div>')
+        rows.append(node_cond(n))
+        anchor = f'<span class="nid">{e(n["id"])}</span>' if n["id"] in targets else ""
+        call = '<span class="tag">LIME の通話</span>' if n.get("call") else ""
+        sp = n.get("speaker")
+        if sp:
+            expr = n.get("expression")
+            ex = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
+            rows.append(f'<div class="msg">{anchor}<b class="sp-{e(sp)}">{e(name_of(sp))}</b><p>{call}{e(n["text"])}{ex}</p></div>')
+        elif n.get("text"):
+            rows.append(f'<p class="nar">{anchor}{call}{e(n["text"])}</p>')
+        if n.get("choices"):
+            items = []
+            for c in n["choices"]:
+                fx = effects_list(c.get("effects"), self_id)
+                items.append(f'<li><span class="pick">{e(c["text"])}</span>'
+                             + (f' <span class="jump">→ {e(c["next"])}</span>' if c.get("next") else "")
+                             + (f'<span class="fx">{"・".join(fx)}</span>' if fx else "") + "</li>")
+            rows.append('<ul class="choices">' + "".join(items) + "</ul>")
+        if n.get("next"):
+            rows.append(f'<div class="scene">→ {e(n["next"])} へ飛ぶ</div>')
+    head = f'<div class="dhead">{e(label) if label else "会話"}<code>{e(did)}</code></div>'
+    return '<div class="dlg">' + head + "".join(rows) + "</div>"
+
+
+def search_text(dids):
+    parts = []
+    for did in dids:
+        for n in DIALOGUES.get(did, {}).get("nodes", []):
+            parts.append(n.get("text", ""))
+            parts.append(name_of(n["speaker"]) if n.get("speaker") else "")
+    return " ".join(parts)
+
+
+def conds_html(rows):
+    return '<dl class="conds">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + "</dl>"
+
+
+def row_html(anchor, g, who, tlabel, day_html, title, place, aff, search, body):
+    return (f'<details class="ev" id="{e(anchor)}" data-g="{e(g)}" data-t="{e(tlabel)}" data-s="{e(search)}">'
+            f'<summary><span class="day">{day_html}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
+            f'<span class="who-chip g-{e(g)}">{e(who)}</span><span class="ttl">{e(title)}</span>'
+            f'<span class="pl">{e(place)}</span><span class="af">{e(aff)}</span></summary>'
+            f'<div class="open g-line-{e(g)}">{body}</div></details>')
+
+
+def render_event(ev):
+    g = group_of(ev)
+    timing = ev.get("timing")
+    tlabel, tnote = TIMINGS.get(timing, (timing, ""))
+    if timing == "date":
+        tnote = "その子をデートに誘ったとき（LIME の電話）" if not ev.get("place") else "その子とのデートの行き先で"
+    cond = ev.get("conditions") or {}
+    who = who_of(ev)
+    kind = {"romance": "恋愛", "story": "物語", "training": "トレーニング"}.get(ev["type"], ev["type"])
+    rows = [("だれの", f'<span class="who-chip g-{e(g)}">{e(who)}</span>' + (f"（{e(kind)}）" if ev.get("heroine") else "")),
+            ("いつ", e(when_text(ev))),
+            ("きっかけ", f'<span class="tm tm-{e(tlabel)}">{e(tlabel)}</span> {e(tnote)}'),
+            ("どこ", e(place_of(ev["place"])) if ev.get("place") else ("どこでも" if timing is None else ""))]
+    if cond.get("affectionMin") is not None:
+        rows.append(("好感度", f"{e(name_of(ev.get('heroine')))}の好感度が <b>{cond['affectionMin']}</b> 以上"))
+    # プロローグで立つフラグ（tutorial_done など）は、2日目からはいつも立っているので書かない
+    pre = [flag_needs(f) for f in cond.get("flagsRequired") or []
+           if ev["id"] == "ev_prologue" or [o for o, _ in SETTERS.get(f, [])] != ["ev_prologue"]]
+    if pre:
+        rows.append(("前提", "<br>".join("・" + p + " のあと" for p in pre)))
+    once, block = False, []
+    for f in cond.get("flagsForbidden") or []:
+        if any(o == ev["id"] for o, _ in SETTERS.get(f, [])):
+            once = True
+            others = [(o, h) for o, h in SETTERS[f] if o != ev["id"]]
+            if others:
+                block.append(" ／ ".join(ev_link(o, h) for o, h in others))
+            continue
+        block.append(flag_needs(f))
+    if block:
+        rows.append(("起きない", "<br>".join("・" + b + " のあと" for b in block)))
+    foes = ev.get("battles") or ([ev["battle"]] if ev.get("battle") else [])
+    if foes:
+        rows.append(("バトル", e(" → ".join(ENEMIES.get(f, f) for f in foes))
+                     + (' <b class="red">負けたらゲームオーバー</b>' if ev.get("gameOverOnLose") else "")))
+    if ev.get("battlePool"):
+        rows.append(("バトル", "だれか1人：" + e("・".join(ENEMIES.get(f, f) for f in ev["battlePool"]))))
+    if ev.get("playAs"):
+        rows.append(("操作", e(ENEMIES.get(ev["playAs"], ev["playAs"])) + " で戦う"))
+    for key, label in (("effects", "結果"), ("onWin", "勝ったら"), ("onLose", "負けたら")):
+        fx = effects_list(ev.get(key), ev["id"])
+        if fx:
+            rows.append((label, "<br>".join(fx)))
+    extra = ["何度でも起きる" if ev.get("repeatable") else ("1回だけ" if once else "")]
+    if ev.get("endsDay"):
+        extra.append("その日の行動を使い切る")
+    rows.append(("ほか", e("・".join(x for x in extra if x))))
+    dids = [ev["dialogueId"]] + [ev[k] for k in ("winDialogueId", "loseDialogueId") if ev.get(k)]
+    body = render_dialogue(ev["dialogueId"], None, ev["id"]) if ev["dialogueId"] else ""
+    if ev.get("winDialogueId"):
+        body += render_dialogue(ev["winDialogueId"], "勝ったとき", ev["id"])
+    if ev.get("loseDialogueId"):
+        body += render_dialogue(ev["loseDialogueId"], "負けたとき", ev["id"])
+    flags = (cond.get("flagsRequired") or []) + (cond.get("flagsForbidden") or [])
+    raw = f'<p class="raw">データ：<code>{e(ev["id"])}</code>' + (
+        "　フラグ " + " ".join(f"<code>{e(f)}</code>" for f in flags) if flags else "") + "</p>"
+    aff = f"♥{cond['affectionMin']}" if cond.get("affectionMin") is not None else ""
+    place = place_of(ev["place"]) if ev.get("place") else ("どこでも" if timing is None else "")
+    title = first_text(ev["dialogueId"]) if ev["dialogueId"] else place + "でバトル（会話なし）"
+    return row_html(ev["id"], g, who, tlabel, day_short(ev), title, place, aff,
+                    ev["id"] + " " + search_text(dids), conds_html(rows) + body + raw)
+
+
+def render_date(dt):
+    h = dt["heroine"]
+    rows = [("だれの", f'<span class="who-chip g-{e(h)}">{e(name_of(h))}</span>（デート）'),
+            ("いつ", "いつでも（前提がそろってから）"),
+            ("きっかけ", '<span class="tm tm-デート">デート</span> LIME でデートに誘ったとき（行動を1回使う）')]
+    if dt.get("requiredFlags"):
+        rows.append(("前提", "<br>".join("・" + flag_needs(f) + " のあと" for f in dt["requiredFlags"])))
+    if dt.get("forbiddenFlags"):
+        rows.append(("起きない", "<br>".join("・" + flag_needs(f) + " のあと" for f in dt["forbiddenFlags"])))
+    rows.append(("行き先", "<br>".join(f"{e(place_of(s['place']))}：好感度 +{s.get('affection', 0)}・経験値 {s.get('exp', 0)}"
+                                     for s in dt["spots"])))
+    rows.append(("ほか", "その子と行き先のデートのイベントがあれば、こちらより先にそれが起きる"))
+    body = render_dialogue(dt["callDialogueId"], "誘う電話")
+    dids = [dt["callDialogueId"]]
+    for s in dt["spots"]:
+        body += render_dialogue(s["dialogueId"], place_of(s["place"]))
+        dids.append(s["dialogueId"])
+    return row_html("date_" + h, "dates", name_of(h), "デート", "<b>いつでも</b>", name_of(h) + "とのふつうのデート",
+                    "", "", search_text(dids), conds_html(rows) + body)
+
+
+def render_epilogue(did):
+    flag = EPILOGUES[did].split("（")[0]
+    rest = "（" + EPILOGUES[did].split("（", 1)[1] if "（" in EPILOGUES[did] else ""
+    rows = [("いつ", "夏休みが終わったあと（エピローグ）"), ("流す条件", flag_needs(flag) + " のあと" + e(rest)),
+            ("ほか", "エピローグの仕組みはまだ無い。会話だけ先に書いてある")]
+    return row_html(did, "epilogue", "エピローグ", "エピローグ", "<b>夏のあと</b>", first_text(did), "", "",
+                    did + " " + search_text([did]), conds_html(rows) + render_dialogue(did))
+
 
 PERIODS = [(1, 7, "1週目"), (8, 14, "2週目"), (15, 21, "3週目"), (22, 28, "4週目"), (29, 35, "5週目"),
            (36, 42, "6週目"), (43, 49, "7週目"), (50, 56, "8週目"), (57, 60, "最後の週")]
@@ -167,208 +421,10 @@ def period_of(day):
     return PERIODS[-1]
 
 
-def flag_html(flag):
-    src = FLAG_SOURCES.get(flag)
-    tip = "立つところ：" + "、".join(src) if src else "立つところが見つからない"
-    return f'<code title="{e(tip)}">{e(flag)}</code>'
-
-
-def effects_text(fx, heroine=None):
-    if not fx:
-        return []
-    out = []
-    for hid, v in (fx.get("affection") or {}).items():
-        out.append(f"{name_of(hid)}の好感度 {v:+d}")
-    if fx.get("unlockAffectionMeter"):
-        out.append(f"{name_of(fx['unlockAffectionMeter'])}の好感度メーターが見えるようになる")
-    if fx.get("stamina"):
-        out.append(f"体力 {fx['stamina']:+d}")
-    if fx.get("train"):
-        out.append("経験値")
-    for key, label in (("grantAbilities", "チャーム"), ("grantWeapons", "アーツ")):
-        if fx.get(key):
-            out.append(label + "：" + "、".join(fx[key]))
-    if fx.get("setFlags"):
-        out.append("フラグ：" + " ".join(flag_html(f) for f in fx["setFlags"]))
-    if fx.get("clearFlags"):
-        out.append("消すフラグ：" + " ".join(flag_html(f) for f in fx["clearFlags"]))
-    return out
-
-
-def render_dialogue(did, label=None):
-    d = DIALOGUES.get(did)
-    if d is None:
-        return f'<p class="miss">会話 {e(did)} が見つからない</p>'
-    targets = {n.get("next") for n in d["nodes"]} | {c.get("next") for n in d["nodes"] for c in (n.get("choices") or [])}
-    rows = []
-    for n in d["nodes"]:
-        if n.get("background"):
-            rows.append(f'<div class="scene">場面：{e(place_of(n["background"]))}</div>')
-        if n.get("music"):
-            rows.append(f'<div class="scene">曲：{e(n["music"])}</div>')
-        cond = ""
-        if n.get("flagsRequired"):
-            cond += '<span class="cond">条件 ' + " ".join(flag_html(f) for f in n["flagsRequired"]) + "</span>"
-        if n.get("flagsForbidden"):
-            cond += '<span class="cond">ないとき ' + " ".join(flag_html(f) for f in n["flagsForbidden"]) + "</span>"
-        anchor = f'<span class="nid">{e(n["id"])}</span>' if n["id"] in targets else ""
-        sp = n.get("speaker")
-        call = '<span class="tag">LIME の通話</span>' if n.get("call") else ""
-        if sp:
-            expr = n.get("expression")
-            expr_html = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
-            rows.append(f'<div class="line">{anchor}<b class="who">{e(name_of(sp))}</b>'
-                        f'<p>{cond}{call}{e(n["text"])}{expr_html}</p></div>')
-        else:
-            rows.append(f'<div class="line nar">{anchor}<b class="who"></b><p>{cond}{call}{e(n["text"])}</p></div>')
-        if n.get("choices"):
-            items = []
-            for c in n["choices"]:
-                fx = effects_text(c.get("effects"))
-                items.append(f'<li><span class="pick">{e(c["text"])}</span>'
-                             + (f' <span class="jump">→ {e(c["next"])}</span>' if c.get("next") else "")
-                             + (f'<span class="fx">{"・".join(fx)}</span>' if fx else "") + "</li>")
-            rows.append('<ul class="choices">' + "".join(items) + "</ul>")
-        if n.get("next"):
-            rows.append(f'<div class="scene">→ {e(n["next"])} へ</div>')
-    head = f'<div class="dhead">{e(label) + "　" if label else ""}<code>{e(did)}</code></div>'
-    return '<div class="dlg">' + head + "".join(rows) + "</div>"
-
-
-def first_text(did):
-    d = DIALOGUES.get(did)
-    if not d:
-        return ""
-    for n in d["nodes"]:
-        if n.get("text"):
-            t = n["text"].replace("\n", " ")
-            return t if len(t) <= 40 else t[:40] + "…"
-    return ""
-
-
-def group_of(ev):
-    if ev.get("heroine"):
-        return ev["heroine"]
-    return "training" if ev["type"] == "training" else "story"
-
-
-def search_text(dids):
-    parts = []
-    for did in dids:
-        for n in DIALOGUES.get(did, {}).get("nodes", []):
-            parts.append(n.get("text", ""))
-            parts.append(name_of(n["speaker"]) if n.get("speaker") else "")
-    return " ".join(parts)
-
-
-def render_event(ev):
-    g = group_of(ev)
-    timing = ev.get("timing")
-    tlabel, tnote = TIMINGS.get(timing, (timing, ""))
-    if timing == "date":
-        tnote = "その子をデートに誘ったとき（電話）" if not ev.get("place") else "その子とのデートの行き先で"
-    dmin, dmax = ev.get("dayMin"), ev.get("dayMax")
-    if not dmin and not dmax:
-        when = "日にちの決まりなし（フラグしだい）"
-    elif dmin and dmax and dmin == dmax:
-        when = day_label(dmin)
-    else:
-        when = (day_label(dmin) if dmin else "最初から") + " 〜 " + (day_label(dmax) if dmax else "最後まで")
-    if ev.get("weekdays"):
-        when += "　" + "・".join(WEEKDAYS[WD.index(w)] for w in ev["weekdays"]) + "曜だけ"
-    if ev.get("everyDays", 1) > 1:
-        when += f"　{ev['everyDays']}日おき"
-    cond = ev.get("conditions") or {}
-    dl = [("いつ", e(when)), ("早くて", e(day_label(EARLIEST[ev["id"]][0]) + "（目安。好感度は見ていない）")), ("きっかけ", f'<span class="tm tm-{e(tlabel)}">{e(tlabel)}</span> {e(tnote)}')]
-    if ev.get("place"):
-        dl.append(("どこ", e(place_of(ev["place"]))))
-    elif timing in (None,):
-        dl.append(("どこ", "どこでも"))
-    if cond.get("affectionMin") is not None:
-        dl.append(("好感度", f"{e(name_of(ev.get('heroine')))} {cond['affectionMin']} 以上"))
-    if cond.get("flagsRequired"):
-        dl.append(("必要なフラグ", " ".join(flag_html(f) for f in cond["flagsRequired"])))
-    if cond.get("flagsForbidden"):
-        dl.append(("起きないフラグ", " ".join(flag_html(f) for f in cond["flagsForbidden"])))
-    extra = []
-    if ev.get("repeatable"):
-        extra.append("何度でも起きる")
-    if ev.get("endsDay"):
-        extra.append("その日の行動を使い切る")
-    extra.append(f"優先度 {ev.get('priority', 0)}")
-    dl.append(("ほか", e("・".join(extra))))
-    foes = ev.get("battles") or ([ev["battle"]] if ev.get("battle") else [])
-    if foes:
-        dl.append(("バトル", e("→".join(ENEMIES.get(f, f) for f in foes))
-                   + (" <b>負けたらゲームオーバー</b>" if ev.get("gameOverOnLose") else "")))
-    if ev.get("battlePool"):
-        dl.append(("バトル", "だれか1人：" + e("・".join(ENEMIES.get(f, f) for f in ev["battlePool"]))))
-    if ev.get("playAs"):
-        dl.append(("操作", e(ENEMIES.get(ev["playAs"], ev["playAs"])) + " で戦う"))
-    for key, label in (("effects", "結果"), ("onWin", "勝ったら"), ("onLose", "負けたら")):
-        fx = effects_text(ev.get(key))
-        if fx:
-            dl.append((label, "<br>".join(fx)))
-    dids = [ev["dialogueId"]] + [ev[k] for k in ("winDialogueId", "loseDialogueId") if ev.get(k)]
-    body = render_dialogue(ev["dialogueId"])
-    if ev.get("winDialogueId"):
-        body += render_dialogue(ev["winDialogueId"], "勝ったとき")
-    if ev.get("loseDialogueId"):
-        body += render_dialogue(ev["loseDialogueId"], "負けたとき")
-    who = name_of(ev["heroine"]) if ev.get("heroine") else TYPES.get(ev["type"], ev["type"])
-    eday = EARLIEST[ev["id"]][0]
-    if dmin and dmax and dmin == dmax:
-        soonest = day_label(dmin)
-    else:
-        soonest = "早くて " + day_label(eday) + ("・何度でも" if ev.get("repeatable") else "")
-    return (f'<article class="ev" data-g="{e(g)}" data-t="{e(tlabel)}" data-s="{e(ev["id"] + " " + search_text(dids))}" id="{e(ev["id"])}">'
-            f'<header><span class="who-chip g-{e(g)}">{e(who)}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
-            f'<span class="day">{e(soonest)}</span>'
-            f'<h3>{e(first_text(ev["dialogueId"]))}</h3><code class="eid">{e(ev["id"])}</code></header>'
-            '<details open><summary>条件と会話</summary><div class="cols"><dl>'
-            + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
-            + f'</dl><div class="script">{body}</div></div></details></article>')
-
-
-def render_date(dt):
-    h = dt["heroine"]
-    dl = [("きっかけ", '<span class="tm tm-デート">デート</span> LIME でデートに誘ったとき（行動を1回使う）')]
-    if dt.get("requiredFlags"):
-        dl.append(("必要なフラグ", " ".join(flag_html(f) for f in dt["requiredFlags"])))
-    if dt.get("forbiddenFlags"):
-        dl.append(("起きないフラグ", " ".join(flag_html(f) for f in dt["forbiddenFlags"])))
-    dl.append(("行き先", "<br>".join(f"{e(place_of(s['place']))}：好感度 +{s.get('affection', 0)}・経験値 {s.get('exp', 0)}"
-                                    for s in dt["spots"])))
-    dl.append(("ほか", "その子と行き先のイベント（デート）があれば、こちらの会話より先にそれが起きる"))
-    body = render_dialogue(dt["callDialogueId"], "誘う電話")
-    dids = [dt["callDialogueId"]]
-    for s in dt["spots"]:
-        body += render_dialogue(s["dialogueId"], place_of(s["place"]))
-        dids.append(s["dialogueId"])
-    return (f'<article class="ev" data-g="dates" data-t="デート" data-s="{e(search_text(dids))}" id="date_{e(h)}">'
-            f'<header><span class="who-chip g-{e(h)}">{e(name_of(h))}</span><span class="tm tm-デート">デート</span>'
-            f'<span class="day">いつでも</span><h3>{e(name_of(h))}とのふつうのデート</h3></header>'
-            '<details open><summary>条件と会話</summary><div class="cols"><dl>'
-            + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
-            + f'</dl><div class="script">{body}</div></div></details></article>')
-
-
-def render_epilogue(did):
-    dl = [("いつ", "夏休みが終わったあと（エピローグ）"), ("流す条件", flag_html(EPILOGUES[did].split("（")[0]) + e(
-        "（" + EPILOGUES[did].split("（", 1)[1] if "（" in EPILOGUES[did] else "")),
-          ("ほか", "エピローグの仕組みはまだ無い。会話だけ先に書いてある")]
-    return (f'<article class="ev" data-g="epilogue" data-t="エピローグ" data-s="{e(did + " " + search_text([did]))}" id="{e(did)}">'
-            f'<header><span class="who-chip g-epilogue">エピローグ</span><span class="day">夏のあと</span>'
-            f'<h3>{e(first_text(did))}</h3><code class="eid">{e(did)}</code></header>'
-            '<details open><summary>条件と会話</summary><div class="cols"><dl>'
-            + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
-            + f'</dl><div class="script">{render_dialogue(did)}</div></div></details></article>')
-
-
 def main():
-    # 起きる順（早くて何日目 → 朝・行動・夜 → events.json の順）に並べて、週ごとに区切る
+    # 起きる順（いちばん早い日 → 朝・行動・夜 → events.json の順）に並べて、週ごとに区切る
     order = sorted(EVENTS, key=lambda ev: (EARLIEST[ev["id"]], EVENTS.index(ev)))
-    sections_list = []  # (見出し, [html])
+    sections = []
     counts = {g: 0 for g, _ in GROUPS}
     current = None
     for ev in order:
@@ -376,23 +432,23 @@ def main():
         if current != label:
             m1, d1 = (8, lo) if lo <= 31 else (9, lo - 31)
             m2, d2 = (8, hi) if hi <= 31 else (9, hi - 31)
-            sections_list.append((f"{label}<small>{lo}〜{hi}日目（{m1}/{d1}〜{m2}/{d2}）</small>", []))
+            sections.append((f"{label}<small>{lo}〜{hi}日目（{m1}/{d1}〜{m2}/{d2}）</small>", []))
             current = label
-        sections_list[-1][1].append(render_event(ev))
+        sections[-1][1].append(render_event(ev))
         counts[group_of(ev)] += 1
-    sections_list.append(("デート（いつでも）", [render_date(dt) for dt in DATES]))
+    sections.append(("デート<small>いつでも</small>", [render_date(dt) for dt in DATES]))
     counts["dates"] = len(DATES)
     eps = [render_epilogue(did) for did in EPILOGUES if did in DIALOGUES]
-    sections_list.append(("エピローグ（夏のあと）", eps))
+    sections.append(("エピローグ<small>夏のあと</small>", eps))
     counts["epilogue"] = len(eps)
     chips = '<button class="chip on" data-f="all">すべて</button>' + "".join(
-        f'<button class="chip g-{g}" data-f="{g}">{e(label)}<span>{counts[g]}</span></button>' for g, label in GROUPS if counts[g])
+        f'<button class="chip" data-f="{g}"><i class="dot g-{g}"></i>{e(label)}<span>{counts[g]}</span></button>'
+        for g, label in GROUPS if counts[g])
     tchips = '<button class="chip on" data-t="all">すべて</button>' + "".join(
-        f'<button class="chip" data-t="{t}">{t}</button>' for t in ("強制①", "強制②", "行動", "デート", "エピローグ"))
-    sections = "".join(f'<section class="grp"><h2>{title}</h2>{"".join(items)}</section>'
-                       for title, items in sections_list if items)
+        f'<button class="chip" data-t="{t}">{t}</button>' for t in ("強制①", "行動", "強制②", "デート", "エピローグ"))
+    body = "".join(f'<section class="grp"><h2>{title}</h2>{"".join(items)}</section>' for title, items in sections if items)
     lines = sum(len(d["nodes"]) for d in DIALOGUES.values())
-    page = TEMPLATE.replace("%CHIPS%", chips).replace("%TCHIPS%", tchips).replace("%SECTIONS%", sections) \
+    page = TEMPLATE.replace("%CHIPS%", chips).replace("%TCHIPS%", tchips).replace("%SECTIONS%", body) \
         .replace("%NEV%", str(len(EVENTS))).replace("%NDLG%", str(len(DIALOGUES))).replace("%NLINES%", str(lines))
     OUT.write_text(page, encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT), f"{len(page) // 1024} KB")
@@ -404,86 +460,106 @@ TEMPLATE = """<title>ジャンブレ！イベント台本</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: 台本の資料
-   IDEA 撮影現場の台本：左に条件の香盤、右にセリフ
-   PICTURE 上の絞り込みの帯（だれ・きっかけ・検索）がそのまま一覧の地図
-   COLOUR 白地、墨の黒、じゃんけんの赤を1色、ヒロインごとの小さな色
+   IDEA 年表：1イベント1行の香盤表。押すとその行の下に条件と台本が開く
+   PICTURE 週ごとの年表そのもの。日にち・きっかけ・だれ・最初の一文が1行にそろう
+   COLOUR 白地、墨の黒、じゃんけんの赤、ヒロインごとの色
    TYPE Zen Kaku Gothic New 900 の見出し + 同 400 の本文
-   LAYOUT PC は条件 1/3・会話 2/3、スマホは縦に積む */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e2e2e2,#2c2c2c);--panel:light-dark(#f6f5f2,#1b1b1b);--red:light-dark(#d6281f,#ff6a5e)}
+   LAYOUT PC は1行に6列、スマホは2段。開くと条件の札、その下に吹き出しの会話 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e4e4e4,#2c2c2c);--panel:light-dark(#f5f4f0,#1c1c1c);--red:light-dark(#d6281f,#ff6a5e);--blue:light-dark(#3b4bd6,#8a96ff);--green:light-dark(#2e8b57,#5fcf8e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;margin:0;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{padding-block:28px 12px;max-width:1240px;margin:0 auto}
-h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h1{font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
 h1 b{color:var(--red)}
-.lead{color:var(--mute);margin:0;font-size:15px}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px}
+.lead{color:var(--mute);margin:0;font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:8px}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .bar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
-.chip span{color:var(--mute);margin-left:5px;font-size:12px}
+.bar .in+.in{margin-top:6px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.chip span{color:var(--mute);font-size:12px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.on span{color:inherit;opacity:.7}
-.row2{margin-top:6px}
-#q{font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink);flex:1 1 220px;min-height:36px}
-.legend{max-width:1240px;margin:0 auto;padding-block:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px 24px;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;flex:none}
+#q{font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:8px;padding:5px 10px;background:var(--bg);color:var(--ink);flex:1 1 200px;min-height:34px}
+.btn{white-space:nowrap;flex:none;font:inherit;font-size:13px;border:0;background:none;color:var(--mute);cursor:pointer;text-decoration:underline;padding:4px 6px}
+.legend{max-width:1240px;margin:0 auto;padding-block:12px 0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px}
 .legend b{color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding-bottom:64px}
-.grp h2{font-weight:900;font-size:28px;margin:40px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
-.grp h2 small{font-size:15px;font-weight:700;color:var(--mute);margin-left:12px}
-.ev{border-bottom:1px solid var(--rule);padding-block:16px}
-.ev header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
-.ev h3{font-size:18px;font-weight:700;margin:0;flex:1 1 16em;line-height:1.4}
-.eid,.dhead code{font-size:12px;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
-.day{font-size:14px;color:var(--mute);white-space:nowrap}
-.who-chip{font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;color:#fff;background:#555;white-space:nowrap}
+.grp h2{font-weight:900;font-size:20px;margin:28px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink);display:flex;gap:12px;align-items:baseline}
+.grp h2 small{font-size:13px;font-weight:700;color:var(--mute)}
+.ev{border-bottom:1px solid var(--rule)}
+.ev summary{list-style:none;display:grid;grid-template-columns:5.2em 4.4em 6.2em minmax(0,1fr) 9.5em 3.2em;gap:10px;align-items:center;padding:7px 8px;cursor:pointer}
+.ev summary::-webkit-details-marker{display:none}
+.ev summary:hover,.ev[open] summary{background:var(--panel)}
+.day{line-height:1.25;font-variant-numeric:tabular-nums}
+.day b{font-weight:900;display:block;white-space:nowrap}
+.day small{font-size:11px;color:var(--mute);white-space:nowrap}
+.ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev[open] .ttl{white-space:normal;font-weight:700}
+.pl,.af{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.af{color:var(--red);font-weight:700}
+.tm{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap;justify-self:start}
+.tm-強制①{color:var(--red)}.tm-強制②{color:var(--blue)}.tm-行動{color:var(--green)}.tm-デート{color:#c4456b}.tm-エピローグ{color:var(--mute)}
+.who-chip{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;color:#fff;white-space:nowrap;justify-self:start;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .g-story{background:#3a3a3a}.g-ribbon{background:#d2457f}.g-nana{background:#c98a00}.g-mea{background:#9b4fc0}.g-inoue{background:#2f6fb8}.g-run{background:#e0601b}.g-training{background:#2e8b57}.g-dates{background:#c4456b}.g-epilogue{background:#6d6d6d}
-.chip.g-story,.chip.g-ribbon,.chip.g-nana,.chip.g-mea,.chip.g-inoue,.chip.g-run,.chip.g-training,.chip.g-dates,.chip.g-epilogue{background:var(--bg);color:var(--ink)}
-.chip.on.g-story,.chip.on.g-ribbon,.chip.on.g-nana,.chip.on.g-mea,.chip.on.g-inoue,.chip.on.g-run,.chip.on.g-training,.chip.on.g-dates,.chip.on.g-epilogue{color:#fff}
-.chip.on.g-story{background:#3a3a3a}.chip.on.g-ribbon{background:#d2457f}.chip.on.g-nana{background:#c98a00}.chip.on.g-mea{background:#9b4fc0}.chip.on.g-inoue{background:#2f6fb8}.chip.on.g-run{background:#e0601b}.chip.on.g-training{background:#2e8b57}.chip.on.g-dates{background:#c4456b}.chip.on.g-epilogue{background:#6d6d6d}
-.tm{font-size:13px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
-.tm-強制①{color:var(--red)}.tm-強制②{color:light-dark(#2a4fb0,#7fa2ff)}.tm-行動{color:light-dark(#2e7d32,#7bd17f)}.tm-デート{color:light-dark(#c4456b,#ff8fb0)}
-details summary{cursor:pointer;color:var(--mute);font-size:13px;margin-top:6px}
-.cols{display:grid;gap:12px 28px;margin-top:8px}
-@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
-dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;background:var(--panel);border-radius:8px;padding:12px;align-self:start}
-dt{color:var(--mute);white-space:nowrap}
-dd{margin:0;overflow-wrap:anywhere}
-code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
-dl code{background:var(--bg)}
+.open{border-left:4px solid var(--ink);margin:0 0 14px 8px;padding:10px 4px 4px 18px}
+.g-line-ribbon{border-color:#d2457f}.g-line-nana{border-color:#c98a00}.g-line-mea{border-color:#9b4fc0}.g-line-inoue{border-color:#2f6fb8}.g-line-run{border-color:#e0601b}.g-line-training{border-color:#2e8b57}.g-line-dates{border-color:#c4456b}.g-line-epilogue{border-color:#6d6d6d}
+.conds{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;margin:0 0 14px;padding:12px 14px;background:var(--panel);border-radius:8px;font-size:14px}
+.conds dt{color:var(--mute);font-size:13px;white-space:nowrap}
+.conds dd{margin:0}
+.red{color:var(--red)}
+a.ref{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-underline-offset:3px}
+a.ref .dot{margin-right:4px;vertical-align:0}
+.how{color:var(--red);font-weight:700}
+.refday{font-size:11px;color:var(--mute);margin-left:3px;text-decoration:none;display:inline-block}
 .dlg+.dlg{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule)}
-.dhead{font-weight:700;font-size:14px;margin-bottom:4px}
-.line{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding-block:3px;position:relative}
-.line p{margin:0}
-.who{font-weight:700;text-align:right;font-size:15px}
-.nar p{color:var(--mute)}
-.expr{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
-.nid{position:absolute;left:0;top:5px;font-size:11px;color:var(--red);font-family:ui-monospace,Menlo,monospace}
-.scene{font-size:13px;color:var(--mute);margin:8px 0 4px 7.1em;border-left:3px solid var(--rule);padding-left:8px}
-.cond{font-size:12px;color:var(--red);margin-right:6px}
-.tag{font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-right:6px;color:var(--mute)}
-.choices{margin:4px 0 6px 7.1em;padding:8px 12px;list-style:none;border:1.5px solid var(--red);border-radius:8px}
-.choices li{padding-block:2px}
+.dhead{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.dhead code,.raw code,.nid{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--mute)}
+.msg{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;margin:6px 0;position:relative}
+.msg b{font-size:13px;text-align:right;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg p{margin:0;background:var(--panel);border-radius:4px 14px 14px 14px;padding:6px 12px}
+.expr{font-size:11px;color:var(--mute);margin-left:8px;white-space:nowrap}
+.nar{color:var(--mute);font-size:14px;margin:10px 0 10px 7em}
+.scene{font-size:12px;color:var(--mute);margin:12px 0 4px 7em;border-left:3px solid var(--rule);padding-left:8px}
+.ncond{font-size:12px;color:var(--red);margin:8px 0 2px 7em}
+.ncond a.ref{font-size:12px}
+.tag{font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-right:6px;color:var(--mute)}
+.choices{margin:6px 0 10px 7em;padding:8px 12px;list-style:none;border:1.5px solid var(--red);border-radius:8px}
+.choices li{padding-block:3px}
 .pick{font-weight:700}.pick::before{content:"▶ ";color:var(--red)}
-.jump{font-size:12px;color:var(--red);font-family:ui-monospace,Menlo,monospace}
+.jump{font-size:11px;color:var(--red);font-family:ui-monospace,Menlo,monospace}
 .fx{display:block;font-size:13px;color:var(--mute);margin-left:1.2em}
+.nid{display:block;margin-left:7em}
+.msg .nid{position:absolute;left:0;top:-14px;margin:0}
+.raw{font-size:12px;color:var(--mute);margin:14px 0 0}
 .miss{color:var(--red)}
 .empty{color:var(--mute);padding:40px 0}
-@media(max-width:600px){.bar .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}.legend{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:0}.who{text-align:left;font-size:14px}.scene,.choices{margin-left:0}.nid{position:static;display:block}}
+.ev.flash summary{outline:2px solid var(--red)}
+@media(max-width:760px){
+ .ev summary{grid-template-columns:4.6em auto auto minmax(0,1fr);row-gap:2px}
+ .ttl{grid-column:2/-1;grid-row:2}
+ .pl{grid-column:4;grid-row:1;justify-self:end}
+ .af{display:none}
+ .open{margin-left:0;padding-left:12px}
+ .msg{grid-template-columns:minmax(0,1fr);gap:0}.msg b{text-align:left;padding:0}
+ .nar,.scene,.choices,.ncond,.nid{margin-left:0}
+ .conds{grid-template-columns:minmax(0,1fr);gap:0}.conds dd{margin-bottom:6px}
+ .bar .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}
 </style>
 
 <div class="band"><div class="top">
 <h1>ジャンブレ！<b>イベント台本</b></h1>
-<p class="lead">イベント %NEV% 個・会話 %NDLG% 本・セリフ %NLINES% 行。ゲームのデータ（events.json・dates.json・dialogues）から作った一覧。</p>
+<p class="lead">イベント %NEV% 個・会話 %NDLG% 本・セリフ %NLINES% 行。ゲームのデータ（events.json・dates.json・dialogues）から作った一覧。起きる順に並べてある。</p>
 </div></div>
-<div class="bar band"><div class="in">%CHIPS%</div><div class="in row2">%TCHIPS%</div><div class="in row2"><input id="q" type="search" placeholder="セリフ・名前・id で探す"></div></div>
+<div class="bar band"><div class="in">%CHIPS%</div><div class="in">%TCHIPS%</div><div class="in"><input id="q" type="search" placeholder="セリフ・名前・id で探す"><button class="btn" id="openAll">すべて開く</button><button class="btn" id="closeAll">すべて閉じる</button></div></div>
 <div class="band"><div class="legend">
-<div><b>強制①</b>：朝、その日の行動の前に起きる</div>
-<div><b>強制②</b>：夜、その日の行動のあとに起きる</div>
-<div><b>行動</b>：その場所を行き先に選んだときに起きる（1日の行動を使う）</div>
-<div><b>デート</b>：LIME で誘ったとき・デートの行き先で起きる</div>
-<div style="grid-column:1/-1"><b>並び</b>：起きる順の目安。「早くて○日目」は、日にちの条件と、必要なフラグを立てるイベントの順から出した、いちばん早い日。同じ日は 朝（強制①）→ 行動 → 夜（強制②）。好感度の条件は見ていないので、ヒロインの後のほうのイベントは実際にはもっと遅くなる</div>\n<div style="grid-column:1/-1"><b>フラグ</b>にさわる（長押し）と、どこで立つかが出る。赤い小さな id は、選択肢で飛ぶ先</div>
+<span><b>強制①</b> 朝、行動の前</span><span><b>行動</b> その場所を行き先に選んだとき</span><span><b>強制②</b> 夜、行動のあと</span><span><b>デート</b> LIME で誘ったとき・行き先で</span>
+<span><b>○日目〜</b> いちばん早く起きる日（日にちの条件と、前提のイベントの順から。好感度は見ていないので、ヒロインの後のほうは実際にはもっと遅い）</span>
+<span><b>前提</b>の下線の付いたイベントを押すと、そのイベントへ飛ぶ</span>
 </div></div>
 <main class="band">%SECTIONS%<p class="empty" id="none" hidden>当てはまるイベントがありません。</p></main>
 <script>
@@ -497,9 +573,19 @@ function apply(){
   for(const s of grps){s.hidden=![...s.querySelectorAll(".ev")].some(a=>!a.hidden);}
   document.getElementById("none").hidden=n>0;
 }
-document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",()=>{st.g=b.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(x=>x.classList.toggle("on",x===b));apply();}));
-document.querySelectorAll(".chip[data-t]").forEach(b=>b.addEventListener("click",()=>{st.t=b.dataset.t;document.querySelectorAll(".chip[data-t]").forEach(x=>x.classList.toggle("on",x===b));apply();}));
+function pick(sel,key){document.querySelectorAll(sel).forEach(b=>b.addEventListener("click",()=>{st[key]=b.dataset[key==="g"?"f":"t"];document.querySelectorAll(sel).forEach(x=>x.classList.toggle("on",x===b));apply();}));}
+pick(".chip[data-f]","g");pick(".chip[data-t]","t");
 document.getElementById("q").addEventListener("input",ev=>{st.q=ev.target.value;apply();});
+document.getElementById("openAll").addEventListener("click",()=>evs.forEach(a=>{if(!a.hidden)a.open=true;}));
+document.getElementById("closeAll").addEventListener("click",()=>evs.forEach(a=>a.open=false));
+document.addEventListener("click",ev=>{
+  const a=ev.target.closest("a.ref");if(!a)return;
+  const t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
+  ev.preventDefault();
+  if(t.hidden){st.g="all";st.t="all";st.q="";document.getElementById("q").value="";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"||x.dataset.t==="all"));apply();}
+  t.open=true;t.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1500);
+});
 }
 </script>
 """
