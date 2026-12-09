@@ -327,6 +327,29 @@ def day_short(ev):
     return f'<b>{d}日目{"" if fixed else "〜"}</b><small>{month}/{dom}（{WEEKDAYS[(d - 1 + START_WEEKDAY) % 7]}）</small>'
 
 
+HAND_NAME = {"gu": "グー", "choki": "チョキ", "pa": "パー"}
+ABILITY_NAMES = {a["id"]: a["name"] for a in load("abilities.json")}
+WEAPON_NAMES = {w["id"]: w["name"] for w in load("weapons.json")}
+
+
+def train_text(t):
+    """経験値（と、あれば他の伸び）を「どの手にいくつ」で書く。手を省くと3つの手すべて、top はいちばん勝った手。"""
+    hand = t.get("hand")
+    if hand is None:
+        who = "グー・チョキ・パー それぞれ"
+    elif hand == "top":
+        who = "いちばん多く勝った手"
+    else:
+        who = HAND_NAME.get(hand, hand)
+    parts = []
+    if t.get("exp"):
+        parts.append(f"経験値 +{t['exp']}")
+    for key, label in (("cost", "メモリ"), ("critical", "会心"), ("attack", "攻撃"), ("haste", "先手")):
+        if t.get(key):
+            parts.append(f"{label} +{t[key]}")
+    return f"<b>{e(who)}</b>：" + "・".join(parts) if parts else ""
+
+
 def effects_list(fx, self_id=None):
     if not fx:
         return []
@@ -336,12 +359,16 @@ def effects_list(fx, self_id=None):
     if fx.get("unlockAffectionMeter"):
         out.append(f"{e(name_of(fx['unlockAffectionMeter']))}の好感度メーターが見えるようになる")
     if fx.get("stamina"):
-        out.append(f"体力 {fx['stamina']:+d}")
-    if fx.get("train"):
-        out.append("経験値が入る")
-    for key, label in (("grantAbilities", "チャームをもらう"), ("grantWeapons", "アーツをもらう")):
-        if fx.get(key):
-            out.append(label + "：" + e("、".join(fx[key])))
+        out.append(f"体力 <b>{fx['stamina']:+d}</b>")
+    train = fx.get("train") or []
+    for t in (train if isinstance(train, list) else [train]):
+        tt = train_text(t)
+        if tt:
+            out.append(tt)
+    for g in fx.get("grantAbilities") or []:
+        out.append("チャームをもらう：<b>" + e(ABILITY_NAMES.get(g, g)) + "</b>")
+    for g in fx.get("grantWeapons") or []:
+        out.append("アーツをもらう：<b>" + e(WEAPON_NAMES.get(g, g)) + "</b>")
     nexts = []
     for f in fx.get("setFlags") or []:
         for u in USERS.get(f, []):
@@ -499,7 +526,7 @@ def render_date(dt):
         rows.append(("前提", "<br>".join("・" + flag_needs(f) + " のあと" for f in dt["requiredFlags"])))
     if dt.get("forbiddenFlags"):
         rows.append(("起きない", "<br>".join("・" + flag_needs(f) + " のあと" for f in dt["forbiddenFlags"])))
-    rows.append(("行き先", "<br>".join(f"{e(place_of(s['place']))}：好感度 +{s.get('affection', 0)}・経験値 {s.get('exp', 0)}"
+    rows.append(("行き先", "<br>".join(f"{e(place_of(s['place']))}：好感度 +{s.get('affection', 0)}・経験値 {s.get('exp', 0)}（グー・チョキ・パーにばらけて入る）・体力 {s.get('stamina', 10):+d}"
                                      for s in dt["spots"])))
     rows.append(("ほか", "その子と行き先のデートのイベントがあれば、こちらより先にそれが起きる"))
     body = render_dialogue(dt["callDialogueId"], "誘う電話")
