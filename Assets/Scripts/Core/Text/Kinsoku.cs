@@ -26,6 +26,9 @@ namespace JeanKenChan.Core.Text
         /// <summary>ここで改行されるのがいちばん自然な字（句読点と、文の終わりの閉じかっこ）。</summary>
         public const string BreakAfter = "、。，．,.！？!?‼⁇」』）)";
 
+        /// <summary>文の終わり（ここで切れるのがいちばん読みやすい）。</summary>
+        public const string SentenceEnd = "。！？!?‼⁇．.";
+
         /// <summary>句読点のあと、何字までは切らずに次の行へいっしょに送るか。</summary>
         public const int KeepAfterBreak = 3;
 
@@ -130,8 +133,8 @@ namespace JeanKenChan.Core.Text
         }
 
         /// <summary>
-        /// 行数がいちばん少なく、そのなかで句読点で切れる数がいちばん多く、そのなかで行の余りの2乗の合計がいちばん小さい切り方を探す。
-        /// いまの折り返し（上から詰める）より句読点で切れる数が増えるときだけ、切る場所（かたまりの番号。その手前で改行）を返す。そうでなければ空。
+        /// 行数がいちばん少なく、そのなかで切る場所の点（文の終わり3・読点1）の合計がいちばん高く、そのなかで行の余りの2乗の合計がいちばん小さい切り方を探す。
+        /// いまの折り返し（上から詰める）より点が高くなるときだけ、切る場所（かたまりの番号。その手前で改行）を返す。そうでなければ空。
         /// </summary>
         private static List<int> BalancedBreaks(List<Unit> units, double capacity, System.Func<string, double> measure)
         {
@@ -171,7 +174,7 @@ namespace JeanKenChan.Core.Text
                 }
             }
 
-            var greedyPunct = CountPunct(units, greedy);
+            var greedyPunct = Score(units, greedy);
 
             // best[i]：先頭から i 個めのかたまりまでを並べたときの最良（行数・句読点の数・余りの2乗）
             var lines = new int[n + 1];
@@ -191,7 +194,7 @@ namespace JeanKenChan.Core.Text
 
                     var l = lines[j] + 1;
                     var isLast = i == n;
-                    var pc = punct[j] + (!isLast && IsPunctBreak(units, i) ? 1 : 0);
+                    var pc = punct[j] + (isLast ? 0 : BreakScore(units, i));
                     var slack = capacity - width;
                     var c = cost[j] + (isLast ? 0 : slack * slack);
                     if (l < lines[i] || (l == lines[i] && (pc > punct[i] || (pc == punct[i] && c < cost[i] - 1e-9))))
@@ -218,23 +221,27 @@ namespace JeanKenChan.Core.Text
             return result;
         }
 
-        private static bool IsPunctBreak(List<Unit> units, int boundary)
+        /// <summary>ここで切るときの読みやすさの点。文の終わり（。！？）は3点、読点などは1点、それ以外は0点。</summary>
+        private static int BreakScore(List<Unit> units, int boundary)
         {
-            return BreakAfter.IndexOf(units[boundary - 1].Last) >= 0;
-        }
-
-        private static int CountPunct(List<Unit> units, List<int> breaks)
-        {
-            var count = 0;
-            foreach (var b in breaks)
+            var last = units[boundary - 1].Last;
+            if (SentenceEnd.IndexOf(last) >= 0)
             {
-                if (IsPunctBreak(units, b))
-                {
-                    count++;
-                }
+                return 3;
             }
 
-            return count;
+            return BreakAfter.IndexOf(last) >= 0 ? 1 : 0;
+        }
+
+        private static int Score(List<Unit> units, List<int> breaks)
+        {
+            var total = 0;
+            foreach (var b in breaks)
+            {
+                total += BreakScore(units, b);
+            }
+
+            return total;
         }
 
         private sealed class Unit

@@ -118,5 +118,15 @@ namespace JeanKenChan.Tests
             var result = Kinsoku.Apply(text, 200.3 + 0.0, s => s.Length * 10.0);
             Assert.That(Plain(result), Is.EqualTo("ジャケッチには、入れとけるんだ。\nグー・チョキ・パー、手ごとにな。"));
         }
+
+        [Test]
+        public void 文の終わりで切れるなら読点より文の終わりで切る()
+        {
+            // 37字の幅。上から詰めると「メモリも、」で切れるが、「。」で切っても2行のまま
+            var text = "で、手は鍛えると経験値が貯まる。レベルが上がれば、攻撃も、メモリも、会心も、HP も伸びる。";
+            Assert.That(Plain(Kinsoku.Apply(text, 37.35)), Is.EqualTo("で、手は鍛えると経験値が貯まる。\nレベルが上がれば、攻撃も、メモリも、会心も、HP も伸びる。"));
+            var list = "ベンチプレスはグー、サンドバッグはチョキ、スパーリングはパー。ほかの手も、ちょっとは上がる。ランニングは、どの手にも満遍なく入る。";
+            Assert.That(Plain(Kinsoku.Apply(list, 37.35)), Is.EqualTo("ベンチプレスはグー、サンドバッグはチョキ、スパーリングはパー。\nほかの手も、ちょっとは上がる。ランニングは、どの手にも満遍なく入る。"));
+        }
     }
 }

@@ -269,8 +269,9 @@ def balanced_breaks(units, widths, capacity):
         if prefix[i + 1] - prefix[start] > capacity:
             greedy.append(i)
             start = i
-    punct = lambda b: units[b - 1][-1] in BREAK_AFTER
-    greedy_punct = sum(1 for b in greedy if punct(b))
+    # ここで切るときの点：文の終わり（。！？）は3、読点などは1、それ以外は0（Kinsoku.BreakScore と同じ）
+    punct = lambda b: 3 if units[b - 1][-1] in "。！？!?‼⁇．." else (1 if units[b - 1][-1] in BREAK_AFTER else 0)
+    greedy_punct = sum(punct(b) for b in greedy)
     INF = float("inf")
     best = [(INF, 0, 0.0)] * (n + 1)   # (行数, -句読点の数, 余りの2乗)
     best[0] = (0, 0, 0.0)
@@ -281,7 +282,7 @@ def balanced_breaks(units, widths, capacity):
             if width > capacity or best[j][0] == INF:
                 continue
             last = i == n
-            cand = (best[j][0] + 1, best[j][1] - (1 if (not last and punct(i)) else 0),
+            cand = (best[j][0] + 1, best[j][1] - (0 if last else punct(i)),
                     best[j][2] + (0 if last else (capacity - width) ** 2))
             if cand[:2] < best[i][:2] or (cand[:2] == best[i][:2] and cand[2] < best[i][2] - 1e-9):
                 best[i], frm[i] = cand, j
