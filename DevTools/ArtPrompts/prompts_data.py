@@ -1590,6 +1590,8 @@ def art_prompt(a):
     # 2026-12-09 本人「赤いのが全部同じに見えてきた」。同じチャットで続けると前の絵（赤いまだら模様・岩・拳を突き出すポーズ）を
     # まねして全部そろってしまうので、1技ごとに新しいチャットで、基準の絵は塗りとタッチだけの参考にする。
     # 画角と「この技だけの見どころ」を先に書き、背景はなめらかなグラデーションだけにして技の形を主役にする
+    # 本人「殴るだけしかないから違いが出づらい」「竜を纏うとか、動物とか、地砕きとか、バリエーションを」「拳じゃなくてもいい」
+    # → arts.json に体の動き（pose）を足し、生き物の幻や地面の技を混ぜた。画角・動きは45個とも別
     hand_jp, shape = ART_HANDS[a["hand"]]
     tier_jp, tier = ART_TIER[a["slot"]]
     _cjp, color, color_note = ART_ATTR[a["attr"]]
@@ -1599,6 +1601,7 @@ def art_prompt(a):
         "",
         "【いちばん大事】",
         "画角：" + a["camera"] + "。この画角を必ず守る",
+        "体の動き：" + a["pose"] + "。このポーズで、シルエットだけでも何をしているかわかるように",
         "この技だけの見どころ：" + a["image"] + "。これが絵の主役。ほかの技の絵と並べても、形でひと目で区別できるように大きくはっきり描く",
         "",
         "技：" + a["name"] + "（" + hand_jp + "の" + tier_jp + "アーツ。" + tier + "）",
@@ -1627,4 +1630,5 @@ for _hand, (_jp, _shape) in ART_HANDS.items():
 SCREEN_GROUPS = SCREEN_GROUPS + ART_GROUPS
 assert sum(len(i) for _, i in ART_GROUPS) == 45
 assert len({_a["camera"] for _a in ARTS_DATA}) == 45
+assert len({_a["pose"] for _a in ARTS_DATA}) == 45
 

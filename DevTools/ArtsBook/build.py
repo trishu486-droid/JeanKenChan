@@ -15,7 +15,7 @@ SLOT = {"main": "m", "sub": "s", "special": "sp"}
 
 def main():
     data = json.loads((HERE / "arts.json").read_text(encoding="utf-8"))
-    rows = [[a["hand"], SLOT[a["slot"]], a["attr"], a["name"], a["old"], a["effect"], a["image"], a["camera"]] for a in data]
+    rows = [[a["hand"], SLOT[a["slot"]], a["attr"], a["name"], a["old"], a["effect"], a["image"], a["camera"], a["pose"]] for a in data]
     body = "const A=[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n];"
     page = HERE / "arts_book.html"
     html = page.read_text(encoding="utf-8")
