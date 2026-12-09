@@ -195,28 +195,91 @@ BREAK_AFTER = "、。，．,.！？!?‼⁇」』）)"
 KEEP_AFTER_BREAK = 3
 
 
+def kinsoku_units(line):
+    """1行（改行なし）を、途中で改行してはいけないかたまりに分ける（Kinsoku.Apply の <nobr> と同じ）。"""
+    units = []
+    for c in line:
+        if units and (c in NOT_AT_LINE_START or units[-1][-1] in NOT_AT_LINE_END):
+            units[-1] += c
+        else:
+            units.append(c)
+    grouped = []
+    i = 0
+    while i < len(units):
+        unit = units[i]
+        if grouped and grouped[-1][-1] in BREAK_AFTER:
+            while len(unit) < KEEP_AFTER_BREAK and unit[-1] not in BREAK_AFTER and i + 1 < len(units):
+                i += 1
+                unit += units[i]
+        grouped.append(unit)
+        i += 1
+    return grouped
+
+
 def kinsoku(text):
-    """文を、ゲームと同じところでだけ改行される HTML にする（エスケープもする）。"""
+    """文を、ゲームと同じところでだけ改行される HTML にする（エスケープもする）。選択肢などに使う。"""
+    return "<br>".join("".join(e(u) if len(u) == 1 else f'<span class="nb">{e(u)}</span>' for u in kinsoku_units(line))
+                       for line in str(text).split("\n"))
+
+
+# ---- ゲームの会話の欄と同じ改行（2026-12-09 本人「今のゲームのありのままで出して欲しい」） ----
+# Assets/UI/Dialogue/DialogueScreen.uss の .dlg-window / .dlg-message / .dlg-face に合わせる（1920x1080 の画面での大きさ）。
+# 同じフォント（M PLUS Rounded 1c Medium・40px）で字の幅をはかって、Kinsoku のかたまりを切らずに行を詰める。
+# 主人公のセリフは顔のアイコンが出るので、そのぶん狭い。{player} は名前を決めないときの「主人公」で数える
+GAME_FONT_PATH = ROOT / "Assets" / "Fonts" / "MPLUSRounded1c-Medium.ttf"
+GAME_FONT_SIZE = 40
+GAME_WINDOW = 1640                       # 1920 - 左右 140
+GAME_TEXT_WIDTH = GAME_WINDOW - 76 - 70  # 左右の余白をのぞいた文の幅 1494
+GAME_FACE = 170 + 40                     # 顔のアイコンと、文とのすき間
+GAME_TEXT_HEIGHT = 270 - 48 - 36         # 窓の高さから上下の余白をのぞいた高さ 186
+GAME_PLAYER_NAME = "主人公"
+_GAME_FONT = None
+
+
+def game_font():
+    global _GAME_FONT
+    if _GAME_FONT is None:
+        from PIL import ImageFont
+        _GAME_FONT = ImageFont.truetype(str(GAME_FONT_PATH), GAME_FONT_SIZE)
+    return _GAME_FONT
+
+
+def game_max_lines():
+    ascent, descent = game_font().getmetrics()
+    return GAME_TEXT_HEIGHT // (ascent + descent)
+
+
+def game_lines(text, face=False):
+    """ゲームの会話の欄で出る行に分ける。"""
+    width = GAME_TEXT_WIDTH - (GAME_FACE if face else 0)
+    font = game_font()
     out = []
-    for line in str(text).split("\n"):
-        units = []
-        for c in line:
-            if units and (c in NOT_AT_LINE_START or units[-1][-1] in NOT_AT_LINE_END):
-                units[-1] += c
-            else:
-                units.append(c)
-        grouped = []
-        i = 0
-        while i < len(units):
-            unit = units[i]
-            if grouped and grouped[-1][-1] in BREAK_AFTER:
-                while len(unit) < KEEP_AFTER_BREAK and unit[-1] not in BREAK_AFTER and i + 1 < len(units):
-                    i += 1
-                    unit += units[i]
-            grouped.append(unit)
-            i += 1
-        out.append("".join(e(u) if len(u) == 1 else f'<span class="nb">{e(u)}</span>' for u in grouped))
-    return "<br>".join(out)
+    for line in str(text).replace("{player}", GAME_PLAYER_NAME).split("\n"):
+        cur = ""
+        for unit in kinsoku_units(line):
+            if cur and font.getlength(cur + unit) > width:
+                out.append(cur)
+                cur = ""
+            while font.getlength(unit) > width:  # 1かたまりが1行より長いときは字で切る
+                cut = len(unit)
+                while cut > 1 and font.getlength(unit[:cut]) > width:
+                    cut -= 1
+                out.append(unit[:cut])
+                unit = unit[cut:]
+            cur += unit
+        out.append(cur)
+    return out
+
+
+def game_window(text, name=None, face=False):
+    lines = game_lines(text, face)
+    over = len(lines) > game_max_lines()
+    body = "".join(f'<span class="gl">{e(l)}</span>' for l in lines)
+    plate = f'<span class="gn">{e(name)}</span>' if name else ""
+    warn = f'<span class="gover">{len(lines)}行：窓に入るのは{game_max_lines()}行まで</span>' if over else ""
+    return (f'<div class="gw{" face" if face else ""}{" over" if over else ""}">{plate}'
+            + ('<i class="gface" aria-hidden="true"></i>' if face else "")
+            + f'<div class="gt">{body}</div>{warn}</div>')
 
 
 def ev_link(owner, how=""):
@@ -313,9 +376,10 @@ def render_dialogue(did, label=None, self_id=None):
         if sp:
             expr = n.get("expression")
             ex = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
-            rows.append(f'<div class="msg">{anchor}<b class="sp-{e(sp)}">{e(name_of(sp))}</b><p>{call}{kinsoku(n["text"])}{ex}</p></div>')
+            rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}{ex}</div>'
+                        + game_window(n["text"], name_of(sp), face=(sp == "player")) + '</div>')
         elif n.get("text"):
-            rows.append(f'<p class="nar">{anchor}{call}{kinsoku(n["text"])}</p>')
+            rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}</div>' + game_window(n["text"]) + '</div>')
         if n.get("choices"):
             items = []
             for c in n["choices"]:
@@ -491,7 +555,7 @@ def main():
 TEMPLATE = """<title>ジャンブレ！イベント台本</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: 台本の資料
    IDEA 年表：1イベント1行の香盤表。押すとその行の下に条件と台本が開く
@@ -555,6 +619,20 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .msg{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;margin:6px 0;position:relative}
 .msg b{font-size:13px;text-align:right;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nb{white-space:nowrap}
+.gmsg{container-type:inline-size;position:relative;margin:10px 0 6px}
+.gmsg .nid{position:absolute;right:0;top:-2px;margin:0}
+.gmeta{font-size:11px;color:var(--mute);min-height:12px}
+.gw{--u:calc(100cqw / 1640);position:relative;display:flex;box-sizing:border-box;min-height:calc(var(--u) * 270);margin-top:calc(var(--u) * 34);
+ padding:calc(var(--u) * 48) calc(var(--u) * 70) calc(var(--u) * 36) calc(var(--u) * 76);background:#15141b;color:#fff4dc;
+ border:2px solid #000;border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.gt{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500;font-size:calc(var(--u) * 40);line-height:calc(var(--u) * 56)}
+.gl{display:block;white-space:nowrap}
+.gface{flex:none;width:calc(var(--u) * 170);height:calc(var(--u) * 170);margin-right:calc(var(--u) * 40);border-radius:50%;background:#28253a;border:2px solid #fff4dc;box-sizing:border-box}
+.gn{position:absolute;left:calc(var(--u) * 56);top:calc(var(--u) * -34);background:#fff4dc;color:#15141b;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+ font-size:calc(var(--u) * 34);line-height:calc(var(--u) * 62);padding:0 calc(var(--u) * 40) 0 calc(var(--u) * 44);white-space:nowrap}
+.gw.over{outline:3px solid var(--red);outline-offset:2px}
+.gover{position:absolute;right:6px;bottom:3px;font-size:11px;font-weight:700;color:#ff9a8a}
+
 .msg p{margin:0;line-break:strict;background:var(--panel);border-radius:4px 14px 14px 14px;padding:6px 12px}
 .expr{font-size:11px;color:var(--mute);margin-left:8px;white-space:nowrap}
 .nar{color:var(--mute);font-size:14px;margin:10px 0 10px 7em}
@@ -595,6 +673,7 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 <span><b>強制①</b> 朝、行動の前</span><span><b>行動</b> その場所を行き先に選んだとき</span><span><b>強制②</b> 夜、行動のあと</span><span><b>デート</b> LIME で誘ったとき・行き先で</span>
 <span><b>○日目〜</b> いちばん早く起きる日（日にちの条件と、前提のイベントの順から。好感度は見ていないので、ヒロインの後のほうは実際にはもっと遅い）</span>
 <span><b>前提</b>の下線の付いたイベントを押すと、そのイベントへ飛ぶ</span>
+<span><b>会話の窓</b> ゲームの会話の欄と同じ形・同じ字の大きさの比率で、ゲームと同じところで改行（主人公のセリフは顔が出るぶん狭い。名前は「主人公」で数える）。赤いふちは窓に入りきらない長さ。スマホは横向きにすると読みやすい</span>
 </div></div>
 <main class="band">%SECTIONS%<p class="empty" id="none" hidden>当てはまるイベントがありません。</p></main>
 <script>
