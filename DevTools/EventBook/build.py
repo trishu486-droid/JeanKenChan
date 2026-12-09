@@ -185,6 +185,40 @@ for _ in range(100):
         break
 
 
+# ---- 改行（ゲームの Core/Text/Kinsoku.Apply と同じ決まり。2026-12-09） ----
+# 句読点などは行の頭に来ない・開きかっこは行の終わりに来ない・句読点のあとの3字は切らずに次の行へ送る。
+# かたまりを white-space:nowrap の span で包む（ゲームの <nobr> と同じ）
+NOT_AT_LINE_START = ("、。，．,.！？!?‼⁇）)］]｝}」』】〕〉》〙〗’”…‥ー〜～・：；:;"
+                     "ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々ゝゞヽヾ")
+NOT_AT_LINE_END = "（(［[｛{「『【〔〈《〘〖‘“"
+BREAK_AFTER = "、。，．,.！？!?‼⁇」』）)"
+KEEP_AFTER_BREAK = 3
+
+
+def kinsoku(text):
+    """文を、ゲームと同じところでだけ改行される HTML にする（エスケープもする）。"""
+    out = []
+    for line in str(text).split("\n"):
+        units = []
+        for c in line:
+            if units and (c in NOT_AT_LINE_START or units[-1][-1] in NOT_AT_LINE_END):
+                units[-1] += c
+            else:
+                units.append(c)
+        grouped = []
+        i = 0
+        while i < len(units):
+            unit = units[i]
+            if grouped and grouped[-1][-1] in BREAK_AFTER:
+                while len(unit) < KEEP_AFTER_BREAK and unit[-1] not in BREAK_AFTER and i + 1 < len(units):
+                    i += 1
+                    unit += units[i]
+            grouped.append(unit)
+            i += 1
+        out.append("".join(e(u) if len(u) == 1 else f'<span class="nb">{e(u)}</span>' for u in grouped))
+    return "<br>".join(out)
+
+
 def ev_link(owner, how=""):
     """前提のイベントを「だれ『最初の一文』（○日目以降）で勝つ」のように、押すと飛べる形で"""
     if owner and owner.startswith("date:"):
@@ -279,14 +313,14 @@ def render_dialogue(did, label=None, self_id=None):
         if sp:
             expr = n.get("expression")
             ex = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
-            rows.append(f'<div class="msg">{anchor}<b class="sp-{e(sp)}">{e(name_of(sp))}</b><p>{call}{e(n["text"])}{ex}</p></div>')
+            rows.append(f'<div class="msg">{anchor}<b class="sp-{e(sp)}">{e(name_of(sp))}</b><p>{call}{kinsoku(n["text"])}{ex}</p></div>')
         elif n.get("text"):
-            rows.append(f'<p class="nar">{anchor}{call}{e(n["text"])}</p>')
+            rows.append(f'<p class="nar">{anchor}{call}{kinsoku(n["text"])}</p>')
         if n.get("choices"):
             items = []
             for c in n["choices"]:
                 fx = effects_list(c.get("effects"), self_id)
-                items.append(f'<li><span class="pick">{e(c["text"])}</span>'
+                items.append(f'<li><span class="pick">{kinsoku(c["text"])}</span>'
                              + (f' <span class="jump">→ {e(c["next"])}</span>' if c.get("next") else "")
                              + (f'<span class="fx">{"・".join(fx)}</span>' if fx else "") + "</li>")
             rows.append('<ul class="choices">' + "".join(items) + "</ul>")
@@ -520,7 +554,8 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .dhead code,.raw code,.nid{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--mute)}
 .msg{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;margin:6px 0;position:relative}
 .msg b{font-size:13px;text-align:right;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg p{margin:0;background:var(--panel);border-radius:4px 14px 14px 14px;padding:6px 12px}
+.nb{white-space:nowrap}
+.msg p{margin:0;line-break:strict;background:var(--panel);border-radius:4px 14px 14px 14px;padding:6px 12px}
 .expr{font-size:11px;color:var(--mute);margin-left:8px;white-space:nowrap}
 .nar{color:var(--mute);font-size:14px;margin:10px 0 10px 7em}
 .scene{font-size:12px;color:var(--mute);margin:12px 0 4px 7em;border-left:3px solid var(--rule);padding-left:8px}
