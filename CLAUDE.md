@@ -45,6 +45,7 @@ python3 DevTools/EventBook/build.py                          # イベント台�
 ```
 
 - アーツを直すときは `DevTools/ArtsBook/arts.json` を直して、ArtsBook と ArtPrompts の両方の build.py を流す（画角と体の動きは45個とも別。重なると assert で止まる）
+- イベントを足したら、`DevTools/EventBook/titles.json` にタイトルを足して、イベント台本のページ（https://claude.ai/artifact/Q1nxfxMpKMhoLrST1LBUxE ）も出し直す。確認のチェックはページのデータに残るので、出し直しても消えない（中身が変わったイベントは「!」になる）
 - 絵のプロンプトを直したら、プロンプトのページ（Artifact）も出し直す：https://claude.ai/artifact/94nr9hyeGnWyTRoE9xJ8Rf （元は `DevTools/ArtPrompts/prompts.html`）
 - Artifact のコメントはセッションに届かないことがあるので、直してほしいことはチャットで聞く
 - ページの見た目の確認は、ローカルのサーバーを立てずに、Playwright で file:// を開いて行う

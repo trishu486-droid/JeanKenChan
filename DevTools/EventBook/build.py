@@ -560,6 +560,9 @@ def main():
     lines = sum(len(d["nodes"]) for d in DIALOGUES.values())
     page = TEMPLATE.replace("%CHIPS%", chips).replace("%TCHIPS%", tchips).replace("%SECTIONS%", body) \
         .replace("%NEV%", str(len(EVENTS))).replace("%NDLG%", str(len(DIALOGUES))).replace("%NLINES%", str(lines))
+    missing = [ev["id"] for ev in EVENTS if ev["id"] not in TITLES] + [d for d in EPILOGUES if d not in TITLES]
+    if missing:
+        print("タイトルが無い（titles.json に足す）:", " ".join(missing))
     OUT.write_text(page, encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT), f"{len(page) // 1024} KB")
 
