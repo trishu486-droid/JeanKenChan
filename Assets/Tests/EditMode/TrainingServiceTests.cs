@@ -53,6 +53,50 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 手ごとの経験値が書いてあればその通りに入る()
+        {
+            var progress = new GameProgress();
+            var sparring = new PlaceDef
+            {
+                Id = "gym_sparring", Name = "スパーリング", TrainsHand = Hand.Gu,
+                Gain = new TrainingGain { HandExp = new System.Collections.Generic.Dictionary<string, int> { { "gu", 12 }, { "choki", 4 } } },
+            };
+
+            var result = TrainingService.Train(progress, sparring);
+
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(2), "12 のうち10でレベル2");
+            Assert.That(progress.Stats[Hand.Gu].Level, Is.EqualTo(2));
+            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(4));
+            Assert.That(progress.Stats[Hand.Pa].Exp, Is.EqualTo(0));
+            Assert.That(result.Hand, Is.EqualTo(Hand.Gu), "いちばん多い手");
+            Assert.That(result.SideResults.ConvertAll(r => r.Hand), Is.EqualTo(new Hand?[] { Hand.Choki }));
+        }
+
+        [Test]
+        public void ジムでは経験値だけでレベルアップでメモリと会心と最大HPが上がる()
+        {
+            var progress = new GameProgress();
+            var capacity = progress.Stats.CostCapacity;
+            var maxHp = progress.Stats.MaxHp;
+            var gym = new PlaceDef
+            {
+                Id = "gym_bench", Name = "ベンチ", TrainsHand = Hand.Choki,
+                Gain = new TrainingGain { HandExp = new System.Collections.Generic.Dictionary<string, int> { { "choki", 6 }, { "pa", 6 } } },
+            };
+
+            var result = TrainingService.Train(progress, gym);
+            Assert.That(progress.Stats.CostCapacity, Is.EqualTo(capacity), "経験値が足りないうちは上がらない");
+            Assert.That(progress.Stats.Critical, Is.EqualTo(0));
+
+            TrainingService.Train(progress, gym); // 12 → 両方レベル2（偶数：メモリ2・会心1）
+            Assert.That(progress.Stats.CostCapacity, Is.EqualTo(capacity + 2 + 2));
+            Assert.That(progress.Stats.Critical, Is.EqualTo(1 + 1));
+            Assert.That(progress.Stats.MaxHp, Is.EqualTo(maxHp + 20));
+            Assert.That(LevelCurve.CostForLevelUp(3), Is.EqualTo(1), "奇数レベル：メモリ1");
+            Assert.That(LevelCurve.CriticalForLevelUp(3), Is.EqualTo(2), "奇数レベル：会心2");
+        }
+
+        [Test]
         public void ランニングはメモリと3つの手に少しずつ入る()
         {
             var progress = new GameProgress();

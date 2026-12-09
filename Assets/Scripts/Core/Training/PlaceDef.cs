@@ -19,6 +19,13 @@ namespace JeanKenChan.Core.Training
         /// </summary>
         public int SideExp { get; set; }
 
+        /// <summary>
+        /// 手ごとの経験値（2026-12-10。places.json の "handExp": { "gu": 9, "choki": 3 }）。書いてあるときは <see cref="PlaceDef.TrainsHand"/>・
+        /// <see cref="Exp"/>・<see cref="SideExp"/> より先に使う。いちばん多く入る手（同じなら グー→チョキ→パー の順）が結果の <c>Hand</c>、ほかは <c>SideResults</c> に入る。
+        /// </summary>
+        public System.Collections.Generic.IReadOnlyDictionary<string, int> HandExp { get; set; } =
+            new System.Collections.Generic.Dictionary<string, int>();
+
         /// <summary>会心率の上昇値。手ごとではなく全体に入る。</summary>
         public int Critical { get; set; }
 

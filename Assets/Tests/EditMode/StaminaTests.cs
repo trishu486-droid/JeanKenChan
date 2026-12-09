@@ -140,13 +140,14 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void ジムの行き先はどれも体力30()
+        public void ジムのメニューごとに体力の減りが違う()
         {
             var database = GameDataFilesTests.Load();
-            foreach (var id in new[] { "training", "gym_bench", "gym_sandbag", "gym_sparring", "gym_running" })
-            {
-                Assert.That(database.Place(id).StaminaCost, Is.EqualTo(30), id);
-            }
+            Assert.That(database.Place("training").StaminaCost, Is.EqualTo(30));
+            Assert.That(database.Place("gym_bench").StaminaCost, Is.EqualTo(30));
+            Assert.That(database.Place("gym_sandbag").StaminaCost, Is.EqualTo(30));
+            Assert.That(database.Place("gym_sparring").StaminaCost, Is.EqualTo(40));
+            Assert.That(database.Place("gym_running").StaminaCost, Is.EqualTo(20));
         }
     }
 }

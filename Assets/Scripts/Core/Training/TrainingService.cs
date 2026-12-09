@@ -87,6 +87,11 @@ namespace JeanKenChan.Core.Training
 
             progress.Stats.CostCapacity += gain.Cost;
             progress.Stats.Critical += gain.Critical;
+            if (gain.HandExp != null && gain.HandExp.Count > 0)
+            {
+                return TrainByHandExp(progress, place, gain, result);
+            }
+
             if (!place.TrainsHand.HasValue)
             {
                 // 手を問わない練習（ジムのランニングなど）。exp は入らず、sideExp が3つの手全部に入る
@@ -113,6 +118,52 @@ namespace JeanKenChan.Core.Training
             }
 
             return result;
+        }
+
+        /// <summary>手ごとの経験値（<see cref="TrainingGain.HandExp"/>）で鍛える。いちばん多い手が結果の Hand、ほかは SideResults。</summary>
+        private static TrainingResult TrainByHandExp(GameProgress progress, PlaceDef place, TrainingGain gain, TrainingResult result)
+        {
+            Hand? main = null;
+            var mainExp = 0;
+            foreach (var hand in JankenRule.AllHands())
+            {
+                var exp = HandExpOf(gain, hand);
+                if (exp > mainExp)
+                {
+                    main = hand;
+                    mainExp = exp;
+                }
+            }
+
+            result.Hand = main;
+            result.ExpGained = 0;
+            foreach (var hand in JankenRule.AllHands())
+            {
+                var exp = HandExpOf(gain, hand);
+                if (exp <= 0)
+                {
+                    continue;
+                }
+
+                if (hand == main)
+                {
+                    result.ExpGained = exp;
+                    GainExp(progress, hand, exp, result);
+                }
+                else
+                {
+                    var side = new TrainingResult { PlaceId = place.Id, Hand = hand, ExpGained = exp };
+                    GainExp(progress, hand, exp, side);
+                    result.SideResults.Add(side);
+                }
+            }
+
+            return result;
+        }
+
+        private static int HandExpOf(TrainingGain gain, Hand hand)
+        {
+            return gain.HandExp.TryGetValue(HandId.ToId(hand), out var exp) ? exp : 0;
         }
 
         /// <summary>
@@ -184,6 +235,11 @@ namespace JeanKenChan.Core.Training
                 stats.Exp -= LevelCurve.ExpToNext(stats.Level);
                 stats.Level++;
                 result.LevelsGained++;
+                // レベルが上がると、最大HP・メモリ・会心が必ず上がる（2026-12-10。ジムでは経験値だけが入る）
+                result.CostGained += LevelCurve.CostForLevelUp(stats.Level);
+                result.CriticalGained += LevelCurve.CriticalForLevelUp(stats.Level);
+                progress.Stats.CostCapacity += LevelCurve.CostForLevelUp(stats.Level);
+                progress.Stats.Critical += LevelCurve.CriticalForLevelUp(stats.Level);
             }
 
             if (stats.Level >= LevelCurve.MaxLevel)

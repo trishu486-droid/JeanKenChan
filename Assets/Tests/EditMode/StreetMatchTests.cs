@@ -173,7 +173,7 @@ namespace JeanKenChan.Tests
             var finish = session.FinishBattle(result, true);
 
             Assert.That(session.Progress.Flags.Contains("cup_won"), Is.True);
-            Assert.That(session.Progress.Stats.CostCapacity, Is.EqualTo(11));
+            Assert.That(session.Progress.Stats.CostCapacity, Is.EqualTo(17), "賞品の+1 と、3つの手がレベル2になったときの+2×3");
             Assert.That(session.Progress.Stats[Hand.Gu].Level, Is.EqualTo(2), "経験値10でレベル2");
             var ids = new System.Collections.Generic.List<string>();
             foreach (var weapon in finish.UnlockedWeapons)

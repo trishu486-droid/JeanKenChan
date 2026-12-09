@@ -40,11 +40,12 @@
     "staminaCost": 30,
     "name": "ベンチプレス",
     "parent": "training",
-    "trainsHand": "gu",
+    "trainsHand": "choki",
     "gain": {
-      "exp": 9,
-      "sideExp": 2,
-      "critical": 1
+      "handExp": {
+        "choki": 6,
+        "pa": 6
+      }
     }
   },
   {
@@ -52,33 +53,34 @@
     "staminaCost": 30,
     "name": "サンドバッグ",
     "parent": "training",
-    "trainsHand": "choki",
+    "trainsHand": "pa",
     "gain": {
-      "exp": 9,
-      "sideExp": 2,
-      "critical": 3
+      "handExp": {
+        "pa": 9,
+        "gu": 3
+      }
     }
   },
   {
     "id": "gym_sparring",
-    "staminaCost": 30,
+    "staminaCost": 40,
     "name": "スパーリング",
     "parent": "training",
-    "trainsHand": "pa",
+    "trainsHand": "gu",
     "gain": {
-      "exp": 9,
-      "sideExp": 2,
-      "critical": 0
+      "handExp": {
+        "gu": 12,
+        "choki": 4
+      }
     }
   },
   {
     "id": "gym_running",
-    "staminaCost": 30,
+    "staminaCost": 20,
     "name": "ランニング",
     "parent": "training",
     "gain": {
-      "sideExp": 2,
-      "cost": 2
+      "sideExp": 2
     }
   },
   {

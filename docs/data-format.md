@@ -138,7 +138,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## places.json
 
-- `gain`：`exp`（鍛える手 `trainsHand` の経験値）・`sideExp`（ほかの手の経験値。`trainsHand` が無ければ3つの手全部。2026-12-07）・`critical`（会心、全体）・`cost`（メモリの上限）
+- `gain`：`exp`（鍛える手 `trainsHand` の経験値）・`sideExp`（ほかの手の経験値。`trainsHand` が無ければ3つの手全部。2026-12-07）・`handExp`（手ごとの経験値 `{ "gu": 12, "choki": 4 }`。書くと `trainsHand`・`exp`・`sideExp` より先に使う。いちばん多い手が結果の `Hand`、ほかは `SideResults`。2026-12-10）・`critical`（会心、全体）・`cost`（メモリの上限）。**ジムの行き先では `critical`・`cost` は使わない**（メモリ・会心はレベルアップで上がる。`LevelCurve.CostForLevelUp` など）
 
 ぶらつき先は**エリア → 行き先の2段**。`parent` の無いものがエリア、あるものが行き先。
 

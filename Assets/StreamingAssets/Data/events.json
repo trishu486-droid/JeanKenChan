@@ -1204,8 +1204,7 @@
       "unlockAffectionMeter": "ribbon",
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "exp": 2
         }
       ]
     }
@@ -1556,8 +1555,7 @@
       ],
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "exp": 2
         }
       ],
       "grantAbilities": [
@@ -1613,8 +1611,7 @@
       "unlockAffectionMeter": "run",
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "exp": 2
         }
       ]
     }
@@ -1806,8 +1803,7 @@
       "train": [
         {
           "hand": "choki",
-          "exp": 12,
-          "critical": 2
+          "exp": 12
         }
       ]
     }
@@ -1946,8 +1942,7 @@
       },
       "train": [
         {
-          "exp": 13,
-          "cost": 3
+          "exp": 13
         }
       ],
       "grantAbilities": [
@@ -2126,8 +2121,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",
@@ -2176,8 +2170,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",
@@ -2226,8 +2219,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",
@@ -2276,8 +2268,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",
@@ -2319,8 +2310,7 @@
       "unlockAffectionMeter": "inoue",
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "exp": 2
         }
       ]
     }
@@ -2352,8 +2342,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 12,
-          "critical": 2
+          "exp": 12
         }
       ]
     }
@@ -3045,8 +3034,7 @@
       },
       "train": [
         {
-          "exp": 13,
-          "cost": 3
+          "exp": 13
         }
       ],
       "grantAbilities": [
@@ -3077,8 +3065,7 @@
       "unlockAffectionMeter": "mea",
       "train": [
         {
-          "exp": 2,
-          "cost": 1
+          "exp": 2
         }
       ]
     }
@@ -3196,8 +3183,7 @@
       "train": [
         {
           "hand": "gu",
-          "exp": 12,
-          "critical": 4
+          "exp": 12
         }
       ]
     }
@@ -3512,8 +3498,7 @@
       },
       "train": [
         {
-          "exp": 13,
-          "cost": 3
+          "exp": 13
         }
       ],
       "grantAbilities": [
@@ -3601,8 +3586,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",
@@ -3660,8 +3644,7 @@
       ],
       "train": [
         {
-          "exp": 7,
-          "cost": 1
+          "exp": 7
         },
         {
           "hand": "top",

@@ -14,6 +14,12 @@ namespace JeanKenChan.Core.Training
         /// </summary>
         public const int MaxHpPerLevel = 10;
 
+        /// <summary>レベルが <paramref name="newLevel"/> に上がったときに増えるメモリ（2026-12-10。奇数レベルは1、偶数レベルは2）。</summary>
+        public static int CostForLevelUp(int newLevel) => newLevel % 2 == 1 ? 1 : 2;
+
+        /// <summary>レベルが <paramref name="newLevel"/> に上がったときに増える会心（2026-12-10。奇数レベルは2、偶数レベルは1）。</summary>
+        public static int CriticalForLevelUp(int newLevel) => newLevel % 2 == 1 ? 2 : 1;
+
         /// <summary>手のレベル1つあたりの攻撃力。ダメージ ＝ アーツの威力 ＋ レベル × これ（2026-12-06）。</summary>
         public const int AttackPerLevel = 3;
 
