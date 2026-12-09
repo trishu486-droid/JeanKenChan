@@ -934,7 +934,7 @@ Make a chibi character for a rock-paper-scissors battle game, in the same art st
 
 ファイル名：Characters/street_salaryman/street_salaryman_chibi.png
 
-##### 商店街のおばちゃん
+##### 買い物帰りのおばちゃん
 
 貼るもの：主人公のちびキャラ（player_chibi）
 

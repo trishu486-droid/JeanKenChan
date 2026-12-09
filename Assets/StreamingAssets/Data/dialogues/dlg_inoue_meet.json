@@ -4,46 +4,88 @@
     {
       "id": "m1",
       "speaker": null,
-      "text": "デンキ街のファミレス。ゼミの課題をやりに入ると、窓際の席に見覚えのある伊達メガネがいた。"
+      "text": "デンキ街のファミレス。ゼミの課題をやりに入ると、窓際の席にメガネの女の子がいた。"
     },
     {
       "id": "m2",
-      "speaker": "inoue",
-      "expression": "normal",
-      "text": "……あ。ゼミの。"
+      "speaker": null,
+      "text": "同じゼミの井上だ。友達……と言っていいのか分からないけど、席が近くて、顔を合わせれば話す程度の仲。"
     },
     {
       "id": "m3",
       "speaker": "player",
-      "text": "井上か。お前もここで課題？"
+      "text": "井上。そこ、空いてる？"
     },
     {
       "id": "m4",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "ドリンクバーがあるから。……座るなら、向かい。ノートは見せるけど、写すのは自分でね。"
+      "text": "……あ。ゼミの。……空いてるけど。"
     },
     {
       "id": "m5",
       "speaker": null,
-      "text": "課題を広げてしばらくすると、井上がぽつりと言った。"
+      "text": "向かいに座って、課題を広げた。井上は、ドリンクバーで作ってきた茶色い飲み物を、静かにすすっている。"
     },
     {
       "id": "m6",
-      "speaker": "inoue",
-      "expression": "normal",
-      "text": "この前、駅前でヤンキーとやってたでしょ。……グーの後に、またグー。分かりやすいね。"
+      "speaker": "player",
+      "text": "それ、何入ってんの。"
     },
     {
       "id": "m7",
-      "speaker": "player",
-      "text": "見てたのかよ。……って、詳しいな？"
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "メロンソーダと、ウーロン茶。半分ずつ。"
     },
     {
       "id": "m8",
+      "speaker": "player",
+      "text": "うわ、絶対まずいだろ。"
+    },
+    {
+      "id": "m9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "飲んでみれば。"
+    },
+    {
+      "id": "m10",
+      "speaker": null,
+      "text": "ひと口もらった。……意外と、いける。"
+    },
+    {
+      "id": "m11",
+      "speaker": "player",
+      "text": "……悪くない。"
+    },
+    {
+      "id": "m12",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "でしょ。"
+    },
+    {
+      "id": "m13",
+      "speaker": null,
+      "text": "課題がひと段落したころ、井上が窓の外を見たまま言った。"
+    },
+    {
+      "id": "m14",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "この前の夜、デンキ街でヤンキーとやってたでしょ。……友達に言われたとおりに出してた。"
+    },
+    {
+      "id": "m15",
+      "speaker": "player",
+      "text": "見てたのかよ。恥ずかしいな。"
+    },
+    {
+      "id": "m16",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "別に。見てれば分かるだけ。",
+      "text": "別に。通りかかっただけ。",
       "end": true
     }
   ]

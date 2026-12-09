@@ -16,13 +16,13 @@
     {
       "id": "d3",
       "speaker": "player",
-      "text": "そのメガネ、伊達だよな。"
+      "text": "メガネ、ずっとかけてるよな。"
     },
     {
       "id": "d4",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……見えすぎるから、かけてるの。",
+      "text": "……ないと、落ち着かないの。",
       "end": true
     }
   ]

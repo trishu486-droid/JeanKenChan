@@ -203,8 +203,8 @@
     "id": "ev_aki_check",
     "type": "story",
     "timing": "before",
-    "dayMin": 3,
-    "dayMax": 8,
+    "dayMin": 7,
+    "dayMax": 14,
     "conditions": {
       "flagsRequired": [
         "aki_guide_done"
@@ -2511,6 +2511,7 @@
     "priority": 80,
     "dialogueId": "dlg_wafu_meet",
     "effects": {
+      "stamina": -10,
       "setFlags": [
         "met_wafu"
       ],

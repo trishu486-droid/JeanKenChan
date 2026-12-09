@@ -923,7 +923,7 @@ SCREEN_GROUPS = [
     ("野良の相手（ちびキャラだけ）", [
         mob("street_kid", "近所の小学生", "a cheeky elementary-school boy in a cap, tank top, shorts and sneakers, with a bandage on his knee.", "gu"),
         mob("street_salaryman", "昼休みのサラリーマン", "a tired office worker in his 30s in a white shirt and loosened tie, holding a convenience-store rice ball.", "pa"),
-        mob("street_obachan", "商店街のおばちゃん", "a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks.", "pa"),
+        mob("street_obachan", "買い物帰りのおばちゃん", "a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks.", "pa"),
         mob("street_student", "暇な大学生", "a sleepy university student with bed hair, a hoodie, shorts and slides, holding a smartphone.", "choki"),
         mob("street_regular", "広場の常連", "a cheerful regular of the plaza in his 40s with a towel around his neck, a polo shirt and a fishing hat.", "gu"),
         mob("street_gambler", "ストリートの勝負師", "a sly street gambler in sunglasses and a flashy aloha shirt, with a toothpick and gold chain.", "choki"),

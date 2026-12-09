@@ -49,7 +49,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
    - **金曜（2日目）** `dlg_aki_guide` を書き直した：a1 LIME の電話 → a5 `"call": "end"` であきが家に来る → ジャケッチとは何か → a13 チャーム「おかわり」（`ab_okawari`。`"se": "se_exp_up"`。イベントの効果で渡すので、案内より前に持っている）→ **a15 に `jakecchiGuide`**（charm → art gu main → close）→ a17〜a20 メモリ、攻撃力・メモリ・会心はジムで、今日はジムへ
    - チャームは本人の希望で「倍返し」をやめて「**おかわり**」（勝つたびに HP +5、メモリ 2）。`ab_baigaeshi` は消した
    - **2日目はジムだけ**：`street_square`・`denkigai` に `requiredFlags: ["town_tour_done"]`。`touge` は `["met_fly"]`（`riverbank` はもとから `dateOnly`）
-   - **土曜（3日目）** `ev_aki_tour`／`dlg_aki_tour`（新規。`timing "before"`・`endsDay`・`town_tour_done` を立てる）：家 → 駅前広場 → デンキ街（背景を `background` で切り替え）。アーツチップと LIME で誘う話はここ
+   - **土曜（3日目）** `ev_aki_tour`／`dlg_aki_tour`（新規。`timing "before"`・`endsDay`・`town_tour_done` を立てる）：家 → 駅前広場 → デンキ街（背景を `background` で切り替え）。アーツチップの話はここでは「覚え方は、また今度」とだけ言う（あとで説明するイベントを足す予定）
    - **フライ**は駅前広場の野良試合で会う（`ev_fly_meet` の `place` を `street_square`・5日目〜。勝ち負けの会話 `dlg_fly_meet_win` / `_lose` を足した）。会うと峠が開く
    - 日曜（4日目）は今のまま駅前カップ。テスト `チュートリアルは金曜にジャケッチとジム_土曜にあきと町を回って行き先が開く` を足し、ほかのテストは2日目にジムへ行く・`town_tour_done` を持たせる形に直した（318 件通る）
    - **PC 側へ**：ジャケッチの案内（a15）・電話を切ってあきが来る（a5）・土曜の背景の切り替えを、画面で確かめてほしい
@@ -69,7 +69,7 @@ Unity 側で作業を始める前、または区切りのいいところで、�
 
 | いつ・どこ | イベント | 立つフラグ |
 |---|---|---|
-| 3〜8日目の朝（強制） | `ev_aki_check` あき「ジャケッチを見てもらっとけ」 | `aki_check_told`（デンキ街に行き先「ジャンク屋」`junk_shop` が出る） |
+| 7〜14日目の朝（強制） | `ev_aki_check` あき「ジャケッチを見てもらっとけ」 | `aki_check_told`（デンキ街に行き先「ジャンク屋」`junk_shop` が出る） |
 | 5〜10日目の夜（強制） | `ev_koyama_article` 小山の記事（顔は出さない） | `koyama_article` |
 | ジャンク屋（盗難の前） | `ev_edgar_check` 点検「壊れてないヨ」。以降 `ev_edgar_talk`（くり返し） | `edgar_checked` |
 | 峠 | `ev_fly_star`（楽しむ）→ `ev_fly_light`（光る物の話）→ 土曜の夜だけ `ev_fly_ufo`（おじさん＝小山と UFO） | `fly_star_seen` → `fly_star_told` → `ufo_seen`・`met_koyama` |
