@@ -43,8 +43,8 @@
     "trainsHand": "choki",
     "gain": {
       "handExp": {
-        "choki": 6,
-        "pa": 6
+        "choki": 2,
+        "pa": 2
       }
     }
   },
@@ -56,8 +56,8 @@
     "trainsHand": "pa",
     "gain": {
       "handExp": {
-        "pa": 9,
-        "gu": 3
+        "pa": 3,
+        "gu": 1
       }
     }
   },
@@ -69,8 +69,8 @@
     "trainsHand": "gu",
     "gain": {
       "handExp": {
-        "gu": 12,
-        "choki": 4
+        "gu": 3,
+        "choki": 1
       }
     }
   },

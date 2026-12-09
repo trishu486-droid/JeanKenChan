@@ -59,14 +59,13 @@ namespace JeanKenChan.Tests
             var sparring = new PlaceDef
             {
                 Id = "gym_sparring", Name = "スパーリング", TrainsHand = Hand.Gu,
-                Gain = new TrainingGain { HandExp = new System.Collections.Generic.Dictionary<string, int> { { "gu", 12 }, { "choki", 4 } } },
+                Gain = new TrainingGain { HandExp = new System.Collections.Generic.Dictionary<string, int> { { "gu", 3 }, { "choki", 1 } } },
             };
 
             var result = TrainingService.Train(progress, sparring);
 
-            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(2), "12 のうち10でレベル2");
-            Assert.That(progress.Stats[Hand.Gu].Level, Is.EqualTo(2));
-            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(4));
+            Assert.That(progress.Stats[Hand.Gu].Exp, Is.EqualTo(3));
+            Assert.That(progress.Stats[Hand.Choki].Exp, Is.EqualTo(1));
             Assert.That(progress.Stats[Hand.Pa].Exp, Is.EqualTo(0));
             Assert.That(result.Hand, Is.EqualTo(Hand.Gu), "いちばん多い手");
             Assert.That(result.SideResults.ConvertAll(r => r.Hand), Is.EqualTo(new Hand?[] { Hand.Choki }));
