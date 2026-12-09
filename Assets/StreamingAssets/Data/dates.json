@@ -132,6 +132,12 @@
         "dialogueId": "dlg_inoue_date_river",
         "affection": 4,
         "exp": 8
+      },
+      {
+        "place": "family_restaurant",
+        "dialogueId": "dlg_inoue_date_family",
+        "affection": 4,
+        "exp": 8
       }
     ]
   }

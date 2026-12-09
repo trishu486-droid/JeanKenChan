@@ -1,0 +1,55 @@
+{
+  "id": "dlg_inoue_date_family",
+  "nodes": [
+    {
+      "id": "f1",
+      "speaker": null,
+      "text": "井上と、いつものファミレスに入った。窓際の席は、今日も空いていた。"
+    },
+    {
+      "id": "f2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ここ、落ち着くの。外は見えるけど、向こうからはあんまり見られない。"
+    },
+    {
+      "id": "f3",
+      "speaker": "player",
+      "text": "そういうもんか。"
+    },
+    {
+      "id": "f4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "そういうもん。……あ、先生の課題、また増えてた。見た？"
+    },
+    {
+      "id": "f5",
+      "speaker": "player",
+      "text": "見た。見なかったことにしたい。"
+    },
+    {
+      "id": "f6",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "現実逃避は、課題が終わってから。"
+    },
+    {
+      "id": "f7",
+      "speaker": null,
+      "text": "井上は鞄から、使い込んだノートを出した。端のほうに、小さな手の絵がびっしり描いてある。"
+    },
+    {
+      "id": "f8",
+      "speaker": "player",
+      "text": "それ、授業のノートじゃないよな。"
+    },
+    {
+      "id": "f9",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……見ないで。ただの、落書き。",
+      "end": true
+    }
+  ]
+}
