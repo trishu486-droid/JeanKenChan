@@ -1546,13 +1546,15 @@ for _c in CHARACTERS:
 
 
 # =====================================================================
-# アーツの絵（ジャケッチでアーツを選んだときの、右の詳細の大きな絵）。2026-12-08
+# アーツの絵（ジャケッチでアーツを選んだときの、右の詳細の大きな絵）。2026-12-09 作り直し
 # 技・色・イメージ・画角は DevTools/ArtsBook/arts.json（試案のページと同じデータ）。
-# - 戦いの1場面。技ごとのイメージ（ファンタジー寄り）と、属性の色（赤・オレンジ・水色・紫・緑）を絵のメインの色にする
-# - 画角は45枚で全部ちがうもの（arts.json の camera_en は重ならない）。本人「同じ画角にならないように」
-# - 背景は真っ白で描いてもらい、取り込み（import_art.py の arts）で透明にする。本人「ふちなし、透過でなんとかなるかも」。
-#   だから人物もエフェクトも余白を残して絵の中に収める（上下が切れると、切り抜いたときに真っすぐな線が出る）
-# - 前の絵を貼ると構図までまねされるので、何も貼らずにプロンプトだけで送る
+# - GPT（ChatGPT の画像生成）で作る。Gemini はタッチが変わらず、Niji は目が出やすく暗くなりがちだった
+# - 基準の絵 DevTools/ArtsBook/style_base.png（赤い拳の明るい絵）を貼って、同じ塗り・タッチ・主人公で描いてもらう
+# - 背景は明るい属性色のグラデーション＋集中線（必殺技カットイン風）。本人「全体的に暗すぎてまだわからない」
+#   → 小さく置いても色で属性がわかり、主人公の形も読める。背景は残して、取り込みでふちを丸くぼかす（枠なし）
+# - 主人公は光を当てて明るく、濃いめの輪郭線。目は前髪で完全に隠す（暗いのは目元だけ）
+# - 画角は45枚で全部ちがうもの（arts.json の camera は重ならない）。本人「同じ画角にならないように」
+# - 日本語で送る（GPT は日本語の指示をよく聞く。英語の長いプロンプトより結果がよかった）
 # =====================================================================
 
 import json as _json
@@ -1561,63 +1563,62 @@ from pathlib import Path as _Path
 ARTS_DATA = _json.loads((_Path(__file__).resolve().parents[1] / "ArtsBook" / "arts.json").read_text(encoding="utf-8"))
 
 ART_HANDS = {
-    "gu": ("グー", "rock: a tightly clenched fist"),
-    "choki": ("チョキ", "scissors: a V sign with only the index and middle fingers straight, used like two blades"),
-    "pa": ("パー", "paper: an open palm with all five fingers spread"),
+    "gu": ("グー", "ぎゅっと握った拳"),
+    "choki": ("チョキ", "人差し指と中指の2本だけをまっすぐ立てたチョキ（2本の刃のように使う）"),
+    "pa": ("パー", "5本の指を大きく広げた手のひら"),
 }
 
 ART_ATTR = {
-    "red": ("赤", "crimson red and scarlet"),
-    "orange": ("オレンジ", "bright orange and gold"),
-    "aqua": ("水色", "light icy blue and cyan (a clear, saturated light blue, never white)"),
-    "purple": ("紫", "violet and deep purple"),
-    "green": ("緑", "emerald green and fresh leaf green"),
+    "red": ("赤", "赤", ""),
+    "orange": ("オレンジ", "オレンジと金色", ""),
+    "aqua": ("水色", "水色", "（白っぽくならない、はっきりした明るい水色）"),
+    "purple": ("紫", "紫", ""),
+    "green": ("緑", "エメラルドグリーン", ""),
 }
 
 ART_TIER = {
-    "main": ("メイン", "This is a basic move: a quick, sharp moment."),
-    "sub": ("サブ", "This is a strong move: the effect is big and powerful."),
-    "special": ("スペシャル", "This is an ultimate finishing move: overwhelming and spectacular, the effect is huge."),
+    "main": ("メイン", "基本の技。すばやく鋭い一瞬"),
+    "sub": ("サブ", "強い技。エフェクトが大きく力強い"),
+    "special": ("スペシャル", "必殺技。圧倒的で派手、エフェクトがとても大きい"),
 }
 
-ART_STYLE = ("A dramatic action illustration of one special move in a Japanese rock-paper-scissors battle game, like "
-             "the picture on a collectible arcade battle card: one decisive moment full of tension and impact, so "
-             "anyone can feel the power of the move even without knowing its name. Modern anime action key art: bold "
-             "clean lineart, vivid cel shading with sharp highlights, dramatic lighting, strong perspective, speed "
-             "lines. Cool and intense, not cute, not chibi. The fighter is " + HERO + ". Bare hands, no gloves, no "
-             "accessories. His face may be seen, but his eyes are always hidden by his bangs.")
-
-ART_RIVAL = ("The rival is a generic tough-looking street fighter in plain casual clothes with no logos. The rival is "
-             "drawn large and close to the hero, overlapping or near him, never as a tiny figure in the distance.")
-ART_SOLO = "Draw only the hero and the effect of the move; no rival, no other people."
-
-ART_WHITE = ("BACKGROUND: plain, flat, pure white (#FFFFFF) everywhere behind the figures, with no scenery, no floor, "
-             "no horizon, no sky, no shadows on the background, no gradient and no vignette, because the background "
-             "will be cut out later. Everything (the people and the whole effect, including flames, sparks and flying "
-             "pieces) fits completely inside the picture with a clear white margin on all four sides; nothing touches "
-             "or is cut off by the edges. Give the figures and the effect clean dark outlines so they separate "
-             "clearly from the white, and do not use white or very pale glows.")
+ART_RIVAL = "相手あり：私服のいかつい不良っぽい相手（ロゴなし）。相手も大きく近くに描く（遠くに小さくしない）"
+ART_SOLO = "描くのは主人公と技のエフェクトだけ（ほかの人はなし）"
 
 
 def art_prompt(a):
-    _jp, shape = ART_HANDS[a["hand"]]
-    _cjp, color = ART_ATTR[a["attr"]]
-    return (ART_STYLE + "\n\nHis hand clearly makes " + shape + ", and that hand is easy to see. The move: "
-            + a["scene_en"] + ". " + ART_TIER[a["slot"]][1] + "\n\nMain color: the whole effect, the glow and the "
-            "accents are " + color + "; this color dominates the picture.\n\nCamera: " + a["camera_en"] + ". "
-            + (ART_RIVAL if a["rival"] else ART_SOLO) + "\n\n" + ART_WHITE + "\n\nSquare 1:1 picture. No blood. No "
-            "text, no letters, no numbers, no logos, no UI.")
+    hand_jp, shape = ART_HANDS[a["hand"]]
+    tier_jp, tier = ART_TIER[a["slot"]]
+    _cjp, color, color_note = ART_ATTR[a["attr"]]
+    return "\n".join([
+        "添付の絵と同じ塗り・タッチ・主人公で、別の技の絵を1枚描いて。ポーズと構図は添付の絵をまねしないで、下の「画角」に合わせて。",
+        "",
+        "技：" + a["name"] + "（" + hand_jp + "の" + tier_jp + "アーツ）",
+        "手の形：" + shape + "。その手がはっきり見えるように",
+        "技のイメージ：" + a["image"],
+        "強さ：" + tier,
+        "画角：" + a["camera"],
+        ART_RIVAL if a["rival"] else ART_SOLO,
+        "",
+        "色：この技の色は" + color + color_note + "。背景は暗くしないで、中心が白く光る明るい" + color + "のグラデーション＋集中線"
+        "（格闘ゲームの必殺技カットインのような感じ）。エフェクトは白く光る芯＋" + color + "のふち。絵全体がひと目で" + color + "に見えるように",
+        "主人公：黒髪で、目は前髪で完全に隠す（暗いのは目元だけ）。紺の半袖シャツを前を開けて着て、白T、黒いズボン、素手（手袋なし）。"
+        "しっかり光が当たって肌や服の色がはっきり見える明るさ。濃いめの輪郭線で背景からくっきり浮かせる",
+        "小さいアイコンにしても、何をしている技か一目でわかる構図に。",
+        "正方形。文字・ロゴ・数字なし。血や傷なし。",
+    ])
 
 
 ART_GROUPS = []
 for _hand, (_jp, _shape) in ART_HANDS.items():
-    ART_GROUPS.append(("アーツの絵（" + _jp + "）：背景は真っ白で作る（あとで透明にする）・何も貼らない・画角は全部ちがう", [
+    ART_GROUPS.append(("アーツの絵（" + _jp + "）：GPTで作る・基準の絵を貼る・明るいカットイン背景・画角は全部ちがう", [
         screen("art_" + _a["id"], _a["name"] + "（" + _jp + "・" + ART_TIER[_a["slot"]][0] + "・" + ART_ATTR[_a["attr"]][0] + "）",
-               art_prompt(_a), attach=None, kind="art",
-               note="何も貼らずに送る。【背景は真っ白】で出てくればOK（取り込みで透明にする）。人物や炎が絵のふちで切れていたら、"
-                    "「Zoom out so everything fits inside with a white margin on all sides」と送って作り直す。"
-                    "画角：" + _a["camera"] + "。ファイル名：UI/Arts/art_" + _a["id"] + ".png")
+               art_prompt(_a), attach="基準の絵（DevTools/ArtsBook/style_base.png：赤い拳の明るい絵）。同じチャットで続けて作るなら2枚目からは貼らなくていい",
+               kind="art",
+               note="GPT（ChatGPT）で送る。目が見えていたら「前髪で目を完全に隠して」、暗かったら「背景も主人公ももっと明るく」と送って直す。"
+                    "背景はそのままでOK（取り込みでふちを丸くぼかす）。画角：" + _a["camera"] + "。ファイル名：UI/Arts/art_" + _a["id"] + ".png")
         for _a in ARTS_DATA if _a["hand"] == _hand]))
 SCREEN_GROUPS = SCREEN_GROUPS + ART_GROUPS
 assert sum(len(i) for _, i in ART_GROUPS) == 45
-assert len({_a["camera_en"] for _a in ARTS_DATA}) == 45
+assert len({_a["camera"] for _a in ARTS_DATA}) == 45
+
