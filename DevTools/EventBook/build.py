@@ -115,6 +115,58 @@ for _d in DIALOGUES.values():
                 _add_source(_f, _d["id"] + "の選択肢")
 
 
+# 起きる順番の目安：いちばん早くて何日目のどのきっかけで起きるか。
+# dayMin と、必要なフラグを立てるイベントの日（その日の後のきっかけなら同じ日、そうでなければ次の日）から決める。
+# 好感度の条件は見ていないので、ヒロインの後のほうのイベントは、実際にはもっと遅くなる
+TIMING_ORDER = {"before": 0, None: 1, "date": 1, "after": 2}
+_OWNER = {}
+for _ev in EVENTS:
+    for _k in ("dialogueId", "winDialogueId", "loseDialogueId"):
+        if _ev.get(_k):
+            _OWNER.setdefault(_ev[_k], _ev["id"])
+_SETTERS = {}
+for _ev in EVENTS:
+    for _key in ("effects", "onWin", "onLose"):
+        for _f in (_ev.get(_key) or {}).get("setFlags", []):
+            _SETTERS.setdefault(_f, set()).add(_ev["id"])
+for _d in DIALOGUES.values():
+    for _n in _d["nodes"]:
+        for _c in _n.get("choices") or []:
+            for _f in (_c.get("effects") or {}).get("setFlags", []):
+                _SETTERS.setdefault(_f, set()).add(_OWNER.get(_d["id"], "*"))
+_BY_ID = {ev["id"]: ev for ev in EVENTS}
+EARLIEST = {i: (ev.get("dayMin") or 1, TIMING_ORDER.get(ev.get("timing"), 1)) for i, ev in _BY_ID.items()}
+for _ in range(100):
+    _changed = False
+    for _i, _ev in _BY_ID.items():
+        _t = TIMING_ORDER.get(_ev.get("timing"), 1)
+        _best = (_ev.get("dayMin") or 1, _t)
+        for _f in _ev["conditions"]["flagsRequired"]:
+            _cands = []
+            for _s in _SETTERS.get(_f, {"*"}):
+                if _s not in _BY_ID:
+                    _cands.append((1, _t))  # デートの会話など、日にちの決まりが無いところで立つ
+                    continue
+                _sd, _st = EARLIEST[_s]
+                _cands.append((_sd, _t) if _st < _t else (_sd + 1, _t))
+            _best = max(_best, min(_cands))
+        if _best != EARLIEST[_i]:
+            EARLIEST[_i] = _best
+            _changed = True
+    if not _changed:
+        break
+
+PERIODS = [(1, 7, "1週目"), (8, 14, "2週目"), (15, 21, "3週目"), (22, 28, "4週目"), (29, 35, "5週目"),
+           (36, 42, "6週目"), (43, 49, "7週目"), (50, 56, "8週目"), (57, 60, "最後の週")]
+
+
+def period_of(day):
+    for lo, hi, label in PERIODS:
+        if lo <= day <= hi:
+            return lo, hi, label
+    return PERIODS[-1]
+
+
 def flag_html(flag):
     src = FLAG_SOURCES.get(flag)
     tip = "立つところ：" + "、".join(src) if src else "立つところが見つからない"
@@ -227,7 +279,7 @@ def render_event(ev):
     if ev.get("everyDays", 1) > 1:
         when += f"　{ev['everyDays']}日おき"
     cond = ev.get("conditions") or {}
-    dl = [("いつ", e(when)), ("きっかけ", f'<span class="tm tm-{e(tlabel)}">{e(tlabel)}</span> {e(tnote)}')]
+    dl = [("いつ", e(when)), ("早くて", e(day_label(EARLIEST[ev["id"]][0]) + "（目安。好感度は見ていない）")), ("きっかけ", f'<span class="tm tm-{e(tlabel)}">{e(tlabel)}</span> {e(tnote)}')]
     if ev.get("place"):
         dl.append(("どこ", e(place_of(ev["place"]))))
     elif timing in (None,):
@@ -264,9 +316,14 @@ def render_event(ev):
     if ev.get("loseDialogueId"):
         body += render_dialogue(ev["loseDialogueId"], "負けたとき")
     who = name_of(ev["heroine"]) if ev.get("heroine") else TYPES.get(ev["type"], ev["type"])
+    eday = EARLIEST[ev["id"]][0]
+    if dmin and dmax and dmin == dmax:
+        soonest = day_label(dmin)
+    else:
+        soonest = "早くて " + day_label(eday) + ("・何度でも" if ev.get("repeatable") else "")
     return (f'<article class="ev" data-g="{e(g)}" data-t="{e(tlabel)}" data-s="{e(ev["id"] + " " + search_text(dids))}" id="{e(ev["id"])}">'
             f'<header><span class="who-chip g-{e(g)}">{e(who)}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
-            f'<span class="day">{e(day_label(dmin)) + ("〜" if dmax != dmin else "") if dmin else "日にちの決まりなし"}</span>'
+            f'<span class="day">{e(soonest)}</span>'
             f'<h3>{e(first_text(ev["dialogueId"]))}</h3><code class="eid">{e(ev["id"])}</code></header>'
             '<details open><summary>条件と会話</summary><div class="cols"><dl>'
             + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
@@ -309,23 +366,31 @@ def render_epilogue(did):
 
 
 def main():
-    by_group = {g: [] for g, _ in GROUPS}
-    # 並びは events.json の順（物語の順に書いてある）
-    for ev in EVENTS:
-        by_group[group_of(ev)].append(render_event(ev))
-    for dt in DATES:
-        by_group["dates"].append(render_date(dt))
-    for did in EPILOGUES:
-        if did in DIALOGUES:
-            by_group["epilogue"].append(render_epilogue(did))
-    counts = {g: len(v) for g, v in by_group.items()}
+    # 起きる順（早くて何日目 → 朝・行動・夜 → events.json の順）に並べて、週ごとに区切る
+    order = sorted(EVENTS, key=lambda ev: (EARLIEST[ev["id"]], EVENTS.index(ev)))
+    sections_list = []  # (見出し, [html])
+    counts = {g: 0 for g, _ in GROUPS}
+    current = None
+    for ev in order:
+        lo, hi, label = period_of(EARLIEST[ev["id"]][0])
+        if current != label:
+            m1, d1 = (8, lo) if lo <= 31 else (9, lo - 31)
+            m2, d2 = (8, hi) if hi <= 31 else (9, hi - 31)
+            sections_list.append((f"{label}<small>{lo}〜{hi}日目（{m1}/{d1}〜{m2}/{d2}）</small>", []))
+            current = label
+        sections_list[-1][1].append(render_event(ev))
+        counts[group_of(ev)] += 1
+    sections_list.append(("デート（いつでも）", [render_date(dt) for dt in DATES]))
+    counts["dates"] = len(DATES)
+    eps = [render_epilogue(did) for did in EPILOGUES if did in DIALOGUES]
+    sections_list.append(("エピローグ（夏のあと）", eps))
+    counts["epilogue"] = len(eps)
     chips = '<button class="chip on" data-f="all">すべて</button>' + "".join(
         f'<button class="chip g-{g}" data-f="{g}">{e(label)}<span>{counts[g]}</span></button>' for g, label in GROUPS if counts[g])
     tchips = '<button class="chip on" data-t="all">すべて</button>' + "".join(
         f'<button class="chip" data-t="{t}">{t}</button>' for t in ("強制①", "強制②", "行動", "デート", "エピローグ"))
-    sections = "".join(
-        f'<section class="grp" data-g="{g}"><h2>{e(label)}</h2>{"".join(by_group[g])}</section>'
-        for g, label in GROUPS if by_group[g])
+    sections = "".join(f'<section class="grp"><h2>{title}</h2>{"".join(items)}</section>'
+                       for title, items in sections_list if items)
     lines = sum(len(d["nodes"]) for d in DIALOGUES.values())
     page = TEMPLATE.replace("%CHIPS%", chips).replace("%TCHIPS%", tchips).replace("%SECTIONS%", sections) \
         .replace("%NEV%", str(len(EVENTS))).replace("%NDLG%", str(len(DIALOGUES))).replace("%NLINES%", str(lines))
@@ -366,6 +431,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .legend b{color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding-bottom:64px}
 .grp h2{font-weight:900;font-size:28px;margin:40px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.grp h2 small{font-size:15px;font-weight:700;color:var(--mute);margin-left:12px}
 .ev{border-bottom:1px solid var(--rule);padding-block:16px}
 .ev header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .ev h3{font-size:18px;font-weight:700;margin:0;flex:1 1 16em;line-height:1.4}
@@ -417,7 +483,7 @@ dl code{background:var(--bg)}
 <div><b>強制②</b>：夜、その日の行動のあとに起きる</div>
 <div><b>行動</b>：その場所を行き先に選んだときに起きる（1日の行動を使う）</div>
 <div><b>デート</b>：LIME で誘ったとき・デートの行き先で起きる</div>
-<div><b>フラグ</b>にさわる（長押し）と、どこで立つかが出る。赤い小さな id は、選択肢で飛ぶ先</div>
+<div style="grid-column:1/-1"><b>並び</b>：起きる順の目安。「早くて○日目」は、日にちの条件と、必要なフラグを立てるイベントの順から出した、いちばん早い日。同じ日は 朝（強制①）→ 行動 → 夜（強制②）。好感度の条件は見ていないので、ヒロインの後のほうのイベントは実際にはもっと遅くなる</div>\n<div style="grid-column:1/-1"><b>フラグ</b>にさわる（長押し）と、どこで立つかが出る。赤い小さな id は、選択肢で飛ぶ先</div>
 </div></div>
 <main class="band">%SECTIONS%<p class="empty" id="none" hidden>当てはまるイベントがありません。</p></main>
 <script>
