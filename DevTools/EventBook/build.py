@@ -7,6 +7,7 @@ events.json・dates.json・dialogues/*.json から DevTools/EventBook/events.htm
 イベントや会話を直したら、もう一度実行してアーティファクトを公開し直す。
 """
 import glob
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -407,9 +408,19 @@ def conds_html(rows):
     return '<dl class="conds">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v) + "</dl>"
 
 
-def row_html(anchor, g, who, tlabel, day_html, title, place, aff, search, body):
-    return (f'<details class="ev" id="{e(anchor)}" data-g="{e(g)}" data-t="{e(tlabel)}" data-s="{e(search)}">'
-            f'<summary><span class="day">{day_html}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
+# 一覧に出すタイトル（ページ用。ゲームには出ない）。2026-12-09 本人「タイトルつけて欲しい」
+TITLES = json.loads((Path(__file__).resolve().parent / "titles.json").read_text(encoding="utf-8"))
+
+
+def sig_of(*parts):
+    """中身の印。確認のチェックを付けたあとに中身が変わったら、ページで知らせる"""
+    return hashlib.sha1(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+
+
+def row_html(anchor, g, who, tlabel, day_html, title, place, aff, search, body, sig):
+    return (f'<details class="ev" id="{e(anchor)}" data-g="{e(g)}" data-t="{e(tlabel)}" data-s="{e(title + " " + search)}" data-sig="{e(sig)}">'
+            f'<summary><button class="chk" type="button" role="checkbox" aria-checked="false" aria-label="確認した" hidden></button>'
+            f'<span class="day">{day_html}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
             f'<span class="who-chip g-{e(g)}">{e(who)}</span><span class="ttl">{e(title)}</span>'
             f'<span class="pl">{e(place)}</span><span class="af">{e(aff)}</span></summary>'
             f'<div class="open g-line-{e(g)}">{body}</div></details>')
@@ -473,9 +484,10 @@ def render_event(ev):
         "　フラグ " + " ".join(f"<code>{e(f)}</code>" for f in flags) if flags else "") + "</p>"
     aff = f"♥{cond['affectionMin']}" if cond.get("affectionMin") is not None else ""
     place = place_of(ev["place"]) if ev.get("place") else ("どこでも" if timing is None else "")
-    title = first_text(ev["dialogueId"]) if ev["dialogueId"] else place + "でバトル（会話なし）"
+    title = TITLES.get(ev["id"]) or (first_text(ev["dialogueId"]) if ev["dialogueId"] else place + "でバトル（会話なし）")
     return row_html(ev["id"], g, who, tlabel, day_short(ev), title, place, aff,
-                    ev["id"] + " " + search_text(dids), conds_html(rows) + body + raw)
+                    ev["id"] + " " + search_text(dids), conds_html(rows) + body + raw,
+                    sig_of(ev, [DIALOGUES.get(d) for d in dids]))
 
 
 def render_date(dt):
@@ -496,7 +508,7 @@ def render_date(dt):
         body += render_dialogue(s["dialogueId"], place_of(s["place"]))
         dids.append(s["dialogueId"])
     return row_html("date_" + h, "dates", name_of(h), "デート", "<b>いつでも</b>", name_of(h) + "とのふつうのデート",
-                    "", "", search_text(dids), conds_html(rows) + body)
+                    "", "", search_text(dids), conds_html(rows) + body, sig_of(dt, [DIALOGUES.get(d) for d in dids]))
 
 
 def render_epilogue(did):
@@ -504,8 +516,8 @@ def render_epilogue(did):
     rest = "（" + EPILOGUES[did].split("（", 1)[1] if "（" in EPILOGUES[did] else ""
     rows = [("いつ", "夏休みが終わったあと（エピローグ）"), ("流す条件", flag_needs(flag) + " のあと" + e(rest)),
             ("ほか", "エピローグの仕組みはまだ無い。会話だけ先に書いてある")]
-    return row_html(did, "epilogue", "エピローグ", "エピローグ", "<b>夏のあと</b>", first_text(did), "", "",
-                    did + " " + search_text([did]), conds_html(rows) + render_dialogue(did))
+    return row_html(did, "epilogue", "エピローグ", "エピローグ", "<b>夏のあと</b>", TITLES.get(did) or first_text(did), "", "",
+                    did + " " + search_text([did]), conds_html(rows) + render_dialogue(did), sig_of(EPILOGUES[did], DIALOGUES.get(did)))
 
 
 PERIODS = [(1, 7, "1週目"), (8, 14, "2週目"), (15, 21, "3週目"), (22, 28, "4週目"), (29, 35, "5週目"),
@@ -589,8 +601,18 @@ main{max-width:1240px;margin:0 auto;padding-bottom:64px}
 .grp h2{font-weight:900;font-size:20px;margin:28px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink);display:flex;gap:12px;align-items:baseline}
 .grp h2 small{font-size:13px;font-weight:700;color:var(--mute)}
 .ev{border-bottom:1px solid var(--rule)}
-.ev summary{list-style:none;display:grid;grid-template-columns:5.2em 4.4em 6.2em minmax(0,1fr) 9.5em 3.2em;gap:10px;align-items:center;padding:7px 8px;cursor:pointer}
+.ev summary{list-style:none;display:grid;grid-template-columns:28px 5.2em 4.4em 6.2em minmax(0,1fr) 9.5em 3.2em;gap:10px;align-items:center;padding:7px 8px;cursor:pointer}
 .ev summary::-webkit-details-marker{display:none}
+.chk{width:26px;height:26px;border:2px solid var(--mute);border-radius:6px;background:none;padding:0;cursor:pointer;display:grid;place-items:center;font:inherit;color:#fff}
+.chk[hidden]{display:block;visibility:hidden}
+.chk[aria-checked=true]{background:var(--green);border-color:var(--green)}
+.chk[aria-checked=true]::after{content:"✓";font-weight:900;font-size:15px;line-height:1}
+.chk.stale{background:none;border-color:#d98a00}.chk.stale::after{content:"!";color:#d98a00}
+.chk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ev.done .ttl{color:var(--mute)}
+#chkBar{font-size:13px;color:var(--mute)}
+#chkBar[hidden]{display:none}
+#chkCount{font-weight:700;color:var(--ink)}
 .ev summary:hover,.ev[open] summary{background:var(--panel)}
 .day{line-height:1.25;font-variant-numeric:tabular-nums}
 .day b{font-weight:900;display:block;white-space:nowrap}
@@ -652,9 +674,10 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .empty{color:var(--mute);padding:40px 0}
 .ev.flash summary{outline:2px solid var(--red)}
 @media(max-width:760px){
- .ev summary{grid-template-columns:4.6em auto auto minmax(0,1fr);row-gap:2px}
- .ttl{grid-column:2/-1;grid-row:2}
- .pl{grid-column:4;grid-row:1;justify-self:end}
+ .ev summary{grid-template-columns:28px 4.6em auto auto minmax(0,1fr);row-gap:2px}
+ .chk{grid-row:1/span 2}
+ .ttl{grid-column:3/-1;grid-row:2}
+ .pl{grid-column:5;grid-row:1;justify-self:end;max-width:100%;min-width:0}
  .af{display:none}
  .open{margin-left:0;padding-left:12px}
  .msg{grid-template-columns:minmax(0,1fr);gap:0}.msg b{text-align:left;padding:0}
@@ -668,7 +691,7 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 <h1>ジャンブレ！<b>イベント台本</b></h1>
 <p class="lead">イベント %NEV% 個・会話 %NDLG% 本・セリフ %NLINES% 行。ゲームのデータ（events.json・dates.json・dialogues）から作った一覧。起きる順に並べてある。</p>
 </div></div>
-<div class="bar band"><div class="in">%CHIPS%</div><div class="in">%TCHIPS%</div><div class="in"><input id="q" type="search" placeholder="セリフ・名前・id で探す"><button class="btn" id="openAll">すべて開く</button><button class="btn" id="closeAll">すべて閉じる</button></div></div>
+<div class="bar band"><div class="in">%CHIPS%</div><div class="in">%TCHIPS%</div><div class="in"><input id="q" type="search" placeholder="セリフ・名前・id で探す"><button class="btn" id="openAll">すべて開く</button><button class="btn" id="closeAll">すべて閉じる</button></div><div class="in" id="chkBar" hidden><button class="chip" id="onlyTodo" aria-pressed="false">未確認だけ</button><span id="chkCount"></span><span id="chkNote"></span></div></div>
 <div class="band"><div class="legend">
 <span><b>強制①</b> 朝、行動の前</span><span><b>行動</b> その場所を行き先に選んだとき</span><span><b>強制②</b> 夜、行動のあと</span><span><b>デート</b> LIME で誘ったとき・行き先で</span>
 <span><b>○日目〜</b> いちばん早く起きる日（日にちの条件と、前提のイベントの順から。好感度は見ていないので、ヒロインの後のほうは実際にはもっと遅い）</span>
@@ -678,12 +701,12 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 <main class="band">%SECTIONS%<p class="empty" id="none" hidden>当てはまるイベントがありません。</p></main>
 <script>
 {
-const st={g:"all",t:"all",q:""};
+const st={g:"all",t:"all",q:"",todo:false};
 const evs=[...document.querySelectorAll(".ev")];
 const grps=[...document.querySelectorAll(".grp")];
 function apply(){
   const q=st.q.trim();let n=0;
-  for(const a of evs){const ok=(st.g==="all"||a.dataset.g===st.g)&&(st.t==="all"||a.dataset.t===st.t)&&(!q||a.dataset.s.includes(q));a.hidden=!ok;if(ok)n++;}
+  for(const a of evs){const ok=(!st.todo||!a.classList.contains("done"))&&(st.g==="all"||a.dataset.g===st.g)&&(st.t==="all"||a.dataset.t===st.t)&&(!q||a.dataset.s.includes(q));a.hidden=!ok;if(ok)n++;}
   for(const s of grps){s.hidden=![...s.querySelectorAll(".ev")].some(a=>!a.hidden);}
   document.getElementById("none").hidden=n>0;
 }
@@ -700,6 +723,51 @@ document.addEventListener("click",ev=>{
   t.open=true;t.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1500);
 });
+// 確認のチェック（2026-12-09 本人「このイベントは確認したっていうのがわかるチェックボックスが欲しい」）。
+// db の checks/<行の id> に、チェックした時点の中身の印（sig）を残す。そのあと中身が変わったら「!」にする（押すと確認しなおし）
+(async()=>{
+  let db=null;
+  try{db=await window.claude?.use?.("db");}catch(err){db=null;}
+  if(!db)return;
+  const col=db.collection("checks");
+  const state=new Map();let ready=false;const busy=new Set();
+  const noteEl=document.getElementById("chkNote");const note=t=>{noteEl.textContent=t;};
+  function paint(){
+    let done=0,stale=0;
+    for(const a of evs){
+      const c=state.get(a.id),b=a.querySelector(".chk");
+      const on=!!c,old=on&&c.sig!==a.dataset.sig;
+      b.setAttribute("aria-checked",on&&!old?"true":"false");b.classList.toggle("stale",old);
+      b.title=old?"確認したあとに中身が変わった（押すと確認しなおし）":on?"確認した":"まだ確認していない";
+      a.classList.toggle("done",on&&!old);
+      if(on&&!old)done++;if(old)stale++;
+    }
+    document.getElementById("chkCount").textContent="確認 "+done+" / "+evs.length+(stale?"（変わった "+stale+"）":"");
+    apply();
+  }
+  const timer=setTimeout(()=>note("確認の記録をまだ読み込めていません"),10000);
+  col.onSnapshot(snap=>{
+    state.clear();snap.docs.forEach(d=>state.set(d.id,d.data()));
+    if(!snap.metadata.fromCache){clearTimeout(timer);note("");}
+    if(!ready){ready=true;document.querySelectorAll(".chk").forEach(b=>b.hidden=false);document.getElementById("chkBar").hidden=false;}
+    paint();
+  },()=>{clearTimeout(timer);note("確認の記録を読み込めませんでした");});
+  document.addEventListener("click",async ev=>{
+    const b=ev.target.closest(".chk");if(!b)return;
+    ev.preventDefault();ev.stopPropagation();
+    const a=b.closest(".ev");if(!ready||busy.has(a.id))return;
+    busy.add(a.id);
+    const c=state.get(a.id),ref=col.doc(a.id);
+    try{
+      if(c&&c.sig===a.dataset.sig)await ref.delete();
+      else await ref.set({sig:a.dataset.sig,at:new Date().toISOString()});
+    }catch(err){note(err&&err.code==="invalid_argument"?"この画面からは保存できません":"保存できませんでした。もう一度押してください");}
+    finally{busy.delete(a.id);}
+  },true);
+  document.getElementById("onlyTodo").addEventListener("click",ev=>{
+    st.todo=!st.todo;ev.currentTarget.classList.toggle("on",st.todo);ev.currentTarget.setAttribute("aria-pressed",String(st.todo));apply();
+  });
+})();
 }
 </script>
 """
