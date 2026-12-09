@@ -3,6 +3,7 @@
   "nodes": [
     {
       "id": "f1",
+      "music": "date_lively",
       "speaker": null,
       "text": "井上と、いつものファミレスに入った。窓際の席は、今日も空いていた。"
     },

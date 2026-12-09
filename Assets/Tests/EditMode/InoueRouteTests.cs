@@ -72,7 +72,7 @@ namespace JeanKenChan.Tests
             NextDay(session, 11);
             var invite = session.InviteDate("inoue");
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_inoue_date_call"));
-            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank" }), "人の多い駅前広場には行かない");
+            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank", "family_restaurant" }), "人の多い駅前広場には行かない");
             Assert.That(session.GoOnDate("inoue", "denkigai").Event.Id, Is.EqualTo("ev_inoue_sweets"), "おすすめのスイーツ");
         }
 
