@@ -83,7 +83,11 @@
     "name": "ランニング",
     "parent": "training",
     "gain": {
-      "sideExp": 2
+      "handExp": {
+        "gu": 3,
+        "choki": 4,
+        "pa": 3
+      }
     }
   },
   {
