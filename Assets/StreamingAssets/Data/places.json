@@ -40,9 +40,10 @@
     "staminaCost": 30,
     "name": "ベンチプレス",
     "parent": "training",
-    "trainsHand": "choki",
+    "trainsHand": "gu",
     "gain": {
       "handExp": {
+        "gu": 12,
         "choki": 2,
         "pa": 2
       }
@@ -53,9 +54,10 @@
     "staminaCost": 30,
     "name": "サンドバッグ",
     "parent": "training",
-    "trainsHand": "pa",
+    "trainsHand": "choki",
     "gain": {
       "handExp": {
+        "choki": 12,
         "pa": 3,
         "gu": 1
       }
@@ -66,9 +68,10 @@
     "staminaCost": 40,
     "name": "スパーリング",
     "parent": "training",
-    "trainsHand": "gu",
+    "trainsHand": "pa",
     "gain": {
       "handExp": {
+        "pa": 16,
         "gu": 3,
         "choki": 1
       }
