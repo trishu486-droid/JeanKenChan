@@ -576,6 +576,15 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 前に入れた `art_rapid_blow.png`（腕だけの絵）は消した。**今は1枚もない**。届きしだい同じ場所に入れる。絵がないアーツは、今までどおりの出し方にしてほしい
 - id は `DevTools/ArtsBook/arts.json` の英語の id（45個。2026-12-08 に技の試案とプロンプトができた）。アーツを weapons.json に入れるときにそろえる。今の9個は、`JakecchiScreen.ArtsPictureIds` の表に足してもらえると、絵が届きしだい出る：`wp_gu_jab`→`rapid_blow`、`wp_gu_straight`→`buster_knuckle`、`wp_gu_knuckle`→`final_impact`、`wp_choki_cut`→`edge_slash`、`wp_choki_bind`→`bind_thread`、`wp_choki_scissors`→`guillotine_edge`、`wp_pa_push`→`palm_shot`、`wp_pa_harite`→`aura_palm`、`wp_pa_yorikiri`→`gigant_throw`
 
+### 33. 改行を句読点のところで（2026-12-09。Core はスマホ側で直した。PC 側で通す場所を増やして、見てほしい）
+
+本人「句読点の直前で改行したり、句読点の次の文字で改行されるようなら、ちゃんと句読点で改行されるようにする」。
+
+- `Core/Text/Kinsoku.Apply` を直した（テスト `KinsokuTests` 9つ）。今までの禁則に加えて、**句読点（、。！？」 など）のあとの3字までを `<nobr>` でつなぐ**。「よし、行\nくぞ」のように句読点のあと1〜2字だけが行の終わりに残るときは、句読点のところで改行される（「よし、\n行くぞ」）。次の句読点はまたがない
+- **色などのタグが入った文も通せるようになった**（タグは字に数えずにそのまま残す）。前は `<` があると何もしなかった。すでに `<nobr>` が入っている文はそのまま返すので、`MessageLines.Colored` のように先に通してから色を付けるやり方もそのまま動く
+- **お願い**：画面に出す日本語の文は、ぜんぶ `Kinsoku.Apply` を通してほしい。今は会話・バトルの案内・ジャケッチの案内・日常の説明だけ。ほかに文が折り返すところ（アーツやチャームの説明、お知らせ、ふりかえり、セーブ画面 など）があれば足してほしい
+- 見てほしいこと：会話の欄で、句読点のあと1〜2字で改行されていないか。行の終わりが少し早めに切れるのはこの仕様
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
