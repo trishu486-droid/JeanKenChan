@@ -48,9 +48,199 @@ namespace JeanKenChan.Core.Text
             return string.Join("\n", lines);
         }
 
+        /// <summary>行の余白の安全分（em）。実際の字幅とのずれで、思ったより早く折り返されないようにする。</summary>
+        public const double SafetyEm = 0.3;
+
+        /// <summary>
+        /// 禁則に加えて、<b>行数が変わらないなら、句読点のところで改行する</b>（2026-12-10・本人「行数変わらず見やすくなるんなら句読点で区切って欲しい」）。
+        /// 「ジャケッチには、技を入れとけるんだ。グー・チョキ・パー、\n手ごとにな。」のように、文の途中（パーの前など）で切れるより、
+        /// 「……入れとけるんだ。\nグー・チョキ・パー、手ごとにな。」のほうが読みやすい。
+        /// 画面の文の幅（<paramref name="lineWidthEm"/>：文の幅 ÷ 字の大きさ。全角1字が1）を渡すと、行数がいちばん少なくなる切り方のうち、
+        /// 句読点で切れる数がいちばん多いものを選び、そこに改行（<c>\n</c>）を入れて返す。いまの折り返しと同じなら何も足さない。
+        /// 字の幅は全角1・英数字は0.55〜0.65 ぐらいの見積もり。ぴったりの幅を測れるときは、<see cref="Apply(string,double,System.Func{string,double})"/> に測る関数を渡す。
+        /// </summary>
+        public static string Apply(string text, double lineWidthEm)
+        {
+            return Apply(text, lineWidthEm, EmWidth);
+        }
+
+        /// <summary>
+        /// <see cref="Apply(string,double)"/> の、字の幅を自分で測る版。<paramref name="measure"/> は文字列の幅を返す（<paramref name="lineWidth"/> と同じ単位）。
+        /// 色などのタグをのぞいた字だけを渡す。
+        /// </summary>
+        public static string Apply(string text, double lineWidth, System.Func<string, double> measure)
+        {
+            if (string.IsNullOrEmpty(text) || text.IndexOf("<nobr", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return text;
+            }
+
+            var lines = text.Split('\n');
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var units = Group(Units(lines[i]));
+                lines[i] = Render(units, BalancedBreaks(units, lineWidth - SafetyEm, measure ?? EmWidth));
+            }
+
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>字の幅の見積もり（全角を1とする）。</summary>
+        public static double EmWidth(string plain)
+        {
+            var total = 0.0;
+            foreach (var c in plain)
+            {
+                if (char.IsLowSurrogate(c))
+                {
+                    continue;
+                }
+
+                if (c == ' ')
+                {
+                    total += 0.3;
+                }
+                else if (c >= '0' && c <= '9')
+                {
+                    total += 0.6;
+                }
+                else if (c >= 'A' && c <= 'Z')
+                {
+                    total += 0.65;
+                }
+                else if (c >= 'a' && c <= 'z')
+                {
+                    total += 0.55;
+                }
+                else if (c < 0x80)
+                {
+                    total += 0.4;
+                }
+                else if (c >= 0xFF61 && c <= 0xFF9F)
+                {
+                    total += 0.5;
+                }
+                else
+                {
+                    total += 1.0;
+                }
+            }
+
+            return total;
+        }
+
+        /// <summary>
+        /// 行数がいちばん少なく、そのなかで句読点で切れる数がいちばん多く、そのなかで行の余りの2乗の合計がいちばん小さい切り方を探す。
+        /// いまの折り返し（上から詰める）より句読点で切れる数が増えるときだけ、切る場所（かたまりの番号。その手前で改行）を返す。そうでなければ空。
+        /// </summary>
+        private static List<int> BalancedBreaks(List<Unit> units, double capacity, System.Func<string, double> measure)
+        {
+            var n = units.Count;
+            var none = new List<int>();
+            if (n < 2 || capacity <= 0)
+            {
+                return none;
+            }
+
+            var prefix = new double[n + 1];
+            for (var i = 0; i < n; i++)
+            {
+                var w = measure(units[i].Plain.ToString());
+                if (w > capacity)
+                {
+                    return none; // 1かたまりが1行に入らないときは、折り返しにまかせる
+                }
+
+                prefix[i + 1] = prefix[i] + w;
+            }
+
+            if (prefix[n] <= capacity)
+            {
+                return none;
+            }
+
+            // いまの折り返し（上から詰める）
+            var greedy = new List<int>();
+            var start = 0;
+            for (var i = 1; i < n; i++)
+            {
+                if (prefix[i + 1] - prefix[start] > capacity)
+                {
+                    greedy.Add(i);
+                    start = i;
+                }
+            }
+
+            var greedyPunct = CountPunct(units, greedy);
+
+            // best[i]：先頭から i 個めのかたまりまでを並べたときの最良（行数・句読点の数・余りの2乗）
+            var lines = new int[n + 1];
+            var punct = new int[n + 1];
+            var cost = new double[n + 1];
+            var from = new int[n + 1];
+            for (var i = 1; i <= n; i++)
+            {
+                lines[i] = int.MaxValue;
+                for (var j = 0; j < i; j++)
+                {
+                    var width = prefix[i] - prefix[j];
+                    if (width > capacity || lines[j] == int.MaxValue)
+                    {
+                        continue;
+                    }
+
+                    var l = lines[j] + 1;
+                    var isLast = i == n;
+                    var pc = punct[j] + (!isLast && IsPunctBreak(units, i) ? 1 : 0);
+                    var slack = capacity - width;
+                    var c = cost[j] + (isLast ? 0 : slack * slack);
+                    if (l < lines[i] || (l == lines[i] && (pc > punct[i] || (pc == punct[i] && c < cost[i] - 1e-9))))
+                    {
+                        lines[i] = l;
+                        punct[i] = pc;
+                        cost[i] = c;
+                        from[i] = j;
+                    }
+                }
+            }
+
+            if (lines[n] == int.MaxValue || lines[n] > greedy.Count + 1 || punct[n] <= greedyPunct)
+            {
+                return none;
+            }
+
+            var result = new List<int>();
+            for (var i = from[n]; i > 0; i = from[i])
+            {
+                result.Insert(0, i);
+            }
+
+            return result;
+        }
+
+        private static bool IsPunctBreak(List<Unit> units, int boundary)
+        {
+            return BreakAfter.IndexOf(units[boundary - 1].Last) >= 0;
+        }
+
+        private static int CountPunct(List<Unit> units, List<int> breaks)
+        {
+            var count = 0;
+            foreach (var b in breaks)
+            {
+                if (IsPunctBreak(units, b))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
         private sealed class Unit
         {
             public readonly StringBuilder Text = new StringBuilder();
+            public readonly StringBuilder Plain = new StringBuilder();
             public int Visible;
             public char First;
             public char Last;
@@ -63,6 +253,7 @@ namespace JeanKenChan.Core.Text
                 }
 
                 Text.Append(c);
+                Plain.Append(c);
                 if (!char.IsLowSurrogate(c))
                 {
                     Visible++;
@@ -79,6 +270,7 @@ namespace JeanKenChan.Core.Text
                 }
 
                 Text.Append(other.Text);
+                Plain.Append(other.Plain);
                 Visible += other.Visible;
                 if (other.Visible > 0)
                 {
@@ -148,11 +340,17 @@ namespace JeanKenChan.Core.Text
             return grouped;
         }
 
-        private static string Render(List<Unit> units)
+        private static string Render(List<Unit> units, List<int> breaks = null)
         {
             var result = new StringBuilder();
-            foreach (var unit in units)
+            for (var i = 0; i < units.Count; i++)
             {
+                if (breaks != null && breaks.Contains(i))
+                {
+                    result.Append('\n');
+                }
+
+                var unit = units[i];
                 if (unit.Visible <= 1)
                 {
                     result.Append(unit.Text);

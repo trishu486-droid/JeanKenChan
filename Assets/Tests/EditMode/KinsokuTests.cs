@@ -70,5 +70,53 @@ namespace JeanKenChan.Tests
         {
             Assert.That(Kinsoku.Apply("😀。"), Is.EqualTo("<nobr>😀。</nobr>"));
         }
+
+        private static string Plain(string s) => s.Replace("<nobr>", "").Replace("</nobr>", "");
+
+        [Test]
+        public void 行数が変わらないなら句読点で改行する()
+        {
+            // 20字の幅。上から詰めると「グー・チョキ・パー」の途中で切れるが、「。」のところで切っても2行のまま
+            var text = "ジャケッチには、入れとけるんだ。グー・チョキ・パー、手ごとにな。";
+            var result = Kinsoku.Apply(text, 20.3);
+            Assert.That(Plain(result), Is.EqualTo("ジャケッチには、入れとけるんだ。\nグー・チョキ・パー、手ごとにな。"));
+        }
+
+        [Test]
+        public void 句読点で切ると行数が増えるときは今のままにする()
+        {
+            // 幅15字だと「。」で切ると3行になってしまう（上から詰めれば2行）。「。」では切らない
+            var text = "ジャケッチには、入れとけるんだ。グー・チョキ・パー、手ごとにな。";
+            var result = Kinsoku.Apply(text, 15.3);
+            Assert.That(Plain(result), Does.Not.Contain("。\n"));
+            Assert.That(Plain(result).Split('\n').Length, Is.LessThanOrEqualTo(3));
+            // 幅に入る1行の文は何も変えない
+            Assert.That(Kinsoku.Apply("よし、行くぞ。", 30), Is.EqualTo(Kinsoku.Apply("よし、行くぞ。")));
+        }
+
+        [Test]
+        public void 句読点で切れる数が増えないなら何も足さない()
+        {
+            // 句読点がひとつもない文は、折り返しにまかせる
+            var text = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめも";
+            Assert.That(Plain(Kinsoku.Apply(text, 20.3)), Does.Not.Contain("\n"));
+        }
+
+        [Test]
+        public void 色タグは字に数えず改行をまたいでも残る()
+        {
+            var text = "<color=#f00>ジャケッチには、入れとけるんだ。</color>グー・チョキ・パー、手ごとにな。";
+            var result = Kinsoku.Apply(text, 20.3);
+            Assert.That(Plain(result), Is.EqualTo("<color=#f00>ジャケッチには、入れとけるんだ。</color>\nグー・チョキ・パー、手ごとにな。"));
+        }
+
+        [Test]
+        public void 字の幅を測る関数を渡せる()
+        {
+            var text = "ジャケッチには、入れとけるんだ。グー・チョキ・パー、手ごとにな。";
+            // 1字10pxで、幅200px
+            var result = Kinsoku.Apply(text, 200.3 + 0.0, s => s.Length * 10.0);
+            Assert.That(Plain(result), Is.EqualTo("ジャケッチには、入れとけるんだ。\nグー・チョキ・パー、手ごとにな。"));
+        }
     }
 }

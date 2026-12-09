@@ -250,14 +250,65 @@ def game_max_lines():
     return GAME_TEXT_HEIGHT // (ascent + descent)
 
 
+SAFETY = GAME_FONT_SIZE * 0.3  # Kinsoku.SafetyEm と同じ。ずれで早く折り返されないための余白
+
+
+def balanced_breaks(units, widths, capacity):
+    """Kinsoku.BalancedBreaks と同じ。行数がいちばん少なく、句読点で切れる数がいちばん多く、行の余りの2乗がいちばん小さい切り方。
+    いまの折り返し（上から詰める）より句読点で切れる数が増えるときだけ、切る場所（かたまりの番号。その手前で改行）を返す。"""
+    n = len(units)
+    if n < 2 or max(widths) > capacity:
+        return []
+    prefix = [0.0]
+    for w in widths:
+        prefix.append(prefix[-1] + w)
+    if prefix[n] <= capacity:
+        return []
+    greedy, start = [], 0
+    for i in range(1, n):
+        if prefix[i + 1] - prefix[start] > capacity:
+            greedy.append(i)
+            start = i
+    punct = lambda b: units[b - 1][-1] in BREAK_AFTER
+    greedy_punct = sum(1 for b in greedy if punct(b))
+    INF = float("inf")
+    best = [(INF, 0, 0.0)] * (n + 1)   # (行数, -句読点の数, 余りの2乗)
+    best[0] = (0, 0, 0.0)
+    frm = [0] * (n + 1)
+    for i in range(1, n + 1):
+        for j in range(i):
+            width = prefix[i] - prefix[j]
+            if width > capacity or best[j][0] == INF:
+                continue
+            last = i == n
+            cand = (best[j][0] + 1, best[j][1] - (1 if (not last and punct(i)) else 0),
+                    best[j][2] + (0 if last else (capacity - width) ** 2))
+            if cand[:2] < best[i][:2] or (cand[:2] == best[i][:2] and cand[2] < best[i][2] - 1e-9):
+                best[i], frm[i] = cand, j
+    if best[n][0] == INF or best[n][0] > len(greedy) + 1 or -best[n][1] <= greedy_punct:
+        return []
+    out, i = [], frm[n]
+    while i > 0:
+        out.insert(0, i)
+        i = frm[i]
+    return out
+
+
 def game_lines(text, face=False):
-    """ゲームの会話の欄で出る行に分ける。"""
+    """ゲームの会話の欄で出る行に分ける（Kinsoku.Apply(text, 幅) と同じ：行数が変わらないなら句読点で改行する）。"""
     width = GAME_TEXT_WIDTH - (GAME_FACE if face else 0)
     font = game_font()
     out = []
     for line in str(text).replace("{player}", GAME_PLAYER_NAME).split("\n"):
+        units = kinsoku_units(line)
+        widths = [font.getlength(u) for u in units]
+        breaks = balanced_breaks(units, widths, width - SAFETY)
+        if breaks:
+            edges = [0] + breaks + [len(units)]
+            out.extend("".join(units[edges[k]:edges[k + 1]]) for k in range(len(edges) - 1))
+            continue
         cur = ""
-        for unit in kinsoku_units(line):
+        for unit in units:
             if cur and font.getlength(cur + unit) > width:
                 out.append(cur)
                 cur = ""
