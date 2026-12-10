@@ -1,0 +1,71 @@
+{
+  "id": "dlg_shal_cook_note",
+  "nodes": [
+    {
+      "id": "m1",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "お兄さん、ちょっと付き合ってもらえませんか。見せたいものがあって。",
+      "background": "street_square"
+    },
+    {
+      "id": "m2",
+      "speaker": "player",
+      "text": "……ここが、シャルロットか。",
+      "background": "cafe_charlotte",
+      "transition": "dash"
+    },
+    {
+      "id": "m3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "ほこりっぽくて、すみません。……これ、母のレシピノートです。"
+    },
+    {
+      "id": "m4",
+      "speaker": "player",
+      "text": "字、びっしりだな。ホットケーキ、オムライス、プリン……。"
+    },
+    {
+      "id": "m5",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "最後のページ、見てください。"
+    },
+    {
+      "id": "m6",
+      "speaker": "player",
+      "text": "『シャルロットのナポリタン』……。名前だけで、中は白紙だ。"
+    },
+    {
+      "id": "m7",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "いちばん大事なのだけ、書いてないんです。作るとこ、見せてくれなかったから。"
+    },
+    {
+      "id": "m8",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "何回も作ってみたんですよ。ケチャップの量とか、玉ねぎの切り方とか変えて。……でも、ぜんぶ、ちがう味になる。"
+    },
+    {
+      "id": "m9",
+      "speaker": "player",
+      "text": "……覚えてる味と、くらべちゃうんだな。"
+    },
+    {
+      "id": "m10",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……はい。"
+    },
+    {
+      "id": "m11",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "お兄さん。今度、味見してもらえませんか。ぼく1人だと、もう分かんなくて。",
+      "end": true
+    }
+  ]
+}

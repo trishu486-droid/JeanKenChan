@@ -1,0 +1,93 @@
+{
+  "id": "dlg_shal_cook_taste",
+  "nodes": [
+    {
+      "id": "t1",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "お兄さん、今日、時間あります？　ナポリタン、また作ってみたんです。",
+      "background": "street_square"
+    },
+    {
+      "id": "t2",
+      "speaker": "player",
+      "text": "……いいにおいだな。",
+      "background": "cafe_charlotte",
+      "transition": "dash"
+    },
+    {
+      "id": "t3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "どうぞ。……正直に言ってください。"
+    },
+    {
+      "id": "t4",
+      "speaker": "player",
+      "text": "……うまい。"
+    },
+    {
+      "id": "t5",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……でも、母のとはちがうんです。母のは、もうちょっと甘くて。もっと、こう……。"
+    },
+    {
+      "id": "t6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "やっぱり、ぼくには無理なのかな。",
+      "choices": [
+        {
+          "text": "お母さんの味、一緒に探そう",
+          "next": "a1"
+        },
+        {
+          "text": "俺はお母さんのを食べたことない。これが、うまい",
+          "next": "b1",
+          "effects": {
+            "setFlags": [
+              "shal_own_taste"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "……ありがとうございます。また、作ってみます。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "（……あの顔。たぶん、また同じことで悩む）",
+      "end": true
+    },
+    {
+      "id": "b1",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "b2",
+      "speaker": "player",
+      "text": "白紙のページ、しゃるの味で埋めればいいんじゃないか。"
+    },
+    {
+      "id": "b3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "……ぼくの、味。"
+    },
+    {
+      "id": "b4",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "……お兄さん、ずるいなあ。それ、母が言いそうなことです。",
+      "end": true
+    }
+  ]
+}

@@ -1686,6 +1686,125 @@
     }
   },
   {
+    "id": "ev_shal_cook1",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 58,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_video3"
+      ],
+      "flagsForbidden": [
+        "shal_cook_why"
+      ],
+      "affectionMin": null
+    },
+    "priority": 17,
+    "dialogueId": "dlg_shal_cook_why",
+    "effects": {
+      "setFlags": [
+        "shal_cook_why"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_cook2",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 58,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_cook_why"
+      ],
+      "flagsForbidden": [
+        "shal_cook_note"
+      ],
+      "affectionMin": null
+    },
+    "priority": 16,
+    "dialogueId": "dlg_shal_cook_note",
+    "effects": {
+      "setFlags": [
+        "shal_cook_note"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_cook3",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 58,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_cook_note"
+      ],
+      "flagsForbidden": [
+        "shal_own_taste"
+      ],
+      "affectionMin": null
+    },
+    "priority": 15,
+    "dialogueId": "dlg_shal_cook_taste",
+    "effects": {
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    },
+    "repeatable": true
+  },
+  {
+    "id": "ev_shal_cook4",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 58,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_own_taste"
+      ],
+      "flagsForbidden": [
+        "shal_cook_stream"
+      ],
+      "affectionMin": null
+    },
+    "priority": 14,
+    "dialogueId": "dlg_shal_cook_stream",
+    "effects": {
+      "setFlags": [
+        "shal_cook_stream"
+      ],
+      "train": [
+        {
+          "exp": 6
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
     "id": "ev_shal_talk",
     "type": "story",
     "place": "street_square",

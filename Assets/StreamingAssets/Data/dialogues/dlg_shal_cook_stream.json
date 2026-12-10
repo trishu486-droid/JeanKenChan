@@ -1,0 +1,89 @@
+{
+  "id": "dlg_shal_cook_stream",
+  "nodes": [
+    {
+      "id": "s1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん！　今日、やります。お店から、はじめての料理配信。",
+      "background": "street_square"
+    },
+    {
+      "id": "s2",
+      "speaker": "player",
+      "text": "……ほんとに、カメラ置いてある。",
+      "background": "cafe_charlotte",
+      "transition": "dash"
+    },
+    {
+      "id": "s3",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　しゃるずキッチンでおなじみ、しゃるです。……今日は、ほんとにキッチンです。"
+    },
+    {
+      "id": "s4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "作るのはナポリタン。ここ、母の店だったんです。"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "……玉ねぎ、目にしみてないか。"
+    },
+    {
+      "id": "s6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……しみてないです。"
+    },
+    {
+      "id": "s7",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "できました。……母のより、ちょっとしょっぱいです。"
+    },
+    {
+      "id": "s8",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "あ、コメント。『シャルロットの坊や？』……え。"
+    },
+    {
+      "id": "s9",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "『あの店のナポリタン、また食べたかった。これもうまそう』……って。"
+    },
+    {
+      "id": "s10",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……常連さんだ。母の。"
+    },
+    {
+      "id": "s11",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん、ノート、取ってもらえますか。"
+    },
+    {
+      "id": "s12",
+      "speaker": "player",
+      "text": "……白紙のページに、なんて書くんだ。"
+    },
+    {
+      "id": "s13",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "『ともるのナポリタン』。……あ、ぼくの名前です。灯って書いて、ともる。"
+    },
+    {
+      "id": "s14",
+      "speaker": "player",
+      "text": "……いい名前だな。",
+      "end": true
+    }
+  ]
+}

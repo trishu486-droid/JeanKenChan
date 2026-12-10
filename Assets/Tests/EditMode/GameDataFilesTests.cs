@@ -647,7 +647,7 @@ namespace JeanKenChan.Tests
                 // 最初の日曜（4日目）は王者が飛び入りする強制イベント、39・46・53・60日目は RSPトーナメントなので、カップは無い
                 var isCup = def.Id.StartsWith("ev_street_cup_");
                 Assert.That(isCup, Is.EqualTo(day == 11 || day == 18 || day == 25 || day == 32), day + "日目");
-                if (def.Id == "ev_shal_talk" || def.Id.StartsWith("ev_shal_video"))
+                if (def.Id == "ev_shal_talk" || def.Id.StartsWith("ev_shal_video") || def.Id.StartsWith("ev_shal_cook"))
                 {
                     // しゃるの撮影は3日に1回（1・4・7…日目）。大会の日は大会が先
                     Assert.That((day - 1) % 3, Is.EqualTo(0), day + "日目にしゃるの会話");
@@ -693,6 +693,14 @@ namespace JeanKenChan.Tests
             progress.Flags.Add("shal_video2");
             Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_video3"));
             progress.Flags.Add("shal_video3");
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook1"), "そのあと料理配信の話");
+            progress.Flags.Add("shal_cook_why");
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook2"));
+            progress.Flags.Add("shal_cook_note");
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook3"), "味見は、しゃるの味でいいと言うまでくり返す");
+            progress.Flags.Add("shal_own_taste");
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook4"));
+            progress.Flags.Add("shal_cook_stream");
             var talk = selector.Select("street_square", progress);
             Assert.That(talk.Id, Is.EqualTo("ev_shal_talk"), "そのあとは料理・解説・インタビューからランダム");
             Assert.That(talk.DialoguePool.Count, Is.EqualTo(3));

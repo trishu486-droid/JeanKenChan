@@ -649,6 +649,11 @@ if (!end.HasNextDay) { 夏休みおわり }
 - イベントに **`dialoguePool`**（会話の候補）を足した。Core の `GameSession` が1つ選んで `VisitResult.Dialogue` に入れるので、Unity 側で変えることは無いはず。`EventDef.DialogueId` は null になるので、もしそれを見ている所があれば `VisitResult.Dialogue` を見るようにしてほしい
 - `dlg_shal_talk.json` は `dlg_shal_video_takoyaki.json` に名前を変えた（.meta も一緒に動かした）。新しい会話5つの .meta を作ってほしい
 
+### 41. しゃるの料理配信の話と、宇宙人を倒したあとの会話（2026-12-10。スマホ側で入れた）
+- 新しい会話4つ（`dlg_shal_cook_why`・`note`・`taste`・`stream`）の .meta を作ってほしい
+- 新しい背景 `cafe_charlotte`（しゃるの母の喫茶店）は**まだ絵が無い**。絵が届くまでは、ほかの背景の無いときと同じ出し方でいい
+- `dlg_alien_defeated` を書きかえた。g1〜g5 はフラグ `jakecchi_glow` があるときだけ出る（宇宙人戦で友好度のパワーアップが起きたら立てる予定。友好度のゲージを作るときに相談する）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

@@ -863,6 +863,14 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 
 未来的なガラスの箱になりやすいので、ふつうの警察署の面会室（ミントグリーンの壁・横長の窓・丸い通話穴・白いカウンター・パイプ椅子）と細かく書いた。イメージの写真があれば一緒に貼って「この写真のような部屋を、ほかの背景と同じアニメ調で」と足すとよい
 
+#### 閉めたままの喫茶店シャルロット（しゃるの母の店）
+
+```
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The inside of a tiny, cozy neighborhood coffee shop (kissaten) in present-day Japan that has been closed for three years, in the afternoon. A short wooden counter with four round stools, and two small tables by the window; the chairs are turned upside down on the tables. Behind the counter, a small, tidy kitchen: a two-burner gas stove, a frying pan hanging on the wall, a shelf with white cups and plates, and a few jars of spices. Soft sunlight comes through half-closed blinds and lights up floating dust. A thin layer of dust on the counter, but the place was clearly loved: a small potted plant, now dried, and a framed abstract drawing of a cake on the wall. Warm wood and cream colors, quiet and a little lonely. Not retro or Showa-era, not a chain cafe. No people. No readable text, no logos. 16:9 landscape.
+```
+
+しゃるの料理配信の話で、会話の途中にちび主人公ダッシュで入る。ファイル名：Backgrounds/cafe_charlotte.png
+
 #### 夏祭り（夜・35日目）
 
 ```

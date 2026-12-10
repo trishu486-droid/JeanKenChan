@@ -1,0 +1,64 @@
+{
+  "id": "dlg_shal_cook_why",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "しゃる、今日は撮ってないのか。",
+      "background": "street_square"
+    },
+    {
+      "id": "n2",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "あ、お兄さん。休憩中です。コンビニのおにぎり。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "……そういや、しゃるずキッチンって名前なのに、料理してるとこ一回も見てないな。"
+    },
+    {
+      "id": "n4",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n5",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……あはは。ですよね。"
+    },
+    {
+      "id": "n6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "キッチンって、母の店の名前からもらったんです。シャルロットっていう、ちっちゃい喫茶店。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "しゃるって、そこからか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "3年前に、母が死んじゃって。店は閉めたまま、鍵だけ、まだ持ってます。"
+    },
+    {
+      "id": "n9",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "母のナポリタン、この辺じゃちょっと有名だったんですよ。……ぼく、あれだけは、どうしても作れなくて。"
+    },
+    {
+      "id": "n10",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "……なんか、しんみりしちゃいましたね。今の、カットで！",
+      "end": true
+    }
+  ]
+}

@@ -17,24 +17,79 @@
       "id": "d3",
       "speaker": "koyama",
       "expression": "normal",
-      "text": "……ここは。……峠？"
+      "text": "……峠、か。"
     },
     {
       "id": "d4",
       "speaker": "koyama",
       "expression": "sad",
-      "text": "最後に覚えているのは、峠で星を見ていた夜だ。……今日は、何年の何日ですか。"
+      "text": "……覚えています。この10年のこと、全部。会社を作ったのも、時計を配ったのも。……あの人に、部品を盗ませたのも。"
     },
     {
       "id": "d5",
-      "speaker": "koyama",
-      "expression": "sad",
-      "text": "……そうですか。そんなに、経ってしまったのですね。"
+      "speaker": "player",
+      "text": "操られてたんだろ。あんたのせいじゃない。"
     },
     {
       "id": "d6",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "手を動かしていたのは、私です。"
+    },
+    {
+      "id": "g1",
       "speaker": "player",
-      "text": "……明日、決勝なんだ。帰って寝ます。",
+      "text": "……なあ。さっき、ジャケッチが光った。あれ、なんだったんだ。",
+      "flagsRequired": [
+        "jakecchi_glow"
+      ]
+    },
+    {
+      "id": "g2",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "……あれは、私が入れたんです。あいつらに気づかれないように、少しずつ。",
+      "flagsRequired": [
+        "jakecchi_glow"
+      ]
+    },
+    {
+      "id": "g3",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "私には、友達も恋人もいなかった。星を見るのも、いつも1人で。",
+      "flagsRequired": [
+        "jakecchi_glow"
+      ]
+    },
+    {
+      "id": "g4",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "うらやましかったんです。誰かのために強くなれる人が。だから、誰かと一緒にいる人が着けたら、その分だけ強くなるようにした。",
+      "flagsRequired": [
+        "jakecchi_glow"
+      ]
+    },
+    {
+      "id": "g5",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "……ちゃんと、光ったんですね。",
+      "flagsRequired": [
+        "jakecchi_glow"
+      ]
+    },
+    {
+      "id": "d7",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "明日、決勝でしょう。行ってください。……私は、自分のしたことを片づけます。"
+    },
+    {
+      "id": "d8",
+      "speaker": "player",
+      "text": "……帰って寝ます。",
       "end": true
     }
   ]
