@@ -25,6 +25,12 @@
       "text": "ひでえ。でも、ほんとに助かった。"
     },
     {
+      "id": "b0e",
+      "speaker": "inoue",
+      "text": "次は、自分で解いて。",
+      "expression": "normal"
+    },
+    {
       "id": "b1",
       "speaker": "player",
       "text": "じゃ、そろそろ会計するか。"

@@ -20,6 +20,12 @@
       "text": "小山さん！"
     },
     {
+      "id": "w3b",
+      "speaker": "koyama",
+      "text": "ここは。山の、上？",
+      "expression": "blank"
+    },
+    {
       "id": "w4",
       "speaker": "player",
       "text": "空が、ありえない色に光ってる。降りてくるぞ。",

@@ -42,6 +42,12 @@
       "text": "なんだそれ。"
     },
     {
+      "id": "f7a",
+      "speaker": "inoue",
+      "text": "名言。",
+      "expression": "normal"
+    },
+    {
       "id": "f7b",
       "speaker": "player",
       "text": "ん？　そのノート、手の絵がびっしり。"
