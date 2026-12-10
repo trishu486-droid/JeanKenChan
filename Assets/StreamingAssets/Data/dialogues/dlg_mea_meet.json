@@ -4,19 +4,19 @@
     {
       "id": "a1",
       "speaker": "crowd",
-      "text": "おい、道あけろ。あの人だ。",
+      "text": "うわ、なんだあれ。すげえ……。",
       "background": "denkigai"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "……メイド服の子、連れてる。本物か、あれ。"
+      "text": "……メイド、何人連れてんだ。本物か、あれ。"
     },
     {
       "id": "a3",
       "speaker": "master",
-      "expression": "smile",
-      "text": "愛、日傘を。……日差しが強い。僕の肌は、コレクションの中でもいちばんデリケートなんだ。"
+      "text": "愛、日傘を。",
+      "expression": "smile"
     },
     {
       "id": "a4",

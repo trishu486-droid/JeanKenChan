@@ -17,9 +17,20 @@
     {
       "id": "t3",
       "speaker": "player",
+      "text": "いや、今日はコーヒーだけでいい。"
+    },
+    {
+      "id": "t4",
+      "speaker": "player",
       "text": "……ふう。夜風、気持ちいいな。",
-      "end": true,
       "se": "se_drink"
+    },
+    {
+      "id": "t5",
+      "speaker": "fly",
+      "text": "……だな。",
+      "expression": "smirk",
+      "end": true
     }
   ]
 }

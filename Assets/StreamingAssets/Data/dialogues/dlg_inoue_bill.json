@@ -27,7 +27,7 @@
     {
       "id": "b1",
       "speaker": "player",
-      "text": "さて、と。伝票、一枚か。"
+      "text": "……じゃ、そろそろ会計するか。"
     },
     {
       "id": "b2",
@@ -54,20 +54,25 @@
     {
       "id": "b6",
       "speaker": "inoue",
-      "expression": "normal",
-      "text": "……じゃあ、借りができた。"
+      "text": "……じゃあ。",
+      "expression": "normal"
     },
     {
       "id": "b7",
       "speaker": "inoue",
-      "expression": "shy",
-      "text": "この近くに、おすすめのスイーツのお店があるの。今度、そこでご馳走する。"
+      "text": "この近くに、おすすめのスイーツの店があるの。今度、そこでご馳走する。",
+      "expression": "shy"
+    },
+    {
+      "id": "b7b",
+      "speaker": "player",
+      "text": "お、やった。"
     },
     {
       "id": "b8",
       "speaker": "inoue",
-      "expression": "normal",
-      "text": "……連絡用に、LIME。それ以上の意味はないから。"
+      "text": "……行く日、決めないとだから。LIME、教えて。",
+      "expression": "normal"
     },
     {
       "id": "b9",

@@ -70,7 +70,12 @@
     {
       "id": "d8",
       "speaker": "kids",
-      "text": "あー、ねーちゃん逃げたー！",
+      "text": "あー、ねーちゃん逃げたー！"
+    },
+    {
+      "id": "d9",
+      "speaker": "player",
+      "text": "……逃げたな、あいつ。",
       "end": true
     }
   ]

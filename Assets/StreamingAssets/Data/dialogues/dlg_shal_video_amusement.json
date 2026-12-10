@@ -49,6 +49,12 @@
       "text": "……カメラ、お兄さんが持っててください。"
     },
     {
+      "id": "c8b",
+      "speaker": "shal",
+      "text": "ぎゃあああああ……！",
+      "expression": "surprised"
+    },
+    {
       "id": "c9",
       "speaker": "player",
       "text": "……降りてから、ずっと黙ってるな。"

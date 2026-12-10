@@ -701,6 +701,8 @@ namespace JeanKenChan.Tests
             progress.Flags.Add("shal_own_taste");
             Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook4"));
             progress.Flags.Add("shal_cook_stream");
+            Assert.That(selector.Select("street_square", progress).Id, Is.EqualTo("ev_shal_cook5"), "最後に店を開ける");
+            progress.Flags.Add("shal_cafe_reopen");
             var talk = selector.Select("street_square", progress);
             Assert.That(talk.Id, Is.EqualTo("ev_shal_talk"), "そのあとは料理・解説・インタビューからランダム");
             Assert.That(talk.DialoguePool.Count, Is.EqualTo(3));

@@ -25,6 +25,17 @@
       "text": "大丈夫です、ぼくもインキャなんで。ふたりで焼きましょう！"
     },
     {
+      "id": "a4b",
+      "speaker": "player",
+      "text": "……それ、ほんとに再生数伸びるのか？"
+    },
+    {
+      "id": "a4c",
+      "speaker": "shal",
+      "text": "伸びます！　……たぶん。",
+      "expression": "smile"
+    },
+    {
       "id": "a5",
       "speaker": "player",
       "text": "……で、どこで焼くんだよ。"

@@ -109,10 +109,33 @@
       "text": "……大盛りな。"
     },
     {
+      "id": "n10",
+      "speaker": "player",
+      "text": "……うー。飲みすぎた。",
+      "background": "denkigai_night"
+    },
+    {
+      "id": "n11",
+      "speaker": "aki",
+      "text": "ペース考えろって言ったろ。大将に土産まで包ませて。",
+      "expression": "grin"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "……っと。"
+    },
+    {
       "id": "t1",
       "speaker": "yankee",
-      "expression": "angry",
-      "text": "おい、そこの辛気くせえ顔したの。ジャンブレで勝負しろや。"
+      "text": "おい、どこ見て歩いてんだ。肩、当たったぞ。",
+      "expression": "angry"
+    },
+    {
+      "id": "t1b",
+      "speaker": "yankee",
+      "text": "……酒くせえな。ちょうどいい、ジャンブレで勝負しろや。",
+      "expression": "angry"
     },
     {
       "id": "t2",

@@ -9,6 +9,11 @@
       "background": "denkigai"
     },
     {
+      "id": "s1b",
+      "speaker": "player",
+      "text": "こんなとこに、店あったのか。"
+    },
+    {
       "id": "s2",
       "speaker": "inoue",
       "expression": "smile",
@@ -24,6 +29,11 @@
       "speaker": "inoue",
       "expression": "smile",
       "text": "でしょ。……誰にも教えたことない店だから、内緒ね。"
+    },
+    {
+      "id": "s4b",
+      "speaker": "player",
+      "text": "……言わないよ。誰にも。"
     },
     {
       "id": "s5",

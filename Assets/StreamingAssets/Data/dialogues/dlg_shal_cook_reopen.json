@@ -1,0 +1,71 @@
+{
+  "id": "dlg_shal_cook_reopen",
+  "nodes": [
+    {
+      "id": "o1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん！　ちょっと、来てください。早く！",
+      "background": "street_square"
+    },
+    {
+      "id": "o2",
+      "speaker": "player",
+      "text": "……いすが、下りてる。",
+      "background": "cafe_charlotte",
+      "transition": "dash",
+      "se": "se_cafe_door"
+    },
+    {
+      "id": "o3",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "土日だけですけど、お店、開けることにしました。喫茶シャルロット、再開です。"
+    },
+    {
+      "id": "o4",
+      "speaker": "player",
+      "text": "配信は、どうすんだ。"
+    },
+    {
+      "id": "o5",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "やりますよ。ここから。しゃるずキッチン、ほんとのキッチンになったんで。"
+    },
+    {
+      "id": "o6",
+      "speaker": "regular",
+      "text": "坊や、ナポリタンひとつ。……ともるのほうね。"
+    },
+    {
+      "id": "o7",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はーい！"
+    },
+    {
+      "id": "o8",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "あ、お兄さんの分は、おごりです。一皿目のお客さんなんで。"
+    },
+    {
+      "id": "o9",
+      "speaker": "player",
+      "text": "……一皿目、今の常連さんじゃないのか。"
+    },
+    {
+      "id": "o10",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "……ぼくの中では、お兄さんなんです。"
+    },
+    {
+      "id": "o11",
+      "speaker": "player",
+      "text": "……いただきます。",
+      "end": true
+    }
+  ]
+}

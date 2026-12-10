@@ -19,6 +19,11 @@
       "se": "se_car_drive"
     },
     {
+      "id": "s5b",
+      "speaker": "fly",
+      "text": "ブレーキなんか踏んでたら、上に着くまでに夜が明けちまう。"
+    },
+    {
       "id": "s6",
       "speaker": "player",
       "text": "おい、速くないか。"

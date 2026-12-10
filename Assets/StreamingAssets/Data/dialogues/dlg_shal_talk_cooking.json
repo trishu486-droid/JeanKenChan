@@ -27,12 +27,42 @@
       "id": "k5",
       "speaker": "shal",
       "expression": "smile",
-      "text": "はい。待ってるあいだに、駅前のおすすめを紹介します。まず、あそこのケバブ。"
+      "text": "はい。待ってるあいだに、駅前のおすすめを紹介します。まず、あそこのケバブ。",
+      "choices": [
+        {
+          "text": "ケバブしか紹介しないじゃねーか",
+          "next": "c1"
+        },
+        {
+          "text": "ケバブ、好きなのか？",
+          "next": "c2"
+        },
+        {
+          "text": "ほかの店はないのか",
+          "next": "c3"
+        }
+      ]
     },
     {
-      "id": "k6",
-      "speaker": "player",
-      "text": "よそのメシの話になってるぞ。"
+      "id": "c1",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……この前も、ケバブでしたっけ。",
+      "next": "k7"
+    },
+    {
+      "id": "c2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "大好きです！　週4で食べてます。",
+      "next": "k7"
+    },
+    {
+      "id": "c3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "……ほかの店、入ったことないんですよね。",
+      "next": "k7"
     },
     {
       "id": "k7",

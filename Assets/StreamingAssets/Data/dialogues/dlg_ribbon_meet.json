@@ -10,17 +10,22 @@
     {
       "id": "a2",
       "speaker": "player",
-      "text": "試しに一曲……。……ひどい。"
+      "text": "試しに一曲……。"
+    },
+    {
+      "id": "a2b",
+      "speaker": "player",
+      "text": "…………。"
+    },
+    {
+      "id": "a2c",
+      "speaker": "player",
+      "text": "……ひどい。"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "ランキングの1位、「RIBBONBONBORI」。スコア、俺の十倍以上だ。"
-    },
-    {
-      "id": "a4",
-      "speaker": "player",
-      "text": "りぼん……ぼんぼり？　変な名前。"
+      "text": "ランキングの1位、「RIBBONBONBORI」……りぼん、ぼんぼり？　変な名前だな。スコアは俺の十倍以上か。"
     },
     {
       "id": "a6",

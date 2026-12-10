@@ -1686,6 +1686,37 @@
     }
   },
   {
+    "id": "ev_shal_cook5",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 58,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_cook_stream"
+      ],
+      "flagsForbidden": [
+        "shal_cafe_reopen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 18,
+    "dialogueId": "dlg_shal_cook_reopen",
+    "effects": {
+      "setFlags": [
+        "shal_cafe_reopen"
+      ],
+      "train": [
+        {
+          "exp": 6
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
     "id": "ev_shal_cook1",
     "type": "story",
     "place": "street_square",

@@ -47,7 +47,13 @@
     {
       "id": "a10",
       "speaker": "player",
-      "text": "……えっ。あんたが？",
+      "text": "……えっ。あんたが？"
+    },
+    {
+      "id": "a10b",
+      "speaker": "ribbon",
+      "text": "……そう。",
+      "expression": "normal",
       "choices": [
         {
           "text": "すげえ。どうやったら、そんなふうに叩けるんだ？",

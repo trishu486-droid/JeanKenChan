@@ -55,7 +55,7 @@
       "id": "a10",
       "speaker": "nana",
       "expression": "angry",
-      "text": "じゃあ、あなたが教えてよ。",
+      "text": "じゃあ、あなたが教えてよ。人気者になる方法。",
       "choices": [
         {
           "text": "嫌だね",
@@ -123,14 +123,14 @@
     {
       "id": "a13",
       "speaker": "nana",
-      "expression": "smile",
-      "text": "……じゃあ、LIME。教えて。"
+      "text": "……じゃあ、LIME交換しよ。毎日、質問するから。",
+      "expression": "smile"
     },
     {
       "id": "a14",
       "speaker": "nana",
-      "expression": "smile",
-      "text": "あたし、なーちゃん。七海 夏希。……これは、ほんとの名前だよ。"
+      "text": "あたし、なーちゃん。七海 夏希。",
+      "expression": "smile"
     },
     {
       "id": "a15",

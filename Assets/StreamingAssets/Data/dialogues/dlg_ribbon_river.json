@@ -8,6 +8,11 @@
       "text": "……座って。"
     },
     {
+      "id": "a1b",
+      "speaker": "player",
+      "text": "……ん。風、気持ちいいな。"
+    },
+    {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
