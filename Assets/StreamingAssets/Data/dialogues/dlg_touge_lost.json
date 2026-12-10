@@ -21,7 +21,8 @@
       "id": "l4",
       "speaker": "player",
       "text": "……ジャケッチが、ピって鳴った。",
-      "end": true
+      "end": true,
+      "se": "se_jakecchi_beep"
     }
   ]
 }

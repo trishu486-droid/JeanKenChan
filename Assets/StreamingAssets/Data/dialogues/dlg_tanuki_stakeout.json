@@ -49,7 +49,8 @@
     {
       "id": "s8",
       "speaker": "player",
-      "text": "……ジャケッチが、勝手に光ってる！？"
+      "text": "……ジャケッチが、勝手に光ってる！？",
+      "se": "se_jakecchi_beep"
     },
     {
       "id": "s9",

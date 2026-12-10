@@ -32,7 +32,8 @@
     {
       "id": "e6",
       "speaker": "player",
-      "text": "……ハイ。"
+      "text": "……ハイ。",
+      "se": "se_jakecchi_beep"
     },
     {
       "id": "z1",

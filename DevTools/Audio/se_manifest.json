@@ -26,6 +26,7 @@
     {"id": "se_jakecchi_open", "src": "UPLOADS/29101997-_______.mp3", "label": "ジャケッチを開く", "group": "se", "from": "効果音ラボ「メニューを開く」"},
     {"id": "se_jakecchi_close", "src": "UPLOADS/eb39bd8c-_________.mp3", "label": "ジャケッチを閉じる", "group": "se", "from": "効果音ラボ「メニューを閉じる」"},
     {"id": "se_art_set", "src": "UPLOADS/3e2e52b6-____.mp3", "label": "アーツ・チャームをセット", "group": "ui", "from": "効果音ラボ「装備変更」"},
-    {"id": "se_siren", "src": "Art/Source/audio/se_siren.wav", "label": "パトカーのサイレン（遠くから近づく）", "group": "se", "from": "自作（DevTools/Audio/make_siren.py で作った）"}
+    {"id": "se_siren", "src": "Art/Source/audio/se_siren.wav", "label": "パトカーのサイレン（遠くから近づく）", "group": "se", "from": "自作（DevTools/Audio/make_siren.py で作った）"},
+    {"id": "se_jakecchi_beep", "src": "Art/Source/audio/se_jakecchi_beep.wav", "label": "洗脳された人のジャケッチのピピッ（不協和音）", "group": "se", "from": "自作（DevTools/Audio/make_jakecchi_beep.py で作った）"}
   ]
 }

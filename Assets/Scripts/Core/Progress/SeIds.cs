@@ -107,6 +107,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>パトカーのサイレン（遠くから近づく。7.5秒。自作の音。2026-12-10）。</summary>
         public const string Siren = "se_siren";
 
+        /// <summary>洗脳された人のジャケッチが鳴る「ピピッ」（不協和音。自作の音。2026-12-10）。</summary>
+        public const string JakecchiBeep = "se_jakecchi_beep";
+
         // ---- 背景の音（ループ） ----
 
         /// <summary>プロローグの雨。</summary>
@@ -123,7 +126,7 @@ namespace JeanKenChan.Core.Progress
             GuMain, GuSub, GuPaSpecial, ChokiMain, ChokiSub, ChokiSpecial, PaMainSub,
             Clash,
             JakecchiOpen, JakecchiClose, ArtSet,
-            Fall, RunAway, TanukiSneak, Siren,
+            Fall, RunAway, TanukiSneak, Siren, JakecchiBeep,
         };
 
         /// <summary>背景の音の id すべて（<see cref="AmbienceStop"/> は含まない）。</summary>

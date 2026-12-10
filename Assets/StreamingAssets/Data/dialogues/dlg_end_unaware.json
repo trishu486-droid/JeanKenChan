@@ -26,7 +26,8 @@
     {
       "id": "e6",
       "speaker": "player",
-      "text": "……ジャケッチが、ピって鳴った。"
+      "text": "……ジャケッチが、ピって鳴った。",
+      "se": "se_jakecchi_beep"
     },
     {
       "id": "z1",
