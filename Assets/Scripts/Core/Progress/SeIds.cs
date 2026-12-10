@@ -104,6 +104,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>たぬきが泥棒に入る（こそこそ）。</summary>
         public const string TanukiSneak = "se_tanuki_sneak";
 
+        /// <summary>パトカーのサイレン（遠くから近づく。7.5秒。自作の音。2026-12-10）。</summary>
+        public const string Siren = "se_siren";
+
         // ---- 背景の音（ループ） ----
 
         /// <summary>プロローグの雨。</summary>
@@ -120,7 +123,7 @@ namespace JeanKenChan.Core.Progress
             GuMain, GuSub, GuPaSpecial, ChokiMain, ChokiSub, ChokiSpecial, PaMainSub,
             Clash,
             JakecchiOpen, JakecchiClose, ArtSet,
-            Fall, RunAway, TanukiSneak,
+            Fall, RunAway, TanukiSneak, Siren,
         };
 
         /// <summary>背景の音の id すべて（<see cref="AmbienceStop"/> は含まない）。</summary>
