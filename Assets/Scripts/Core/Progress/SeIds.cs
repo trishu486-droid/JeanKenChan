@@ -149,6 +149,18 @@ namespace JeanKenChan.Core.Progress
         /// <summary>玄関のドアを開ける（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
         public const string DoorOpen = "se_door_open";
 
+        /// <summary>小銭をばらまく（2026-12-10。効果音ラボ「小銭をばらまいた音3」）。</summary>
+        public const string CoinScatter = "se_coin_scatter";
+
+        /// <summary>スタスタ歩いて去る（遠ざかる足音。4.8秒。2026-12-10。効果音ラボ「アスファルトの上を歩く1」）。</summary>
+        public const string WalkAway = "se_walk_away";
+
+        /// <summary>ジェットコースターがカタカタ上っていく（4.4秒。2026-12-10。効果音ラボ「電車通過2」の頭）。</summary>
+        public const string CoasterUp = "se_coaster_up";
+
+        /// <summary>ジェットコースターが下る、みんなの叫び声（2026-12-10。魔王魂の叫び声を8人分に重ねた）。</summary>
+        public const string CoasterScream = "se_coaster_scream";
+
         // ---- 背景の音（ループ） ----
 
         /// <summary>プロローグの雨。</summary>
@@ -167,6 +179,7 @@ namespace JeanKenChan.Core.Progress
             JakecchiOpen, JakecchiClose, ArtSet,
             Fall, RunAway, TanukiSneak, Siren, JakecchiBeep,
             CanOpen, Drink, StadiumStart, StadiumWin, Smoke, ShutterKnock, CarDrive, Brake, CarCrash, PhonePhoto, CafeDoor, Cheki, DoorOpen,
+            CoinScatter, WalkAway, CoasterUp, CoasterScream,
         };
 
         /// <summary>背景の音の id すべて（<see cref="AmbienceStop"/> は含まない）。</summary>

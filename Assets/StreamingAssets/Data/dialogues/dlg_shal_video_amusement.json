@@ -55,10 +55,17 @@
       "text": "カメラ、お兄さんが持っててください。"
     },
     {
+      "id": "c8a",
+      "speaker": "player",
+      "text": "カタカタいってる。うわ、けっこう高いな。",
+      "se": "se_coaster_up"
+    },
+    {
       "id": "c8b",
       "speaker": "shal",
       "text": "ぎゃあああああ！",
-      "expression": "surprised"
+      "expression": "surprised",
+      "se": "se_coaster_scream"
     },
     {
       "id": "c9",

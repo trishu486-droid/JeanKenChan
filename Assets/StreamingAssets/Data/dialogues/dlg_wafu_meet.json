@@ -51,7 +51,8 @@
       "id": "w9",
       "speaker": "player",
       "text": "なんだ、あいつ。",
-      "end": true
+      "end": true,
+      "se": "se_walk_away"
     }
   ]
 }

@@ -24,7 +24,8 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "うわっ、ばらまいた！"
+      "text": "うわっ、ばらまいた！",
+      "se": "se_coin_scatter"
     },
     {
       "id": "a3",

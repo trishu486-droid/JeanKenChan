@@ -40,6 +40,10 @@
     {"id": "se_cafe_door", "src": "UPLOADS/8fe907c9-__________.mp3", "label": "メイドカフェ入店時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「メイドカフェ入店時」）"},
     {"id": "se_cheki", "src": "UPLOADS/56b20123-______.mp3", "label": "チェキ撮る時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「チェキ撮る時」）"},
     {"id": "se_stadium_start", "src": "UPLOADS/aa0c38fc-____________.mp3", "label": "スタジアムシーン開始時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「スタジアムシーン開始時」）"},
-    {"id": "se_door_open", "src": "UPLOADS/9d338030-___________.mp3", "label": "玄関のドアを開ける時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「玄関のドアを開ける時」）"}
+    {"id": "se_door_open", "src": "UPLOADS/9d338030-___________.mp3", "label": "玄関のドアを開ける時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「玄関のドアを開ける時」）"},
+    {"id": "se_coin_scatter", "src": "UPLOADS/04bd520a-__________3.mp3", "label": "小銭をばらまく", "group": "se", "from": "効果音ラボ「小銭をばらまいた音3」"},
+    {"id": "se_walk_away", "src": "UPLOADS/se_walk_away_mix.wav", "label": "スタスタ歩いて去る", "group": "se", "from": "効果音ラボ「アスファルトの上を歩く1」の頭の5秒を、0.8秒から4.2秒かけて小さくした（遠ざかる）。元は Art/Source/audio/se_walk_away_part.mp3"},
+    {"id": "se_coaster_up", "src": "UPLOADS/se_coaster_up_mix.wav", "label": "ジェットコースターが上っていく", "group": "se", "from": "効果音ラボ「電車通過2」の頭の4.5秒（DevTools/Audio/make_coaster.py）。元は Art/Source/audio/se_coaster_up_part.mp3"},
+    {"id": "se_coaster_scream", "src": "UPLOADS/se_coaster_scream_mix.wav", "label": "ジェットコースターが下る（みんなの叫び声）", "group": "se", "from": "魔王魂の叫び声 maou_se_voice_human02 を、高さと出だしをずらして8人分に重ねた（DevTools/Audio/make_coaster.py）。元は Art/Source/audio/se_coaster_scream_part.mp3"}
   ]
 }

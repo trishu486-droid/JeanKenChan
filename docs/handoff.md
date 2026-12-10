@@ -660,6 +660,11 @@ if (!end.HasNextDay) { 夏休みおわり }
 - プロローグは、あきと焼き鳥屋で飲んだ帰りに、ヤンキーと肩がぶつかって絡まれる形にした（`dlg_prologue` の n10〜t1b。n10 で同じ背景をもう一度書いて、時間が飛ぶのをフェードで見せる）
 - 効果音がまだ無いところ（本人が素材を選んで送る予定）：ワフワフさんが歩いて去る、りぼんの前で小銭をばらまく、ジェットコースターの叫び声。届いたら id を足してデータに入れる
 
+### 43. 効果音を4つ足した（2026-12-10。スマホ側で入れた）
+- `Assets/Audio/SE/` に `se_coin_scatter`（1.9秒）・`se_walk_away`（4.8秒）・`se_coaster_up`（4.4秒）・`se_coaster_scream`（1.8秒）を足した。`SeIds` にも足した。.meta を作って SeLibrary に入れてほしい
+- 鳴らすところ：りぼんの前で小銭をばらまく（`dlg_ribbon_coins` a1）、ワフワフさんが去る（`dlg_wafu_meet` w9。**会話の最後の文**なので、会話が終わっても足音は最後まで鳴らしたい）、ジェットコースター（`dlg_shal_video_amusement` の c8a で上る音 → c8b で叫び声）
+- `se_walk_away` と `se_coaster_up` は3秒より長いので、ほかの長い音と同じく次の文に進んだらフェードして止めてよい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
