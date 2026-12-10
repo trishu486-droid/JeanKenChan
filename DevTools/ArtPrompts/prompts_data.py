@@ -120,7 +120,10 @@ CHARACTERS = [
                  "black, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one "
                  "side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a "
                  "simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray "
-                 "scarf. Small, cheap white earbuds hang around her neck instead of the big headphones. Change the pose to "
+                 "scarf. Instead of the big headphones, she wears small, cheap white wired earbuds in both ears: the two thin "
+                 "white cords run straight down from her ears, join just under her chin, and disappear neatly inside the "
+                 "front of the scarf. No loops, no cords hanging over the scarf, blazer or bag, and no earbuds dangling on "
+                 "her chest. Change the pose to "
                  "standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid "
                  "light gray background."),
                 ("中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）",
