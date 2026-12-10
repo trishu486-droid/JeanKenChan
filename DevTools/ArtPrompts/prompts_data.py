@@ -1047,6 +1047,22 @@ SCREEN_GROUPS = [
                attach="主人公のちびキャラ（ジムの特訓のちびと同じもの）", kind="art",
                note="2コマを交互に出して寝息を見せる。「Zz」はコードで出すので、絵には入れない。地面の草は背景（rest_panel）の方にある。"
                     "ファイル名：Characters/player/player_nap1.png・Characters/player/player_nap2.png"),
+        screen("player_busy", "主人公のちびキャラ（時間の経過・後ろ姿で手元を動かす・2コマ）",
+               "Using the attached chibi character, make a two-frame looping animation of the same character for a small "
+               "cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 "
+               "on the right half, with plenty of empty white space between them so they can be cut apart. Both frames "
+               "show the same character at exactly the same size and scale, in the same outfit, seen from directly behind "
+               "(we see only the back of his head and his back, no face), standing with his upper body leaning slightly "
+               "forward, both elbows bent and both hands busy in front of his chest, hidden by his own body, as if he is "
+               "absorbed in doing something with his hands. Everything is the same in both frames except the hands and "
+               "head: in frame 1 the right elbow is raised and the head tilts slightly left; in frame 2 the left elbow is "
+               "raised and the head tilts slightly right, so alternating them looks like he is busily working away. Do not "
+               "draw any object, desk, machine, game controller, pen or tool in his hands; nothing in front of him. No "
+               "ground, no shadow, no motion lines, no sweat drops, no text. Plain white background.",
+               attach="主人公のちびキャラ（ジムの特訓のちびと同じもの）", kind="art",
+               note="時間がたつだけの場面（ゲーセンで何曲か遊ぶ・課題でなやむ など）で、白い縁の枠の中に出す。どの場面でも使うので、手元の物は描かない（体で隠れる）。"
+                    "枠の背景はその場面の背景を切り取って使い、時計の針と「・・・・」は画面で出す。2コマを交互に出す。"
+                    "ファイル名：Characters/player/player_busy1.png・Characters/player/player_busy2.png"),
     ]),
     ("イベントCG（物語の山場）", [
         screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",
