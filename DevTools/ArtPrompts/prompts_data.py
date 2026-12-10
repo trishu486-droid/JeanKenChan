@@ -1061,7 +1061,7 @@ SCREEN_GROUPS = [
                "ground, no shadow, no motion lines, no sweat drops, no text. Plain white background.",
                attach="主人公のちびキャラ（ジムの特訓のちびと同じもの）", kind="art",
                note="時間がたつだけの場面（ゲーセンで何曲か遊ぶ・課題でなやむ など）で、白い縁の枠の中に出す。どの場面でも使うので、手元の物は描かない（体で隠れる）。"
-                    "枠の背景はその場面の背景を切り取って使い、時計の針と「・・・・」は画面で出す。2コマを交互に出す。"
+                    "枠の中は白。「・・・・」は画面で出す。2コマを交互に出す。"
                     "ファイル名：Characters/player/player_busy1.png・Characters/player/player_busy2.png"),
     ]),
     ("イベントCG（物語の山場）", [
