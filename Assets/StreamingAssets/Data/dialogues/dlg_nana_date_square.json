@@ -26,16 +26,8 @@
     {
       "id": "q5",
       "speaker": "player",
-      "text": "しゃる。登録者2桁のユーチューバーだよ。",
+      "text": "駅前カップで司会してたやつだよ。動画を撮ってるみたいだな。",
       "flagsRequired": [
-        "met_shal"
-      ]
-    },
-    {
-      "id": "q6",
-      "speaker": "player",
-      "text": "さあ。……動画を撮ってるみたいだな。",
-      "flagsForbidden": [
         "met_shal"
       ]
     },

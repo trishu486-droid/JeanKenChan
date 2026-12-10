@@ -23,17 +23,9 @@
       "text": "……ぶふっ。"
     },
     {
-      "id": "s5",
-      "speaker": "player",
-      "text": "しゃる。頼みがある。一晩だけ、その犬を貸してくれないか。",
-      "flagsRequired": [
-        "met_shal"
-      ]
-    },
-    {
       "id": "s6",
       "speaker": "player",
-      "text": "あの、すみません。頼みがあります。一晩だけ、その犬を貸してくれませんか。",
+      "text": "なあ、頼みがある。一晩だけ、その犬を貸してくれないか。",
       "flagsForbidden": [
         "met_shal"
       ]
