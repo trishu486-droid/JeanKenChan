@@ -3,10 +3,16 @@
   "nodes": [
     {
       "id": "r1",
-      "speaker": "player",
-      "text": "……雨、降ってきたな。",
+      "speaker": "ex_girlfriend",
+      "text": "……別れよ。",
+      "expression": "cold",
       "ambience": "amb_prologue_rain",
       "background": "prologue_rain"
+    },
+    {
+      "id": "r1b",
+      "speaker": "player",
+      "text": "……今、なんて？"
     },
     {
       "id": "r2",
