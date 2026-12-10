@@ -665,6 +665,12 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 鳴らすところ：りぼんの前で小銭をばらまく（`dlg_ribbon_coins` a1）、ワフワフさんが去る（`dlg_wafu_meet` w9。**会話の最後の文**なので、会話が終わっても足音は最後まで鳴らしたい）、ジェットコースター（`dlg_shal_video_amusement` の c8a で上る音 → c8b で叫び声）
 - `se_walk_away` と `se_coaster_up` は3秒より長いので、ほかの長い音と同じく次の文に進んだらフェードして止めてよい
 
+### 44. その場で時間がたつだけの演出 `timePass`（2026-12-10。スマホ側で入れた）
+- 会話のノードに `"timePass": true` を書けるようにした（`DialogueNode.IsTimePass`。話し手・本文は無い）。そのノードで、背景のまま白い縁の枠（ジム・寝る場面と同じ作り、4:3）を出す
+- 枠の中：その場面の背景を拡大して切り取ったもの ＋ ちび主人公の後ろ姿 `Characters/player/player_busy1.png`・`player_busy2.png`（同じ大きさ、足の位置をそろえてある。0.2秒くらいで交互に）。右上に小さな丸い時計を UI で描いて、長針をくるくる回す
+- 会話の欄は名前を出さず「・」が1つずつ増えていく（ジムと同じ）。3秒くらいで枠が消えて、次のノードへ
+- 見た目のイメージ（動画）は本人に送った。.meta を作って ArtLibrary に入れてほしい。今使っているのは `dlg_ribbon_meet` a2b と `dlg_ribbon_coins` b1b
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

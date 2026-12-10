@@ -8,8 +8,7 @@
     },
     {
       "id": "b1b",
-      "speaker": "player",
-      "text": "…………。"
+      "timePass": true
     },
     {
       "id": "b2",

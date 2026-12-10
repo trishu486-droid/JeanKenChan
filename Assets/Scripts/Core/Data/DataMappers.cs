@@ -715,6 +715,14 @@ namespace JeanKenChan.Core.Data
                     }
                 }
 
+                var isTimePass = JsonFields.OptionalBool(nodeJson, "timePass", itemPath);
+                if (isTimePass && (isNotice || choices.Count > 0
+                    || JsonFields.OptionalString(nodeJson, "speaker", itemPath) != null
+                    || !string.IsNullOrEmpty(JsonFields.OptionalString(nodeJson, "text", itemPath))))
+                {
+                    throw new DataLoadException("\"timePass\" のノードには speaker・text・notice・choices を書けません（「・・・・」は画面で出す）。", itemPath + " ノード \"" + nodeId + "\"");
+                }
+
                 var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (jakecchiGuide.Count > 0 && choices.Count > 0)
                 {
@@ -727,6 +735,7 @@ namespace JeanKenChan.Core.Data
                     Id = nodeId,
                     Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
                     IsNotice = isNotice,
+                    IsTimePass = isTimePass,
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),

@@ -53,6 +53,13 @@ namespace JeanKenChan.Core.Dialogue
         public const string TransitionDash = "dash";
 
         /// <summary>
+        /// その場で時間がたつだけの演出（2026-12-10）。true なら、背景のまま白い縁の枠を出し、
+        /// 中でちび主人公の後ろ姿（player_busy1/2）が手元を動かし、時計の針が回る。会話の欄は「・・・・」がのびるだけ（ジムと同じ）。
+        /// ゲーセンで何曲か遊ぶ・課題でなやむ、のような場面に使う。話し手・本文・選択肢は書かない。
+        /// </summary>
+        public bool IsTimePass { get; set; }
+
+        /// <summary>
         /// このノードを出したときに1回鳴らす効果音の id（<see cref="Progress.SeIds"/>）。null なら鳴らさない。
         /// </summary>
         public string Se { get; set; }

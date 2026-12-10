@@ -195,6 +195,39 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 時間の経過のノードを読める()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_tp.json", @"{
+              ""id"": ""dlg_tp"",
+              ""nodes"": [
+                { ""id"": ""a"", ""speaker"": ""player"", ""text"": ""1"" },
+                { ""id"": ""b"", ""timePass"": true },
+                { ""id"": ""c"", ""speaker"": ""player"", ""text"": ""2"" }
+              ]
+            }");
+
+            var nodes = GameDatabaseLoader.Load(source).Dialogue("dlg_tp").Nodes;
+            Assert.That(nodes[1].IsTimePass, Is.True);
+            Assert.That(nodes[1].Text, Is.Empty);
+            Assert.That(nodes[0].IsTimePass, Is.False);
+        }
+
+        [Test]
+        public void 時間の経過のノードに本文を書くと例外になる()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_tp.json", @"{
+              ""id"": ""dlg_tp"",
+              ""nodes"": [
+                { ""id"": ""a"", ""speaker"": ""player"", ""text"": ""1"", ""timePass"": true }
+              ]
+            }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("timePass"));
+        }
+
+        [Test]
         public void 行き先の親エリアが無いと例外になる()
         {
             var source = new MemoryDataSource().Add("places.json", @"[

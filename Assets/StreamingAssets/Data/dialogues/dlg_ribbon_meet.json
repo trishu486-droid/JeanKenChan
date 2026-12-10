@@ -14,8 +14,7 @@
     },
     {
       "id": "a2b",
-      "speaker": "player",
-      "text": "…………。"
+      "timePass": true
     },
     {
       "id": "a2c",

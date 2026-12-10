@@ -470,6 +470,9 @@ def render_dialogue(did, label=None, self_id=None):
                         + game_window("（" + n["text"] + "）") + '</div>')
         elif n.get("text"):
             rows.append(f'<div class="gmsg"{lk}>{anchor}{pen}<div class="gmeta">{call}</div>' + game_window(n["text"]) + '</div>')
+        elif n.get("timePass"):
+            rows.append(f'<div class="gmsg"{lk}>{anchor}{pen}<div class="gmeta"><span class="tag">時間の経過（枠の中でちびの後ろ姿・時計が回る）</span></div>'
+                        + game_window("・・・・・・") + '</div>')
         if n.get("choices"):
             items = []
             for c in n["choices"]:
