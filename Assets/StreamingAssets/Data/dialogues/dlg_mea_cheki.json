@@ -6,7 +6,8 @@
       "speaker": "mea",
       "expression": "normal",
       "text": "……またきたの？　お兄さん。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "k3",

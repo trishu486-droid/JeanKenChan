@@ -5,7 +5,8 @@
       "id": "o1",
       "speaker": "player",
       "text": "あれ。めあ、いないな。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "o2",

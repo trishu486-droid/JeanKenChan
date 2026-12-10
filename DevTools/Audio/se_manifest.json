@@ -27,6 +27,19 @@
     {"id": "se_jakecchi_close", "src": "UPLOADS/eb39bd8c-_________.mp3", "label": "ジャケッチを閉じる", "group": "se", "from": "効果音ラボ「メニューを閉じる」"},
     {"id": "se_art_set", "src": "UPLOADS/3e2e52b6-____.mp3", "label": "アーツ・チャームをセット", "group": "ui", "from": "効果音ラボ「装備変更」"},
     {"id": "se_siren", "src": "Art/Source/audio/se_siren.wav", "label": "パトカーのサイレン（遠くから近づく）", "group": "se", "from": "自作（DevTools/Audio/make_siren.py で作った）"},
-    {"id": "se_jakecchi_beep", "src": "Art/Source/audio/se_jakecchi_beep.wav", "label": "洗脳された人のジャケッチのピピッ（不協和音）", "group": "se", "from": "自作（DevTools/Audio/make_jakecchi_beep.py で作った）"}
+    {"id": "se_jakecchi_beep", "src": "Art/Source/audio/se_jakecchi_beep.wav", "label": "洗脳された人のジャケッチのピピッ（不協和音）", "group": "se", "from": "自作（DevTools/Audio/make_jakecchi_beep.py で作った）"},
+    {"id": "se_can_open", "src": "UPLOADS/aebe22bd-_____.mp3", "label": "缶を開ける", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「缶を開ける」）"},
+    {"id": "se_stadium_win", "src": "UPLOADS/34df2362-_____________.mp3", "label": "スタジアムで勝者決定時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「スタジアムで勝者決定時」）"},
+    {"id": "se_smoke", "src": "UPLOADS/62ca218b-_______.mp3", "label": "煙の中から登場", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「煙の中から登場」）"},
+    {"id": "se_shutter_knock", "src": "UPLOADS/d86f36f7-__________.mp3", "label": "エドガー扉叩く時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「エドガー扉叩く時」）"},
+    {"id": "se_car_drive", "src": "UPLOADS/5a835b49-__________.mp3", "label": "フライドライブ時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「フライドライブ時」）"},
+    {"id": "se_brake", "src": "UPLOADS/9a3f43bd-______.mp3", "label": "急ブレーキ", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「急ブレーキ」）"},
+    {"id": "se_car_crash", "src": "UPLOADS/affe25dd-________________.mp3", "label": "ぼんぼり事故回想_自動車事故", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「ぼんぼり事故回想_自動車事故」）"},
+    {"id": "se_phone_photo", "src": "UPLOADS/283c6d2b-______.mp3", "label": "スマホ撮影時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「スマホ撮影時」）"},
+    {"id": "se_drink", "src": "UPLOADS/48901ff5-__.mp3", "label": "飲む", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「飲む」）"},
+    {"id": "se_cafe_door", "src": "UPLOADS/8fe907c9-__________.mp3", "label": "メイドカフェ入店時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「メイドカフェ入店時」）"},
+    {"id": "se_cheki", "src": "UPLOADS/56b20123-______.mp3", "label": "チェキ撮る時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「チェキ撮る時」）"},
+    {"id": "se_stadium_start", "src": "UPLOADS/aa0c38fc-____________.mp3", "label": "スタジアムシーン開始時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「スタジアムシーン開始時」）"},
+    {"id": "se_door_open", "src": "UPLOADS/9d338030-___________.mp3", "label": "玄関のドアを開ける時", "group": "se", "from": "効果音ラボ または Springin' Sound Stock（本人が選んだ「玄関のドアを開ける時」）"}
   ]
 }

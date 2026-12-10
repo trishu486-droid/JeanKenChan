@@ -6,7 +6,8 @@
       "speaker": "shal",
       "expression": "surprised",
       "text": "準決勝です！　えー、組み合わせの変更により……ここで王者が登場しますー！",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_start"
     },
     {
       "id": "s3",

@@ -7,7 +7,8 @@
       "expression": "smile",
       "text": "いただきまーす！　ここのオムライス、ケチャップでハート描いてくれるんだよ。",
       "background": "maid_cafe",
-      "music": "date_lively"
+      "music": "date_lively",
+      "se": "se_cafe_door"
     },
     {
       "id": "m2",

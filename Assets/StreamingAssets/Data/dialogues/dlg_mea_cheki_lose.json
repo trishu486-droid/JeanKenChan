@@ -5,7 +5,8 @@
       "id": "l1",
       "speaker": "mea",
       "expression": "smile",
-      "text": "はい、めあの勝ち〜！"
+      "text": "はい、めあの勝ち〜！",
+      "se": "se_cheki"
     },
     {
       "id": "l2",

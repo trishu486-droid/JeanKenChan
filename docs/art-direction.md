@@ -40,6 +40,7 @@
 | すず | 灰色 | もじゃもじゃの眉毛とひげの、ぽかんとしたおじいちゃん顔 |
 | 厄介オタ | パステルブルー | 水色のペンライト1本（指のあいだにはさまず、拳で握って持つ） |
 | 店員 | オレンジ | 注文用の端末 |
+| BONBORI | あたたかいオレンジ | 首にかけた、くたびれた白いヘッドホン |
 
 ### 気をつけること
 
@@ -109,6 +110,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 ```
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
+```
+
+**中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal・young_smile・young_surprised）**
+
+```
+Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain black, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray scarf. Small, cheap white earbuds hang around her neck instead of the big headphones. Change the pose to standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid light gray background.
 ```
 
 表情差分:
@@ -699,6 +706,32 @@ Full-body standing illustration of an original visual novel character, standing 
 Character: a friendly 24-year-old family-restaurant server. Brown hair tied in a neat low bun, warm brown eyes. An original restaurant uniform: a white short-sleeve blouse, an orange apron with no logo, a black skirt, black shoes, and a small blank name badge. Ordinary and approachable.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+
+#### BONBORI（（りぼんの中学の友達。名前は出さない）・15）
+
+- 攻略対象外・りぼんの回想にだけ出る、音ゲーの友達（中三の冬に事故で亡くなった）
+- イメージカラー：あたたかいオレンジ
+- ワンポイント：首にかけた、くたびれた白いヘッドホン
+- りぼんの河川敷の回想（dlg_ribbon_found）にだけ出る。回想の背景は白黒（flashback_riverbank）。
+
+```
+Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.
+
+Full-body standing illustration of an original visual novel character, standing with one hand in his jacket pocket and the other drumming on the air like a rhythm game, a big, carefree grin.
+
+Character: a 15-year-old junior high school boy, a little shorter and younger-looking than the adult characters, with a bright, carefree personality; the best rhythm-game player in town. Messy, slightly long black hair with a few stray strands, warm brown eyes. An ordinary, original junior high school winter uniform: a black gakuran-style jacket worn open over a gray hoodie, black pants, and worn-out white sneakers. A pair of slightly scuffed white over-ear headphones around his neck, and a thin orange wristband on his left wrist.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+**笑顔：通常の立ち絵を貼って（smile）**
+
+```
+Edit the attached image. Keep the same character exactly: same face, hair, outfit, headphones, pose, art style, and full-body framing at the same size. Change only his expression to a wide, open-mouthed laugh with his eyes squeezed shut. Plain solid light gray background.
 ```
 
 

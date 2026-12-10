@@ -10,7 +10,8 @@
     {
       "id": "c2",
       "speaker": "player",
-      "text": "すみません、エドガーさん。いますか。"
+      "text": "すみません、エドガーさん。いますか。",
+      "se": "se_shutter_knock"
     },
     {
       "id": "c3",

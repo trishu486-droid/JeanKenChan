@@ -1182,7 +1182,8 @@
       "stamina": -20
     },
     "endsDay": true,
-    "gameOverOnLose": true
+    "gameOverOnLose": true,
+    "winDialogueId": "dlg_finals_win"
   },
   {
     "id": "ev_ribbon_meet",

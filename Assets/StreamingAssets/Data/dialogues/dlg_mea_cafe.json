@@ -5,7 +5,8 @@
       "id": "c1",
       "speaker": "player",
       "text": "ここがメイドカフェ『ぱすてる』か。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "c2",

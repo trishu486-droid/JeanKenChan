@@ -6,7 +6,8 @@
       "speaker": "shal",
       "expression": "smile",
       "text": "優勝おめでとうございますー！　今の気持ちを、どうぞ！",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_win"
     },
     {
       "id": "c3",

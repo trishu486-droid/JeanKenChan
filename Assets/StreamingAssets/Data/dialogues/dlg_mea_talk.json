@@ -6,7 +6,8 @@
       "speaker": "mea",
       "expression": "smile",
       "text": "おかえりなさいませ〜！　……あ、お兄さん。今日も「読み」の練習？",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "a2",

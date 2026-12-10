@@ -112,7 +112,17 @@ CHARACTERS = [
                  "small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, "
                  "and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting "
                  "around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no "
-                 "text, not based on any real arcade chain's uniform. Plain solid light gray background.")],
+                 "text, not based on any real arcade chain's uniform. Plain solid light gray background."),
+                ("中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal・young_smile・young_surprised）",
+                 "Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art "
+                 "style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a "
+                 "little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain "
+                 "black, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one "
+                 "side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a "
+                 "simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray "
+                 "scarf. Small, cheap white earbuds hang around her neck instead of the big headphones. Change the pose to "
+                 "standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid "
+                 "light gray background.")],
         chibi=("the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
@@ -503,6 +513,24 @@ CHARACTERS = [
         extras=[],
         chibi=None,
         note="井上が来なくなったときに、ファミレスで話を聞く相手。",
+    ),
+    dict(
+        id="bonbori", name="BONBORI", full="（りぼんの中学の友達。名前は出さない）", age=15, role="攻略対象外・りぼんの回想にだけ出る、音ゲーの友達（中三の冬に事故で亡くなった）",
+        color=("あたたかいオレンジ", "#F2A33A"), point="首にかけた、くたびれた白いヘッドホン",
+        pos="his",
+        pose="standing with one hand in his jacket pocket and the other drumming on the air like a rhythm game, a big, carefree grin.",
+        body=("a 15-year-old junior high school boy, a little shorter and younger-looking than the adult characters, with a "
+              "bright, carefree personality; the best rhythm-game player in town. Messy, slightly long black hair with a few "
+              "stray strands, warm brown eyes. An ordinary, original junior high school winter uniform: a black gakuran-style "
+              "jacket worn open over a gray hoodie, black pants, and worn-out white sneakers. A pair of slightly scuffed white "
+              "over-ear headphones around his neck, and a thin orange wristband on his left wrist."),
+        expressions=[],
+        extras=[("笑顔：通常の立ち絵を貼って（smile）",
+                 "Edit the attached image. Keep the same character exactly: same face, hair, outfit, headphones, pose, art "
+                 "style, and full-body framing at the same size. Change only his expression to a wide, open-mouthed laugh "
+                 "with his eyes squeezed shut. Plain solid light gray background.")],
+        chibi=None,
+        note="りぼんの河川敷の回想（dlg_ribbon_found）にだけ出る。回想の背景は白黒（flashback_riverbank）。",
     ),
 ]
 

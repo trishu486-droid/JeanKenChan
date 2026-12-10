@@ -5,7 +5,8 @@
       "id": "f1",
       "speaker": "player",
       "text": "すごい熱気だ。……これが、決勝か。",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_start"
     },
     {
       "id": "pf1",

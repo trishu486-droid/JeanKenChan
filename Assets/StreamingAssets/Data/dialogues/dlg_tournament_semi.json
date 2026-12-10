@@ -6,7 +6,8 @@
       "speaker": "shal",
       "expression": "smile",
       "text": "準決勝です！　ここを勝てば、王者の待つ決勝ですよ〜！",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_start"
     },
     {
       "id": "s3",

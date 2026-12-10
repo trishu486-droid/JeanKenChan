@@ -5,7 +5,8 @@
       "id": "h1",
       "speaker": "player",
       "text": "……誰だ、朝っぱらから。",
-      "background": "room"
+      "background": "room",
+      "se": "se_door_open"
     },
     {
       "id": "h2",

@@ -6,7 +6,8 @@
       "speaker": "champion",
       "expression": "calm",
       "text": "……っ。",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_win"
     },
     {
       "id": "w2",

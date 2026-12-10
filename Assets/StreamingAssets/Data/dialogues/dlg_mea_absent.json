@@ -5,7 +5,8 @@
       "id": "o1",
       "speaker": "player",
       "text": "……今日も、めあはいないのか。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "o2",

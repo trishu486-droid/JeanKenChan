@@ -5,7 +5,8 @@
       "id": "t1",
       "speaker": "fly",
       "expression": "smirk",
-      "text": "ほらよ。缶コーヒー。"
+      "text": "ほらよ。缶コーヒー。",
+      "se": "se_can_open"
     },
     {
       "id": "t2",
@@ -17,7 +18,8 @@
       "id": "t3",
       "speaker": "player",
       "text": "……ふう。夜風、気持ちいいな。",
-      "end": true
+      "end": true,
+      "se": "se_drink"
     }
   ]
 }

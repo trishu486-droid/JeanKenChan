@@ -6,7 +6,8 @@
       "speaker": "mea",
       "expression": "smile",
       "text": "今日だけの新人さんでーす！　みんな、よろしくね〜！",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "w2",
@@ -47,7 +48,8 @@
       "id": "w8",
       "speaker": "mea",
       "expression": "smile",
-      "text": "おつかれさま〜！　はい、これ。今日の記念に、めあのサイン入りチェキ。大事にしてね♡"
+      "text": "おつかれさま〜！　はい、これ。今日の記念に、めあのサイン入りチェキ。大事にしてね♡",
+      "se": "se_cheki"
     },
     {
       "id": "w9",

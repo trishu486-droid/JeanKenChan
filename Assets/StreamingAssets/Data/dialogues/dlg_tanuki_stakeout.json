@@ -5,7 +5,8 @@
       "id": "s0",
       "speaker": "player",
       "text": "たぬきの人、休憩は『ぱすてる』で取るって言ってたな。……張ってみるか。",
-      "background": "maid_cafe"
+      "background": "maid_cafe",
+      "se": "se_cafe_door"
     },
     {
       "id": "s1",

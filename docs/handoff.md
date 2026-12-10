@@ -638,6 +638,9 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 39. パトカーのサイレンの音（2026-12-10。スマホ側で取り込んだ。PC 側で一覧に入れてほしい）
 - `Assets/Audio/SE/se_siren.wav`（7.5秒。自作の音）を足した。`SeIds.Siren`。`SeLibrary` に入れ直して、鳴るのを確かめてほしい
 - `Assets/Audio/SE/se_jakecchi_beep.wav`（0.7秒。洗脳された人のジャケッチの「ピピッ」。自作）も足した。`SeIds.JakecchiBeep`。鳴らすところは decisions.md の「効果音」
+- 本人が選んだ効果音13個も足した（`se_can_open`・`se_drink`・`se_stadium_start`・`se_stadium_win`・`se_smoke`・`se_shutter_knock`・`se_car_drive`・`se_brake`・`se_car_crash`・`se_phone_photo`・`se_cafe_door`・`se_cheki`・`se_door_open`。どこで鳴らすかは decisions.md の「効果音」）。`se_stadium_start`（9.8秒）・`se_car_drive`（8.2秒）・`se_stadium_win`（4.8秒）は長いので、次の文に進んだらフェードして止める
+- 決勝で王者に勝ったあとの会話 `dlg_finals_win`（`ev_finals` の `winDialogueId`）を足した
+- 新しい人 `bonbori`（BONBORI。立ち絵はまだ無い）と、りぼんの中学のころの表情 `young_normal`・`young_smile`・`young_surprised`（まだ無い）、白黒の背景 `flashback_riverbank`（取り込んだ。.meta はそちらで）。絵が届くまで、無い立ち絵は出なくてよい
 - 鳴らすところ：`dlg_tanuki_win` の w3「サイレン……。誰か、通報したのか。」。長い音なので、次の文に進んだらフェードして止める（`se_run_away` と同じあつかい）
 
 ## 物語で決まったこと（要約）

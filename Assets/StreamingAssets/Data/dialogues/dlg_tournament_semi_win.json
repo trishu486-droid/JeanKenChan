@@ -6,7 +6,8 @@
       "speaker": "shal",
       "text": "決勝進出ーー！　9月29日、王者への挑戦権をつかみました！　すごい、すごいですよ〜！",
       "expression": "smile",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_win"
     },
     {
       "id": "w2",

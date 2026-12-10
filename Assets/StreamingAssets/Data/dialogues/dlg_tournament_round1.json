@@ -6,7 +6,8 @@
       "speaker": "aki",
       "expression": "serious",
       "text": "着いたぞ。本戦の会場は、星見町のアリーナだ。",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_start"
     },
     {
       "id": "r2",
@@ -39,7 +40,8 @@
     {
       "id": "r7",
       "speaker": "player",
-      "text": "……スモークの中から、白いジャケットの男が。バラ、くわえてる。"
+      "text": "……スモークの中から、白いジャケットの男が。バラ、くわえてる。",
+      "se": "se_smoke"
     },
     {
       "id": "r8",

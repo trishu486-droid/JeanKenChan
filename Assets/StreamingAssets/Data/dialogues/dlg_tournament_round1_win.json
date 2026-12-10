@@ -6,7 +6,8 @@
       "speaker": "shal",
       "expression": "surprised",
       "text": "き、決まったーー！　まさかの……王子、敗退ですーー！！",
-      "background": "arena"
+      "background": "arena",
+      "se": "se_stadium_win"
     },
     {
       "id": "w2",

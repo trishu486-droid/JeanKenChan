@@ -110,6 +110,45 @@ namespace JeanKenChan.Core.Progress
         /// <summary>洗脳された人のジャケッチが鳴る「ピピッ」（不協和音。自作の音。2026-12-10）。</summary>
         public const string JakecchiBeep = "se_jakecchi_beep";
 
+        /// <summary>缶を開ける（プシュ）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string CanOpen = "se_can_open";
+
+        /// <summary>飲む（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string Drink = "se_drink";
+
+        /// <summary>アリーナの歓声（本戦の場面の始まり）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string StadiumStart = "se_stadium_start";
+
+        /// <summary>アリーナで勝ちが決まった歓声（本戦）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string StadiumWin = "se_stadium_win";
+
+        /// <summary>スモークの中から登場（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string Smoke = "se_smoke";
+
+        /// <summary>シャッターを叩く（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string ShutterKnock = "se_shutter_knock";
+
+        /// <summary>車で走る（フライの車）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string CarDrive = "se_car_drive";
+
+        /// <summary>急ブレーキ（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string Brake = "se_brake";
+
+        /// <summary>車の事故（BONBORI の回想）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string CarCrash = "se_car_crash";
+
+        /// <summary>スマホで写真を撮る（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string PhonePhoto = "se_phone_photo";
+
+        /// <summary>メイドカフェに入る（ドアのベル）（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string CafeDoor = "se_cafe_door";
+
+        /// <summary>チェキを撮る（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string Cheki = "se_cheki";
+
+        /// <summary>玄関のドアを開ける（2026-12-10。効果音ラボ または Springin' Sound Stock）。</summary>
+        public const string DoorOpen = "se_door_open";
+
         // ---- 背景の音（ループ） ----
 
         /// <summary>プロローグの雨。</summary>
@@ -127,6 +166,7 @@ namespace JeanKenChan.Core.Progress
             Clash,
             JakecchiOpen, JakecchiClose, ArtSet,
             Fall, RunAway, TanukiSneak, Siren, JakecchiBeep,
+            CanOpen, Drink, StadiumStart, StadiumWin, Smoke, ShutterKnock, CarDrive, Brake, CarCrash, PhonePhoto, CafeDoor, Cheki, DoorOpen,
         };
 
         /// <summary>背景の音の id すべて（<see cref="AmbienceStop"/> は含まない）。</summary>

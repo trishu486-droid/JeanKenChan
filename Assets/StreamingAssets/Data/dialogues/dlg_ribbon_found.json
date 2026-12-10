@@ -186,14 +186,78 @@
     {
       "id": "r12",
       "speaker": "ribbon",
-      "expression": "sad",
-      "text": "ハンドルネームは、BONBORI。……「星見町でいちばん上手い2人になろう。いつかは全国へ」って、ここで約束した。"
+      "text": "ハンドルネームは、BONBORI。……ここで、約束したの。",
+      "expression": "sad"
+    },
+    {
+      "id": "fb1",
+      "speaker": "bonbori",
+      "text": "りぼん。また1位、取られたんだけど。",
+      "expression": "smile",
+      "background": "flashback_riverbank"
+    },
+    {
+      "id": "fb2",
+      "speaker": "ribbon",
+      "text": "……取ったの、BONBORI のほうでしょ。",
+      "expression": "young_smile"
+    },
+    {
+      "id": "fb3",
+      "speaker": "bonbori",
+      "text": "じゃあさ、ふたりで取ろうぜ。名前、つなげて。",
+      "expression": "normal"
+    },
+    {
+      "id": "fb4",
+      "speaker": "ribbon",
+      "text": "……RIBBONBONBORI。長い。",
+      "expression": "young_normal"
+    },
+    {
+      "id": "fb5",
+      "speaker": "bonbori",
+      "text": "いいじゃん。星見町でいちばん上手い2人になろう。……いつかは、全国な。",
+      "expression": "smile"
+    },
+    {
+      "id": "fb6",
+      "speaker": "ribbon",
+      "text": "……うん。約束。",
+      "expression": "young_smile"
+    },
+    {
+      "id": "fb7",
+      "speaker": "bonbori",
+      "text": "じゃ、また明日な。ゲーセンで。",
+      "expression": "normal"
+    },
+    {
+      "id": "fb8",
+      "speaker": "ribbon",
+      "text": "……また明日。",
+      "expression": "young_normal"
+    },
+    {
+      "id": "fb9",
+      "speaker": "ribbon",
+      "text": "……え？",
+      "expression": "young_surprised",
+      "se": "se_brake"
+    },
+    {
+      "id": "fb10",
+      "speaker": "ribbon",
+      "text": "…………。",
+      "expression": "young_normal",
+      "se": "se_car_crash"
     },
     {
       "id": "r13",
       "speaker": "ribbon",
       "expression": "eyesclosed",
-      "text": "中三の冬に、事故で、いなくなった。"
+      "text": "中三の冬に、事故で、いなくなった。",
+      "background": "riverbank_night"
     },
     {
       "id": "r14",

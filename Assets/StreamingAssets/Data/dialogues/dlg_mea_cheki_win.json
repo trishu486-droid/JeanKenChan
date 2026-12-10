@@ -5,7 +5,8 @@
       "id": "w1",
       "speaker": "mea",
       "expression": "surprised",
-      "text": "……あれ、負けちゃった。"
+      "text": "……あれ、負けちゃった。",
+      "se": "se_cheki"
     },
     {
       "id": "w2",
