@@ -11,13 +11,19 @@
     {
       "id": "w1b",
       "speaker": "wafuwafu",
-      "text": "……また、あなたなのですか。",
+      "text": "また、あなたなのですか。",
       "expression": "cold"
     },
     {
       "id": "w1c",
       "speaker": "player",
-      "text": "……どうも。"
+      "text": "どうも。"
+    },
+    {
+      "id": "w1d",
+      "speaker": "wafuwafu",
+      "text": "どうも、なのです。",
+      "expression": "cold"
     },
     {
       "id": "w2",
@@ -27,7 +33,7 @@
     {
       "id": "w3",
       "speaker": "wafuwafu",
-      "text": "……暑いのです。",
+      "text": "暑いのです。",
       "expression": "cold"
     },
     {
@@ -38,7 +44,7 @@
     {
       "id": "w5",
       "speaker": "wafuwafu",
-      "text": "これを着ていると、子どもが寄ってくるのです。……大人は、寄ってこないはずなのですが。",
+      "text": "これを着ていると、子どもが寄ってくるのです。大人は、寄ってこないはずなのですが。",
       "expression": "cold"
     },
     {

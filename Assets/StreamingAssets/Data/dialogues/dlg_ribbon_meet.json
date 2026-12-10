@@ -4,13 +4,13 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "うわ、冷房効いてる。……音ゲーの音、腹に響くな。",
+      "text": "うわ、冷房効いてる。音ゲーの音、腹に響くな。",
       "background": "game_center"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "試しに一曲……。"
+      "text": "試しに一曲。"
     },
     {
       "id": "a2b",
@@ -20,18 +20,18 @@
     {
       "id": "a2c",
       "speaker": "player",
-      "text": "……ひどい。"
+      "text": "ひどい。"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "ランキングの1位、「RIBBONBONBORI」……りぼん、ぼんぼり？　変な名前だな。スコアは俺の十倍以上か。"
+      "text": "ランキングの1位、「RIBBONBONBORI」りぼん、ぼんぼり？　変な名前だな。スコアは俺の十倍以上か。"
     },
     {
       "id": "a6",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……台、終わったなら次の人に。"
+      "text": "台、終わったなら次の人に。"
     },
     {
       "id": "a7",

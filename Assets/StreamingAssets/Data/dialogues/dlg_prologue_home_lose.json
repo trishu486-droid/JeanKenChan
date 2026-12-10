@@ -4,7 +4,7 @@
     {
       "id": "h1",
       "speaker": "aki",
-      "text": "大将の土産、まだあったかいな。……二次会は、お前の部屋で十分だわ。",
+      "text": "大将の土産、まだあったかいな。二次会は、お前の部屋で十分だわ。",
       "expression": "normal",
       "background": "room_night"
     },
@@ -17,7 +17,7 @@
     {
       "id": "h3",
       "speaker": "player",
-      "text": "……振られて、絡まれて、負けた。"
+      "text": "振られて、絡まれて、負けた。"
     },
     {
       "id": "h4",
@@ -33,7 +33,7 @@
     {
       "id": "h5b",
       "speaker": "aki",
-      "text": "……ま、こっから上がるだけだろ。",
+      "text": "ま、こっから上がるだけだろ。",
       "expression": "smile"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "h10",
       "speaker": "player",
-      "text": "……出る。決勝まで、特訓する。"
+      "text": "出る。決勝まで、特訓する。"
     },
     {
       "id": "h11",
@@ -68,7 +68,7 @@
     {
       "id": "h12",
       "speaker": "player",
-      "text": "……おう。",
+      "text": "おう。",
       "end": true
     }
   ]

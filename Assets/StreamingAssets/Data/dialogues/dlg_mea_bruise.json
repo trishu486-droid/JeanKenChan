@@ -11,12 +11,18 @@
     {
       "id": "b2",
       "speaker": "player",
-      "text": "ありがと。……ん？　めあ、その手首。"
+      "text": "ありがと。ん？　めあ、その手首。"
+    },
+    {
+      "id": "b2b",
+      "speaker": "mea",
+      "text": "ん？",
+      "expression": "casual_smile"
     },
     {
       "id": "b3",
       "speaker": "player",
-      "text": "……それ、あざか？　どうしたんだ。"
+      "text": "それ、あざか？　どうしたんだ。"
     },
     {
       "id": "b4",
@@ -27,7 +33,7 @@
     {
       "id": "b5",
       "speaker": "player",
-      "text": "（袖、すぐ下ろした。……あの笑い方、店の笑顔と同じだ）",
+      "text": "（袖、すぐ下ろした。あの笑い方、店の笑顔と同じだ）",
       "end": true
     }
   ]

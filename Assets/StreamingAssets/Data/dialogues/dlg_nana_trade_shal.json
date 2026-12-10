@@ -5,14 +5,14 @@
       "id": "t1",
       "speaker": "shal",
       "expression": "smile",
-      "text": "はい、どうも〜！　今日は……あっ。",
+      "text": "はい、どうも〜！　今日は、あっ。",
       "background": "street_square"
     },
     {
       "id": "t2",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "あれっ!?　そ、そのチェキ……ぱすてるのめあちゃんのサイン入り!?"
+      "text": "あれっ!?　そ、そのチェキ、ぱすてるのめあちゃんのサイン入り!?"
     },
     {
       "id": "t3",
@@ -24,13 +24,13 @@
       "id": "t4",
       "speaker": "nana",
       "expression": "normal",
-      "text": "……じゃあ、なにと交換してくれる？"
+      "text": "じゃあ、なにと交換してくれる？"
     },
     {
       "id": "t5",
       "speaker": "shal",
       "expression": "normal",
-      "text": "えーっと……そうだ！　この前、ライブハウスの取材でもらった、るんちゃんの非売品ステッカー！"
+      "text": "えーっと、そうだ！　この前、ライブハウスの取材でもらった、るんちゃんの非売品ステッカー！"
     },
     {
       "id": "t6",

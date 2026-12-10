@@ -4,14 +4,14 @@
     {
       "id": "f1",
       "speaker": "player",
-      "text": "すごい熱気だ。……これが、決勝か。",
+      "text": "すごい熱気だ。これが、決勝か。",
       "background": "arena",
       "se": "se_stadium_start"
     },
     {
       "id": "pf1",
       "speaker": "player",
-      "text": "……あのピンクのうちわ、『王子♡』じゃない。『{player}♡』って書いてある。",
+      "text": "あのピンクのうちわ、『王子♡』じゃない。『{player}♡』って書いてある。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -28,7 +28,7 @@
     {
       "id": "pf3",
       "speaker": "player",
-      "text": "……約束はしてない。「考えておく」って言っただけだ。",
+      "text": "約束はしてない。「考えておく」って言っただけだ。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -45,7 +45,7 @@
     {
       "id": "pf5",
       "speaker": "crowd",
-      "text": "キャーーー！！　王子ーー！！　……と、{player}ーー！！",
+      "text": "キャーーー！！　王子ーー！！　と、{player}ーー！！",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -54,7 +54,7 @@
       "id": "pf6",
       "speaker": "aki",
       "expression": "sweat",
-      "text": "……なんで俺まで、うちわ持たされてんだよ。",
+      "text": "なんで俺まで、うちわ持たされてんだよ。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -63,7 +63,7 @@
       "id": "f2",
       "speaker": "shal",
       "expression": "normal",
-      "text": "さあ、決勝の相手は……ノーシードから、一度も手を読まれずに勝ち上がってきた挑戦者です！"
+      "text": "さあ、決勝の相手は、ノーシードから、一度も手を読まれずに勝ち上がってきた挑戦者です！"
     },
     {
       "id": "f3",
@@ -77,15 +77,21 @@
       "text": "……は？"
     },
     {
+      "id": "f4b",
+      "speaker": "aki",
+      "text": "おい。あれ、お前の知り合いか？",
+      "expression": "sweat"
+    },
+    {
       "id": "f5",
       "speaker": "player",
-      "text": "……メガネ、外してる。"
+      "text": "メガネ、外してる。"
     },
     {
       "id": "f6",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "黙っててごめん。……あなたが「優勝して見返してやる」なんて言うから。"
+      "text": "黙っててごめん。あなたが「優勝して見返してやる」なんて言うから。"
     },
     {
       "id": "f7",
@@ -97,13 +103,13 @@
       "id": "f7b",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "このメガネ、ほんとは伊達なの。……顔を、隠したかっただけ。"
+      "text": "このメガネ、ほんとは伊達なの。顔を、隠したかっただけ。"
     },
     {
       "id": "f8",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "あなたが王者に勝つの、見てた。……最後の相手は、私。"
+      "text": "あなたが王者に勝つの、見てた。最後の相手は、私。"
     },
     {
       "id": "f9",

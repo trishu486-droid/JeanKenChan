@@ -10,7 +10,7 @@
     {
       "id": "a2",
       "speaker": "rui",
-      "text": "……ごめん。今日は、用事があって。",
+      "text": "ごめん。今日は、用事があって。",
       "expression": "normal"
     },
     {
@@ -22,12 +22,12 @@
       "id": "a4",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……うん。ほんとに、ごめんね。"
+      "text": "うん。ほんとに、ごめんね。"
     },
     {
       "id": "a5",
       "speaker": "player",
-      "text": "……しかたない。1人で行くか。",
+      "text": "しかたない。1人で行くか。",
       "call": "end"
     },
     {
@@ -40,7 +40,7 @@
     {
       "id": "a7",
       "speaker": "player",
-      "text": "……最前列。グッズ売り場の、あの客だ。"
+      "text": "最前列。グッズ売り場の、あの客だ。"
     },
     {
       "id": "a8",
@@ -63,12 +63,12 @@
       "id": "a11",
       "speaker": "run",
       "expression": "surprised",
-      "text": "危ないってば！　……あっ。"
+      "text": "危ないってば！　あっ。"
     },
     {
       "id": "a12",
       "speaker": "crowd",
-      "text": "……え。今、髪……。"
+      "text": "え。今、髪。"
     },
     {
       "id": "a13",
@@ -78,13 +78,13 @@
     {
       "id": "a14",
       "speaker": "player",
-      "text": "……るい？"
+      "text": "るい？"
     },
     {
       "id": "a15",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……ごめんなさい。"
+      "text": "ごめんなさい。"
     },
     {
       "id": "a16",

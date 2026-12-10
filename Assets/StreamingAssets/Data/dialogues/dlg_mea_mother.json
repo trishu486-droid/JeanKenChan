@@ -11,7 +11,7 @@
       "id": "m2",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "あ、お兄さん。……ごめん、今日はお母さんのお見舞いなの。"
+      "text": "あ、お兄さん。ごめん、今日はお母さんのお見舞いなの。"
     },
     {
       "id": "m2b",
@@ -21,7 +21,7 @@
     {
       "id": "m2c",
       "speaker": "mea",
-      "text": "……よかったら、一緒に来る？",
+      "text": "よかったら、一緒に来る？",
       "expression": "casual_normal"
     },
     {
@@ -40,7 +40,7 @@
       "id": "m4",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "……お母さん、寝ちゃってる。このところ、ずっとこうなの。",
+      "text": "お母さん、寝ちゃってる。このところ、ずっとこうなの。",
       "background": "hospital_room",
       "transition": "dash"
     },
@@ -59,7 +59,7 @@
     {
       "id": "m7",
       "speaker": "player",
-      "text": "……それって、あの手首のあざとも、関係あるのか。"
+      "text": "それって、あの手首のあざとも、関係あるのか。"
     },
     {
       "id": "m8",
@@ -71,7 +71,7 @@
       "id": "m9",
       "speaker": "mea",
       "expression": "casual_forced",
-      "text": "いつか、自分で働いて、お金を返して、独り立ちするの。お母さんのためにも。……だから、平気。",
+      "text": "いつか、自分で働いて、お金を返して、独り立ちするの。お母さんのためにも。だから、平気。",
       "end": true
     }
   ]

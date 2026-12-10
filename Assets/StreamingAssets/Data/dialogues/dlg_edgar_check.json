@@ -4,7 +4,7 @@
     {
       "id": "e1",
       "speaker": "player",
-      "text": "デンキ街の裏通り……ここか。部品の箱、道まではみ出してるな。",
+      "text": "デンキ街の裏通り、ここか。部品の箱、道まではみ出してるな。",
       "background": "junk_shop"
     },
     {
@@ -28,7 +28,7 @@
       "id": "e5",
       "speaker": "edgar",
       "expression": "normal",
-      "text": "ふた、開けるネ。……ふむふむ。"
+      "text": "ふた、開けるネ。ふむふむ。"
     },
     {
       "id": "e6",
@@ -40,7 +40,7 @@
       "id": "e7",
       "speaker": "edgar",
       "expression": "happy",
-      "text": "……壊れてないヨ。いい子ネ。"
+      "text": "壊れてないヨ。いい子ネ。"
     },
     {
       "id": "e8",
@@ -56,7 +56,7 @@
     {
       "id": "e10",
       "speaker": "player",
-      "text": "……がんばってください。",
+      "text": "がんばってください。",
       "end": true
     }
   ]

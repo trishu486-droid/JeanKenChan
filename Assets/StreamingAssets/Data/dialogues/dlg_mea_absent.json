@@ -4,14 +4,14 @@
     {
       "id": "o1",
       "speaker": "player",
-      "text": "……今日も、めあはいないのか。",
+      "text": "今日も、めあはいないのか。",
       "background": "maid_cafe",
       "se": "se_cafe_door"
     },
     {
       "id": "o2",
       "speaker": "clerk",
-      "text": "めあちゃん？　ここのところ、ずっとお休みなんです。連絡もつかなくて……。",
+      "text": "めあちゃん？　ここのところ、ずっとお休みなんです。連絡もつかなくて。",
       "end": true
     }
   ]

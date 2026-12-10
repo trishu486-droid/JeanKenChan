@@ -10,13 +10,13 @@
       "id": "a1b",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……パーカーが、いちばん動きやすい。"
+      "text": "パーカーが、いちばん動きやすい。"
     },
     {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……人、多すぎ。"
+      "text": "人、多すぎ。"
     },
     {
       "id": "a3",
@@ -27,7 +27,7 @@
     {
       "id": "a4",
       "speaker": "player",
-      "text": "射的、一発も外してない……。"
+      "text": "射的、一発も外してない。"
     }
   ]
 }

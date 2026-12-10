@@ -4,14 +4,14 @@
     {
       "id": "f1",
       "speaker": "player",
-      "text": "すごい熱気だ。……これが、決勝か。",
+      "text": "すごい熱気だ。これが、決勝か。",
       "background": "arena",
       "se": "se_stadium_start"
     },
     {
       "id": "pf1",
       "speaker": "player",
-      "text": "……あのピンクのうちわ、『王子♡』じゃない。『{player}♡』って書いてある。",
+      "text": "あのピンクのうちわ、『王子♡』じゃない。『{player}♡』って書いてある。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -28,7 +28,7 @@
     {
       "id": "pf3",
       "speaker": "player",
-      "text": "……約束はしてない。「考えておく」って言っただけだ。",
+      "text": "約束はしてない。「考えておく」って言っただけだ。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -45,7 +45,7 @@
     {
       "id": "pf5",
       "speaker": "crowd",
-      "text": "キャーーー！！　王子ーー！！　……と、{player}ーー！！",
+      "text": "キャーーー！！　王子ーー！！　と、{player}ーー！！",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -54,7 +54,7 @@
       "id": "pf6",
       "speaker": "aki",
       "expression": "sweat",
-      "text": "……なんで俺まで、うちわ持たされてんだよ。",
+      "text": "なんで俺まで、うちわ持たされてんだよ。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -63,13 +63,13 @@
       "id": "s2",
       "speaker": "aki",
       "expression": "smile",
-      "text": "……ま、ここまで来たんだ。楽しんでこい。"
+      "text": "ま、ここまで来たんだ。楽しんでこい。"
     },
     {
       "id": "c1",
       "speaker": "champion",
       "expression": "cold",
-      "text": "……{player}。駅前カップの借りは、ここで返す。",
+      "text": "{player}。駅前カップの借りは、ここで返す。",
       "flagsRequired": [
         "champion_remembers"
       ]
@@ -83,7 +83,7 @@
     {
       "id": "f3",
       "speaker": "player",
-      "text": "……知ってる。この夏で、いやというほど。",
+      "text": "知ってる。この夏で、いやというほど。",
       "end": true
     }
   ]

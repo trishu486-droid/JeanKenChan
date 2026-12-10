@@ -12,7 +12,7 @@
       "id": "o2",
       "speaker": "nana",
       "expression": "surprised",
-      "text": "あっ……『まじかる☆すぴか』の限定アクスタ。……本物だ。"
+      "text": "あっ、『まじかる☆すぴか』の限定アクスタ。本物だ。"
     },
     {
       "id": "o3",
@@ -24,7 +24,7 @@
       "id": "o4",
       "speaker": "nana",
       "expression": "normal",
-      "text": "……これと、交換してくれない？"
+      "text": "これと、交換してくれない？"
     },
     {
       "id": "o5",
@@ -36,13 +36,13 @@
       "id": "o6",
       "speaker": "otaku",
       "expression": "angry",
-      "text": "な、なななな……！　るんたんの、ライブ取材限定ステッカー!?　なぜそれを!?"
+      "text": "な、なななな！　るんたんの、ライブ取材限定ステッカー!?　なぜそれを!?"
     },
     {
       "id": "o7",
       "speaker": "otaku",
       "expression": "grin",
-      "text": "……くっ。持ってけでござる！"
+      "text": "くっ。持ってけでござる！"
     },
     {
       "id": "o8",
@@ -54,13 +54,13 @@
       "id": "o9",
       "speaker": "nana",
       "expression": "tearsmile",
-      "text": "……ほんとに、本物だ。"
+      "text": "ほんとに、本物だ。"
     },
     {
       "id": "o10",
       "speaker": "nana",
       "expression": "smile",
-      "text": "チェキが、ステッカーになって、アクスタになった。……わらしべ長者みたい。",
+      "text": "チェキが、ステッカーになって、アクスタになった。わらしべ長者みたい。",
       "end": true
     }
   ]

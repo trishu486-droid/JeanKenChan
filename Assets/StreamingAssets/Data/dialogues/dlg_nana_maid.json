@@ -10,7 +10,7 @@
     {
       "id": "d2",
       "speaker": "player",
-      "text": "……また、あの子だ。",
+      "text": "また、あの子だ。",
       "choices": [
         {
           "text": "無視する",
@@ -35,7 +35,7 @@
     {
       "id": "x1",
       "speaker": "player",
-      "text": "……今日は、関わらないでおこう。",
+      "text": "今日は、関わらないでおこう。",
       "end": true
     },
     {
@@ -59,13 +59,13 @@
       "id": "d6",
       "speaker": "nana",
       "expression": "troubled",
-      "text": "……も、もえ……。"
+      "text": "も、もえ。"
     },
     {
       "id": "d7",
       "speaker": "nana",
       "expression": "troubled",
-      "text": "……今日は、お休みの日だから！　ばいばい！"
+      "text": "今日は、お休みの日だから！　ばいばい！"
     },
     {
       "id": "d8",
@@ -75,7 +75,7 @@
     {
       "id": "d9",
       "speaker": "player",
-      "text": "……逃げたな、あいつ。",
+      "text": "逃げたな、あいつ。",
       "end": true
     }
   ]

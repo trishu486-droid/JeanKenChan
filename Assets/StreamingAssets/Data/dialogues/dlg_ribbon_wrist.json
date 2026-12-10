@@ -11,7 +11,7 @@
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……もしもし。デート？　……ゲーセンがいい。"
+      "text": "もしもし。デート？　ゲーセンがいい。"
     },
     {
       "id": "a3",
@@ -28,7 +28,7 @@
       "id": "a5",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……じゃ、一曲目。",
+      "text": "じゃ、一曲目。",
       "call": "end",
       "background": "game_center",
       "transition": "dash"
@@ -48,7 +48,7 @@
       "id": "a8",
       "speaker": "ribbon",
       "expression": "tired",
-      "text": "……平気。いつものこと。"
+      "text": "平気。いつものこと。"
     },
     {
       "id": "a9",
@@ -64,7 +64,7 @@
       "id": "a11",
       "speaker": "ribbon",
       "expression": "tired",
-      "text": "一週間も、叩けないの？　……大会まで、もう時間ないのに。"
+      "text": "一週間も、叩けないの？　大会まで、もう時間ないのに。"
     },
     {
       "id": "a12",
@@ -113,7 +113,7 @@
       "id": "s1",
       "speaker": "ribbon",
       "expression": "angry",
-      "text": "……「なんか」って、言った？"
+      "text": "「なんか」って、言った？"
     },
     {
       "id": "s2",
@@ -126,30 +126,30 @@
       "id": "p1",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "……うん。そうだよね。"
+      "text": "うん。そうだよね。"
     },
     {
       "id": "p2",
       "speaker": "player",
-      "text": "（……あの顔。たぶん、今夜も叩く）",
+      "text": "（あの顔。たぶん、今夜も叩く）",
       "end": true
     },
     {
       "id": "k1",
       "speaker": "ribbon",
       "expression": "sad",
-      "text": "……一週間。"
+      "text": "一週間。"
     },
     {
       "id": "k2",
       "speaker": "ribbon",
       "expression": "troubled",
-      "text": "……わかった。休む。"
+      "text": "わかった。休む。"
     },
     {
       "id": "k3",
       "speaker": "player",
-      "text": "（……目は、まだ台のほうを見てる）",
+      "text": "（目は、まだ台のほうを見てる）",
       "end": true
     }
   ]

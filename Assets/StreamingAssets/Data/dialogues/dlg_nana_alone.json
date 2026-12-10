@@ -4,7 +4,7 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "あれ。ガードレールに座ってるの、あの子か。……子どもたち、いないな。",
+      "text": "あれ。ガードレールに座ってるの、あの子か。子どもたち、いないな。",
       "background": "denkigai"
     },
     {
@@ -16,7 +16,7 @@
       "id": "a3",
       "speaker": "nana",
       "expression": "angry",
-      "text": "……うるさい。"
+      "text": "うるさい。"
     },
     {
       "id": "a4",
@@ -27,18 +27,18 @@
       "id": "a5",
       "speaker": "nana",
       "expression": "sad",
-      "text": "みんな、「ねーちゃんは嘘つきだ」って。……もう、来なくなっちゃった。"
+      "text": "みんな、「ねーちゃんは嘘つきだ」って。もう、来なくなっちゃった。"
     },
     {
       "id": "a6",
       "speaker": "player",
-      "text": "まあ、そりゃそうだ。……なんで嘘なんかつくんだよ。"
+      "text": "まあ、そりゃそうだ。なんで嘘なんかつくんだよ。"
     },
     {
       "id": "a7",
       "speaker": "nana",
       "expression": "sad",
-      "text": "だって……すごい人じゃないと、だれも見てくれないもん。人気者になるには、しかたないの。"
+      "text": "だって、すごい人じゃないと、だれも見てくれないもん。人気者になるには、しかたないの。"
     },
     {
       "id": "a8",
@@ -93,27 +93,27 @@
       "id": "x1",
       "speaker": "nana",
       "expression": "angry",
-      "text": "……だよね。知ってた。",
+      "text": "だよね。知ってた。",
       "next": "x3"
     },
     {
       "id": "x2",
       "speaker": "nana",
       "expression": "sad",
-      "text": "……いいよ、もう。",
+      "text": "いいよ、もう。",
       "next": "x3"
     },
     {
       "id": "x3",
       "speaker": "player",
-      "text": "……行っちまった。",
+      "text": "行っちまった。",
       "end": true
     },
     {
       "id": "a11",
       "speaker": "nana",
       "expression": "surprised",
-      "text": "……えっ、ほんとに？"
+      "text": "えっ、ほんとに？"
     },
     {
       "id": "a12",
@@ -123,7 +123,7 @@
     {
       "id": "a13",
       "speaker": "nana",
-      "text": "……じゃあ、LIME交換しよ。毎日、質問するから。",
+      "text": "じゃあ、LIME交換しよ。毎日、質問するから。",
       "expression": "smile"
     },
     {

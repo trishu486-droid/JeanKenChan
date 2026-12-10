@@ -4,19 +4,19 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "……あの帽子とマスク。",
+      "text": "あの帽子とマスク。",
       "background": "denkigai"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "……るい？"
+      "text": "るい？"
     },
     {
       "id": "a3",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "……見つかっちゃった。"
+      "text": "見つかっちゃった。"
     },
     {
       "id": "a4",
@@ -28,7 +28,7 @@
       "id": "a5",
       "speaker": "rui",
       "expression": "normal",
-      "text": "電話、ずっと出なくてごめん。……留守電、全部聞いてた。"
+      "text": "電話、ずっと出なくてごめん。留守電、全部聞いてた。"
     },
     {
       "id": "a6",
@@ -46,13 +46,13 @@
       "id": "a9",
       "speaker": "rui",
       "expression": "sad",
-      "text": "るんは、僕が好かれるための着ぐるみだった。……でも、ステージは本当に好きだった。"
+      "text": "るんは、僕が好かれるための着ぐるみだった。でも、ステージは本当に好きだった。"
     },
     {
       "id": "a10",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……君は？　男だって知って、どう思った？"
+      "text": "君は？　男だって知って、どう思った？"
     },
     {
       "id": "a11",
@@ -101,20 +101,20 @@
       "id": "x1",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……そうだよね。ステージに立ってたことも、全部間違いだった。"
+      "text": "そうだよね。ステージに立ってたことも、全部間違いだった。"
     },
     {
       "id": "x2",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……ばいばい。",
+      "text": "ばいばい。",
       "end": true
     },
     {
       "id": "y1",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……関係なく、ないよ。僕が男だってことも、男の人が好きなことも、僕なんだ。"
+      "text": "関係なく、ないよ。僕が男だってことも、男の人が好きなことも、僕なんだ。"
     },
     {
       "id": "y2",
@@ -133,7 +133,7 @@
       "id": "g2",
       "speaker": "rui",
       "expression": "smile",
-      "text": "……ばかだな。泣かせないでよ。"
+      "text": "ばかだな。泣かせないでよ。"
     },
     {
       "id": "g3",

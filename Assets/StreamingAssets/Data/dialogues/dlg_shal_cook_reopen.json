@@ -11,7 +11,7 @@
     {
       "id": "o2",
       "speaker": "player",
-      "text": "……いすが、下りてる。",
+      "text": "いすが、下りてる。",
       "background": "cafe_charlotte",
       "transition": "dash",
       "se": "se_cafe_door"
@@ -36,7 +36,7 @@
     {
       "id": "o6",
       "speaker": "regular",
-      "text": "坊や、ナポリタンひとつ。……ともるのほうね。"
+      "text": "坊や、ナポリタンひとつ。ともるのほうね。"
     },
     {
       "id": "o7",
@@ -53,18 +53,18 @@
     {
       "id": "o9",
       "speaker": "player",
-      "text": "……一皿目、今の常連さんじゃないのか。"
+      "text": "一皿目、今の常連さんじゃないのか。"
     },
     {
       "id": "o10",
       "speaker": "shal",
       "expression": "smile",
-      "text": "……ぼくの中では、お兄さんなんです。"
+      "text": "ぼくの中では、お兄さんなんです。"
     },
     {
       "id": "o11",
       "speaker": "player",
-      "text": "……いただきます。",
+      "text": "いただきます。",
       "end": true
     }
   ]

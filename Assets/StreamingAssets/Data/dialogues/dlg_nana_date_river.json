@@ -12,7 +12,13 @@
     {
       "id": "r3",
       "speaker": "player",
-      "text": "……なんで全部負けるんだ、俺。アイス2本、買ってくる。"
+      "text": "なんで全部負けるんだ、俺。アイス2本、買ってくる。"
+    },
+    {
+      "id": "r3b",
+      "speaker": "nana",
+      "text": "やったー！　あたし、ソーダね！",
+      "expression": "smile"
     },
     {
       "id": "r4",
@@ -23,13 +29,13 @@
       "id": "r5",
       "speaker": "nana",
       "expression": "sad",
-      "text": "……来年、かぁ。"
+      "text": "来年、かぁ。"
     },
     {
       "id": "r6",
       "speaker": "nana",
       "expression": "smile",
-      "text": "……うん。そうだね。",
+      "text": "うん。そうだね。",
       "end": true
     }
   ]

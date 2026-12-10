@@ -4,7 +4,7 @@
     {
       "id": "r1",
       "speaker": "ex_girlfriend",
-      "text": "……別れよ。",
+      "text": "別れよ。",
       "expression": "cold",
       "ambience": "amb_prologue_rain",
       "background": "prologue_rain"
@@ -12,7 +12,7 @@
     {
       "id": "r1b",
       "speaker": "player",
-      "text": "……今、なんて？"
+      "text": "今、なんて？"
     },
     {
       "id": "r2",
@@ -23,7 +23,7 @@
       "id": "r3",
       "speaker": "player",
       "expression": "shock",
-      "text": "……それ、理由になるのか？"
+      "text": "それ、理由になるのか？"
     },
     {
       "id": "r4",
@@ -33,12 +33,12 @@
     {
       "id": "r5",
       "speaker": "ex_girlfriend",
-      "text": "最後に一回だけ、勝負してあげる。……じゃん、けん。"
+      "text": "最後に一回だけ、勝負してあげる。じゃん、けん。"
     },
     {
       "id": "r6",
       "speaker": "player",
-      "text": "……グー。"
+      "text": "グー。"
     },
     {
       "id": "r7",
@@ -49,7 +49,7 @@
     {
       "id": "r8",
       "speaker": "ex_girlfriend",
-      "text": "……やっぱりね。最初は、いつもグー。"
+      "text": "やっぱりね。最初は、いつもグー。"
     },
     {
       "id": "r9",
@@ -65,7 +65,7 @@
       "id": "n2",
       "speaker": "aki",
       "expression": "normal",
-      "text": "よう、{player}。……顔、死んでるぞ。",
+      "text": "よう、{player}。顔、死んでるぞ。",
       "background": "denkigai_night",
       "ambience": "none"
     },
@@ -78,7 +78,7 @@
       "id": "n4",
       "speaker": "aki",
       "expression": "grin",
-      "text": "……ぶふっ。"
+      "text": "ぶふっ。"
     },
     {
       "id": "n5",
@@ -89,7 +89,7 @@
       "id": "n6",
       "speaker": "aki",
       "expression": "grin",
-      "text": "笑ってないって。……いや、ちょっと笑った。"
+      "text": "笑ってないって。いや、ちょっと笑った。"
     },
     {
       "id": "n7",
@@ -106,12 +106,12 @@
     {
       "id": "n9",
       "speaker": "player",
-      "text": "……大盛りな。"
+      "text": "大盛りな。"
     },
     {
       "id": "n10",
       "speaker": "player",
-      "text": "……うー。飲みすぎた。",
+      "text": "うー。飲みすぎた。",
       "background": "denkigai_night"
     },
     {
@@ -123,7 +123,7 @@
     {
       "id": "n12",
       "speaker": "player",
-      "text": "……っと。"
+      "text": "っと。"
     },
     {
       "id": "t1",
@@ -134,7 +134,7 @@
     {
       "id": "t1b",
       "speaker": "yankee",
-      "text": "……酒くせえな。ちょうどいい、ジャンブレで勝負しろや。",
+      "text": "酒くせえな。ちょうどいい、ジャンブレで勝負しろや。",
       "expression": "angry"
     },
     {
@@ -175,7 +175,7 @@
       "id": "k1",
       "speaker": "aki",
       "expression": "surprised",
-      "text": "待て待て！　……しょうがない、基本だけ教えとく。"
+      "text": "待て待て！　しょうがない、基本だけ教えとく。"
     },
     {
       "id": "k2",

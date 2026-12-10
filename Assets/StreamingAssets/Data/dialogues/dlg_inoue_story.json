@@ -5,7 +5,7 @@
       "id": "s1",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……ねえ。",
+      "text": "ねえ。",
       "background": "family_restaurant"
     },
     {
@@ -20,7 +20,7 @@
       "text": "どう答える？",
       "choices": [
         {
-          "text": "……振られたんだよ。見返してやりたいんだ",
+          "text": "振られたんだよ。見返してやりたいんだ",
           "next": "g1",
           "effects": {
             "affection": {
@@ -41,7 +41,7 @@
           }
         },
         {
-          "text": "……なんとなく",
+          "text": "なんとなく",
           "next": "y1",
           "effects": {
             "affection": {
@@ -55,14 +55,14 @@
       "id": "x1",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……そう。",
+      "text": "そう。",
       "next": "x2"
     },
     {
       "id": "y1",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……ふうん。",
+      "text": "ふうん。",
       "next": "x2"
     },
     {
@@ -75,7 +75,7 @@
       "id": "g1",
       "speaker": "inoue",
       "expression": "surprised",
-      "text": "……振られた？"
+      "text": "振られた？"
     },
     {
       "id": "g2",
@@ -86,13 +86,13 @@
       "id": "g3",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……ダサ。"
+      "text": "ダサ。"
     },
     {
       "id": "g4",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "……ふふっ。あはは。ごめん、でも、ダサい。"
+      "text": "ふふっ。あはは。ごめん、でも、ダサい。"
     },
     {
       "id": "g5",
@@ -103,7 +103,7 @@
       "id": "g6",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "でも、正直でいいね。……日曜の駅前のカップ、出るの？"
+      "text": "でも、正直でいいね。日曜の駅前のカップ、出るの？"
     },
     {
       "id": "g7",
@@ -114,7 +114,7 @@
       "id": "g8",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "……ちょっとだけ、見に行ってみようかな。",
+      "text": "ちょっとだけ、見に行ってみようかな。",
       "end": true
     }
   ]

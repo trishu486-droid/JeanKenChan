@@ -4,13 +4,13 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "……物販の列の後ろ。あの帽子とマスク、この前の子だ。"
+      "text": "物販の列の後ろ。あの帽子とマスク、この前の子だ。"
     },
     {
       "id": "a2",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "……あ。このあいだの。"
+      "text": "あ。このあいだの。"
     },
     {
       "id": "a3",
@@ -21,7 +21,7 @@
       "id": "a4",
       "speaker": "rui",
       "expression": "smile",
-      "text": "うん。……この前は、ありがとう。"
+      "text": "うん。この前は、ありがとう。"
     },
     {
       "id": "a5",
@@ -32,7 +32,7 @@
       "id": "a6",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……るい。"
+      "text": "るい。"
     },
     {
       "id": "a7",
@@ -43,18 +43,18 @@
       "id": "a8",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……るん。"
+      "text": "るん。"
     },
     {
       "id": "a9",
       "speaker": "player",
-      "text": "俺も！　……いや、俺はまだ新参だけど。"
+      "text": "俺も！　いや、俺はまだ新参だけど。"
     },
     {
       "id": "a10",
       "speaker": "rui",
       "expression": "smile",
-      "text": "ふふ。じゃあ、同じだね。……るんの、どこが好き？",
+      "text": "ふふ。じゃあ、同じだね。るんの、どこが好き？",
       "choices": [
         {
           "text": "いつも全力の笑顔",
@@ -80,7 +80,7 @@
       "id": "g1",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……そっか。笑顔、かあ。",
+      "text": "そっか。笑顔、かあ。",
       "next": "m1"
     },
     {
@@ -93,25 +93,25 @@
       "id": "t2",
       "speaker": "rui",
       "expression": "sad",
-      "text": "……そんなふうに、見えるんだ。"
+      "text": "そんなふうに、見えるんだ。"
     },
     {
       "id": "m1",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "……あ、電話。"
+      "text": "あ、電話。"
     },
     {
       "id": "m2",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "ごめん、急用。……行かなきゃ。"
+      "text": "ごめん、急用。行かなきゃ。"
     },
     {
       "id": "m3",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……ねえ。LIME、教えてくれる？　また、話したい。"
+      "text": "ねえ。LIME、教えてくれる？　また、話したい。"
     },
     {
       "id": "m4",
@@ -121,7 +121,7 @@
     {
       "id": "m5",
       "speaker": "player",
-      "text": "……行っちまった。楽屋口のほうに？"
+      "text": "行っちまった。楽屋口のほうに？"
     }
   ]
 }

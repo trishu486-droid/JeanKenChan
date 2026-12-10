@@ -11,7 +11,7 @@
     {
       "id": "t2",
       "speaker": "player",
-      "text": "……いいにおいだな。",
+      "text": "いいにおいだな。",
       "background": "cafe_charlotte",
       "transition": "dash"
     },
@@ -19,18 +19,18 @@
       "id": "t3",
       "speaker": "shal",
       "expression": "normal",
-      "text": "どうぞ。……正直に言ってください。"
+      "text": "どうぞ。正直に言ってください。"
     },
     {
       "id": "t4",
       "speaker": "player",
-      "text": "……うまい。"
+      "text": "うまい。"
     },
     {
       "id": "t5",
       "speaker": "shal",
       "expression": "sad",
-      "text": "……でも、母のとはちがうんです。母のは、もうちょっと甘くて。もっと、こう……。"
+      "text": "でも、母のとはちがうんです。母のは、もうちょっと甘くて。もっと、こう。"
     },
     {
       "id": "t6",
@@ -57,12 +57,12 @@
       "id": "a1",
       "speaker": "shal",
       "expression": "smile",
-      "text": "……ありがとうございます。また、作ってみます。"
+      "text": "ありがとうございます。また、作ってみます。"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "（……あの顔。たぶん、また同じことで悩む）",
+      "text": "（あの顔。たぶん、また同じことで悩む）",
       "end": true
     },
     {
@@ -80,13 +80,13 @@
       "id": "b3",
       "speaker": "shal",
       "expression": "normal",
-      "text": "……ぼくの、味。"
+      "text": "ぼくの、味。"
     },
     {
       "id": "b4",
       "speaker": "shal",
       "expression": "smile",
-      "text": "……お兄さん、ずるいなあ。それ、母が言いそうなことです。",
+      "text": "お兄さん、ずるいなあ。それ、母が言いそうなことです。",
       "end": true
     }
   ]

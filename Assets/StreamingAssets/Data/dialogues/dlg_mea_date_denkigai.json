@@ -5,7 +5,7 @@
       "id": "d2",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "見て見て、このメイド服の新作！　……あ、職業病かも。",
+      "text": "見て見て、このメイド服の新作！　あ、職業病かも。",
       "background": "denkigai",
       "music": "date_lively"
     },
@@ -13,12 +13,12 @@
       "id": "d3",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "ねえ、お兄さん。あそこの人、次の信号で右に曲がるよ。……ほら、当たった。"
+      "text": "ねえ、お兄さん。あそこの人、次の信号で右に曲がるよ。ほら、当たった。"
     },
     {
       "id": "d4",
       "speaker": "player",
-      "text": "……なんで分かるんだ。"
+      "text": "なんで分かるんだ。"
     },
     {
       "id": "d5",

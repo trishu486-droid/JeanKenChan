@@ -11,12 +11,12 @@
     {
       "id": "s3",
       "speaker": "player",
-      "text": "しゃる。……すずも一緒か。ちょうどよかった。"
+      "text": "しゃる。すずも一緒か。ちょうどよかった。"
     },
     {
       "id": "s4",
       "speaker": "suzu",
-      "text": "……ぶふっ。",
+      "text": "ぶふっ。",
       "expression": "normal"
     },
     {
@@ -27,7 +27,7 @@
     {
       "id": "s7",
       "speaker": "shal",
-      "text": "え、すずちゃんを!?　……何に使うんです？",
+      "text": "え、すずちゃんを!?　何に使うんです？",
       "expression": "surprised"
     },
     {
@@ -38,7 +38,7 @@
     {
       "id": "s9",
       "speaker": "shal",
-      "text": "……ふーん。めあちゃんのこと、ですか？　最近お店にいないって、ファンのあいだで話題なんです。",
+      "text": "ふーん。めあちゃんのこと、ですか？　最近お店にいないって、ファンのあいだで話題なんです。",
       "expression": "normal"
     },
     {
@@ -50,7 +50,7 @@
     {
       "id": "s11",
       "speaker": "suzu",
-      "text": "……ぶふっ。",
+      "text": "ぶふっ。",
       "expression": "normal",
       "end": true
     }

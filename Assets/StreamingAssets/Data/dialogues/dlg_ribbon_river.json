@@ -5,18 +5,18 @@
       "id": "a1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……座って。"
+      "text": "座って。"
     },
     {
       "id": "a1b",
       "speaker": "player",
-      "text": "……ん。風、気持ちいいな。"
+      "text": "ん。風、気持ちいいな。"
     },
     {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……ここ、たまに来るの。"
+      "text": "ここ、たまに来るの。"
     },
     {
       "id": "a3",
@@ -32,7 +32,7 @@
     {
       "id": "a5",
       "speaker": "player",
-      "text": "（指、膝の上でリズム刻んでる。……川の音に合わせてるのか）"
+      "text": "（指、膝の上でリズム刻んでる。川の音に合わせてるのか）"
     },
     {
       "id": "a6",
@@ -63,7 +63,7 @@
       "id": "g1",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "……でしょ。"
+      "text": "でしょ。"
     },
     {
       "id": "g2",
@@ -76,18 +76,18 @@
       "id": "h1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……昔の曲。もう、どこのゲーセンにも入ってない曲。"
+      "text": "昔の曲。もう、どこのゲーセンにも入ってない曲。"
     },
     {
       "id": "h2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……聞く？"
+      "text": "聞く？"
     },
     {
       "id": "h3",
       "speaker": "player",
-      "text": "……いや、いいよ。",
+      "text": "いや、いいよ。",
       "end": true
     }
   ]

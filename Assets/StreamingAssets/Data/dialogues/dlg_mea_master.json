@@ -4,7 +4,7 @@
     {
       "id": "h1",
       "speaker": "player",
-      "text": "……誰だ、朝っぱらから。",
+      "text": "誰だ、朝っぱらから。",
       "background": "room",
       "se": "se_door_open"
     },
@@ -17,12 +17,12 @@
     {
       "id": "h2b",
       "speaker": "player",
-      "text": "……なんで、ここが分かった。"
+      "text": "なんで、ここが分かった。"
     },
     {
       "id": "h2c",
       "speaker": "master",
-      "text": "門のカメラに、君の顔が映っていた。……犬と一緒にね。",
+      "text": "門のカメラに、君の顔が映っていた。犬と一緒にね。",
       "expression": "normal"
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": "h4",
       "speaker": "master",
-      "text": "あの犬は、元気かな。……実に、いい犬だった。",
+      "text": "あの犬は、元気かな。実に、いい犬だった。",
       "expression": "normal"
     },
     {
@@ -47,10 +47,10 @@
       "id": "h6",
       "speaker": "mea",
       "expression": "casual_sad",
-      "text": "……お兄さん。",
+      "text": "お兄さん。",
       "choices": [
         {
-          "text": "……信じて、めあを返す",
+          "text": "信じて、めあを返す",
           "next": "x1",
           "effects": {
             "setFlags": [
@@ -68,36 +68,36 @@
     {
       "id": "x1",
       "speaker": "player",
-      "text": "……分かった。"
+      "text": "分かった。"
     },
     {
       "id": "x2",
       "speaker": "mea",
       "expression": "casual_forced",
-      "text": "……そっか。そうだよね。……お兄さん、今までありがと。"
+      "text": "そっか。そうだよね。お兄さん、今までありがと。"
     },
     {
       "id": "x3",
       "speaker": "mea",
       "expression": "casual_forced",
-      "text": "……行きます、ご主人様。"
+      "text": "行きます、ご主人様。"
     },
     {
       "id": "x4",
       "speaker": "player",
-      "text": "……めあ。",
+      "text": "めあ。",
       "end": true
     },
     {
       "id": "h7",
       "speaker": "player",
-      "text": "返さない。……その「守る」で、あのあざができたんだろ。"
+      "text": "返さない。その「守る」で、あのあざができたんだろ。"
     },
     {
       "id": "h8",
       "speaker": "master",
       "expression": "cold",
-      "text": "……ほう。"
+      "text": "ほう。"
     },
     {
       "id": "h9",
@@ -109,7 +109,7 @@
       "id": "h10",
       "speaker": "master",
       "expression": "smile",
-      "text": "君が勝てば、愛は君にくれてやる。僕が勝てば、愛は返してもらう。……公平だろう？",
+      "text": "君が勝てば、愛は君にくれてやる。僕が勝てば、愛は返してもらう。公平だろう？",
       "end": true
     }
   ]

@@ -5,7 +5,7 @@
       "id": "w1",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "き、決まったーー！　まさかの……王子、敗退ですーー！！",
+      "text": "き、決まったーー！　まさかの、王子、敗退ですーー！！",
       "background": "arena",
       "se": "se_stadium_win"
     },
@@ -23,13 +23,13 @@
       "id": "w4",
       "speaker": "prince",
       "expression": "normal",
-      "text": "……みんな、やめてあげて。"
+      "text": "みんな、やめてあげて。"
     },
     {
       "id": "w6",
       "speaker": "prince",
       "expression": "smile",
-      "text": "負けた相手を笑う王子なんて、王子じゃない。……君、強かったよ。"
+      "text": "負けた相手を笑う王子なんて、王子じゃない。君、強かったよ。"
     },
     {
       "id": "w7",
@@ -48,7 +48,7 @@
           "next": "w9"
         },
         {
-          "text": "……考えておく",
+          "text": "考えておく",
           "next": "w10",
           "effects": {
             "setFlags": [
@@ -76,18 +76,18 @@
       "id": "w11",
       "speaker": "prince",
       "expression": "normal",
-      "text": "次の相手は、数見さんか。……あの人、ファンサしてくれないんだよね。気をつけて。"
+      "text": "次の相手は、数見さんか。あの人、ファンサしてくれないんだよね。気をつけて。"
     },
     {
       "id": "w12",
       "speaker": "aki",
       "expression": "serious",
-      "text": "……疲れた。試合より、客席のほうが。"
+      "text": "疲れた。試合より、客席のほうが。"
     },
     {
       "id": "w13",
       "speaker": "aki",
-      "text": "準決勝は9月22日。……あと2つだ。",
+      "text": "準決勝は9月22日。あと2つだ。",
       "expression": "smile",
       "end": true
     }

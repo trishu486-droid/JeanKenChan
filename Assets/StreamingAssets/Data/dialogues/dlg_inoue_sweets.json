@@ -22,24 +22,24 @@
     {
       "id": "s3",
       "speaker": "player",
-      "text": "……ほんとに立った。"
+      "text": "ほんとに立った。"
     },
     {
       "id": "s4",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "でしょ。……誰にも教えたことない店だから、内緒ね。"
+      "text": "でしょ。誰にも教えたことない店だから、内緒ね。"
     },
     {
       "id": "s4b",
       "speaker": "player",
-      "text": "……言わないよ。誰にも。"
+      "text": "言わないよ。誰にも。"
     },
     {
       "id": "s5",
       "speaker": "inoue",
       "expression": "blush",
-      "text": "……なに。じっと見ないで。",
+      "text": "なに。じっと見ないで。",
       "end": true
     }
   ]

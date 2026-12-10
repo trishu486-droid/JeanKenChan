@@ -5,7 +5,7 @@
       "id": "d1",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……本屋は、好き。静かだから。",
+      "text": "本屋は、好き。静かだから。",
       "background": "denkigai",
       "music": "date_lively"
     },
@@ -13,7 +13,7 @@
       "id": "d2",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……人の多いところ、あんまり好きじゃない。帽子とメガネ、取らないでね。"
+      "text": "人の多いところ、あんまり好きじゃない。帽子とメガネ、取らないでね。"
     },
     {
       "id": "d3",
@@ -24,7 +24,7 @@
       "id": "d4",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……ないと、落ち着かないの。",
+      "text": "ないと、落ち着かないの。",
       "end": true
     }
   ]

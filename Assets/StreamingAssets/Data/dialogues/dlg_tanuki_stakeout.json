@@ -4,24 +4,24 @@
     {
       "id": "s0",
       "speaker": "player",
-      "text": "たぬきの人、休憩は『ぱすてる』で取るって言ってたな。……張ってみるか。",
+      "text": "たぬきの人、休憩は『ぱすてる』で取るって言ってたな。張ってみるか。",
       "background": "maid_cafe",
       "se": "se_cafe_door"
     },
     {
       "id": "s1",
       "speaker": "player",
-      "text": "オムライス、うまい。……張り込み中だけど。"
+      "text": "オムライス、うまい。張り込み中だけど。"
     },
     {
       "id": "s2",
       "speaker": "player",
-      "text": "……来た。窓の外、たぬきの着ぐるみ。"
+      "text": "来た。窓の外、たぬきの着ぐるみ。"
     },
     {
       "id": "s3",
       "speaker": "player",
-      "text": "……店に入らないで、電器店の裏口に回った。",
+      "text": "店に入らないで、電器店の裏口に回った。",
       "se": "se_tanuki_sneak",
       "background": "denkigai_alley",
       "transition": "dash"
@@ -29,17 +29,17 @@
     {
       "id": "s4",
       "speaker": "player",
-      "text": "……目が、青く光ってる。"
+      "text": "目が、青く光ってる。"
     },
     {
       "id": "s5",
       "speaker": "player",
-      "text": "……何してるんですか。"
+      "text": "何してるんですか。"
     },
     {
       "id": "s6",
       "speaker": "wafuwafu",
-      "text": "……ハイ。……ブヒンヲ、アツメル、ノデス。",
+      "text": "ハイ。ブヒンヲ、アツメル、ノデス。",
       "expression": "blank"
     },
     {
@@ -50,13 +50,13 @@
     {
       "id": "s8",
       "speaker": "player",
-      "text": "……ジャケッチが、勝手に光ってる！？",
+      "text": "ジャケッチが、勝手に光ってる！？",
       "se": "se_jakecchi_beep"
     },
     {
       "id": "s9",
       "speaker": "wafuwafu",
-      "text": "……ジャマハ、サセナイ、ノデス。",
+      "text": "ジャマハ、サセナイ、ノデス。",
       "expression": "blank",
       "end": true
     }

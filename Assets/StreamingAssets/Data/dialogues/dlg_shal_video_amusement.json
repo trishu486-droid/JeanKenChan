@@ -22,12 +22,18 @@
     {
       "id": "c4",
       "speaker": "player",
-      "text": "……だから、俺も行くのか。"
+      "text": "だから、俺も行くのか。"
+    },
+    {
+      "id": "c4b",
+      "speaker": "shal",
+      "text": "はい！　カメラ係、お願いしますね！",
+      "expression": "smile"
     },
     {
       "id": "c5",
       "speaker": "player",
-      "text": "……思ったより、ちゃんと遊園地だな。",
+      "text": "思ったより、ちゃんと遊園地だな。",
       "background": "amusement_park",
       "transition": "dash"
     },
@@ -46,35 +52,35 @@
       "id": "c8",
       "speaker": "shal",
       "expression": "sad",
-      "text": "……カメラ、お兄さんが持っててください。"
+      "text": "カメラ、お兄さんが持っててください。"
     },
     {
       "id": "c8b",
       "speaker": "shal",
-      "text": "ぎゃあああああ……！",
+      "text": "ぎゃあああああ！",
       "expression": "surprised"
     },
     {
       "id": "c9",
       "speaker": "player",
-      "text": "……降りてから、ずっと黙ってるな。"
+      "text": "降りてから、ずっと黙ってるな。"
     },
     {
       "id": "c10",
       "speaker": "shal",
       "expression": "smile",
-      "text": "……いい画、撮れました？　あ、コメント。『前の回の人だ』って。"
+      "text": "いい画、撮れました？　あ、コメント。『前の回の人だ』って。"
     },
     {
       "id": "c11",
       "speaker": "shal",
       "expression": "smile",
-      "text": "覚えててもらえたの、初めてです。……登録者、52人になりました。"
+      "text": "覚えててもらえたの、初めてです。登録者、52人になりました。"
     },
     {
       "id": "c12",
       "speaker": "player",
-      "text": "……そりゃ、よかったな。",
+      "text": "そりゃ、よかったな。",
       "end": true
     }
   ]

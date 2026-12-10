@@ -11,7 +11,7 @@
     {
       "id": "s2",
       "speaker": "player",
-      "text": "……ほんとに、カメラ置いてある。",
+      "text": "ほんとに、カメラ置いてある。",
       "background": "cafe_charlotte",
       "transition": "dash"
     },
@@ -19,7 +19,7 @@
       "id": "s3",
       "speaker": "shal",
       "expression": "smile",
-      "text": "はい、どうも〜！　しゃるずキッチンでおなじみ、しゃるです。……今日は、ほんとにキッチンです。"
+      "text": "はい、どうも〜！　しゃるずキッチンでおなじみ、しゃるです。今日は、ほんとにキッチンです。"
     },
     {
       "id": "s4",
@@ -30,37 +30,37 @@
     {
       "id": "s5",
       "speaker": "player",
-      "text": "……玉ねぎ、目にしみてないか。"
+      "text": "玉ねぎ、目にしみてないか。"
     },
     {
       "id": "s6",
       "speaker": "shal",
       "expression": "sad",
-      "text": "……しみてないです。"
+      "text": "しみてないです。"
     },
     {
       "id": "s7",
       "speaker": "shal",
       "expression": "normal",
-      "text": "できました。……母のより、ちょっとしょっぱいです。"
+      "text": "できました。母のより、ちょっとしょっぱいです。"
     },
     {
       "id": "s8",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "あ、コメント。『シャルロットの坊や？』……え。"
+      "text": "あ、コメント。『シャルロットの坊や？』え。"
     },
     {
       "id": "s9",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "『あの店のナポリタン、また食べたかった。これもうまそう』……って。"
+      "text": "『あの店のナポリタン、また食べたかった。これもうまそう』って。"
     },
     {
       "id": "s10",
       "speaker": "shal",
       "expression": "sad",
-      "text": "……常連さんだ。母の。"
+      "text": "常連さんだ。母の。"
     },
     {
       "id": "s11",
@@ -71,18 +71,18 @@
     {
       "id": "s12",
       "speaker": "player",
-      "text": "……白紙のページに、なんて書くんだ。"
+      "text": "白紙のページに、なんて書くんだ。"
     },
     {
       "id": "s13",
       "speaker": "shal",
       "expression": "smile",
-      "text": "『ともるのナポリタン』。……あ、ぼくの名前です。灯って書いて、ともる。"
+      "text": "『ともるのナポリタン』。あ、ぼくの名前です。灯って書いて、ともる。"
     },
     {
       "id": "s14",
       "speaker": "player",
-      "text": "……いい名前だな。",
+      "text": "いい名前だな。",
       "end": true
     }
   ]

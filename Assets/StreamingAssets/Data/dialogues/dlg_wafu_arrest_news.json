@@ -4,7 +4,7 @@
     {
       "id": "i1",
       "speaker": "player",
-      "text": "……ニュース。あの着ぐるみが、パトカーに……。",
+      "text": "ニュース。あの着ぐるみが、パトカーに。",
       "background": "room_night"
     },
     {
@@ -15,7 +15,7 @@
     {
       "id": "i3",
       "speaker": "player",
-      "text": "……ワフワフさん。"
+      "text": "ワフワフさん。"
     },
     {
       "id": "i4",

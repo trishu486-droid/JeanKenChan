@@ -4,14 +4,14 @@
     {
       "id": "p1",
       "speaker": "player",
-      "text": "トロフィーと、本物のアクスタと、メイドの日の写真。……窓辺、にぎやかになったな。",
+      "text": "トロフィーと、本物のアクスタと、メイドの日の写真。窓辺、にぎやかになったな。",
       "background": "hospital_room"
     },
     {
       "id": "p2",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "ナンバーワンメイドも、限定グッズも、チャンピオンも。……全部、本当になっちゃった。"
+      "text": "ナンバーワンメイドも、限定グッズも、チャンピオンも。全部、本当になっちゃった。"
     },
     {
       "id": "p3",
@@ -23,36 +23,36 @@
       "id": "p4",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "……一生のお願い。あたしの、彼氏になって。"
+      "text": "一生のお願い。あたしの、彼氏になって。"
     },
     {
       "id": "p5",
       "speaker": "player",
-      "text": "……それは、嘘じゃないよな。"
+      "text": "それは、嘘じゃないよな。"
     },
     {
       "id": "p6",
       "speaker": "nana",
       "expression": "hospital_tearsmile",
-      "text": "……うん。これだけは、最初から、ほんと。"
+      "text": "うん。これだけは、最初から、ほんと。"
     },
     {
       "id": "p7",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "……これ、あげる。ジャケッチに付けといて。",
+      "text": "これ、あげる。ジャケッチに付けといて。",
       "se": "se_exp_up"
     },
     {
       "id": "p8",
       "speaker": "player",
-      "text": "……RSPトーナメント。絶対に優勝してくるから。見てろよ。"
+      "text": "RSPトーナメント。絶対に優勝してくるから。見てろよ。"
     },
     {
       "id": "p9",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "うん。……テレビの前で、いちばん大きい声で応援する！",
+      "text": "うん。テレビの前で、いちばん大きい声で応援する！",
       "end": true
     }
   ]

@@ -5,7 +5,7 @@
       "id": "q1",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "野良試合、見てこ。……ほら、あの人。",
+      "text": "野良試合、見てこ。ほら、あの人。",
       "background": "street_square",
       "music": "date_lively"
     },
@@ -13,12 +13,12 @@
       "id": "q2",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "あの人、次はパー。……ね？　お兄さんもやってみて。"
+      "text": "あの人、次はパー。ね？　お兄さんもやってみて。"
     },
     {
       "id": "q3",
       "speaker": "player",
-      "text": "……グー、か？"
+      "text": "グー、か？"
     },
     {
       "id": "q4",

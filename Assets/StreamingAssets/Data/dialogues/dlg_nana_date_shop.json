@@ -5,7 +5,7 @@
       "id": "s2",
       "speaker": "nana",
       "expression": "smile",
-      "text": "見て見て、レアだよ！　……あ、これはほんとにレアだから。嘘じゃないから。",
+      "text": "見て見て、レアだよ！　あ、これはほんとにレアだから。嘘じゃないから。",
       "background": "anime_shop",
       "music": "date_lively"
     },
@@ -13,6 +13,12 @@
       "id": "s3",
       "speaker": "player",
       "text": "分かってるよ。ラベルに書いてある。"
+    },
+    {
+      "id": "s3b",
+      "speaker": "nana",
+      "text": "むー。",
+      "expression": "troubled"
     },
     {
       "id": "s4",
@@ -28,7 +34,7 @@
       "id": "s6",
       "speaker": "nana",
       "expression": "sad",
-      "text": "……そうだね。"
+      "text": "そうだね。"
     },
     {
       "id": "s7",

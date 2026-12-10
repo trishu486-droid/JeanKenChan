@@ -4,23 +4,23 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "そろそろ閉店か。……音ゲーのとこだけ、まだ人がいるな。"
+      "text": "そろそろ閉店か。音ゲーのとこだけ、まだ人がいるな。"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "（パーカーの子、手が見えないくらい速い……）"
+      "text": "（パーカーの子、手が見えないくらい速い）"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "……あの店員だ。"
+      "text": "あの店員だ。"
     },
     {
       "id": "a5",
       "speaker": "ribbon",
       "expression": "eyesclosed",
-      "text": "……まだ、届かない。"
+      "text": "まだ、届かない。"
     },
     {
       "id": "a6",

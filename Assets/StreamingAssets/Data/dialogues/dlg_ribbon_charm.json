@@ -5,24 +5,24 @@
       "id": "a1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……ねえ。"
+      "text": "ねえ。"
     },
     {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……これ、あげる。"
+      "text": "これ、あげる。"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "音符の形……チャームか。"
+      "text": "音符の形、チャームか。"
     },
     {
       "id": "a4",
       "speaker": "ribbon",
       "expression": "troubled",
-      "text": "クレーンで取った。……2個、取れたから。",
+      "text": "クレーンで取った。2個、取れたから。",
       "choices": [
         {
           "text": "ありがとう。大事にする",
@@ -48,14 +48,14 @@
       "id": "g1",
       "speaker": "ribbon",
       "expression": "blush",
-      "text": "……べつに。大会、がんばって。",
+      "text": "べつに。大会、がんばって。",
       "end": true
     },
     {
       "id": "h1",
       "speaker": "ribbon",
       "expression": "sad",
-      "text": "……昔は、ね。"
+      "text": "昔は、ね。"
     },
     {
       "id": "h2",

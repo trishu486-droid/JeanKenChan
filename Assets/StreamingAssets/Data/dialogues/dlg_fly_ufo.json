@@ -4,20 +4,20 @@
     {
       "id": "u1",
       "speaker": "fly",
-      "text": "……そろそろだ。いくぞ。",
+      "text": "そろそろだ。いくぞ。",
       "expression": "normal",
       "background": "touge"
     },
     {
       "id": "u2",
       "speaker": "player",
-      "text": "誰かいる。望遠鏡のぞいてる……スーツ？　こんな夜の山で？"
+      "text": "誰かいる。望遠鏡のぞいてる、スーツ？　こんな夜の山で？"
     },
     {
       "id": "u3",
       "speaker": "koyama",
       "expression": "normal",
-      "text": "……おや。こんな時間に、ほかにも人が。"
+      "text": "おや。こんな時間に、ほかにも人が。"
     },
     {
       "id": "u4",
@@ -28,7 +28,7 @@
       "id": "u5",
       "speaker": "koyama",
       "expression": "normal",
-      "text": "光る物？　……いいえ。見ていませんね。"
+      "text": "光る物？　いいえ。見ていませんね。"
     },
     {
       "id": "u6",
@@ -46,51 +46,63 @@
       "id": "u8",
       "speaker": "fly",
       "expression": "surprised",
-      "text": "……おい。"
+      "text": "おい。"
     },
     {
       "id": "u9",
       "speaker": "player",
-      "text": "……山の上が、光った。音もしないのに、こっちに降りてくる。"
+      "text": "山の上が、光った。音もしないのに、こっちに降りてくる。"
+    },
+    {
+      "id": "u9b",
+      "speaker": "fly",
+      "text": "なんだ、ありゃ。",
+      "expression": "surprised"
     },
     {
       "id": "u10",
       "speaker": "player",
-      "text": "……流れ星って、こっちに来るものだっけ？"
+      "text": "流れ星って、こっちに来るものだっけ？"
     },
     {
       "id": "u11",
       "speaker": "fly",
       "expression": "surprised",
-      "text": "…………逃げるぞ！！！"
+      "text": "逃げるぞ！！！"
     },
     {
       "id": "u12",
       "speaker": "player",
-      "text": "はあ、はあ……。ふもとのコンビニまで、走ってきちまった。",
+      "text": "はあ、はあ。ふもとのコンビニまで、走ってきちまった。",
       "se": "se_run_away"
+    },
+    {
+      "id": "u12b",
+      "speaker": "fly",
+      "text": "はあ、はあ。死ぬかと思った。",
+      "expression": "surprised"
     },
     {
       "id": "u13",
       "speaker": "player",
-      "text": "……あのスーツの人は？"
+      "text": "あのスーツの人は？"
     },
     {
       "id": "u14",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "反対のほうに走ってった。……逃げ切れたかは、分かんねえ。"
+      "text": "反対のほうに走ってった。逃げ切れたかは、分かんねえ。"
     },
     {
       "id": "u15",
       "speaker": "player",
-      "text": "UFO に連れ去られたんじゃ……"
+      "text": "UFO に連れ去られたんじゃ。"
     },
     {
       "id": "u16",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "……見なかったことにしようぜ。",
+      "text": "見なかったことにしようぜ。",
       "end": true
     }
   ]

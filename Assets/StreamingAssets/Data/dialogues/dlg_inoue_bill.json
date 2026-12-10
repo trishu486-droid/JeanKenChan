@@ -5,13 +5,13 @@
       "id": "b0a",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……終わった。",
+      "text": "終わった。",
       "background": "family_restaurant"
     },
     {
       "id": "b0b",
       "speaker": "player",
-      "text": "こっちも、やっと。……井上がいなかったら、あと三時間はかかってたな。"
+      "text": "こっちも、やっと。井上がいなかったら、あと三時間はかかってたな。"
     },
     {
       "id": "b0c",
@@ -22,12 +22,18 @@
     {
       "id": "b0d",
       "speaker": "player",
-      "text": "ひでえ。……でも、ほんとに助かった。"
+      "text": "ひでえ。でも、ほんとに助かった。"
     },
     {
       "id": "b1",
       "speaker": "player",
-      "text": "……じゃ、そろそろ会計するか。"
+      "text": "じゃ、そろそろ会計するか。"
+    },
+    {
+      "id": "b1a",
+      "speaker": "inoue",
+      "text": "ん。",
+      "expression": "normal"
     },
     {
       "id": "b2",
@@ -43,7 +49,7 @@
     {
       "id": "b4",
       "speaker": "player",
-      "text": "……いや、やっぱいいや。課題に付き合ってくれたし、ここは俺がおごる。"
+      "text": "いや、やっぱいいや。課題に付き合ってくれたし、ここは俺がおごる。"
     },
     {
       "id": "b5",
@@ -54,7 +60,7 @@
     {
       "id": "b6",
       "speaker": "inoue",
-      "text": "……じゃあ。",
+      "text": "じゃあ。",
       "expression": "normal"
     },
     {
@@ -71,7 +77,7 @@
     {
       "id": "b8",
       "speaker": "inoue",
-      "text": "……行く日、決めないとだから。LIME、教えて。",
+      "text": "行く日、決めないとだから。LIME、教えて。",
       "expression": "normal"
     },
     {

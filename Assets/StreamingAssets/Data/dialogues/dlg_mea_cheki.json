@@ -5,7 +5,7 @@
       "id": "k2",
       "speaker": "mea",
       "expression": "normal",
-      "text": "……またきたの？　お兄さん。",
+      "text": "またきたの？　お兄さん。",
       "background": "maid_cafe",
       "se": "se_cafe_door"
     },
@@ -13,7 +13,7 @@
       "id": "k3",
       "speaker": "mea",
       "expression": "smile",
-      "text": "口止め料なら、ないよ？　……じゃあ、じゃんけんチェキしよっか。めあ、こう見えて強いよ。",
+      "text": "口止め料なら、ないよ？　じゃあ、じゃんけんチェキしよっか。めあ、こう見えて強いよ。",
       "end": true
     }
   ]

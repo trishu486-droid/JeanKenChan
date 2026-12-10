@@ -11,7 +11,7 @@
       "id": "w2",
       "speaker": "yankee",
       "expression": "angry",
-      "text": "……くそ。また、グーから来ると思ったのによ。"
+      "text": "くそ。また、グーから来ると思ったのによ。"
     },
     {
       "id": "w3",
@@ -22,7 +22,7 @@
       "id": "w4",
       "speaker": "yankee",
       "expression": "grin",
-      "text": "……へっ。"
+      "text": "へっ。"
     },
     {
       "id": "w5",
@@ -34,7 +34,7 @@
       "id": "w6",
       "speaker": "aki",
       "expression": "smile",
-      "text": "……あいつ、案外いいやつだな。"
+      "text": "あいつ、案外いいやつだな。"
     },
     {
       "id": "w8",
@@ -45,19 +45,19 @@
       "id": "w9",
       "speaker": "aki",
       "expression": "surprised",
-      "text": "……なんだありゃ。ジャンブレの会場だよな、ここ。"
+      "text": "なんだありゃ。ジャンブレの会場だよな、ここ。"
     },
     {
       "id": "w11",
       "speaker": "kazumi",
       "expression": "normal",
-      "text": "……予選決勝。グー 38%、チョキ 29%、パー 33%。最後の3手はチョキ、パー、グー。……サンプルが足りないな。"
+      "text": "予選決勝。グー 38%、チョキ 29%、パー 33%。最後の3手はチョキ、パー、グー。サンプルが足りないな。"
     },
     {
       "id": "w12",
       "speaker": "aki",
       "expression": "serious",
-      "text": "……今の、お前の手か？　気持ちわる。",
+      "text": "今の、お前の手か？　気持ちわる。",
       "end": true
     }
   ]

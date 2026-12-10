@@ -14,34 +14,34 @@
     {
       "id": "b2",
       "speaker": "player",
-      "text": "……一曲目、ランク外。二曲目も。三曲目……あとちょっとだったのに。"
+      "text": "一曲目、ランク外。二曲目も。三曲目、あとちょっとだったのに。"
     },
     {
       "id": "b3",
       "speaker": "player",
-      "text": "もう一回。小銭、小銭……あっ。"
+      "text": "もう一回。小銭、小銭、あっ。"
     },
     {
       "id": "a1",
       "speaker": "player",
-      "text": "うわっ、ばらまいた……！"
+      "text": "うわっ、ばらまいた！"
     },
     {
       "id": "a3",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……はい。"
+      "text": "はい。"
     },
     {
       "id": "a4",
       "speaker": "player",
-      "text": "あ、ありがとう。……このあいだの店員さん。"
+      "text": "あ、ありがとう。このあいだの店員さん。"
     },
     {
       "id": "a5",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……ランキング、見上げてた人。口、開いてたよ。"
+      "text": "ランキング、見上げてた人。口、開いてたよ。"
     },
     {
       "id": "a6",
@@ -72,19 +72,19 @@
       "id": "g1",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……そう。"
+      "text": "そう。"
     },
     {
       "id": "g2",
       "speaker": "player",
-      "text": "（……今、ちょっと笑った？）",
+      "text": "（今、ちょっと笑った？）",
       "end": true
     },
     {
       "id": "h1",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……仕事中だから。",
+      "text": "仕事中だから。",
       "end": true
     }
   ]

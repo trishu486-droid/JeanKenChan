@@ -5,24 +5,24 @@
       "id": "l1",
       "speaker": "master",
       "expression": "smile",
-      "text": "……勝負あり、だね。"
+      "text": "勝負あり、だね。"
     },
     {
       "id": "l2",
       "speaker": "mea",
       "expression": "forced",
-      "text": "……お兄さん、ありがとう。ここまでしてくれて、うれしかった。"
+      "text": "お兄さん、ありがとう。ここまでしてくれて、うれしかった。"
     },
     {
       "id": "l3",
       "speaker": "mea",
       "expression": "forced",
-      "text": "……さよなら、お兄さん。"
+      "text": "さよなら、お兄さん。"
     },
     {
       "id": "l4",
       "speaker": "player",
-      "text": "……めあ。",
+      "text": "めあ。",
       "end": true
     }
   ]

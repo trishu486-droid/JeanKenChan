@@ -4,7 +4,7 @@
     {
       "id": "w1",
       "speaker": "shal",
-      "text": "き、決まったーー！　優勝は……{player}さんですーー！！",
+      "text": "き、決まったーー！　優勝は、{player}さんですーー！！",
       "expression": "surprised",
       "background": "arena",
       "se": "se_stadium_win"
@@ -12,7 +12,7 @@
     {
       "id": "w2",
       "speaker": "champion",
-      "text": "……ジャンブレは、運じゃない。……お前の勝ちだ。",
+      "text": "ジャンブレは、運じゃない。お前の勝ちだ。",
       "expression": "calm",
       "end": true
     }

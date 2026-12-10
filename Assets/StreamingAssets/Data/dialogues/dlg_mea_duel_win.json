@@ -5,25 +5,25 @@
       "id": "w1",
       "speaker": "master",
       "expression": "cold",
-      "text": "……ばかな。"
+      "text": "ばかな。"
     },
     {
       "id": "w2",
       "speaker": "mea",
       "expression": "surprised",
-      "text": "……勝った。お兄さんが、勝った……！"
+      "text": "勝った。お兄さんが、勝った！"
     },
     {
       "id": "w3",
       "speaker": "master",
       "expression": "normal",
-      "text": "……約束だ。愛は、もう僕のコレクションではない。"
+      "text": "約束だ。愛は、もう僕のコレクションではない。"
     },
     {
       "id": "w4",
       "speaker": "mea",
       "expression": "serious",
-      "text": "ご主人様。……お母さんの手術代は、わたしが働いて、必ずお返しします。"
+      "text": "ご主人様。お母さんの手術代は、わたしが働いて、必ずお返しします。"
     },
     {
       "id": "w5",
@@ -34,42 +34,42 @@
       "id": "w6",
       "speaker": "master",
       "expression": "normal",
-      "text": "……好きにするといい。"
+      "text": "好きにするといい。"
     },
     {
       "id": "w7",
       "speaker": "master",
       "expression": "normal",
-      "text": "……ところで。あの夜の、あの味わい深い犬に、また会わせてもらえるかね。"
+      "text": "ところで。あの夜の、あの味わい深い犬に、また会わせてもらえるかね。"
     },
     {
       "id": "w8",
       "speaker": "player",
-      "text": "……しゃるに聞いとくよ。"
+      "text": "しゃるに聞いとくよ。"
     },
     {
       "id": "w10",
       "speaker": "mea",
       "expression": "blush",
-      "text": "……ねえ、お兄さん。わたし、ちゃんと自分の足で立ってみる。お部屋を借りて、お店で働いて。",
+      "text": "ねえ、お兄さん。わたし、ちゃんと自分の足で立ってみる。お部屋を借りて、お店で働いて。",
       "background": "mansion"
     },
     {
       "id": "w11",
       "speaker": "mea",
       "expression": "blush",
-      "text": "それでね。……そのとなりに、お兄さんがいてくれたら、うれしいな。"
+      "text": "それでね。そのとなりに、お兄さんがいてくれたら、うれしいな。"
     },
     {
       "id": "w12",
       "speaker": "player",
-      "text": "……ああ。いるよ。"
+      "text": "ああ。いるよ。"
     },
     {
       "id": "w13",
       "speaker": "mea",
       "expression": "surprised",
-      "text": "……あ。ジャケッチのチャーム、光ってる。",
+      "text": "あ。ジャケッチのチャーム、光ってる。",
       "se": "se_exp_up",
       "end": true
     }

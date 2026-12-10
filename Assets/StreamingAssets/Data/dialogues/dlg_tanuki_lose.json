@@ -4,14 +4,14 @@
     {
       "id": "l1",
       "speaker": "player",
-      "text": "……いない。路地の奥に、消えた。",
+      "text": "いない。路地の奥に、消えた。",
       "se": "se_run_away",
       "background": "denkigai_alley"
     },
     {
       "id": "l2",
       "speaker": "player",
-      "text": "……くそ。"
+      "text": "くそ。"
     },
     {
       "id": "l3",

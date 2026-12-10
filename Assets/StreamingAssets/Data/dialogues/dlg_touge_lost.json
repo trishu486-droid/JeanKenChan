@@ -4,23 +4,23 @@
     {
       "id": "l1",
       "speaker": "player",
-      "text": "……ん。自分の部屋の、天井だ。",
+      "text": "ん。自分の部屋の、天井だ。",
       "background": "room"
     },
     {
       "id": "l2",
       "speaker": "player",
-      "text": "……ゆ、夢か……。"
+      "text": "ゆ、夢か。"
     },
     {
       "id": "l3",
       "speaker": "player",
-      "text": "峠に行ったような……何かと戦ったような……。思い出せない。"
+      "text": "峠に行ったような、何かと戦ったような。思い出せない。"
     },
     {
       "id": "l4",
       "speaker": "player",
-      "text": "……ジャケッチが、ピって鳴った。",
+      "text": "ジャケッチが、ピって鳴った。",
       "end": true,
       "se": "se_jakecchi_beep"
     }

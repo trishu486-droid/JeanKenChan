@@ -4,13 +4,13 @@
     {
       "id": "v2",
       "speaker": "player",
-      "text": "……ワフワフさん。",
+      "text": "ワフワフさん。",
       "background": "detention_room"
     },
     {
       "id": "v3",
       "speaker": "wafuwafu",
-      "text": "……あなたでしたか。大人で面会に来たのは、あなたくらいなのです。",
+      "text": "あなたでしたか。大人で面会に来たのは、あなたくらいなのです。",
       "expression": "inner"
     },
     {
@@ -22,7 +22,7 @@
     {
       "id": "v5",
       "speaker": "wafuwafu",
-      "text": "ひとつだけ覚えているのです。峠の上で、光るものとじゃんけんをしたのです。……手を全部読まれて、負けたのです。",
+      "text": "ひとつだけ覚えているのです。峠の上で、光るものとじゃんけんをしたのです。手を全部読まれて、負けたのです。",
       "expression": "inner"
     },
     {
@@ -39,12 +39,12 @@
     {
       "id": "v8",
       "speaker": "player",
-      "text": "……いつ出てこれるんですか。"
+      "text": "いつ出てこれるんですか。"
     },
     {
       "id": "v9",
       "speaker": "wafuwafu",
-      "text": "……分からないのです。",
+      "text": "分からないのです。",
       "expression": "inner"
     },
     {

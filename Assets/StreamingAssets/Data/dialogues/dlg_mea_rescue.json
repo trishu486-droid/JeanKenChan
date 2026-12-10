@@ -4,55 +4,55 @@
     {
       "id": "r1",
       "speaker": "player",
-      "text": "よし、すず。ここに座ってろ。……頼んだぞ。",
+      "text": "よし、すず。ここに座ってろ。頼んだぞ。",
       "background": "mansion"
     },
     {
       "id": "r2",
       "speaker": "suzu",
       "expression": "normal",
-      "text": "……わふ。"
+      "text": "わふ。"
     },
     {
       "id": "r3",
       "speaker": "player",
-      "text": "（カメラがこっち向いた。……玄関、開くぞ）",
+      "text": "（カメラがこっち向いた。玄関、開くぞ）",
       "se": "se_door_open"
     },
     {
       "id": "r4",
       "speaker": "master",
       "expression": "normal",
-      "text": "……おお。"
+      "text": "おお。"
     },
     {
       "id": "r5",
       "speaker": "master",
       "expression": "smile",
-      "text": "なんと……なんと味わい深い顔だ！　この眉、このひげ！　君はどこの子だい？　迷子かい？"
+      "text": "なんと、なんと味わい深い顔だ！　この眉、このひげ！　君はどこの子だい？　迷子かい？"
     },
     {
       "id": "r6",
       "speaker": "master",
       "expression": "smile",
-      "text": "よしよし、よしよし……。ああ、この手触り……。"
+      "text": "よしよし、よしよし。ああ、この手触り。"
     },
     {
       "id": "r7",
       "speaker": "suzu",
       "expression": "normal",
-      "text": "……ぶふっ。"
+      "text": "ぶふっ。"
     },
     {
       "id": "r8",
       "speaker": "player",
-      "text": "（今だ。生け垣の裏から、塀を越えて……二階の、明かりのついた窓）"
+      "text": "（今だ。生け垣の裏から、塀を越えて、二階の、明かりのついた窓）"
     },
     {
       "id": "r9",
       "speaker": "mea",
       "expression": "surprised",
-      "text": "……お兄さん!?　なんで……。"
+      "text": "お兄さん!?　なんで。"
     },
     {
       "id": "r10",
@@ -63,7 +63,7 @@
       "id": "r11",
       "speaker": "mea",
       "expression": "troubled",
-      "text": "……で、でも、ご主人様が……お母さんの手術代が……。"
+      "text": "で、でも、ご主人様が、お母さんの手術代が。"
     },
     {
       "id": "r12",
@@ -74,17 +74,23 @@
       "id": "r13",
       "speaker": "mea",
       "expression": "sad",
-      "text": "……うん。"
+      "text": "うん。"
     },
     {
       "id": "r14",
       "speaker": "player",
-      "text": "手、つかまれ。……よし。今のうちに行くぞ。"
+      "text": "手、つかまれ。よし。今のうちに行くぞ。"
+    },
+    {
+      "id": "r14b",
+      "speaker": "mea",
+      "text": "う、うん。",
+      "expression": "sad"
     },
     {
       "id": "r15",
       "speaker": "player",
-      "text": "……とりあえず、今夜はうちに隠れてろ。",
+      "text": "とりあえず、今夜はうちに隠れてろ。",
       "background": "room_night",
       "transition": "dash"
     },
@@ -92,7 +98,7 @@
       "id": "r16",
       "speaker": "mea",
       "expression": "sad",
-      "text": "……ありがと。ほんとに、来てくれるなんて思わなかった。",
+      "text": "ありがと。ほんとに、来てくれるなんて思わなかった。",
       "end": true
     }
   ]

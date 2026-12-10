@@ -10,7 +10,7 @@
     {
       "id": "k2",
       "speaker": "player",
-      "text": "……それ、カップ麺じゃないか。"
+      "text": "それ、カップ麺じゃないか。"
     },
     {
       "id": "k3",
@@ -47,7 +47,7 @@
       "id": "c1",
       "speaker": "shal",
       "expression": "sad",
-      "text": "……この前も、ケバブでしたっけ。",
+      "text": "この前も、ケバブでしたっけ。",
       "next": "k7"
     },
     {
@@ -61,14 +61,14 @@
       "id": "c3",
       "speaker": "shal",
       "expression": "normal",
-      "text": "……ほかの店、入ったことないんですよね。",
+      "text": "ほかの店、入ったことないんですよね。",
       "next": "k7"
     },
     {
       "id": "k7",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "……あっ、のびてる。",
+      "text": "あっ、のびてる。",
       "end": true
     }
   ]

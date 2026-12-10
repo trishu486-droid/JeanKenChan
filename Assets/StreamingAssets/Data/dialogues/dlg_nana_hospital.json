@@ -11,19 +11,19 @@
       "id": "h2",
       "speaker": "nana",
       "expression": "normal",
-      "text": "……あ、もしもし。"
+      "text": "あ、もしもし。"
     },
     {
       "id": "h3",
       "speaker": "nana",
       "expression": "normal",
-      "text": "ごめん、しばらく会えないんだ。……あたしね、入院してるの。"
+      "text": "ごめん、しばらく会えないんだ。あたしね、入院してるの。"
     },
     {
       "id": "h4",
       "speaker": "nana",
       "expression": "sad",
-      "text": "……今度は、ほんと。",
+      "text": "今度は、ほんと。",
       "choices": [
         {
           "text": "本当か確かめに行く",
@@ -38,7 +38,7 @@
           }
         },
         {
-          "text": "また嘘か……",
+          "text": "また嘘か。",
           "next": "b1",
           "effects": {
             "setFlags": [
@@ -51,66 +51,66 @@
     {
       "id": "b1",
       "speaker": "player",
-      "text": "……はいはい。今度はどんな設定なんだ？"
+      "text": "はいはい。今度はどんな設定なんだ？"
     },
     {
       "id": "b2",
       "speaker": "nana",
       "expression": "tearsmile",
-      "text": "……あはは。そうだよね。"
+      "text": "あはは。そうだよね。"
     },
     {
       "id": "b3",
       "speaker": "nana",
       "expression": "tearsmile",
-      "text": "うん、嘘。……ばいばい。",
+      "text": "うん、嘘。ばいばい。",
       "call": "end"
     },
     {
       "id": "b4",
       "speaker": "player",
-      "text": "……切れた。",
+      "text": "切れた。",
       "end": true
     },
     {
       "id": "h5",
       "speaker": "player",
-      "text": "……どこの病院だ。",
+      "text": "どこの病院だ。",
       "call": "end"
     },
     {
       "id": "h6",
       "speaker": "player",
-      "text": "星見総合病院の、この部屋か。……中から、声がする。",
+      "text": "星見総合病院の、この部屋か。中から、声がする。",
       "background": "hospital_room",
       "transition": "dash"
     },
     {
       "id": "h7",
       "speaker": "doctor",
-      "text": "……検査の結果は、変わりませんでした。半年。……次の夏までは、難しいでしょう。"
+      "text": "検査の結果は、変わりませんでした。半年。次の夏までは、難しいでしょう。"
     },
     {
       "id": "h8",
       "speaker": "player",
-      "text": "（……半年？）"
+      "text": "（半年？）"
     },
     {
       "id": "h10",
       "speaker": "nana",
       "expression": "hospital_normal",
-      "text": "……ほんとに来た。"
+      "text": "ほんとに来た。"
     },
     {
       "id": "h11",
       "speaker": "player",
-      "text": "……聞こえた。今の。"
+      "text": "聞こえた。今の。"
     },
     {
       "id": "h12",
       "speaker": "nana",
       "expression": "hospital_tearsmile",
-      "text": "……そっか。"
+      "text": "そっか。"
     },
     {
       "id": "h13",
@@ -122,7 +122,7 @@
       "id": "h14",
       "speaker": "nana",
       "expression": "hospital_tearsmile",
-      "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。……ほんとは、全部、やってみたかったことなんだ。"
+      "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。ほんとは、全部、やってみたかったことなんだ。"
     },
     {
       "id": "h15",
@@ -141,21 +141,27 @@
       "text": "それまでに、なれるもの、したいこと、全部やりきろう。嘘を、本当にしに行くんだ。"
     },
     {
+      "id": "h17b",
+      "speaker": "nana",
+      "text": "全部って。",
+      "expression": "hospital_normal"
+    },
+    {
       "id": "h18",
       "speaker": "player",
-      "text": "メイドになる。駅前カップで優勝する。本物の限定グッズを手に入れる。……全部だ。"
+      "text": "メイドになる。駅前カップで優勝する。本物の限定グッズを手に入れる。全部だ。"
     },
     {
       "id": "h19",
       "speaker": "nana",
       "expression": "hospital_tearsmile",
-      "text": "……あはは。むちゃくちゃだよ、お兄さん。"
+      "text": "あはは。むちゃくちゃだよ、お兄さん。"
     },
     {
       "id": "h20",
       "speaker": "nana",
       "expression": "hospital_serious",
-      "text": "……でも、うん。やる。外出許可、もぎ取ってくる！",
+      "text": "でも、うん。やる。外出許可、もぎ取ってくる！",
       "end": true
     }
   ]

@@ -10,18 +10,18 @@
     {
       "id": "c2",
       "speaker": "player",
-      "text": "……あれ。あの帽子とメガネ、井上？"
+      "text": "あれ。あの帽子とメガネ、井上？"
     },
     {
       "id": "c3",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……来ちゃった。見てるだけだから、気にしないで。"
+      "text": "来ちゃった。見てるだけだから、気にしないで。"
     },
     {
       "id": "c4",
       "speaker": "player",
-      "text": "気にするだろ。……見てろよ。",
+      "text": "気にするだろ。見てろよ。",
       "end": true
     }
   ]

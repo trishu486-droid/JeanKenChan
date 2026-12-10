@@ -5,7 +5,7 @@
       "id": "w1",
       "speaker": "mea",
       "expression": "surprised",
-      "text": "……あれ、負けちゃった。",
+      "text": "あれ、負けちゃった。",
       "se": "se_cheki"
     },
     {
@@ -17,7 +17,13 @@
     {
       "id": "w3",
       "speaker": "player",
-      "text": "……しまった。これじゃ、話のきっかけがない。"
+      "text": "しまった。これじゃ、話のきっかけがない。"
+    },
+    {
+      "id": "w3b",
+      "speaker": "mea",
+      "text": "じゃ、またね。お兄さん。",
+      "expression": "normal"
     },
     {
       "id": "w4",

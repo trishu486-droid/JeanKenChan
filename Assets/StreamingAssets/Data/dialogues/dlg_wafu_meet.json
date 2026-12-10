@@ -4,7 +4,7 @@
     {
       "id": "w1",
       "speaker": "player",
-      "text": "この暑さで、着ぐるみ？　……たぬきか、あれ。",
+      "text": "この暑さで、着ぐるみ？　たぬきか、あれ。",
       "background": "denkigai"
     },
     {
@@ -17,18 +17,18 @@
       "id": "w3",
       "speaker": "girl",
       "expression": "happy",
-      "text": "たぬきさん、じゃんけんしよ！　……やった、勝ったー！"
+      "text": "たぬきさん、じゃんけんしよ！　やった、勝ったー！"
     },
     {
       "id": "w4",
       "speaker": "wafuwafu",
-      "text": "……また君なのですか。強いのです。",
+      "text": "また君なのですか。強いのです。",
       "expression": "normal"
     },
     {
       "id": "w4b",
       "speaker": "player",
-      "text": "（あの着ぐるみに勝つなんて。……ちょっと、おもしろそうだ）"
+      "text": "（あの着ぐるみに勝つなんて。ちょっと、おもしろそうだ）"
     },
     {
       "id": "w5",
@@ -44,13 +44,13 @@
     {
       "id": "w7",
       "speaker": "wafuwafu",
-      "text": "……大人の相手は、しないのです。大人に配る風船は、ないのです。",
+      "text": "大人の相手は、しないのです。大人に配る風船は、ないのです。",
       "expression": "cold"
     },
     {
       "id": "w9",
       "speaker": "player",
-      "text": "……なんだ、あいつ。",
+      "text": "なんだ、あいつ。",
       "end": true
     }
   ]

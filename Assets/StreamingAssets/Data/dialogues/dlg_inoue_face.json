@@ -4,14 +4,14 @@
     {
       "id": "f1",
       "speaker": "player",
-      "text": "……いた。",
+      "text": "いた。",
       "background": "family_restaurant"
     },
     {
       "id": "f2",
       "speaker": "inoue",
       "expression": "troubled",
-      "text": "……来ると思った。"
+      "text": "来ると思った。"
     },
     {
       "id": "f3",
@@ -22,7 +22,7 @@
       "id": "f4",
       "speaker": "inoue",
       "expression": "sad",
-      "text": "……そう。じゃあ、分かったでしょ。私がいると、また燃える。あなたまで、変な目で見られる。"
+      "text": "そう。じゃあ、分かったでしょ。私がいると、また燃える。あなたまで、変な目で見られる。"
     },
     {
       "id": "f5",
@@ -65,26 +65,26 @@
       "id": "b1",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……やめて。言い返したら、また燃えるだけ。"
+      "text": "やめて。言い返したら、また燃えるだけ。"
     },
     {
       "id": "b2",
       "speaker": "inoue",
       "expression": "sad",
-      "text": "……あなたも、私を使って何かしたいだけなんだね。"
+      "text": "あなたも、私を使って何かしたいだけなんだね。"
     },
     {
       "id": "b3",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……もう、ここには来ない。",
+      "text": "もう、ここには来ない。",
       "end": true
     },
     {
       "id": "x1",
       "speaker": "inoue",
       "expression": "sad",
-      "text": "……そうだね。忘れる。"
+      "text": "そうだね。忘れる。"
     },
     {
       "id": "x2",
@@ -113,25 +113,25 @@
       "id": "g4",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……あなたが、優勝？"
+      "text": "あなたが、優勝？"
     },
     {
       "id": "g5",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "……ダサいくせに。"
+      "text": "ダサいくせに。"
     },
     {
       "id": "g6",
       "speaker": "inoue",
       "expression": "serious",
-      "text": "……でも、そっか。見返す、か。"
+      "text": "でも、そっか。見返す、か。"
     },
     {
       "id": "g7",
       "speaker": "inoue",
       "expression": "serious",
-      "text": "……この手、まだ覚えてるかな。",
+      "text": "この手、まだ覚えてるかな。",
       "end": true
     }
   ]

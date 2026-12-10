@@ -4,14 +4,14 @@
     {
       "id": "w1",
       "speaker": "crowd",
-      "text": "……え。今の、勝った？",
+      "text": "え。今の、勝った？",
       "background": "street_square"
     },
     {
       "id": "w2",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "か、か、勝っちゃいました……！　飛び入りの王者が、1回戦で……！　これ、撮れてます!?　撮れてますよね!?"
+      "text": "か、か、勝っちゃいました！　飛び入りの王者が、1回戦で！　これ、撮れてます!?　撮れてますよね!?"
     },
     {
       "id": "w3",
@@ -34,13 +34,13 @@
       "id": "w6",
       "speaker": "champion",
       "expression": "calm",
-      "text": "{player}。……お前の名前、覚えたからな。"
+      "text": "{player}。お前の名前、覚えたからな。"
     },
     {
       "id": "w8",
       "speaker": "aki",
       "expression": "surprised",
-      "text": "……お前、今の、たまたまだからな。調子に乗るなよ。……いや、乗れ。ちょっとだけ乗れ。"
+      "text": "お前、今の、たまたまだからな。調子に乗るなよ。いや、乗れ。ちょっとだけ乗れ。"
     },
     {
       "id": "w9",

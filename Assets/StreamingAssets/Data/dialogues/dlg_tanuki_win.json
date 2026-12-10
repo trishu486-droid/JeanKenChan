@@ -12,26 +12,26 @@
     {
       "id": "w2",
       "speaker": "wafuwafu",
-      "text": "……あれ。……ここは、どこなのです。",
+      "text": "あれ。ここは、どこなのです。",
       "expression": "sad"
     },
     {
       "id": "w3",
       "speaker": "player",
-      "text": "サイレン……。誰か、通報したのか。",
+      "text": "サイレン。誰か、通報したのか。",
       "se": "se_siren"
     },
     {
       "id": "w4",
       "speaker": "wafuwafu",
-      "text": "……そうか。わたしが、やっていたのですね。",
+      "text": "そうか。わたしが、やっていたのですね。",
       "expression": "sad"
     },
     {
       "id": "w5",
       "speaker": "wafuwafu",
       "expression": "sad",
-      "text": "……逃げないのです。ここで、待つのです。",
+      "text": "逃げないのです。ここで、待つのです。",
       "end": true
     }
   ]

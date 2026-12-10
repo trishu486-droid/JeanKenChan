@@ -5,14 +5,14 @@
       "id": "g1",
       "speaker": "girl",
       "expression": "sad",
-      "text": "……ひっく。……ひっく。",
+      "text": "ひっく。ひっく。",
       "background": "denkigai"
     },
     {
       "id": "g2",
       "speaker": "girl",
       "expression": "sad",
-      "text": "たぬきさん、どこ？　テレビで、たぬきさんが……。"
+      "text": "たぬきさん、どこ？　テレビで、たぬきさんが。"
     },
     {
       "id": "g3",
@@ -23,7 +23,7 @@
     {
       "id": "g4",
       "speaker": "player",
-      "text": "……分かった。会ってくる。",
+      "text": "分かった。会ってくる。",
       "end": true
     }
   ]

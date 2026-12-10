@@ -4,18 +4,18 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "……負けた。"
+      "text": "負けた。"
     },
     {
       "id": "a1b",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……惜しかった。"
+      "text": "惜しかった。"
     },
     {
       "id": "a3",
       "speaker": "crowd",
-      "text": "あれ……井上一花じゃね？　10年前のジュニア王者の。"
+      "text": "あれ、井上一花じゃね？　10年前のジュニア王者の。"
     },
     {
       "id": "a3b",
@@ -32,7 +32,7 @@
     {
       "id": "a6",
       "speaker": "player",
-      "text": "……井上！　待てって！",
+      "text": "井上！　待てって！",
       "end": true
     }
   ]

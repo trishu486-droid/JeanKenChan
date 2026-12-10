@@ -34,7 +34,7 @@
     {
       "id": "f6",
       "speaker": "player",
-      "text": "信号って……何を送ってるんですか。"
+      "text": "信号って、何を送ってるんですか。"
     },
     {
       "id": "f7",
@@ -46,12 +46,12 @@
       "id": "f8",
       "speaker": "edgar",
       "expression": "serious",
-      "text": "……送ってるのは、みんなの時計。"
+      "text": "送ってるのは、みんなの時計。"
     },
     {
       "id": "f9",
       "speaker": "player",
-      "text": "……俺の時計も、か。"
+      "text": "俺の時計も、か。"
     },
     {
       "id": "f10",

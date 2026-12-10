@@ -4,12 +4,12 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "……ランク外。三回やって、三回とも。"
+      "text": "ランク外。三回やって、三回とも。"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "（あ。あのパーカー……）"
+      "text": "（あ。あのパーカー）"
     },
     {
       "id": "a3",
@@ -20,7 +20,7 @@
       "id": "a4",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……声、大きい。"
+      "text": "声、大きい。"
     },
     {
       "id": "a5",
@@ -31,13 +31,13 @@
     {
       "id": "a6",
       "speaker": "player",
-      "text": "見てたのかよ。……なあ、音ゲー、教えてくれないか。"
+      "text": "見てたのかよ。なあ、音ゲー、教えてくれないか。"
     },
     {
       "id": "a7",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……教えるって、何を。",
+      "text": "教えるって、何を。",
       "choices": [
         {
           "text": "あんたの手の動きを、近くで見たい",
@@ -63,7 +63,7 @@
       "id": "g1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……見て覚えるタイプ？　嫌いじゃない。",
+      "text": "見て覚えるタイプ？　嫌いじゃない。",
       "next": "m1"
     },
     {
@@ -80,7 +80,7 @@
     {
       "id": "j3",
       "speaker": "ribbon",
-      "text": "……ほんとに？　……まあ、ちょっとだけ分かってる、かも。",
+      "text": "ほんとに？　まあ、ちょっとだけ分かってる、かも。",
       "expression": "normal"
     },
     {
@@ -99,7 +99,7 @@
       "id": "m3",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……読んで。空いてる日、連絡する。"
+      "text": "読んで。空いてる日、連絡する。"
     },
     {
       "id": "m4",

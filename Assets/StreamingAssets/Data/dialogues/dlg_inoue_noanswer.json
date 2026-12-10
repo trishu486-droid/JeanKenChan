@@ -10,7 +10,7 @@
     {
       "id": "n2",
       "speaker": "player",
-      "text": "……出ないな。",
+      "text": "出ないな。",
       "call": "end",
       "end": true
     }

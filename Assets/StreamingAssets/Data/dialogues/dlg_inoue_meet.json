@@ -9,7 +9,7 @@
     {
       "id": "m2",
       "speaker": "player",
-      "text": "（あ。窓際の席、同じゼミの井上だ。……ちゃんと話したこと、あんまりないけど）",
+      "text": "（あ。窓際の席、同じゼミの井上だ。ちゃんと話したこと、あんまりないけど）",
       "se": "se_cafe_door"
     },
     {
@@ -21,7 +21,7 @@
       "id": "m4",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……あ。ゼミの。……空いてるけど。"
+      "text": "あ。ゼミの。空いてるけど。"
     },
     {
       "id": "m4b",
@@ -31,35 +31,41 @@
     {
       "id": "m4c",
       "speaker": "inoue",
-      "text": "……うん。同じやつ。",
+      "text": "うん。同じやつ。",
       "expression": "normal"
     },
     {
       "id": "m5",
       "speaker": "player",
-      "text": "……一問目から、分かんねえ。"
+      "text": "一問目から、分かんねえ。"
     },
     {
       "id": "m5b",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……ずっと固まってるけど。"
+      "text": "ずっと固まってるけど。"
     },
     {
       "id": "m5c",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……そこ、符号が逆。"
+      "text": "そこ、符号が逆。"
     },
     {
       "id": "m5d",
       "speaker": "player",
-      "text": "え。……ほんとだ。助かる。"
+      "text": "え。ほんとだ。助かる。"
+    },
+    {
+      "id": "m5d2",
+      "speaker": "inoue",
+      "text": "ん。",
+      "expression": "normal"
     },
     {
       "id": "m5e",
       "speaker": "player",
-      "text": "……で、それ。いつのまに持ってきたんだ、その茶色いの。"
+      "text": "で、それ。いつのまに持ってきたんだ、その茶色いの。"
     },
     {
       "id": "m6",
@@ -92,13 +98,19 @@
     {
       "id": "m10",
       "speaker": "player",
-      "text": "どれ。……ん。",
+      "text": "どれ。ん。",
       "se": "se_drink"
+    },
+    {
+      "id": "m10b",
+      "speaker": "inoue",
+      "text": "どう。",
+      "expression": "normal"
     },
     {
       "id": "m11",
       "speaker": "player",
-      "text": "……悪くない。"
+      "text": "悪くない。"
     },
     {
       "id": "m12",
@@ -110,7 +122,7 @@
       "id": "m13",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "……ねえ。"
+      "text": "ねえ。"
     },
     {
       "id": "m14",

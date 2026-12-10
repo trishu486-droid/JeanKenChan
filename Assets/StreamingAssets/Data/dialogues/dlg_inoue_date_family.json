@@ -23,7 +23,7 @@
       "id": "f4",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "そういうもん。……あ、先生の課題、また増えてた。見た？"
+      "text": "そういうもん。あ、先生の課題、また増えてた。見た？"
     },
     {
       "id": "f5",
@@ -44,7 +44,13 @@
     {
       "id": "f7b",
       "speaker": "player",
-      "text": "……ん？　そのノート、手の絵がびっしり……。"
+      "text": "ん？　そのノート、手の絵がびっしり。"
+    },
+    {
+      "id": "f7c",
+      "speaker": "inoue",
+      "text": "別に。",
+      "expression": "cold"
     },
     {
       "id": "f8",
@@ -55,7 +61,7 @@
       "id": "f9",
       "speaker": "inoue",
       "expression": "cold",
-      "text": "……見ないで。ただの、落書き。",
+      "text": "見ないで。ただの、落書き。",
       "end": true
     }
   ]

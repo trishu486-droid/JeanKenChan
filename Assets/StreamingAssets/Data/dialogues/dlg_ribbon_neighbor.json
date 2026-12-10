@@ -15,7 +15,7 @@
       "id": "a3",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "……このあいだの、おにーさん。"
+      "text": "このあいだの、おにーさん。"
     },
     {
       "id": "a5",
@@ -42,17 +42,17 @@
     {
       "id": "a9",
       "speaker": "player",
-      "text": "……一番難しい曲だ。……え、ランキングの1位が光った。RIBBONBONBORI……。"
+      "text": "一番難しい曲だ。え、ランキングの1位が光った。RIBBONBONBORI。"
     },
     {
       "id": "a10",
       "speaker": "player",
-      "text": "……えっ。あんたが？"
+      "text": "えっ。あんたが？"
     },
     {
       "id": "a10b",
       "speaker": "ribbon",
-      "text": "……そう。",
+      "text": "そう。",
       "expression": "normal",
       "choices": [
         {
@@ -65,7 +65,7 @@
           }
         },
         {
-          "text": "……ちょっと、悔しいな",
+          "text": "ちょっと、悔しいな",
           "next": "h1",
           "effects": {
             "affection": {
@@ -78,7 +78,7 @@
     {
       "id": "g1",
       "speaker": "ribbon",
-      "text": "……見えてるだけ。譜面が、全部。",
+      "text": "見えてるだけ。譜面が、全部。",
       "expression": "normal"
     },
     {
@@ -91,7 +91,7 @@
     {
       "id": "h1",
       "speaker": "ribbon",
-      "text": "……悔しいって思える人は、伸びるよ。",
+      "text": "悔しいって思える人は、伸びるよ。",
       "expression": "normal"
     },
     {
