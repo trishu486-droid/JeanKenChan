@@ -212,7 +212,7 @@ namespace JeanKenChan.Tests
         }
 
         [TestCase(0, "もう音ゲーなんかやめろ")]
-        [TestCase(1, "りぼんなら大丈夫だろ。がんばれ")]
+        [TestCase(1, "テーピングして、叩けよ")]
         public void りぼんの手首の場面で夢を否定するか止めないとBADに入る(int choice, string label)
         {
             var session = RibbonSession(25, 45, "met_ribbon", "ribbon_coins", "ribbon_after_hours", "ribbon_gamer_known",
@@ -241,8 +241,15 @@ namespace JeanKenChan.Tests
             session.BeginDay();
 
             var search = session.InviteDate("ribbon");
-            Assert.That(search.Result.Event.Id, Is.EqualTo("ev_ribbon_search"));
-            ChooseAt(session, search.Result, choice);
+            Assert.That(search.Result.Event.Id, Is.EqualTo("ev_ribbon_search"), "電話の向こうで、あの台の曲が鳴っている");
+            PlayDialogueWithBestChoices(session, search.Result);
+            session.EndDay();
+            session.BeginDay();
+            Assert.That(session.AvailableDates().Exists(d => d.Heroine == "ribbon"), Is.False, "見つけるまでは誘えない");
+
+            var found = session.ReadyToAct().Visit("game_center");
+            Assert.That(found.Event.Id, Is.EqualTo("ev_ribbon_found"), "次の日、ゲーセンでりぼんを見つける");
+            ChooseAt(session, found, choice);
 
             Assert.That(session.Progress.Flags.Contains("ribbon_bad"), Is.True, label);
             Assert.That(session.Progress.Flags.Contains("ribbon_promise"), Is.False);

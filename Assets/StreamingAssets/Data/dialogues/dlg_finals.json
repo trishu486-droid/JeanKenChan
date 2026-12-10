@@ -59,31 +59,25 @@
       ]
     },
     {
-      "id": "s1",
-      "speaker": "aki",
-      "expression": "serious",
-      "text": "王者はスペシャルを溜めてから一気に来る。向こうのゲージが満タンになったら気をつけろ。"
-    },
-    {
       "id": "s2",
       "speaker": "aki",
       "expression": "smile",
       "text": "……ま、ここまで来たんだ。楽しんでこい。"
     },
     {
+      "id": "c1",
+      "speaker": "champion",
+      "expression": "cold",
+      "text": "……{player}。駅前カップの借りは、ここで返す。",
+      "flagsRequired": [
+        "champion_remembers"
+      ]
+    },
+    {
       "id": "f2",
       "speaker": "champion",
       "expression": "calm",
       "text": "ここまで来たか。だが、ジャンブレは運じゃない。"
-    },
-    {
-      "id": "c1",
-      "speaker": "champion",
-      "expression": "cold",
-      "text": "……{player}。4日目の借りは、ここで返す。",
-      "flagsRequired": [
-        "champion_remembers"
-      ]
     },
     {
       "id": "f3",

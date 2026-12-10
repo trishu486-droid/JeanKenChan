@@ -29,7 +29,12 @@
       "id": "e5",
       "speaker": "nana",
       "expression": "hospital_tearsmile",
-      "text": "……手、にぎってていい？　花火、終わるまで。",
+      "text": "……手、にぎってていい？　花火、終わるまで。"
+    },
+    {
+      "id": "z1",
+      "speaker": "player",
+      "text": "（最後の花火が上がるまで、手は、離さなかった）",
       "end": true
     }
   ]

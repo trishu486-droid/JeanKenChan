@@ -2,11 +2,6 @@
   "id": "dlg_ribbon_rest",
   "nodes": [
     {
-      "id": "a1",
-      "speaker": "clerk",
-      "text": "りぼんちゃん？　しばらくシフト休んでますよ。"
-    },
-    {
       "id": "a2",
       "speaker": "player",
       "text": "……いつもの台、誰もいないな。"

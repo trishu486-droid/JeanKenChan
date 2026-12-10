@@ -4,34 +4,31 @@
     {
       "id": "s2",
       "speaker": "shal",
+      "text": "はい、どうも〜！　しゃるずキッチン、今日はすずちゃんの散歩回です！",
       "expression": "smile",
-      "text": "はい、どうも〜！　しゃるずキッチン、今日はうちのすずちゃんの散歩回です！",
       "background": "street_square"
     },
     {
       "id": "s3",
       "speaker": "player",
-      "text": "……すごい顔の犬だな。まゆ毛とひげ、もじゃもじゃだ。"
+      "text": "しゃる。……すずも一緒か。ちょうどよかった。"
     },
     {
       "id": "s4",
       "speaker": "suzu",
-      "expression": "normal",
-      "text": "……ぶふっ。"
+      "text": "……ぶふっ。",
+      "expression": "normal"
     },
     {
       "id": "s6",
       "speaker": "player",
-      "text": "なあ、頼みがある。一晩だけ、その犬を貸してくれないか。",
-      "flagsForbidden": [
-        "met_shal"
-      ]
+      "text": "なあ、頼みがある。一晩だけ、すずを貸してくれないか。"
     },
     {
       "id": "s7",
       "speaker": "shal",
-      "expression": "surprised",
-      "text": "え、すずちゃんを!?　……何に使うんです？"
+      "text": "え、すずちゃんを!?　……何に使うんです？",
+      "expression": "surprised"
     },
     {
       "id": "s8",
@@ -41,20 +38,20 @@
     {
       "id": "s9",
       "speaker": "shal",
-      "expression": "normal",
-      "text": "……ふーん。めあちゃんのこと、ですか？　最近お店にいないって、ファンのあいだで話題なんです。"
+      "text": "……ふーん。めあちゃんのこと、ですか？　最近お店にいないって、ファンのあいだで話題なんです。",
+      "expression": "normal"
     },
     {
       "id": "s10",
       "speaker": "shal",
-      "expression": "smile",
-      "text": "いいですよ〜。すずちゃん、こう見えて人懐っこいんで。ちゃんと返してくださいね！"
+      "text": "いいですよ〜。すずちゃん、こう見えて人懐っこいんで。ちゃんと返してくださいね！",
+      "expression": "smile"
     },
     {
       "id": "s11",
       "speaker": "suzu",
-      "expression": "normal",
       "text": "……ぶふっ。",
+      "expression": "normal",
       "end": true
     }
   ]

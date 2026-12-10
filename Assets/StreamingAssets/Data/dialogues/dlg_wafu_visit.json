@@ -2,33 +2,28 @@
   "id": "dlg_wafu_visit",
   "nodes": [
     {
-      "id": "v1",
-      "speaker": "player",
-      "text": "……ここが、留置所の面会室か。",
-      "background": "detention_room"
-    },
-    {
       "id": "v2",
       "speaker": "player",
-      "text": "ガラスの向こう。……着ぐるみを脱ぐと、ほんとに普通のおじさんだ。"
+      "text": "……ワフワフさん。",
+      "background": "detention_room"
     },
     {
       "id": "v3",
       "speaker": "wafuwafu",
       "text": "……あなたでしたか。大人で面会に来たのは、あなたくらいなのです。",
-      "expression": "sad"
+      "expression": "inner"
     },
     {
       "id": "v4",
       "speaker": "wafuwafu",
       "text": "気づいたら、部品を盗んでいたのです。何に使うのかも、分からないのです。",
-      "expression": "sad"
+      "expression": "inner"
     },
     {
       "id": "v5",
       "speaker": "wafuwafu",
       "text": "ひとつだけ覚えているのです。峠の上で、光るものとじゃんけんをしたのです。……手を全部読まれて、負けたのです。",
-      "expression": "blank"
+      "expression": "inner"
     },
     {
       "id": "v6",
@@ -39,7 +34,7 @@
       "id": "v7",
       "speaker": "wafuwafu",
       "text": "はい。何を出しても、出す前に分かっているみたいだったのです。そのあとのことは、覚えていないのです。",
-      "expression": "sad"
+      "expression": "inner"
     },
     {
       "id": "v8",
@@ -50,13 +45,13 @@
       "id": "v9",
       "speaker": "wafuwafu",
       "text": "……分からないのです。",
-      "expression": "sad"
+      "expression": "inner"
     },
     {
       "id": "v10",
       "speaker": "wafuwafu",
       "text": "あの子に、じゃんけんの練習をさぼらないように、言っておいてほしいのです。",
-      "expression": "normal",
+      "expression": "inner",
       "end": true
     }
   ]

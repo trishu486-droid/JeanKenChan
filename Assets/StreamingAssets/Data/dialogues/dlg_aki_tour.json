@@ -18,7 +18,8 @@
       "id": "t3",
       "speaker": "player",
       "text": "うわ、あっちでもこっちでも、ジャケッチ着けて向かい合ってる。",
-      "background": "street_square"
+      "background": "street_square",
+      "transition": "dash"
     },
     {
       "id": "t4",
@@ -53,7 +54,8 @@
       "id": "t9",
       "speaker": "player",
       "text": "すげえ。電器屋と、ゲームとアニメの店ばっかりだ。",
-      "background": "denkigai"
+      "background": "denkigai",
+      "transition": "dash"
     },
     {
       "id": "t10",
@@ -88,13 +90,7 @@
       "id": "t15",
       "speaker": "aki",
       "expression": "smile",
-      "text": "よし、腹減ったな。晩飯はあの焼き鳥屋だ。今日はちゃんと店で、ねぎまもおかわりしようぜ。"
-    },
-    {
-      "id": "t16",
-      "speaker": "aki",
-      "expression": "grin",
-      "text": "これで駅前もデンキ街も、いつでも行けるな。困ったら LIME しろ。",
+      "text": "よし、腹減ったな。晩飯はあの焼き鳥屋だ。今日はちゃんと店で、ねぎまもおかわりしようぜ。",
       "end": true
     }
   ]

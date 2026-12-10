@@ -16,13 +16,14 @@
     {
       "id": "n3",
       "speaker": "player",
-      "text": "……あの日のこと、調べてみるか。"
+      "text": "……そういえば、この間、みんな井上のことを知ってたな。少し、調べてみるか。"
     },
     {
       "id": "n4",
       "speaker": "player",
       "text": "あの、すみません。……井上一花って子のこと、何か知ってます？",
-      "background": "street_square"
+      "background": "street_square",
+      "transition": "dash"
     },
     {
       "id": "n5",

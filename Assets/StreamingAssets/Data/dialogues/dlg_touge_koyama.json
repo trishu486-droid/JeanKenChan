@@ -4,63 +4,113 @@
     {
       "id": "k1",
       "speaker": "player",
-      "text": "最後の土曜。……夜まで、ここで待つ。",
+      "text": "……明日が決勝。光るなら、今夜しかない。",
       "background": "touge"
     },
     {
       "id": "k2",
       "speaker": "player",
-      "text": "22時。……光った。山のてっぺんが、また。"
+      "text": "……っ。光った。山のてっぺんだ。"
     },
     {
       "id": "k3",
       "speaker": "player",
-      "text": "（坂を上っていく人影。……あのスーツ、小山社長だ。ついていこう）"
+      "text": "誰か、上っていく。スーツ……小山社長？"
+    },
+    {
+      "id": "k4",
+      "speaker": "player",
+      "text": "はあ、はあ……。あの受信機、組み上がってる。前は、半分止まってたのに。"
     },
     {
       "id": "k5",
       "speaker": "koyama",
-      "expression": "blank",
-      "text": "……来たのですね。"
+      "text": "……来ましたか。",
+      "expression": "normal"
     },
     {
       "id": "k6",
       "speaker": "koyama",
-      "expression": "blank",
-      "text": "10年前の夜も、ここで星を見ていました。山の上が光って、声がした。それから、ずっと時計を作っています。"
+      "text": "エドガーさんの店から消えた部品も、全部ここです。……たぬきの彼は、よく働いてくれました。",
+      "expression": "smile"
     },
     {
       "id": "k7",
-      "speaker": "koyama",
-      "expression": "blank",
-      "text": "みんなが着けて、みんなの手が届く。全部のジャケッチを一度に書きかえれば、みんな、同じになる。"
+      "speaker": "player",
+      "text": "あんたが、やらせたのか。"
     },
     {
       "id": "k8",
       "speaker": "koyama",
-      "expression": "blank",
-      "text": "……まだ準備は終わっていないがな。部品が、足りなかった。"
+      "text": "やらせた、とは少し違う。……彼も、私と同じものを見たんです。この山の上で。",
+      "expression": "normal"
     },
     {
       "id": "k9",
-      "speaker": "player",
-      "text": "小山さん。それ、あんたの言葉じゃないだろ。"
+      "speaker": "koyama",
+      "text": "10年前の夜でした。星を見ていたら、山の上が光って、声がした。……じゃんけんを、しようと。",
+      "expression": "normal"
     },
     {
       "id": "k10",
       "speaker": "koyama",
-      "expression": "blank",
-      "text": "……ハイ。"
+      "text": "一度も勝てなかった。何を出しても、出す前に読まれていた。……あの夜から、私はずっと時計を作っています。",
+      "expression": "sad"
     },
     {
       "id": "k11",
       "speaker": "player",
-      "text": "目が、青く光ってる。……ジャケッチまで、勝手に！"
+      "text": "……ジャケッチ。"
     },
     {
       "id": "k12",
+      "speaker": "koyama",
+      "text": "町じゅうの腕に、ひとつずつ。みんなの手は、毎日ここに届いています。……あなたの手以外は。",
+      "expression": "smile"
+    },
+    {
+      "id": "k13",
+      "speaker": "koyama",
+      "text": "明日の決勝で、全部のジャケッチが一度に書きかわる。そうしたら、みんな、読まれる側になる。……私と、同じに。",
+      "expression": "normal"
+    },
+    {
+      "id": "k14",
       "speaker": "player",
-      "text": "……ジャンブレで来るのかよ。",
+      "text": "……ふざけんな。そんなの、もうジャンブレじゃない。"
+    },
+    {
+      "id": "k15",
+      "speaker": "player",
+      "text": "小山さん。それ、本当にあんたの言葉か？"
+    },
+    {
+      "id": "k16",
+      "speaker": "koyama",
+      "text": "…………。",
+      "expression": "normal"
+    },
+    {
+      "id": "k17",
+      "speaker": "koyama",
+      "text": "……ハイ。",
+      "expression": "blank"
+    },
+    {
+      "id": "k18",
+      "speaker": "player",
+      "text": "目が、青く……。ジャケッチまで、勝手に光ってる！"
+    },
+    {
+      "id": "k19",
+      "speaker": "koyama",
+      "text": "……ジャマハ、サセナイ。",
+      "expression": "blank"
+    },
+    {
+      "id": "k20",
+      "speaker": "player",
+      "text": "……やるしかない。",
       "end": true
     }
   ]

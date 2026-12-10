@@ -104,7 +104,7 @@ namespace JeanKenChan.Tests
         public void 外出禁止になったらしゃるの犬で連れ出してご主人様にジャンブレで勝つと彼女になる()
         {
             var session = MeaSession(22, 45, "met_mea", "mea_secret", "lime_mea").ReadyToAct();
-            Assert.That(DateAt(session, "riverbank").Event.Id, Is.EqualTo("ev_mea_dog"), "ご主人様は犬が大好き");
+            Assert.That(DateAt(session, "street_square").Event.Id, Is.EqualTo("ev_mea_dog"), "しゃるとすずに会って、ご主人様は犬が大好きと知る");
             NextDay(session, 23);
             Assert.That(DateAt(session.ReadyToAct(), "street_square").Event.Id, Is.EqualTo("ev_mea_bruise"));
             NextDay(session, 24);

@@ -4,26 +4,14 @@
     {
       "id": "v1",
       "speaker": "player",
-      "text": "あの配信者……電器店の前で、カメラ見てる。",
+      "text": "しゃる、いた。電器店の前で撮ってる。",
       "background": "denkigai"
     },
     {
       "id": "v2",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "あれ、どうしたんですか、そんな顔して。",
-      "flagsRequired": [
-        "met_shal"
-      ]
-    },
-    {
-      "id": "v3",
-      "speaker": "shal",
-      "expression": "surprised",
-      "text": "え、ぼくに用ですか？　しゃるずキッチンのしゃるです。",
-      "flagsForbidden": [
-        "met_shal"
-      ]
+      "text": "あれ、どうしたんですか、そんな顔して。"
     },
     {
       "id": "v4",
@@ -51,8 +39,8 @@
     {
       "id": "v8",
       "speaker": "shal",
-      "expression": "normal",
-      "text": "元の配信、ぼく、録画して取ってあります。……ずっと、誰かに見てほしかったんです。"
+      "text": "元の配信、ぼく、録画して取ってあります。……なんとなく、消せなかったんです。",
+      "expression": "normal"
     },
     {
       "id": "v9",

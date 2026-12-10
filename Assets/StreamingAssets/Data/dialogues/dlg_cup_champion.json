@@ -25,7 +25,8 @@
       "speaker": "player",
       "text": "手書きの横断幕か。ほんとに小さい大会なんだな。",
       "call": "end",
-      "background": "street_square"
+      "background": "street_square",
+      "transition": "dash"
     },
     {
       "id": "c5",

@@ -14,8 +14,8 @@
     {
       "id": "a3",
       "speaker": "otaku",
-      "expression": "angry",
-      "text": "おい。さっきから、るんちゃんのグッズの前でうろうろしやがって。転売か？　あ？"
+      "text": "おい、そこの帽子。さっきから、るんたんのグッズの前でうろうろと……。転売でござるか？",
+      "expression": "angry"
     },
     {
       "id": "a4",
@@ -49,20 +49,20 @@
     {
       "id": "h1",
       "speaker": "otaku",
-      "expression": "angry",
-      "text": "は？　なんだお前。"
+      "text": "む？　なんでござるか、おぬし。",
+      "expression": "angry"
     },
     {
       "id": "h2",
       "speaker": "otaku",
-      "expression": "grin",
-      "text": "……顔、覚えたからな。ライブのあと、裏口に来いよ。この町のルール、知ってるよな？"
+      "text": "……顔、覚えたでござる。ライブのあと、裏口に来るでござるよ。この町のルール、知っておろう？",
+      "expression": "grin"
     },
     {
       "id": "h3",
       "speaker": "otaku",
-      "expression": "angry",
-      "text": "……ちっ。"
+      "text": "……ふん。",
+      "expression": "angry"
     },
     {
       "id": "h4",

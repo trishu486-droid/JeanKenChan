@@ -4,7 +4,7 @@
     {
       "id": "q2",
       "speaker": "player",
-      "text": "広場の真ん中で、スマホに手、振ってるやつがいる。",
+      "text": "あ、しゃるだ。また撮ってる。",
       "background": "street_square",
       "music": "date_lively"
     },
@@ -23,7 +23,7 @@
     {
       "id": "q5",
       "speaker": "player",
-      "text": "駅前カップで司会してたやつだよ。動画を撮ってるみたいだな。",
+      "text": "しゃるって配信者。動画撮ってるんだよ。",
       "flagsRequired": [
         "met_shal"
       ]

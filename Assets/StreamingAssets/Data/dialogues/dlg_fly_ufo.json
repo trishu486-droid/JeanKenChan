@@ -4,8 +4,8 @@
     {
       "id": "u1",
       "speaker": "fly",
+      "text": "……そろそろだ。いくぞ。",
       "expression": "normal",
-      "text": "土曜の22時前。……いくぞ。",
       "background": "touge"
     },
     {
@@ -90,12 +90,7 @@
       "id": "u16",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "……見なかったことにしようぜ。"
-    },
-    {
-      "id": "u17",
-      "speaker": "player",
-      "text": "（それきり、土曜の夜に山が光ることはなかった）",
+      "text": "……見なかったことにしようぜ。",
       "end": true
     }
   ]

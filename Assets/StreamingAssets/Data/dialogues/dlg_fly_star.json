@@ -2,16 +2,10 @@
   "id": "dlg_fly_star",
   "nodes": [
     {
-      "id": "s1",
-      "speaker": "fly",
-      "expression": "smirk",
-      "text": "よう。",
-      "background": "touge"
-    },
-    {
       "id": "s2",
       "speaker": "fly",
-      "text": "おっ、{player}か。来たな。"
+      "text": "おっ、{player}か。来たな。",
+      "background": "touge"
     },
     {
       "id": "s3",

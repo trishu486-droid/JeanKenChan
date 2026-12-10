@@ -82,7 +82,8 @@
       "id": "h6",
       "speaker": "player",
       "text": "星見総合病院の、この部屋か。……中から、声がする。",
-      "background": "hospital_room"
+      "background": "hospital_room",
+      "transition": "dash"
     },
     {
       "id": "h7",

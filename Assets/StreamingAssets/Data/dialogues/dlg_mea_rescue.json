@@ -84,7 +84,8 @@
       "id": "r15",
       "speaker": "player",
       "text": "……とりあえず、今夜はうちに隠れてろ。",
-      "background": "room_night"
+      "background": "room_night",
+      "transition": "dash"
     },
     {
       "id": "r16",

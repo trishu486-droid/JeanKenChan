@@ -2,17 +2,11 @@
   "id": "dlg_run_otaku",
   "nodes": [
     {
-      "id": "a1",
-      "speaker": "otaku",
-      "expression": "grin",
-      "text": "よう。待ってたぜ。",
-      "background": "denkigai_alley"
-    },
-    {
       "id": "a2",
       "speaker": "otaku",
+      "text": "来たでござるな。転売屋の味方。",
       "expression": "grin",
-      "text": "来たな。転売屋の味方。"
+      "background": "denkigai_alley"
     },
     {
       "id": "a3",
@@ -22,8 +16,8 @@
     {
       "id": "a4",
       "speaker": "otaku",
-      "expression": "angry",
-      "text": "うるせえ。ジャンブレで決めようぜ。負けたほうが、二度とグッズ売り場に近づかない。"
+      "text": "問答無用でござる。ジャンブレで決めるでござるよ。負けたほうが、二度とグッズ売り場に近づかない。",
+      "expression": "angry"
     }
   ]
 }

@@ -166,6 +166,35 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 場面転換のダッシュを読める()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_dash.json", @"{
+              ""id"": ""dlg_dash"",
+              ""nodes"": [
+                { ""id"": ""a"", ""text"": ""1"" },
+                { ""id"": ""b"", ""text"": ""2"", ""background"": ""riverbank"", ""transition"": ""dash"" }
+              ]
+            }");
+
+            Assert.That(GameDatabaseLoader.Load(source).Dialogue("dlg_dash").Nodes[1].Transition, Is.EqualTo("dash"));
+        }
+
+        [Test]
+        public void 背景の無いノードに場面転換を書くと例外になる()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_dash.json", @"{
+              ""id"": ""dlg_dash"",
+              ""nodes"": [
+                { ""id"": ""a"", ""text"": ""1"", ""transition"": ""dash"" }
+              ]
+            }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("background"));
+        }
+
+        [Test]
         public void 行き先の親エリアが無いと例外になる()
         {
             var source = new MemoryDataSource().Add("places.json", @"[

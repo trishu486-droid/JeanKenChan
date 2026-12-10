@@ -43,6 +43,16 @@ namespace JeanKenChan.Core.Dialogue
         public string Background { get; set; }
 
         /// <summary>
+        /// 背景を切り替えるときの演出（2026-12-10）。"dash" なら、ちび主人公ダッシュ（行き先へ移動するときと同じ）。
+        /// null ならいつものフェード。会話の途中で別の場所へ移るとき（ゲーセン → 河川敷 など）に "dash" を書く。
+        /// <see cref="Background"/> のあるノードにだけ書ける。
+        /// </summary>
+        public string Transition { get; set; }
+
+        /// <summary><see cref="Transition"/> に書ける値：ちび主人公ダッシュ。</summary>
+        public const string TransitionDash = "dash";
+
+        /// <summary>
         /// このノードを出したときに1回鳴らす効果音の id（<see cref="Progress.SeIds"/>）。null なら鳴らさない。
         /// </summary>
         public string Se { get; set; }

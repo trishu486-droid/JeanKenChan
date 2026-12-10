@@ -696,6 +696,19 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("\"notice\" のノードには \"speaker\" を書けません。", itemPath + " ノード \"" + nodeId + "\"");
                 }
 
+                var transition = JsonFields.OptionalString(nodeJson, "transition", itemPath);
+                if (transition != null)
+                {
+                    if (transition != DialogueNode.TransitionDash)
+                    {
+                        throw new DataLoadException("\"transition\" は \"dash\" だけ書けます。", itemPath + " ノード \"" + nodeId + "\"");
+                    }
+                    if (JsonFields.OptionalString(nodeJson, "background", itemPath) == null)
+                    {
+                        throw new DataLoadException("\"transition\" は \"background\" のあるノードにだけ書けます。", itemPath + " ノード \"" + nodeId + "\"");
+                    }
+                }
+
                 var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (jakecchiGuide.Count > 0 && choices.Count > 0)
                 {
@@ -711,6 +724,7 @@ namespace JeanKenChan.Core.Data
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),
+                    Transition = transition,
                     Se = se,
                     Ambience = ambience,
                     Music = music,

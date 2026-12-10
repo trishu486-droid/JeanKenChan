@@ -45,15 +45,53 @@
     {
       "id": "g8",
       "speaker": "player",
-      "text": "屋敷から、連れ出すしかない。……ご主人様は、犬が大好き、だったな。"
+      "text": "……でも、どうすりゃいい。あきに、かけてみるか。",
+      "call": "aki"
+    },
+    {
+      "id": "g9",
+      "speaker": "aki",
+      "text": "おう、どうした。",
+      "expression": "normal"
     },
     {
       "id": "g10",
       "speaker": "player",
-      "text": "駅前広場で犬を連れてる配信者がいたな。……頼んでみるか。",
-      "flagsForbidden": [
-        "met_shal"
-      ],
+      "text": "めあが、屋敷に閉じこめられてる。……連れ出したい。"
+    },
+    {
+      "id": "g11",
+      "speaker": "aki",
+      "text": "……は？　屋敷から？　正面から行っても、門で止められて終わりだろ。",
+      "expression": "surprised"
+    },
+    {
+      "id": "g12",
+      "speaker": "aki",
+      "text": "その主人を、外に引っぱり出せりゃいいんだけどな。何か、弱いもんとかないのか。",
+      "expression": "serious"
+    },
+    {
+      "id": "g13",
+      "speaker": "player",
+      "text": "……犬だ。めあの主人、犬に目がないって言ってた。"
+    },
+    {
+      "id": "g14",
+      "speaker": "aki",
+      "text": "犬？　……じゃあ、犬で釣るしかねえな。あてはあるのか。",
+      "expression": "normal"
+    },
+    {
+      "id": "g15",
+      "speaker": "player",
+      "text": "ある。しゃるの、すず。"
+    },
+    {
+      "id": "g16",
+      "speaker": "aki",
+      "text": "あのすごい顔の犬か。……ははっ。それなら、主人も出てくるだろ。気をつけろよ。",
+      "expression": "grin",
       "end": true
     }
   ]

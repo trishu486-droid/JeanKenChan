@@ -1502,13 +1502,42 @@
       ],
       "flagsForbidden": [
         "ribbon_promise",
-        "ribbon_bad"
+        "ribbon_bad",
+        "ribbon_search_call"
       ],
       "affectionMin": null
     },
     "priority": 100,
     "dialogueId": "dlg_ribbon_search",
     "effects": {
+      "setFlags": [
+        "ribbon_search_call"
+      ]
+    }
+  },
+  {
+    "id": "ev_ribbon_found",
+    "type": "romance",
+    "heroine": "ribbon",
+    "place": "game_center",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_search_call"
+      ],
+      "flagsForbidden": [
+        "ribbon_promise",
+        "ribbon_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_ribbon_found",
+    "effects": {
+      "clearFlags": [
+        "ribbon_search_call"
+      ],
       "stamina": -10
     }
   },
@@ -3244,7 +3273,7 @@
     "type": "romance",
     "heroine": "mea",
     "timing": "date",
-    "place": "riverbank",
+    "place": "street_square",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -3256,11 +3285,12 @@
       ],
       "affectionMin": null
     },
-    "priority": 50,
+    "priority": 60,
     "dialogueId": "dlg_mea_dog",
     "effects": {
       "setFlags": [
-        "mea_dog_known"
+        "mea_dog_known",
+        "met_shal"
       ],
       "affection": {
         "mea": 4

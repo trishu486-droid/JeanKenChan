@@ -30,7 +30,8 @@
       "expression": "normal",
       "text": "……じゃ、一曲目。",
       "call": "end",
-      "background": "game_center"
+      "background": "game_center",
+      "transition": "dash"
     },
     {
       "id": "a6",
@@ -83,7 +84,7 @@
           }
         },
         {
-          "text": "りぼんなら大丈夫だろ。がんばれ",
+          "text": "大会まで時間ないんだろ。テーピングして、叩けよ",
           "next": "p1",
           "effects": {
             "affection": {
@@ -130,7 +131,7 @@
     {
       "id": "p2",
       "speaker": "player",
-      "text": "（あの夜も、りぼんは閉店まで叩き続けたらしい。手首を押さえながら）",
+      "text": "（……あの顔。たぶん、今夜も叩く）",
       "end": true
     },
     {

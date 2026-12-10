@@ -5,7 +5,8 @@
       "lime_ribbon"
     ],
     "forbiddenFlags": [
-      "ribbon_bad"
+      "ribbon_bad",
+      "ribbon_search_call"
     ],
     "callDialogueId": "dlg_ribbon_date_call",
     "spots": [

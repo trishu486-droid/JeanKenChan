@@ -14,15 +14,27 @@
       "text": "やあ。愛を、迎えに来たよ。"
     },
     {
-      "id": "h3",
+      "id": "h2b",
       "speaker": "player",
-      "text": "（黒いコートの男。……うしろに、あの黒い車が止まってる）"
+      "text": "……なんで、ここが分かった。"
+    },
+    {
+      "id": "h2c",
+      "speaker": "master",
+      "text": "門のカメラに、君の顔が映っていた。……犬と一緒にね。",
+      "expression": "normal"
+    },
+    {
+      "id": "h2d",
+      "speaker": "master",
+      "text": "顔さえ分かれば、あとは簡単だ。駅前の大会で、ずいぶん目立っているそうじゃないか。",
+      "expression": "smile"
     },
     {
       "id": "h4",
       "speaker": "master",
-      "expression": "normal",
-      "text": "君が、あの夜の犬の飼い主かな。……実に、いい犬だった。"
+      "text": "あの犬は、元気かな。……実に、いい犬だった。",
+      "expression": "normal"
     },
     {
       "id": "h5",

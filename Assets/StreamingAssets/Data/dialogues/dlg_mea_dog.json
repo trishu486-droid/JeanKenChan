@@ -3,37 +3,73 @@
   "nodes": [
     {
       "id": "g1",
-      "speaker": "player",
-      "text": "犬の散歩、多いな。この土手。",
-      "background": "riverbank"
+      "speaker": "shal",
+      "text": "はい、どうも〜！　しゃるずキッチン、今日はうちの子の紹介回です！",
+      "expression": "smile",
+      "background": "street_square"
     },
     {
       "id": "g2",
-      "speaker": "mea",
-      "expression": "casual_smile",
-      "text": "ふふっ。犬を見ると、ご主人様のこと思い出しちゃう。"
+      "speaker": "player",
+      "text": "……しゃるだ。足もとの犬、すごい顔してるな。"
     },
     {
       "id": "g3",
-      "speaker": "player",
-      "text": "あの貴族みたいな人？"
+      "speaker": "shal",
+      "text": "あっ、駅前カップのお兄さん！　……と、えっ、めあちゃん!?",
+      "expression": "surprised"
     },
     {
       "id": "g4",
       "speaker": "mea",
-      "expression": "casual_normal",
-      "text": "うん。ご主人様、犬が大好きなの。散歩中の犬を見つけると、車を止めて、なでに行っちゃうくらい。"
+      "text": "しーっ。今日はお休みの日だから。",
+      "expression": "casual_smile"
     },
     {
       "id": "g5",
-      "speaker": "mea",
-      "expression": "casual_normal",
-      "text": "犬の前でだけは、別の人みたいににこにこするんだ。……お屋敷では、飼わせてもらえないんだって。"
+      "speaker": "shal",
+      "text": "は、はい……！　あ、この子、すずちゃんです。顔はこんなですけど、女の子です！",
+      "expression": "smile"
     },
     {
       "id": "g6",
+      "speaker": "suzu",
+      "text": "……ぶふっ。",
+      "expression": "normal"
+    },
+    {
+      "id": "g7",
+      "speaker": "mea",
+      "text": "かわいい〜！　……ふふっ。犬を見ると、ご主人様のこと思い出しちゃう。",
+      "expression": "casual_smile"
+    },
+    {
+      "id": "g8",
       "speaker": "player",
-      "text": "へえ。意外だな。",
+      "text": "あの貴族みたいな人？"
+    },
+    {
+      "id": "g9",
+      "speaker": "mea",
+      "text": "うん。ご主人様、犬が大好きなの。散歩中の犬を見つけると、車を止めて、なでに行っちゃうくらい。",
+      "expression": "casual_normal"
+    },
+    {
+      "id": "g10",
+      "speaker": "mea",
+      "text": "犬の前でだけは、別の人みたいににこにこするんだ。……お屋敷では、飼わせてもらえないんだって。",
+      "expression": "casual_normal"
+    },
+    {
+      "id": "g11",
+      "speaker": "player",
+      "text": "へえ。意外だな。"
+    },
+    {
+      "id": "g12",
+      "speaker": "shal",
+      "text": "……今の話、聞かなかったことにしときます。ここ、カットで！",
+      "expression": "normal",
       "end": true
     }
   ]

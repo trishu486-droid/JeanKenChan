@@ -4,7 +4,7 @@
     {
       "id": "s0",
       "speaker": "player",
-      "text": "たぬきの人は、休憩は裏の『ぱすてる』で取るって言ってた。……張ってみるか。",
+      "text": "たぬきの人、休憩は『ぱすてる』で取るって言ってたな。……張ってみるか。",
       "background": "maid_cafe"
     },
     {
@@ -15,14 +15,15 @@
     {
       "id": "s2",
       "speaker": "player",
-      "text": "……来た。小柄なおじさん。たぬきの人だ。"
+      "text": "……来た。窓の外、たぬきの着ぐるみ。"
     },
     {
       "id": "s3",
       "speaker": "player",
-      "text": "（路地裏で着ぐるみを着て……電器店の裏口に、しゃがみこんだ）",
+      "text": "……店に入らないで、電器店の裏口に回った。",
       "se": "se_tanuki_sneak",
-      "background": "denkigai_alley"
+      "background": "denkigai_alley",
+      "transition": "dash"
     },
     {
       "id": "s4",

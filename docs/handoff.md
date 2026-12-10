@@ -626,6 +626,15 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **心の声**：主人公などのセリフを「（ ）」でくくった行がある。見た目は普通のセリフのままでよい（字の色を変えたいなら相談）
 - LIME の電話をかける場面の最初の行は「井上に、かけてみるか。」のような主人公の独り言にした（前は「井上に LIME で電話をかけた。」のナレーション）。かかってくる場面の最初の行も「……あきからだ。」にした。`call` の位置は変えていない
 
+### 38. 会話の途中の場面転換をダッシュに・りぼんの話を2つに分けた（2026-12-10。データと Core はスマホ側で直した。PC 側で出し方を作ってほしい）
+- 会話のノードに `"transition": "dash"` を書けるようにした（Core の `DialogueNode.Transition`、値は `DialogueNode.TransitionDash`。`background` のあるノードにだけ書ける）。**`dash` のときは、いつものフェード（9）ではなく、行き先に移動するときと同じ「ちび主人公ダッシュ」で背景を替えて**ほしい（`se_scene` も鳴らす）。本人「場面移動のちび主人公が走って画面切り替えるのを使おう。ほかも同じところはその方式で」
+- 今書いたところ：`dlg_aki_tour` t3・t9、`dlg_cup_champion` c4、`dlg_inoue_article` n4、`dlg_mea_mother` m4、`dlg_mea_rescue` r15、`dlg_nana_hospital` h6、`dlg_ribbon_wrist` a5、`dlg_ribbon_found` y1・r1、`dlg_run_reveal` a6、`dlg_tanuki_stakeout` s3。時間が飛ぶところ（家に帰って夜になる、など）とプロローグはフェードのまま
+- りぼんを探す話を2つに分けた：`ev_ribbon_search`（電話だけ。後ろで音ゲーの曲が鳴っている。`ribbon_search_call` を立てる）→ 次にゲーセンへ行くと `ev_ribbon_found`（`dlg_ribbon_found`。ゲーセンでりぼんを見つけて言い合い → 探しに行く場所を選ぶ）
+- めあの `ev_mea_dog` を河川敷から駅前広場に移した（デートで、しゃるとすずに会う）。`met_shal` も立てる
+- `dlg_mea_grounded` の途中で、めあとの電話を切ったあと、あきに電話をかける（`call` が `mea` → `end` → `aki` と続く）。1つの会話で2回電話する形になるので、出し方を見てほしい
+- 留置所のワフワフさん（`dlg_wafu_visit`）の表情を全部 `inner`（中の人）にした。今の `wafuwafu_inner` は風船を持って座っている絵なので、面会室では少し合わないかもしれない（絵を足すかは本人が決める）
+- 欲しい効果音：**お店に入るときのドアのベル（カランコロン）**。めあのカフェに初めて入るところ（`dlg_mea_cafe` c1）に付けたい。`SeIds` に `se_door_bell` を足して `"se"` で付ける。音の素材は本人が決めて入れる。入るまでは付けていない
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
