@@ -3,13 +3,13 @@
   "nodes": [
     {
       "id": "m1",
-      "speaker": null,
-      "text": "デンキ街のファミレス。ゼミの課題をやりに入ると、窓際の席にメガネの女の子がいた。"
+      "speaker": "player",
+      "text": "ファミレスで課題、片付けちまうか。"
     },
     {
       "id": "m2",
-      "speaker": null,
-      "text": "同じゼミの井上だ。友達……と言っていいのか分からないけど、席が近くて、顔を合わせれば話す程度の仲。"
+      "speaker": "player",
+      "text": "（あ。窓際の席、同じゼミの井上だ。……ちゃんと話したこと、あんまりないけど）"
     },
     {
       "id": "m3",
@@ -24,13 +24,14 @@
     },
     {
       "id": "m5",
-      "speaker": null,
-      "text": "向かいに座って、課題を広げた。……が、一問目で手が止まった。"
+      "speaker": "player",
+      "text": "……一問目から、分かんねえ。"
     },
     {
       "id": "m5b",
-      "speaker": null,
-      "text": "三十分ほど固まっていると、井上が席を立って、茶色い飲み物を持って戻ってきた。"
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……ずっと固まってるけど。"
     },
     {
       "id": "m5c",
@@ -44,9 +45,20 @@
       "text": "え。……ほんとだ。助かる。"
     },
     {
-      "id": "m6",
+      "id": "m5e",
       "speaker": "player",
-      "text": "それ、何入ってんの。"
+      "text": "……で、それ。いつのまに持ってきたんだ、その茶色いの。"
+    },
+    {
+      "id": "m6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ドリンクバー。"
+    },
+    {
+      "id": "m6b",
+      "speaker": "player",
+      "text": "何入ってんの。"
     },
     {
       "id": "m7",
@@ -67,8 +79,8 @@
     },
     {
       "id": "m10",
-      "speaker": null,
-      "text": "ひと口もらった。……意外と、いける。"
+      "speaker": "player",
+      "text": "どれ。……ん。"
     },
     {
       "id": "m11",
@@ -83,8 +95,9 @@
     },
     {
       "id": "m13",
-      "speaker": null,
-      "text": "課題がひと段落したころ、井上が窓の外を見たまま言った。"
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……ねえ。"
     },
     {
       "id": "m14",

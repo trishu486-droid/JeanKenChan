@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "h1",
-      "text": "結局、焼き鳥は持ち帰りにして、俺の部屋で食べることになった。",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "焼き鳥、持ち帰りにして正解だったな。お前の部屋のほうが落ち着くわ。",
       "background": "room_night"
     },
     {
@@ -41,10 +43,6 @@
       "text": "そうだ、これ見ろよ。"
     },
     {
-      "id": "h7",
-      "text": "あきがジャケッチの画面をこっちに向けた。"
-    },
-    {
       "id": "h8",
       "speaker": "aki",
       "expression": "serious",
@@ -69,7 +67,8 @@
     },
     {
       "id": "h12",
-      "text": "こうして、何も持っていない夏休みが始まった。",
+      "speaker": "player",
+      "text": "（何も持ってない夏休みが、始まった）",
       "end": true
     }
   ]

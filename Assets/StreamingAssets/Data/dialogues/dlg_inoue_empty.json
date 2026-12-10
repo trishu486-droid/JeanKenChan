@@ -2,15 +2,11 @@
   "id": "dlg_inoue_empty",
   "nodes": [
     {
-      "id": "e1",
-      "text": "ファミレスの窓際の席が、空いている。",
-      "background": "family_restaurant"
-    },
-    {
       "id": "e2",
       "speaker": "player",
       "text": "……井上、今日も来てないのか。",
-      "end": true
+      "end": true,
+      "background": "family_restaurant"
     }
   ]
 }

@@ -3,12 +3,14 @@
   "nodes": [
     {
       "id": "s1",
-      "text": "裏通りのジャンク屋は、シャッターが下りていた。『しばらく休業します』の張り紙。",
+      "speaker": "player",
+      "text": "シャッター、下りてる。『しばらく休業します』か。",
       "background": "denkigai_alley"
     },
     {
       "id": "s2",
-      "text": "ノックしても、誰も出てこなかった。",
+      "speaker": "player",
+      "text": "……誰もいないみたいだ。",
       "end": true
     }
   ]

@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "t1",
-      "speaker": null,
-      "text": "ファミレスの窓際。井上と向かい合って、黙々と課題を進める。"
+      "speaker": "player",
+      "text": "……よし、次の問題。"
     },
     {
       "id": "t2",

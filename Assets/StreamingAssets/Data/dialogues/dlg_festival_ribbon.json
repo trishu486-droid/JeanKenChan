@@ -3,8 +3,14 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "夏祭りの夜。りぼんは浴衣ではなく、いつものパーカーで来た。"
+      "speaker": "player",
+      "text": "浴衣じゃないんだな。"
+    },
+    {
+      "id": "a1b",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……パーカーが、いちばん動きやすい。"
     },
     {
       "id": "a2",
@@ -20,8 +26,8 @@
     },
     {
       "id": "a4",
-      "speaker": null,
-      "text": "射的の屋台で、彼女は一発も外さなかった。"
+      "speaker": "player",
+      "text": "射的、一発も外してない……。"
     }
   ]
 }

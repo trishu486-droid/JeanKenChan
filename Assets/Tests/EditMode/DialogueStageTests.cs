@@ -33,6 +33,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 名前の無い声が話しても立ち絵はそのまま()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("nana", "smile"));
+
+            stage.Show(Line("kids"));
+
+            Assert.That(stage.PortraitCharacterId, Is.EqualTo("nana"));
+            Assert.That(stage.PortraitExpression, Is.EqualTo("smile"));
+            Assert.That(stage.SpeakerId, Is.EqualTo("kids"));
+        }
+
+        [Test]
         public void 主人公が話しても立ち絵はそのままで顔アイコンが出る()
         {
             var stage = new DialogueStage();

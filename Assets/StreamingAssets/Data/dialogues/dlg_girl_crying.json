@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "g1",
-      "text": "デンキ街。いつもの場所で、風船の女の子が泣いていた。",
+      "speaker": "girl",
+      "expression": "sad",
+      "text": "……ひっく。……ひっく。",
       "background": "denkigai"
     },
     {

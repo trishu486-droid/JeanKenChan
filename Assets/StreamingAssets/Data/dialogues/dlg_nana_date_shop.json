@@ -2,16 +2,12 @@
   "id": "dlg_nana_date_shop",
   "nodes": [
     {
-      "id": "s1",
-      "text": "なーちゃんと、アニメショップの店先のガチャを回した。",
-      "background": "anime_shop",
-      "music": "date_lively"
-    },
-    {
       "id": "s2",
       "speaker": "nana",
       "expression": "smile",
-      "text": "見て見て、レアだよ！　……あ、これはほんとにレアだから。嘘じゃないから。"
+      "text": "見て見て、レアだよ！　……あ、これはほんとにレアだから。嘘じゃないから。",
+      "background": "anime_shop",
+      "music": "date_lively"
     },
     {
       "id": "s3",
@@ -20,7 +16,8 @@
     },
     {
       "id": "s4",
-      "text": "店の中に、来年の夏に始まるアニメのポスターが貼ってあった。"
+      "speaker": "player",
+      "text": "お、あのポスター。来年の夏に始まるアニメだって。"
     },
     {
       "id": "s5",
@@ -35,7 +32,9 @@
     },
     {
       "id": "s7",
-      "text": "なーちゃんは、ポスターから目をそらして、カプセルを強くにぎった。",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "…………。",
       "end": true
     }
   ]

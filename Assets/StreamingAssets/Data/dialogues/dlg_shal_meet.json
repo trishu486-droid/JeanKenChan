@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "駅前広場で、スマホに向かって手を振っている青年がいる。"
+      "speaker": "player",
+      "text": "広場でスマホに手、振ってるやつがいる。"
     },
     {
       "id": "a2",
@@ -20,8 +20,9 @@
     },
     {
       "id": "a4",
-      "speaker": null,
-      "text": "目が合った。"
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……あっ。"
     },
     {
       "id": "a5",

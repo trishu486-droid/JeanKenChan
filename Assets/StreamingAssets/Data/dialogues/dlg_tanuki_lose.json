@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "l1",
+      "speaker": "player",
+      "text": "……いない。路地の奥に、消えた。",
       "se": "se_run_away",
-      "text": "気づいたときには、着ぐるみは路地の奥へ消えていた。",
       "background": "denkigai_alley"
     },
     {
@@ -14,6 +15,7 @@
     },
     {
       "id": "l3",
+      "speaker": "player",
       "text": "まだ間に合うかもしれない。また『ぱすてる』で張ろう。",
       "end": true
     }

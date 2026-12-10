@@ -2,15 +2,11 @@
   "id": "dlg_tournament_semi_inoue",
   "nodes": [
     {
-      "id": "s1",
-      "text": "53日目。RSPトーナメント準決勝。",
-      "background": "arena"
-    },
-    {
       "id": "s2",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "準決勝です！　えー、組み合わせの変更により……ここで王者が登場しますー！"
+      "text": "準決勝です！　えー、組み合わせの変更により……ここで王者が登場しますー！",
+      "background": "arena"
     },
     {
       "id": "s3",

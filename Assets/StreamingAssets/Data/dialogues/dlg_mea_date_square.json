@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "q1",
-      "text": "めあと、駅前広場の野良試合を見た。",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "野良試合、見てこ。……ほら、あの人。",
       "background": "street_square",
       "music": "date_lively"
     },

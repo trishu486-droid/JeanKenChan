@@ -3,27 +3,31 @@
   "nodes": [
     {
       "id": "s0",
-      "speaker": null,
-      "text": "休憩は裏の『ぱすてる』で取る。たぬきの人は、前にそう言っていた。",
+      "speaker": "player",
+      "text": "たぬきの人は、休憩は裏の『ぱすてる』で取るって言ってた。……張ってみるか。",
       "background": "maid_cafe"
     },
     {
       "id": "s1",
-      "text": "『メイドカフェ ぱすてる』の窓ぎわの席で、オムライスを食べながら張り込んだ。"
+      "speaker": "player",
+      "text": "オムライス、うまい。……張り込み中だけど。"
     },
     {
       "id": "s2",
-      "text": "夜。小柄なおじさんがひとりで入ってきて、オムライスを食べて、出ていった。……たぬきの人だ。"
+      "speaker": "player",
+      "text": "……来た。小柄なおじさん。たぬきの人だ。"
     },
     {
       "id": "s3",
+      "speaker": "player",
+      "text": "（路地裏で着ぐるみを着て……電器店の裏口に、しゃがみこんだ）",
       "se": "se_tanuki_sneak",
-      "text": "後をつけると、おじさんは路地裏で着ぐるみを着て、電器店の裏口にしゃがみこんだ。",
       "background": "denkigai_alley"
     },
     {
       "id": "s4",
-      "text": "着ぐるみの目が、青く光っている。"
+      "speaker": "player",
+      "text": "……目が、青く光ってる。"
     },
     {
       "id": "s5",
@@ -33,8 +37,8 @@
     {
       "id": "s6",
       "speaker": "wafuwafu",
-      "expression": "blank",
-      "text": "……ハイ。……ブヒンヲ、アツメル。"
+      "text": "……ハイ。……ブヒンヲ、アツメル、ノデス。",
+      "expression": "blank"
     },
     {
       "id": "s7",
@@ -43,13 +47,14 @@
     },
     {
       "id": "s8",
-      "text": "着ぐるみがこっちを向いた。腕のジャケッチが、勝手に光り出す。"
+      "speaker": "player",
+      "text": "……ジャケッチが、勝手に光ってる！？"
     },
     {
       "id": "s9",
       "speaker": "wafuwafu",
+      "text": "……ジャマハ、サセナイ、ノデス。",
       "expression": "blank",
-      "text": "……ジャマヲ、スルナ。",
       "end": true
     }
   ]

@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "q1",
-      "text": "39日目。RSPトーナメント予選の会場は、市民体育館だった。",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "着いたぞ。市民体育館。ここが予選の会場だ。",
       "background": "street_square"
     },
     {
@@ -20,7 +22,8 @@
     },
     {
       "id": "q4",
-      "text": "ブロックのいちばん奥。予選決勝で当たるかもしれない名前に、見覚えがあった。"
+      "speaker": "player",
+      "text": "……奥のブロック。見覚えのあるやつがいる。"
     },
     {
       "id": "q5",

@@ -3,29 +3,34 @@
   "nodes": [
     {
       "id": "w1",
+      "speaker": "wafuwafu",
+      "expression": "inner",
+      "text": "…………。",
       "se": "se_fall",
-      "text": "着ぐるみは、その場にへたりこんだ。目の青い光が、ふっと消える。",
       "background": "denkigai_alley"
     },
     {
       "id": "w2",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "……あれ。……ここは、どこだ。"
+      "text": "……あれ。……ここは、どこなのです。",
+      "expression": "sad"
     },
     {
       "id": "w3",
-      "text": "サイレンが近づいてくる。誰かが通報したらしい。"
+      "speaker": "player",
+      "text": "サイレン……。誰か、通報したのか。"
     },
     {
       "id": "w4",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "……そうか。俺が、やってたのか。"
+      "text": "……そうか。わたしが、やっていたのですね。",
+      "expression": "sad"
     },
     {
       "id": "w5",
-      "text": "たぬきの人は、逃げずにパトカーを待っていた。",
+      "speaker": "wafuwafu",
+      "expression": "sad",
+      "text": "……逃げないのです。ここで、待つのです。",
       "end": true
     }
   ]

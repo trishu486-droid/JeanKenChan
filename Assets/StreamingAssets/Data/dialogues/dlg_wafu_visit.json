@@ -3,30 +3,32 @@
   "nodes": [
     {
       "id": "v1",
-      "text": "朝。留置所の面会室。",
+      "speaker": "player",
+      "text": "……ここが、留置所の面会室か。",
       "background": "detention_room"
     },
     {
       "id": "v2",
-      "text": "ガラスの向こうに、着ぐるみを脱いだ小柄なおじさんが座っていた。"
+      "speaker": "player",
+      "text": "ガラスの向こう。……着ぐるみを脱ぐと、ほんとに普通のおじさんだ。"
     },
     {
       "id": "v3",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "……あんたか。大人で面会に来たのは、あんたくらいだ。"
+      "text": "……あなたでしたか。大人で面会に来たのは、あなたくらいなのです。",
+      "expression": "sad"
     },
     {
       "id": "v4",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "気づいたら、部品を盗んでた。何に使うのかも、分からない。"
+      "text": "気づいたら、部品を盗んでいたのです。何に使うのかも、分からないのです。",
+      "expression": "sad"
     },
     {
       "id": "v5",
       "speaker": "wafuwafu",
-      "expression": "blank",
-      "text": "ひとつだけ覚えてる。峠の上で、光る奴とじゃんけんをした。……手を全部読まれて、負けた。"
+      "text": "ひとつだけ覚えているのです。峠の上で、光るものとじゃんけんをしたのです。……手を全部読まれて、負けたのです。",
+      "expression": "blank"
     },
     {
       "id": "v6",
@@ -36,8 +38,8 @@
     {
       "id": "v7",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "ああ。何を出しても、出す前に分かってるみたいだった。そのあとのことは、覚えてない。"
+      "text": "はい。何を出しても、出す前に分かっているみたいだったのです。そのあとのことは、覚えていないのです。",
+      "expression": "sad"
     },
     {
       "id": "v8",
@@ -47,14 +49,14 @@
     {
       "id": "v9",
       "speaker": "wafuwafu",
-      "expression": "sad",
-      "text": "……わからない。"
+      "text": "……分からないのです。",
+      "expression": "sad"
     },
     {
       "id": "v10",
       "speaker": "wafuwafu",
+      "text": "あの子に、じゃんけんの練習をさぼらないように、言っておいてほしいのです。",
       "expression": "normal",
-      "text": "あの子に、じゃんけんの練習、さぼるなって言っといてくれ。",
       "end": true
     }
   ]

@@ -3,21 +3,19 @@
   "nodes": [
     {
       "id": "a1",
-      "text": "今日は、前と別の音ゲーで遊んでみた。"
+      "speaker": "player",
+      "text": "今日は、前と違う音ゲーにしてみるか。"
     },
     {
       "id": "a2",
-      "text": "ランキングの1位は、ここでも「RIBBONBONBORI」。"
+      "speaker": "player",
+      "text": "ここでも1位は「RIBBONBONBORI」か。"
     },
     {
       "id": "a3",
       "speaker": "ribbon",
       "expression": "normal",
       "text": "……このあいだの、おにーさん。"
-    },
-    {
-      "id": "a4",
-      "text": "隣の台に、私服のあの店員が座っていた。"
     },
     {
       "id": "a5",
@@ -43,12 +41,13 @@
     },
     {
       "id": "a9",
-      "text": "彼女はコインを入れて、いちばん難しい曲を選んだ。叩き終わると、ランキングの1位の欄が光る。RIBBONBONBORI。"
+      "speaker": "player",
+      "text": "……一番難しい曲だ。……え、ランキングの1位が光った。RIBBONBONBORI……。"
     },
     {
       "id": "a10",
       "speaker": "player",
-      "text": "……えっ。",
+      "text": "……えっ。あんたが？",
       "choices": [
         {
           "text": "すげえ。どうやったら、そんなふうに叩けるんだ？",
@@ -73,31 +72,27 @@
     {
       "id": "g1",
       "speaker": "ribbon",
-      "expression": "normal",
-      "text": "……見えてるだけ。譜面が、全部。……蝶野 結。りぼんでいい。"
+      "text": "……見えてるだけ。譜面が、全部。",
+      "expression": "normal"
     },
     {
       "id": "g2",
       "speaker": "ribbon",
+      "text": "呼ぶなら、りぼんでいい。",
       "expression": "normal",
-      "text": "後ろのは……まあ、気にしないで。",
       "end": true
     },
     {
       "id": "h1",
       "speaker": "ribbon",
-      "expression": "normal",
-      "text": "……悔しいって思える人は、伸びるよ。蝶野 結。りぼんでいい。"
+      "text": "……悔しいって思える人は、伸びるよ。",
+      "expression": "normal"
     },
     {
       "id": "h2",
       "speaker": "ribbon",
+      "text": "呼ぶなら、りぼんでいい。",
       "expression": "serious",
-      "text": "後ろのは、気にしないで。……って言ったら、気にしないでくれる？"
-    },
-    {
-      "id": "h3",
-      "text": "それきり、彼女は次の曲を選んだ。",
       "end": true
     }
   ]

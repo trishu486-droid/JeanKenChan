@@ -2,20 +2,17 @@
   "id": "dlg_nana_date_square",
   "nodes": [
     {
-      "id": "q1",
-      "text": "なーちゃんと、駅前広場をぶらついた。",
+      "id": "q2",
+      "speaker": "player",
+      "text": "広場の真ん中で、スマホに手、振ってるやつがいる。",
       "background": "street_square",
       "music": "date_lively"
     },
     {
-      "id": "q2",
-      "text": "広場の真ん中で、青年がスマホに向かって手を振っている。"
-    },
-    {
       "id": "q3",
       "speaker": "shal",
-      "expression": "smile",
-      "text": "はい、どうも〜！　しゃるずキッチンでおなじみ、しゃるです！　今日は『駅前のハトとじゃんけんしてみた』です！"
+      "text": "はい、どうも〜！　しゃるずキッチンでおなじみ、しゃるです！　今日は『インキャと見るおれんち』、駅前で同時視聴です！",
+      "expression": "smile"
     },
     {
       "id": "q4",

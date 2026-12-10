@@ -2,15 +2,11 @@
   "id": "dlg_tournament_semi",
   "nodes": [
     {
-      "id": "s1",
-      "text": "53日目。RSPトーナメント準決勝。",
-      "background": "arena"
-    },
-    {
       "id": "s2",
       "speaker": "shal",
       "expression": "smile",
-      "text": "準決勝です！　ここを勝てば、王者の待つ決勝ですよ〜！"
+      "text": "準決勝です！　ここを勝てば、王者の待つ決勝ですよ〜！",
+      "background": "arena"
     },
     {
       "id": "s3",
@@ -20,7 +16,8 @@
     },
     {
       "id": "s4",
-      "text": "白衣の男が、タブレットを持ったまま台に上がった。予選の出口にいた男だ。"
+      "speaker": "player",
+      "text": "……あの白衣。予選の出口にいた人だ。"
     },
     {
       "id": "s5",

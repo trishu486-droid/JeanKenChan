@@ -42,7 +42,8 @@
     },
     {
       "id": "l8",
-      "text": "めあと LIME を交換した。",
+      "notice": true,
+      "text": "めあと LIME を交換した",
       "se": "se_exp_up",
       "end": true
     }

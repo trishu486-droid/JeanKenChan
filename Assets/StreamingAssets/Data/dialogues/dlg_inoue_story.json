@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "s1",
-      "text": "閉店間際のファミレス。今日はなぜか、井上の方から話しかけてきた。",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……ねえ。",
       "background": "family_restaurant"
     },
     {
@@ -65,7 +67,8 @@
     },
     {
       "id": "x2",
-      "text": "井上はそれ以上、何も聞かなかった。",
+      "speaker": "player",
+      "text": "……。",
       "end": true
     },
     {
@@ -93,7 +96,8 @@
     },
     {
       "id": "g5",
-      "text": "井上が声を出して笑うのを、はじめて見た。"
+      "speaker": "player",
+      "text": "（井上が声出して笑うの、はじめて見た）"
     },
     {
       "id": "g6",

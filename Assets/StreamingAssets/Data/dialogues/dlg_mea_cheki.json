@@ -2,15 +2,11 @@
   "id": "dlg_mea_cheki",
   "nodes": [
     {
-      "id": "k1",
-      "text": "水曜のメイドカフェ。",
-      "background": "maid_cafe"
-    },
-    {
       "id": "k2",
       "speaker": "mea",
       "expression": "normal",
-      "text": "……またきたの？　お兄さん。"
+      "text": "……またきたの？　お兄さん。",
+      "background": "maid_cafe"
     },
     {
       "id": "k3",

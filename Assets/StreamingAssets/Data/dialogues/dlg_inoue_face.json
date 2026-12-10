@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "f1",
-      "text": "最初に会ったファミレス。窓際の席に、井上がいた。",
+      "speaker": "player",
+      "text": "……いた。",
       "background": "family_restaurant"
     },
     {
@@ -74,7 +75,9 @@
     },
     {
       "id": "b3",
-      "text": "それきり、井上はファミレスに来なくなった。大学で会っても、目を合わせなくなった。",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "……もう、ここには来ない。",
       "end": true
     },
     {
@@ -85,7 +88,9 @@
     },
     {
       "id": "x2",
-      "text": "井上は、メガネをかけ直した。その奥の目は、もう何も見ていないようだった。",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "…………。",
       "end": true
     },
     {
@@ -124,7 +129,9 @@
     },
     {
       "id": "g7",
-      "text": "井上はしばらく、自分の右手を見つめていた。",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "……この手、まだ覚えてるかな。",
       "end": true
     }
   ]

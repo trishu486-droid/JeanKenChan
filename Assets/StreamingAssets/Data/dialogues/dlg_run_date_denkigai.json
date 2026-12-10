@@ -2,15 +2,11 @@
   "id": "dlg_run_date_denkigai",
   "nodes": [
     {
-      "id": "a1",
-      "text": "るいとデンキ街をぶらついた。",
-      "music": "date_lively"
-    },
-    {
       "id": "a2",
-      "speaker": null,
+      "speaker": "rui",
       "expression": "smile",
-      "text": "アニメショップの、るんの新しいアクスタの前で、るいが足を止めた。"
+      "text": "……あ。るんの、新しいアクスタ。",
+      "music": "date_lively"
     },
     {
       "id": "a3",

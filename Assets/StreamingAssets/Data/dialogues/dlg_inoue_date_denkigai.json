@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "d1",
-      "text": "井上と、デンキ街の本屋をぶらついた。",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……本屋は、好き。静かだから。",
       "background": "denkigai",
       "music": "date_lively"
     },

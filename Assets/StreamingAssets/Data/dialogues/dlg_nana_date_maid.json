@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "m1",
-      "text": "なーちゃんと、メイドカフェ『ぱすてる』でオムライスを食べた。",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "いただきまーす！　ここのオムライス、ケチャップでハート描いてくれるんだよ。",
       "background": "maid_cafe",
       "music": "date_lively"
     },

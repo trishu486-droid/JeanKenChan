@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "w1",
-      "text": "デンキ街。今日もたぬきの着ぐるみが風船を配っている。",
+      "speaker": "wafuwafu",
+      "expression": "happy",
+      "text": "ワフワフ〜！　風船なのです〜！",
       "background": "denkigai"
     },
     {
@@ -14,8 +16,8 @@
     {
       "id": "w3",
       "speaker": "wafuwafu",
-      "expression": "cold",
-      "text": "……暑い。"
+      "text": "……暑いのです。",
+      "expression": "cold"
     },
     {
       "id": "w4",
@@ -25,12 +27,14 @@
     {
       "id": "w5",
       "speaker": "wafuwafu",
-      "expression": "cold",
-      "text": "これを着てると、子どもが寄ってくる。……大人は寄ってこないはずなんだがな。"
+      "text": "これを着ていると、子どもが寄ってくるのです。……大人は、寄ってこないはずなのですが。",
+      "expression": "cold"
     },
     {
       "id": "w6",
-      "text": "それきり何も言わなかったけど、追い払われもしなかった。",
+      "speaker": "wafuwafu",
+      "expression": "cold",
+      "text": "…………。",
       "end": true
     }
   ]

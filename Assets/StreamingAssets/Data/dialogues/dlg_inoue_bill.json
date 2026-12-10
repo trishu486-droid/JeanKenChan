@@ -2,9 +2,32 @@
   "id": "dlg_inoue_bill",
   "nodes": [
     {
-      "id": "b1",
-      "text": "ファミレスで、また井上と課題をやった。終わってみると、テーブルに伝票が一枚。",
+      "id": "b0a",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……終わった。",
       "background": "family_restaurant"
+    },
+    {
+      "id": "b0b",
+      "speaker": "player",
+      "text": "こっちも、やっと。……井上がいなかったら、あと三時間はかかってたな。"
+    },
+    {
+      "id": "b0c",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "三時間じゃ済まないと思う。"
+    },
+    {
+      "id": "b0d",
+      "speaker": "player",
+      "text": "ひでえ。……でも、ほんとに助かった。"
+    },
+    {
+      "id": "b1",
+      "speaker": "player",
+      "text": "さて、と。伝票、一枚か。"
     },
     {
       "id": "b2",
@@ -13,12 +36,14 @@
     },
     {
       "id": "b3",
-      "text": "井上のペンが、ぴたりと止まった。"
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "…………。"
     },
     {
       "id": "b4",
       "speaker": "player",
-      "text": "……いや、いいや。課題に付き合ってくれたし、ここは俺がおごるよ。"
+      "text": "……いや、やっぱいいや。課題に付き合ってくれたし、ここは俺がおごる。"
     },
     {
       "id": "b5",
@@ -46,7 +71,8 @@
     },
     {
       "id": "b9",
-      "text": "井上と LIME を交換した。",
+      "notice": true,
+      "text": "井上と LIME を交換した",
       "end": true
     }
   ]

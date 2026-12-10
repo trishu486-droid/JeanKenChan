@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "c1",
-      "text": "なーちゃんに LIME で電話をかけた。",
+      "speaker": "player",
+      "text": "なーちゃんに、かけてみるか。",
       "call": "nana"
     },
     {

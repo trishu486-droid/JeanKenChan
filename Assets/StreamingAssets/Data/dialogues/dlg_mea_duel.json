@@ -2,15 +2,11 @@
   "id": "dlg_mea_duel",
   "nodes": [
     {
-      "id": "d1",
-      "text": "次の朝。屋敷の門の前で、ご主人様が待っていた。",
-      "background": "mansion"
-    },
-    {
       "id": "d2",
       "speaker": "master",
       "expression": "normal",
-      "text": "逃げずに来たね。……では、始めようか。"
+      "text": "逃げずに来たね。……では、始めようか。",
+      "background": "mansion"
     },
     {
       "id": "d3",

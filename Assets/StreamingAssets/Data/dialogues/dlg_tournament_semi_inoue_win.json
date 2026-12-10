@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "w1",
-      "text": "王者が、膝をついた。",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "……っ。",
       "background": "arena"
     },
     {

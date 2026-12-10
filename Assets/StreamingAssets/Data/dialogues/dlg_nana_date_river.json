@@ -2,20 +2,17 @@
   "id": "dlg_nana_date_river",
   "nodes": [
     {
-      "id": "r1",
-      "text": "なーちゃんと、河原の土手を歩いた。",
+      "id": "r2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ねえ、ジャンブレしよ！　負けたほうがアイスおごりね！",
       "background": "riverbank",
       "music": "date"
     },
     {
-      "id": "r2",
-      "speaker": "nana",
-      "expression": "smile",
-      "text": "ねえ、ジャンブレしよ！　負けたほうがアイスおごりね！"
-    },
-    {
       "id": "r3",
-      "text": "何本か勝負して、結局アイスは2本とも俺が買った。"
+      "speaker": "player",
+      "text": "……なんで全部負けるんだ、俺。アイス2本、買ってくる。"
     },
     {
       "id": "r4",

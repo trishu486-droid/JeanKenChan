@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "a1",
-      "text": "ライブのあと。ライブハウスの裏口に、あの客が待っていた。",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "よう。待ってたぜ。",
       "background": "denkigai_alley"
     },
     {

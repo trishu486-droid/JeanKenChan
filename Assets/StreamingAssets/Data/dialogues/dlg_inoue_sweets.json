@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "s1",
-      "text": "井上に連れられて、デンキ街の路地裏の小さなカフェに入った。",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ここ。路地裏の、小さいカフェ。",
       "background": "denkigai"
     },
     {
@@ -25,7 +27,9 @@
     },
     {
       "id": "s5",
-      "text": "メガネの奥の目が、ゼミで見るよりずっとやわらかかった。",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "……なに。じっと見ないで。",
       "end": true
     }
   ]

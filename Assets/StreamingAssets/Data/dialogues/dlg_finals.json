@@ -3,13 +3,14 @@
   "nodes": [
     {
       "id": "f1",
-      "background": "arena",
-      "speaker": null,
-      "text": "RSPトーナメント決勝。会場は、夏休みの終わりとは思えない熱気だった。"
+      "speaker": "player",
+      "text": "すごい熱気だ。……これが、決勝か。",
+      "background": "arena"
     },
     {
       "id": "pf1",
-      "text": "客席の一角が、ピンク色に光っていた。うちわに書かれているのは、『王子♡』じゃない。『{player}♡』だ。",
+      "speaker": "player",
+      "text": "……あのピンクのうちわ、『王子♡』じゃない。『{player}♡』って書いてある。",
       "flagsRequired": [
         "prince_fanclub"
       ]
@@ -42,7 +43,8 @@
     },
     {
       "id": "pf5",
-      "text": "「キャーーー！！　王子ーー！！　……と、{player}ーー！！」",
+      "speaker": "crowd",
+      "text": "キャーーー！！　王子ーー！！　……と、{player}ーー！！",
       "flagsRequired": [
         "prince_fanclub"
       ]

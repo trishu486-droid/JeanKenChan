@@ -117,5 +117,25 @@
     "id": "kazumi",
     "name": "数見",
     "fullName": "数見 理（かずみ おさむ）"
+  },
+  {
+    "id": "kids",
+    "name": "子どもたち"
+  },
+  {
+    "id": "crowd",
+    "name": "観客"
+  },
+  {
+    "id": "regular",
+    "name": "常連"
+  },
+  {
+    "id": "doctor",
+    "name": "医者"
+  },
+  {
+    "id": "newscaster",
+    "name": "アナウンサー"
   }
 ]

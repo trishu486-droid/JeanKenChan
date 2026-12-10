@@ -3,13 +3,13 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "音ゲーの台に座って、一曲やってみた。……ランク外。三回やって、三回ともランク外だった。"
+      "speaker": "player",
+      "text": "……ランク外。三回やって、三回とも。"
     },
     {
       "id": "a2",
-      "speaker": null,
-      "text": "ため息をついたところで、台のそばを通りかかったパーカーの背中に気づいた。"
+      "speaker": "player",
+      "text": "（あ。あのパーカー……）"
     },
     {
       "id": "a3",
@@ -91,8 +91,9 @@
     },
     {
       "id": "m2",
-      "speaker": null,
-      "text": "りぼんは無言でスマホを出して、画面をこっちに向けた。"
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……ん。"
     },
     {
       "id": "m3",
@@ -102,8 +103,8 @@
     },
     {
       "id": "m4",
-      "speaker": null,
-      "text": "りぼんと LIME を交換した。",
+      "notice": true,
+      "text": "りぼんと LIME を交換した",
       "end": true
     }
   ]

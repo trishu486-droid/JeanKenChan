@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "a1",
-      "text": "エドガーの店。シャッターは半分上がったままだ。",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "オー、君か。シャッター、まだ半分だけど、入っていいヨ。",
       "background": "junk_shop"
     },
     {
@@ -30,7 +32,9 @@
     },
     {
       "id": "a6",
-      "text": "エドガーは黙って、空っぽの棚と、盗まれた物の一覧をしばらく見比べていた。"
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "…………。"
     },
     {
       "id": "a7",

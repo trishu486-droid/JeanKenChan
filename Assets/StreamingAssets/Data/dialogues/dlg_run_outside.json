@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "a1",
-      "text": "夕方のデンキ街。高架下の自販機の前に、帽子とマスクの青年が立っていた。",
+      "speaker": "player",
+      "text": "……高架下の自販機の前。あの帽子とマスク。",
       "background": "denkigai"
     },
     {
@@ -104,7 +105,9 @@
     },
     {
       "id": "x2",
-      "text": "彼は帽子を深くかぶり直して、背を向けた。",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "……ばいばい。",
       "end": true
     },
     {
@@ -115,7 +118,9 @@
     },
     {
       "id": "y2",
-      "text": "それきり、彼は何も言わなかった。",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "…………。",
       "end": true
     },
     {

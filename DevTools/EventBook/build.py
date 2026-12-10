@@ -458,6 +458,9 @@ def render_dialogue(did, label=None, self_id=None):
             ex = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
             rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}{ex}</div>'
                         + game_window(n["text"], name_of(sp), face=(sp == "player")) + '</div>')
+        elif n.get("notice"):
+            rows.append(f'<div class="gmsg notice">{anchor}<div class="gmeta">{call}<span class="tag">お知らせ（ピンポーン）</span></div>'
+                        + game_window("（" + n["text"] + "）") + '</div>')
         elif n.get("text"):
             rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}</div>' + game_window(n["text"]) + '</div>')
         if n.get("choices"):
@@ -724,6 +727,7 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .msg b{font-size:13px;text-align:right;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nb{white-space:nowrap}
 .gmsg{container-type:inline-size;position:relative;margin:10px 0 6px}
+.gmsg.notice .gt{color:#5fd068}
 .gmsg .nid{position:absolute;right:0;top:-2px;margin:0}
 .gmeta{font-size:11px;color:var(--mute);min-height:12px}
 .gw{--u:calc(100cqw / 1640);position:relative;display:flex;box-sizing:border-box;min-height:calc(var(--u) * 270);margin-top:calc(var(--u) * 34);

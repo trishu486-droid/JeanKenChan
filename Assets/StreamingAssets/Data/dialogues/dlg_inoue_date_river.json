@@ -2,16 +2,12 @@
   "id": "dlg_inoue_date_river",
   "nodes": [
     {
-      "id": "r1",
-      "text": "井上と、河原の土手に座った。",
-      "background": "riverbank",
-      "music": "date"
-    },
-    {
       "id": "r2",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "ここなら、誰も見てないね。"
+      "text": "ここなら、誰も見てないね。",
+      "background": "riverbank",
+      "music": "date"
     },
     {
       "id": "r3",

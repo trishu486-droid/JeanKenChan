@@ -62,6 +62,22 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void お知らせのノードには話し手がいない()
+        {
+            var database = Load();
+            foreach (var dialogue in database.DialogueList)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    if (node.IsNotice)
+                    {
+                        Assert.That(node.Speaker, Is.Null, dialogue.Id + " " + node.Id);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void 初期ウェポンだけでデッキが成立する()
         {
             var database = Load();

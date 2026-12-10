@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "r1",
+      "speaker": "player",
+      "text": "……雨、降ってきたな。",
       "ambience": "amb_prologue_rain",
-      "text": "夏休みの前の日。夕立だった。",
       "background": "prologue_rain"
     },
     {
@@ -30,11 +31,14 @@
     },
     {
       "id": "r6",
-      "text": "俺はグーを出した。"
+      "speaker": "player",
+      "text": "……グー。"
     },
     {
       "id": "r7",
-      "text": "彼女はパーだった。"
+      "speaker": "ex_girlfriend",
+      "expression": "cold",
+      "text": "パー。"
     },
     {
       "id": "r8",
@@ -48,19 +52,16 @@
     },
     {
       "id": "r10",
-      "text": "雨は、しばらくやまなかった。"
-    },
-    {
-      "id": "n1",
-      "ambience": "none",
-      "text": "その夜。デンキ街。",
-      "background": "denkigai_night"
+      "speaker": "player",
+      "text": "…………。"
     },
     {
       "id": "n2",
       "speaker": "aki",
       "expression": "normal",
-      "text": "よう、{player}。……顔、死んでるぞ。"
+      "text": "よう、{player}。……顔、死んでるぞ。",
+      "background": "denkigai_night",
+      "ambience": "none"
     },
     {
       "id": "n3",
@@ -100,10 +101,6 @@
       "id": "n9",
       "speaker": "player",
       "text": "……大盛りな。"
-    },
-    {
-      "id": "n10",
-      "text": "……歩き出したそばから、絡まれた。"
     },
     {
       "id": "t1",

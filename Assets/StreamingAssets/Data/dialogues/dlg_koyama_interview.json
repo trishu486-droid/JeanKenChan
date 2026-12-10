@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "i1",
-      "text": "夜のデンキ街。大きな画面で、決勝の特集が流れていた。",
+      "speaker": "player",
+      "text": "デンキ街の大画面、決勝の特集やってる。",
       "background": "denkigai_night"
     },
     {

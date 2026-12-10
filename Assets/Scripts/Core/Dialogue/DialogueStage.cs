@@ -23,6 +23,18 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>立ち絵を出さない人。元カノは顔を見せない（プロローグの雨の場面。2026-12-06）。</summary>
         private static readonly HashSet<string> NoPortraitIds = new HashSet<string>(StringComparer.Ordinal) { "ex_girlfriend" };
 
+        /// <summary>
+        /// 名前の無い声（子どもたち・観客・常連・医者・アナウンサー・店員など。2026-12-10）。
+        /// 話しても立ち絵は変えない（今出ている人の立ち絵をそのまま残す）。名前と文だけ出す。
+        /// </summary>
+        private static readonly HashSet<string> VoiceIds = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "kids", "crowd", "regular", "doctor", "newscaster", "clerk",
+        };
+
+        /// <summary>立ち絵を変えない、名前の無い声か。</summary>
+        public static bool IsVoice(string characterId) => characterId != null && VoiceIds.Contains(characterId);
+
         /// <summary>立ち絵を出さない人か。</summary>
         public static bool HasNoPortrait(string characterId) => characterId != null && NoPortraitIds.Contains(characterId);
 
@@ -101,6 +113,11 @@ namespace JeanKenChan.Core.Dialogue
             if (SpeakerId == CallerId)
             {
                 CallerExpression = expression;
+                return;
+            }
+
+            if (IsVoice(SpeakerId))
+            {
                 return;
             }
 

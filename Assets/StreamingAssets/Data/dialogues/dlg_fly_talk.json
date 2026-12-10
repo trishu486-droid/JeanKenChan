@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "t1",
-      "speaker": null,
-      "text": "峠の駐車場。フライが缶コーヒーを投げてよこした。"
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "ほらよ。缶コーヒー。"
     },
     {
       "id": "t2",
@@ -14,8 +15,8 @@
     },
     {
       "id": "t3",
-      "speaker": null,
-      "text": "何本か勝負して、夜風に当たって帰った。",
+      "speaker": "player",
+      "text": "……ふう。夜風、気持ちいいな。",
       "end": true
     }
   ]

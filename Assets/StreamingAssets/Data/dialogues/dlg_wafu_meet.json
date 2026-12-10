@@ -3,29 +3,32 @@
   "nodes": [
     {
       "id": "w1",
-      "text": "真夏のデンキ街。この暑さの中、たぬきのような着ぐるみが、子どもたちに風船を配っている。",
+      "speaker": "player",
+      "text": "この暑さで、着ぐるみ？　……たぬきか、あれ。",
       "background": "denkigai"
     },
     {
       "id": "w2",
       "speaker": "wafuwafu",
-      "expression": "happy",
-      "text": "ワフワフ〜！　はい、きみにも！　きみにも！　アメもあるよ〜！"
+      "text": "ワフワフ〜！　風船なのです！　きみにも、きみにも、なのです！　アメもあるのです〜！",
+      "expression": "happy"
     },
     {
       "id": "w3",
-      "text": "風船の女の子が、着ぐるみとじゃんけんをして勝った。着ぐるみは、悔しそうに風船を差し出している。"
+      "speaker": "girl",
+      "expression": "happy",
+      "text": "たぬきさん、じゃんけんしよ！　……やった、勝ったー！"
     },
     {
       "id": "w4",
       "speaker": "wafuwafu",
-      "expression": "normal",
-      "text": "……また君か。強いな。"
+      "text": "……また君なのですか。強いのです。",
+      "expression": "normal"
     },
     {
       "id": "w4b",
-      "speaker": null,
-      "text": "あの着ぐるみに勝つなんて。……ちょっと、おもしろそうだ。"
+      "speaker": "player",
+      "text": "（あの着ぐるみに勝つなんて。……ちょっと、おもしろそうだ）"
     },
     {
       "id": "w5",
@@ -41,12 +44,8 @@
     {
       "id": "w7",
       "speaker": "wafuwafu",
-      "expression": "cold",
-      "text": "……大人の相手は、しない。大人に配る風船は、ない。"
-    },
-    {
-      "id": "w8",
-      "text": "低い声だった。着ぐるみはくるりと背を向けて、また子どもたちに手を振りはじめた。"
+      "text": "……大人の相手は、しないのです。大人に配る風船は、ないのです。",
+      "expression": "cold"
     },
     {
       "id": "w9",

@@ -2,16 +2,12 @@
   "id": "dlg_mea_date_river",
   "nodes": [
     {
-      "id": "r1",
-      "text": "めあと、河原の土手に座った。",
-      "background": "riverbank",
-      "music": "date"
-    },
-    {
       "id": "r2",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "風、気持ちいい〜。……こういうところ、一人じゃ来ないから。"
+      "text": "風、気持ちいい〜。……こういうところ、一人じゃ来ないから。",
+      "background": "riverbank",
+      "music": "date"
     },
     {
       "id": "r3",

@@ -3,12 +3,14 @@
   "nodes": [
     {
       "id": "n1",
-      "text": "井上に LIME で電話をかけた。",
+      "speaker": "player",
+      "text": "井上に、かけてみるか。",
       "call": "inoue"
     },
     {
       "id": "n2",
-      "text": "……呼び出し音が鳴り続けるだけで、井上は出なかった。",
+      "speaker": "player",
+      "text": "……出ないな。",
       "call": "end",
       "end": true
     }

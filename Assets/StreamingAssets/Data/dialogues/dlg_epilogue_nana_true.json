@@ -2,13 +2,10 @@
   "id": "dlg_epilogue_nana_true",
   "nodes": [
     {
-      "id": "e1",
-      "text": "次の年の夏。",
-      "background": "street_square"
-    },
-    {
       "id": "e2",
-      "text": "駅前広場の真ん中で、ふたりの配信者がスマホに向かって手を振っていた。"
+      "speaker": "player",
+      "text": "駅前のど真ん中で、配信か。……すっかり、ふたり組だな。",
+      "background": "street_square"
     },
     {
       "id": "e3",
@@ -19,16 +16,20 @@
     {
       "id": "e4",
       "speaker": "nana",
-      "expression": "smile",
-      "text": "弟子の、なーちゃんでーす！　今日の企画は『駅前のハトと本気のじゃんけん』！"
+      "text": "弟子の、なーちゃんでーす！　今日の企画は『インキャと行く遊園地』！",
+      "expression": "smile"
     },
     {
       "id": "e5",
-      "text": "登録者は、いつの間にか、しゃるの100倍になっていた。"
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "登録者、なーちゃんのおかげで100倍ですよ！　……師匠、ぼくなんですけどね。"
     },
     {
       "id": "e6",
-      "text": "余命の半年は、とっくに過ぎた。医者は首をかしげて、なーちゃんは「ほらね、あたし世界チャンピオンだから」と笑った。"
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お医者さん、首かしげてたよ。半年って言ったのにって。……ほらね、あたし世界チャンピオンだから。"
     },
     {
       "id": "e7",

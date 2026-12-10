@@ -10,24 +10,25 @@
     {
       "id": "a2",
       "speaker": "shal",
-      "expression": "normal",
-      "text": "今日の企画は『駅前のハトとじゃんけんしてみた』です！"
+      "text": "今日の企画は『インキャと作るたこやき』です！　……で、インキャ役、お兄さんにお願いしたくて！",
+      "expression": "normal"
     },
     {
       "id": "a3",
       "speaker": "player",
-      "text": "……ハトは手を出さないだろ。"
+      "text": "誰がインキャだ。"
     },
     {
       "id": "a4",
       "speaker": "shal",
-      "expression": "smile",
-      "text": "そこがいいんですよ〜！ 永遠にあいこ！"
+      "text": "大丈夫です！　ぼくもインキャなんで！　ふたりで焼きましょう！",
+      "expression": "smile"
     },
     {
       "id": "a5",
-      "speaker": null,
-      "text": "再生数は、12回だった。"
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……再生数、12回。たこやき、おいしかったのになあ。"
     }
   ]
 }

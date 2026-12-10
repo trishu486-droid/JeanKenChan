@@ -3,8 +3,9 @@
   "nodes": [
     {
       "id": "c1",
+      "speaker": "player",
+      "text": "……あきからだ。",
       "call": "aki",
-      "text": "日曜の朝。あきから LIME の着信だ。",
       "background": "room"
     },
     {
@@ -21,8 +22,9 @@
     },
     {
       "id": "c4",
+      "speaker": "player",
+      "text": "手書きの横断幕か。ほんとに小さい大会なんだな。",
       "call": "end",
-      "text": "日曜の駅前広場。特設ステージに、手書きの横断幕が揺れている。",
       "background": "street_square"
     },
     {

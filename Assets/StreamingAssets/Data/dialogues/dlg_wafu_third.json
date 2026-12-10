@@ -3,14 +3,15 @@
   "nodes": [
     {
       "id": "w1",
-      "text": "デンキ街。たぬきの着ぐるみが、日かげで頭だけ外して休んでいた。中身は、小柄なおじさんだ。",
+      "speaker": "player",
+      "text": "あ。日かげで頭だけ外してる。……中身、小柄なおじさんだったのか。",
       "background": "denkigai"
     },
     {
       "id": "w2",
       "speaker": "wafuwafu",
-      "expression": "normal",
-      "text": "……また来たのか。変な大人だな。"
+      "text": "……また来たのですか。変な大人なのです。",
+      "expression": "normal"
     },
     {
       "id": "w3",
@@ -20,8 +21,8 @@
     {
       "id": "w4",
       "speaker": "wafuwafu",
-      "expression": "normal",
-      "text": "ああ。……休憩は、裏の『メイドカフェ ぱすてる』で取ることにしてる。冷房が効いてて、オムライスがうまい。"
+      "text": "そうなのです。……休憩は、裏の『メイドカフェ ぱすてる』で取ることにしているのです。冷房が効いていて、オムライスがおいしいのです。",
+      "expression": "normal"
     },
     {
       "id": "w5",
@@ -31,12 +32,13 @@
     {
       "id": "w6",
       "speaker": "wafuwafu",
-      "expression": "cold",
-      "text": "着ぐるみは脱いで行く。……店の子に言うなよ。"
+      "text": "着ぐるみは脱いで行くのです。……お店の子には、ないしょなのです。",
+      "expression": "cold"
     },
     {
       "id": "w7",
-      "text": "それが、たぬきの人と初めてした、ちゃんとした会話だった。",
+      "speaker": "player",
+      "text": "（たぬきの人とちゃんと話したの、はじめてだ）",
       "end": true
     }
   ]

@@ -26,6 +26,13 @@ namespace JeanKenChan.Core.Dialogue
 
         public string Text { get; set; }
 
+        /// <summary>
+        /// ゲームからのお知らせ（2026-12-10）。true なら、かっこ書き・緑の字・ピンポーン（se_notice）で出す。
+        /// 「りぼんと LIME を交換した」「ロボの顔のカバーを手に入れた」のような、仕組みの上の出来事だけに使う。
+        /// 話し手は書かない。
+        /// </summary>
+        public bool IsNotice { get; set; }
+
         /// <summary>立ち絵の表情差分ID。</summary>
         public string Expression { get; set; }
 

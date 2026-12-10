@@ -3,8 +3,8 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": null,
-      "text": "ファミレスの窓際の席が、空いている。"
+      "speaker": "player",
+      "text": "……窓際の席、空いてるな。"
     },
     {
       "id": "a2",

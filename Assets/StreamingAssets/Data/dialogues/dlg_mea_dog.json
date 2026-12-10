@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "g1",
-      "text": "めあと、河原の土手を歩いていると、散歩中の犬が何匹もすれちがった。",
+      "speaker": "player",
+      "text": "犬の散歩、多いな。この土手。",
       "background": "riverbank"
     },
     {

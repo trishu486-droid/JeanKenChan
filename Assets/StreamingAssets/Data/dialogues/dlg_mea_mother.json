@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "m1",
-      "text": "めあに LIME で電話をかけた。",
+      "speaker": "player",
+      "text": "めあに、かけてみるか。",
       "call": "mea"
     },
     {
@@ -21,7 +22,9 @@
     },
     {
       "id": "m4",
-      "text": "星見総合病院。めあのお母さんは、窓ぎわのベッドで静かに眠っていた。",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "……お母さん、寝ちゃってる。このところ、ずっとこうなの。",
       "background": "hospital_room"
     },
     {

@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "e1",
-      "text": "夏休みの終わり。病室の窓の外で、遠くの花火が上がっていた。",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "見て。花火、ここからでも見えるよ。",
       "background": "hospital_room"
     },
     {
@@ -25,7 +27,9 @@
     },
     {
       "id": "e5",
-      "text": "ベッドの横の椅子で、花火が終わるまで、ずっと手をにぎっていた。",
+      "speaker": "nana",
+      "expression": "hospital_tearsmile",
+      "text": "……手、にぎってていい？　花火、終わるまで。",
       "end": true
     }
   ]

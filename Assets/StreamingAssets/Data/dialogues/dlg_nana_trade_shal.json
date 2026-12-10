@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "t1",
-      "text": "駅前広場。なーちゃんと、しゃるの撮影を見ていた。",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい、どうも〜！　今日は……あっ。",
       "background": "street_square"
     },
     {
@@ -32,7 +34,8 @@
     },
     {
       "id": "t6",
-      "text": "めあのチェキと、るんの非売品ステッカーを交換した。",
+      "notice": true,
+      "text": "めあのチェキと、るんの非売品ステッカーを交換した",
       "se": "se_exp_up"
     },
     {

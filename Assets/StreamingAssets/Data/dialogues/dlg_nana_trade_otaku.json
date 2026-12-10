@@ -3,7 +3,9 @@
   "nodes": [
     {
       "id": "o1",
-      "text": "アニメショップの店先。水色のペンライトを持った男が、限定アクスタを自慢げに眺めていた。",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あ、あの人。ペンライト持ってる人。",
       "background": "anime_shop"
     },
     {
@@ -26,7 +28,9 @@
     },
     {
       "id": "o5",
-      "text": "なーちゃんが、るんの非売品ステッカーを差し出した。"
+      "speaker": "nana",
+      "expression": "serious",
+      "text": "るんちゃんの、非売品のステッカー。"
     },
     {
       "id": "o6",
@@ -42,7 +46,8 @@
     },
     {
       "id": "o8",
-      "text": "本物の限定アクスタを手に入れた。",
+      "notice": true,
+      "text": "本物の限定アクスタを手に入れた",
       "se": "se_exp_up"
     },
     {

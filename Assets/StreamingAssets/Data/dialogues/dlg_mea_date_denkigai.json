@@ -2,16 +2,12 @@
   "id": "dlg_mea_date_denkigai",
   "nodes": [
     {
-      "id": "d1",
-      "text": "めあと、デンキ街を歩いた。",
-      "background": "denkigai",
-      "music": "date_lively"
-    },
-    {
       "id": "d2",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "見て見て、このメイド服の新作！　……あ、職業病かも。"
+      "text": "見て見て、このメイド服の新作！　……あ、職業病かも。",
+      "background": "denkigai",
+      "music": "date_lively"
     },
     {
       "id": "d3",

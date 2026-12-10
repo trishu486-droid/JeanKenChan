@@ -3,7 +3,8 @@
   "nodes": [
     {
       "id": "w1",
-      "text": "広場が、しんと静まりかえった。",
+      "speaker": "crowd",
+      "text": "……え。今の、勝った？",
       "background": "street_square"
     },
     {
@@ -34,10 +35,6 @@
       "speaker": "champion",
       "expression": "calm",
       "text": "{player}。……お前の名前、覚えたからな。"
-    },
-    {
-      "id": "w7",
-      "text": "王者はそれだけ言って、ステージを降りていった。"
     },
     {
       "id": "w8",

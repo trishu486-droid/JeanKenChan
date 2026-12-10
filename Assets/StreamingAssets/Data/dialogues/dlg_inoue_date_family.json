@@ -3,9 +3,10 @@
   "nodes": [
     {
       "id": "f1",
-      "music": "date_lively",
-      "speaker": null,
-      "text": "井上と、いつものファミレスに入った。窓際の席は、今日も空いていた。"
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "窓際、空いてた。",
+      "music": "date_lively"
     },
     {
       "id": "f2",
@@ -37,8 +38,8 @@
     },
     {
       "id": "f7",
-      "speaker": null,
-      "text": "井上は鞄から、使い込んだノートを出した。端のほうに、小さな手の絵がびっしり描いてある。"
+      "speaker": "player",
+      "text": "なんだそれ。手の絵が、びっしり……。"
     },
     {
       "id": "f8",
