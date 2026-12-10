@@ -102,6 +102,10 @@
       "text": "ここで待とう。きっと戻ってくる。"
     },
     {
+      "id": "x1tp",
+      "timePass": true
+    },
+    {
       "id": "x2",
       "speaker": "player",
       "text": "閉店か。戻ってこなかったな。",

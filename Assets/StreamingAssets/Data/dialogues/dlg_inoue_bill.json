@@ -2,11 +2,15 @@
   "id": "dlg_inoue_bill",
   "nodes": [
     {
+      "id": "b0tp",
+      "timePass": true,
+      "background": "family_restaurant"
+    },
+    {
       "id": "b0a",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "終わった。",
-      "background": "family_restaurant"
+      "text": "終わった。"
     },
     {
       "id": "b0b",
