@@ -3,23 +3,44 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": "ribbon",
-      "expression": "normal",
-      "text": "……また来た。"
+      "speaker": null,
+      "text": "音ゲーの台に座って、一曲やってみた。……ランク外。三回やって、三回ともランク外だった。"
     },
     {
       "id": "a2",
-      "speaker": "player",
-      "text": "なあ、りぼん。音ゲー、教えてくれないか。"
+      "speaker": null,
+      "text": "ため息をついたところで、台のそばを通りかかったパーカーの背中に気づいた。"
     },
     {
       "id": "a3",
+      "speaker": "player",
+      "text": "おーい、りぼん！"
+    },
+    {
+      "id": "a4",
       "speaker": "ribbon",
-      "expression": "surprised",
-      "text": "……なんで。",
+      "expression": "normal",
+      "text": "……声、大きい。"
+    },
+    {
+      "id": "a5",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "見てた。左手、ずっと遅れてる。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "見てたのかよ。……なあ、音ゲー、教えてくれないか。"
+    },
+    {
+      "id": "a7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……教えるって、何を。",
       "choices": [
         {
-          "text": "1位の人の手元を、近くで見てみたい",
+          "text": "あんたの手の動きを、近くで見たい",
           "next": "g1",
           "effects": {
             "affection": {
@@ -32,7 +53,7 @@
           "next": "j1",
           "effects": {
             "affection": {
-              "ribbon": 5
+              "ribbon": 2
             }
           }
         }
@@ -59,24 +80,31 @@
     {
       "id": "j3",
       "speaker": "ribbon",
-      "expression": "smile",
+      "expression": "normal",
       "text": "……へえ。おにーさん、ちょっとだけ分かってる。"
     },
     {
       "id": "m1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "店の中だと、シフトのときに気まずい。"
+      "text": "店だと、ほかの客に見られる。やるなら、休みの日。"
     },
     {
       "id": "m2",
-      "speaker": "ribbon",
-      "expression": "normal",
-      "text": "……LIME、教えて。空いてる日、連絡する。"
+      "speaker": null,
+      "text": "りぼんは無言でスマホを出して、画面をこっちに向けた。"
     },
     {
       "id": "m3",
-      "text": "りぼんと LIME を交換した。アイコンは、音ゲーの譜面の一部を切り取った画像だった。"
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……読んで。空いてる日、連絡する。"
+    },
+    {
+      "id": "m4",
+      "speaker": null,
+      "text": "りぼんと LIME を交換した。",
+      "end": true
     }
   ]
 }

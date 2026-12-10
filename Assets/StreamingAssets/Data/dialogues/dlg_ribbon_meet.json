@@ -27,16 +27,8 @@
       "id": "a6",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "……台、終わったなら次の人に。"
-    },
-    {
-      "id": "a7",
-      "speaker": "player",
-      "text": "あ、すみません。"
-    },
-    {
-      "id": "a8",
-      "text": "名札には「ちょうの」とだけ書いてあった。"
+      "text": "……台、終わったなら次の人に。",
+      "end": true
     }
   ]
 }

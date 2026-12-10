@@ -3,35 +3,59 @@
   "nodes": [
     {
       "id": "s1",
-      "text": "夜。峠の展望台で、フライと並んで寝転がった。",
+      "speaker": null,
+      "text": "夜。峠の展望台。ほかに誰もいなくて、フライと並んで寝転がった。",
       "background": "touge"
     },
     {
       "id": "s2",
       "speaker": "fly",
-      "expression": "surprised",
       "text": "おい、見ろ。今の、でかかったぞ。"
     },
     {
       "id": "s3",
       "speaker": "player",
-      "text": "流れ星って、こんなに流れるもんなんだな。"
+      "text": "ほんとだ。長いな、今の。"
     },
     {
       "id": "s4",
       "speaker": "fly",
-      "expression": "smirk",
       "text": "町の明かりが届かねえからな。ここはおれの特等席だ。"
     },
     {
       "id": "s5",
-      "text": "願いごとを3回言う前に、星はみんな消えた。ふたりで、ひとつも間に合わなかった。"
+      "speaker": "fly",
+      "text": "免許を取ったばっかのころに、道に迷って見つけた。それからずっと、夜はここだ。"
     },
     {
       "id": "s6",
+      "speaker": "player",
+      "text": "毎晩、ひとりで？"
+    },
+    {
+      "id": "s7",
       "speaker": "fly",
-      "expression": "normal",
-      "text": "……また来いよ。夜は、だいたいここにいる。",
+      "text": "……ひとりのほうが、星はよく見える。"
+    },
+    {
+      "id": "s8",
+      "speaker": null,
+      "text": "そのとき、遠くの山のてっぺんで、何かが一瞬だけ白く光った。"
+    },
+    {
+      "id": "s9",
+      "speaker": "fly",
+      "text": "……今の、見たか。"
+    },
+    {
+      "id": "s10",
+      "speaker": "player",
+      "text": "流れ星……じゃないよな。山のほうだ。"
+    },
+    {
+      "id": "s11",
+      "speaker": "fly",
+      "text": "……また来いよ。次は、ちゃんと話す。",
       "end": true
     }
   ]
