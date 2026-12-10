@@ -456,18 +456,20 @@ def render_dialogue(did, label=None, self_id=None):
             rows.append(f'<div class="scene">場面：{e(place_of(n["background"]))}</div>')
         rows.append(node_cond(n))
         anchor = f'<span class="nid">{e(n["id"])}</span>' if n["id"] in targets else ""
+        lk = f' data-k="{e(did)}:{e(n["id"])}"'
+        pen = '<button class="pen" type="button" aria-label="この行にメモ" hidden>✎</button>'
         call = '<span class="tag">LIME の通話</span>' if n.get("call") else ""
         sp = n.get("speaker")
         if sp:
             expr = n.get("expression")
             ex = f'<span class="expr">{e(EXPRESSIONS.get(expr, expr))}</span>' if expr else ""
-            rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}{ex}</div>'
+            rows.append(f'<div class="gmsg"{lk}>{anchor}{pen}<div class="gmeta">{call}{ex}</div>'
                         + game_window(n["text"], name_of(sp), face=(sp == "player")) + '</div>')
         elif n.get("notice"):
-            rows.append(f'<div class="gmsg notice">{anchor}<div class="gmeta">{call}<span class="tag">お知らせ（ピンポーン）</span></div>'
+            rows.append(f'<div class="gmsg notice"{lk}>{anchor}{pen}<div class="gmeta">{call}<span class="tag">お知らせ（ピンポーン）</span></div>'
                         + game_window("（" + n["text"] + "）") + '</div>')
         elif n.get("text"):
-            rows.append(f'<div class="gmsg">{anchor}<div class="gmeta">{call}</div>' + game_window(n["text"]) + '</div>')
+            rows.append(f'<div class="gmsg"{lk}>{anchor}{pen}<div class="gmeta">{call}</div>' + game_window(n["text"]) + '</div>')
         if n.get("choices"):
             items = []
             for c in n["choices"]:
@@ -509,8 +511,9 @@ def row_html(anchor, g, who, tlabel, day_html, title, place, aff, search, body, 
             f'<summary><button class="chk" type="button" role="checkbox" aria-checked="false" aria-label="確認した" hidden></button>'
             f'<span class="day">{day_html}</span><span class="tm tm-{e(tlabel)}">{e(tlabel)}</span>'
             f'<span class="who-chip g-{e(g)}">{e(who)}</span><span class="ttl">{e(title)}</span>'
-            f'<span class="pl">{e(place)}</span><span class="af">{e(aff)}</span></summary>'
-            f'<div class="open g-line-{e(g)}">{body}</div></details>')
+            f'<span class="pl">{e(place)}</span><span class="af">{e(aff)}</span><span class="mc" hidden></span></summary>'
+            f'<div class="open g-line-{e(g)}">{body}<div class="memo" hidden><div class="mlist"></div>'
+            f'<button class="mbtn" type="button">✎ このイベントにメモ</button></div></div></details>')
 
 
 def render_event(ev):
@@ -768,6 +771,30 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .miss{color:var(--red)}
 .empty{color:var(--mute);padding:40px 0}
 .ev.flash summary{outline:2px solid var(--red)}
+.pen{position:absolute;right:0;bottom:-6px;z-index:1;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--mute);font-size:16px;cursor:pointer;padding:0}
+.pen[hidden]{display:none}
+.mc{position:absolute;right:8px;top:-7px;font-size:11px;font-weight:700;color:#fff;background:#d98a00;border-radius:999px;padding:0 7px;white-space:nowrap;line-height:18px}
+.mc[hidden]{display:none}
+.ev summary{position:relative}
+.memo{margin:16px 0 4px;padding-top:10px;border-top:1px dashed var(--rule)}
+.memo[hidden]{display:none}
+.mbtn{font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.note{background:#fff6dd;color:#3a2c00;border-left:4px solid #d98a00;border-radius:6px;padding:7px 10px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.note.inline{margin-top:12px}
+.note .nt{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .nq{display:block;font-size:12px;color:#7a6a3a;margin-bottom:2px}
+.note .nr{display:block;font-size:13px;color:#245c2e;margin-top:4px}
+.note.done{background:var(--panel);color:var(--mute);border-left-color:var(--green)}
+.note.done .nt{text-decoration:line-through}
+.note.done .nr{text-decoration:none}
+.note .nx{flex:none;font:inherit;font-size:12px;border:1px solid #d9b45a;background:none;color:#7a5a00;border-radius:6px;padding:4px 8px;cursor:pointer;min-height:32px}
+.comp{margin:12px 0 10px;display:grid;gap:6px}
+.comp textarea{font:inherit;font-size:16px;line-height:1.5;border:1.5px solid #d98a00;border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;width:100%;box-sizing:border-box}
+.comp .cb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comp .cb button{font:inherit;font-size:14px;border-radius:8px;padding:7px 16px;cursor:pointer;min-height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.comp .cb .save{background:#d98a00;border-color:#d98a00;color:#fff;font-weight:700}
+.comp .cq{font-size:12px;color:var(--mute)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .note:not(.done){background:#3a2f12;color:#f3e6c2}:root:not([data-theme="light"]) .note .nq{color:#c9b47a}:root:not([data-theme="light"]) .note .nr{color:#8fd19a}:root:not([data-theme="light"]) .note .nx{color:#f0d28a}}
 @media(max-width:760px){
  .ev summary{grid-template-columns:28px 4.6em auto auto minmax(0,1fr);row-gap:2px}
  .chk{grid-row:1/span 2}
@@ -786,22 +813,23 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 <h1>ジャンブレ！<b>イベント台本</b></h1>
 <p class="lead">イベント %NEV% 個・会話 %NDLG% 本・セリフ %NLINES% 行。ゲームのデータ（events.json・dates.json・dialogues）から作った一覧。起きる順に並べてある。</p>
 </div></div>
-<div class="bar band"><div class="in">%CHIPS%</div><div class="in">%TCHIPS%</div><div class="in"><input id="q" type="search" placeholder="セリフ・名前・id で探す"><button class="btn" id="openAll">すべて開く</button><button class="btn" id="closeAll">すべて閉じる</button></div><div class="in" id="chkBar" hidden><button class="chip" id="onlyTodo" aria-pressed="false">未確認だけ</button><span id="chkCount"></span><span id="chkNote"></span></div></div>
+<div class="bar band"><div class="in">%CHIPS%</div><div class="in">%TCHIPS%</div><div class="in"><input id="q" type="search" placeholder="セリフ・名前・id で探す"><button class="btn" id="openAll">すべて開く</button><button class="btn" id="closeAll">すべて閉じる</button></div><div class="in" id="chkBar" hidden><button class="chip" id="onlyTodo" aria-pressed="false">未確認だけ</button><span id="chkCount"></span><span id="chkNote"></span><button class="chip" id="onlyMemo" aria-pressed="false" hidden>メモのあるイベント <span id="memoCount">0</span></button></div></div>
 <div class="band"><div class="legend">
 <span><b>強制①</b> 朝、行動の前</span><span><b>行動</b> その場所を行き先に選んだとき</span><span><b>強制②</b> 夜、行動のあと</span><span><b>デート</b> LIME で誘ったとき・行き先で</span>
 <span><b>○日目〜</b> いちばん早く起きる日（日にちの条件と、前提のイベントの順から。好感度は見ていないので、ヒロインの後のほうは実際にはもっと遅い）</span>
+<span><b>メモ</b> セリフの右下の ✎ か、イベントのいちばん下の「このイベントにメモ」から書く（キーボードのマイクで話してもいい）。チャットで「メモ見て」と送ると、まとめて直す。直したものは線で消えて、返事が付く</span>
 <span><b>前提</b>の下線の付いたイベントを押すと、そのイベントへ飛ぶ</span>
 <span><b>会話の窓</b> ゲームの会話の欄と同じ形・同じ字の大きさの比率で、ゲームと同じところで改行（主人公のセリフは顔が出るぶん狭い。名前は「主人公」で数える）。赤いふちは窓に入りきらない長さ。スマホは横向きにすると読みやすい</span>
 </div></div>
 <main class="band">%SECTIONS%<p class="empty" id="none" hidden>当てはまるイベントがありません。</p></main>
 <script>
 {
-const st={g:"all",t:"all",q:"",todo:false};
+const st={g:"all",t:"all",q:"",todo:false,memo:false};
 const evs=[...document.querySelectorAll(".ev")];
 const grps=[...document.querySelectorAll(".grp")];
 function apply(){
   const q=st.q.trim();let n=0;
-  for(const a of evs){const ok=(!st.todo||!a.classList.contains("done"))&&(st.g==="all"||a.dataset.g===st.g)&&(st.t==="all"||a.dataset.t===st.t)&&(!q||a.dataset.s.includes(q));a.hidden=!ok;if(ok)n++;}
+  for(const a of evs){const ok=(!st.todo||!a.classList.contains("done"))&&(!st.memo||a.classList.contains("hasmemo"))&&(st.g==="all"||a.dataset.g===st.g)&&(st.t==="all"||a.dataset.t===st.t)&&(!q||a.dataset.s.includes(q));a.hidden=!ok;if(ok)n++;}
   for(const s of grps){s.hidden=![...s.querySelectorAll(".ev")].some(a=>!a.hidden);}
   document.getElementById("none").hidden=n>0;
 }
@@ -861,6 +889,93 @@ document.addEventListener("click",ev=>{
   },true);
   document.getElementById("onlyTodo").addEventListener("click",ev=>{
     st.todo=!st.todo;ev.currentTarget.classList.toggle("on",st.todo);ev.currentTarget.setAttribute("aria-pressed",String(st.todo));apply();
+  });
+})();
+// メモ（2026-12-10 本人「アーティファクト見ながら、ここをこうして欲しいって手で打ってるのがめんどくさい」）。
+// db の notes/<id> に {ev, line, quote, text, at, done, reply}。Claude が読んで直し、done と reply を書く
+(async()=>{
+  let db=null;
+  try{db=await window.claude?.use?.("db");}catch(err){db=null;}
+  if(!db)return;
+  const col=db.collection("notes");
+  const notes=new Map();let ready=false;
+  const byId=id=>document.getElementById(id);
+  function lineText(g){const w=g.querySelector(".gw");if(!w)return "";const n=w.querySelector(".gn");const t=w.querySelector(".gt");return ((n?n.textContent+"「":"")+(t?t.textContent:"")+(n?"」":"")).replace(/\\s+/g,"");}
+  function noteEl(d,showQuote){
+    const box=document.createElement("div");box.className="note"+(d.done?" done":"");
+    const t=document.createElement("span");t.className="nt";
+    if(showQuote&&d.quote){const q=document.createElement("span");q.className="nq";q.textContent="▶ "+d.quote.slice(0,40)+(d.quote.length>40?"…":"");t.appendChild(q);}
+    t.appendChild(document.createTextNode(d.text||""));
+    if(d.reply){const r=document.createElement("span");r.className="nr";r.textContent="→ "+d.reply;t.appendChild(r);}
+    box.appendChild(t);
+    if(!d.done){const x=document.createElement("button");x.type="button";x.className="nx";x.textContent="消す";x.dataset.del=d.id;box.appendChild(x);}
+    return box;
+  }
+  function paint(){
+    document.querySelectorAll(".note.inline").forEach(n=>n.remove());
+    let open=0;
+    for(const a of evs){
+      const list=a.querySelector(".mlist");if(!list)continue;
+      list.textContent="";
+      const mine=[...notes.values()].filter(d=>d.ev===a.id).sort((x,y)=>String(x.at||"").localeCompare(String(y.at||"")));
+      const live=mine.filter(d=>!d.done).length;open+=live;
+      for(const d of mine){
+        list.appendChild(noteEl(d,!!d.line));
+        if(d.line){
+          const g=[...a.querySelectorAll(".gmsg")].find(x=>x.dataset.k===d.line);
+          if(g){let last=g;while(last.nextElementSibling&&last.nextElementSibling.classList.contains("inline"))last=last.nextElementSibling;const n=noteEl(d,false);n.classList.add("inline");last.after(n);}
+        }
+      }
+      const mc=a.querySelector(".mc");mc.hidden=!live;mc.textContent="メモ "+live;
+      a.classList.toggle("hasmemo",live>0);
+    }
+    byId("memoCount").textContent=open;
+    apply();
+  }
+  let comp=null;
+  function closeComp(){if(comp){comp.remove();comp=null;}}
+  function openComp(a,g,after){
+    closeComp();
+    comp=document.createElement("div");comp.className="comp";
+    if(g){const q=document.createElement("div");q.className="cq";const lt=lineText(g);q.textContent="この行へのメモ："+lt.slice(0,30)+(lt.length>30?"…":"");comp.appendChild(q);}
+    const ta=document.createElement("textarea");ta.placeholder="直してほしいこと（キーボードのマイクで話してもいい）";comp.appendChild(ta);
+    const cb=document.createElement("div");cb.className="cb";
+    const sv=document.createElement("button");sv.type="button";sv.className="save";sv.textContent="保存";
+    const cn=document.createElement("button");cn.type="button";cn.textContent="やめる";
+    const msg=document.createElement("span");msg.className="cq";
+    cb.append(sv,cn,msg);comp.appendChild(cb);
+    after.after(comp);ta.focus();
+    cn.addEventListener("click",closeComp);
+    sv.addEventListener("click",async()=>{
+      const text=ta.value.trim();if(!text){ta.focus();return;}
+      sv.disabled=true;msg.textContent="保存中…";
+      const id=new Date().toISOString().replace(/[^0-9]/g,"")+Math.random().toString(36).slice(2,6);
+      const doc={ev:a.id,text,at:new Date().toISOString(),done:false};
+      if(g){doc.line=g.dataset.k;doc.quote=lineText(g);}
+      try{await col.doc(id).set(doc);closeComp();}
+      catch(err){sv.disabled=false;msg.textContent=err&&err.code==="invalid_argument"?"この画面からは保存できません":"保存できませんでした。もう一度押してください";}
+    });
+  }
+  col.onSnapshot(snap=>{
+    notes.clear();snap.docs.forEach(d=>notes.set(d.id,Object.assign({id:d.id},d.data())));
+    if(!ready){ready=true;document.querySelectorAll(".pen,.memo,#onlyMemo").forEach(b=>b.hidden=false);}
+    paint();
+  },()=>{});
+  document.addEventListener("click",async ev=>{
+    const pen=ev.target.closest(".pen");
+    if(pen){ev.preventDefault();const g=pen.closest(".gmsg");let last=g;while(last.nextElementSibling&&last.nextElementSibling.classList.contains("inline"))last=last.nextElementSibling;openComp(g.closest(".ev"),g,last);return;}
+    const mb=ev.target.closest(".mbtn");
+    if(mb){ev.preventDefault();openComp(mb.closest(".ev"),null,mb.previousElementSibling);return;}
+    const x=ev.target.closest(".nx");
+    if(x){ev.preventDefault();
+      if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="ほんとに消す";setTimeout(()=>{x.dataset.sure="";x.textContent="消す";},3000);return;}
+      try{await col.doc(x.dataset.del).delete();}catch(err){x.textContent="消せませんでした";}
+    }
+  });
+  byId("onlyMemo").addEventListener("click",ev=>{
+    st.memo=!st.memo;ev.currentTarget.classList.toggle("on",st.memo);ev.currentTarget.setAttribute("aria-pressed",String(st.memo));
+    if(st.memo)evs.forEach(a=>{if(a.classList.contains("hasmemo"))a.open=true;});
+    apply();
   });
 })();
 }

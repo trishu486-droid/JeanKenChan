@@ -51,6 +51,7 @@ python3 DevTools/EventBook/build.py                          # イベント台�
 - イベントを足したら、`DevTools/EventBook/titles.json` にタイトルを足して、イベント台本のページ（https://claude.ai/artifact/Q1nxfxMpKMhoLrST1LBUxE ）も出し直す。確認のチェックはページのデータに残るので、出し直しても消えない（中身が変わったイベントは「!」になる）
 - 絵のプロンプトを直したら、プロンプトのページ（Artifact）も出し直す：https://claude.ai/artifact/94nr9hyeGnWyTRoE9xJ8Rf （元は `DevTools/ArtPrompts/prompts.html`）
 - Artifact のコメントはセッションに届かないことがあるので、直してほしいことはチャットで聞く
+- イベント台本のページには、本人が書く**メモ**がある（行ごと・イベントごと。ページのデータの `notes`）。「メモ見て」と言われたら、ArtifactData で `notes` を読み、`done: false` のものを直して、直したら `done: true` と `reply`（何をしたか一言）を書く
 - ページの見た目の確認は、ローカルのサーバーを立てずに、Playwright で file:// を開いて行う
 
 ## 主な資料
