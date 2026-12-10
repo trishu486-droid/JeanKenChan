@@ -226,6 +226,43 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 会話の候補があると_その中から1つがランダムに流れる()
+        {
+            var source = new MemoryDataSource()
+                .Add("places.json", @"[ { ""id"": ""square"", ""name"": ""駅前広場"" } ]")
+                .Add("dialogues/dlg_a.json", @"{ ""id"": ""dlg_a"", ""nodes"": [ { ""id"": ""a"", ""text"": ""A"" } ] }")
+                .Add("dialogues/dlg_b.json", @"{ ""id"": ""dlg_b"", ""nodes"": [ { ""id"": ""a"", ""text"": ""B"" } ] }")
+                .Add("events.json", @"[ { ""id"": ""ev_talk"", ""place"": ""square"", ""repeatable"": true,
+                    ""dialoguePool"": [""dlg_a"", ""dlg_b""] } ]");
+            var session = new GameSession(GameDatabaseLoader.Load(source), random: new QueuedRandom(1));
+
+            var result = session.ReadyToAct().ChooseArea("square").Result;
+
+            Assert.That(result.Dialogue.Id, Is.EqualTo("dlg_b"));
+        }
+
+        [Test]
+        public void 決まった会話と会話の候補は同時に指定できない()
+        {
+            var source = new MemoryDataSource()
+                .Add("dialogues/dlg_a.json", @"{ ""id"": ""dlg_a"", ""nodes"": [ { ""id"": ""a"", ""text"": ""A"" } ] }")
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""dialogueId"": ""dlg_a"", ""dialoguePool"": [""dlg_a""] } ]");
+
+            Assert.That(() => GameDatabaseLoader.Load(source), Throws.InstanceOf<DataLoadException>());
+        }
+
+        [Test]
+        public void 会話の候補に無い会話を入れると読み込みで止まる()
+        {
+            var source = new MemoryDataSource()
+                .Add("events.json", @"[ { ""id"": ""ev_a"", ""dialoguePool"": [""dlg_missing""] } ]");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("dlg_missing"));
+        }
+
+        [Test]
         public void 曜日は1日目を木曜として数える()
         {
             Assert.That(new GameCalendar(null, 1).WeekdayLabel, Is.EqualTo("木"));

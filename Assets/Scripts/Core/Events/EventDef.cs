@@ -113,6 +113,12 @@ namespace JeanKenChan.Core.Events
 
         public string DialogueId { get; set; }
 
+        /// <summary>
+        /// この中から1つがランダムに流れる会話（"dialoguePool"。2026-12-10）。毎回ちがう話にしたい、くり返すイベント用。
+        /// <see cref="DialogueId"/> とは併用しない。
+        /// </summary>
+        public IReadOnlyList<string> DialoguePool { get; set; } = Array.Empty<string>();
+
         /// <summary>バトルに勝ったあとに再生する会話。無ければ null。</summary>
         public string WinDialogueId { get; set; }
 

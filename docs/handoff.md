@@ -643,6 +643,12 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 新しい人 `bonbori`（BONBORI。立ち絵はまだ無い）と、りぼんの中学のころの表情 `young_normal`・`young_smile`・`young_surprised`（まだ無い）、白黒の背景 `flashback_riverbank`（取り込んだ。.meta はそちらで）。絵が届くまで、無い立ち絵は出なくてよい
 - 鳴らすところ：`dlg_tanuki_win` の w3「サイレン……。誰か、通報したのか。」。長い音なので、次の文に進んだらフェードして止める（`se_run_away` と同じあつかい）
 
+### 40. しゃるの撮影の会話と、BONBORI・中学のりぼんの立ち絵（2026-12-10。スマホ側で入れた）
+- 立ち絵を取り込んだ：`bonbori_normal`・`bonbori_smile`、`ribbon_young_normal`・`ribbon_young_smile`・`ribbon_young_surprised`。.meta を作って ArtLibrary を作り直してほしい。回想（`dlg_ribbon_found` の fb1〜fb10）でカラーのまま出る（白黒にしない。本人）
+- しゃるの撮影：最初の3回は連続の企画（`ev_shal_video1`〜`3`、会話 `dlg_shal_video_takoyaki`・`orenchi`・`amusement`）、そのあとは `ev_shal_talk` が料理・解説・インタビューの3つからランダム
+- イベントに **`dialoguePool`**（会話の候補）を足した。Core の `GameSession` が1つ選んで `VisitResult.Dialogue` に入れるので、Unity 側で変えることは無いはず。`EventDef.DialogueId` は null になるので、もしそれを見ている所があれば `VisitResult.Dialogue` を見るようにしてほしい
+- `dlg_shal_talk.json` は `dlg_shal_video_takoyaki.json` に名前を変えた（.meta も一緒に動かした）。新しい会話5つの .meta を作ってほしい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

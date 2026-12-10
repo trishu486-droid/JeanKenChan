@@ -1,0 +1,73 @@
+{
+  "id": "dlg_shal_video_amusement",
+  "nodes": [
+    {
+      "id": "c1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん！　今日はついに、『インキャと行く遊園地』です！"
+    },
+    {
+      "id": "c2",
+      "speaker": "player",
+      "text": "遊園地って、電車で1時間はかかるだろ。"
+    },
+    {
+      "id": "c3",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……チケット、調べたんですよ。ふたりで9000円でした。"
+    },
+    {
+      "id": "c4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "なので、今日は駅前の遊園地です。"
+    },
+    {
+      "id": "c5",
+      "speaker": "player",
+      "text": "……あれ、100円で動くパンダじゃないか。"
+    },
+    {
+      "id": "c6",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "1回100円。ジェットコースターより、ずっと長く乗れます。"
+    },
+    {
+      "id": "c7",
+      "speaker": "player",
+      "text": "乗らないぞ。"
+    },
+    {
+      "id": "c8",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "じゃあ、じゃんけんです。負けたほうが乗る。"
+    },
+    {
+      "id": "c9",
+      "speaker": "player",
+      "text": "……なんで、俺が乗ってるんだ。"
+    },
+    {
+      "id": "c10",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "いい画です、お兄さん！　……あ、コメント。『前の回の人だ』って。"
+    },
+    {
+      "id": "c11",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "覚えててもらえたの、初めてです。……登録者、52人になりました。"
+    },
+    {
+      "id": "c12",
+      "speaker": "player",
+      "text": "……そりゃ、よかったな。",
+      "end": true
+    }
+  ]
+}

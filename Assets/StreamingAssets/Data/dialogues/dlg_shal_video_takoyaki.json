@@ -1,0 +1,57 @@
+{
+  "id": "dlg_shal_video_takoyaki",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "あ、お兄さん！　今日も来てくれたんですね〜。"
+    },
+    {
+      "id": "a2",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "今日の企画は『インキャと作るたこやき』です。……で、インキャ役、お兄さんにお願いしたくて！"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "誰がインキャだ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "大丈夫です、ぼくもインキャなんで。ふたりで焼きましょう！"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "……で、どこで焼くんだよ。"
+    },
+    {
+      "id": "a6",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "そこのケバブ屋さんに頼んで、鉄板の端っこ借りました。"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "……これ、たこやきか？　平べったいぞ。"
+    },
+    {
+      "id": "a8",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "たこせんです、これは。編集でなんとかなります。"
+    },
+    {
+      "id": "a9",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……アップしました。再生数、2回。……どっちも、ぼくだ。",
+      "end": true
+    }
+  ]
+}

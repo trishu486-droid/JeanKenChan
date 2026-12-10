@@ -1597,6 +1597,95 @@
     }
   },
   {
+    "id": "ev_shal_video1",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal"
+      ],
+      "flagsForbidden": [
+        "shal_video1"
+      ],
+      "affectionMin": null
+    },
+    "priority": 13,
+    "dialogueId": "dlg_shal_video_takoyaki",
+    "effects": {
+      "setFlags": [
+        "shal_video1"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_video2",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_video1"
+      ],
+      "flagsForbidden": [
+        "shal_video2"
+      ],
+      "affectionMin": null
+    },
+    "priority": 12,
+    "dialogueId": "dlg_shal_video_orenchi",
+    "effects": {
+      "setFlags": [
+        "shal_video2"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_shal_video3",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 1,
+    "dayMax": 60,
+    "everyDays": 3,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal",
+        "shal_video2"
+      ],
+      "flagsForbidden": [
+        "shal_video3"
+      ],
+      "affectionMin": null
+    },
+    "priority": 11,
+    "dialogueId": "dlg_shal_video_amusement",
+    "effects": {
+      "setFlags": [
+        "shal_video3"
+      ],
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_shal_talk",
     "type": "story",
     "place": "street_square",
@@ -1611,7 +1700,11 @@
       "affectionMin": null
     },
     "priority": 10,
-    "dialogueId": "dlg_shal_talk",
+    "dialoguePool": [
+      "dlg_shal_talk_cooking",
+      "dlg_shal_talk_guide",
+      "dlg_shal_talk_interview"
+    ],
     "repeatable": true,
     "effects": {
       "train": [

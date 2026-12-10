@@ -1,0 +1,51 @@
+{
+  "id": "dlg_shal_talk_guide",
+  "nodes": [
+    {
+      "id": "g1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん、ちょうどいいところに。今日は解説動画です。『3分で分かる、ジャンブレの歴史』！"
+    },
+    {
+      "id": "g2",
+      "speaker": "player",
+      "text": "3分で分かるのか、それ。"
+    },
+    {
+      "id": "g3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "台本、ちゃんと書いてきました。えーっと、ジャンブレの始まりは……。"
+    },
+    {
+      "id": "g4",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……2枚目が無い。"
+    },
+    {
+      "id": "g5",
+      "speaker": "player",
+      "text": "家に置いてきたんだろ。"
+    },
+    {
+      "id": "g6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……お兄さん、ジャンブレの歴史って、知ってます？"
+    },
+    {
+      "id": "g7",
+      "speaker": "player",
+      "text": "知らない。"
+    },
+    {
+      "id": "g8",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "じゃあ今日は、『ふたりで考えるジャンブレの歴史』に変えます！",
+      "end": true
+    }
+  ]
+}

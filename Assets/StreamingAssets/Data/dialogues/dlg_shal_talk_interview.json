@@ -1,0 +1,51 @@
+{
+  "id": "dlg_shal_talk_interview",
+  "nodes": [
+    {
+      "id": "i1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "お兄さん！　今日はインタビュー動画です。駅前を歩いてる人に、話を聞くやつ。"
+    },
+    {
+      "id": "i2",
+      "speaker": "player",
+      "text": "で、何人に聞けたんだ。"
+    },
+    {
+      "id": "i3",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "……0人です。みんな、早歩きになっちゃって。"
+    },
+    {
+      "id": "i4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "なので、お兄さんに聞きます。ずばり、駅前でいちばん好きなお店は？"
+    },
+    {
+      "id": "i5",
+      "speaker": "player",
+      "text": "……ケバブ。"
+    },
+    {
+      "id": "i6",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "ぼくもです！"
+    },
+    {
+      "id": "i7",
+      "speaker": "player",
+      "text": "インタビューになってないぞ。"
+    },
+    {
+      "id": "i8",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "いいんです。ケバブ屋さんが見たら、絶対よろこびますから。",
+      "end": true
+    }
+  ]
+}

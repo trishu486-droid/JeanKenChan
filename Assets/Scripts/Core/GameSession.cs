@@ -696,7 +696,11 @@ namespace JeanKenChan.Core
                     result.BattleEnemyIdList.AddRange(def.BattleEnemyIds);
                 }
 
-                if (def.DialogueId != null)
+                if (def.DialoguePool != null && def.DialoguePool.Count > 0)
+                {
+                    result.Dialogue = Database.Dialogue(def.DialoguePool[_random.NextInt(def.DialoguePool.Count)]);
+                }
+                else if (def.DialogueId != null)
                 {
                     result.Dialogue = Database.Dialogue(def.DialogueId);
                 }

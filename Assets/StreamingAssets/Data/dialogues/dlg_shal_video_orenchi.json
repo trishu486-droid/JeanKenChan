@@ -1,0 +1,67 @@
+{
+  "id": "dlg_shal_video_orenchi",
+  "nodes": [
+    {
+      "id": "b1",
+      "speaker": "player",
+      "text": "しゃるのやつ、ベンチにスマホ2台も並べて、なにやってんだ。"
+    },
+    {
+      "id": "b2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "あ、お兄さん、ちょうどいいところに！　今日は『インキャと見るおれんち』、同時視聴です。"
+    },
+    {
+      "id": "b3",
+      "speaker": "player",
+      "text": "おれんちって、夕方にやってるアニメか。"
+    },
+    {
+      "id": "b4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "はい。見ながらしゃべるだけなんで、お兄さんはそこ座っててください。"
+    },
+    {
+      "id": "b5",
+      "speaker": "player",
+      "text": "なんで俺が横に座るんだよ。"
+    },
+    {
+      "id": "b6",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "1人で見て笑ってると、ただの怖い人なんですよ。"
+    },
+    {
+      "id": "b7",
+      "speaker": "player",
+      "text": "……あ、この父ちゃん、うちの親父と同じこと言ってる。"
+    },
+    {
+      "id": "b8",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "それです、お兄さん！　あっ、コメント来た。"
+    },
+    {
+      "id": "b9",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "『となりの人、声いい』……だって。"
+    },
+    {
+      "id": "b10",
+      "speaker": "player",
+      "text": "……俺のことかよ。"
+    },
+    {
+      "id": "b11",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "次の企画、もう決めてあるんです。また来てくださいね。",
+      "end": true
+    }
+  ]
+}

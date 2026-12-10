@@ -100,7 +100,7 @@ namespace JeanKenChan.Core.Data
 
             foreach (var def in database.EventList)
             {
-                foreach (var dialogueId in new[] { def.DialogueId, def.WinDialogueId, def.LoseDialogueId })
+                foreach (var dialogueId in new[] { def.DialogueId, def.WinDialogueId, def.LoseDialogueId }.Concat(def.DialoguePool))
                 {
                     if (dialogueId != null && !database.Dialogues.ContainsKey(dialogueId))
                     {

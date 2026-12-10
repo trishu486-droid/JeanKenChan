@@ -308,6 +308,7 @@ namespace JeanKenChan.Core.Data
                 EveryDays = JsonFields.OptionalInt(json, "everyDays", itemPath, 1),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
+                DialoguePool = JsonFields.StringList(json, "dialoguePool", itemPath),
                 WinDialogueId = JsonFields.OptionalString(json, "winDialogueId", itemPath),
                 LoseDialogueId = JsonFields.OptionalString(json, "loseDialogueId", itemPath),
                 BattleEnemyIds = BattleSequence(json, itemPath),
@@ -346,6 +347,11 @@ namespace JeanKenChan.Core.Data
             if (def.EveryDays < 1)
             {
                 throw new DataLoadException("\"everyDays\" は1以上で書きます。", itemPath);
+            }
+
+            if (def.DialogueId != null && def.DialoguePool.Count > 0)
+            {
+                throw new DataLoadException("\"dialogueId\" と \"dialoguePool\" は同時に使えません。", itemPath);
             }
 
             if (def.BattleEnemyIds.Count > 0 && def.BattlePool.Count > 0)

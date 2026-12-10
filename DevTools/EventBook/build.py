@@ -22,6 +22,9 @@ def load(name):
 
 
 EVENTS = load("events.json")
+for _ev in EVENTS:  # 会話の候補（dialoguePool）は、1つ目を代表にして、全部を並べて見せる
+    if _ev.get("dialoguePool"):
+        _ev["dialogueId"] = _ev["dialoguePool"][0]
 DATES = load("dates.json")
 CHARS = {c["id"]: c["name"] for c in load("characters.json")}
 PLACES = {p["id"]: p["name"] for p in load("places.json")}
@@ -132,6 +135,8 @@ for _ev in EVENTS:
     for _k in ("dialogueId", "winDialogueId", "loseDialogueId"):
         if _ev.get(_k):
             OWNER.setdefault(_ev[_k], _ev["id"])
+    for _d in _ev.get("dialoguePool") or []:
+        OWNER.setdefault(_d, _ev["id"])
 for _dt in DATES:
     OWNER.setdefault(_dt["callDialogueId"], "date:" + _dt["heroine"])
     for _s in _dt["spots"]:
@@ -555,8 +560,12 @@ def render_event(ev):
     if ev.get("endsDay"):
         extra.append("その日の行動を使い切る")
     rows.append(("ほか", e("・".join(x for x in extra if x))))
-    dids = [ev["dialogueId"]] + [ev[k] for k in ("winDialogueId", "loseDialogueId") if ev.get(k)]
-    body = render_dialogue(ev["dialogueId"], None, ev["id"]) if ev["dialogueId"] else ""
+    pool = ev.get("dialoguePool") or []
+    dids = (pool or [ev["dialogueId"]]) + [ev[k] for k in ("winDialogueId", "loseDialogueId") if ev.get(k)]
+    if pool:
+        body = "".join(render_dialogue(d, f"ランダム（{i}/{len(pool)}）", ev["id"]) for i, d in enumerate(pool, 1))
+    else:
+        body = render_dialogue(ev["dialogueId"], None, ev["id"]) if ev["dialogueId"] else ""
     if ev.get("winDialogueId"):
         body += render_dialogue(ev["winDialogueId"], "勝ったとき", ev["id"])
     if ev.get("loseDialogueId"):

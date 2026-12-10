@@ -1,0 +1,45 @@
+{
+  "id": "dlg_shal_talk_cooking",
+  "nodes": [
+    {
+      "id": "k1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "あ、お兄さん！　今日は料理動画です。しゃるずキッチンなんで！"
+    },
+    {
+      "id": "k2",
+      "speaker": "player",
+      "text": "……それ、カップ麺じゃないか。"
+    },
+    {
+      "id": "k3",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "お湯を入れて3分。これも立派な料理ですよ。"
+    },
+    {
+      "id": "k4",
+      "speaker": "player",
+      "text": "3分、ずっとカメラ回すのか。"
+    },
+    {
+      "id": "k5",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "はい。待ってるあいだに、駅前のおすすめを紹介します。まず、あそこのケバブ。"
+    },
+    {
+      "id": "k6",
+      "speaker": "player",
+      "text": "よそのメシの話になってるぞ。"
+    },
+    {
+      "id": "k7",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……あっ、のびてる。",
+      "end": true
+    }
+  ]
+}

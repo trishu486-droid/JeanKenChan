@@ -90,6 +90,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）
 - `battlePool`（配列）は、この中から**1人がランダムに**相手になる（野良試合）。`battle`/`battles` とは同時に使えない
+- `dialoguePool`（配列）は、この中から**1つがランダムに**流れる会話（くり返す撮影の会話など）。`dialogueId` とは同時に使えない
 - `battleMusic` はバトルの曲の id（`battle_cup`・`battle_finals`・`battle_inoue`・`battle_alien` など）。省くと野良試合の曲 `battle_normal`。バトルのあるイベントにだけ書ける
 - `battleGuide`（配列）は**チュートリアルのバトルの案内**。1つが1ターン分（上から1ターン目・2ターン目…）。`enemyHand`（`gu`/`choki`/`pa`。そのターンに相手が出す手）、`text`（案内の一言。省くと「パーを出してみろ！」のように勧める手で出る）、`speaker`（言う人の `characters.json` の id。省くと `aki`）。勧める手は相手の手に勝つ手で、案内のターンはその手のメインアーツしか選べない。バトルのあるイベントにだけ書け、連戦では最初の試合だけ。例：`"battleGuide": [ { "enemyHand": "gu", "text": "パーで返せ！" }, { "enemyHand": "choki" } ]`
 - `onWin` / `onLose` は、バトルに勝ったとき（連戦は全勝したとき）／負けたときの効果。中身は `effects` と同じ形
