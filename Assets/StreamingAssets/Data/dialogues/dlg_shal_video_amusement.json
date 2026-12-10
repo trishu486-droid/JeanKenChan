@@ -5,57 +5,59 @@
       "id": "c1",
       "speaker": "shal",
       "expression": "smile",
-      "text": "お兄さん！　今日はついに、『インキャと行く遊園地』です！"
+      "text": "お兄さん！　今日はついに、『インキャと行く遊園地』です！",
+      "background": "street_square"
     },
     {
       "id": "c2",
       "speaker": "player",
-      "text": "遊園地って、電車で1時間はかかるだろ。"
+      "text": "遊園地って、町はずれのか。入るだけで、けっこうするだろ。"
     },
     {
       "id": "c3",
       "speaker": "shal",
-      "expression": "sad",
-      "text": "……チケット、調べたんですよ。ふたりで9000円でした。"
+      "expression": "smile",
+      "text": "おれんちの回を見た人が、招待券くれたんです。ちょうど2枚！"
     },
     {
       "id": "c4",
-      "speaker": "shal",
-      "expression": "normal",
-      "text": "なので、今日は駅前の遊園地です。"
+      "speaker": "player",
+      "text": "……だから、俺も行くのか。"
     },
     {
       "id": "c5",
       "speaker": "player",
-      "text": "……あれ、100円で動くパンダじゃないか。"
+      "text": "……思ったより、ちゃんと遊園地だな。",
+      "background": "amusement_park",
+      "transition": "dash"
     },
     {
       "id": "c6",
       "speaker": "shal",
-      "expression": "smile",
-      "text": "1回100円。ジェットコースターより、ずっと長く乗れます。"
+      "expression": "normal",
+      "text": "まずはジェットコースターです。インキャ的に、いちばん乗りたくないやつ。"
     },
     {
       "id": "c7",
       "speaker": "player",
-      "text": "乗らないぞ。"
+      "text": "お前、顔、真っ白だぞ。"
     },
     {
       "id": "c8",
       "speaker": "shal",
-      "expression": "normal",
-      "text": "じゃあ、じゃんけんです。負けたほうが乗る。"
+      "expression": "sad",
+      "text": "……カメラ、お兄さんが持っててください。"
     },
     {
       "id": "c9",
       "speaker": "player",
-      "text": "……なんで、俺が乗ってるんだ。"
+      "text": "……降りてから、ずっと黙ってるな。"
     },
     {
       "id": "c10",
       "speaker": "shal",
       "expression": "smile",
-      "text": "いい画です、お兄さん！　……あ、コメント。『前の回の人だ』って。"
+      "text": "……いい画、撮れました？　あ、コメント。『前の回の人だ』って。"
     },
     {
       "id": "c11",

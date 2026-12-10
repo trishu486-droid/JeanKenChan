@@ -23,7 +23,9 @@
       "id": "e5",
       "speaker": "shal",
       "expression": "smile",
-      "text": "登録者、なーちゃんのおかげで100倍ですよ！　……師匠、ぼくなんですけどね。"
+      "text": "登録者、なーちゃんのおかげで100倍ですよ！　……師匠、ぼくなんですけどね。",
+      "background": "amusement_park",
+      "transition": "dash"
     },
     {
       "id": "e6",

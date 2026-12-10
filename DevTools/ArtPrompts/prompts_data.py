@@ -661,6 +661,16 @@ BACKGROUNDS = [
      "cream colors, quiet and a little lonely. Not retro or Showa-era, not a chain cafe. No people. No readable text, no "
      "logos. 16:9 landscape.",
      "しゃるの料理配信の話で、会話の途中にちび主人公ダッシュで入る。ファイル名：Backgrounds/cafe_charlotte.png"),
+    ("町はずれの遊園地（しゃるの企画・なーちゃんの後日談）", "amusement_park",
+     "A small, slightly old-fashioned local amusement park on the edge of a Japanese town, on a bright summer afternoon "
+     "in the present day. Seen from the main path just inside the entrance: a medium-sized Ferris wheel with pastel "
+     "gondolas towers in the back, a small family roller coaster with a white steel track loops beside it, and a "
+     "merry-go-round with a striped canopy and simple original horses sits in the middle. Along the path, a cotton "
+     "candy and soft-serve ice cream stand with a striped awning, a few benches, flower beds, and strings of small "
+     "triangular flags. The paint is a little faded in places, but everything is clean and cheerful. Blue sky with big "
+     "summer clouds. Not modeled on any real amusement park or theme park: no famous castle, no mascot characters, no "
+     "real ride designs or logos. No people. No readable text, no logos. 16:9 landscape.",
+     "しゃるの連続企画の3回目『インキャと行く遊園地』と、なーちゃんの一番いい後日談で使う。実在の遊園地（城・マスコット・有名な乗りもの）に似せない。ファイル名：Backgrounds/amusement_park.png"),
     ("夏祭り（夜・35日目）", "festival",
      "A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, "
      "strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no "
