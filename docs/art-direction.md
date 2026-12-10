@@ -112,10 +112,22 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
 ```
 
-**中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal・young_smile・young_surprised）**
+**中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）**
 
 ```
 Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain black, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray scarf. Small, cheap white earbuds hang around her neck instead of the big headphones. Change the pose to standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid light gray background.
+```
+
+**中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a gentle, happy smile, looking a little embarrassed.
+```
+
+**中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.
 ```
 
 表情差分:

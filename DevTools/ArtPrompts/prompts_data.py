@@ -113,7 +113,7 @@ CHARACTERS = [
                  "and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting "
                  "around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no "
                  "text, not based on any real arcade chain's uniform. Plain solid light gray background."),
-                ("中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal・young_smile・young_surprised）",
+                ("中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）",
                  "Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art "
                  "style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a "
                  "little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain "
@@ -122,7 +122,13 @@ CHARACTERS = [
                  "simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray "
                  "scarf. Small, cheap white earbuds hang around her neck instead of the big headphones. Change the pose to "
                  "standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid "
-                 "light gray background.")],
+                 "light gray background."),
+                ("中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）",
+                 "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
+                 "style. Only change her facial expression to: a gentle, happy smile, looking a little embarrassed."),
+                ("中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）",
+                 "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
+                 "style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.")],
         chibi=("the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
