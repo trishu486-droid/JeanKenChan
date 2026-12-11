@@ -43,13 +43,13 @@
     {
       "id": "drop",
       "speaker": "rui",
-      "text": "あれ、やってみて。くっついていくの、見てるの好きなんだ",
+      "text": "あれ、やってみて。くっついていくの、見てるの好きなんだ。",
       "minigame": "festival_drop"
     },
     {
       "id": "drop_s",
       "speaker": "rui",
-      "text": "最後の人形、ちょっと僕に似てなかった？　……気のせいか",
+      "text": "最後の人形、ちょっと僕に似てなかった？　……気のせいか。",
       "flagsRequired": [
         "festival_drop_s"
       ]
@@ -57,7 +57,7 @@
     {
       "id": "drop_a",
       "speaker": "rui",
-      "text": "上手いね。手、迷わないんだ",
+      "text": "上手いね。手、迷わないんだ。",
       "flagsRequired": [
         "festival_drop_a"
       ]
@@ -65,7 +65,7 @@
     {
       "id": "drop_b",
       "speaker": "rui",
-      "text": "ふふ。真剣な顔、おもしろかった",
+      "text": "ふふ。真剣な顔、おもしろかった。",
       "flagsRequired": [
         "festival_drop_b"
       ]
@@ -73,7 +73,7 @@
     {
       "id": "drop_c",
       "speaker": "rui",
-      "text": "もう終わり？　僕のほうが上手いかも",
+      "text": "もう終わり？　僕のほうが上手いかも。",
       "flagsRequired": [
         "festival_drop_c"
       ]

@@ -102,7 +102,17 @@
       "id": "u16",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "見なかったことにしようぜ。",
+      "text": "見なかったことにしようぜ。"
+    },
+    {
+      "id": "u17",
+      "speaker": "fly",
+      "text": "にしてもお前、走るの速えな。逃げ足だけは一流だ。"
+    },
+    {
+      "id": "u18",
+      "speaker": "player",
+      "text": "ほめてないだろ、それ。",
       "end": true
     }
   ]

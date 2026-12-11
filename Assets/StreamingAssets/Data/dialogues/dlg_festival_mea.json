@@ -54,13 +54,13 @@
     {
       "id": "drop",
       "speaker": "mea",
-      "text": "あ、ころころちび。……お兄さん、あれやって。めあ、見てるから",
+      "text": "あ、ころころちび。……お兄さん、あれやって。めあ、見てるから。",
       "minigame": "festival_drop"
     },
     {
       "id": "drop_s",
       "speaker": "mea",
-      "text": "すごい、いちばん上まで行った。屋台のおじさん、顔ひきつってる",
+      "text": "すごい、いちばん上まで行った。屋台のおじさん、顔ひきつってる。",
       "flagsRequired": [
         "festival_drop_s"
       ]
@@ -76,7 +76,7 @@
     {
       "id": "drop_b",
       "speaker": "mea",
-      "text": "ふつう、かな。でも、楽しそうだったよ",
+      "text": "ふつう、かな。でも、楽しそうだったよ。",
       "flagsRequired": [
         "festival_drop_b"
       ]
@@ -84,7 +84,7 @@
     {
       "id": "drop_c",
       "speaker": "mea",
-      "text": "金魚と一緒。今日のお兄さん、ずっと力入ってる",
+      "text": "金魚と一緒。今日のお兄さん、ずっと力入ってる。",
       "flagsRequired": [
         "festival_drop_c"
       ]

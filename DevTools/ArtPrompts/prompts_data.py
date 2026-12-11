@@ -364,7 +364,7 @@ CHARACTERS = [
         expressions=[("にやり", "a teasing grin"), ("真面目な顔（解説中）", "serious and focused, as if explaining a strategy"),
                      ("驚き", "surprised, eyes wide open")],
         extras=[],
-        chibi=None,
+        chibi=("the same messy light brown hair, the open khaki camp-collar shirt over a white T-shirt, the pen behind the ear and the sticky-note notebook", "gu"),
         note="ノートは、試合前に相手のクセを教えてくれる解説役のしるし。主人公より少し目立たない程度に。",
     ),
     dict(

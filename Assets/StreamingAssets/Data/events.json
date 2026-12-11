@@ -349,6 +349,119 @@
     }
   },
   {
+    "id": "ev_aki_note",
+    "type": "story",
+    "timing": "before",
+    "dayMin": 10,
+    "dayMax": 40,
+    "weekdays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+    ],
+    "conditions": {
+      "flagsRequired": [
+        "aki_check_told"
+      ],
+      "flagsForbidden": [
+        "aki_note"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_aki_note",
+    "effects": {
+      "setFlags": [
+        "aki_note"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ],
+      "stamina": 5
+    }
+  },
+  {
+    "id": "ev_aki_past",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 20,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [
+        "aki_note"
+      ],
+      "flagsForbidden": [
+        "aki_past"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "dialogueId": "dlg_aki_past",
+    "effects": {
+      "setFlags": [
+        "aki_past"
+      ]
+    }
+  },
+  {
+    "id": "ev_aki_match",
+    "type": "story",
+    "timing": "before",
+    "dayMin": 30,
+    "dayMax": 52,
+    "weekdays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+    ],
+    "conditions": {
+      "flagsRequired": [
+        "aki_past"
+      ],
+      "flagsForbidden": [
+        "aki_match_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "endsDay": true,
+    "dialogueId": "dlg_aki_match",
+    "battle": "en_aki",
+    "winDialogueId": "dlg_aki_match_win",
+    "loseDialogueId": "dlg_aki_match_lose",
+    "effects": {
+      "setFlags": [
+        "aki_match_done"
+      ],
+      "grantAbilities": [
+        "ab_hatsute"
+      ],
+      "stamina": -10
+    },
+    "onWin": {
+      "train": [
+        {
+          "exp": 8
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 4
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_cup_champion",
     "type": "story",
     "timing": "before",
@@ -797,6 +910,9 @@
       "setFlags": [
         "jakecchi_suspect",
         "jakecchi_cover"
+      ],
+      "grantAbilities": [
+        "ab_chousei"
       ]
     }
   },
@@ -879,7 +995,10 @@
           "exp": 4
         }
       ],
-      "stamina": -10
+      "stamina": -10,
+      "grantAbilities": [
+        "ab_nigeashi"
+      ]
     }
   },
   {
@@ -1141,7 +1260,10 @@
       "setFlags": [
         "wafu_visited"
       ],
-      "stamina": -5
+      "stamina": -5,
+      "grantAbilities": [
+        "ab_tanuki"
+      ]
     }
   },
   {
@@ -1688,9 +1810,6 @@
         {
           "exp": 2
         }
-      ],
-      "grantAbilities": [
-        "ab_tension"
       ]
     }
   },
@@ -1811,7 +1930,10 @@
           "exp": 6
         }
       ],
-      "stamina": 10
+      "stamina": 10,
+      "grantAbilities": [
+        "ab_tension"
+      ]
     }
   },
   {

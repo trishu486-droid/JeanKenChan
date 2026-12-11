@@ -1,0 +1,39 @@
+{
+  "id": "dlg_aki_match_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "……負けた。お前に負けたの、いつ以来だ。"
+    },
+    {
+      "id": "w2",
+      "speaker": "player",
+      "text": "小学生のとき以来だろ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "覚えてねえよ、そんなの。ほら、これ。"
+    },
+    {
+      "id": "w4",
+      "speaker": "player",
+      "text": "ちぎれてたページ。"
+    },
+    {
+      "id": "w5",
+      "speaker": "aki",
+      "text": "お前が持ってろ。最初の一手の読み方、全部そこに書いてある。"
+    },
+    {
+      "id": "w6",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "俺はもう、出る側じゃない。けど、最初の一手くらいは、まだ教えられる。",
+      "end": true
+    }
+  ]
+}

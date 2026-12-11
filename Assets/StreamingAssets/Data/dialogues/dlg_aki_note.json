@@ -1,0 +1,51 @@
+{
+  "id": "dlg_aki_note",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "よう。朝飯、まだだろ。パン買ってきた。",
+      "background": "room"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "勝手に上がってくんなよ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "次のカップの相手、まとめといた。ほら。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "（付箋だらけのノートだ。……最初のページだけ、ちぎれてる）"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "最初のページ、どうしたんだ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "……ああ、それな。書き損じ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "お前、書き損じたら二重線で消すタイプだろ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "細けえな。いいから食え。メロンパンとカレーパン、どっちだ。",
+      "end": true
+    }
+  ]
+}

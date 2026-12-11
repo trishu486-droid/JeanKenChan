@@ -75,19 +75,19 @@
     "percent": 25,
     "obtain": {
       "type": "event",
-      "eventId": "ev_fly_ufo_flee"
+      "eventId": "ev_fly_ufo"
     }
   },
   {
     "id": "ab_tension",
     "name": "テンション",
-    "description": "スペシャルゲージが 50 溜まった状態で始まる。（しゃるに教わる）",
+    "description": "スペシャルゲージが 50 溜まった状態で始まる。（しゃるの店が再開した日に）",
     "cost": 3,
     "trigger": "startGauge",
     "amount": 50,
     "obtain": {
       "type": "event",
-      "eventId": "ev_shal_meet"
+      "eventId": "ev_shal_cook5"
     }
   },
   {
@@ -263,6 +263,42 @@
     "obtain": {
       "type": "event",
       "eventId": "ev_nana_champion"
+    }
+  },
+  {
+    "id": "ab_tanuki",
+    "name": "たぬきのお守り",
+    "trigger": "comeback",
+    "percent": 30,
+    "cost": 3,
+    "description": "負けた次のターンに勝つと、威力 +30%。（ワフワフさんの着ぐるみのしっぽに付いていた）",
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_wafu_visit"
+    }
+  },
+  {
+    "id": "ab_chousei",
+    "name": "調整ずみ",
+    "trigger": "criticalUp",
+    "amount": 6,
+    "cost": 2,
+    "description": "クリティカル率 +6。（エドガーがジャケッチの感度を上げた）",
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_edgar_found"
+    }
+  },
+  {
+    "id": "ab_hatsute",
+    "name": "最初の一手",
+    "trigger": "firstStrike",
+    "percent": 40,
+    "cost": 2,
+    "description": "1ターン目に勝つと、威力 +40%。（あきのノートの、ちぎれていたページ）",
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_aki_match"
     }
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "id": "dlg_aki_match",
+  "nodes": [
+    {
+      "id": "m1",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "朝からわりいな。一回だけ、本気でやってくれ。",
+      "background": "riverbank"
+    },
+    {
+      "id": "m2",
+      "speaker": "player",
+      "text": "お前と？"
+    },
+    {
+      "id": "m3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "ノートは置いてきた。今日は読まない。いや、読むけど、紙には書かない。"
+    },
+    {
+      "id": "m4",
+      "speaker": "player",
+      "text": "どっちだよ。"
+    },
+    {
+      "id": "m5",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "最初の一手、俺はまだグーが出そうになるんだよ。笑うなよ。"
+    },
+    {
+      "id": "m6",
+      "speaker": "player",
+      "text": "笑わねえよ。こっちも最初はグーだ。"
+    },
+    {
+      "id": "m7",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "知ってる。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dlg_aki_match_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "最初、グーだったな。"
+    },
+    {
+      "id": "l2",
+      "speaker": "player",
+      "text": "……読まれた。"
+    },
+    {
+      "id": "l3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "俺も昔、そういう顔してたんだろうな。"
+    },
+    {
+      "id": "l4",
+      "speaker": "aki",
+      "text": "これ、やるよ。ちぎれてたページ。最初の一手の読み方、全部そこに書いてある。"
+    },
+    {
+      "id": "l5",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "本番は、俺の分まで読まれんなよ。",
+      "end": true
+    }
+  ]
+}

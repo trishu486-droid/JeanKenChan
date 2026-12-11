@@ -593,5 +593,30 @@
       "wp_pa_harite"
     ],
     "strategy": "simple"
+  },
+  {
+    "id": "en_aki",
+    "name": "あき",
+    "maxHp": 240,
+    "hands": {
+      "gu": {
+        "level": 6
+      },
+      "choki": {
+        "level": 6
+      },
+      "pa": {
+        "level": 6
+      }
+    },
+    "critical": 15,
+    "deck": [
+      "wp_gu_jab",
+      "wp_choki_cut",
+      "wp_pa_push",
+      "wp_choki_bind",
+      "wp_gu_straight"
+    ],
+    "strategy": "counting"
   }
 ]

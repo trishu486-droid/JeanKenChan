@@ -1,0 +1,67 @@
+{
+  "id": "dlg_aki_past",
+  "nodes": [
+    {
+      "id": "p1",
+      "speaker": "player",
+      "text": "あきからだ。こんな時間に。",
+      "background": "room_night",
+      "call": "aki"
+    },
+    {
+      "id": "p2",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "起きてたか。この前のノートのことだけどさ。"
+    },
+    {
+      "id": "p3",
+      "speaker": "aki",
+      "text": "ちぎれてたページ。あれ、俺の試合の記録なんだ。"
+    },
+    {
+      "id": "p4",
+      "speaker": "player",
+      "text": "試合って、ジャンブレの？"
+    },
+    {
+      "id": "p5",
+      "speaker": "aki",
+      "text": "小学生の部。駅前のカップで、決勝まで行った。"
+    },
+    {
+      "id": "p6",
+      "speaker": "player",
+      "text": "初耳だぞ。"
+    },
+    {
+      "id": "p7",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "言ってないからな。決勝で、最初の一手を三回続けて読まれた。グー、グー、グー。"
+    },
+    {
+      "id": "p8",
+      "speaker": "aki",
+      "text": "お前のこと、最初は絶対グーだって笑ってたけどさ。あれ、俺のことでもあるんだよ。"
+    },
+    {
+      "id": "p9",
+      "speaker": "player",
+      "text": "それで、やめたのか。"
+    },
+    {
+      "id": "p10",
+      "speaker": "aki",
+      "text": "読まれるほうが嫌になって、読むほうに回った。それだけ。"
+    },
+    {
+      "id": "p11",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "なんでこんな話してんだろな。寝ろ。明日も練習だろ。",
+      "call": "end",
+      "end": true
+    }
+  ]
+}

@@ -43,13 +43,13 @@
     {
       "id": "drop",
       "speaker": "inoue",
-      "text": "あの屋台、やってみて。手の癖、もう少し見たい",
+      "text": "あの屋台、やってみて。手の癖、もう少し見たい。",
       "minigame": "festival_drop"
     },
     {
       "id": "drop_s",
       "speaker": "inoue",
-      "text": "最後まで迷わなかったね。ちょっと驚いた",
+      "text": "最後まで迷わなかったね。ちょっと驚いた。",
       "flagsRequired": [
         "festival_drop_s"
       ]
@@ -57,7 +57,7 @@
     {
       "id": "drop_a",
       "speaker": "inoue",
-      "text": "上手。落とす前に、一回止まる癖があるけど",
+      "text": "上手。落とす前に、一回止まる癖があるけど。",
       "flagsRequired": [
         "festival_drop_a"
       ]
@@ -65,7 +65,7 @@
     {
       "id": "drop_b",
       "speaker": "inoue",
-      "text": "ふつう。でも、楽しそうだった",
+      "text": "ふつう。でも、楽しそうだった。",
       "flagsRequired": [
         "festival_drop_b"
       ]
@@ -73,7 +73,7 @@
     {
       "id": "drop_c",
       "speaker": "inoue",
-      "text": "焦ると右に寄せる癖。じゃんけんでも出てるよ、それ",
+      "text": "焦ると右に寄せる癖。じゃんけんでも出てるよ、それ。",
       "flagsRequired": [
         "festival_drop_c"
       ]

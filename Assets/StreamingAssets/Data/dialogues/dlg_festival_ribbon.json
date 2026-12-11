@@ -33,13 +33,13 @@
     {
       "id": "drop",
       "speaker": "ribbon",
-      "text": "あれ、落ちものだ。やって。見てる",
+      "text": "あれ、落ちものだ。やって。見てる。",
       "minigame": "festival_drop"
     },
     {
       "id": "drop_s",
       "speaker": "ribbon",
-      "text": "うまい。積み方、きれいだった",
+      "text": "うまい。積み方、きれいだった。",
       "flagsRequired": [
         "festival_drop_s"
       ]
@@ -47,7 +47,7 @@
     {
       "id": "drop_a",
       "speaker": "ribbon",
-      "text": "悪くない。最後、ちょっと急いだ",
+      "text": "悪くない。最後、ちょっと急いだ。",
       "flagsRequired": [
         "festival_drop_a"
       ]
@@ -55,7 +55,7 @@
     {
       "id": "drop_b",
       "speaker": "ribbon",
-      "text": "ふつう。リズムが無い",
+      "text": "ふつう。リズムが無い。",
       "flagsRequired": [
         "festival_drop_b"
       ]
@@ -63,7 +63,7 @@
     {
       "id": "drop_c",
       "speaker": "ribbon",
-      "text": "…………下手",
+      "text": "…………下手。",
       "flagsRequired": [
         "festival_drop_c"
       ]

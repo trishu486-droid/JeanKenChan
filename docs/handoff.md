@@ -717,6 +717,12 @@ if (!end.HasNextDay) { 夏休みおわり }
   - ランクの点の線（C 0・B 300・A 700・S 1200）は仮。遊んでみて、だいたいの人がB、うまい人がA〜S になるように、`minigames.json` の `minScore` を直して返事に書いてほしい（直してくれてかまわない）
   - BGM・効果音は今あるものでよい（くっつく音・終わりの音。合うものが無ければ返事に書いてほしい）
 
+### 50. 男子とあきも、連続イベントの最後でチャームをもらう（2026-12-11。クラウド側）
+- しゃるの「テンション」は出会い（`ev_shal_meet`）ではなく、店の再開（`ev_shal_cook5`）でもらうようにした。フライの「逃げ足」は `ev_fly_ufo` でもらう（前は無いイベントを指していて、もらえなかった）
+- 新しいチャーム：ワフワフさん「たぬきのお守り」（面会 `ev_wafu_visit`）、エドガー「調整ずみ」（`ev_edgar_found`）、あき「最初の一手」（`ev_aki_match`）。どれも、ふつうの「手に入れた」のお知らせでよい
+- **あきの連続イベントを足した**：`ev_aki_note`（朝）・`ev_aki_past`（夜の LIME の電話）・`ev_aki_match`（朝。バトル `en_aki`。その日は終わる。勝ち `dlg_aki_match_win`／負け `dlg_aki_match_lose`）。会話の .meta は作ってある。あきのバトルの立ち絵・ちびが出るところがあれば確かめてほしい（ちびの絵はまだ無い。プロンプトは足した）
+- 会話の終わりに数行足した：`dlg_fly_ufo`（u17・u18）、`dlg_shal_cook_reopen`（o12）、`dlg_wafu_visit`（v11〜v13）、`dlg_edgar_found`（f17〜f19。ロボの顔のカバーのお知らせのあと）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

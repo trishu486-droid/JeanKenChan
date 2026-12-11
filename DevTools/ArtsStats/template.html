@@ -322,8 +322,11 @@ const GN={mea:["めあ","#9b4fc0"],run:["るい","#e0601b"],ribbon:["りぼん",
 const esc2=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId=Object.fromEntries(C.list.map(c=>[c.id,c]));
 const cc=c=>`<article class="ccard${c.now?"":" plan"}" data-id="${c.id}"><span class="mc" hidden></span><h4>${esc2(c.name)}</h4><span class="cc">コスト ${c.cost??"?"}</span><p>${esc2(c.desc)}</p><span class="co">入手：${esc2(c.ob)}</span><span class="tg">${c.now?"今のデータ":"案"}</span><div class="mlist"></div><button type="button" class="mbtn" hidden>メモを書く</button></article>`;
+const SN={aki:"あき",shal:"しゃる",fly:"フライ",wafuwafu:"ワフワフさん",edgar:"エドガー"};
 const evoIds=new Set(C.evolve.flat());
-const common=C.list.filter(c=>!evoIds.has(c.id));
-document.getElementById("chmBody").innerHTML=`<h3>彼女のチャーム（もと → 進化）</h3>`+C.evolve.map(([f,t])=>{const g=GN[byId[f].g]||["",""];return `<div class="evo" style="--c:${g[1]}"><span class="who">${esc2(g[0])}</span>${cc(byId[f])}<span class="ar" aria-label="進化">→</span>${cc(byId[t])}</div>`}).join("")+`<h3>みんなが使えるチャーム（${common.length}個）</h3><div class="cgrid">${common.map(cc).join("")}</div>`;
+const side=Object.keys(SN).flatMap(k=>C.list.filter(c=>c.g===k));
+const common=C.list.filter(c=>!evoIds.has(c.id)&&!SN[c.g]);
+const sideHtml=`<h3>男子とあきのチャーム（連続イベントの最後でもらう。進化しない）</h3><div class="cgrid">${side.map(c=>cc(c).replace('<h4>',`<span class="tg">${esc2(SN[c.g])}</span><h4>`)).join("")}</div>`;
+document.getElementById("chmBody").innerHTML=`<h3>彼女のチャーム（もと → 進化）</h3>`+C.evolve.map(([f,t])=>{const g=GN[byId[f].g]||["",""];return `<div class="evo" style="--c:${g[1]}"><span class="who">${esc2(g[0])}</span>${cc(byId[f])}<span class="ar" aria-label="進化">→</span>${cc(byId[t])}</div>`}).join("")+sideHtml+`<h3>みんなが使えるチャーム（${common.length}個）</h3><div class="cgrid">${common.map(cc).join("")}</div>`;
 }
 </script>

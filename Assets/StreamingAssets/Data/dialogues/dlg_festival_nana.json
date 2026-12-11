@@ -48,13 +48,13 @@
     {
       "id": "drop",
       "speaker": "nana",
-      "text": "次あれ！　ころころちび。あたし前に全国一位とったから、見本見せてあげる。……やっぱ先やって",
+      "text": "次あれ！　ころころちび。あたし前に全国一位とったから、見本見せてあげる。……やっぱ先やって。",
       "minigame": "festival_drop"
     },
     {
       "id": "drop_s",
       "speaker": "nana",
-      "text": "えっ、うそ。あたしの全国一位、今ので抜かれた",
+      "text": "えっ、うそ。あたしの全国一位、今ので抜かれた。",
       "flagsRequired": [
         "festival_drop_s"
       ]
@@ -62,7 +62,7 @@
     {
       "id": "drop_a",
       "speaker": "nana",
-      "text": "まあまあじゃん。あたしの次くらい",
+      "text": "まあまあじゃん。あたしの次くらい。",
       "flagsRequired": [
         "festival_drop_a"
       ]
@@ -70,7 +70,7 @@
     {
       "id": "drop_b",
       "speaker": "nana",
-      "text": "ふーん。ふつう",
+      "text": "ふーん。ふつう。",
       "flagsRequired": [
         "festival_drop_b"
       ]
@@ -78,7 +78,7 @@
     {
       "id": "drop_c",
       "speaker": "nana",
-      "text": "あははっ、はやっ！　今の、世界最速記録だよ",
+      "text": "あははっ、はやっ！　今の、世界最速記録だよ。",
       "flagsRequired": [
         "festival_drop_c"
       ]
