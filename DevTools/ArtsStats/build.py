@@ -73,6 +73,35 @@ for r in rows:
         want = "最初から" if r["ob"]["type"] == "initial" else "Lv%dで覚える" % r["ob"]["level"]
         assert r["now"]["obtain"] == want, (r["id"], r["now"]["obtain"], want)
 data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
-html = (HERE / "template.html").read_text().replace("/*DATA*/[]", data)
+
+# ---- チャーム一覧（暫定）----
+ROOT = HERE.parents[1]
+ABIL = json.loads((ROOT / "Assets/StreamingAssets/Data/abilities.json").read_text())
+CPLAN = json.loads((HERE / "charms_plan.json").read_text())
+TITLES = json.loads((ROOT / "DevTools/EventBook/titles.json").read_text())
+
+
+def charm_obtain(a):
+    if a["id"] in CPLAN["obtain"]:
+        return CPLAN["obtain"][a["id"]]
+    ob = a.get("obtain") or {}
+    if ob.get("type") == "initial":
+        return "最初から"
+    ev = ob.get("eventId")
+    return TITLES.get(ev, ev) if ev else "イベント（どこかはまだ決めていない）"
+
+
+charms = []
+for a in ABIL:
+    charms.append({"id": a["id"], "name": a["name"], "cost": a.get("cost"), "desc": a["description"],
+                   "ob": charm_obtain(a), "g": CPLAN["heroine"].get(a["id"], ""), "now": True})
+for a in CPLAN["new"]:
+    charms.append({"id": a["id"], "name": a["name"], "cost": a["cost"], "desc": a["description"],
+                   "ob": charm_obtain(a), "g": a["heroine"], "now": False})
+ids = {c["id"] for c in charms}
+for f, t in CPLAN["evolve"]:
+    assert f in ids and t in ids, (f, t)
+cdata = json.dumps({"list": charms, "evolve": CPLAN["evolve"]}, ensure_ascii=False).replace("<", "\\u003c")
+html = (HERE / "template.html").read_text().replace("/*DATA*/[]", data).replace("/*CHARMS*/{}", cdata)
 (HERE / "arts_stats.html").write_text(html)
 print("wrote DevTools/ArtsStats/arts_stats.html", len(html) // 1024, "KB")

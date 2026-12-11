@@ -106,6 +106,23 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 .allmemo h2{margin:0;font-size:15px;font-weight:800}
 .allmemo .mbtn,.allmemo .comp,.allmemo .mlist{grid-column:1}
 .foot{font-size:13px;color:var(--sub)}
+.chm{margin-top:18px}
+.chm summary{cursor:pointer;font-weight:800;font-size:15px}
+.chm .cnote{margin:6px 0 10px;font-size:13px;color:var(--sub)}
+.chm h3{font-size:15px;margin:14px 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.ccard{position:relative;border:2.5px solid var(--line);border-radius:12px;padding:8px 12px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;background:var(--card)}
+.ccard.plan{border-style:dashed}
+.ccard h4{margin:0;font-size:16px;font-weight:800}
+.ccard .cc{font-size:12px;font-weight:800;color:var(--sub);white-space:nowrap}
+.ccard p{grid-column:1/-1;margin:2px 0 0;font-size:14px;line-height:1.5}
+.ccard .co{grid-column:1/-1;font-size:12px;color:var(--sub)}
+.ccard .tg{grid-column:1/-1;justify-self:start;font-size:11px;font-weight:800;padding:0 8px;border-radius:999px;background:var(--soft)}
+.ccard.plan .tg{background:#ffc21a;color:#1d1a24}
+.evo{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:12px;padding-left:10px;border-left:8px solid var(--c)}
+.evo .ar{align-self:center;text-align:center;font-weight:800;font-size:20px}
+.evo .who{grid-column:1/-1;font-weight:800;font-size:14px;color:var(--c)}
+@media(max-width:600px){.evo{grid-template-columns:minmax(0,1fr)}.evo .ar{transform:rotate(90deg)}}
 @media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.map .hand{width:46px;font-size:12px;white-space:nowrap;padding:4px 2px}.cell img{width:30px;height:30px}.map th{font-size:12px;padding:5px}.map td{padding:4px}.count{margin-left:0;width:100%}}
 </style>
@@ -122,6 +139,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 
 <main class="band" style="padding-top:0"><div class="wrap">
   <details class="obt" id="obt" open><summary>入手のまとめ（手ごと）</summary><div class="obgrid" id="obgrid"></div></details>
+  <details class="chm" id="chm"><summary>チャーム一覧（暫定）</summary><p class="cnote">チャームはまだ仮。名前・コスト・効果・もらう場面はどれも変わります。点線の札は、まだデータに無い案。</p><div id="chmBody"></div></details>
   <div class="bar" style="margin-top:20px">
     <div class="grp" id="fHand"></div>
     <div class="grp" id="fSlot"></div>
@@ -295,5 +313,17 @@ render();
     MEMO.paint();
   },()=>{});
 })();
+}
+
+// チャーム一覧（暫定）
+{
+const C=/*CHARMS*/{};
+const GN={mea:["めあ","#9b4fc0"],run:["るい","#e0601b"],ribbon:["りぼん","#d2457f"],inoue:["井上","#2f6fb8"],nana:["なーちゃん","#c98a00"]};
+const esc2=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=Object.fromEntries(C.list.map(c=>[c.id,c]));
+const cc=c=>`<article class="ccard${c.now?"":" plan"}" data-id="${c.id}"><span class="mc" hidden></span><h4>${esc2(c.name)}</h4><span class="cc">コスト ${c.cost??"?"}</span><p>${esc2(c.desc)}</p><span class="co">入手：${esc2(c.ob)}</span><span class="tg">${c.now?"今のデータ":"案"}</span><div class="mlist"></div><button type="button" class="mbtn" hidden>メモを書く</button></article>`;
+const evoIds=new Set(C.evolve.flat());
+const common=C.list.filter(c=>!evoIds.has(c.id));
+document.getElementById("chmBody").innerHTML=`<h3>彼女のチャーム（もと → 進化）</h3>`+C.evolve.map(([f,t])=>{const g=GN[byId[f].g]||["",""];return `<div class="evo" style="--c:${g[1]}"><span class="who">${esc2(g[0])}</span>${cc(byId[f])}<span class="ar" aria-label="進化">→</span>${cc(byId[t])}</div>`}).join("")+`<h3>みんなが使えるチャーム（${common.length}個）</h3><div class="cgrid">${common.map(cc).join("")}</div>`;
 }
 </script>
