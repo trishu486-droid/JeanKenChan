@@ -2053,7 +2053,7 @@
     "type": "romance",
     "timing": "date",
     "heroine": "run",
-    "dayMin": 29,
+    "dayMin": 32,
     "dayMax": 49,
     "conditions": {
       "flagsRequired": [

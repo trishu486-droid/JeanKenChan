@@ -512,14 +512,14 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void るいを5週目に誘うと断られた日にライブの事件が起きてライブハウスは閉じる()
+        public void るいを32日目から誘うと断られた日にライブの事件が起きてライブハウスは閉じる()
         {
             var flags = new[] { "met_run", "run_goods", "run_help", "lime_rui" };
 
-            var early = RunSession(28, TimeSlot.Day, 10, flags);
-            Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "4週目までは普通にデートできる");
+            var early = RunSession(31, TimeSlot.Day, 10, flags);
+            Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "31日目までは普通にデートできる");
 
-            var session = RunSession(29, TimeSlot.Day, 10, flags);
+            var session = RunSession(32, TimeSlot.Day, 10, flags);
             var reveal = session.ReadyToAct().InviteDate("run");
             Assert.That(reveal.NeedsSpotChoice, Is.False, "断られる");
             Assert.That(reveal.Result.Event.Id, Is.EqualTo("ev_run_reveal"));
