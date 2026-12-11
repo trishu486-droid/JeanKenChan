@@ -1160,6 +1160,26 @@ Using the attached chibi dog, make a two-frame animation of the same dog for a s
 
 1と2をゆっくり交互に出して、こっくりこっくり。ファイル名：Characters/suzu/suzu_doze1.png・suzu_doze2.png
 
+##### ちびすず：ロゴにぶつかって転ぶ（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. Frame 1: the moment the dog, running to the right, smacks face-first into an invisible flat wall on its right side: seen from the side, the face is squashed flat against the right edge, the body is still leaning forward, the eyes are squeezed shut, the ears and beard fly forward from the impact. Frame 2: the dog has fallen over on its back, belly up, all four short legs sticking up in the air, head on the ground, with cartoon "X X" eyes (each eye drawn as a small x), tongue hanging out of the side of the mouth, completely knocked out in a funny way. Draw only the dog, not the wall. No ground, no shadow, no motion lines, no stars, no sweat drops, no text. Plain white background.
+```
+
+走ってきて（suzu_run）、ロゴにぶつかった瞬間に1、はね返って2で止まる。目の「×」は絵に描く。星やぴよぴよを足すなら画面の方で。ファイル名：Characters/suzu/suzu_crash1.png・suzu_crash2.png
+
+##### ちびすず：ロゴをくわえて引っぱる（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. Both frames show the dog seen from the side, facing left, playing tug-of-war: its teeth are clamped down on the edge of an invisible thin board just in front of its mouth on the left, its body is leaning back to the right, all four short legs are braced and digging in, and it looks very determined, with the bushy eyebrows pulled down. Frame 1: leaning back hard, head pulled back, the beard stretched forward. Frame 2: shaking its head to the side while still pulling, one front paw lifted, ears flapping. Draw only the dog, nothing in its mouth. No ground, no shadow, no motion lines, no sweat drops, no text. Plain white background.
+```
+
+ロゴのはしっこ（右はし）をくわえて、ぐいぐい引っぱる。口の位置にロゴのはしを重ねて、2コマを交互に出しながら、ロゴを少しずつ右にかたむける。ファイル名：Characters/suzu/suzu_pull1.png・suzu_pull2.png
+
 ##### 主人公のちびキャラ（時間の経過・後ろ姿で手元を動かす・2コマ）
 
 貼るもの：主人公のちびキャラ（ジムの特訓のちびと同じもの）

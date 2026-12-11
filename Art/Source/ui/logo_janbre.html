@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Dela;src:url(file:///home/user/JeanKenChan/Assets/Fonts/DelaGothicOne-Regular.ttf)}
+body{margin:0;background:transparent}
+.v{position:relative;width:900px;height:420px;display:none}
+.t{font-family:Dela;color:#fff;white-space:nowrap}
+img{position:absolute}
+/* A 看板 */
+#A .plate{position:absolute;left:60px;top:120px;width:780px;height:200px;background:#e8424f;border:10px solid #1d1a24;box-shadow:16px 16px 0 #1d1a24;transform:rotate(-5deg) skewX(-8deg)}
+#A .t{position:absolute;left:100px;top:150px;font-size:118px;line-height:1;transform:rotate(-5deg);-webkit-text-stroke:14px #1d1a24;paint-order:stroke fill;text-shadow:10px 10px 0 #1d1a24}
+/* B 文字だけ */
+#B span{display:inline-block;font-family:Dela;font-size:138px;line-height:1;color:#fff;-webkit-text-stroke:26px #1d1a24;paint-order:stroke fill}
+#B .row{position:absolute;left:30px;top:110px;white-space:nowrap}
+#B .row span:nth-child(1){transform:rotate(-8deg) translateY(10px);color:#ffd23c}
+#B .row span:nth-child(2){transform:rotate(4deg) translateY(30px) scale(.85)}
+#B .row span:nth-child(3){transform:rotate(-3deg) translateY(-5px);color:#e8424f}
+#B .row span:nth-child(4){transform:rotate(6deg) translateY(15px)}
+#B .row span:nth-child(5){transform:rotate(-5deg) translateY(0);color:#49a8f0}
+#B .row span:nth-child(6){transform:rotate(10deg) translateY(-10px);color:#e8424f}
+/* C バッジ */
+#C .badge{position:absolute;left:40px;top:110px;width:820px;height:210px;border-radius:40px;background:#ffd23c;border:10px solid #1d1a24;box-shadow:14px 14px 0 #1d1a24;transform:rotate(-4deg)}
+#C .t{position:absolute;left:255px;top:165px;font-size:104px;line-height:1;color:#e8424f;-webkit-text-stroke:12px #1d1a24;paint-order:stroke fill;transform:rotate(-4deg)}
+</style>
+<div class=v id=A><div class=plate></div><div class=t>ジャンブレ！</div>
+ <img src="file:///home/user/JeanKenChan/Assets/Art/UI/hand_icon_gu.png" style="left:560px;top:20px;width:110px;transform:rotate(-12deg)">
+ <img src="file:///home/user/JeanKenChan/Assets/Art/UI/hand_icon_choki.png" style="left:665px;top:5px;width:110px;transform:rotate(4deg)">
+ <img src="file:///home/user/JeanKenChan/Assets/Art/UI/hand_icon_pa.png" style="left:770px;top:25px;width:110px;transform:rotate(14deg)"></div>
+<div class=v id=B><div class=row><span>ジ</span><span>ャ</span><span>ン</span><span>ブ</span><span>レ</span><span>！</span></div></div>
+<div class=v id=C><div class=badge></div>
+ <img src="file:///home/user/JeanKenChan/Assets/Art/UI/hand_icon_gu.png" style="left:60px;top:95px;width:190px;transform:rotate(-14deg)">
+ <div class=t>ジャンブレ！</div></div>
+<script>window.show=id=>{document.querySelectorAll('.v').forEach(e=>e.style.display=e.id==id?'block':'none')}</script>
