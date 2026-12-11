@@ -53,11 +53,17 @@ namespace JeanKenChan.Core.Dialogue
         public const string TransitionDash = "dash";
 
         /// <summary>
-        /// その場で時間がたつだけの演出（2026-12-10）。true なら、背景のまま白い縁の枠を出し、
-        /// 中でちび主人公の後ろ姿（player_busy1/2）が手元を動かす（枠の中は白。時計は出さない。枠が出たところで se_scene を鳴らす）。会話の欄は「・・・・」がのびるだけ（ジムと同じ）。
+        /// その場で時間がたつだけの演出（2026-12-10。2026-12-11 にちびすず＋ロゴに変えた）。true なら、背景のまま白い縁の枠を出し、
+        /// 中でジャンブレのロゴ（Art/UI/logo_janbre.png）にちびすずがからむ（枠の中は白。枠が出始めて0.4秒あとに se_scene を鳴らす）。会話の欄は「・・・・」がのびるだけ（ジムと同じ）。
         /// ゲーセンで何曲か遊ぶ・課題でなやむ、のような場面に使う。話し手・本文・選択肢は書かない。
+        /// データでは "timePass": true か、すずの動きの名前（<see cref="TimePassMotions"/>）を書く。
         /// </summary>
         public bool IsTimePass { get; set; }
+
+        /// <summary>
+        /// 時間の経過で出す、すずの動き（<see cref="TimePassMotions"/> のどれか）。null なら画面の方で適当に選ぶ。
+        /// </summary>
+        public string TimePassMotion { get; set; }
 
         /// <summary>
         /// このノードを出したときに1回鳴らす効果音の id（<see cref="Progress.SeIds"/>）。null なら鳴らさない。

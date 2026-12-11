@@ -13,6 +13,41 @@ namespace JeanKenChan.Core.Data
     /// <summary>JSON から固定データのクラスへ変換する。</summary>
     public static class DataMappers
     {
+        /// <summary>"timePass"：true（すずの動きは画面で選ぶ）か、動きの名前（TimePassMotions）。</summary>
+        private static (bool, string) TimePass(JsonValue nodeJson, string path)
+        {
+            var value = nodeJson["timePass"];
+            if (value == null || value.IsNull)
+            {
+                return (false, null);
+            }
+
+            if (value.Kind == JsonKind.Bool)
+            {
+                return (value.AsBool, null);
+            }
+
+            if (value.Kind == JsonKind.String && IsTimePassMotion(value.AsString))
+            {
+                return (true, value.AsString);
+            }
+
+            throw new DataLoadException("\"timePass\" は true か、すずの動きの名前（" + string.Join("・", TimePassMotions.All) + "）にしてください。", path);
+        }
+
+        private static bool IsTimePassMotion(string name)
+        {
+            foreach (var motion in TimePassMotions.All)
+            {
+                if (motion == name)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>"battleGuide": [{ "enemyHand": "gu", "text": "…", "speaker": "aki" }, …]。</summary>
         private static IReadOnlyList<BattleGuideStep> BattleGuide(JsonValue json, string path)
         {
@@ -715,7 +750,7 @@ namespace JeanKenChan.Core.Data
                     }
                 }
 
-                var isTimePass = JsonFields.OptionalBool(nodeJson, "timePass", itemPath);
+                var (isTimePass, timePassMotion) = TimePass(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (isTimePass && (isNotice || choices.Count > 0
                     || JsonFields.OptionalString(nodeJson, "speaker", itemPath) != null
                     || !string.IsNullOrEmpty(JsonFields.OptionalString(nodeJson, "text", itemPath))))
@@ -736,6 +771,7 @@ namespace JeanKenChan.Core.Data
                     Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
                     IsNotice = isNotice,
                     IsTimePass = isTimePass,
+                    TimePassMotion = timePassMotion,
                     Text = JsonFields.OptionalString(nodeJson, "text", itemPath, string.Empty),
                     Expression = JsonFields.OptionalString(nodeJson, "expression", itemPath),
                     Background = JsonFields.OptionalString(nodeJson, "background", itemPath),

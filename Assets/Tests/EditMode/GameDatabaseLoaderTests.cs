@@ -213,6 +213,39 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 時間の経過のノードにすずの動きを書ける()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_tp.json", @"{
+              ""id"": ""dlg_tp"",
+              ""nodes"": [
+                { ""id"": ""a"", ""timePass"": ""crash"" },
+                { ""id"": ""b"", ""timePass"": true }
+              ]
+            }");
+
+            var nodes = GameDatabaseLoader.Load(source).Dialogue("dlg_tp").Nodes;
+            Assert.That(nodes[0].IsTimePass, Is.True);
+            Assert.That(nodes[0].TimePassMotion, Is.EqualTo(TimePassMotions.Crash));
+            Assert.That(nodes[1].IsTimePass, Is.True);
+            Assert.That(nodes[1].TimePassMotion, Is.Null);
+        }
+
+        [Test]
+        public void 時間の経過のすずの動きの名前がちがうと例外になる()
+        {
+            var source = new MemoryDataSource().Add("dialogues/dlg_tp.json", @"{
+              ""id"": ""dlg_tp"",
+              ""nodes"": [
+                { ""id"": ""a"", ""timePass"": ""dance"" }
+              ]
+            }");
+
+            Assert.That(
+                () => GameDatabaseLoader.Load(source),
+                Throws.InstanceOf<DataLoadException>().With.Message.Contains("timePass"));
+        }
+
+        [Test]
         public void 時間の経過のノードに本文を書くと例外になる()
         {
             var source = new MemoryDataSource().Add("dialogues/dlg_tp.json", @"{

@@ -1180,6 +1180,16 @@ Using the attached chibi dog, make a two-frame animation of the same dog for a s
 
 縄の短いはしをくわえて、ぐいぐい引っぱる。絵の縄は頭くらいの長さで切れていて、その先からロゴまでの縄は画面の方で線として描いてつなぐ（縄の色はこの絵に合わせる）。2コマを交互に出しながら、ロゴを少しずつ右に寄せて、かたむける。ファイル名：Characters/suzu/suzu_pull1.png・suzu_pull2.png（今の、何もくわえていない絵と入れかえ）
 
+##### ちびすず：ロゴの端の字をかじる（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. Both frames show the dog seen from the side, facing right, standing up on its short hind legs with both front paws reaching forward and resting on the top edge of an invisible thick board in front of it on the right, gnawing on the top corner of that board like a chew toy. Frame 1: mouth wide open, about to chomp down, eyes wide and excited, ears perked up. Frame 2: jaws clamped down hard on the invisible edge, cheeks puffed, eyes squeezed shut in satisfaction, head tilted to one side as if tugging and chewing, ears flapping. In both frames the mouth stays at the same height and position. Draw only the dog; nothing in its mouth, no board, no crumbs. No ground, no shadow, no motion lines, no sweat drops, no text. Plain white background.
+```
+
+ロゴの左はしの「ジ」に、うしろ足で立って前足をかけて、がじがじかじる。すずはロゴより奥に出して、口のところに「ジ」の角を重ねる。1と2を交互に出す。ファイル名：Characters/suzu/suzu_bite1.png・suzu_bite2.png
+
 ##### 主人公のちびキャラ（時間の経過・後ろ姿で手元を動かす・2コマ）
 
 貼るもの：主人公のちびキャラ（ジムの特訓のちびと同じもの）
