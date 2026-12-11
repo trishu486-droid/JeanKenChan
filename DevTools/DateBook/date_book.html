@@ -1,0 +1,225 @@
+<title>デートの候補えらび</title>
+<meta name="claude:search" content="恋愛アドベンチャーゲームで、デートのときにランダムで起きる小さなイベントの候補を、ヒロイン5人×20個ずつ並べた選考ボード。候補ごとに「使う・保留・使わない」を選び、メモを書ける。上の早見表の四角が、選んだ数に合わせて色で埋まっていく。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* VOICE everyday（作る人の手元の資料）
+   IDEA 恋愛ゲームの「思い出アルバム」の選考ボード：ヒロインごとの色の札を、使う・保留・使わないに振り分ける
+   PICTURE 上に 5人×20マスの早見表。選んだ札の色でマスが埋まっていく（押すとその子だけに絞る）
+   COLOUR 白地・インク #1d1a24、ヒロインの色（めあ紫・るい橙・りぼん桃・井上青・なーちゃん黄土）、保留は斜線、使わないは灰
+   TYPE Zen Kaku Gothic New（見出しは 900、本文 500）
+   LAYOUT 上：見出しと早見表（PC は横に並ぶ、スマホは縦）。下：絞りこみと候補の札の格子（PC 3列、スマホ1列） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141318);--ink:light-dark(#1d1a24,#f1eef6);--sub:light-dark(#5e5a68,#aaa5b6);--line:light-dark(#1d1a24,#f1eef6);--card:light-dark(#ffffff,#1e1c25);--soft:light-dark(#f4f2f6,#25222d);--memo:light-dark(#fff5cf,#3a3220);--mea:#9b4fc0;--run:#e0601b;--ribbon:#d2457f;--inoue:#2f6fb8;--nana:#c98a00;--no:light-dark(#c9c6cf,#4a4652)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:500;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(30px,3.6vw,42px);white-space:nowrap;line-height:1.1;letter-spacing:-.01em;margin:0}
+.lead{margin:10px 0 0;color:var(--sub);font-size:15px}
+.head{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts b{font-weight:900;font-size:22px;min-width:2.4em;font-variant-numeric:tabular-nums}
+.board{border:3px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;box-shadow:5px 5px 0 var(--line)}
+.brow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;cursor:pointer;border-radius:8px;padding:4px;border:2px solid transparent}
+.brow:hover,.brow.on{border-color:var(--ink)}
+.brow .nm{font-weight:900;font-size:15px;white-space:nowrap}
+.brow .ct{font-size:13px;color:var(--sub);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.cells i{aspect-ratio:1;border-radius:3px;border:1.5px solid var(--c);display:block}
+.cells i.use{background:var(--c)}
+.cells i.maybe{background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 5px)}
+.cells i.no{background:var(--no);border-color:var(--no)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);margin-top:4px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);display:inline-block}
+.plan{margin-top:18px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+.plan summary{cursor:pointer;font-weight:900;font-size:15px}
+.plan h3{font-size:14px;margin:10px 0 2px}
+.plan ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:5px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.count{color:var(--sub);font-size:14px;margin-left:auto}
+.gsec{margin-bottom:28px}
+.gsec h2{font-size:22px;font-weight:900;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.gsec h2 i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.gsec .gd{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:2.5px solid var(--line);border-left:10px solid var(--c);border-radius:12px;padding:10px 14px 12px;display:grid;gap:6px;align-content:start;position:relative}
+.card.st-no{opacity:.55}
+.card.st-use{box-shadow:4px 4px 0 var(--c)}
+.card h3{margin:0;font-size:17px;font-weight:900;line-height:1.35;display:flex;gap:8px;align-items:baseline}
+.card h3 small{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.card p{margin:0;font-size:14px;line-height:1.6}
+.tag{justify-self:start;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;min-height:38px;cursor:pointer;border-left:2px solid var(--line)}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label.use:has(input:checked){background:var(--c);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--c);outline-offset:-3px}
+.seg label:has(input:disabled){cursor:default;color:var(--sub)}
+.mlist{display:grid;gap:6px}
+.mlist:empty{display:none}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:var(--memo)}
+.note.done{background:var(--soft);border-color:transparent;color:var(--sub)}
+.note .nt{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .nr{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
+.note button,.mbtn,.comp button{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;min-height:32px;white-space:nowrap}
+.mbtn{justify-self:start}
+.comp{display:grid;gap:6px}
+.comp textarea{font:inherit;font-size:16px;min-height:80px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical;width:100%}
+.comp .cb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comp .save{background:var(--ink);color:var(--bg)}
+.comp .cq{font-size:13px;color:var(--sub)}
+.mc{position:absolute;top:-10px;right:10px;background:#ffc21a;color:#1d1a24;border:2px solid #1d1a24;font-size:12px;font-weight:800;padding:0 8px;border-radius:999px}
+.allmemo{margin-top:12px;display:grid;gap:6px}
+.empty{padding:40px 0;text-align:center;color:var(--sub)}
+.foot{font-size:13px;color:var(--sub)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brow{grid-template-columns:4.6em minmax(0,1fr) 3.2em;gap:6px}.brow .nm{font-size:13px}.cells{gap:2px}.count{margin-left:0;width:100%}}
+</style>
+
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>デートの候補えらび</h1>
+    <p class="lead">ふつうのデートで、ランダムに起きる小さなイベントの候補。1人20個ずつ。「使う」にしたものから会話を書きます。</p>
+    <ul class="facts" id="facts"></ul>
+    <details class="plan" id="plan"><summary>仕組みの案と、まだ決めていないこと</summary><div id="planBody"></div>
+      <div class="allmemo" data-id="_all" hidden><div class="mlist"></div><button type="button" class="mbtn">全体へのメモを書く</button></div>
+    </details>
+  </div>
+  <div>
+    <div class="board" id="board"></div>
+    <div class="key"><span><i style="background:var(--ink)"></i>使う</span><span><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)"></i>保留</span><span><i style="background:var(--no);border-color:var(--no)"></i>使わない</span><span><i></i>まだ</span></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="bar">
+    <div class="grp" id="fGirl"></div>
+    <div class="grp" id="fState"></div>
+    <button type="button" class="chip" id="onlyMemo" aria-pressed="false" hidden>メモのあるものだけ <span id="memoCount">0</span></button>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list"></div>
+  <p class="foot">☆は前の話を見てから出る連続もの、🔗はほかの話とつながるもの。元は docs/date-events.md。選んだものとメモは、このページに残ります。</p>
+</div></main>
+
+<script>
+{
+const D={"girls": [{"key": "mea", "name": "めあ", "desc": "明るい・人の顔を読む・住み込みのメイド・門限がある", "note": ""}, {"key": "run", "name": "るい", "desc": "るん。かわいいものが好き・正体を隠している・そのままの自分に自信がない", "note": "正体が明かされる前と後で、出るものを分ける（前＝「推し仲間の男の子」、後＝「るい」）。"}, {"key": "ribbon", "name": "りぼん", "desc": "無口・音ゲー・手首・河川敷の思い出", "note": ""}, {"key": "inoue", "name": "井上", "desc": "ドライ・甘いもの・人の多い所が苦手・人のクセを読む", "note": ""}, {"key": "nana", "name": "なーちゃん", "desc": "嘘つき・アニメ『まじかる☆すぴか』・ガチャ・子どもたち・病気", "note": ""}], "items": [{"id": "mea_01", "g": "mea", "n": 1, "name": "読みの練習①：人間観察", "body": "駅前広場のベンチで、通る人が次にどっちへ曲がるか当て合う。めあは全部当てる", "tag": "☆"}, {"id": "mea_02", "g": "mea", "n": 2, "name": "読みの練習②：自販機", "body": "自販機の前の人が何を買うか当てる。主人公がはじめて当てて、めあが本気で悔しがる", "tag": "☆"}, {"id": "mea_03", "g": "mea", "n": 3, "name": "読みの練習③：100本じゃんけん", "body": "100本勝負。「グーのときは肩、チョキのときは指、パーのときは息」。最後に「もう教えることないかも。……ちょっとだけ」", "tag": "☆"}, {"id": "mea_04", "g": "mea", "n": 4, "name": "プリクラ", "body": "「盛れてない！」と撮り直し続ける。主人公が「盛ってないほうがいい」と言うと黙る", "tag": ""}, {"id": "mea_05", "g": "mea", "n": 5, "name": "門限", "body": "楽しくて時間を忘れる。「7時までに帰らないと」。駅まで走る（体力 -5）。ご主人様の家の決まりの伏線", "tag": "🔗 めあのルート"}, {"id": "mea_06", "g": "mea", "n": 6, "name": "お見舞いのおみやげ", "body": "お母さんに持っていく小さなラジオを探して、デンキ街の裏のジャンク屋へ。エドガーが安く直してくれる", "tag": "🔗 エドガー"}, {"id": "mea_07", "g": "mea", "n": 7, "name": "河原の犬", "body": "散歩の犬に次々あいさつ。名前を当てるゲーム。「ご主人様も、犬にだけは優しいの」", "tag": "🔗 すず"}, {"id": "mea_08", "g": "mea", "n": 8, "name": "カラオケ", "body": "アイドルソングを振り付きで完璧に。でも「いちばん好きな歌は？」と聞くと、お母さんがよく歌っていた古い歌を小さく歌う", "tag": ""}, {"id": "mea_09", "g": "mea", "n": 9, "name": "私服を選ぶ", "body": "「いつも決められた服だから、自分で選ぶの苦手」。古着屋で主人公が選ぶ（選択肢で好感度が少し変わる）", "tag": ""}, {"id": "mea_10", "g": "mea", "n": 10, "name": "オムライスの練習", "body": "お店のケチャップ文字の練習台にされる。「たぬきの常連さん、いつもオムライスなの」", "tag": "🔗 ワフワフさん"}, {"id": "mea_11", "g": "mea", "n": 11, "name": "新メニューの試食", "body": "水曜でない日、店長に内緒でぱすてるの試作のパフェを食べさせてくれる", "tag": ""}, {"id": "mea_12", "g": "mea", "n": 12, "name": "チェキのポーズ講座", "body": "「ポーズにもクセが出るの」。主人公のピースが毎回同じだと笑われる", "tag": "🔗 ジャンブレ"}, {"id": "mea_13", "g": "mea", "n": 13, "name": "貴族の猫のガチャ", "body": "貴族みたいな猫のガチャ。ご主人様にそっくりで、ふたりで笑いが止まらない", "tag": "🔗 ご主人様"}, {"id": "mea_14", "g": "mea", "n": 14, "name": "ホラー映画", "body": "めあは全然こわがらない。「人の顔のほうが、ずっとこわいもん」", "tag": ""}, {"id": "mea_15", "g": "mea", "n": 15, "name": "こっそりクレープ", "body": "「メイドは外で甘いもの禁止なの」。路地裏で隠れて食べる", "tag": ""}, {"id": "mea_16", "g": "mea", "n": 16, "name": "迷子の子", "body": "デンキ街の迷子の親を、まわりの大人の顔色だけで見つけ出す", "tag": ""}, {"id": "mea_17", "g": "mea", "n": 17, "name": "夕方の展望台", "body": "門限の前に、駅ビルの屋上から町を見る。「屋敷、ここからだと小さいね」", "tag": "🔗 めあのルート"}, {"id": "mea_18", "g": "mea", "n": 18, "name": "お店の夢", "body": "「いつか自分のお店を開きたい。メイドじゃなくて、店長で」", "tag": ""}, {"id": "mea_19", "g": "mea", "n": 19, "name": "手紙の相談", "body": "お母さんへの手紙の書き方を聞かれる。「ありがとう、って何回書いてもいいのかな」", "tag": ""}, {"id": "mea_20", "g": "mea", "n": 20, "name": "配信に映りかける", "body": "しゃるの配信のカメラに映りそうになり、メイドだとばれないよう主人公の背中に隠れる", "tag": "🔗 しゃる"}, {"id": "run_01", "g": "run", "n": 1, "name": "推し語り", "body": "ふたりで「るん」のいいところを語る。るいの言うことが妙に細かい（「あの日は喉の調子が悪かったはず」）", "tag": "明かされる前"}, {"id": "run_02", "g": "run", "n": 2, "name": "缶バッジのガチャ", "body": "るんの缶バッジのガチャ。るいが引くと、るんが出る。「……自引きした」と変な顔", "tag": "明かされる前"}, {"id": "run_03", "g": "run", "n": 3, "name": "コスメの店", "body": "「妹に頼まれて」と、すごく真剣にリップの色を選ぶ", "tag": "明かされる前"}, {"id": "run_04", "g": "run", "n": 4, "name": "カラオケ", "body": "るんの曲を入れると、うますぎる。振りまで完璧", "tag": "明かされる前"}, {"id": "run_05", "g": "run", "n": 5, "name": "映画", "body": "恋愛映画で、るいが先に泣く。「男が泣くの、変？」「変じゃない」", "tag": "どちらでも"}, {"id": "run_06", "g": "run", "n": 6, "name": "クレーンゲーム", "body": "かわいいぬいぐるみを取ってあげる。「……かわいいもの好きなの、引かない？」", "tag": "どちらでも"}, {"id": "run_07", "g": "run", "n": 7, "name": "見つかりそう", "body": "ファンの子に「るんちゃんに似てる」と言われ、高架下まで走って逃げる（体力 -5）。笑い合う", "tag": "明かされた後"}, {"id": "run_08", "g": "run", "n": 8, "name": "服屋", "body": "メンズとレディースの売り場の間で、どっちにも行けずに立ち止まる。「今日は、るいの服を選んで」", "tag": "明かされた後"}, {"id": "run_09", "g": "run", "n": 9, "name": "本当に歌いたい歌", "body": "カラオケで、男性ボーカルの曲を地声で歌う。「アイドルの曲より、こっちが好きなんだ」", "tag": "明かされた後"}, {"id": "run_10", "g": "run", "n": 10, "name": "しゃるの取材", "body": "ライブハウスの前で、取材に来たしゃるにばったり。るいが非売品ステッカーの話をする", "tag": "🔗 しゃる・なーちゃん"}, {"id": "run_11", "g": "run", "n": 11, "name": "ダンスの練習", "body": "公園で「友だちの」ダンスの練習を見学。なぜか本人が一番うまい", "tag": "明かされる前"}, {"id": "run_12", "g": "run", "n": 12, "name": "帽子選び", "body": "顔を隠せる帽子を探す。「目立たないやつ」と言いながら、かわいいのばかり手に取る", "tag": "明かされる前"}, {"id": "run_13", "g": "run", "n": 13, "name": "のど飴", "body": "るいがずっとのどを気にしている。ライブの前の日らしい", "tag": "明かされる前"}, {"id": "run_14", "g": "run", "n": 14, "name": "プリクラ", "body": "撮る瞬間だけ、表情が完璧なアイドルになる", "tag": "どちらでも"}, {"id": "run_15", "g": "run", "n": 15, "name": "メンバーとばったり", "body": "ぷりずむ☆りっぷのメンバーに会う。メンバーはずっと前から知っていた", "tag": "明かされた後"}, {"id": "run_16", "g": "run", "n": 16, "name": "るいの推し", "body": "るいにも推しがいた。男性のシンガー。語りだすと止まらない", "tag": "明かされた後"}, {"id": "run_17", "g": "run", "n": 17, "name": "手作りのお弁当", "body": "見た目がかわいすぎるお弁当。「キャラ弁じゃないよ、ふつうだよ」", "tag": "どちらでも"}, {"id": "run_18", "g": "run", "n": 18, "name": "高架下のジャンブレ", "body": "るいにジャンブレを教わる。意外に強い。「ステージで、お客さんの顔を見てたから」", "tag": "🔗 ジャンブレ"}, {"id": "run_19", "g": "run", "n": 19, "name": "妹の話", "body": "コスメの「妹」は本当にいた。妹だけは、ずっと知っていた", "tag": "☆（3のあと）"}, {"id": "run_20", "g": "run", "n": 20, "name": "引退のあと", "body": "「次は、歌詞を書く人になりたい」。ノートに書きかけの歌詞", "tag": "明かされた後"}, {"id": "ribbon_01", "g": "ribbon", "n": 1, "name": "音ゲー講座①：見るな、聞け", "body": "「目で追うから遅れる。耳で叩くの」", "tag": "☆"}, {"id": "ribbon_02", "g": "ribbon", "n": 2, "name": "音ゲー講座②：左手", "body": "左手が遅れるクセ。「じゃんけんのときも、左を使う手だけ遅いよ」", "tag": "☆ 🔗 ジャンブレ"}, {"id": "ribbon_03", "g": "ribbon", "n": 3, "name": "音ゲー講座③：はじめてのフルコンボ", "body": "簡単な曲で、はじめてフルコンボ。りぼんが少しだけ笑う", "tag": "☆"}, {"id": "ribbon_04", "g": "ribbon", "n": 4, "name": "クレーンゲームの裏技", "body": "店員だから知っている、アームのクセ。取ったぬいぐるみを「いらない」とくれる", "tag": ""}, {"id": "ribbon_05", "g": "ribbon", "n": 5, "name": "新作のアイス", "body": "無口なのに、コンビニの新作アイスだけは異様に詳しい", "tag": ""}, {"id": "ribbon_06", "g": "ribbon", "n": 6, "name": "手首をさわる", "body": "話しながら、何度も手首をさわっている。聞いても「なんでもない」（手首のイベントより前だけ）", "tag": "🔗 りぼんのルート"}, {"id": "ribbon_07", "g": "ribbon", "n": 7, "name": "片方のイヤホン", "body": "河原でイヤホンを片方貸してくれる。昔、誰かとよく聞いた曲らしい（名前は言わない）", "tag": "🔗 BONBORI"}, {"id": "ribbon_08", "g": "ribbon", "n": 8, "name": "閉店後の掃除", "body": "閉店後のゲーセンで、筐体を拭くのを手伝う。ランキングの古い名前を消せない話", "tag": ""}, {"id": "ribbon_09", "g": "ribbon", "n": 9, "name": "対戦ゲーム", "body": "格闘ゲームで主人公に完勝。「じゃんけんより簡単」", "tag": ""}, {"id": "ribbon_10", "g": "ribbon", "n": 10, "name": "映画で寝る", "body": "音楽の映画に行くと、りぼんが開始10分で寝る。肩にもたれてくる", "tag": ""}, {"id": "ribbon_11", "g": "ribbon", "n": 11, "name": "リズムでじゃんけん", "body": "「じゃんけんも、リズムで出すと読まれにくいよ」。一定の拍で手を出す練習", "tag": "🔗 ジャンブレ"}, {"id": "ribbon_12", "g": "ribbon", "n": 12, "name": "自販機の当たり", "body": "自販機で当たりが出ても無表情。もう一本を主人公にくれる", "tag": ""}, {"id": "ribbon_13", "g": "ribbon", "n": 13, "name": "常連に紹介される", "body": "ゲーセンの常連たちに「りぼんさんの彼氏？」と囲まれる。りぼんは否定しない", "tag": ""}, {"id": "ribbon_14", "g": "ribbon", "n": 14, "name": "イヤホンの断線", "body": "大事なイヤホンが断線。デンキ街のジャンク屋でエドガーに直してもらう", "tag": "🔗 エドガー・BONBORI"}, {"id": "ribbon_15", "g": "ribbon", "n": 15, "name": "雨のゲーセン", "body": "雨で客がいない。ふたりで太鼓のゲームを延々と", "tag": ""}, {"id": "ribbon_16", "g": "ribbon", "n": 16, "name": "河原の石切り", "body": "「リズムで投げると、よく跳ねる」。石が7回跳ねる", "tag": ""}, {"id": "ribbon_17", "g": "ribbon", "n": 17, "name": "新曲の解禁日", "body": "朝から開店前に並ぶ。りぼんは店員なのに並ぶ", "tag": ""}, {"id": "ribbon_18", "g": "ribbon", "n": 18, "name": "店長に怒られる", "body": "休憩時間を過ぎて、店長に怒られる。はじめて「ごめん」と言うのを聞く", "tag": ""}, {"id": "ribbon_19", "g": "ribbon", "n": 19, "name": "パーカーの色", "body": "なぜいつも灰色のパーカーか聞く。「目立たないから」。新しい色を選ぶ", "tag": ""}, {"id": "ribbon_20", "g": "ribbon", "n": 20, "name": "写真ぎらい", "body": "プリクラを断られ続けて、最後に1枚だけ。目を閉じている", "tag": ""}, {"id": "inoue_01", "g": "inoue", "n": 1, "name": "甘いものノート①：かき氷", "body": "固めのプリンのあと。井上の「甘いものノート」を見せてもらう。採点が厳しい", "tag": "☆"}, {"id": "inoue_02", "g": "inoue", "n": 2, "name": "甘いものノート②：パフェ", "body": "ノートに主人公の採点欄ができている", "tag": "☆"}, {"id": "inoue_03", "g": "inoue", "n": 3, "name": "甘いものノート③：自分で作る", "body": "「作るほうが、点つけやすい」。家で作った固めのプリンを持ってくる", "tag": "☆"}, {"id": "inoue_04", "g": "inoue", "n": 4, "name": "伊達メガネを選ぶ", "body": "「顔を覚えられにくいやつ」。ふざけて丸メガネをかけさせる", "tag": "🔗 井上のルート（明かされる前）"}, {"id": "inoue_05", "g": "inoue", "n": 5, "name": "レイトショー", "body": "人の少ない夜の映画館で、B級映画に小声でツッコミ合う", "tag": ""}, {"id": "inoue_06", "g": "inoue", "n": 6, "name": "ボードゲームカフェ", "body": "じゃんけん以外のゲームでは、すごい負けず嫌い。主人公の手のクセを全部読む", "tag": "🔗 ジャンブレ"}, {"id": "inoue_07", "g": "inoue", "n": 7, "name": "ゼミの発表練習", "body": "主人公の発表を聞いて、話し方のクセを全部指摘する", "tag": ""}, {"id": "inoue_08", "g": "inoue", "n": 8, "name": "ガチャガチャ", "body": "子どものころ好きだったアニメのガチャ。「10歳のころ、これ……」と言いかけてやめる", "tag": "🔗 井上のルート"}, {"id": "inoue_09", "g": "inoue", "n": 9, "name": "ひとりカラオケ", "body": "「人前で歌うのは無理」。隣の部屋に分かれて入ると、壁ごしに井上の歌がうっすら聞こえる", "tag": ""}, {"id": "inoue_10", "g": "inoue", "n": 10, "name": "雨宿り", "body": "コンビニの軒下で、何も話さない時間。沈黙が気まずくない", "tag": ""}, {"id": "inoue_11", "g": "inoue", "n": 11, "name": "ノートの余白", "body": "ノートを借りると、余白に手の絵がたくさん描いてある。すぐ取り返される", "tag": "🔗 井上のルート"}, {"id": "inoue_12", "g": "inoue", "n": 12, "name": "古本屋", "body": "古いジャンブレの雑誌の棚の前で、井上が早足になる", "tag": "🔗 井上のルート"}, {"id": "inoue_13", "g": "inoue", "n": 13, "name": "自販機の読み", "body": "主人公が何を買うか、井上が先に当てる。3回とも当たる", "tag": "🔗 ジャンブレ"}, {"id": "inoue_14", "g": "inoue", "n": 14, "name": "夏の課題の計画表", "body": "夏休みの課題の計画表を作ってくれる。主人公の分だけ、なぜか細かい", "tag": ""}, {"id": "inoue_15", "g": "inoue", "n": 15, "name": "猫カフェ", "body": "井上だけ猫に避けられる。「……読まれてる」", "tag": ""}, {"id": "inoue_16", "g": "inoue", "n": 16, "name": "ゼミの先生", "body": "ゼミの先生の口ぐせのものまね大会。井上が意外にうまい", "tag": ""}, {"id": "inoue_17", "g": "inoue", "n": 17, "name": "新メニュー全部", "body": "ちがう店のファミレスで、新しいデザートを全部たのむ。採点つき", "tag": "☆（甘いものノートのあと）"}, {"id": "inoue_18", "g": "inoue", "n": 18, "name": "図書館", "body": "図書館で、となりで黙って本を読むだけ。帰りに「今日、よかった」", "tag": ""}, {"id": "inoue_19", "g": "inoue", "n": 19, "name": "線香花火の勝負", "body": "河原で線香花火。どっちが長く持つか、じゃんけんの代わりの勝負", "tag": ""}, {"id": "inoue_20", "g": "inoue", "n": 20, "name": "駅の改札", "body": "帰りの改札で「また、ゼミで」と言いかけて、今は夏休みだと気づく", "tag": ""}, {"id": "nana_01", "g": "nana", "n": 1, "name": "ガチャで決める", "body": "「今日の私はガチャで決めた」。出たカプセルの色で、その日の行き先を決める", "tag": ""}, {"id": "nana_02", "g": "nana", "n": 2, "name": "すぴか語り", "body": "推しの話を早口で。主人公が適当に相づちを打つと、全部ばれる", "tag": ""}, {"id": "nana_03", "g": "nana", "n": 3, "name": "ジャンブレ教室", "body": "アニメショップの前で、子どもたちに本当にジャンブレを教える（嘘なしで）", "tag": "🔗 なーちゃんのルート"}, {"id": "nana_04", "g": "nana", "n": 4, "name": "やりたいことリスト①", "body": "ノートの「やりたいことリスト」を見せてもらう。「世界チャンピオン」「声優」「メイド」……", "tag": "☆"}, {"id": "nana_05", "g": "nana", "n": 5, "name": "やりたいことリスト②：プリクラ", "body": "リストの「友だちとプリクラ」をやる。落書きで「世界チャンピオン」と書く", "tag": "☆"}, {"id": "nana_06", "g": "nana", "n": 6, "name": "やりたいことリスト③：カラオケ", "body": "アニソンを全力で歌って、途中で息が切れる（入院より前は、病気の伏線）", "tag": "☆ 🔗 なーちゃんのルート"}, {"id": "nana_07", "g": "nana", "n": 7, "name": "アニメ映画", "body": "すぴかの映画で号泣。「来年の続編も見ようね」と言うと、目をそらす", "tag": "🔗 なーちゃんのルート"}, {"id": "nana_08", "g": "nana", "n": 8, "name": "しゃるの配信に飛び入り", "body": "嘘を言わずに配信に出られるか挑戦。けっきょく一つだけ盛る", "tag": "🔗 しゃる（TRUE エンドの伏線）"}, {"id": "nana_09", "g": "nana", "n": 9, "name": "なりたかったもの", "body": "河原で「声優」「パン屋」「宇宙飛行士」……なりたかったものを全部言う。最後は「今は、ないしょ」", "tag": ""}, {"id": "nana_10", "g": "nana", "n": 10, "name": "ペンライト", "body": "「るんのライブ、行ってみたい」。ライブハウスの前でペンライトを買う", "tag": "🔗 るん"}, {"id": "nana_11", "g": "nana", "n": 11, "name": "嘘のあやまりツアー", "body": "前に嘘をついた子どもたちのところへ、ひとりずつあやまりに行く", "tag": "🔗 なーちゃんのルート"}, {"id": "nana_12", "g": "nana", "n": 12, "name": "病院食の文句", "body": "外出許可の日。病院食の文句を、世界チャンピオンみたいな勢いで言う（入院のあと）", "tag": "🔗 なーちゃんのルート"}, {"id": "nana_13", "g": "nana", "n": 13, "name": "たこ焼き", "body": "外出許可の日に、たこ焼きを半分こ。「熱っ」と言いながら全部食べる（入院のあと）", "tag": "🔗 なーちゃんのルート"}, {"id": "nana_14", "g": "nana", "n": 14, "name": "声まね", "body": "すぴかの声まねが本物そっくり。声優になりたかったのは本当だった", "tag": ""}, {"id": "nana_15", "g": "nana", "n": 15, "name": "ガチャのダブり", "body": "子どもたちと、ダブったカプセルの交換会を開く", "tag": ""}, {"id": "nana_16", "g": "nana", "n": 16, "name": "自撮りの練習", "body": "配信者みたいな自撮りの練習。主人公が毎回見切れる", "tag": "🔗 しゃる"}, {"id": "nana_17", "g": "nana", "n": 17, "name": "雲の形", "body": "河原に寝転がって、雲の形を当て合う。全部「すぴか」に見えると言い張る", "tag": ""}, {"id": "nana_18", "g": "nana", "n": 18, "name": "駅前のピアノ", "body": "駅前広場の、誰でも弾けるピアノで、すぴかの歌を片手で弾く", "tag": ""}, {"id": "nana_19", "g": "nana", "n": 19, "name": "未来への手紙", "body": "「来年の夏の自分へ」手紙を書く。開けるのは来年の夏", "tag": "🔗 なーちゃんのエピローグ"}, {"id": "nana_20", "g": "nana", "n": 20, "name": "応援うちわ", "body": "主人公の RSP トーナメントの応援うちわを作る。字が大きすぎる", "tag": "🔗 ジャンブレ"}], "plan": ["ふつうのデート（ルートのイベントが起きないとき）に、その子のサブイベントの中から1つをランダムに流す。今の「行き先ごとの決まった会話」の代わり", "まだ見ていないものを優先して出す。全部見たら、もう一度ランダムに（2回目は短い会話にしてもいい）", "サブイベントごとに条件を付けられる：行き先（どこでも／河原だけ など）、好感度、日にち、フラグ（☆の連続、ルートのどこまで進んだか）", "効果はふつうのデートと同じ（好感度・少しの経験値・体力 +10）。選択肢で好感度が少し変わるものもある", "行き先はデートの行き先のまま（デンキ街・河原・駅前広場・ゲーセンなど）。カラオケや映画館は「デンキ街の中」として話の中で行く", "新しい背景が要るもの：カラオケの部屋・映画館（ロビー）・プリクラの中・カフェ（あとで絵のプロンプトを書く）"], "open": ["1 回のデートでサブイベントが出る確率（毎回か、何回かに1回か）", "2 回目以降の同じサブイベントを出すか（短くして出す／出さない）", "新しい背景（カラオケ・映画館・プリクラ・カフェ）を描くか、今ある背景で済ませるか"]};
+const G=D.girls,ITEMS=D.items;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ST={use:"使う",maybe:"保留",no:"使わない"};
+const st={g:"",s:"",memo:false};
+const PICK={on:false,map:new Map(),col:null};
+const MEMO={on:false,notes:new Map(),col:null,open(id){let n=0;for(const d of this.notes.values())if(d.item===id&&!d.done)n++;return n}};
+const stateOf=id=>PICK.map.get(id)||"";
+
+$("planBody").innerHTML=`<h3>仕組みの案</h3><ul>${D.plan.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><h3>まだ決めていないこと</h3><ul>${D.open.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+$("fGirl").innerHTML=`<button class="chip" data-v="">全員</button>`+G.map(g=>`<button class="chip" data-v="${g.key}"><i style="background:var(--${g.key})"></i>${esc(g.name)}</button>`).join("");
+$("fState").innerHTML=`<button class="chip" data-v="">全部</button>`+Object.entries(ST).map(([k,v])=>`<button class="chip" data-v="${k}">${v}</button>`).join("")+`<button class="chip" data-v="none">まだ</button>`;
+$("fGirl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.g=b.dataset.v;render()});
+$("fState").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.s=b.dataset.v;render()});
+$("board").addEventListener("click",e=>{const r=e.target.closest(".brow");if(!r)return;st.g=st.g===r.dataset.g?"":r.dataset.g;render();$("list").scrollIntoView({behavior:"smooth",block:"start"})});
+$("board").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}});
+
+function card(it){
+  const s=stateOf(it.id);
+  const seg=Object.entries(ST).map(([k,v])=>`<label class="${k}"><input type="radio" name="st-${it.id}" value="${k}"${s===k?" checked":""}${PICK.on?"":" disabled"}>${v}</label>`).join("");
+  return `<article class="card${s?" st-"+s:""}" data-id="${it.id}" style="--c:var(--${it.g})"><span class="mc" hidden></span>
+    <h3><small>${it.n}</small>${esc(it.name)}</h3>
+    <p>${esc(it.body)}</p>${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}
+    <div class="seg" role="radiogroup" aria-label="${esc(it.name)}を使うか">${seg}</div>
+    <div class="mlist"></div><button type="button" class="mbtn"${MEMO.on?"":" hidden"}>メモを書く</button></article>`;
+}
+function render(){
+  const ok=it=>(!st.g||it.g===st.g)&&(!st.s||(st.s==="none"?!stateOf(it.id):stateOf(it.id)===st.s))&&(!st.memo||MEMO.open(it.id)>0);
+  let total=0;
+  $("list").innerHTML=G.map(g=>{const its=ITEMS.filter(it=>it.g===g.key&&ok(it));total+=its.length;if(!its.length)return"";
+    return `<section class="gsec" style="--c:var(--${g.key})"><h2><i></i>${esc(g.name)}</h2><p class="gd">${esc(g.desc)}${g.note?"。"+esc(g.note):""}</p><div class="grid">${its.map(card).join("")}</div></section>`}).join("")||'<p class="empty">この組み合わせの候補はありません。</p>';
+  $("count").textContent=total+"個";
+  for(const [id,k] of [["fGirl","g"],["fState","s"]])for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===st[k]));
+  paintBoard();paintMemo();
+}
+function paintBoard(){
+  $("board").innerHTML=G.map(g=>{const its=ITEMS.filter(it=>it.g===g.key);const use=its.filter(it=>stateOf(it.id)==="use").length;
+    return `<div class="brow${st.g===g.key?" on":""}" data-g="${g.key}" style="--c:var(--${g.key})" role="button" tabindex="0" aria-label="${esc(g.name)}だけ見る"><span class="nm">${esc(g.name)}</span><span class="cells">${its.map(it=>`<i class="${stateOf(it.id)}" title="${it.n} ${esc(it.name)}"></i>`).join("")}</span><span class="ct">${use}／${its.length}</span></div>`}).join("");
+  const n=k=>ITEMS.filter(it=>stateOf(it.id)===k).length;
+  $("facts").innerHTML=[[ITEMS.length,"個の候補（"+G.length+"人×20）"],[n("use"),"個を使う"],[n("maybe"),"個は保留"],[ITEMS.length-n("use")-n("maybe")-n("no"),"個はまだ選んでいない"]].map(([a,t])=>`<li><b>${a}</b><span>${t}</span></li>`).join("");
+}
+function paintMemo(){
+  for(const box of document.querySelectorAll("[data-id]")){
+    const id=box.dataset.id,list=box.querySelector(".mlist");if(!list)continue;list.textContent="";
+    const mine=[...MEMO.notes.values()].filter(d=>d.item===id).sort((x,y)=>String(x.at||"").localeCompare(String(y.at||"")));
+    for(const d of mine){
+      const el=document.createElement("div");el.className="note"+(d.done?" done":"");
+      const t=document.createElement("span");t.className="nt";t.textContent=d.text||"";
+      if(d.reply){const r=document.createElement("span");r.className="nr";r.textContent="→ "+d.reply;t.appendChild(r)}
+      el.appendChild(t);
+      if(!d.done){const x=document.createElement("button");x.type="button";x.className="nx";x.textContent="消す";x.dataset.del=d.id;el.appendChild(x)}
+      list.appendChild(el);
+    }
+    const mc=box.querySelector(".mc");if(mc){const n=MEMO.open(id);mc.hidden=!n;mc.textContent="メモ "+n}
+  }
+  let all=0;for(const d of MEMO.notes.values())if(!d.done)all++;$("memoCount").textContent=all;
+}
+document.addEventListener("change",async e=>{
+  const r=e.target.closest(".seg input");if(!r||!PICK.col)return;
+  const id=r.name.slice(3),prev=PICK.map.get(id);
+  PICK.map.set(id,r.value);
+  const c=r.closest(".card");c.className="card st-"+r.value;paintBoard();
+  try{await PICK.col.doc(id).set({state:r.value,at:new Date().toISOString()})}
+  catch(err){if(prev==null)PICK.map.delete(id);else PICK.map.set(id,prev);render()}
+});
+let comp=null;
+function closeComp(){if(comp){comp.remove();comp=null}}
+function openComp(box){
+  closeComp();
+  comp=document.createElement("div");comp.className="comp";
+  const ta=document.createElement("textarea");ta.placeholder="直してほしいこと、足したい話など";
+  const cb=document.createElement("div");cb.className="cb";
+  const sv=document.createElement("button");sv.type="button";sv.className="save";sv.textContent="保存";
+  const cn=document.createElement("button");cn.type="button";cn.textContent="やめる";
+  const msg=document.createElement("span");msg.className="cq";
+  cb.append(sv,cn,msg);comp.append(ta,cb);box.querySelector(".mbtn").before(comp);ta.focus();
+  cn.addEventListener("click",closeComp);
+  sv.addEventListener("click",async()=>{
+    const text=ta.value.trim();if(!text){ta.focus();return}
+    sv.disabled=true;msg.textContent="保存中…";
+    const id=new Date().toISOString().replace(/[^0-9]/g,"")+Math.random().toString(36).slice(2,6);
+    try{await MEMO.col.doc(id).set({item:box.dataset.id,text,at:new Date().toISOString(),done:false});closeComp()}
+    catch(err){sv.disabled=false;msg.textContent="保存できませんでした。もう一度押してください"}
+  });
+}
+document.addEventListener("click",async e=>{
+  const mb=e.target.closest(".mbtn");if(mb){e.preventDefault();openComp(mb.closest("[data-id]"));return}
+  const x=e.target.closest(".nx");
+  if(x){e.preventDefault();
+    if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="ほんとに消す";setTimeout(()=>{x.dataset.sure="";x.textContent="消す"},3000);return}
+    try{await MEMO.col.doc(x.dataset.del).delete()}catch(err){x.textContent="消せませんでした"}
+  }
+});
+$("onlyMemo").addEventListener("click",()=>{st.memo=!st.memo;$("onlyMemo").setAttribute("aria-pressed",String(st.memo));closeComp();render()});
+render();
+(async()=>{
+  let db=null;try{db=await window.claude?.use?.("db")}catch(err){db=null}
+  if(!db)return;
+  PICK.col=db.collection("picks");MEMO.col=db.collection("notes");
+  PICK.col.onSnapshot(snap=>{PICK.map.clear();snap.docs.forEach(d=>{const v=d.data();if(v&&ST[v.state])PICK.map.set(d.id,v.state)});
+    const first=!PICK.on;PICK.on=true;if(first||!comp)render();else paintBoard()},()=>{});
+  MEMO.col.onSnapshot(snap=>{MEMO.notes.clear();snap.docs.forEach(d=>MEMO.notes.set(d.id,Object.assign({id:d.id},d.data())));
+    if(!MEMO.on){MEMO.on=true;$("onlyMemo").hidden=false;document.querySelectorAll(".allmemo,.mbtn").forEach(b=>b.hidden=false)}
+    paintMemo()},()=>{});
+})();
+}
+</script>

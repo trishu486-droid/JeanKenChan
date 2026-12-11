@@ -47,11 +47,13 @@ python3 DevTools/ArtPrompts/build.py                         # 絵のプロン�
 python3 DevTools/ArtsBook/build.py                           # アーツ45の試案のページ（arts_book.html）を作り直す
 python3 DevTools/ArtsStats/build.py                          # アーツの能力一覧のページ（arts_stats.html）を作り直す
 python3 DevTools/EventBook/build.py                          # イベント台本のページ（events.html）を作り直す
+python3 DevTools/DateBook/build.py                           # デートの候補えらびのページ（date_book.html）を作り直す
 ```
 
 - アーツを直すときは `DevTools/ArtsBook/arts.json` を直して、ArtsBook と ArtPrompts の両方の build.py を流す（画角と体の動きは45個とも別。重なると assert で止まる）
 - アーツの能力一覧のページ：https://claude.ai/artifact/4ae3gm7Fkf181eSoN8xrCH 。威力・メモリ・休みの試案は `DevTools/ArtsStats/stats.json`、日本語名の案は `names_ja.json`、入手方法の案は `obtain.json`（weapons.json にある9個はそちらの値を使う）。arts.json か stats.json を直したら build.py を流して出し直す。このページにも本人が書く**メモ**がある（ページのデータの `notes`。`art` はアーツの id か、全体へのメモなら `"_all"`）。「メモ見て」と言われたら、イベント台本と同じように直して `done: true` と `reply` を書く。名前はラジオボタンで選べて、選んだ名前はページのデータの `picks/<アーツの id>` に `{name}` で残る
 - イベントを足したら、`DevTools/EventBook/titles.json` にタイトルを足して、イベント台本のページ（https://claude.ai/artifact/Q1nxfxMpKMhoLrST1LBUxE ）も出し直す。確認のチェックはページのデータに残るので、出し直しても消えない（中身が変わったイベントは「!」になる）
+- デートの候補えらびのページ：https://claude.ai/artifact/K2QMoBpCjb5eXYFfGgQGLw 。候補は `docs/date-events.md` の表から作る（md を直したら build.py を流して出し直す）。本人が選んだものはページのデータの `picks/<id>`（`{state: "use"|"maybe"|"no"}`、id は `mea_01` のような形）、メモは `notes`（`item` は候補の id か `"_all"`）。「メモ見て」はほかのページと同じ
 - 絵のプロンプトを直したら、プロンプトのページ（Artifact）も出し直す：https://claude.ai/artifact/94nr9hyeGnWyTRoE9xJ8Rf （元は `DevTools/ArtPrompts/prompts.html`）
 - Artifact のコメントはセッションに届かないことがあるので、直してほしいことはチャットで聞く
 - イベント台本のページには、本人が書く**メモ**がある（行ごと・イベントごと。ページのデータの `notes`）。「メモ見て」と言われたら、ArtifactData で `notes` を読み、`done: false` のものを直して、直したら `done: true` と `reply`（何をしたか一言）を書く
