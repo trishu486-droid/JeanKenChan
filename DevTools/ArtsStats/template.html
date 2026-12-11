@@ -1,0 +1,151 @@
+<title>アーツ能力一覧</title>
+<meta name="claude:search" content="ジャンケンバトルのゲームに出てくる技（アーツ）45個の能力を、絵つきのカードで並べた一覧表。グー・チョキ・パーと、メイン・サブ・スペシャルで分けて、威力・メモリ・休みのターン・効果を見比べられる。図鑑やカードリストのような見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<style>
+/* VOICE everyday（ゲームを作る人の手元の資料。遊び心は少し）
+   IDEA ゲームの中の「アーツ図鑑」：太いインクのふち、手の色の札
+   PICTURE 上に 3手×3種類の早見表（45個の絵が並ぶ）。押すとその組だけに絞る
+   COLOUR 白地・インク #1d1a24、手の色 赤 #e8424f／黄 #ffc21a／青 #3d9be9、属性の5色は小さな札だけ
+   TYPE Dela Gothic One（見出し・数字）＋ M PLUS Rounded 1c
+   LAYOUT 上：見出しと早見表。下：絞りこみと並べかえ、カードの格子（PC 3〜4列、スマホ1列） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131b);--ink:light-dark(#1d1a24,#f2eff7);--sub:light-dark(#5c5868,#aaa5b8);--line:light-dark(#1d1a24,#f2eff7);--card:light-dark(#ffffff,#1f1c27);--soft:light-dark(#f4f2f7,#24212d);--gu:#e8424f;--choki:#ffc21a;--pa:#3d9be9;--red:#e8424f;--orange:#ff8a1f;--aqua:#2cc4d8;--purple:#8f5bd6;--green:#33b45f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.lead{margin:10px 0 0;color:var(--sub);font-size:15px}
+.head{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.facts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;min-width:2.2em}
+.map{border:3px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--line)}
+.map table{border-collapse:collapse;width:100%}
+.map th{font-size:13px;font-weight:800;padding:6px 8px;text-align:left;background:var(--soft);white-space:nowrap}
+.map td{padding:6px;border-top:2px solid var(--line);vertical-align:middle}
+.map th+th,.map td+td{border-left:2px solid var(--line)}
+.map .hand{width:64px;text-align:center;color:#1d1a24;font-family:"Dela Gothic One",sans-serif;font-size:15px}
+.map tr[data-h=gu] .hand{background:var(--gu)}.map tr[data-h=choki] .hand{background:var(--choki)}.map tr[data-h=pa] .hand{background:var(--pa)}
+.cell{display:flex;flex-wrap:wrap;gap:4px;cursor:pointer;border-radius:8px;padding:2px;border:2px solid transparent}
+.cell:hover,.cell.on{border-color:var(--ink)}
+.cell img{width:38px;height:38px;border-radius:50%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.count{color:var(--sub);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 14px 14px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-content:start;position:relative}
+.card .pic{grid-row:1/3;width:84px;height:84px;border-radius:50%;border:3px solid var(--line);overflow:hidden;background:var(--soft)}
+.card .pic img{width:100%;height:100%;display:block}
+.card .hd{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.card h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;width:100%}
+.tag{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--line);white-space:nowrap;color:#1d1a24}
+.tag.gu{background:var(--gu)}.tag.choki{background:var(--choki)}.tag.pa{background:var(--pa)}
+.tag.slot{background:var(--card);color:var(--ink)}
+.attr{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.attr i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.nums{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:2px}
+.num{display:flex;flex-direction:column;line-height:1.1}
+.num small{font-size:12px;color:var(--sub);font-weight:700}
+.num b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;white-space:nowrap}
+.num.pw b{font-size:30px}
+.pips{display:flex;gap:2px;margin-top:4px}
+.pips span{width:7px;height:12px;border-radius:2px;background:var(--ink)}
+.eff{grid-column:1/-1;margin:8px 0 0;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.eff.none{color:var(--sub)}
+.now{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:var(--sub)}
+.now b{color:var(--ink)}
+.star{position:absolute;top:-10px;right:10px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.empty{padding:40px 0;text-align:center;color:var(--sub)}
+.foot{font-size:13px;color:var(--sub)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map .hand{width:46px;font-size:12px;white-space:nowrap;padding:4px 2px}.cell img{width:30px;height:30px}.map th{font-size:12px;padding:5px}.map td{padding:4px}.count{margin-left:0;width:100%}}
+</style>
+
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>アーツ能力一覧</h1>
+    <p class="lead">45個の威力・メモリ・休み・効果。<br>★の9個は今のデータの値、ほかは試案です。</p>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="map" id="map"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="bar">
+    <div class="grp" id="fHand"></div>
+    <div class="grp" id="fSlot"></div>
+    <div class="grp" id="fAttr"></div>
+    <label>並び順 <select id="sort"><option value="book">図鑑の順</option><option value="power">威力の高い順</option><option value="cost">メモリの多い順</option><option value="eff">威力÷メモリの高い順</option></select></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">ダメージ＝アーツの威力＋その手のレベル×3（会心は1.5倍）。メモリはジャケッチにセットするときに使う量。サブは使うと、決まったターンのあいだ休み。スペシャルはゲージ100を使い、勝つと発動。</p>
+</div></main>
+
+<script>
+{
+const ARTS=/*DATA*/[];
+const HAND={gu:"グー",choki:"チョキ",pa:"パー"};
+const SLOT={main:"メイン",sub:"サブ",special:"スペシャル"};
+const ATTR={red:"通常・反動",orange:"自分強化",aqua:"弱体",purple:"奪う",green:"回復"};
+const st={hand:"",slot:"",attr:"",sort:"book"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+const by=(k,v)=>ARTS.filter(a=>a[k]===v);
+$("facts").innerHTML=[
+  [ARTS.length,"個（1つの手にメイン4・サブ7・スペシャル4）"],
+  [ARTS.filter(a=>a.now).length,"個は今のデータにある（★）"],
+  [Math.max(...ARTS.map(a=>a.power)),"いちばん高い威力（"+esc(ARTS.reduce((m,a)=>a.power>m.power?a:m).name)+"）"]
+].map(([n,t])=>`<li><b>${n}</b><span>${t}</span></li>`).join("");
+
+$("map").innerHTML=`<table><thead><tr><th></th>${Object.values(SLOT).map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${
+  Object.keys(HAND).map(h=>`<tr data-h="${h}"><td class="hand">${HAND[h]}</td>${
+    Object.keys(SLOT).map(s=>`<td><div class="cell" data-h="${h}" data-s="${s}" role="button" tabindex="0" aria-label="${HAND[h]}の${SLOT[s]}">${
+      ARTS.filter(a=>a.hand===h&&a.slot===s).map(a=>`<img src="${a.img}" alt="" title="${esc(a.name)}">`).join("")
+    }</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+function chips(el,key,map,dot){
+  el.innerHTML=`<button class="chip" data-v="">${key==="hand"?"全部の手":key==="slot"?"全部の種類":"全部の色"}</button>`+
+    Object.entries(map).map(([k,v])=>`<button class="chip" data-v="${k}">${dot?`<i style="background:var(--${k})"></i>`:""}${v}</button>`).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;render()});
+}
+chips($("fHand"),"hand",HAND);chips($("fSlot"),"slot",SLOT);chips($("fAttr"),"attr",ATTR,true);
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+$("map").addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;
+  const same=st.hand===c.dataset.h&&st.slot===c.dataset.s;st.hand=same?"":c.dataset.h;st.slot=same?"":c.dataset.s;st.attr="";render();
+  $("grid").scrollIntoView({behavior:"smooth",block:"start"})});
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}});
+
+function card(a){
+  const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
+  return `<article class="card">${a.now?'<span class="star">★今のデータ</span>':""}
+    <div class="pic">${a.img?`<img src="${a.img}" alt="${esc(a.name)}の絵" loading="lazy">`:""}</div>
+    <div class="hd"><h3>${esc(a.name)}</h3><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
+    <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
+    <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
+    ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}
+  </article>`;
+}
+
+function render(){
+  let list=ARTS.filter(a=>(!st.hand||a.hand===st.hand)&&(!st.slot||a.slot===st.slot)&&(!st.attr||a.attr===st.attr));
+  const f={power:a=>-a.power,cost:a=>-a.cost,eff:a=>-a.power/a.cost}[st.sort];
+  if(f)list=list.slice().sort((x,y)=>f(x)-f(y));
+  $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">この組み合わせのアーツはありません。</p>';
+  $("count").textContent=list.length+"個";
+  for(const [id,key] of [["fHand","hand"],["fSlot","slot"],["fAttr","attr"]])
+    for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===st[key]));
+  for(const c of document.querySelectorAll(".cell"))c.classList.toggle("on",c.dataset.h===st.hand&&c.dataset.s===st.slot);
+}
+render();
+}
+</script>
