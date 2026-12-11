@@ -1190,7 +1190,7 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "denkigai",
-    "dayMin": 5,
+    "dayMin": 1,
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [],
@@ -1218,7 +1218,7 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1248,7 +1248,7 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1281,7 +1281,7 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 1,
+    "dayMin": 15,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1311,7 +1311,7 @@
     "type": "romance",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 1,
+    "dayMin": 15,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1371,7 +1371,7 @@
     "timing": "date",
     "heroine": "ribbon",
     "place": "riverbank",
-    "dayMin": 1,
+    "dayMin": 22,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1406,7 +1406,7 @@
     "timing": "date",
     "heroine": "ribbon",
     "place": "game_center",
-    "dayMin": 1,
+    "dayMin": 22,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1415,7 +1415,7 @@
       "flagsForbidden": [
         "ribbon_charm"
       ],
-      "affectionMin": 20
+      "affectionMin": null
     },
     "priority": 50,
     "dialogueId": "dlg_ribbon_charm",
@@ -1440,8 +1440,8 @@
     "type": "romance",
     "timing": "date",
     "heroine": "ribbon",
-    "dayMin": 20,
-    "dayMax": 56,
+    "dayMin": 36,
+    "dayMax": 49,
     "conditions": {
       "flagsRequired": [
         "ribbon_river_date",
@@ -1838,7 +1838,7 @@
     "type": "romance",
     "heroine": "run",
     "place": "denkigai",
-    "dayMin": 15,
+    "dayMin": 1,
     "dayMax": 45,
     "conditions": {
       "flagsRequired": [],
@@ -1866,7 +1866,7 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1897,7 +1897,7 @@
     "type": "romance",
     "heroine": "run",
     "place": "live_house",
-    "dayMin": 1,
+    "dayMin": 15,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -1927,8 +1927,8 @@
     "type": "romance",
     "timing": "date",
     "heroine": "run",
-    "dayMin": 28,
-    "dayMax": 54,
+    "dayMin": 29,
+    "dayMax": 49,
     "conditions": {
       "flagsRequired": [
         "lime_rui"
@@ -1936,7 +1936,7 @@
       "flagsForbidden": [
         "run_revealed"
       ],
-      "affectionMin": 40
+      "affectionMin": null
     },
     "priority": 100,
     "dialogueId": "dlg_run_reveal",
@@ -1977,7 +1977,7 @@
     "type": "romance",
     "timing": "after",
     "heroine": "run",
-    "dayMin": 40,
+    "dayMin": 36,
     "dayMax": 56,
     "conditions": {
       "flagsRequired": [
@@ -1986,7 +1986,7 @@
       "flagsForbidden": [
         "run_outside_met"
       ],
-      "affectionMin": 60
+      "affectionMin": 40
     },
     "priority": 700,
     "dialogueId": "dlg_run_outside",
@@ -2399,7 +2399,7 @@
     "type": "romance",
     "heroine": "inoue",
     "place": "denkigai",
-    "dayMin": 2,
+    "dayMin": 1,
     "dayMax": 30,
     "conditions": {
       "flagsRequired": [],
@@ -2430,7 +2430,7 @@
     "type": "romance",
     "heroine": "inoue",
     "place": "family_restaurant",
-    "dayMin": 8,
+    "dayMin": 15,
     "dayMax": 50,
     "conditions": {
       "flagsRequired": [
@@ -2439,7 +2439,7 @@
       "flagsForbidden": [
         "inoue_bill_done"
       ],
-      "affectionMin": 15
+      "affectionMin": null
     },
     "priority": 60,
     "dialogueId": "dlg_inoue_bill",
@@ -2458,7 +2458,7 @@
     "type": "romance",
     "heroine": "inoue",
     "place": "family_restaurant",
-    "dayMin": 20,
+    "dayMin": 22,
     "dayMax": 45,
     "conditions": {
       "flagsRequired": [
@@ -2468,7 +2468,7 @@
         "inoue_story_done",
         "inoue_bad"
       ],
-      "affectionMin": 35
+      "affectionMin": null
     },
     "priority": 70,
     "dialogueId": "dlg_inoue_story",
@@ -2637,7 +2637,7 @@
     "type": "romance",
     "heroine": "nana",
     "place": "anime_shop",
-    "dayMin": 5,
+    "dayMin": 1,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -2684,7 +2684,7 @@
     "type": "romance",
     "heroine": "nana",
     "place": "anime_shop",
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -2709,7 +2709,7 @@
     "type": "romance",
     "heroine": "nana",
     "place": "denkigai",
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -2734,7 +2734,7 @@
     "type": "romance",
     "heroine": "nana",
     "place": "denkigai",
-    "dayMin": 1,
+    "dayMin": 15,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -2759,7 +2759,7 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "date",
-    "dayMin": 16,
+    "dayMin": 22,
     "dayMax": 50,
     "conditions": {
       "flagsRequired": [
@@ -2769,7 +2769,7 @@
         "nana_hospital",
         "nana_bad"
       ],
-      "affectionMin": 40
+      "affectionMin": null
     },
     "priority": 100,
     "dialogueId": "dlg_nana_hospital",
@@ -3056,7 +3056,7 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "after",
-    "dayMin": 1,
+    "dayMin": 36,
     "dayMax": 58,
     "conditions": {
       "flagsRequired": [
@@ -3067,7 +3067,7 @@
       "flagsForbidden": [
         "couple_nana"
       ],
-      "affectionMin": null
+      "affectionMin": 40
     },
     "priority": 700,
     "dialogueId": "dlg_nana_couple",
@@ -3093,7 +3093,7 @@
     "type": "romance",
     "heroine": "mea",
     "place": "denkigai",
-    "dayMin": 10,
+    "dayMin": 1,
     "dayMax": 45,
     "conditions": {
       "flagsRequired": [],
@@ -3124,7 +3124,7 @@
     "weekdays": [
       "wed"
     ],
-    "dayMin": 1,
+    "dayMin": 8,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -3155,7 +3155,7 @@
     "weekdays": [
       "wed"
     ],
-    "dayMin": 1,
+    "dayMin": 15,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -3256,7 +3256,7 @@
     "heroine": "mea",
     "timing": "date",
     "place": "street_square",
-    "dayMin": 1,
+    "dayMin": 22,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -3292,7 +3292,7 @@
     "heroine": "mea",
     "timing": "date",
     "place": "street_square",
-    "dayMin": 1,
+    "dayMin": 22,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -3301,7 +3301,7 @@
       "flagsForbidden": [
         "mea_bruise"
       ],
-      "affectionMin": 20
+      "affectionMin": null
     },
     "priority": 50,
     "dialogueId": "dlg_mea_bruise",
@@ -3325,7 +3325,7 @@
     "type": "romance",
     "heroine": "mea",
     "timing": "date",
-    "dayMin": 1,
+    "dayMin": 29,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -3334,7 +3334,7 @@
       "flagsForbidden": [
         "mea_mother"
       ],
-      "affectionMin": 30
+      "affectionMin": null
     },
     "priority": 100,
     "dialogueId": "dlg_mea_mother",
@@ -3353,8 +3353,8 @@
     "type": "romance",
     "heroine": "mea",
     "timing": "date",
-    "dayMin": 20,
-    "dayMax": 52,
+    "dayMin": 36,
+    "dayMax": 49,
     "conditions": {
       "flagsRequired": [
         "mea_dog_known",
@@ -3693,8 +3693,8 @@
     "type": "romance",
     "heroine": "inoue",
     "place": "denkigai",
-    "dayMin": 1,
-    "dayMax": 60,
+    "dayMin": 36,
+    "dayMax": 49,
     "conditions": {
       "flagsRequired": [
         "inoue_believe"
@@ -3702,7 +3702,7 @@
       "flagsForbidden": [
         "inoue_video"
       ],
-      "affectionMin": null
+      "affectionMin": 40
     },
     "priority": 110,
     "dialogueId": "dlg_inoue_shal",

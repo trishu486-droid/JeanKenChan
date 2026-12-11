@@ -121,9 +121,10 @@ namespace JeanKenChan.Tests
             Assert.That(prologue.BattleEnemyId, Is.EqualTo("en_yankee"));
             Assert.That(progress.Flags, Does.Contain("tutorial_done"));
 
-            // 5日目、デンキ街を選んだ時点でりぼんと出会える（井上とはもう会っている）
+            // 5日目、デンキ街を選んだ時点でりぼんと出会える（井上とめあとはもう会っている）
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             progress.Flags.Add("met_inoue");
+            progress.Flags.Add("met_mea");
             var meet = selector.Select("denkigai", progress);
             Assert.That(meet, Is.Not.Null);
             Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
@@ -190,9 +191,12 @@ namespace JeanKenChan.Tests
         [Test]
         public void りぼんはゲーセンに5回通うとLIMEを交換してデートに誘える()
         {
-            var session = RibbonSession(5, 0);
+            var session = RibbonSession(5, 0, "met_mea");
             Assert.That(session.ReadyToAct().ChooseArea("denkigai").Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
             Assert.That(session.AvailableDates(), Is.Empty);
+            Assert.That(session.ReadyToAct().Visit("game_center").Event, Is.Null, "2週目（8日目）までは何も起きない");
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 15, TimeSlot.Day));
 
             foreach (var id in new[] { "ev_ribbon_coins", "ev_ribbon_after_hours", "ev_ribbon_neighbor", "ev_ribbon_lime" })
             {
@@ -215,7 +219,7 @@ namespace JeanKenChan.Tests
         [TestCase(1, "テーピングして、叩けよ")]
         public void りぼんの手首の場面で夢を否定するか止めないとBADに入る(int choice, string label)
         {
-            var session = RibbonSession(25, 45, "met_ribbon", "ribbon_coins", "ribbon_after_hours", "ribbon_gamer_known",
+            var session = RibbonSession(36, 45, "met_ribbon", "ribbon_coins", "ribbon_after_hours", "ribbon_gamer_known",
                 "lime_ribbon", "ribbon_river_date", "ribbon_charm");
 
             var wrist = session.InviteDate("ribbon");
@@ -334,6 +338,7 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("tutorial_done");
             session.Progress.Flags.Add("town_tour_done");
             session.Progress.Flags.Add("met_inoue");
+            session.Progress.Flags.Add("met_mea");
 
             Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
 
@@ -507,14 +512,14 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void るいとデートを重ねると誘いを断られた日にライブの事件が起きてライブハウスは閉じる()
+        public void るいを5週目に誘うと断られた日にライブの事件が起きてライブハウスは閉じる()
         {
             var flags = new[] { "met_run", "run_goods", "run_help", "lime_rui" };
 
-            var early = RunSession(30, TimeSlot.Day, 39, flags);
-            Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "好感度が足りないうちは普通にデートできる");
+            var early = RunSession(28, TimeSlot.Day, 10, flags);
+            Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "4週目までは普通にデートできる");
 
-            var session = RunSession(30, TimeSlot.Day, 45, flags);
+            var session = RunSession(29, TimeSlot.Day, 10, flags);
             var reveal = session.ReadyToAct().InviteDate("run");
             Assert.That(reveal.NeedsSpotChoice, Is.False, "断られる");
             Assert.That(reveal.Result.Event.Id, Is.EqualTo("ev_run_reveal"));
@@ -526,7 +531,7 @@ namespace JeanKenChan.Tests
             var call = session.InviteDate("run");
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_run_noanswer"));
             PlayDialogueWithBestChoices(session, call.Result);
-            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(54), "出なくても、かけることで好感度が上がる");
+            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(19), "出なくても、かけることで好感度が上がる");
         }
 
         [Test]

@@ -63,13 +63,13 @@ namespace JeanKenChan.Tests
         [Test]
         public void 会計をおごるとスイーツのお返しにLIMEを交換する()
         {
-            var session = InoueSession(10, 20).ReadyToAct();
+            var session = InoueSession(15, 3).ReadyToAct();
             Assert.That(session.AvailableDates().Select(d => d.Heroine), Does.Not.Contain("inoue"));
             var bill = session.Visit("family_restaurant");
             Assert.That(bill.Event.Id, Is.EqualTo("ev_inoue_bill"));
             Assert.That(session.Progress.Flags.Contains("lime_inoue"), Is.True);
 
-            NextDay(session, 11);
+            NextDay(session, 16);
             var invite = session.InviteDate("inoue");
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_inoue_date_call"));
             Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank", "family_restaurant" }), "人の多い駅前広場には行かない");
@@ -80,7 +80,7 @@ namespace JeanKenChan.Tests
         [TestCase(2, "……なんとなく")]
         public void 出る理由をごまかすと駅前カップに見に来ない(int choice, string label)
         {
-            var session = InoueSession(20, 40, "lime_inoue", "inoue_bill_done").ReadyToAct();
+            var session = InoueSession(22, 8, "lime_inoue", "inoue_bill_done").ReadyToAct();
             var story = session.Visit("family_restaurant");
             Assert.That(story.Event.Id, Is.EqualTo("ev_inoue_story"));
             Play(session, story, choice);
@@ -93,7 +93,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 振られたと正直に話すと駅前カップに見に来て_正体がばれて逃げる()
         {
-            var session = InoueSession(20, 40, "lime_inoue", "inoue_bill_done").ReadyToAct();
+            var session = InoueSession(22, 8, "lime_inoue", "inoue_bill_done").ReadyToAct();
             Play(session, session.Visit("family_restaurant"), 0);
             Assert.That(session.Progress.Flags.Contains("inoue_honest"), Is.True);
 
@@ -147,14 +147,16 @@ namespace JeanKenChan.Tests
 
             NextDay(session, 27);
             Assert.That(Invite(session).Event.Id, Is.EqualTo("ev_inoue_noanswer"), "まだ電話に出ない");
-            NextDay(session, 28);
+            NextDay(session, 35);
+            Assert.That(session.ChooseArea("denkigai").Result?.Event?.Id, Is.Not.EqualTo("ev_inoue_shal"), "山場は6週目（36日目）から");
+            NextDay(session, 36);
             Assert.That(session.ChooseArea("denkigai").Result.Event.Id, Is.EqualTo("ev_inoue_shal"));
             Assert.That(session.Progress.Flags.Contains("inoue_video"), Is.True);
 
-            NextDay(session, 29);
+            NextDay(session, 37);
             Play(session, session.Visit("family_restaurant"), 1);
             Assert.That(session.Progress.Flags.Contains("inoue_resolved"), Is.True);
-            NextDay(session, 30);
+            NextDay(session, 38);
             Assert.That(Invite(session).Event.Id, Is.EqualTo("ev_inoue_busy"), "トーナメントに集中して");
 
             // 準決勝は王者、決勝は井上
