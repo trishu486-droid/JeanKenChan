@@ -500,16 +500,10 @@ namespace JeanKenChan.Core.Data
                 {
                     Character = JsonFields.RequiredString(pieceJson, "character", itemPath),
                     Size = JsonFields.RequiredInt(pieceJson, "size", itemPath),
-                    Score = JsonFields.RequiredInt(pieceJson, "score", itemPath),
                 };
-                if (piece.Size <= 0 || piece.Score < 0)
+                if (piece.Size <= 0 || (pieces.Count > 0 && piece.Size <= pieces[pieces.Count - 1].Size))
                 {
-                    throw new DataLoadException("ちびの \"size\" は 1 以上、\"score\" は 0 以上にしてください。", itemPath);
-                }
-
-                if (pieces.Count > 0 && piece.Size <= pieces[pieces.Count - 1].Size)
-                {
-                    throw new DataLoadException("ちびは小さい順に並べてください（\"size\" がだんだん大きくなるように）。", itemPath);
+                    throw new DataLoadException("ちびは小さい順に並べてください（\"size\" は 1 以上で、だんだん大きく）。", itemPath);
                 }
 
                 pieces.Add(piece);
@@ -529,21 +523,19 @@ namespace JeanKenChan.Core.Data
             var ranks = new List<MinigameRank>();
             foreach (var rankJson in JsonFields.ArrayMembers(json, "ranks", itemPath))
             {
-                ranks.Add(new MinigameRank
+                var rank = new MinigameRank
                 {
                     Id = JsonFields.RequiredString(rankJson, "id", itemPath),
-                    MinScore = JsonFields.RequiredInt(rankJson, "minScore", itemPath),
+                    MinPiece = JsonFields.RequiredInt(rankJson, "minPiece", itemPath),
                     Flag = JsonFields.OptionalString(rankJson, "flag", itemPath),
                     Effects = Effects(JsonFields.ObjectMember(rankJson, "effects", itemPath), itemPath),
-                });
-            }
-
-            for (var i = 1; i < ranks.Count; i++)
-            {
-                if (ranks[i].MinScore <= ranks[i - 1].MinScore)
+                };
+                if (rank.MinPiece < 0 || rank.MinPiece >= pieces.Count || (ranks.Count > 0 && rank.MinPiece <= ranks[ranks.Count - 1].MinPiece))
                 {
-                    throw new DataLoadException("ランクは \"minScore\" の低い順に並べてください。", itemPath);
+                    throw new DataLoadException("ランクの \"minPiece\" は、ちびの番号（0 から）で、低い順に並べてください。", itemPath);
                 }
+
+                ranks.Add(rank);
             }
 
             return new MinigameDef
@@ -553,7 +545,6 @@ namespace JeanKenChan.Core.Data
                 Pieces = pieces,
                 DropCount = dropCount,
                 LimitLine = JsonFields.OptionalInt(json, "limitLine", itemPath, 85),
-                PartnerFallback = JsonFields.OptionalString(json, "partnerFallback", itemPath),
                 Ranks = ranks,
             };
         }

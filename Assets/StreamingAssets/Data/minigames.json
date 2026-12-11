@@ -1,73 +1,37 @@
 [
   {
-    "id": "festival_drop",
-    "name": "ころころちび",
-    "_note": "夏祭りの屋台のミニゲーム（2026-12-11。暫定）。同じちびが2つふれると1つ大きいちびになる。いちばん大きいのは一緒に来た子（あきと来たときは partnerFallback）。いちばん大きいちびどうしは、くっつくと消えて点が入る。点は、くっついてできた側ではなく、くっついた2つのちびの score。ランクの点の線は、PC 側で遊んでみて直す",
+    "id": "tanuki_game",
+    "name": "たぬきゲーム",
+    "_note": "夏祭りの屋台の、小さなミニゲーム（2026-12-11。形だけ。動かしてから直す）。同じちびが2つふれると1つ大きいちびになる。主人公 → あき → しゃる → すず → たぬき。いちばん大きく作れたちびで景品が決まる（minPiece はちびの番号。0 が主人公、4 がたぬき）",
     "pieces": [
       {
+        "character": "player",
+        "size": 100
+      },
+      {
+        "character": "aki",
+        "size": 140
+      },
+      {
+        "character": "shal",
+        "size": 190
+      },
+      {
         "character": "suzu",
-        "size": 100,
-        "score": 1
-      },
-      {
-        "character": "otaku",
-        "size": 130,
-        "score": 3
-      },
-      {
-        "character": "yankee",
-        "size": 165,
-        "score": 6
+        "size": 250
       },
       {
         "character": "wafuwafu",
-        "size": 200,
-        "score": 10
-      },
-      {
-        "character": "fly",
-        "size": 240,
-        "score": 15
-      },
-      {
-        "character": "kazumi",
-        "size": 285,
-        "score": 21
-      },
-      {
-        "character": "prince",
-        "size": 335,
-        "score": 28
-      },
-      {
-        "character": "master",
-        "size": 390,
-        "score": 36
-      },
-      {
-        "character": "champion",
-        "size": 450,
-        "score": 45
-      },
-      {
-        "character": "player",
-        "size": 520,
-        "score": 55
-      },
-      {
-        "character": "partner",
-        "size": 600,
-        "score": 66
+        "size": 330
       }
     ],
-    "dropCount": 5,
+    "dropCount": 2,
     "limitLine": 85,
-    "partnerFallback": "aki",
     "ranks": [
       {
         "id": "c",
-        "minScore": 0,
-        "flag": "festival_drop_c",
+        "minPiece": 0,
+        "flag": "tanuki_game_c",
         "effects": {
           "train": [
             {
@@ -78,8 +42,8 @@
       },
       {
         "id": "b",
-        "minScore": 300,
-        "flag": "festival_drop_b",
+        "minPiece": 2,
+        "flag": "tanuki_game_b",
         "effects": {
           "train": [
             {
@@ -93,8 +57,8 @@
       },
       {
         "id": "a",
-        "minScore": 700,
-        "flag": "festival_drop_a",
+        "minPiece": 3,
+        "flag": "tanuki_game_a",
         "effects": {
           "train": [
             {
@@ -108,8 +72,8 @@
       },
       {
         "id": "s",
-        "minScore": 1200,
-        "flag": "festival_drop_s",
+        "minPiece": 4,
+        "flag": "tanuki_game_s",
         "effects": {
           "train": [
             {

@@ -44,14 +44,14 @@
       "id": "drop",
       "speaker": "inoue",
       "text": "あの屋台、やってみて。手の癖、もう少し見たい。",
-      "minigame": "festival_drop"
+      "minigame": "tanuki_game"
     },
     {
       "id": "drop_s",
       "speaker": "inoue",
       "text": "最後まで迷わなかったね。ちょっと驚いた。",
       "flagsRequired": [
-        "festival_drop_s"
+        "tanuki_game_s"
       ]
     },
     {
@@ -59,7 +59,7 @@
       "speaker": "inoue",
       "text": "上手。落とす前に、一回止まる癖があるけど。",
       "flagsRequired": [
-        "festival_drop_a"
+        "tanuki_game_a"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "speaker": "inoue",
       "text": "ふつう。でも、楽しそうだった。",
       "flagsRequired": [
-        "festival_drop_b"
+        "tanuki_game_b"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "speaker": "inoue",
       "text": "焦ると右に寄せる癖。じゃんけんでも出てるよ、それ。",
       "flagsRequired": [
-        "festival_drop_c"
+        "tanuki_game_c"
       ]
     },
     {

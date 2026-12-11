@@ -78,10 +78,10 @@ namespace JeanKenChan.Core.Dialogue
         public bool IsWaitingForMinigame => Current != null && Current.HasMinigame;
 
         /// <summary>
-        /// ミニゲームが終わったら呼ぶ。点数でランクを決め、ランクのフラグ（ほかのランクのフラグは消す）とご褒美を入れて、次のノードへ進む。
-        /// ご褒美の好感度の "partner" は <paramref name="partnerHeroine"/> に入る（null ならその分は入らない）。
+        /// ミニゲームが終わったら呼ぶ。いちばん大きく作れたちびの番号（0 から）でランクを決め、ランクのフラグ（ほかのランクのフラグは消す）と景品を入れて、次のノードへ進む。
+        /// 景品の好感度の "partner" は <paramref name="partnerHeroine"/> に入る（null ならその分は入らない）。
         /// </summary>
-        public MinigameResult FinishMinigame(MinigameDef minigame, int score, string partnerHeroine)
+        public MinigameResult FinishMinigame(MinigameDef minigame, int reachedPiece, string partnerHeroine)
         {
             if (!IsWaitingForMinigame)
             {
@@ -101,7 +101,8 @@ namespace JeanKenChan.Core.Dialogue
                 }
             }
 
-            var rank = minigame.RankFor(Math.Max(0, score));
+            reachedPiece = Math.Max(0, Math.Min(reachedPiece, minigame.Pieces.Count - 1));
+            var rank = minigame.RankFor(reachedPiece);
             var outcome = new EventOutcome { EventId = _def.Id, DialogueId = _def.Id };
             if (rank != null)
             {
@@ -114,7 +115,7 @@ namespace JeanKenChan.Core.Dialogue
             }
 
             Current = SkipHidden(NextOf(Current, Current.Next));
-            return new MinigameResult(Math.Max(0, score), rank, outcome);
+            return new MinigameResult(reachedPiece, rank, outcome);
         }
 
         private static EventEffects ForPartner(EventEffects effects, string partnerHeroine)

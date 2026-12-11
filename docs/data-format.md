@@ -286,19 +286,18 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## minigames.json（ミニゲーム。2026-12-11）
 
-落としてくっつけるミニゲーム。今は夏祭りの「ころころちび」（`festival_drop`）だけ。決まりごと・点数・ご褒美はここと Core（`Core/Minigame`）、落ちたり転がったりは画面（Unity の物理）で動かす。
+落としてくっつける、小さなミニゲーム。今は夏祭りの「たぬきゲーム」（`tanuki_game`）だけ。決まりごとと景品はここと Core（`Core/Minigame`）、落ちたり転がったりは画面（Unity の物理）で動かす。
 
 | 項目 | 中身 |
 |---|---|
 | `id`・`name` | ミニゲームの id と名前 |
-| `pieces` | 小さい順のちび。`character`（絵のキャラ。`"partner"` は一緒に来た子）・`size`（いちばん小さいちびを 100 とした直径。だんだん大きく）・`score`（そのちびを2つくっつけたときに入る点） |
-| `dropCount` | 落とせるのは、小さいほうからこの数まで（どれが来るかは画面で決める） |
+| `pieces` | 小さい順のちび。`character`（絵のキャラ）・`size`（いちばん小さいちびを 100 とした直径。だんだん大きく） |
+| `dropCount` | 落とせるのは、小さいほうからこの数まで |
 | `limitLine` | 箱の高さのこの割合（0〜100）より上にちびが止まったら終わり（省くと 85） |
-| `partnerFallback` | 一緒に来た子がヒロインでないとき（あき）の、いちばん大きいちび |
-| `ranks` | 点の低い順。`id`・`minScore`・`flag`（取ると立つ。ほかのランクのフラグは消える）・`effects`（ご褒美。好感度の `"partner"` は一緒に来た子に入る） |
+| `ranks` | 景品のランク。`id`・`minPiece`（いちばん大きく作れたちびの番号。0 から。低い順）・`flag`（取ると立つ。ほかのランクのフラグは消える）・`effects`（景品。好感度の `"partner"` は一緒に来た子に入る） |
 
-- 同じちびが2つふれると、1つ大きいちびになる（`MergeOf`）。いちばん大きいちびどうしは、くっつくと消えて点だけ入る
-- 会話のノードに `"minigame": "festival_drop"` と書くと、そのセリフのあとにミニゲームを遊ぶ。画面は `DialoguePlayer.IsWaitingForMinigame` を見てミニゲームを出し、終わったら `FinishMinigame(ミニゲーム, 点, 一緒に来た子)` を呼ぶ（`Advance` は呼べない）。ランクのフラグで、次の一言を `flagsRequired` で分ける（`drop_s`〜`drop_c` のノードを順に並べ、`next` は書かない）
+- 同じちびが2つふれると、1つ大きいちびになる（`MergeOf`）。いちばん大きいちびは、それ以上くっつかない
+- 会話のノードに `"minigame": "tanuki_game"` と書くと、そのセリフのあとにミニゲームを遊ぶ。画面は `DialoguePlayer.IsWaitingForMinigame` を見てミニゲームを出し、終わったら `FinishMinigame(ミニゲーム, いちばん大きく作れたちびの番号, 一緒に来た子)` を呼ぶ（`Advance` は呼べない）。ランクのフラグで、次の一言を `flagsRequired` で分ける（`drop_s`〜`drop_c` のノードを順に並べ、`next` は書かない）
 
 ## セーブデータ
 

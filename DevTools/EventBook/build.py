@@ -449,6 +449,10 @@ def effects_list(fx, self_id=None):
 
 
 MINIGAMES = {m["id"]: m for m in json.loads((ROOT / "Assets/StreamingAssets/Data/minigames.json").read_text(encoding="utf-8"))}
+def PIECE_NAME(m, i):
+    return name_of(m["pieces"][i]["character"])
+
+
 RANK_OF_FLAG = {r["flag"]: (m, r) for m in MINIGAMES.values() for r in m["ranks"] if r.get("flag")}
 
 
@@ -457,7 +461,7 @@ def node_cond(n):
     for f in n.get("flagsRequired") or []:
         if f in RANK_OF_FLAG:
             m, r = RANK_OF_FLAG[f]
-            parts.append(f'{e(m["name"])}が {e(r["id"].upper())} ランク（{r["minScore"]}点〜）なら')
+            parts.append(f'{e(m["name"])}で {e(PIECE_NAME(m, r["minPiece"]))}まで作れたら（{e(r["id"].upper())}）')
             continue
         parts.append("このあとなら " + flag_needs(f))
     for f in n.get("flagsForbidden") or []:
@@ -498,8 +502,8 @@ def render_dialogue(did, label=None, self_id=None):
                         + game_window("・・・・・・") + '</div>')
         if n.get("minigame"):
             m = MINIGAMES.get(n["minigame"], {"name": n["minigame"], "ranks": []})
-            ranks = "・".join(f'{r["id"].upper()} {r["minScore"]}点〜' for r in reversed(m["ranks"]))
-            rows.append(f'<div class="scene">ミニゲーム「{e(m["name"])}」を遊ぶ（{e(ranks)}。点でご褒美と次の一言が変わる）</div>')
+            chain = " → ".join(name_of(p["character"]) for p in m.get("pieces", []))
+            rows.append(f'<div class="scene">ミニゲーム「{e(m["name"])}」を遊ぶ（{e(chain)}。どこまで作れたかで景品と次の一言が変わる）</div>')
         if n.get("choices"):
             items = []
             for c in n["choices"]:

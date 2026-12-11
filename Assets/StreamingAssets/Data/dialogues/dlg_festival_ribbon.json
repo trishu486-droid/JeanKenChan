@@ -34,14 +34,14 @@
       "id": "drop",
       "speaker": "ribbon",
       "text": "あれ、落ちものだ。やって。見てる。",
-      "minigame": "festival_drop"
+      "minigame": "tanuki_game"
     },
     {
       "id": "drop_s",
       "speaker": "ribbon",
-      "text": "うまい。積み方、きれいだった。",
+      "text": "たぬきまで行った。積み方、きれいだった。",
       "flagsRequired": [
-        "festival_drop_s"
+        "tanuki_game_s"
       ]
     },
     {
@@ -49,7 +49,7 @@
       "speaker": "ribbon",
       "text": "悪くない。最後、ちょっと急いだ。",
       "flagsRequired": [
-        "festival_drop_a"
+        "tanuki_game_a"
       ]
     },
     {
@@ -57,7 +57,7 @@
       "speaker": "ribbon",
       "text": "ふつう。リズムが無い。",
       "flagsRequired": [
-        "festival_drop_b"
+        "tanuki_game_b"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "speaker": "ribbon",
       "text": "…………下手。",
       "flagsRequired": [
-        "festival_drop_c"
+        "tanuki_game_c"
       ]
     }
   ]

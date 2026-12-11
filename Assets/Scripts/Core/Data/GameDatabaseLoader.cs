@@ -356,7 +356,7 @@ namespace JeanKenChan.Core.Data
             {
                 foreach (var piece in minigame.Pieces)
                 {
-                    if (database.CharacterList.Count > 0 && piece.Character != MinigameDef.PartnerCharacter &&
+                    if (database.CharacterList.Count > 0 &&
                         !database.Characters.ContainsKey(piece.Character))
                     {
                         errors.Add("ミニゲーム " + minigame.Id + ": ちび " + piece.Character + " が characters.json にいません。");

@@ -48,15 +48,15 @@
     {
       "id": "drop",
       "speaker": "nana",
-      "text": "次あれ！　ころころちび。あたし前に全国一位とったから、見本見せてあげる。……やっぱ先やって。",
-      "minigame": "festival_drop"
+      "text": "次あれ！　たぬきゲーム。あたし前に全国一位とったから、見本見せてあげる。……やっぱ先やって。",
+      "minigame": "tanuki_game"
     },
     {
       "id": "drop_s",
       "speaker": "nana",
       "text": "えっ、うそ。あたしの全国一位、今ので抜かれた。",
       "flagsRequired": [
-        "festival_drop_s"
+        "tanuki_game_s"
       ]
     },
     {
@@ -64,7 +64,7 @@
       "speaker": "nana",
       "text": "まあまあじゃん。あたしの次くらい。",
       "flagsRequired": [
-        "festival_drop_a"
+        "tanuki_game_a"
       ]
     },
     {
@@ -72,7 +72,7 @@
       "speaker": "nana",
       "text": "ふーん。ふつう。",
       "flagsRequired": [
-        "festival_drop_b"
+        "tanuki_game_b"
       ]
     },
     {
@@ -80,7 +80,7 @@
       "speaker": "nana",
       "text": "あははっ、はやっ！　今の、世界最速記録だよ。",
       "flagsRequired": [
-        "festival_drop_c"
+        "tanuki_game_c"
       ]
     },
     {

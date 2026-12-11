@@ -264,7 +264,7 @@ CHARACTERS = [
         expressions=[("驚き", "surprised, eyes wide open"), ("あたふた", "flustered and panicking"),
                      ("寂しい笑顔（お母さんの話）", "a sad smile, looking down")],
         extras=[],
-        chibi=None,
+        chibi=("the same fluffy orange-brown hair with the two colorful hair clips, the orange overshirt over the white graphic T-shirt, and the spotless orange apron", "pa"),
         note="",
     ),
     dict(
