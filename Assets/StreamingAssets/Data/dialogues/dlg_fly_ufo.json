@@ -96,7 +96,13 @@
     {
       "id": "u15",
       "speaker": "player",
-      "text": "UFO に連れ去られたんじゃ。"
+      "text": "まさか、さっきの光に連れてかれたとか。"
+    },
+    {
+      "id": "u15b",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "ばか言うなよ。そんなこと、あるわけねえだろ。"
     },
     {
       "id": "u16",

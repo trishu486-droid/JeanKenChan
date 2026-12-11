@@ -34,6 +34,15 @@
           }
         },
         {
+          "text": "クレーンゲームもうまいんだな",
+          "next": "k1",
+          "effects": {
+            "affection": {
+              "ribbon": 4
+            }
+          }
+        },
+        {
           "text": "2個目は、誰かにあげる予定だった？",
           "next": "h1",
           "effects": {
@@ -49,6 +58,19 @@
       "speaker": "ribbon",
       "expression": "blush",
       "text": "べつに。大会、がんばって。",
+      "end": true
+    },
+    {
+      "id": "k1",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "アームのくせ、全部知ってるから。店員だし。"
+    },
+    {
+      "id": "k2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "大会、がんばって。",
       "end": true
     },
     {

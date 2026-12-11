@@ -40,9 +40,24 @@
       "text": "職場だから、台の調子が分かる。"
     },
     {
+      "id": "a8b",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "ちょっと、やってく。"
+    },
+    {
+      "id": "a8c",
+      "speaker": "player",
+      "text": "いきなり一番難しい曲か。"
+    },
+    {
+      "id": "a8tp",
+      "timePass": "tail"
+    },
+    {
       "id": "a9",
       "speaker": "player",
-      "text": "一番難しい曲だ。え、ランキングの1位が光った。RIBBONBONBORI。"
+      "text": "手、ほとんど見えなかった。え、ランキングの1位が光った。RIBBONBONBORI。"
     },
     {
       "id": "a10",

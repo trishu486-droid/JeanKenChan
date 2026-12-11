@@ -9,8 +9,15 @@
     },
     {
       "id": "a2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……かばってくれて、ありがとう。"
+    },
+    {
+      "id": "a3",
       "speaker": "player",
-      "text": "（そんな約束、守る気はないけどな）"
+      "text": "（あんな約束、守る気はないけどな）",
+      "end": true
     }
   ]
 }

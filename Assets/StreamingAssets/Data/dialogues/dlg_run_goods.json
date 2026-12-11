@@ -55,25 +55,8 @@
     {
       "id": "h2",
       "speaker": "otaku",
-      "text": "顔、覚えたでござる。この町のルール、知っておろう？",
-      "expression": "grin"
-    },
-    {
-      "id": "h3",
-      "speaker": "otaku",
-      "text": "ふん。",
-      "expression": "angry"
-    },
-    {
-      "id": "h4",
-      "speaker": "rui",
-      "expression": "normal",
-      "text": "ありがとう。"
-    },
-    {
-      "id": "h5",
-      "speaker": "player",
-      "text": "（マスク越しの声、思ったより高かったな。もういない）",
+      "text": "邪魔するなら、おぬしから片付けるでござる。ジャンブレで勝負でござるよ。",
+      "expression": "angry",
       "end": true
     },
     {

@@ -1,0 +1,18 @@
+{
+  "id": "dlg_run_otaku",
+  "nodes": [
+    {
+      "id": "a2",
+      "speaker": "otaku",
+      "text": "負けたほうが、二度とるんたんのグッズ売り場に近づかない。いいでござるな。",
+      "expression": "angry",
+      "background": "live_house"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "いいよ。そのかわり、俺が勝ったらその手、離せよ。",
+      "end": true
+    }
+  ]
+}

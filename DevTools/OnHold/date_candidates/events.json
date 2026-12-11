@@ -31,56 +31,6 @@
     }
   },
   {
-    "id": "ev_run_otaku",
-    "type": "romance",
-    "timing": "after",
-    "heroine": "run",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_help"
-      ],
-      "flagsForbidden": [
-        "run_otaku_done"
-      ],
-      "affectionMin": null
-    },
-    "priority": 650,
-    "dialogueId": "dlg_run_otaku",
-    "battle": "en_otaku",
-    "winDialogueId": "dlg_run_otaku_win",
-    "loseDialogueId": "dlg_run_otaku_lose",
-    "onWin": {
-      "affection": {
-        "run": 3
-      },
-      "train": [
-        {
-          "exp": 3
-        },
-        {
-          "hand": "top",
-          "exp": 3
-        }
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ]
-    },
-    "effects": {
-      "setFlags": [
-        "run_otaku_done"
-      ],
-      "stamina": -10
-    }
-  },
-  {
     "id": "ev_run_talk",
     "type": "romance",
     "heroine": "run",

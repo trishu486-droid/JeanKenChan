@@ -516,7 +516,8 @@ namespace JeanKenChan.Tests
 
             Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(5), "手伝って +5");
             Assert.That(session.AvailableDates(), Is.Empty, "まだ LIME を知らない");
-            session.EndDay();
+            var otaku = session.EndDay();
+            Assert.That(otaku.Event?.Event.Id, Is.EqualTo("ev_run_otaku"), "助けたら、その場で厄介オタと勝負");
 
             var boy = session.ReadyToAct().Visit("live_house");
             Assert.That(boy.Event.Id, Is.EqualTo("ev_run_boy"));

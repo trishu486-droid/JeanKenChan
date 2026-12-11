@@ -77,14 +77,26 @@
     {
       "id": "g2",
       "speaker": "player",
-      "text": "（今、ちょっと笑った？）",
+      "text": "（今、ちょっと笑った？）"
+    },
+    {
+      "id": "g3",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "じゃ、仕事戻るね。",
       "end": true
     },
     {
       "id": "h1",
       "speaker": "ribbon",
       "expression": "staff_normal",
-      "text": "仕事中だから。",
+      "text": "今は、仕事中だから。"
+    },
+    {
+      "id": "h2",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "戻るね。",
       "end": true
     }
   ]

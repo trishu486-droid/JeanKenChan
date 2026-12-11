@@ -6,6 +6,13 @@
       "speaker": "otaku",
       "text": "む、無念。覚えておれでござる。",
       "expression": "angry"
+    },
+    {
+      "id": "a2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……ありがとう。",
+      "end": true
     }
   ]
 }

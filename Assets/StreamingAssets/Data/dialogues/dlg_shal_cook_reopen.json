@@ -34,6 +34,13 @@
       "text": "やりますよ。ここから。しゃるずキッチン、ほんとのキッチンになったんで。"
     },
     {
+      "id": "o5b",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "あ、いらっしゃいませ！",
+      "se": "se_cafe_door"
+    },
+    {
       "id": "o6",
       "speaker": "regular",
       "text": "坊や、ナポリタンひとつ。ともるのほうね。"
@@ -65,6 +72,17 @@
       "id": "o11",
       "speaker": "player",
       "text": "いただきます。"
+    },
+    {
+      "id": "o11b",
+      "speaker": "player",
+      "text": "うまい。ケチャップ、ちょっと焦がしてるのか。"
+    },
+    {
+      "id": "o11c",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "分かります？　そこが、ともるのほうなんです。"
     },
     {
       "id": "o12",

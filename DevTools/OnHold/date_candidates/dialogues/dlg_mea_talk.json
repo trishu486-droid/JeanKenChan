@@ -39,14 +39,24 @@
       "id": "g1",
       "speaker": "mea",
       "expression": "smile",
-      "text": "いいよ〜。じゃあ、めあの肩、よーく見ててね。ほら、今のはチョキ！",
+      "text": "いいよ〜。じゃあ、めあの肩、よーく見ててね。ほら、今のはチョキ！"
+    },
+    {
+      "id": "g2",
+      "speaker": "player",
+      "text": "……やっぱ、分からん。",
       "end": true
     },
     {
       "id": "b1",
       "speaker": "mea",
       "expression": "smile",
-      "text": "分かるようになるって。めあの先生歴、まだ一日目だよ？",
+      "text": "分かるようになるって。めあの先生歴、まだ一日目だよ？"
+    },
+    {
+      "id": "b2",
+      "speaker": "player",
+      "text": "……やっぱ、分からん。",
       "end": true
     }
   ]
