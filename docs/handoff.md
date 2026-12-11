@@ -713,7 +713,7 @@ if (!end.HasNextDay) { 夏休みおわり }
   - 箱の `limitLine`（85%）より上にちびが止まったら終わり。たぬきができたら、そこで終わってもよい
   - 終わったら「〇〇まで作れた！」と景品を出して、`DialoguePlayer.FinishMinigame(db.Minigame(node.Minigame), いちばん大きく作れたちびの番号, 一緒に来た子のヒロイン id)` を呼ぶ。ヒロイン id はそのときのイベントの `Heroine`（あきの夏祭り `ev_summer_festival` は null）。経験値・好感度は戻り値の `Outcome` にある
   - 会話のノード `drop`（`"minigame": "tanuki_game"`）のセリフを出したあとに始める。夏祭りの会話6つ全部にある
-  - ちびの絵は `Art/Characters/〈id〉/〈id〉_chibi.png`。**あきとしゃるのちびの絵がまだ無い**（プロンプトは用意した）。届くまでは立ち絵の顔を丸く切るなど、仮でよい
+  - ちびの絵は `Art/Characters/〈id〉/〈id〉_chibi.png`。あきとしゃるのちびの絵も入れた（2026-12-11。`aki_chibi.png`・`shal_chibi.png`）。**.meta はまだ無いので、ほかのちびと同じ設定で作って、ArtLibrary に入れてほしい**
   - 景品：主人公〜あきまで → C、しゃる → B、すず → A、たぬき → S。経験値 2〜8 と、一緒に来た子の好感度 0〜3。動かしてみて変えたければ `minigames.json` を直してよい
 
 ### 50. 男子とあきも、連続イベントの最後でチャームをもらう（2026-12-11。クラウド側）
