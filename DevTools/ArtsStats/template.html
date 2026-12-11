@@ -91,7 +91,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 <header class="band"><div class="wrap head">
   <div>
     <h1>アーツ能力一覧</h1>
-    <p class="lead">45個の威力・メモリ・休み・効果と、日本語名の案（厨二寄り2つ・控えめ1つ）。<br>★の9個は今のデータの値、ほかは試案です。</p>
+    <p class="lead">45個の威力・メモリ・休み・効果と、日本語名の案。<br>★の9個は今のデータの値、ほかは試案です。</p>
     <ul class="facts" id="facts"></ul>
     <section class="allmemo" id="allMemo" data-id="_all" hidden><h2>全体へのメモ</h2><div class="mlist"></div><button type="button" class="mbtn">メモを書く</button></section>
   </div>
@@ -150,7 +150,7 @@ function card(a){
   const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
   return `<article class="card" data-id="${a.id}"><span class="mc" hidden></span>${a.now?'<span class="star">★今のデータ</span>':""}
     <div class="pic">${a.img?`<img src="${a.img}" alt="${esc(a.name)}の絵" loading="lazy">`:""}</div>
-    <div class="hd"><h3>${esc(a.name)}</h3><p class="ja">日本語名の案：${a.ja.slice(0,2).map(n=>`<b>${esc(n)}</b>`).join("／")}<br>控えめ：<b>${esc(a.ja[2])}</b></p><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
+    <div class="hd"><h3>${esc(a.name)}</h3><p class="ja">日本語名の案：${a.ja.map(n=>`<b>${esc(n)}</b>`).join("／")}</p><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
     <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
     <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
     ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}
