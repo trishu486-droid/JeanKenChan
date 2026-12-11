@@ -519,7 +519,8 @@ def row_html(anchor, g, who, tlabel, day_html, title, place, aff, search, body, 
             f'<span class="who-chip g-{e(g)}">{e(who)}</span><span class="ttl">{e(title)}</span>'
             f'<span class="pl">{e(place)}</span><span class="af">{e(aff)}</span><span class="mc" hidden></span></summary>'
             f'<div class="open g-line-{e(g)}">{body}<div class="memo" hidden><div class="mlist"></div>'
-            f'<button class="mbtn" type="button">✎ このイベントにメモ</button></div></div></details>')
+            f'<button class="mbtn" type="button">✎ このイベントにメモ</button></div>'
+            f'<div class="cwrap"><button class="cbtn" type="button">▲ このイベントを閉じる</button></div></div></details>')
 
 
 def render_event(ev):
@@ -784,6 +785,8 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .ev summary{position:relative}
 .memo{margin:16px 0 4px;padding-top:10px;border-top:1px dashed var(--rule)}
 .memo[hidden]{display:none}
+.cwrap{display:flex;justify-content:flex-end;margin:12px 0 4px}
+.cbtn{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink);padding:8px 16px;cursor:pointer;min-height:40px}
 .mbtn{font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
 .note{background:#fff6dd;color:#3a2c00;border-left:4px solid #d98a00;border-radius:6px;padding:7px 10px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}
 .note.inline{margin-top:12px}
@@ -844,6 +847,8 @@ pick(".chip[data-f]","g");pick(".chip[data-t]","t");
 document.getElementById("q").addEventListener("input",ev=>{st.q=ev.target.value;apply();});
 document.getElementById("openAll").addEventListener("click",()=>evs.forEach(a=>{if(!a.hidden)a.open=true;}));
 document.getElementById("closeAll").addEventListener("click",()=>evs.forEach(a=>a.open=false));
+document.addEventListener("click",ev=>{const c=ev.target.closest(".cbtn");if(!c)return;const d=c.closest("details.ev");if(!d)return;
+  d.open=false;const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight)d.scrollIntoView({block:"start"});});
 document.addEventListener("click",ev=>{
   const a=ev.target.closest("a.ref");if(!a)return;
   const t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
