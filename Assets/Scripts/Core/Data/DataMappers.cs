@@ -227,6 +227,7 @@ namespace JeanKenChan.Core.Data
                 Percent = JsonFields.OptionalInt(json, "percent", itemPath),
                 Max = JsonFields.OptionalInt(json, "max", itemPath),
                 ExtraSpecialSlots = JsonFields.OptionalInt(json, "extraSpecialSlots", itemPath),
+                RefillAfterSpecial = JsonFields.OptionalInt(json, "refillAfterSpecial", itemPath),
                 Obtain = Obtain(JsonFields.ObjectMember(json, "obtain", itemPath), itemPath),
             };
 
@@ -501,6 +502,7 @@ namespace JeanKenChan.Core.Data
                 Affection = JsonFields.IntMap(json, "affection", path),
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
                 GrantAbilityIds = JsonFields.StringList(json, "grantAbilities", path),
+                EvolveAbilityIds = JsonFields.StringMap(json, "evolveAbilities", path),
                 Trains = TrainEffects(json, path),
                 Stamina = JsonFields.OptionalInt(json, "stamina", path),
             };

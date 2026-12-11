@@ -522,6 +522,20 @@ namespace JeanKenChan.Core.Data
                     errors.Add(label + ": 特殊能力 " + abilityId + " がありません。");
                 }
             }
+
+            if (effects.EvolveAbilityIds != null)
+            {
+                foreach (var pair in effects.EvolveAbilityIds)
+                {
+                    foreach (var abilityId in new[] { pair.Key, pair.Value })
+                    {
+                        if (!database.Abilities.ContainsKey(abilityId))
+                        {
+                            errors.Add(label + ": 特殊能力 " + abilityId + " がありません（evolveAbilities）。");
+                        }
+                    }
+                }
+            }
         }
     }
 }

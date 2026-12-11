@@ -99,6 +99,7 @@ for a in CPLAN["new"]:
     charms.append({"id": a["id"], "name": a["name"], "cost": a["cost"], "desc": a["description"],
                    "ob": charm_obtain(a), "g": a["heroine"], "now": False})
 ids = {c["id"] for c in charms}
+assert len(ids) == len(charms), "charms_plan.json の new に、もう abilities.json にあるチャームが入っている"
 for f, t in CPLAN["evolve"]:
     assert f in ids and t in ids, (f, t)
 cdata = json.dumps({"list": charms, "evolve": CPLAN["evolve"]}, ensure_ascii=False).replace("<", "\\u003c")

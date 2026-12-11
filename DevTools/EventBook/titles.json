@@ -73,7 +73,6 @@
  "ev_run_noanswer": "出ない電話に留守電",
  "ev_run_outside": "高架下で、ほんとの名前",
  "ev_run_bad": "使われていない番号",
- "ev_run_farewell": "引退ライブ",
  "ev_street_match_1": "駅前の野良試合（はじめのころ）",
  "ev_street_match_2": "駅前の野良試合（なかごろ）",
  "ev_street_match_3": "駅前の野良試合（おわりのころ）",
@@ -129,5 +128,10 @@
  "dlg_epilogue_mea_bad": "めあ、閉まったままのカーテン",
  "dlg_epilogue_inoue_happy": "井上、メガネなしのファミレス",
  "dlg_epilogue_inoue_normal": "井上、ジャンブレ教室のせんせー",
- "dlg_epilogue_inoue_bad": "井上、知らない人の座る席"
+ "dlg_epilogue_inoue_bad": "井上、知らない人の座る席",
+ "ev_rui_charm": "真ん中の子のチャーム",
+ "ev_run_private_live": "観客ひとりの引退ライブ",
+ "ev_ribbon_number1": "2人ともナンバーワン",
+ "ev_mea_discharge": "お母さんの退院",
+ "ev_nana_champion": "一生のお願いのおかわり"
 }

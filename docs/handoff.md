@@ -695,6 +695,15 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 会話を4つ足した（`dlg_festival_mea`・`run`・`inoue`・`nana`。.meta も作ってある）。`dlg_summer_festival` はあきの話に書きかえた。5つと、りぼんの夏祭りの最初の行に、背景 `festival` を付けた
 - しゃるの夏祭り（`ev_festival_shal`・`dlg_festival_shal`）は外して `DevTools/OnHold/festival_shal/` に移した。Unity 側で名前を使っているところがあれば外してほしい
 
+### 48. 好感度70でチャームが進化する（2026-12-11。クラウド側）
+- 5人とも、7〜8週目に好感度70以上だと、最後の場面でチャームが進化する。新しいイベント：`ev_mea_discharge`（ママの退院）・`ev_run_private_live`（貸切の引退ライブ。夜）・`ev_ribbon_number1`（河原）・`ev_nana_champion`。井上は決勝 `ev_finals_inoue` で進化する。るいのチャームをもらう `ev_rui_charm`（4週目〜、デンキ街のデート）も足した。会話は5つ（.meta も作ってある）
+- 新しい効果 `evolveAbilities`（data-format.md）：もとのチャームが消えて、進化したほうが手に入る（付けていたら付け替わる）。**画面へのお願い**：`EventOutcome.EvolvedAbilities`（もと → 進化）が空でなければ、「〇〇が △△ に進化した！」のお知らせを出してほしい（`GrantedAbilityIds` の「手に入れた」とは別の出し方がうれしい。光る演出などは任せる）。もとが null のときは「手に入れた」と同じでよい
+- 新しいチャームの能力 `refillAfterSpecial`（アンコール）：スペシャルを撃ったあと1回だけゲージが戻る。ログに「…でゲージが戻った！」の行が出る。ゲージの表示がその行で戻るようにしてほしい（今のゲージの出し方で自然に戻るなら何もしなくてよい）
+- 新しいチャーム：`ab_onpu`・`ab_heavyheavy`・`ab_encore`・`ab_mikiri`・`ab_champion`。チャームの絵があるなら、足してほしい（無ければ今の出し方のまま）
+- 新しい人物 `mea_mother`（めあのお母さん）を characters.json に足した。**立ち絵はまだ無い**。絵ができるまでは、名前だけ出る形（立ち絵なし）で動くか確かめてほしい
+- るんの引退ライブ `ev_run_farewell`・`dlg_run_farewell` は外して `DevTools/OnHold/run_farewell/` に移した。Unity 側で名前を使っているところがあれば外してほしい
+- 決勝の相手が井上になる条件は、好感度60から70にした（データだけ）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

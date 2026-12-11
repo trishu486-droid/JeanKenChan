@@ -201,6 +201,13 @@ namespace JeanKenChan.Core.Battle
 
             fighter.ConsumeGauge(GaugeCostOf(weapon));
             result.LogLines.Add(fighter.Name + "はスペシャル「" + weapon.Name + "」を発動した！");
+            var refill = fighter.Ability?.RefillAfterSpecial ?? 0;
+            if (refill > 0 && !fighter.RefillUsed)
+            {
+                fighter.RefillUsed = true;
+                fighter.AddGauge(Math.Max(0, refill - fighter.Gauge), _rules.GaugeMax);
+                result.LogLines.Add(fighter.Name + "の「" + fighter.Ability.Name + "」でゲージが戻った！");
+            }
             if (fighter == result.Player)
             {
                 result.PlayerUsedSpecial = true;

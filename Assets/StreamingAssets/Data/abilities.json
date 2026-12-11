@@ -143,39 +143,39 @@
   {
     "id": "ab_fullcombo",
     "name": "フルコンボ",
-    "description": "連勝するたびに威力 +25%（最大 +100%）。りぼんの特典。",
+    "description": "連勝するたびに威力 +25%（最大 +100%）。りぼんの「音符のチャーム」が進化したもの。",
     "cost": 6,
     "trigger": "streak",
     "percent": 25,
     "max": 100,
     "obtain": {
       "type": "event",
-      "eventId": "ev_ribbon_search"
+      "eventId": "ev_ribbon_number1"
     }
   },
   {
     "id": "ab_centerpiece",
     "name": "センターピース",
-    "description": "スペシャルゲージが満タンの状態で始まる。るんの特典。",
+    "description": "スペシャルゲージが満タンの状態で始まる。るいにもらう。",
     "cost": 5,
     "trigger": "startGauge",
     "amount": 100,
     "obtain": {
       "type": "event",
-      "eventId": "ev_run_farewell"
+      "eventId": "ev_rui_charm"
     }
   },
   {
     "id": "ab_yomikiri",
     "name": "読み切り",
-    "description": "あいこの次のターンに勝つと、クリティカル確定で威力 +50%。井上の特典。",
+    "description": "あいこの次のターンに勝つと、クリティカル確定で威力 +50%。井上にもらう。",
     "cost": 5,
     "trigger": "afterDraw",
     "amount": 1,
     "percent": 50,
     "obtain": {
       "type": "event",
-      "eventId": "ev_finals_inoue"
+      "eventId": "ev_inoue_story"
     }
   },
   {
@@ -200,6 +200,69 @@
     "obtain": {
       "type": "event",
       "eventId": "ev_nana_couple"
+    }
+  },
+  {
+    "id": "ab_onpu",
+    "name": "音符のチャーム",
+    "description": "連勝するたびに威力 +15%（最大 +45%）。りぼんにもらう。",
+    "cost": 3,
+    "trigger": "streak",
+    "percent": 15,
+    "max": 45,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_ribbon_charm"
+    }
+  },
+  {
+    "id": "ab_heavyheavy",
+    "name": "ヘビーヘビーラブ",
+    "description": "勝つたびに、与えたダメージの 50% だけ HP が回復する。「ヘビーラブ」が進化したもの。",
+    "cost": 7,
+    "trigger": "winHeal",
+    "percent": 50,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_mea_discharge"
+    }
+  },
+  {
+    "id": "ab_encore",
+    "name": "アンコール",
+    "description": "スペシャルゲージが満タンの状態で始まる。スペシャルを使ったあと1回だけ、ゲージが半分までたまる。「センターピース」が進化したもの。",
+    "cost": 6,
+    "trigger": "startGauge",
+    "amount": 100,
+    "refillAfterSpecial": 50,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_run_private_live"
+    }
+  },
+  {
+    "id": "ab_mikiri",
+    "name": "見切り",
+    "description": "あいこの次のターンに勝つと、クリティカル確定で威力 +100%。「読み切り」が進化したもの。",
+    "cost": 6,
+    "trigger": "afterDraw",
+    "amount": 1,
+    "percent": 100,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_finals_inoue"
+    }
+  },
+  {
+    "id": "ab_champion",
+    "name": "チャンピオンのお願い",
+    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が全部回復する。「一生のお願い」が進化したもの。",
+    "cost": 7,
+    "trigger": "lastStand",
+    "percent": 100,
+    "obtain": {
+      "type": "event",
+      "eventId": "ev_nana_champion"
     }
   }
 ]

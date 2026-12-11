@@ -11,7 +11,13 @@
       "id": "p2",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "ナンバーワンメイドも、限定グッズも、チャンピオンも。全部、本当になっちゃった。"
+      "text": "ナンバーワンメイドも、限定グッズも、駅前のカップの優勝も。全部、本当になっちゃった。"
+    },
+    {
+      "id": "p2b",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "……あ。世界チャンピオンだけ、まだだ。"
     },
     {
       "id": "p3",

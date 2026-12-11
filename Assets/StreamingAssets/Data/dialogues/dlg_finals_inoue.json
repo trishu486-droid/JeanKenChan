@@ -112,6 +112,29 @@
       "text": "あなたが王者に勝つの、見てた。最後の相手は、私。"
     },
     {
+      "id": "f8b",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "そのチャーム、まだ付けてくれてるんだ。"
+    },
+    {
+      "id": "f8c",
+      "speaker": "inoue",
+      "expression": "sad",
+      "text": "10年前、最後の試合で付けてたの。負けて、炎上して、もう二度と見たくなかった。"
+    },
+    {
+      "id": "f8d",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "でも、あなたの手に付いてるのを見てたら、また好きになれた。ジャンブレも。……あなたも。"
+    },
+    {
+      "id": "f8e",
+      "speaker": "player",
+      "text": "（チャームが、光ってる）"
+    },
+    {
       "id": "f9",
       "speaker": "inoue",
       "expression": "cold",

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ev_run_farewell",
+    "type": "romance",
+    "heroine": "run",
+    "place": "denkigai",
+    "dayMin": 48,
+    "dayMax": 58,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [
+        "run_end"
+      ],
+      "affectionMin": null
+    },
+    "priority": 700,
+    "dialogueId": "dlg_run_farewell",
+    "effects": {
+      "setFlags": [
+        "couple_run",
+        "run_end"
+      ],
+      "affection": {
+        "run": 10
+      },
+      "train": [
+        {
+          "exp": 13
+        }
+      ],
+      "grantAbilities": [
+        "ab_centerpiece"
+      ]
+    }
+  }
+]

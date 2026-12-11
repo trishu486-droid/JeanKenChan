@@ -1,0 +1,78 @@
+{
+  "id": "dlg_run_private_live",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "player",
+      "text": "るいから。「今すぐ、ライブハウスに来て」……休止中で、閉まってるはずだろ。",
+      "background": "live_house"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "鍵、開いてる。客席、誰もいない。"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "来てくれた。"
+    },
+    {
+      "id": "a4",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "オーナーさんに頼んで、今夜だけ貸し切りにしてもらったんだ。お客さんは、君ひとり。"
+    },
+    {
+      "id": "a5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "できなかった引退ライブ。るんじゃなくて、僕のまま、最後に一回だけ。"
+    },
+    {
+      "id": "a6",
+      "timePass": true
+    },
+    {
+      "id": "a7",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……どうだった？"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "ひとりで聞くには、もったいなかった。"
+    },
+    {
+      "id": "a9",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ううん。ひとりでいいの。最初のファンは、君だったから。"
+    },
+    {
+      "id": "a10",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "グッズ売り場で、かばってくれたでしょ。顔も名前も知らない僕を。あのときから、ずっと。"
+    },
+    {
+      "id": "a11",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "これからは、ただの僕だよ。それでも、いい？"
+    },
+    {
+      "id": "a12",
+      "speaker": "player",
+      "text": "最初から、そう言ってる。"
+    },
+    {
+      "id": "a13",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ふふ。じゃあ、そのチャーム、ちょっと貸して。アンコールの分、おまじない。"
+    }
+  ]
+}

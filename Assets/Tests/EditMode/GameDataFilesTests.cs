@@ -185,7 +185,16 @@ namespace JeanKenChan.Tests
             Assert.That(flags.Contains("ribbon_bad"), Is.False, "正解を選んでいるのに BAD に入っている");
             Assert.That(flags.Contains("couple_ribbon"), Is.True, "約束のあとは彼女として扱う（告白はエピローグの大会のあと）");
             Assert.That(flags.Contains("festival_done"), Is.True, "夏祭りに行けていない");
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_fullcombo"), Is.True, "チャームが「フルコンボ」に進化していない");
+            var owned = session.Progress.OwnedAbilityIds;
+            if (session.Progress.AffectionOf("ribbon") >= 70)
+            {
+                Assert.That(owned.Contains("ab_fullcombo"), Is.True, "好感度70なら河川敷でチャームが「フルコンボ」に進化する");
+                Assert.That(owned.Contains("ab_onpu"), Is.False, "進化したら元のチャームは消える");
+            }
+            else
+            {
+                Assert.That(owned.Contains("ab_onpu"), Is.True, "音符のチャームをもらえていない");
+            }
         }
 
         [Test]
@@ -320,7 +329,8 @@ namespace JeanKenChan.Tests
             foreach (var def in session.Database.EventList)
             {
                 if (def.Timing == EventTiming.Date && def.Heroine == heroine && def.Place == place && !def.Repeatable &&
-                    !session.Progress.FiredEventIds.Contains(def.Id))
+                    !session.Progress.FiredEventIds.Contains(def.Id) &&
+                    (def.Conditions?.FlagsRequired == null || def.Conditions.FlagsRequired.All(session.Progress.Flags.Contains)))
                 {
                     return true;
                 }
@@ -555,11 +565,28 @@ namespace JeanKenChan.Tests
             Assert.That(date1.Dialogue.Id, Is.EqualTo("dlg_run_date_denkigai"), "電話に出るようになり、デンキ街でデート");
             PlayDialogueWithBestChoices(session, date1);
 
-            SkipTo(session, 50);
-            var farewell = session.ReadyToAct().ChooseArea("denkigai");
-            Assert.That(farewell.Result.Event.Id, Is.EqualTo("ev_run_farewell"), "引退ライブ");
+            Assert.That(session.Progress.Flags.Contains("couple_run"), Is.False, "引退ライブは無く、解散したあとも友だちのまま");
+
+            // 好感度70で、貸切のライブハウスに呼ばれる（その日の行動のあと）
+            session.Progress.OwnedAbilityIds.Add("ab_centerpiece");
+            session.Progress.AddAffection("run", 70 - session.Progress.AffectionOf("run"));
+            // デートの日の夜（44日目）に呼ばれる
+            var live = session.EndDay().Event;
+            Assert.That(live.Event.Id, Is.EqualTo("ev_run_private_live"), "貸切の引退ライブ");
             Assert.That(session.Progress.Flags.Contains("couple_run"), Is.True);
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_centerpiece"), Is.True);
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_encore"), Is.True, "チャームが「アンコール」に進化する");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_centerpiece"), Is.False);
+        }
+
+        [Test]
+        public void 好感度が70に届かないとるんの貸切ライブは起きず恋人にもならない()
+        {
+            var session = RunSession(50, TimeSlot.Day, 69, "met_run", "run_goods", "lime_rui", "run_revealed", "run_good");
+            session.Progress.Flags.Add("prologue_done");
+            PlayDialogueWithBestChoices(session, GoTo(session.ReadyToAct(), "training", GymSpot));
+            var end = session.EndDay();
+            Assert.That(end.Event?.Event.Id, Is.Not.EqualTo("ev_run_private_live"));
+            Assert.That(session.Progress.Flags.Contains("couple_run"), Is.False);
         }
 
         [Test]
@@ -572,11 +599,6 @@ namespace JeanKenChan.Tests
             PlayWholeSummer(session, () =>
             {
                 var flags = session.Progress.Flags;
-                if (flags.Contains("run_good") && !flags.Contains("run_end") && session.Calendar.Day >= 48)
-                {
-                    return GoTo(session, "denkigai", null);
-                }
-
                 if (session.AvailableDates().Exists(d => d.Heroine == "run"))
                 {
                     return Date(session, "run", "denkigai");
@@ -600,8 +622,18 @@ namespace JeanKenChan.Tests
             Assert.That(result.Contains("lime_rui"), Is.True, "るいと LIME を交換できていない");
             Assert.That(result.Contains("run_revealed"), Is.True, "正体が明かされていない");
             Assert.That(result.Contains("run_outside_met"), Is.True, "外で再会できていない");
-            Assert.That(result.Contains("couple_run"), Is.True, "恋人になれていない");
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_centerpiece"), Is.True);
+            Assert.That(result.Contains("rui_charm"), Is.True, "山場の前にチャームをもらえていない");
+            var owned = session.Progress.OwnedAbilityIds;
+            if (session.Progress.AffectionOf("run") >= 70)
+            {
+                Assert.That(result.Contains("couple_run"), Is.True, "好感度70なら貸切ライブのあと恋人になる");
+                Assert.That(owned.Contains("ab_encore"), Is.True);
+            }
+            else
+            {
+                Assert.That(result.Contains("couple_run"), Is.False, "好感度70に届かなければ恋人にならない");
+                Assert.That(owned.Contains("ab_centerpiece"), Is.True);
+            }
         }
 
         [Test]
@@ -774,7 +806,8 @@ namespace JeanKenChan.Tests
             var session = InoueAtStory();
             session.Progress.Flags.Add("inoue_resolved");
             session.Progress.Flags.Add("round1_won");
-            session.Progress.AddAffection("inoue", 10);
+            session.Progress.AddAffection("inoue", 20);
+            session.Progress.OwnedAbilityIds.Add("ab_yomikiri");
             session.Progress.SetCalendar(new GameCalendar(null, 53));
 
             var semi = session.BeginDay();
@@ -792,7 +825,8 @@ namespace JeanKenChan.Tests
 
             var finish = session.FinishBattle(start.Event, true);
             Assert.That(session.Progress.Flags.Contains("couple_inoue"), Is.True);
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_yomikiri"), Is.True);
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_mikiri"), Is.True, "決勝でチャームが「見切り」に進化する");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_yomikiri"), Is.False);
             Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_confess"), "勝ったあとに告白");
 
             Assert.That(session.EndDay().HasNextDay, Is.False);

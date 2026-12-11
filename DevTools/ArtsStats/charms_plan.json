@@ -1,48 +1,17 @@
 {
-  "_note": "チャーム一覧（アーツの能力一覧のページに出す）。今のデータは abilities.json から読む。ここには、まだデータに無い案（new）と、入手の案（obtain）、進化のつながり（evolve: もと → 進化）を書く。どれも暫定（2026-12-11）",
-  "new": [
-    {
-      "id": "ab_onpu",
-      "name": "音符のチャーム",
-      "cost": 3,
-      "description": "連勝するたびに威力 +15%（最大 +45%）。りぼんにもらう。",
-      "heroine": "ribbon"
-    },
-    {
-      "id": "ab_heavyheavy",
-      "name": "ヘビーヘビーラブ",
-      "cost": 7,
-      "description": "勝つたびに、与えたダメージの 50% だけ HP が回復する。",
-      "heroine": "mea"
-    },
-    {
-      "id": "ab_encore",
-      "name": "アンコール",
-      "cost": 6,
-      "description": "スペシャルゲージが満タンの状態で始まる。スペシャルを使ったあと1回だけ、ゲージが半分までたまる。",
-      "heroine": "run"
-    },
-    {
-      "id": "ab_mikiri",
-      "name": "見切り",
-      "cost": 6,
-      "description": "あいこの次のターンに勝つと、クリティカル確定で威力 +100%。",
-      "heroine": "inoue"
-    },
-    {
-      "id": "ab_champion",
-      "name": "チャンピオンのお願い",
-      "cost": 7,
-      "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が全部回復する。",
-      "heroine": "nana"
-    }
-  ],
+  "_note": "チャーム一覧（アーツの能力一覧のページに出す）。今のデータは abilities.json から読む。ここには、まだデータに無い案（new）と、入手の書き方（obtain）、進化のつながり（evolve: もと → 進化）を書く。進化の5つは 2026-12-11 にデータに入れた。どれも暫定",
+  "new": [],
   "heroine": {
     "ab_heavylove": "mea",
     "ab_centerpiece": "run",
     "ab_fullcombo": "ribbon",
     "ab_yomikiri": "inoue",
-    "ab_isshou": "nana"
+    "ab_isshou": "nana",
+    "ab_onpu": "ribbon",
+    "ab_heavyheavy": "mea",
+    "ab_encore": "run",
+    "ab_mikiri": "inoue",
+    "ab_champion": "nana"
   },
   "evolve": [
     [
@@ -67,16 +36,16 @@
     ]
   ],
   "obtain": {
-    "ab_heavylove": "ご主人様にジャンブレで勝つ（7週目ごろ）",
-    "ab_heavyheavy": "好感度70で、ママの退院（7〜8週目）",
-    "ab_centerpiece": "4週目のデートで、るいから（足す場面）",
-    "ab_encore": "好感度70で、貸し切りの引退ライブ（7〜8週目。ここで恋人）",
-    "ab_onpu": "デートでゲーセン（4週目〜）",
-    "ab_fullcombo": "好感度70で、河原で「2人ともナンバーワン」（7〜8週目）",
-    "ab_yomikiri": "本音の場面で正直に答える（4〜5週目）",
-    "ab_mikiri": "決勝の日に好感度70以上で、決勝の相手が井上（60日目）",
+    "ab_heavylove": "ご主人様にジャンブレで勝つ（6週目ごろ）",
+    "ab_heavyheavy": "恋人になったあと好感度70で誘うと、ママの退院（7〜8週目）",
+    "ab_centerpiece": "4週目〜：るいとデンキ街のデート（正体を知る前）",
+    "ab_encore": "好感度70で、貸し切りの引退ライブ（7〜8週目。ここで恋人。70に届かないと起きない）",
+    "ab_onpu": "4週目〜：りぼんとゲーセンのデート",
+    "ab_fullcombo": "約束のあと好感度70で、河原で「2人ともナンバーワン」（7〜8週目）",
+    "ab_yomikiri": "本音の場面で正直に答える（4週目）",
+    "ab_mikiri": "準決勝の日（53日目）に好感度70以上なら決勝の相手が井上。決勝で進化",
     "ab_isshou": "恋人になる（6週目〜）",
-    "ab_champion": "好感度70で「チャンピオンになってよ」（7〜8週目）",
+    "ab_champion": "恋人になったあと好感度70で誘うと「チャンピオンになってよ」（7〜8週目）",
     "ab_nigeashi": "峠で UFO から逃げる（フライ）"
   }
 }

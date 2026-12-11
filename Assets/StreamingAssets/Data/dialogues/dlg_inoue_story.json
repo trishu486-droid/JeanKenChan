@@ -28,6 +28,9 @@
             },
             "setFlags": [
               "inoue_honest"
+            ],
+            "grantAbilities": [
+              "ab_yomikiri"
             ]
           }
         },
@@ -114,7 +117,24 @@
       "id": "g8",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "ちょっとだけ、見に行ってみようかな。",
+      "text": "ちょっとだけ、見に行ってみようかな。"
+    },
+    {
+      "id": "g9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……これ、あげる。"
+    },
+    {
+      "id": "g10",
+      "speaker": "player",
+      "text": "チャーム？"
+    },
+    {
+      "id": "g11",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "昔、使ってたやつ。もう要らないから。見返すなら、ちゃんと勝って。",
       "end": true
     }
   ]

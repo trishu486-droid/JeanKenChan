@@ -37,6 +37,12 @@ namespace JeanKenChan.Core.Events
         public IReadOnlyList<string> GrantAbilityIds { get; set; } = Array.Empty<string>();
 
         /// <summary>
+        /// 特殊能力（チャーム）の進化（"evolveAbilities"。2026-12-11）。「もと → 進化」の組。
+        /// もとを持っていれば外して進化を入れ、付けていれば付けかえる。もとを持っていなくても進化は手に入る。
+        /// </summary>
+        public IReadOnlyDictionary<string, string> EvolveAbilityIds { get; set; } = new Dictionary<string, string>();
+
+        /// <summary>
         /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>
         public IReadOnlyList<TrainEffect> Trains { get; set; } = Array.Empty<TrainEffect>();

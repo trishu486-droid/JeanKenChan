@@ -1,0 +1,56 @@
+{
+  "id": "dlg_ribbon_number1",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "手首、もう痛くない。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "よかったな。"
+    },
+    {
+      "id": "a3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "あのとき、ここで見つけてくれなかったら、たぶん、もう叩いてなかった。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "助けてもらった。……ちゃんと言ってなかったから。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "指切りしたろ。お互いさまだ。"
+    },
+    {
+      "id": "a6",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "ねえ。前にあげたチャーム、貸して。"
+    },
+    {
+      "id": "a7",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "音符、もう一個付ける。BONBORI の分じゃなくて、おにーさんの分。"
+    },
+    {
+      "id": "a8",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "わたしは音ゲーで、おにーさんはジャンブレで。2人とも、ナンバーワン。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "ああ。2人とも、だ。"
+    }
+  ]
+}

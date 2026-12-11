@@ -1,0 +1,74 @@
+{
+  "id": "dlg_mea_discharge",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、今日ね、お母さんが退院なの。一緒に来てくれる？"
+    },
+    {
+      "id": "a2",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "あなたが、愛のお友だちね。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "a3",
+      "speaker": "mea",
+      "expression": "blush",
+      "text": "お、お母さん。友だちっていうか、その……。"
+    },
+    {
+      "id": "a4",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "先生がね、こんなに早く良くなるなんて、って驚いてたの。この子、来るたびにあなたの話ばっかり。聞いてたら、私も早く元気にならなきゃって。"
+    },
+    {
+      "id": "a5",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "愛をお屋敷から連れ出してくれたのも、あなたなんでしょう。本当に、ありがとう。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "俺は、べつに……。"
+    },
+    {
+      "id": "a7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さんのおかげだよ。お母さんも、めあも。"
+    },
+    {
+      "id": "a8",
+      "timePass": true
+    },
+    {
+      "id": "a9",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ねえ、お兄さん。お給料で最初に何を買うか、決めてたんだ。"
+    },
+    {
+      "id": "a10",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "これ。お兄さんのチャームに結ぶリボン。重たいって言わないでね。"
+    },
+    {
+      "id": "a11",
+      "speaker": "player",
+      "text": "ヘビーラブ、だもんな。"
+    },
+    {
+      "id": "a12",
+      "speaker": "mea",
+      "expression": "blush",
+      "text": "もっと重くなるよ。覚悟しててね。"
+    }
+  ]
+}

@@ -549,7 +549,7 @@
         "couple_mea",
         "couple_nana"
       ],
-      "affectionMin": 60
+      "affectionMin": 70
     },
     "priority": 1000,
     "dialogueId": "dlg_tournament_semi_inoue",
@@ -1558,7 +1558,10 @@
           "exp": 6
         }
       ],
-      "stamina": 10
+      "stamina": 10,
+      "grantAbilities": [
+        "ab_onpu"
+      ]
     }
   },
   {
@@ -2148,42 +2151,6 @@
     }
   },
   {
-    "id": "ev_run_farewell",
-    "type": "romance",
-    "heroine": "run",
-    "place": "denkigai",
-    "dayMin": 48,
-    "dayMax": 58,
-    "conditions": {
-      "flagsRequired": [
-        "run_good"
-      ],
-      "flagsForbidden": [
-        "run_end"
-      ],
-      "affectionMin": null
-    },
-    "priority": 700,
-    "dialogueId": "dlg_run_farewell",
-    "effects": {
-      "setFlags": [
-        "couple_run",
-        "run_end"
-      ],
-      "affection": {
-        "run": 10
-      },
-      "train": [
-        {
-          "exp": 13
-        }
-      ],
-      "grantAbilities": [
-        "ab_centerpiece"
-      ]
-    }
-  },
-  {
     "id": "ev_street_match_1",
     "type": "training",
     "place": "street_square",
@@ -2633,7 +2600,10 @@
         "finals_done",
         "finals_inoue"
       ],
-      "stamina": -20
+      "stamina": -20,
+      "evolveAbilities": {
+        "ab_yomikiri": "ab_mikiri"
+      }
     },
     "onWin": {
       "setFlags": [
@@ -2642,10 +2612,7 @@
       ],
       "affection": {
         "inoue": 10
-      },
-      "grantAbilities": [
-        "ab_yomikiri"
-      ]
+      }
     },
     "winDialogueId": "dlg_inoue_confess",
     "gameOverOnLose": false,
@@ -3866,5 +3833,187 @@
     "repeatable": true,
     "dialogueId": "dlg_inoue_empty",
     "effects": {}
+  },
+  {
+    "id": "ev_rui_charm",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "run",
+    "place": "denkigai",
+    "dayMin": 22,
+    "dayMax": 31,
+    "conditions": {
+      "flagsRequired": [
+        "lime_rui"
+      ],
+      "flagsForbidden": [
+        "run_revealed",
+        "rui_charm"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_rui_charm",
+    "effects": {
+      "setFlags": [
+        "rui_charm"
+      ],
+      "affection": {
+        "run": 4
+      },
+      "grantAbilities": [
+        "ab_centerpiece"
+      ],
+      "stamina": 10
+    }
+  },
+  {
+    "id": "ev_run_private_live",
+    "type": "romance",
+    "timing": "after",
+    "heroine": "run",
+    "dayMin": 43,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [
+        "run_end",
+        "run_bad"
+      ],
+      "affectionMin": 70
+    },
+    "priority": 700,
+    "dialogueId": "dlg_run_private_live",
+    "effects": {
+      "setFlags": [
+        "couple_run",
+        "run_end"
+      ],
+      "affection": {
+        "run": 10
+      },
+      "train": [
+        {
+          "exp": 13
+        }
+      ],
+      "evolveAbilities": {
+        "ab_centerpiece": "ab_encore"
+      }
+    }
+  },
+  {
+    "id": "ev_ribbon_number1",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "ribbon",
+    "place": "riverbank",
+    "dayMin": 43,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [
+        "ribbon_number1",
+        "ribbon_bad"
+      ],
+      "affectionMin": 70
+    },
+    "priority": 120,
+    "dialogueId": "dlg_ribbon_number1",
+    "effects": {
+      "setFlags": [
+        "ribbon_number1"
+      ],
+      "affection": {
+        "ribbon": 5
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 6
+        }
+      ],
+      "evolveAbilities": {
+        "ab_onpu": "ab_fullcombo"
+      }
+    }
+  },
+  {
+    "id": "ev_mea_discharge",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "mea",
+    "dayMin": 43,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [
+        "mea_discharge",
+        "mea_bad"
+      ],
+      "affectionMin": 70
+    },
+    "priority": 100,
+    "dialogueId": "dlg_mea_discharge",
+    "effects": {
+      "setFlags": [
+        "mea_discharge"
+      ],
+      "affection": {
+        "mea": 5
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 6
+        }
+      ],
+      "evolveAbilities": {
+        "ab_heavylove": "ab_heavyheavy"
+      }
+    }
+  },
+  {
+    "id": "ev_nana_champion",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "nana",
+    "dayMin": 43,
+    "dayMax": 56,
+    "conditions": {
+      "flagsRequired": [
+        "couple_nana"
+      ],
+      "flagsForbidden": [
+        "nana_champion",
+        "nana_bad"
+      ],
+      "affectionMin": 70
+    },
+    "priority": 100,
+    "dialogueId": "dlg_nana_champion",
+    "effects": {
+      "setFlags": [
+        "nana_champion"
+      ],
+      "affection": {
+        "nana": 5
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 6
+        }
+      ],
+      "evolveAbilities": {
+        "ab_isshou": "ab_champion"
+      }
+    }
   }
 ]

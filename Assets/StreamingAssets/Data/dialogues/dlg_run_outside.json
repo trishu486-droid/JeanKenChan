@@ -139,7 +139,19 @@
       "id": "g3",
       "speaker": "rui",
       "expression": "normal",
-      "text": "ひとつだけ、やり残したことがあるんだ。最後に一回だけ、ステージに立ちたい。",
+      "text": "ほんとはね、最後に一回だけ、ステージに立ちたかった。"
+    },
+    {
+      "id": "g4",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "でも、るんは無期限でお休み。グループも、このまま解散になると思う。"
+    },
+    {
+      "id": "g5",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "だから、これからは。また、デンキ街で会ってくれる？",
       "end": true
     }
   ]

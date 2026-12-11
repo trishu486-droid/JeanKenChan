@@ -70,6 +70,12 @@ namespace JeanKenChan.Core.Battle
         /// </summary>
         public int ExtraSpecialSlots { get; set; }
 
+        /// <summary>
+        /// スペシャルを使ったあと1バトルに1回だけ、スペシャルゲージがこの量までたまる（"refillAfterSpecial"。2026-12-11、るいのチャーム「アンコール」）。
+        /// 0 なら何もしない。どの効果（<see cref="Trigger"/>）のチャームにも付けられる。
+        /// </summary>
+        public int RefillAfterSpecial { get; set; }
+
         /// <summary>入手条件。ウェポンと同じ形（initial / levelUp / event / none）。</summary>
         public WeaponObtain Obtain { get; set; } = new WeaponObtain();
 

@@ -283,5 +283,34 @@ namespace JeanKenChan.Tests
             Assert.That(result.EnemyAbilityActivated, Is.True);
             Assert.That(result.PlayerAbilityActivated, Is.False);
         }
+        [Test]
+        public void スペシャルを撃ったあと一回だけゲージが戻る()
+        {
+            var engine = Engine();
+            var ability = Ability(AbilityTrigger.StartGauge, amount: 100);
+            ability.RefillAfterSpecial = 50;
+            var player = With(ability);
+            var max = BattleRules.Default.GaugeMax;
+            player.Deck.Set(TestFactory.Weapon("p_special", Hand.Gu, WeaponSlot.Special, power: 50, gaugeCost: max));
+            var enemy = TestFactory.Fighter("相手", TestFactory.MainOnlyDeck("e", power: 1), maxHp: 1000);
+            var state = engine.Start(player, enemy);
+            var special = new BattleAction(Hand.Gu, WeaponSlot.Special);
+            var choki = new BattleAction(Hand.Choki, WeaponSlot.Main);
+
+            var first = engine.ResolveTurn(state, special, choki);
+            Assert.That(first.PlayerUsedSpecial, Is.True);
+            Assert.That(player.Gauge, Is.GreaterThanOrEqualTo(50), "撃ったあと、ゲージが半分まで戻る");
+            Assert.That(first.LogLines, Has.Some.Contains("ゲージが戻った"));
+
+            var gu = new BattleAction(Hand.Gu, WeaponSlot.Main);
+            for (var i = 0; i < 20 && player.Gauge < max; i++)
+            {
+                engine.ResolveTurn(state, gu, choki);
+            }
+
+            var second = engine.ResolveTurn(state, special, choki);
+            Assert.That(second.PlayerUsedSpecial, Is.True);
+            Assert.That(player.Gauge, Is.LessThan(50), "2回目は戻らない");
+        }
     }
 }

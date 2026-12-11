@@ -20,6 +20,11 @@ namespace JeanKenChan.Core.Events
         /// <summary>このイベントで新しく手に入れた特殊能力。</summary>
         public IReadOnlyList<string> GrantedAbilityIds => GrantedAbilityIdsList;
 
+        internal readonly List<KeyValuePair<string, string>> EvolvedAbilitiesList = new List<KeyValuePair<string, string>>();
+
+        /// <summary>このイベントで進化したチャーム（もと → 進化）。もとを持っていなかったときは Key が null。</summary>
+        public IReadOnlyList<KeyValuePair<string, string>> EvolvedAbilities => EvolvedAbilitiesList;
+
         /// <summary>好感度メーターが解放されたヒロイン。解放が無ければ null。</summary>
         public string UnlockedAffectionHeroine { get; internal set; }
 

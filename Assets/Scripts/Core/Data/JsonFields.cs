@@ -135,6 +135,35 @@ namespace JeanKenChan.Core.Data
             return list;
         }
 
+        /// <summary>「キー → 文字列」のオブジェクト。キーが無ければ空。</summary>
+        public static IReadOnlyDictionary<string, string> StringMap(JsonValue owner, string name, string path)
+        {
+            var value = Require(owner, path)[name];
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (value == null || value.IsNull)
+            {
+                return map;
+            }
+
+            if (value.Kind != JsonKind.Object)
+            {
+                throw new DataLoadException("\"" + name + "\" は「キー: 文字列」の形にしてください。", path);
+            }
+
+            foreach (var pair in value.Members)
+            {
+                if (pair.Value.Kind != JsonKind.String)
+                {
+                    throw new DataLoadException(
+                        "\"" + name + "\" の \"" + pair.Key + "\" は文字列にしてください。", path);
+                }
+
+                map[pair.Key] = pair.Value.AsString;
+            }
+
+            return map;
+        }
+
         /// <summary>「キー → 整数」のオブジェクト。キーが無ければ空。</summary>
         public static IReadOnlyDictionary<string, int> IntMap(JsonValue owner, string name, string path)
         {

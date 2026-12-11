@@ -137,6 +137,12 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `extraSpecialSlots`（任意、0〜2）：付けていると、スペシャルアーツをこの数だけ多くセットできる（ふつうは1つだけ。2026-12-07）。どの `trigger` のチャームにも付けられる。メモリはチャームの `cost` とスペシャルアーツの分を両方払う。今これを持つチャームはまだ無い
 - `enemies.json` の `deck` のスペシャルアーツも1つまで（`ability` のチャームに `extraSpecialSlots` があればその分まで）。超えていると読み込みでエラー
 - イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
+- `refillAfterSpecial`（任意、0〜100）：スペシャルアーツを撃ったあと、1バトルに1回だけ、ゲージがこの値まで戻る（ログ「〇〇の「…」でゲージが戻った！」。2026-12-11。今は「アンコール」だけ）
+- **進化**：イベントや選択肢の効果 `evolveAbilities`（`{ "もと": "進化したあと" }`）で、もとのチャームが消えて進化したほうが手に入る。もとを付けていたら、進化したほうに付け替わる。もとを持っていなくても、進化したほうは手に入る。すでに進化したほうを持っていれば何もしない。結果は `EventOutcome.EvolvedAbilities`（もと → 進化。もとを持っていなかったときは もと が null）。id は読み込みで確かめる（2026-12-11）
+
+```json
+"effects": { "evolveAbilities": { "ab_onpu": "ab_fullcombo" } }
+```
 
 ## places.json
 

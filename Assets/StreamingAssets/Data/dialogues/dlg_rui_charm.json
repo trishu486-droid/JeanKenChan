@@ -1,0 +1,39 @@
+{
+  "id": "dlg_rui_charm",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "これ、あげる。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "星のチャーム？　るんのグッズか。"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ううん。売ってないやつ。ライブで、真ん中に立つ子だけが衣装に付けるの。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "なんでそんなの持ってるんだよ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……予備。知り合いに、もらった。"
+    },
+    {
+      "id": "a6",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "君、ジャンブレの大会に出るんでしょ。真ん中、似合うと思う。"
+    }
+  ]
+}

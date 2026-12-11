@@ -136,6 +136,26 @@ namespace JeanKenChan.Core.Events
                     }
                 }
             }
+
+            if (effects.EvolveAbilityIds != null)
+            {
+                foreach (var pair in effects.EvolveAbilityIds)
+                {
+                    if (string.IsNullOrEmpty(pair.Value) || progress.OwnedAbilityIds.Contains(pair.Value))
+                    {
+                        continue;
+                    }
+
+                    var hadBase = progress.OwnedAbilityIds.Remove(pair.Key);
+                    progress.OwnedAbilityIds.Add(pair.Value);
+                    if (progress.EquippedAbilityId == pair.Key)
+                    {
+                        progress.EquippedAbilityId = pair.Value;
+                    }
+
+                    outcome?.EvolvedAbilitiesList.Add(new System.Collections.Generic.KeyValuePair<string, string>(hadBase ? pair.Key : null, pair.Value));
+                }
+            }
         }
     }
 }
