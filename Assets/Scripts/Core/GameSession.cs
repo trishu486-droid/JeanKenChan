@@ -5,6 +5,7 @@ using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
+using JeanKenChan.Core.Minigame;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 
@@ -532,6 +533,24 @@ namespace JeanKenChan.Core
             result.HasNextAction = !Calendar.IsLastDay;
 #pragma warning restore 618
             return result;
+        }
+
+        /// <summary>
+        /// メニューから遊べるミニゲーム（一度でも遊んだもの）。メニューで遊ぶときは景品は無いので、
+        /// <see cref="DialoguePlayer.FinishMinigame"/> は呼ばない（2026-12-11）。
+        /// </summary>
+        public List<MinigameDef> PlayableMinigames()
+        {
+            var list = new List<MinigameDef>();
+            foreach (var minigame in Database.MinigameList)
+            {
+                if (Progress.Flags.Contains(minigame.PlayedFlag))
+                {
+                    list.Add(minigame);
+                }
+            }
+
+            return list;
         }
 
         /// <summary>今誘える子のデート（LIME を交換した子など）。</summary>

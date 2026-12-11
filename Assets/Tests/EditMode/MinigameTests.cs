@@ -85,6 +85,19 @@ namespace JeanKenChan.Tests
             Assert.That(game.Ranks.Count, Is.EqualTo(4));
         }
 
+        [Test]
+        public void 一度遊ぶとメニューからいつでも遊べる()
+        {
+            var session = new Core.GameSession(GameDataFilesTests.Load());
+            Assert.That(session.PlayableMinigames(), Is.Empty, "遊ぶ前はメニューに無い");
+
+            Play(session.Database, session.Progress, 0, "mea");
+
+            var list = session.PlayableMinigames();
+            Assert.That(list.Count, Is.EqualTo(1));
+            Assert.That(list[0].Id, Is.EqualTo("tanuki_game"));
+        }
+
         private static void Play(GameDatabase database, GameProgress progress, int reached, string partner)
         {
             var player = new DialoguePlayer(database.Dialogue("dlg_festival_nana"), progress);

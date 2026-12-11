@@ -102,6 +102,7 @@ namespace JeanKenChan.Core.Dialogue
             }
 
             reachedPiece = Math.Max(0, Math.Min(reachedPiece, minigame.Pieces.Count - 1));
+            _progress.Flags.Add(minigame.PlayedFlag);
             var rank = minigame.RankFor(reachedPiece);
             var outcome = new EventOutcome { EventId = _def.Id, DialogueId = _def.Id };
             if (rank != null)

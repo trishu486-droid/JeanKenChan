@@ -18,6 +18,9 @@ namespace JeanKenChan.Core.Minigame
 
         public string Name { get; set; }
 
+        /// <summary>一度でも遊ぶと立つフラグ。立っていれば、メニューからいつでも遊べる（景品は無し）。</summary>
+        public string PlayedFlag => "played_" + Id;
+
         /// <summary>小さい順のちび。</summary>
         public IReadOnlyList<MinigamePiece> Pieces { get; set; } = Array.Empty<MinigamePiece>();
 
