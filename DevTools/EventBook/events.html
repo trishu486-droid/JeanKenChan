@@ -75,11 +75,11 @@ a.ref .dot{margin-right:4px;vertical-align:0}
 .msg{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;margin:6px 0;position:relative}
 .msg b{font-size:13px;text-align:right;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nb{white-space:nowrap}
-.gmsg{container-type:inline-size;position:relative;margin:10px 0 6px}
+.gmsg{position:relative;margin:10px 0 6px}
 .gmsg.notice .gt{color:#5fd068}
 .gmsg .nid{position:absolute;right:0;top:-2px;margin:0}
 .gmeta{font-size:11px;color:var(--mute);min-height:12px}
-.gw{--u:calc(100cqw / 1640);position:relative;display:flex;box-sizing:border-box;min-height:calc(var(--u) * 270);margin-top:calc(var(--u) * 34);
+.gw{--u:var(--gu,calc(min(100vw - 80px,1100px) / 1640));position:relative;display:flex;box-sizing:border-box;min-height:calc(var(--u) * 270);margin-top:calc(var(--u) * 34);
  padding:calc(var(--u) * 48) calc(var(--u) * 70) calc(var(--u) * 36) calc(var(--u) * 76);background:#15141b;color:#fff4dc;
  border:2px solid #000;border-radius:3px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
 .gt{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-weight:500;font-size:calc(var(--u) * 40);line-height:calc(var(--u) * 56)}
@@ -177,6 +177,11 @@ pick(".chip[data-f]","g");pick(".chip[data-t]","t");
 document.getElementById("q").addEventListener("input",ev=>{st.q=ev.target.value;apply();});
 document.getElementById("openAll").addEventListener("click",()=>evs.forEach(a=>{if(!a.hidden)a.open=true;}));
 document.getElementById("closeAll").addEventListener("click",()=>evs.forEach(a=>a.open=false));
+// ゲームの窓の大きさ：窓の幅の 1/1640 を --gu にする（2026-12-11。container query の単位だと、iPhone で開いたあと字がしばらく出なかった）
+function fitWin(d){const g=d.querySelector(".gmsg");if(!g)return;const w=g.clientWidth;if(w)d.style.setProperty("--gu",(w/1640)+"px");}
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.matches&&d.matches("details.ev")&&d.open)fitWin(d);},true);
+let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>evs.forEach(d=>{if(d.open)fitWin(d);}),100);});
+evs.forEach(d=>{if(d.open)fitWin(d);});
 document.addEventListener("click",ev=>{const c=ev.target.closest(".cbtn");if(!c)return;const d=c.closest("details.ev");if(!d)return;
   d.open=false;const r=d.getBoundingClientRect();if(r.top<0||r.top>innerHeight)d.scrollIntoView({block:"start"});});
 document.addEventListener("click",ev=>{
