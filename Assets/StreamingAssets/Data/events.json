@@ -123,8 +123,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "ribbon",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [
         "lime_ribbon"
@@ -160,8 +160,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "mea",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [
         "lime_mea"
@@ -197,8 +197,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "run",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [
         "lime_rui"
@@ -234,8 +234,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "inoue",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [
         "lime_inoue"
@@ -271,8 +271,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "nana",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [
         "lime_nana"
@@ -307,8 +307,8 @@
     "id": "ev_summer_festival",
     "type": "story",
     "timing": "after",
-    "dayMin": 23,
-    "dayMax": 23,
+    "dayMin": 28,
+    "dayMax": 28,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -2585,7 +2585,7 @@
     "heroine": "inoue",
     "place": "family_restaurant",
     "dayMin": 22,
-    "dayMax": 45,
+    "dayMax": 31,
     "conditions": {
       "flagsRequired": [
         "lime_inoue"
@@ -3648,64 +3648,6 @@
       "setFlags": [
         "mea_bad",
         "mea_end"
-      ]
-    }
-  },
-  {
-    "id": "ev_inoue_cup_4",
-    "type": "romance",
-    "heroine": "inoue",
-    "place": "street_square",
-    "dayMin": 25,
-    "dayMax": 25,
-    "conditions": {
-      "flagsRequired": [
-        "inoue_honest"
-      ],
-      "flagsForbidden": [
-        "inoue_seen",
-        "inoue_bad"
-      ],
-      "affectionMin": null
-    },
-    "priority": 140,
-    "dialogueId": "dlg_inoue_cup",
-    "battles": [
-      "en_street_student",
-      "en_street_regular",
-      "en_street_gambler"
-    ],
-    "battleMusic": "battle_cup",
-    "winDialogueId": "dlg_inoue_cup_win",
-    "loseDialogueId": "dlg_inoue_cup_lose",
-    "effects": {
-      "setFlags": [
-        "inoue_seen"
-      ],
-      "stamina": -20
-    },
-    "onWin": {
-      "setFlags": [
-        "street_cup_4_won"
-      ],
-      "train": [
-        {
-          "exp": 7
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ],
-      "grantAbilities": [
-        "ab_kiai"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
       ]
     }
   },

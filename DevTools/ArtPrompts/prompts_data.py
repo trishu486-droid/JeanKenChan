@@ -671,7 +671,7 @@ BACKGROUNDS = [
      "summer clouds. Not modeled on any real amusement park or theme park: no famous castle, no mascot characters, no "
      "real ride designs or logos. No people. No readable text, no logos. 16:9 landscape.",
      "しゃるの連続企画の3回目『インキャと行く遊園地』と、なーちゃんの一番いい後日談で使う。実在の遊園地（城・マスコット・有名な乗りもの）に似せない。ファイル名：Backgrounds/amusement_park.png"),
-    ("夏祭り（夜・23日目）", "festival",
+    ("夏祭り（夜・28日目）", "festival",
      "A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, "
      "strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no "
      "logos. 16:9 landscape.", None),

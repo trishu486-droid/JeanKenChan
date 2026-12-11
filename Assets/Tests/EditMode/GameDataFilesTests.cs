@@ -1280,7 +1280,7 @@ namespace JeanKenChan.Tests
             var database = Load();
             var selector = new JeanKenChan.Core.Events.EventSelector(database.EventList);
             var progress = new GameProgress();
-            progress.SetCalendar(new GameCalendar(null, 23, TimeSlot.Day));
+            progress.SetCalendar(new GameCalendar(null, 28, TimeSlot.Day));
             foreach (var (heroine, affection, flags) in girls)
             {
                 progress.AddAffection(heroine, affection);

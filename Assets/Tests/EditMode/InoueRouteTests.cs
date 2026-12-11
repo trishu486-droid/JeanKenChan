@@ -86,8 +86,8 @@ namespace JeanKenChan.Tests
             Play(session, story, choice);
             Assert.That(session.Progress.Flags.Contains("inoue_honest"), Is.False, label);
 
-            NextDay(session, 25);
-            Assert.That(session.ChooseArea("street_square").Result.Event.Id, Is.EqualTo("ev_street_cup_4"), label);
+            NextDay(session, 32);
+            Assert.That(session.ChooseArea("street_square").Result.Event.Id, Is.EqualTo("ev_street_cup_5"), label);
         }
 
         [Test]
@@ -98,14 +98,19 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("inoue_honest"), Is.True);
 
             NextDay(session, 25);
+            var normal = session.ChooseArea("street_square").Result;
+            Assert.That(normal.Event.Id, Is.EqualTo("ev_street_cup_4"), "4週目のカップには来ない");
+            session.FinishBattle(normal, true);
+
+            NextDay(session, 32);
             var cup = session.ChooseArea("street_square").Result;
-            Assert.That(cup.Event.Id, Is.EqualTo("ev_inoue_cup_4"));
+            Assert.That(cup.Event.Id, Is.EqualTo("ev_inoue_cup_5"));
             Assert.That(cup.BattleEnemyIds.Count, Is.EqualTo(3), "ふつうの駅前カップと同じ3人抜き");
             Assert.That(session.FinishBattle(cup, true).Dialogue.Id, Is.EqualTo("dlg_inoue_cup_win"));
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_kiai"), Is.True, "優勝のごほうびはふつうのカップと同じ");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_renshou"), Is.True, "優勝のごほうびはふつうのカップと同じ");
             Assert.That(session.Progress.Flags.Contains("inoue_seen"), Is.True);
 
-            NextDay(session, 26);
+            NextDay(session, 33);
             Assert.That(session.Visit("family_restaurant").Event.Id, Is.EqualTo("ev_inoue_empty"), "ファミレスに来なくなる");
         }
 

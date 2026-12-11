@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ev_inoue_cup_4",
+    "type": "romance",
+    "heroine": "inoue",
+    "place": "street_square",
+    "dayMin": 25,
+    "dayMax": 25,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_honest"
+      ],
+      "flagsForbidden": [
+        "inoue_seen",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 140,
+    "dialogueId": "dlg_inoue_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "en_street_gambler"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_inoue_cup_win",
+    "loseDialogueId": "dlg_inoue_cup_lose",
+    "effects": {
+      "setFlags": [
+        "inoue_seen"
+      ],
+      "stamina": -20
+    },
+    "onWin": {
+      "setFlags": [
+        "street_cup_4_won"
+      ],
+      "train": [
+        {
+          "exp": 7
+        },
+        {
+          "hand": "top",
+          "exp": 2
+        }
+      ],
+      "grantAbilities": [
+        "ab_kiai"
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  }
+]
