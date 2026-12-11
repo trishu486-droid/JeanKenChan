@@ -8,7 +8,7 @@ namespace JeanKenChan.Core.Dialogue
     /// </summary>
     public static class TimePassMotions
     {
-        /// <summary>ロゴの上にすわって、あくび（suzu_yawn）。</summary>
+        /// <summary>ロゴの左にすわって、あくび（suzu_yawn）。</summary>
         public const string Yawn = "yawn";
 
         /// <summary>走ってきてロゴにぶつかり、あお向けに転ぶ（suzu_run → suzu_crash。目が×）。</summary>
