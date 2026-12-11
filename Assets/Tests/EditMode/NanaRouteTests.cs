@@ -150,7 +150,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 入院の電話を嘘だと決めつけるとBADに入る()
         {
-            var session = NanaSession(22, 0, "met_nana", "lime_nana");
+            var session = NanaSession(29, 0, "met_nana", "lime_nana");
             var call = session.InviteDate("nana");
             Assert.That(call.NeedsSpotChoice, Is.False);
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_nana_hospital"));
@@ -161,25 +161,25 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 三週目のうちは入院の電話は来ない()
+        public void 夏祭りまでは入院の電話は来ない()
         {
-            var session = NanaSession(21, 30, "met_nana", "lime_nana");
+            var session = NanaSession(28, 30, "met_nana", "lime_nana");
             Assert.That(session.InviteDate("nana").NeedsSpotChoice, Is.True);
         }
 
         [Test]
         public void 確かめに行って全部やりきると彼女になり一生のお願いをもらう()
         {
-            var session = NanaSession(22, 45, "met_nana", "lime_nana");
+            var session = NanaSession(29, 45, "met_nana", "lime_nana");
             var call = session.InviteDate("nana");
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_nana_hospital"));
             Play(session, call.Result, 0);
             Assert.That(session.Progress.Flags.Contains("nana_hospital"), Is.True);
 
             // やりきる3：駅前カップ。なーちゃんを操作して、決勝の相手は主人公
-            NextDay(session, 25);
+            NextDay(session, 32);
             var cup = session.ChooseArea("street_square").Result;
-            Assert.That(cup.Event.Id, Is.EqualTo("ev_nana_cup_4"));
+            Assert.That(cup.Event.Id, Is.EqualTo("ev_nana_cup_5"));
             Assert.That(cup.PlayAsEnemyId, Is.EqualTo("en_nana_cup"));
             Assert.That(cup.BattleEnemyIds.Last(), Is.EqualTo(GameDatabase.PlayerAsEnemyId));
             var me = session.Database.BuildOpponentFighter(cup.BattleEnemyIds.Last(), session.Progress);
@@ -187,29 +187,29 @@ namespace JeanKenChan.Tests
             Assert.That(session.FinishBattle(cup, false).Dialogue.Id, Is.EqualTo("dlg_nana_cup_lose"));
 
             // やりきる1：メイドになる（めあが出る水曜だけ。めあのサイン入りチェキ）
-            NextDay(session, 27);
+            NextDay(session, 34);
             Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "火曜はめあがいない");
-            NextDay(session, 28);
+            NextDay(session, 35);
             var work = DateAt(session, "maid_cafe");
             Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
             Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
 
             // やりきる2：わらしべ長者（チェキ → しゃるのステッカー → オタクの限定アクスタ）
-            NextDay(session, 29);
+            NextDay(session, 36);
             Assert.That(DateAt(session, "street_square").Event.Id, Is.EqualTo("ev_nana_trade_shal"));
-            NextDay(session, 30);
+            NextDay(session, 37);
             Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
             Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.True);
             Assert.That(session.EndDay().Event, Is.Null, "まだ全部やりきっていない");
 
-            NextDay(session, 32);
+            NextDay(session, 38);
             var again = session.ChooseArea("street_square").Result;
-            Assert.That(again.Event.Id, Is.EqualTo("ev_nana_cup_5"), "負けたら次の日曜にまた出る");
+            Assert.That(again.Event.Id, Is.EqualTo("ev_nana_cup_6"), "負けたら次の土曜にまた出る（大会の前の日）");
             Assert.That(session.FinishBattle(again, true).Dialogue.Id, Is.EqualTo("dlg_nana_cup_win"));
             Assert.That(session.Progress.Flags.Contains("nana_cup_won"), Is.True);
-            Assert.That(session.EndDay().Event, Is.Null, "山場（一生のお願い）は6週目から");
+            Assert.That(session.EndDay().Event, Is.Null, "山場（一生のお願い）は7週目から");
 
-            NextDay(session, 36);
+            NextDay(session, 43);
             session.Visit("gym_bench");
             var night = session.EndDay();
             Assert.That(night.Event.Event.Id, Is.EqualTo("ev_nana_couple"));

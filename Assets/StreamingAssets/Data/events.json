@@ -3024,8 +3024,8 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "date",
-    "dayMin": 22,
-    "dayMax": 50,
+    "dayMin": 29,
+    "dayMax": 45,
     "conditions": {
       "flagsRequired": [
         "lime_nana"
@@ -3152,116 +3152,6 @@
     }
   },
   {
-    "id": "ev_nana_cup_3",
-    "type": "romance",
-    "heroine": "nana",
-    "place": "street_square",
-    "dayMin": 18,
-    "dayMax": 18,
-    "conditions": {
-      "flagsRequired": [
-        "nana_hospital"
-      ],
-      "flagsForbidden": [
-        "nana_cup_won",
-        "nana_bad"
-      ],
-      "affectionMin": null
-    },
-    "priority": 150,
-    "dialogueId": "dlg_nana_cup",
-    "playAs": "en_nana_cup",
-    "battles": [
-      "en_street_student",
-      "en_street_regular",
-      "player"
-    ],
-    "battleMusic": "battle_cup",
-    "winDialogueId": "dlg_nana_cup_win",
-    "loseDialogueId": "dlg_nana_cup_lose",
-    "effects": {
-      "stamina": -20
-    },
-    "onWin": {
-      "setFlags": [
-        "nana_cup_won"
-      ],
-      "affection": {
-        "nana": 8
-      },
-      "train": [
-        {
-          "exp": 5
-        }
-      ]
-    },
-    "onLose": {
-      "affection": {
-        "nana": 2
-      },
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_nana_cup_4",
-    "type": "romance",
-    "heroine": "nana",
-    "place": "street_square",
-    "dayMin": 25,
-    "dayMax": 25,
-    "conditions": {
-      "flagsRequired": [
-        "nana_hospital"
-      ],
-      "flagsForbidden": [
-        "nana_cup_won",
-        "nana_bad"
-      ],
-      "affectionMin": null
-    },
-    "priority": 150,
-    "dialogueId": "dlg_nana_cup",
-    "playAs": "en_nana_cup",
-    "battles": [
-      "en_street_student",
-      "en_street_regular",
-      "player"
-    ],
-    "battleMusic": "battle_cup",
-    "winDialogueId": "dlg_nana_cup_win",
-    "loseDialogueId": "dlg_nana_cup_lose",
-    "effects": {
-      "stamina": -20
-    },
-    "onWin": {
-      "setFlags": [
-        "nana_cup_won"
-      ],
-      "affection": {
-        "nana": 8
-      },
-      "train": [
-        {
-          "exp": 5
-        }
-      ]
-    },
-    "onLose": {
-      "affection": {
-        "nana": 2
-      },
-      "train": [
-        {
-          "exp": 2
-        }
-      ]
-    }
-  },
-  {
     "id": "ev_nana_cup_5",
     "type": "romance",
     "heroine": "nana",
@@ -3317,11 +3207,176 @@
     }
   },
   {
+    "id": "ev_nana_cup_6",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 38,
+    "dayMax": 38,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {
+      "stamina": -20
+    },
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_cup_7",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 45,
+    "dayMax": 45,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {
+      "stamina": -20
+    },
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_cup_8",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "street_square",
+    "dayMin": 52,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_cup_won",
+        "nana_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 150,
+    "dialogueId": "dlg_nana_cup",
+    "playAs": "en_nana_cup",
+    "battles": [
+      "en_street_student",
+      "en_street_regular",
+      "player"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_nana_cup_win",
+    "loseDialogueId": "dlg_nana_cup_lose",
+    "effects": {
+      "stamina": -20
+    },
+    "onWin": {
+      "setFlags": [
+        "nana_cup_won"
+      ],
+      "affection": {
+        "nana": 8
+      },
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 2
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_nana_couple",
     "type": "romance",
     "heroine": "nana",
     "timing": "after",
-    "dayMin": 36,
+    "dayMin": 43,
     "dayMax": 58,
     "conditions": {
       "flagsRequired": [
