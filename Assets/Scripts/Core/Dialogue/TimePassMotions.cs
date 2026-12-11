@@ -20,7 +20,7 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>ロゴの横にすわって、ふり返りながらしっぽをふる（suzu_tail）。</summary>
         public const string Tail = "tail";
 
-        /// <summary>ロゴの端の字をかじる（suzu_bite。絵はまだ）。</summary>
+        /// <summary>ロゴの端の字をかじる（suzu_bite。ロゴの左はしの「ジ」に前足をかけて、ロゴより奥から）。</summary>
         public const string Bite = "bite";
 
         public static readonly IReadOnlyList<string> All = new[] { Yawn, Crash, Pull, Tail, Bite };
