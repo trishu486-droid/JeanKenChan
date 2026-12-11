@@ -482,7 +482,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void るんのグッズ売りを手伝うと帰りに厄介オタとジャンブレになり次に会うるいとLIMEを交換する()
+        public void るんのグッズ売りを手伝うと次に会うるいとLIMEを交換する()
         {
             var session = RunSession(20, TimeSlot.Day, 0, "met_run");
 
@@ -491,12 +491,9 @@ namespace JeanKenChan.Tests
             PlayDialogueWithBestChoices(session, goods);
             Assert.That(session.Progress.Flags.Contains("run_help"), Is.True);
 
-            var otaku = session.EndDay().Event;
-            Assert.That(otaku.Event.Id, Is.EqualTo("ev_run_otaku"), "帰り道に厄介オタに絡まれる");
-            Assert.That(otaku.BattleEnemyId, Is.EqualTo("en_otaku"));
-            session.FinishBattle(otaku, true);
-            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(8), "手伝って +5、勝って +3");
+            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(5), "手伝って +5");
             Assert.That(session.AvailableDates(), Is.Empty, "まだ LIME を知らない");
+            session.EndDay();
 
             var boy = session.ReadyToAct().Visit("live_house");
             Assert.That(boy.Event.Id, Is.EqualTo("ev_run_boy"));
@@ -512,7 +509,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void るいとデートを重ねると誘いを断られた日にライブの事件が起きてライブハウスは閉じる()
         {
-            var flags = new[] { "met_run", "run_goods", "run_help", "run_otaku_done", "lime_rui" };
+            var flags = new[] { "met_run", "run_goods", "run_help", "lime_rui" };
 
             var early = RunSession(30, TimeSlot.Day, 39, flags);
             Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "好感度が足りないうちは普通にデートできる");
@@ -550,10 +547,8 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.False);
 
             var date1 = Date(session.ReadyToAct(), "run", "denkigai");
-            Assert.That(date1.Event.Id, Is.EqualTo("ev_rui_date1"), "電話に出るようになり、デンキ街でデート");
+            Assert.That(date1.Dialogue.Id, Is.EqualTo("dlg_run_date_denkigai"), "電話に出るようになり、デンキ街でデート");
             PlayDialogueWithBestChoices(session, date1);
-            var talk = Date(session.ReadyToAct(), "run", "denkigai");
-            Assert.That(talk.Event.Id, Is.EqualTo("ev_rui_talk"));
 
             SkipTo(session, 50);
             var farewell = session.ReadyToAct().ChooseArea("denkigai");
@@ -597,11 +592,9 @@ namespace JeanKenChan.Tests
 
             var result = session.Progress.Flags;
             Assert.That(result.Contains("met_run"), Is.True, "出会えていない");
-            Assert.That(result.Contains("run_otaku_done"), Is.True, "厄介オタとジャンブレしていない");
             Assert.That(result.Contains("lime_rui"), Is.True, "るいと LIME を交換できていない");
             Assert.That(result.Contains("run_revealed"), Is.True, "正体が明かされていない");
             Assert.That(result.Contains("run_outside_met"), Is.True, "外で再会できていない");
-            Assert.That(result.Contains("rui_date1_done"), Is.True, "再会のあとのデートをしていない");
             Assert.That(result.Contains("couple_run"), Is.True, "恋人になれていない");
             Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_centerpiece"), Is.True);
         }
