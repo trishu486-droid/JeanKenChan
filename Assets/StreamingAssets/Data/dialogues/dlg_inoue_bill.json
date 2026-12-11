@@ -3,7 +3,7 @@
   "nodes": [
     {
       "id": "b0tp",
-      "timePass": true,
+      "timePass": "pull",
       "background": "family_restaurant"
     },
     {

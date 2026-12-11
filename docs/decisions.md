@@ -725,7 +725,7 @@ Unity の画面：`docs/mockups/affection_unity.png`
     - `tail`：ロゴの横にすわって、ふり返りながらしっぽをふる（`suzu_tail1/2`）
     - `bite`：ロゴの左はしの「ジ」に前足をかけて、がじがじかじる（`suzu_bite1/2`。本人「端っこの文字をかじるやつ」。すずはロゴより奥。前足と口を「ジ」の左上の角（ロゴの中心から左へ幅の38.5%、上へ高さの34%）に合わせる。絵のその点は、左から80%・上から46%）
   - やめたもの：ロゴにあごを乗せてうとうと、ロゴのうしろからひょこっ（本人「うとうととひょっこりはいらない」）。`suzu_doze1/2` の絵は残してあるが使わない。主人公の後ろ姿（`player_busy1/2`）も使わない
-  - どの場面でどの動きにするかは、まだ決めていない（今のデータは全部 `true`）
+  - 場面ごとの動き（本人「全部いいよ」）：りぼんと初めての1曲（`dlg_ribbon_meet`）`tail`、3曲やってランク外（`dlg_ribbon_coins`）`crash`、井上と課題を終える（`dlg_inoue_bill`）`pull`、課題で固まる（`dlg_inoue_meet`）`yawn`、ななにジャンブレで全敗（`dlg_nana_date_river`）`crash`、ゲーセンでりぼんを待つ（`dlg_ribbon_found`）`tail`、ぱすてるで張り込み（`dlg_tanuki_stakeout`）`yawn`、たこやきを焼いて動画を上げる（`dlg_shal_video_takoyaki`）`pull`、ナポリタンを作る（`dlg_shal_cook_stream`）`bite`
 - **本人が選んだ効果音4つ**（2026-12-10）：
   - 小銭をばらまく `se_coin_scatter`（`dlg_ribbon_coins` の a1「うわっ、ばらまいた！」）
   - スタスタ歩いて去る `se_walk_away`（ワフワフさんが「大人の相手は、しないのです」のあと去っていく。`dlg_wafu_meet` の w9。「アスファルトの上を歩く1」の頭5秒を、だんだん小さくして遠ざかるようにした）

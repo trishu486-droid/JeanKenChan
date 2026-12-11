@@ -103,7 +103,7 @@
     },
     {
       "id": "x1tp",
-      "timePass": true
+      "timePass": "tail"
     },
     {
       "id": "x2",

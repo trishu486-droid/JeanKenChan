@@ -14,7 +14,7 @@
     },
     {
       "id": "a2b",
-      "timePass": true
+      "timePass": "tail"
     },
     {
       "id": "a2c",
