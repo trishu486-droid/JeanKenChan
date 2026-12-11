@@ -718,8 +718,8 @@
     "id": "ev_theft_news_known",
     "type": "story",
     "timing": "after",
-    "dayMin": 24,
-    "dayMax": 30,
+    "dayMin": 29,
+    "dayMax": 31,
     "conditions": {
       "flagsRequired": [
         "edgar_checked"
@@ -741,8 +741,8 @@
     "id": "ev_theft_news",
     "type": "story",
     "timing": "after",
-    "dayMin": 24,
-    "dayMax": 30,
+    "dayMin": 29,
+    "dayMax": 31,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -868,7 +868,8 @@
       "setFlags": [
         "edgar_asked"
       ]
-    }
+    },
+    "dayMin": 36
   },
   {
     "id": "ev_edgar_wait",
@@ -914,7 +915,8 @@
       "grantAbilities": [
         "ab_chousei"
       ]
-    }
+    },
+    "dayMin": 43
   },
   {
     "id": "ev_fly_star",
@@ -1022,13 +1024,14 @@
         "alien_trace"
       ],
       "stamina": -5
-    }
+    },
+    "dayMin": 50
   },
   {
     "id": "ev_koyama_interview_known",
     "type": "story",
     "timing": "after",
-    "dayMin": 54,
+    "dayMin": 50,
     "dayMax": 56,
     "conditions": {
       "flagsRequired": [
@@ -1051,7 +1054,7 @@
     "id": "ev_koyama_interview",
     "type": "story",
     "timing": "after",
-    "dayMin": 54,
+    "dayMin": 50,
     "dayMax": 56,
     "conditions": {
       "flagsRequired": [],
@@ -1122,7 +1125,7 @@
     "id": "ev_girl_tanuki",
     "type": "story",
     "place": "denkigai",
-    "dayMax": 42,
+    "dayMax": 35,
     "conditions": {
       "flagsRequired": [
         "thief_kigurumi"
@@ -1147,7 +1150,7 @@
     "id": "ev_tanuki_stakeout",
     "type": "story",
     "place": "maid_cafe",
-    "dayMax": 42,
+    "dayMax": 35,
     "conditions": {
       "flagsRequired": [
         "girl_tanuki",
@@ -1189,17 +1192,14 @@
     "effects": {
       "stamina": -10
     },
-    "repeatable": true,
-    "weekdays": [
-      "wed"
-    ]
+    "repeatable": true
   },
   {
     "id": "ev_wafu_arrest_news",
     "type": "story",
     "timing": "after",
-    "dayMin": 43,
-    "dayMax": 50,
+    "dayMin": 36,
+    "dayMax": 42,
     "conditions": {
       "flagsRequired": [
         "edgar_checked"

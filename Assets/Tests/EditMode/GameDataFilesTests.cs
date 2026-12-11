@@ -1025,7 +1025,10 @@ namespace JeanKenChan.Tests
             Assert.That(SpotIds(session.ReadyToAct(), "denkigai"), Does.Contain("junk_shop"));
             Assert.That(session.Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_check"));
 
-            SkipTo(session, 24);
+            SkipTo(session, 28);
+            session.ReadyToAct().Visit(GymSpot);
+            Assert.That(session.EndDay().Event?.Event.Id, Is.Not.EqualTo("ev_theft_news_known"), "盗難のニュースは5週目から");
+            SkipTo(session, 29);
             session.ReadyToAct().Visit(GymSpot);
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_theft_news_known"), "点検に来ていれば「心配だな」");
 
@@ -1036,13 +1039,13 @@ namespace JeanKenChan.Tests
         [Test]
         public void 盗難より前にエドガーの店へ行っていないと真ルートは閉じる()
         {
-            var session = SessionWith(24, "aki_check_told");
+            var session = SessionWith(29, "aki_check_told");
             session.ReadyToAct().Visit(GymSpot);
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_theft_news"), "知らない店なら「物騒だなぁ」");
 
             Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_stranger"), "休業中で入れない");
 
-            SkipTo(session, 43);
+            SkipTo(session, 36);
             session.ReadyToAct().Visit(GymSpot);
             var end = session.EndDay();
             Assert.That(end.Event == null || end.Event.Event.Id != "ev_wafu_arrest_news", Is.True, "逮捕のニュースも出ない");
@@ -1051,7 +1054,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void メイドカフェで張り込んでたぬきに勝つと次の日に面会する()
         {
-            var session = SessionWith(20, "met_wafu", "wafu_second", "knows_wafu_cafe",
+            var session = SessionWith(30, "met_wafu", "wafu_second", "knows_wafu_cafe",
                 "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi");
 
             var girl = session.ReadyToAct().ChooseArea("denkigai");
@@ -1060,11 +1063,8 @@ namespace JeanKenChan.Tests
             var stakeout = session.ReadyToAct().Visit("maid_cafe");
             Assert.That(stakeout.Event.Id, Is.EqualTo("ev_tanuki_stakeout"));
             Assert.That(stakeout.BattleEnemyId, Is.EqualTo("en_wafuwafu"));
-            Assert.That(session.Progress.Calendar.Weekday, Is.EqualTo(2), "張り込めるのは、めあが出る水曜だけ（21日目）");
             Assert.That(session.FinishBattle(stakeout, false).Dialogue.Id, Is.EqualTo("dlg_tanuki_lose"));
 
-            Assert.That(session.ReadyToAct().Visit("maid_cafe").Event?.Id, Is.Not.EqualTo("ev_tanuki_stakeout"), "木曜は張り込めない");
-            SkipTo(session, 28);
             var again = session.ReadyToAct().Visit("maid_cafe");
             Assert.That(again.Event.Id, Is.EqualTo("ev_tanuki_stakeout"), "負けても期限までは、また張り込める");
             Assert.That(session.FinishBattle(again, true).Dialogue.Id, Is.EqualTo("dlg_tanuki_win"));
@@ -1076,8 +1076,8 @@ namespace JeanKenChan.Tests
         [Test]
         public void 期限を過ぎると警察が捕まえて女の子にせがまれて面会する()
         {
-            var session = SessionWith(43, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "girl_tanuki");
-            session.ReadyToAct().Visit(GymSpot);
+            var session = SessionWith(36, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "girl_tanuki", "knows_wafu_cafe");
+            Assert.That(session.ReadyToAct().Visit("maid_cafe").Event?.Id, Is.Not.EqualTo("ev_tanuki_stakeout"), "張り込めるのは5週目（35日目）まで");
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_arrest_news"));
 
             var crying = session.ReadyToAct().ChooseArea("denkigai");
@@ -1089,13 +1089,18 @@ namespace JeanKenChan.Tests
         [Test]
         public void 面会のあとエドガーに相談するとロボの顔のカバーをもらえる()
         {
-            var session = SessionWith(45, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "wafu_visit_due", "wafu_visited", "met_fly");
+            var session = SessionWith(35, "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi", "wafu_visit_due", "wafu_visited", "met_fly");
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event?.Id, Is.Not.EqualTo("ev_edgar_ask"), "調べはじめるのは6週目から");
             Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_ask"));
             Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_wait"), "何日かかかる");
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event?.Id, Is.Not.EqualTo("ev_edgar_found"), "結果が出るのは7週目");
+            SkipTo(session, 43);
             Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_found"));
             Assert.That(session.Progress.Flags.Contains("jakecchi_cover"), Is.True);
             Assert.That(session.Progress.Flags.Contains("jakecchi_suspect"), Is.True);
 
+            Assert.That(session.ReadyToAct().Visit("touge").Event?.Id, Is.Not.EqualTo("ev_touge_receiver"), "受信機は8週目から");
+            SkipTo(session, 50);
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_touge_receiver"), "峠の奥に組みかけの受信機");
         }
 
