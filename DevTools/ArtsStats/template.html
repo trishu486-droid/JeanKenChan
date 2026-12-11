@@ -68,6 +68,22 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 .pips span{width:7px;height:12px;border-radius:2px;background:var(--ink)}
 .eff{grid-column:1/-1;margin:8px 0 0;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--soft)}
 .eff.none{color:var(--sub)}
+.get{grid-column:1/-1;margin:8px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.get span{font-size:12px;font-weight:800;padding:0 8px;border-radius:999px;border:2px solid var(--line)}
+.get.event span{background:#ffc21a;color:#1d1a24}
+.get b{font-weight:800}
+.get small{width:100%;font-size:12px;color:var(--sub)}
+.obt{margin-top:18px}
+.obt summary{cursor:pointer;font-weight:800;font-size:15px}
+.obgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.obcol{border:3px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
+.obcol h3{margin:0 0 4px;font-size:15px}
+.obcol ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.obcol li{display:flex;gap:8px}
+.obcol li i{font-style:normal;color:var(--sub);min-width:4.6em;font-size:13px}
+.obcol li.ev small{display:block;font-size:12px;color:var(--sub);line-height:1.4}
+.obcol li.ev{margin-bottom:4px}
+.obcol h4{margin:8px 0 2px;font-size:13px;color:var(--sub)}
 .now{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:var(--sub)}
 .now b{color:var(--ink)}
 .star{position:absolute;top:-10px;right:10px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
@@ -105,11 +121,13 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
-  <div class="bar">
+  <details class="obt" id="obt" open><summary>入手のまとめ（手ごと）</summary><div class="obgrid" id="obgrid"></div></details>
+  <div class="bar" style="margin-top:20px">
     <div class="grp" id="fHand"></div>
     <div class="grp" id="fSlot"></div>
     <div class="grp" id="fAttr"></div>
-    <label>並び順 <select id="sort"><option value="book">図鑑の順</option><option value="power">威力の高い順</option><option value="cost">メモリの多い順</option><option value="eff">威力÷メモリの高い順</option></select></label>
+    <div class="grp" id="fOb"></div>
+    <label>並び順 <select id="sort"><option value="book">図鑑の順</option><option value="power">威力の高い順</option><option value="cost">メモリの多い順</option><option value="eff">威力÷メモリの高い順</option><option value="ob">覚える順</option></select></label>
     <button type="button" class="chip" id="onlyMemo" aria-pressed="false" hidden>メモのあるものだけ <span id="memoCount">0</span></button>
     <span class="pcount" id="pickCount" hidden></span>
     <span class="count" id="count"></span>
@@ -124,7 +142,11 @@ const ARTS=/*DATA*/[];
 const HAND={gu:"グー",choki:"チョキ",pa:"パー"};
 const SLOT={main:"メイン",sub:"サブ",special:"スペシャル"};
 const ATTR={red:"通常・反動",orange:"自分強化",aqua:"弱体",purple:"奪う",green:"回復"};
-const st={hand:"",slot:"",attr:"",sort:"book",memo:false};
+const st={hand:"",slot:"",attr:"",ob:"",sort:"book",memo:false};
+const OB={level:"レベルアップ",event:"イベント"};
+const obKind=a=>a.ob.type==="event"?"event":"level";
+const obText=a=>a.ob.type==="initial"?"最初から":a.ob.type==="level"?"Lv"+a.ob.level+"で覚える":"イベント："+a.ob.from;
+const obRank=a=>a.ob.type==="initial"?1:a.ob.type==="level"?a.ob.level:100;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 
@@ -132,6 +154,7 @@ const by=(k,v)=>ARTS.filter(a=>a[k]===v);
 $("facts").innerHTML=[
   [ARTS.length,"個（1つの手にメイン4・サブ7・スペシャル4）"],
   [ARTS.filter(a=>a.now).length,"個は今のデータにある（★）"],
+  [ARTS.filter(a=>obKind(a)==="level").length+"／"+ARTS.filter(a=>obKind(a)==="event").length,"レベルアップで覚える／イベントでもらう"],
   [Math.max(...ARTS.map(a=>a.power)),"いちばん高い威力（"+esc(ARTS.reduce((m,a)=>a.power>m.power?a:m).name)+"）"]
 ].map(([n,t])=>`<li><b>${n}</b><span>${t}</span></li>`).join("");
 
@@ -142,17 +165,24 @@ $("map").innerHTML=`<table><thead><tr><th></th>${Object.values(SLOT).map(s=>`<th
     }</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 function chips(el,key,map,dot){
-  el.innerHTML=`<button class="chip" data-v="">${key==="hand"?"全部の手":key==="slot"?"全部の種類":"全部の色"}</button>`+
+  el.innerHTML=`<button class="chip" data-v="">${key==="hand"?"全部の手":key==="slot"?"全部の種類":key==="ob"?"全部の入手":"全部の色"}</button>`+
     Object.entries(map).map(([k,v])=>`<button class="chip" data-v="${k}">${dot?`<i style="background:var(--${k})"></i>`:""}${v}</button>`).join("");
   el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;render()});
 }
-chips($("fHand"),"hand",HAND);chips($("fSlot"),"slot",SLOT);chips($("fAttr"),"attr",ATTR,true);
+chips($("fHand"),"hand",HAND);chips($("fSlot"),"slot",SLOT);chips($("fAttr"),"attr",ATTR,true);chips($("fOb"),"ob",OB);
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
 $("map").addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;
   const same=st.hand===c.dataset.h&&st.slot===c.dataset.s;st.hand=same?"":c.dataset.h;st.slot=same?"":c.dataset.s;st.attr="";render();
   $("grid").scrollIntoView({behavior:"smooth",block:"start"})});
 $("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}});
 
+$("obgrid").innerHTML=Object.keys(HAND).map(h=>{
+  const mine=ARTS.filter(a=>a.hand===h);
+  const lv=mine.filter(a=>obKind(a)==="level").sort((x,y)=>obRank(x)-obRank(y));
+  const ev=mine.filter(a=>obKind(a)==="event");
+  const li=(k,a)=>`<li><i>${esc(k)}</i><span>${esc(a.name)}（${SLOT[a.slot]}）</span></li>`;
+  return `<div class="obcol"><h3>${HAND[h]}</h3><h4>レベルアップ</h4><ol>${lv.map(a=>li(a.ob.type==="initial"?"最初から":"Lv"+a.ob.level,a)).join("")}</ol><h4>イベント</h4><ol>${ev.map(a=>`<li class="ev"><span>${esc(a.name)}（${SLOT[a.slot]}）<small>${esc(a.ob.from)}：${esc(a.ob.when||"")}</small></span></li>`).join("")}</ol></div>`;
+}).join("");
 function card(a){
   const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
   return `<article class="card" data-id="${a.id}"><span class="mc" hidden></span>${a.now?'<span class="star">★今のデータ</span>':""}
@@ -160,18 +190,19 @@ function card(a){
     <div class="hd"><h3>${esc(a.name)}</h3><fieldset class="pick"><legend>名前</legend>${[a.name,...a.ja].map((n,i)=>`<label><input type="radio" name="pk-${a.id}" value="${esc(n)}"${PICK.on?"":" disabled"}${PICK.map.get(a.id)===n?" checked":""}><span${i===0?' class="kata"':""}>${esc(n)}</span></label>`).join("")}</fieldset><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
     <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
     <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
-    ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}
+    <p class="get ${obKind(a)}"><span>入手</span><b>${esc(obText(a))}</b>${a.ob.when?`<small>${esc(a.ob.when)}</small>`:""}</p>
+    ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b></p>`:""}
     <div class="mlist"></div><button type="button" class="mbtn"${MEMO.on?"":" hidden"}>メモを書く</button>
   </article>`;
 }
 
 function render(){
-  let list=ARTS.filter(a=>(!st.hand||a.hand===st.hand)&&(!st.slot||a.slot===st.slot)&&(!st.attr||a.attr===st.attr)&&(!st.memo||MEMO.open(a.id)>0));
-  const f={power:a=>-a.power,cost:a=>-a.cost,eff:a=>-a.power/a.cost}[st.sort];
+  let list=ARTS.filter(a=>(!st.hand||a.hand===st.hand)&&(!st.slot||a.slot===st.slot)&&(!st.attr||a.attr===st.attr)&&(!st.ob||obKind(a)===st.ob)&&(!st.memo||MEMO.open(a.id)>0));
+  const f={power:a=>-a.power,cost:a=>-a.cost,eff:a=>-a.power/a.cost,ob:a=>obRank(a)}[st.sort];
   if(f)list=list.slice().sort((x,y)=>f(x)-f(y));
   $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">この組み合わせのアーツはありません。</p>';
   $("count").textContent=list.length+"個";
-  for(const [id,key] of [["fHand","hand"],["fSlot","slot"],["fAttr","attr"]])
+  for(const [id,key] of [["fHand","hand"],["fSlot","slot"],["fAttr","attr"],["fOb","ob"]])
     for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===st[key]));
   for(const c of document.querySelectorAll(".cell"))c.classList.toggle("on",c.dataset.h===st.hand&&c.dataset.s===st.slot);
   MEMO.paint();PICK.paint();

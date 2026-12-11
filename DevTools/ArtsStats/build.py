@@ -6,6 +6,7 @@
 - 威力・メモリ・休み・ゲージは DevTools/ArtsStats/stats.json（試案）
 - weapons.json にある9個（arts.json の "old" の名前）は、weapons.json の値を使う（今のゲームの値）
 - 日本語名の案は DevTools/ArtsStats/names_ja.json（2つずつ）
+- 入手方法の案は DevTools/ArtsStats/obtain.json（レベルアップかイベントか。手ごとに8個と7個）
 - 絵は Assets/Art/UI/Arts/art_<id>.png を小さくして埋めこむ
 """
 import base64
@@ -22,6 +23,7 @@ ARTS = json.loads((ROOT / "DevTools/ArtsBook/arts.json").read_text())
 STATS = json.loads((HERE / "stats.json").read_text())
 NAMES_JA = json.loads((HERE / "names_ja.json").read_text())
 WEAPONS = {w["name"]: w for w in json.loads((ROOT / "Assets/StreamingAssets/Data/weapons.json").read_text())}
+OBTAIN_PLAN = json.loads((HERE / "obtain.json").read_text())
 OBTAIN = {"initial": "最初から", "levelUp": "Lv{level}で覚える"}
 
 
@@ -57,10 +59,19 @@ for a in ARTS:
         now = {"name": w["name"], "obtain": OBTAIN.get(ob.get("type"), "").format(level=ob.get("level", ""))}
     rows.append({
         "id": a["id"], "hand": a["hand"], "slot": a["slot"], "attr": a["attr"], "name": a["name"],
-        "effect": effect_text(a), "ja": NAMES_JA[a["id"]], "img": thumb(a["id"]), "now": now, **s,
+        "effect": effect_text(a), "ja": NAMES_JA[a["id"]], "img": thumb(a["id"]), "now": now, "ob": OBTAIN_PLAN[a["id"]], **s,
     })
 
 assert len(rows) == 45
+for h in ("gu", "choki", "pa"):
+    mine = [r for r in rows if r["hand"] == h]
+    lv = sorted(r["ob"].get("level", 1) for r in mine if r["ob"]["type"] != "event")
+    assert lv == [1, 2, 3, 5, 6, 7, 9, 12], (h, lv)
+    assert sum(r["ob"]["type"] == "event" for r in mine) == 7, h
+for r in rows:
+    if r["now"] and r["ob"]["type"] != "event":
+        want = "最初から" if r["ob"]["type"] == "initial" else "Lv%dで覚える" % r["ob"]["level"]
+        assert r["now"]["obtain"] == want, (r["id"], r["now"]["obtain"], want)
 data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
 html = (HERE / "template.html").read_text().replace("/*DATA*/[]", data)
 (HERE / "arts_stats.html").write_text(html)
