@@ -4,6 +4,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data.Json;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Minigame;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
@@ -487,6 +488,76 @@ namespace JeanKenChan.Core.Data
             };
         }
 
+        /// <summary>minigames.json の1件（落としてくっつけるミニゲーム）。</summary>
+        public static MinigameDef Minigame(JsonValue json, string path)
+        {
+            var id = JsonFields.RequiredString(json, "id", path);
+            var itemPath = path + " ミニゲーム \"" + id + "\"";
+            var pieces = new List<MinigamePiece>();
+            foreach (var pieceJson in JsonFields.ArrayMembers(json, "pieces", itemPath))
+            {
+                var piece = new MinigamePiece
+                {
+                    Character = JsonFields.RequiredString(pieceJson, "character", itemPath),
+                    Size = JsonFields.RequiredInt(pieceJson, "size", itemPath),
+                    Score = JsonFields.RequiredInt(pieceJson, "score", itemPath),
+                };
+                if (piece.Size <= 0 || piece.Score < 0)
+                {
+                    throw new DataLoadException("ちびの \"size\" は 1 以上、\"score\" は 0 以上にしてください。", itemPath);
+                }
+
+                if (pieces.Count > 0 && piece.Size <= pieces[pieces.Count - 1].Size)
+                {
+                    throw new DataLoadException("ちびは小さい順に並べてください（\"size\" がだんだん大きくなるように）。", itemPath);
+                }
+
+                pieces.Add(piece);
+            }
+
+            if (pieces.Count < 2)
+            {
+                throw new DataLoadException("ちびは2つ以上書いてください。", itemPath);
+            }
+
+            var dropCount = JsonFields.RequiredInt(json, "dropCount", itemPath);
+            if (dropCount < 1 || dropCount > pieces.Count)
+            {
+                throw new DataLoadException("\"dropCount\" は 1 〜 ちびの数にしてください。", itemPath);
+            }
+
+            var ranks = new List<MinigameRank>();
+            foreach (var rankJson in JsonFields.ArrayMembers(json, "ranks", itemPath))
+            {
+                ranks.Add(new MinigameRank
+                {
+                    Id = JsonFields.RequiredString(rankJson, "id", itemPath),
+                    MinScore = JsonFields.RequiredInt(rankJson, "minScore", itemPath),
+                    Flag = JsonFields.OptionalString(rankJson, "flag", itemPath),
+                    Effects = Effects(JsonFields.ObjectMember(rankJson, "effects", itemPath), itemPath),
+                });
+            }
+
+            for (var i = 1; i < ranks.Count; i++)
+            {
+                if (ranks[i].MinScore <= ranks[i - 1].MinScore)
+                {
+                    throw new DataLoadException("ランクは \"minScore\" の低い順に並べてください。", itemPath);
+                }
+            }
+
+            return new MinigameDef
+            {
+                Id = id,
+                Name = JsonFields.RequiredString(json, "name", itemPath),
+                Pieces = pieces,
+                DropCount = dropCount,
+                LimitLine = JsonFields.OptionalInt(json, "limitLine", itemPath, 85),
+                PartnerFallback = JsonFields.OptionalString(json, "partnerFallback", itemPath),
+                Ranks = ranks,
+            };
+        }
+
         public static EventEffects Effects(JsonValue json, string path)
         {
             if (json == null)
@@ -766,6 +837,12 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("\"timePass\" のノードには speaker・text・notice・choices を書けません（「・・・・」は画面で出す）。", itemPath + " ノード \"" + nodeId + "\"");
                 }
 
+                var minigame = JsonFields.OptionalString(nodeJson, "minigame", itemPath);
+                if (minigame != null && (choices.Count > 0 || isTimePass))
+                {
+                    throw new DataLoadException("\"minigame\" は選択肢・timePass のノードには書けません。", itemPath + " ノード \"" + nodeId + "\"");
+                }
+
                 var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (jakecchiGuide.Count > 0 && choices.Count > 0)
                 {
@@ -788,6 +865,7 @@ namespace JeanKenChan.Core.Data
                     Ambience = ambience,
                     Music = music,
                     Call = JsonFields.OptionalString(nodeJson, "call", itemPath),
+                    Minigame = minigame,
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,

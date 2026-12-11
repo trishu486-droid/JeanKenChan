@@ -1,0 +1,126 @@
+[
+  {
+    "id": "festival_drop",
+    "name": "ころころちび",
+    "_note": "夏祭りの屋台のミニゲーム（2026-12-11。暫定）。同じちびが2つふれると1つ大きいちびになる。いちばん大きいのは一緒に来た子（あきと来たときは partnerFallback）。いちばん大きいちびどうしは、くっつくと消えて点が入る。点は、くっついてできた側ではなく、くっついた2つのちびの score。ランクの点の線は、PC 側で遊んでみて直す",
+    "pieces": [
+      {
+        "character": "suzu",
+        "size": 100,
+        "score": 1
+      },
+      {
+        "character": "otaku",
+        "size": 130,
+        "score": 3
+      },
+      {
+        "character": "yankee",
+        "size": 165,
+        "score": 6
+      },
+      {
+        "character": "wafuwafu",
+        "size": 200,
+        "score": 10
+      },
+      {
+        "character": "fly",
+        "size": 240,
+        "score": 15
+      },
+      {
+        "character": "kazumi",
+        "size": 285,
+        "score": 21
+      },
+      {
+        "character": "prince",
+        "size": 335,
+        "score": 28
+      },
+      {
+        "character": "master",
+        "size": 390,
+        "score": 36
+      },
+      {
+        "character": "champion",
+        "size": 450,
+        "score": 45
+      },
+      {
+        "character": "player",
+        "size": 520,
+        "score": 55
+      },
+      {
+        "character": "partner",
+        "size": 600,
+        "score": 66
+      }
+    ],
+    "dropCount": 5,
+    "limitLine": 85,
+    "partnerFallback": "aki",
+    "ranks": [
+      {
+        "id": "c",
+        "minScore": 0,
+        "flag": "festival_drop_c",
+        "effects": {
+          "train": [
+            {
+              "exp": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "b",
+        "minScore": 300,
+        "flag": "festival_drop_b",
+        "effects": {
+          "train": [
+            {
+              "exp": 4
+            }
+          ],
+          "affection": {
+            "partner": 1
+          }
+        }
+      },
+      {
+        "id": "a",
+        "minScore": 700,
+        "flag": "festival_drop_a",
+        "effects": {
+          "train": [
+            {
+              "exp": 6
+            }
+          ],
+          "affection": {
+            "partner": 2
+          }
+        }
+      },
+      {
+        "id": "s",
+        "minScore": 1200,
+        "flag": "festival_drop_s",
+        "effects": {
+          "train": [
+            {
+              "exp": 8
+            }
+          ],
+          "affection": {
+            "partner": 3
+          }
+        }
+      }
+    ]
+  }
+]

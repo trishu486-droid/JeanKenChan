@@ -6,6 +6,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data.Json;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Minigame;
 using JeanKenChan.Core.Training;
 
 namespace JeanKenChan.Core.Data
@@ -23,6 +24,7 @@ namespace JeanKenChan.Core.Data
         public const string CharactersFile = "characters.json";
         public const string AbilitiesFile = "abilities.json";
         public const string DatesFile = "dates.json";
+        public const string MinigamesFile = "minigames.json";
         public const string DialoguesDirectory = "dialogues";
 
         public static GameDatabase Load(IDataSource source)
@@ -39,6 +41,7 @@ namespace JeanKenChan.Core.Data
             var characters = LoadList(source, CharactersFile, DataMappers.Character);
             var abilities = LoadList(source, AbilitiesFile, DataMappers.Ability);
             var dates = LoadList(source, DatesFile, DataMappers.Date);
+            var minigames = LoadList(source, MinigamesFile, DataMappers.Minigame);
 
             var dialogues = new List<DialogueDef>();
             foreach (var path in source.List(DialoguesDirectory))
@@ -47,7 +50,7 @@ namespace JeanKenChan.Core.Data
                 dialogues.Add(DataMappers.Dialogue(json, path));
             }
 
-            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters, abilities, dates);
+            var database = new GameDatabase(weapons, events, places, dialogues, enemies, characters, abilities, dates, minigames);
             Validate(database);
             return database;
         }
@@ -349,6 +352,18 @@ namespace JeanKenChan.Core.Data
         /// <summary>会話の話し手が characters.json にいるか確かめる。キャラ定義が無いときは確かめない。</summary>
         private static void CheckSpeakers(GameDatabase database, List<string> errors)
         {
+            foreach (var minigame in database.MinigameList)
+            {
+                foreach (var piece in minigame.Pieces)
+                {
+                    if (database.CharacterList.Count > 0 && piece.Character != MinigameDef.PartnerCharacter &&
+                        !database.Characters.ContainsKey(piece.Character))
+                    {
+                        errors.Add("ミニゲーム " + minigame.Id + ": ちび " + piece.Character + " が characters.json にいません。");
+                    }
+                }
+            }
+
             if (database.CharacterList.Count == 0)
             {
                 return;
@@ -362,6 +377,12 @@ namespace JeanKenChan.Core.Data
                     {
                         errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の話し手 " + node.Speaker +
                                    " が characters.json にいません。");
+                    }
+
+                    if (node.HasMinigame && !database.Minigames.ContainsKey(node.Minigame))
+                    {
+                        errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " のミニゲーム " + node.Minigame +
+                                   " が minigames.json にありません。");
                     }
 
                     if (!string.IsNullOrEmpty(node.Call) && node.Call != DialogueNode.CallEnd &&

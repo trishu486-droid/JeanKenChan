@@ -420,6 +420,10 @@ namespace JeanKenChan.Tests
                         {
                             player.Choose(0);
                         }
+                        else if (player.IsWaitingForMinigame)
+                        {
+                            player.FinishMinigame(session.Database.Minigame(player.Current.Minigame), 0, null);
+                        }
                         else
                         {
                             player.Advance();
@@ -467,6 +471,10 @@ namespace JeanKenChan.Tests
                     }
 
                     player.Choose(best);
+                }
+                else if (player.IsWaitingForMinigame)
+                {
+                    player.FinishMinigame(session.Database.Minigame(player.Current.Minigame), 0, null);
                 }
                 else
                 {

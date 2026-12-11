@@ -25,6 +25,44 @@
       "text": "祭りに来てまでノートかよ。"
     },
     {
+      "id": "drop",
+      "speaker": "aki",
+      "text": "お、ころころちび。お前、ああいうの昔から弱いよな。やってみろよ、記録つけてやる",
+      "minigame": "festival_drop"
+    },
+    {
+      "id": "drop_s",
+      "speaker": "aki",
+      "text": "マジか。ノートに書いとく。今日いちばんの記録だ",
+      "flagsRequired": [
+        "festival_drop_s"
+      ]
+    },
+    {
+      "id": "drop_a",
+      "speaker": "aki",
+      "text": "おお、やるじゃん。お前にしては",
+      "flagsRequired": [
+        "festival_drop_a"
+      ]
+    },
+    {
+      "id": "drop_b",
+      "speaker": "aki",
+      "text": "平均ってとこだな",
+      "flagsRequired": [
+        "festival_drop_b"
+      ]
+    },
+    {
+      "id": "drop_c",
+      "speaker": "aki",
+      "text": "小学生のときと変わってねえ",
+      "flagsRequired": [
+        "festival_drop_c"
+      ]
+    },
+    {
       "id": "a5",
       "timePass": true
     },

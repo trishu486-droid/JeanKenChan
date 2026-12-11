@@ -97,6 +97,14 @@ namespace JeanKenChan.Core.Dialogue
         /// ジャケッチの案内（"jakecchiGuide"。2026-12-07）。空でなければ、このノードのセリフから進めたところでジャケッチが開き、
         /// 吹き出しで1歩ずつ操作してもらう。全部済んでジャケッチをとじたら、会話の次のノードへ進む。
         /// </summary>
+        /// <summary>
+        /// このノードのセリフのあとに遊ぶミニゲームの id（minigames.json）。画面はミニゲームを出し、
+        /// 終わったら <see cref="DialoguePlayer.FinishMinigame"/> に点数を渡す（2026-12-11）。
+        /// </summary>
+        public string Minigame { get; set; }
+
+        public bool HasMinigame => !string.IsNullOrEmpty(Minigame);
+
         public IReadOnlyList<JakecchiGuideStep> JakecchiGuide { get; set; } = Array.Empty<JakecchiGuideStep>();
 
         public bool HasJakecchiGuide => JakecchiGuide != null && JakecchiGuide.Count > 0;

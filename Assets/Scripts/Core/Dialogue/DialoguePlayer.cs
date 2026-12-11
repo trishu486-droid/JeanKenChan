@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Minigame;
 using JeanKenChan.Core.Progress;
 
 namespace JeanKenChan.Core.Dialogue
@@ -44,6 +46,11 @@ namespace JeanKenChan.Core.Dialogue
                 throw new InvalidOperationException("選択肢のあるノードでは Choose を呼んでください。");
             }
 
+            if (Current.HasMinigame)
+            {
+                throw new InvalidOperationException("ミニゲームのあるノードでは FinishMinigame を呼んでください。");
+            }
+
             Current = SkipHidden(NextOf(Current, Current.Next));
         }
 
@@ -65,6 +72,80 @@ namespace JeanKenChan.Core.Dialogue
             EffectsApplier.Apply(choice.Effects, _progress, outcome);
             Current = SkipHidden(NextOf(Current, choice.Next));
             return outcome;
+        }
+
+        /// <summary>ミニゲームの結果を待っている状態か（セリフを出したあと、ミニゲームを遊ぶ）。</summary>
+        public bool IsWaitingForMinigame => Current != null && Current.HasMinigame;
+
+        /// <summary>
+        /// ミニゲームが終わったら呼ぶ。点数でランクを決め、ランクのフラグ（ほかのランクのフラグは消す）とご褒美を入れて、次のノードへ進む。
+        /// ご褒美の好感度の "partner" は <paramref name="partnerHeroine"/> に入る（null ならその分は入らない）。
+        /// </summary>
+        public MinigameResult FinishMinigame(MinigameDef minigame, int score, string partnerHeroine)
+        {
+            if (!IsWaitingForMinigame)
+            {
+                throw new InvalidOperationException("ミニゲームのノードではありません。");
+            }
+
+            if (minigame == null || minigame.Id != Current.Minigame)
+            {
+                throw new ArgumentException("このノードのミニゲームは " + Current.Minigame + " です。", nameof(minigame));
+            }
+
+            foreach (var other in minigame.Ranks)
+            {
+                if (!string.IsNullOrEmpty(other.Flag))
+                {
+                    _progress.Flags.Remove(other.Flag);
+                }
+            }
+
+            var rank = minigame.RankFor(Math.Max(0, score));
+            var outcome = new EventOutcome { EventId = _def.Id, DialogueId = _def.Id };
+            if (rank != null)
+            {
+                if (!string.IsNullOrEmpty(rank.Flag))
+                {
+                    _progress.Flags.Add(rank.Flag);
+                }
+
+                EffectsApplier.Apply(ForPartner(rank.Effects, partnerHeroine), _progress, outcome);
+            }
+
+            Current = SkipHidden(NextOf(Current, Current.Next));
+            return new MinigameResult(Math.Max(0, score), rank, outcome);
+        }
+
+        private static EventEffects ForPartner(EventEffects effects, string partnerHeroine)
+        {
+            if (effects?.Affection == null || !effects.Affection.ContainsKey(MinigameDef.PartnerHeroine))
+            {
+                return effects;
+            }
+
+            var affection = new Dictionary<string, int>();
+            foreach (var pair in effects.Affection)
+            {
+                var heroine = pair.Key == MinigameDef.PartnerHeroine ? partnerHeroine : pair.Key;
+                if (!string.IsNullOrEmpty(heroine))
+                {
+                    affection[heroine] = (affection.TryGetValue(heroine, out var sum) ? sum : 0) + pair.Value;
+                }
+            }
+
+            return new EventEffects
+            {
+                SetFlags = effects.SetFlags,
+                ClearFlags = effects.ClearFlags,
+                UnlockAffectionMeter = effects.UnlockAffectionMeter,
+                Affection = affection,
+                GrantWeaponIds = effects.GrantWeaponIds,
+                GrantAbilityIds = effects.GrantAbilityIds,
+                EvolveAbilityIds = effects.EvolveAbilityIds,
+                Trains = effects.Trains,
+                Stamina = effects.Stamina,
+            };
         }
 
         /// <summary>

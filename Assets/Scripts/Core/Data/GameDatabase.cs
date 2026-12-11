@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
+using JeanKenChan.Core.Minigame;
 using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Training;
 
@@ -22,8 +23,11 @@ namespace JeanKenChan.Core.Data
             IReadOnlyList<EnemyDef> enemies = null,
             IReadOnlyList<CharacterDef> characters = null,
             IReadOnlyList<AbilityDef> abilities = null,
-            IReadOnlyList<DateDef> dates = null)
+            IReadOnlyList<DateDef> dates = null,
+            IReadOnlyList<MinigameDef> minigames = null)
         {
+            MinigameList = minigames ?? Array.Empty<MinigameDef>();
+            Minigames = Index(MinigameList, m => m.Id, "ミニゲーム");
             DateList = dates ?? Array.Empty<DateDef>();
             Dates = Index(DateList, d => d.Heroine, "デート");
             AbilityList = abilities ?? Array.Empty<AbilityDef>();
@@ -57,6 +61,21 @@ namespace JeanKenChan.Core.Data
             }
 
             return ability;
+        }
+
+        /// <summary>ミニゲーム（minigames.json）。</summary>
+        public IReadOnlyList<MinigameDef> MinigameList { get; }
+
+        public IReadOnlyDictionary<string, MinigameDef> Minigames { get; }
+
+        public MinigameDef Minigame(string id)
+        {
+            if (id == null || !Minigames.TryGetValue(id, out var minigame))
+            {
+                throw new DataLoadException("ミニゲーム \"" + id + "\" がありません。");
+            }
+
+            return minigame;
         }
 
         public IReadOnlyList<EventDef> EventList { get; }
