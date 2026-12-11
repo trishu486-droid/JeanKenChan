@@ -1,5 +1,5 @@
 <title>アーツ能力一覧</title>
-<meta name="claude:search" content="ジャンケンバトルのゲームに出てくる技（アーツ）45個の能力を、絵つきのカードで並べた一覧表。グー・チョキ・パーと、メイン・サブ・スペシャルで分けて、威力・メモリ・休みのターン・効果を見比べられる。図鑑やカードリストのような見た目。">
+<meta name="claude:search" content="ジャンケンバトルのゲームに出てくる技（アーツ）45個の能力と日本語名の案を、絵つきのカードで並べた一覧表。グー・チョキ・パーと、メイン・サブ・スペシャルで分けて、威力・メモリ・休みのターン・効果を見比べられる。図鑑やカードリストのような見た目。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +46,8 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 .card .pic img{width:100%;height:100%;display:block}
 .card .hd{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 .card h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;width:100%}
+.ja{margin:0 0 2px;width:100%;font-size:13px;color:var(--sub)}
+.ja b{color:var(--ink);font-size:15px}
 .tag{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--line);white-space:nowrap;color:#1d1a24}
 .tag.gu{background:var(--gu)}.tag.choki{background:var(--choki)}.tag.pa{background:var(--pa)}
 .tag.slot{background:var(--card);color:var(--ink)}
@@ -72,7 +74,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 <header class="band"><div class="wrap head">
   <div>
     <h1>アーツ能力一覧</h1>
-    <p class="lead">45個の威力・メモリ・休み・効果。<br>★の9個は今のデータの値、ほかは試案です。</p>
+    <p class="lead">45個の威力・メモリ・休み・効果と、日本語名の案。<br>★の9個は今のデータの値、ほかは試案です。</p>
     <ul class="facts" id="facts"></ul>
   </div>
   <div class="map" id="map"></div>
@@ -129,7 +131,7 @@ function card(a){
   const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
   return `<article class="card">${a.now?'<span class="star">★今のデータ</span>':""}
     <div class="pic">${a.img?`<img src="${a.img}" alt="${esc(a.name)}の絵" loading="lazy">`:""}</div>
-    <div class="hd"><h3>${esc(a.name)}</h3><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
+    <div class="hd"><h3>${esc(a.name)}</h3><p class="ja">日本語名の案：${a.ja.map(n=>`<b>${esc(n)}</b>`).join("／")}</p><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
     <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
     <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
     ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}

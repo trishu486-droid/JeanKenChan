@@ -5,6 +5,7 @@
 - 技名・色・効果は DevTools/ArtsBook/arts.json
 - 威力・メモリ・休み・ゲージは DevTools/ArtsStats/stats.json（試案）
 - weapons.json にある9個（arts.json の "old" の名前）は、weapons.json の値を使う（今のゲームの値）
+- 日本語名の案は DevTools/ArtsStats/names_ja.json（2つずつ）
 - 絵は Assets/Art/UI/Arts/art_<id>.png を小さくして埋めこむ
 """
 import base64
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 ARTS = json.loads((ROOT / "DevTools/ArtsBook/arts.json").read_text())
 STATS = json.loads((HERE / "stats.json").read_text())
+NAMES_JA = json.loads((HERE / "names_ja.json").read_text())
 WEAPONS = {w["name"]: w for w in json.loads((ROOT / "Assets/StreamingAssets/Data/weapons.json").read_text())}
 OBTAIN = {"initial": "最初から", "levelUp": "Lv{level}で覚える"}
 
@@ -55,7 +57,7 @@ for a in ARTS:
         now = {"name": w["name"], "obtain": OBTAIN.get(ob.get("type"), "").format(level=ob.get("level", ""))}
     rows.append({
         "id": a["id"], "hand": a["hand"], "slot": a["slot"], "attr": a["attr"], "name": a["name"],
-        "effect": effect_text(a), "img": thumb(a["id"]), "now": now, **s,
+        "effect": effect_text(a), "ja": NAMES_JA[a["id"]], "img": thumb(a["id"]), "now": now, **s,
     })
 
 assert len(rows) == 45
