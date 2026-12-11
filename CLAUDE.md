@@ -56,7 +56,7 @@ python3 DevTools/EventBook/build.py                          # イベント台�
 - Artifact のコメントはセッションに届かないことがあるので、直してほしいことはチャットで聞く
 - イベント台本のページには、本人が書く**メモ**がある（行ごと・イベントごと。ページのデータの `notes`）。「メモ見て」と言われたら、ArtifactData で `notes` を読み、`done: false` のものを直して、直したら `done: true` と `reply`（何をしたか一言）を書く
 - ページの見た目の確認は、ローカルのサーバーを立てずに、Playwright で file:// を開いて行う
-- イベント台本の build.py は、ゲームの窓の字（M PLUS Rounded 1c）を使う字だけにしぼってページに埋めこむ（fonttools と brotli が要る：`pip install fonttools brotli`）。Google Fonts から読むと、スマホのアプリで窓の字が消えた
+- イベント台本のページの、ゲームの窓の字は端末の丸い字で出す（ネットからフォントを読まない）。Google Fonts から読んだり、ページに埋めこんだりすると、スマホのアプリで窓の字が出たり出なかったりした
 
 ## 主な資料
 

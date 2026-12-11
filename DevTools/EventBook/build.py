@@ -330,34 +330,15 @@ def game_lines(text, face=False):
 
 
 def embed_game_font(page):
-    """ゲームの窓の字（M PLUS Rounded 1c）を、ページで使う字だけにしぼってページに埋めこむ。
-    Google Fonts から読むと、スマホのアプリでは字が多いぶん読みこみが終わらず、窓の字が消えて見えた（2026-12-11）"""
-    import base64
-    import io
-    import re
-    from fontTools import subset
-    from fontTools.ttLib import TTFont
-    faces = []
-    for weight, fname in ((500, "MPLUSRounded1c-Medium.ttf"), (800, "MPLUSRounded1c-ExtraBold.ttf")):
-        chars = set(html.unescape(re.sub(r"<[^>]+>", "", page)))
-        chars |= set("0123456789０１２３４５６７８９「」『』（）、。！？…ー〜・ 　")
-        font = TTFont(ROOT / "Assets/Fonts" / fname)
-        opts = subset.Options()
-        opts.flavor = "woff2"
-        opts.layout_features = ["*"]
-        sub = subset.Subsetter(opts)
-        sub.populate(text="".join(sorted(chars)))
-        sub.subset(font)
-        buf = io.BytesIO()
-        font.flavor = "woff2"
-        font.save(buf)
-        b64 = base64.b64encode(buf.getvalue()).decode()
-        faces.append(f'@font-face{{font-family:"GameRound";font-weight:{weight};font-display:swap;'
-                     f'src:url(data:font/woff2;base64,{b64}) format("woff2")}}')
+    """ゲームの窓の字は、端末に入っている丸い字で出す（ネットからフォントを読まない）。
+    2026-12-11：Google Fonts の M PLUS Rounded 1c だと、スマホのアプリで窓の字が出なかった。
+    使う字だけをページに埋めこんでも、出たり出なかったりした。行の折り返しは M PLUS の幅で計算してあるが、
+    全角の字は幅が同じなので、ほかの丸い字でもずれない"""
     page = page.replace("&family=M+PLUS+Rounded+1c:wght@500;800", "")
-    page = page.replace('font-family:"M PLUS Rounded 1c",sans-serif', 'font-family:"GameRound","Hiragino Maru Gothic ProN",sans-serif')
+    page = page.replace('font-family:"M PLUS Rounded 1c",sans-serif',
+                        'font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif')
     assert "M PLUS Rounded" not in page
-    return page + "\n<style>" + "\n".join(faces) + "</style>\n"
+    return page
 
 
 def game_window(text, name=None, face=False):
