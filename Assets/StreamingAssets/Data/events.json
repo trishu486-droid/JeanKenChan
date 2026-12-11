@@ -123,8 +123,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "ribbon",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [
         "lime_ribbon"
@@ -160,8 +160,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "mea",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [
         "lime_mea"
@@ -197,8 +197,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "run",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [
         "lime_rui"
@@ -234,8 +234,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "inoue",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [
         "lime_inoue"
@@ -271,8 +271,8 @@
     "type": "romance",
     "timing": "after",
     "heroine": "nana",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [
         "lime_nana"
@@ -307,8 +307,8 @@
     "id": "ev_summer_festival",
     "type": "story",
     "timing": "after",
-    "dayMin": 35,
-    "dayMax": 35,
+    "dayMin": 23,
+    "dayMax": 23,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [

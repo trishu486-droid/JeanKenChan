@@ -879,7 +879,7 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 
 しゃるの連続企画の3回目『インキャと行く遊園地』と、なーちゃんの一番いい後日談で使う。実在の遊園地（城・マスコット・有名な乗りもの）に似せない。ファイル名：Backgrounds/amusement_park.png
 
-#### 夏祭り（夜・35日目）
+#### 夏祭り（夜・23日目）
 
 ```
 Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A small Japanese summer festival at night on the approach to a shrine tucked between city buildings. Rows of food stalls with glowing paper lanterns, strings of lights, a goldfish scooping stall, fireworks blooming in the dark sky. No people. No readable text, no logos. 16:9 landscape.
