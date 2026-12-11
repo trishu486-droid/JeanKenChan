@@ -1110,6 +1110,56 @@ Using the attached chibi character, make a two-frame napping animation of the sa
 
 2コマを交互に出して寝息を見せる。「Zz」はコードで出すので、絵には入れない。地面の草は背景（rest_panel）の方にある。ファイル名：Characters/player/player_nap1.png・Characters/player/player_nap2.png
 
+##### すずのちびキャラ（もと）
+
+貼るもの：すずの立ち絵（suzu_normal）
+
+```
+Make a chibi version of this same dog: a miniature schnauzer drawn in cute super-deformed proportions, with a big head about as large as the body, short stubby legs and a small round body, sitting and facing the viewer. Keep the same gray and silver fur, the same bushy white eyebrows and big shaggy white beard, the same floppy folded ears, the same orange collar with a round silver tag, and the same blank, slightly dopey old-man face: small dark eyes looking at nothing in particular, mouth a little open with the tongue tip showing. Same clean lineart and flat cel shading as the attached image. Full body, centered. No ground, no shadow, no motion lines, no sweat drops, no "Zz" marks, no text. Plain white background.
+```
+
+時間の経過の窓（timePass）に出す、すずのちびの元の絵。これを貼ってから、下の4つのパターンを頼む。ファイル名：Characters/suzu/suzu_chibi.png
+
+##### ちびすず：あくび（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. The dog sits facing the viewer in both frames. Frame 1: the usual blank, dopey face with the mouth slightly open. Frame 2: a huge, lazy yawn, mouth wide open showing the pink tongue curled up, eyes squeezed shut, head tilted back a little, ears drooping. Everything else is the same in both frames. No ground, no shadow, no motion lines, no sweat drops, no "Zz" marks, no text. Plain white background.
+```
+
+窓が出たら1 → 2 →（少し止めて）1。ファイル名：Characters/suzu/suzu_yawn1.png・suzu_yawn2.png
+
+##### ちびすず：ぐるぐる駆け回る（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame running animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. Both frames show the dog seen from the side, facing right, running happily at full speed with the same dopey face, tongue flapping out and the beard and ears blown back. Frame 1: front legs stretched forward and back legs stretched back, body in the air. Frame 2: all four legs tucked together under the body. Everything else is the same in both frames. No ground, no shadow, no motion lines, no sweat drops, no "Zz" marks, no text. Plain white background.
+```
+
+2コマを速く交互に出しながら、窓の中をぐるっと一周（または左右に行ったり来たり）させるのは画面の動きでやる。左向きは絵を左右反転。ファイル名：Characters/suzu/suzu_run1.png・suzu_run2.png
+
+##### ちびすず：しっぽをふる（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. Both frames show the dog from behind at a three-quarter angle, sitting and looking back over its shoulder at the viewer with the same blank, dopey face, so the short stubby tail is clearly visible. Frame 1: the tail points up and to the left. Frame 2: the tail points up and to the right, and the head tilts very slightly. Everything else is the same in both frames. No ground, no shadow, no motion lines, no sweat drops, no "Zz" marks, no text. Plain white background.
+```
+
+2コマを交互に出して、しっぽをぱたぱた。ファイル名：Characters/suzu/suzu_tail1.png・suzu_tail2.png
+
+##### ちびすず：うとうと（2コマ）
+
+貼るもの：すずのちびキャラ（suzu_chibi）
+
+```
+Using the attached chibi dog, make a two-frame animation of the same dog for a small cut-in panel in a game. One wide image with the two frames side by side: frame 1 on the left half, frame 2 on the right half, with plenty of empty white space between them so they can be cut apart. Both frames show the same chibi dog at exactly the same size and scale. The dog sits facing the viewer in both frames, getting sleepy. Frame 1: eyes half closed, head upright. Frame 2: eyes fully closed, head drooped forward and down so the beard rests on the chest, ears flopping forward. Everything else is the same in both frames. No ground, no shadow, no motion lines, no sweat drops, no "Zz" marks, no text. Plain white background.
+```
+
+1と2をゆっくり交互に出して、こっくりこっくり。ファイル名：Characters/suzu/suzu_doze1.png・suzu_doze2.png
+
 ##### 主人公のちびキャラ（時間の経過・後ろ姿で手元を動かす・2コマ）
 
 貼るもの：主人公のちびキャラ（ジムの特訓のちびと同じもの）
