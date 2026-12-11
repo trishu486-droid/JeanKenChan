@@ -1,5 +1,5 @@
 <title>アーツ能力一覧</title>
-<meta name="claude:search" content="ジャンケンバトルのゲームに出てくる技（アーツ）45個の能力と日本語名の案を、絵つきのカードで並べた一覧表。グー・チョキ・パーと、メイン・サブ・スペシャルで分けて、威力・メモリ・休みのターン・効果を見比べられる。図鑑やカードリストのような見た目。">
+<meta name="claude:search" content="ジャンケンバトルのゲームに出てくる技（アーツ）45個の能力と日本語名の案を、絵つきのカードで並べた一覧表。カードごとに直してほしいことをメモできる。グー・チョキ・パーと、メイン・サブ・スペシャルで分けて、威力・メモリ・休みのターン・効果を見比べられる。図鑑やカードリストのような見た目。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,23 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 .now b{color:var(--ink)}
 .star{position:absolute;top:-10px;right:10px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
 .empty{padding:40px 0;text-align:center;color:var(--sub)}
+.mlist{grid-column:1/-1;display:grid;gap:6px;margin-top:6px}
+.mlist:empty{display:none}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff7d6,#3a3320)}
+.note.done{background:var(--soft);border-color:transparent;color:var(--sub)}
+.note .nt{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .nr{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
+.note button,.mbtn,.comp button{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;min-height:32px;white-space:nowrap}
+.mbtn{grid-column:1/-1;justify-self:start;margin-top:8px}
+.comp{grid-column:1/-1;display:grid;gap:6px;margin-top:8px}
+.comp textarea{font:inherit;font-size:16px;min-height:80px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical;width:100%}
+.comp .cb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comp .save{background:var(--ink);color:var(--bg)}
+.comp .cq{font-size:13px;color:var(--sub)}
+.mc{position:absolute;top:-10px;left:10px;background:#ffc21a;color:#1d1a24;border:2px solid #1d1a24;font-size:12px;font-weight:800;padding:0 8px;border-radius:999px}
+.allmemo{margin-top:18px;border:3px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr)}
+.allmemo h2{margin:0;font-size:15px;font-weight:800}
+.allmemo .mbtn,.allmemo .comp,.allmemo .mlist{grid-column:1}
 .foot{font-size:13px;color:var(--sub)}
 @media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.map .hand{width:46px;font-size:12px;white-space:nowrap;padding:4px 2px}.cell img{width:30px;height:30px}.map th{font-size:12px;padding:5px}.map td{padding:4px}.count{margin-left:0;width:100%}}
@@ -76,6 +93,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
     <h1>アーツ能力一覧</h1>
     <p class="lead">45個の威力・メモリ・休み・効果と、日本語名の案。<br>★の9個は今のデータの値、ほかは試案です。</p>
     <ul class="facts" id="facts"></ul>
+    <section class="allmemo" id="allMemo" data-id="_all" hidden><h2>全体へのメモ</h2><div class="mlist"></div><button type="button" class="mbtn">メモを書く</button></section>
   </div>
   <div class="map" id="map"></div>
 </div></header>
@@ -86,6 +104,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
     <div class="grp" id="fSlot"></div>
     <div class="grp" id="fAttr"></div>
     <label>並び順 <select id="sort"><option value="book">図鑑の順</option><option value="power">威力の高い順</option><option value="cost">メモリの多い順</option><option value="eff">威力÷メモリの高い順</option></select></label>
+    <button type="button" class="chip" id="onlyMemo" aria-pressed="false" hidden>メモのあるものだけ <span id="memoCount">0</span></button>
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -98,7 +117,7 @@ const ARTS=[{"id": "rapid_blow", "hand": "gu", "slot": "main", "attr": "red", "n
 const HAND={gu:"グー",choki:"チョキ",pa:"パー"};
 const SLOT={main:"メイン",sub:"サブ",special:"スペシャル"};
 const ATTR={red:"通常・反動",orange:"自分強化",aqua:"弱体",purple:"奪う",green:"回復"};
-const st={hand:"",slot:"",attr:"",sort:"book"};
+const st={hand:"",slot:"",attr:"",sort:"book",memo:false};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 
@@ -129,17 +148,18 @@ $("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preve
 
 function card(a){
   const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
-  return `<article class="card">${a.now?'<span class="star">★今のデータ</span>':""}
+  return `<article class="card" data-id="${a.id}"><span class="mc" hidden></span>${a.now?'<span class="star">★今のデータ</span>':""}
     <div class="pic">${a.img?`<img src="${a.img}" alt="${esc(a.name)}の絵" loading="lazy">`:""}</div>
     <div class="hd"><h3>${esc(a.name)}</h3><p class="ja">日本語名の案：${a.ja.map(n=>`<b>${esc(n)}</b>`).join("／")}</p><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
     <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
     <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
     ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}
+    <div class="mlist"></div><button type="button" class="mbtn"${MEMO.on?"":" hidden"}>メモを書く</button>
   </article>`;
 }
 
 function render(){
-  let list=ARTS.filter(a=>(!st.hand||a.hand===st.hand)&&(!st.slot||a.slot===st.slot)&&(!st.attr||a.attr===st.attr));
+  let list=ARTS.filter(a=>(!st.hand||a.hand===st.hand)&&(!st.slot||a.slot===st.slot)&&(!st.attr||a.attr===st.attr)&&(!st.memo||MEMO.open(a.id)>0));
   const f={power:a=>-a.power,cost:a=>-a.cost,eff:a=>-a.power/a.cost}[st.sort];
   if(f)list=list.slice().sort((x,y)=>f(x)-f(y));
   $("grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">この組み合わせのアーツはありません。</p>';
@@ -147,7 +167,74 @@ function render(){
   for(const [id,key] of [["fHand","hand"],["fSlot","slot"],["fAttr","attr"]])
     for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===st[key]));
   for(const c of document.querySelectorAll(".cell"))c.classList.toggle("on",c.dataset.h===st.hand&&c.dataset.s===st.slot);
+  MEMO.paint();
 }
+
+// メモ：db の notes/<id> に {art, text, at, done, reply}（art が "_all" なら全体へのメモ）。Claude が読んで直し、done と reply を書く
+const MEMO={on:false,notes:new Map(),col:null,
+  open(id){let n=0;for(const d of this.notes.values())if(d.art===id&&!d.done)n++;return n},
+  paint(){
+    for(const box of document.querySelectorAll("[data-id]")){
+      const id=box.dataset.id,list=box.querySelector(".mlist");if(!list)continue;
+      list.textContent="";
+      const mine=[...this.notes.values()].filter(d=>d.art===id).sort((x,y)=>String(x.at||"").localeCompare(String(y.at||"")));
+      for(const d of mine){
+        const el=document.createElement("div");el.className="note"+(d.done?" done":"");
+        const t=document.createElement("span");t.className="nt";t.textContent=d.text||"";
+        if(d.reply){const r=document.createElement("span");r.className="nr";r.textContent="→ "+d.reply;t.appendChild(r)}
+        el.appendChild(t);
+        if(!d.done){const x=document.createElement("button");x.type="button";x.className="nx";x.textContent="消す";x.dataset.del=d.id;el.appendChild(x)}
+        list.appendChild(el);
+      }
+      const mc=box.querySelector(".mc");if(mc){const n=this.open(id);mc.hidden=!n;mc.textContent="メモ "+n}
+    }
+    let all=0;for(const d of this.notes.values())if(!d.done)all++;
+    $("memoCount").textContent=all;
+  }
+};
+let comp=null;
+function closeComp(){if(comp){comp.remove();comp=null}}
+function openComp(box){
+  closeComp();
+  comp=document.createElement("div");comp.className="comp";
+  const ta=document.createElement("textarea");ta.placeholder="直してほしいこと（名前・数字・効果など）";
+  const cb=document.createElement("div");cb.className="cb";
+  const sv=document.createElement("button");sv.type="button";sv.className="save";sv.textContent="保存";
+  const cn=document.createElement("button");cn.type="button";cn.textContent="やめる";
+  const msg=document.createElement("span");msg.className="cq";
+  cb.append(sv,cn,msg);comp.append(ta,cb);
+  box.querySelector(".mbtn").before(comp);ta.focus();
+  cn.addEventListener("click",closeComp);
+  sv.addEventListener("click",async()=>{
+    const text=ta.value.trim();if(!text){ta.focus();return}
+    sv.disabled=true;msg.textContent="保存中…";
+    const id=new Date().toISOString().replace(/[^0-9]/g,"")+Math.random().toString(36).slice(2,6);
+    try{await MEMO.col.doc(id).set({art:box.dataset.id,text,at:new Date().toISOString(),done:false});closeComp()}
+    catch(err){sv.disabled=false;msg.textContent="保存できませんでした。もう一度押してください"}
+  });
+}
+document.addEventListener("click",async e=>{
+  const mb=e.target.closest(".mbtn");
+  if(mb){e.preventDefault();openComp(mb.closest("[data-id]"));return}
+  const x=e.target.closest(".nx");
+  if(x){e.preventDefault();
+    if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="ほんとに消す";setTimeout(()=>{x.dataset.sure="";x.textContent="消す"},3000);return}
+    try{await MEMO.col.doc(x.dataset.del).delete()}catch(err){x.textContent="消せませんでした"}
+  }
+});
+$("onlyMemo").addEventListener("click",()=>{st.memo=!st.memo;$("onlyMemo").setAttribute("aria-pressed",String(st.memo));closeComp();render()});
 render();
+(async()=>{
+  let db=null;
+  try{db=await window.claude?.use?.("db")}catch(err){db=null}
+  if(!db)return;
+  MEMO.col=db.collection("notes");
+  let first=true;
+  MEMO.col.onSnapshot(snap=>{
+    MEMO.notes.clear();snap.docs.forEach(d=>MEMO.notes.set(d.id,Object.assign({id:d.id},d.data())));
+    if(first){first=false;MEMO.on=true;$("allMemo").hidden=false;$("onlyMemo").hidden=false;document.querySelectorAll(".mbtn").forEach(b=>b.hidden=false)}
+    MEMO.paint();
+  },()=>{});
+})();
 }
 </script>
