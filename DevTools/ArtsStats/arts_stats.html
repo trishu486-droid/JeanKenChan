@@ -39,6 +39,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(32px
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.pcount{font-size:14px;font-weight:700}
 .count{color:var(--sub);font-size:14px;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 14px 14px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-content:start;position:relative}
@@ -46,8 +47,13 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 .card .pic img{width:100%;height:100%;display:block}
 .card .hd{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 .card h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;width:100%}
-.ja{margin:0 0 2px;width:100%;font-size:13px;color:var(--sub)}
-.ja b{color:var(--ink);font-size:15px}
+.pick{border:0;margin:0 0 4px;padding:0;width:100%;display:flex;flex-wrap:wrap;gap:4px 6px}
+.pick legend{float:left;font-size:12px;font-weight:700;color:var(--sub);margin-right:2px;padding:4px 0 0}
+.pick label{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:800;padding:2px 10px 2px 6px;border:2px solid var(--soft);border-radius:999px;cursor:pointer;min-height:32px}
+.pick label:has(input:checked){border-color:var(--ink);background:#ffc21a;color:#1d1a24}
+.pick label:has(input:disabled){cursor:default}
+.pick input{margin:0;accent-color:#1d1a24;width:16px;height:16px}
+.pick .kata{font-size:13px}
 .tag{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--line);white-space:nowrap;color:#1d1a24}
 .tag.gu{background:var(--gu)}.tag.choki{background:var(--choki)}.tag.pa{background:var(--pa)}
 .tag.slot{background:var(--card);color:var(--ink)}
@@ -91,7 +97,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
 <header class="band"><div class="wrap head">
   <div>
     <h1>アーツ能力一覧</h1>
-    <p class="lead">45個の威力・メモリ・休み・効果と、日本語名の案。<br>★の9個は今のデータの値、ほかは試案です。</p>
+    <p class="lead">45個の威力・メモリ・休み・効果と、名前の案。好きな名前に丸をつけられます。<br>★の9個は今のデータの値、ほかは試案です。</p>
     <ul class="facts" id="facts"></ul>
     <section class="allmemo" id="allMemo" data-id="_all" hidden><h2>全体へのメモ</h2><div class="mlist"></div><button type="button" class="mbtn">メモを書く</button></section>
   </div>
@@ -105,6 +111,7 @@ select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line)
     <div class="grp" id="fAttr"></div>
     <label>並び順 <select id="sort"><option value="book">図鑑の順</option><option value="power">威力の高い順</option><option value="cost">メモリの多い順</option><option value="eff">威力÷メモリの高い順</option></select></label>
     <button type="button" class="chip" id="onlyMemo" aria-pressed="false" hidden>メモのあるものだけ <span id="memoCount">0</span></button>
+    <span class="pcount" id="pickCount" hidden></span>
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -150,7 +157,7 @@ function card(a){
   const wait=a.slot==="sub"?`<div class="num"><small>休み</small><b>${a.cooldown}ターン</b></div>`:a.slot==="special"?`<div class="num"><small>ゲージ</small><b>${a.gauge}</b></div>`:`<div class="num"><small>休み</small><b>なし</b></div>`;
   return `<article class="card" data-id="${a.id}"><span class="mc" hidden></span>${a.now?'<span class="star">★今のデータ</span>':""}
     <div class="pic">${a.img?`<img src="${a.img}" alt="${esc(a.name)}の絵" loading="lazy">`:""}</div>
-    <div class="hd"><h3>${esc(a.name)}</h3><p class="ja">日本語名の案：${a.ja.map(n=>`<b>${esc(n)}</b>`).join("／")}</p><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
+    <div class="hd"><h3>${esc(a.name)}</h3><fieldset class="pick"><legend>名前</legend>${[a.name,...a.ja].map((n,i)=>`<label><input type="radio" name="pk-${a.id}" value="${esc(n)}"${PICK.on?"":" disabled"}${PICK.map.get(a.id)===n?" checked":""}><span${i===0?' class="kata"':""}>${esc(n)}</span></label>`).join("")}</fieldset><span class="tag ${a.hand}">${HAND[a.hand]}</span><span class="tag slot">${SLOT[a.slot]}</span><span class="attr"><i style="background:var(--${a.attr})"></i>${ATTR[a.attr]}</span></div>
     <div class="nums"><div class="num pw"><small>威力</small><b>${a.power}</b></div><div class="num"><small>メモリ</small><b>${a.cost}</b><div class="pips">${"<span></span>".repeat(a.cost)}</div></div>${wait}</div>
     <p class="eff${a.effect?"":" none"}">${a.effect?esc(a.effect):"効果なし（威力だけ）"}</p>
     ${a.now?`<p class="now">今のデータの名前：<b>${esc(a.now.name)}</b>（${esc(a.now.obtain)}）</p>`:""}
@@ -167,9 +174,25 @@ function render(){
   for(const [id,key] of [["fHand","hand"],["fSlot","slot"],["fAttr","attr"]])
     for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===st[key]));
   for(const c of document.querySelectorAll(".cell"))c.classList.toggle("on",c.dataset.h===st.hand&&c.dataset.s===st.slot);
-  MEMO.paint();
+  MEMO.paint();PICK.paint();
 }
 
+// 名前えらび：db の picks/<id> に {name, at}。本人がラジオボタンで選んだ名前
+const PICK={on:false,map:new Map(),col:null,
+  paint(){
+    for(const r of document.querySelectorAll('.pick input')){
+      const id=r.name.slice(3);r.disabled=!this.on;r.checked=this.map.get(id)===r.value}
+    const n=ARTS.filter(a=>this.map.has(a.id)).length;
+    $("pickCount").hidden=!this.on;$("pickCount").textContent="名前を選んだ "+n+"／"+ARTS.length;
+  }
+};
+document.addEventListener("change",async e=>{
+  const r=e.target.closest('.pick input');if(!r||!PICK.col)return;
+  const id=r.name.slice(3),prev=PICK.map.get(id);
+  PICK.map.set(id,r.value);PICK.paint();
+  try{await PICK.col.doc(id).set({name:r.value,at:new Date().toISOString()})}
+  catch(err){if(prev==null)PICK.map.delete(id);else PICK.map.set(id,prev);PICK.paint();alert("保存できませんでした。もう一度選んでください")}
+});
 // メモ：db の notes/<id> に {art, text, at, done, reply}（art が "_all" なら全体へのメモ）。Claude が読んで直し、done と reply を書く
 const MEMO={on:false,notes:new Map(),col:null,
   open(id){let n=0;for(const d of this.notes.values())if(d.art===id&&!d.done)n++;return n},
@@ -228,6 +251,11 @@ render();
   let db=null;
   try{db=await window.claude?.use?.("db")}catch(err){db=null}
   if(!db)return;
+  PICK.col=db.collection("picks");
+  PICK.col.onSnapshot(snap=>{
+    PICK.map.clear();snap.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==="string")PICK.map.set(d.id,v.name)});
+    PICK.on=true;PICK.paint();
+  },()=>{});
   MEMO.col=db.collection("notes");
   let first=true;
   MEMO.col.onSnapshot(snap=>{
