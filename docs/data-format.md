@@ -297,7 +297,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `ranks` | 景品のランク。`id`・`minPiece`（いちばん大きく作れたちびの番号。0 から。低い順）・`flag`（取ると立つ。ほかのランクのフラグは消える）・`effects`（景品。好感度の `"partner"` は一緒に来た子に入る） |
 
 - 同じちびが2つふれると、1つ大きいちびになる（`MergeOf`）。いちばん大きいちびは、それ以上くっつかない
-- 一度でも遊ぶと（`FinishMinigame` を呼ぶと）フラグ `played_<id>` が立つ。`GameSession.PlayableMinigames()` が、メニューから遊べるミニゲームを返す（メニューで遊ぶときは景品なし。`FinishMinigame` は呼ばない）
+- 一度でも遊ぶと（`FinishMinigame` を呼ぶと）フラグ `played_<id>` が立つ。周回しても残すため、`Save/LastingRecord`（セーブとは別のファイル。`playedMinigames`）にも取りこむ（`Absorb`）。`GameSession.PlayableMinigames(record)` が、メニューから遊べるミニゲームを返す（メニューで遊ぶときは景品なし。`FinishMinigame` は呼ばない）
 - 会話のノードに `"minigame": "tanuki_game"` と書くと、そのセリフのあとにミニゲームを遊ぶ。画面は `DialoguePlayer.IsWaitingForMinigame` を見てミニゲームを出し、終わったら `FinishMinigame(ミニゲーム, いちばん大きく作れたちびの番号, 一緒に来た子)` を呼ぶ（`Advance` は呼べない）。ランクのフラグで、次の一言を `flagsRequired` で分ける（`drop_s`〜`drop_c` のノードを順に並べ、`next` は書かない）
 
 ## セーブデータ

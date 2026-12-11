@@ -98,6 +98,23 @@ namespace JeanKenChan.Tests
             Assert.That(list[0].Id, Is.EqualTo("tanuki_game"));
         }
 
+        [Test]
+        public void 遊んだ記録は周回しても残る()
+        {
+            var first = new Core.GameSession(GameDataFilesTests.Load());
+            Play(first.Database, first.Progress, 0, null);
+            var record = new Core.Save.LastingRecord();
+            Assert.That(record.Absorb(first.Progress, first.Database), Is.True, "新しく増えたら true");
+            Assert.That(record.Absorb(first.Progress, first.Database), Is.False, "同じものは増えない");
+
+            var saved = Core.Save.LastingRecord.FromJson(record.ToJson());
+
+            var second = new Core.GameSession(first.Database); // はじめから
+            Assert.That(second.PlayableMinigames(), Is.Empty, "セーブには残っていない");
+            Assert.That(second.PlayableMinigames(saved).Count, Is.EqualTo(1), "周回の記録があればメニューに出る");
+            Assert.That(Core.Save.LastingRecord.FromJson(null).PlayedMinigameIds, Is.Empty, "ファイルが無ければ空");
+        }
+
         private static void Play(GameDatabase database, GameProgress progress, int reached, string partner)
         {
             var player = new DialoguePlayer(database.Dialogue("dlg_festival_nana"), progress);

@@ -536,21 +536,12 @@ namespace JeanKenChan.Core
         }
 
         /// <summary>
-        /// メニューから遊べるミニゲーム（一度でも遊んだもの）。メニューで遊ぶときは景品は無いので、
-        /// <see cref="DialoguePlayer.FinishMinigame"/> は呼ばない（2026-12-11）。
+        /// メニューから遊べるミニゲーム（一度でも遊んだもの）。周回しても残す記録 <paramref name="record"/> があれば、それも見る。
+        /// メニューで遊ぶときは景品は無いので、<see cref="DialoguePlayer.FinishMinigame"/> は呼ばない（2026-12-11）。
         /// </summary>
-        public List<MinigameDef> PlayableMinigames()
+        public List<MinigameDef> PlayableMinigames(Save.LastingRecord record = null)
         {
-            var list = new List<MinigameDef>();
-            foreach (var minigame in Database.MinigameList)
-            {
-                if (Progress.Flags.Contains(minigame.PlayedFlag))
-                {
-                    list.Add(minigame);
-                }
-            }
-
-            return list;
+            return (record ?? new Save.LastingRecord()).PlayableMinigames(Database, Progress);
         }
 
         /// <summary>今誘える子のデート（LIME を交換した子など）。</summary>

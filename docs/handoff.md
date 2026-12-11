@@ -729,6 +729,9 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 52. 一度遊んだミニゲームは、メニューからいつでも遊べるようにしてほしい（2026-12-11。クラウド側）
 - 本人「一回でもプレイしたことがあれば、メニューにミニゲームを追加していつでもできるようにしたい」
 - 夏祭りで一度遊ぶと `played_tanuki_game` が立つ。`GameSession.PlayableMinigames()` が空でなければ、メニューに「ミニゲーム」を出して、そこから選んで遊べるようにしてほしい（空なら項目ごと出さない）
+- **周回しても残す**（本人「周回しても残るようにして」）：Core に `Save/LastingRecord`（周回の記録）を足した。セーブとは別のファイル（たとえばセーブ用のフォルダの `lasting.json`）に `ToJson()` で書き、起動時に `LastingRecord.FromJson(中身)` で読んでほしい（ファイルが無ければ `FromJson(null)` で空）。**「はじめから」でも消さない**（`record.json` とは別。あちらは周回で0に戻る）
+  - ミニゲームを遊んだあと（`FinishMinigame` のあと）やセーブのときに `record.Absorb(session.Progress, session.Database)` を呼び、true ならファイルに書く
+  - メニューは `session.PlayableMinigames(record)`（ストーリーを始める前のメニューなら `record.PlayableMinigames(database)`）で出す
 - メニューから遊ぶときは景品なし（経験値・好感度は入らない）。`FinishMinigame` は呼ばずに、結果（〇〇まで作れた！）を出して閉じるだけ。日にちも進まない
 - いちばん大きいのが一緒に来た子、のような分かれは今は無いので、メニューでも夏祭りと同じ5つのちびでよい
 
