@@ -1,0 +1,61 @@
+{
+  "id": "dlg_festival_nana",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "おっそーい！　あたし、もう三軒回ったよ。",
+      "background": "festival"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "何買ったんだ。"
+    },
+    {
+      "id": "a3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "わたあめと、ヨーヨーと、これ。光る腕輪。世界に三個しかないやつ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "隣の屋台に山ほど並んでるぞ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "あれはニセモノ。"
+    },
+    {
+      "id": "a6",
+      "timePass": true
+    },
+    {
+      "id": "a7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "射的、あたしの勝ち。かき氷はイチゴね。"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "また俺のおごりか。"
+    },
+    {
+      "id": "a9",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "……あのね。こういうの、誰かと来たの、はじめてなんだ。"
+    },
+    {
+      "id": "a10",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うそ。今のもうそ。ほら、花火！"
+    }
+  ]
+}

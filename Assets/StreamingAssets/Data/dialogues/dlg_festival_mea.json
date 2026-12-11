@@ -1,0 +1,66 @@
+{
+  "id": "dlg_festival_mea",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、こっちこっち。りんご飴の屋台、もう列できてる。",
+      "background": "festival"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "今日は私服なんだな。"
+    },
+    {
+      "id": "a3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お屋敷のお祭りは、お給仕する側だからね。食べる側は、めあ、はじめてかも。"
+    },
+    {
+      "id": "a4",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "あ、金魚すくい。……あの子、ポイを持つ手がグーになってる。破れるよ、あれ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "ほんとだ、破れた。"
+    },
+    {
+      "id": "a6",
+      "timePass": true
+    },
+    {
+      "id": "a7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "見て、三匹。お兄さんは？"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "text": "……ゼロ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "肩に力、入りすぎ。じゃんけんと一緒。"
+    },
+    {
+      "id": "a10",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "……門限、九時なんだ。花火、最初の一発だけ見て帰るね。"
+    },
+    {
+      "id": "a11",
+      "speaker": "player",
+      "text": "駅まで送ってく。"
+    }
+  ]
+}

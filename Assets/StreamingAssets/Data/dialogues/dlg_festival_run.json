@@ -1,0 +1,61 @@
+{
+  "id": "dlg_festival_run",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……人、多いね。",
+      "background": "festival"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "マスク、暑くないか。"
+    },
+    {
+      "id": "a3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "平気。慣れてる。"
+    },
+    {
+      "id": "a4",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "あ、お面。……これにしようかな。こっちのほうが、顔、隠れるし。"
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "キツネのお面かよ。"
+    },
+    {
+      "id": "a6",
+      "timePass": true
+    },
+    {
+      "id": "a7",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "焼きそば、半分こ。"
+    },
+    {
+      "id": "a8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "高いところからだと、お祭りって、ちょうちんの光しか見えないんだ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "高いところ？"
+    },
+    {
+      "id": "a10",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……なんでもない。ほら、花火。"
+    }
+  ]
+}

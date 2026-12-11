@@ -86,6 +86,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `unlockAffectionMeter` は好感度画面にその子を出す。書かなくても、**好感度が上がったときにメーターは開く**（2026-12-07）。開くのは攻略対象の5人（`GameRules.HeroineIds`）だけ。好感度が上がる前から画面に出したいときだけ書く
 - 好感度画面の名前は `characters.json` の名前、顔は `{id}_smile` の立ち絵。好感度が上がる子は `characters.json` にも入れる
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
+- `byAffection: true`（`heroine` が要る）は、`priority` が同じ候補どうしを、その子の好感度が高い順に並べる。夏祭りのように「好感度がいちばん高い子と行く」場面に使う（2026-12-11）
 - `repeatable` が `false`（既定）なら一度だけ。くり返し起こしたい恋愛イベントなどは `true`
 - `battle` に `enemies.json` のIDを書くと、会話のあとにそのバトルが始まる
 - `battles`（配列）は**連戦**。並んだ順に戦い、負けたらそこで終わる（大会）

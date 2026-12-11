@@ -4,7 +4,8 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "浴衣じゃないんだな。"
+      "text": "浴衣じゃないんだな。",
+      "background": "festival"
     },
     {
       "id": "a1b",

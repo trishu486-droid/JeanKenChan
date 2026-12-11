@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ev_festival_shal",
+    "type": "story",
+    "timing": "after",
+    "dayMin": 35,
+    "dayMax": 35,
+    "conditions": {
+      "flagsRequired": [
+        "met_shal"
+      ],
+      "flagsForbidden": [
+        "festival_done"
+      ],
+      "affectionMin": null
+    },
+    "priority": 550,
+    "dialogueId": "dlg_festival_shal",
+    "effects": {
+      "setFlags": [
+        "festival_done"
+      ],
+      "stamina": 10
+    }
+  }
+]

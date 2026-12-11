@@ -111,6 +111,12 @@ namespace JeanKenChan.Core.Events
         /// <summary>同じ条件で複数該当したときの優先度。大きいほど先に選ばれる。</summary>
         public int Priority { get; set; }
 
+        /// <summary>
+        /// 優先度が同じ候補どうしを、その子（<see cref="Heroine"/>）の好感度が高い順に並べる（"byAffection"。2026-12-11）。
+        /// 夏祭りのように「好感度がいちばん高い子と行く」場面に使う。好感度も同じなら ID 順。
+        /// </summary>
+        public bool ByAffection { get; set; }
+
         public string DialogueId { get; set; }
 
         /// <summary>

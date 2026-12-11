@@ -7,6 +7,7 @@ namespace JeanKenChan.Core.Events
     /// <summary>
     /// ぶらつき先と進行状況から、発生するイベントを選ぶ。
     /// 同じ条件が重なったときは優先度の高い順、同値ならID順で決まる（＝結果が再現できる）。
+    /// 優先度が同じで、どちらも byAffection なら、その子の好感度が高いほうが先。
     /// </summary>
     public sealed class EventSelector
     {
@@ -46,7 +47,7 @@ namespace JeanKenChan.Core.Events
                 }
             }
 
-            matched.Sort(Compare);
+            matched.Sort((a, b) => Compare(a, b, progress));
             return matched;
         }
 
@@ -78,7 +79,7 @@ namespace JeanKenChan.Core.Events
                 }
             }
 
-            matched.Sort(Compare);
+            matched.Sort((a, b) => Compare(a, b, progress));
             return matched.Count > 0 ? matched[0] : null;
         }
 
@@ -172,10 +173,24 @@ namespace JeanKenChan.Core.Events
             return true;
         }
 
-        private static int Compare(EventDef a, EventDef b)
+        private static int Compare(EventDef a, EventDef b, GameProgress progress)
         {
             var byPriority = b.Priority.CompareTo(a.Priority);
-            return byPriority != 0 ? byPriority : string.CompareOrdinal(a.Id, b.Id);
+            if (byPriority != 0)
+            {
+                return byPriority;
+            }
+
+            if (a.ByAffection && b.ByAffection)
+            {
+                var byAffection = progress.AffectionOf(b.Heroine).CompareTo(progress.AffectionOf(a.Heroine));
+                if (byAffection != 0)
+                {
+                    return byAffection;
+                }
+            }
+
+            return string.CompareOrdinal(a.Id, b.Id);
         }
     }
 }

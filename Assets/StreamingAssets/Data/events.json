@@ -131,7 +131,8 @@
       ],
       "flagsForbidden": [
         "festival_done",
-        "ribbon_end"
+        "ribbon_end",
+        "ribbon_bad"
       ],
       "affectionMin": 30
     },
@@ -151,28 +152,153 @@
         }
       ],
       "stamina": 10
-    }
+    },
+    "byAffection": true
   },
   {
-    "id": "ev_festival_shal",
-    "type": "story",
+    "id": "ev_festival_mea",
+    "type": "romance",
     "timing": "after",
+    "heroine": "mea",
     "dayMin": 35,
     "dayMax": 35,
     "conditions": {
       "flagsRequired": [
-        "met_shal"
+        "lime_mea"
       ],
       "flagsForbidden": [
-        "festival_done"
+        "festival_done",
+        "mea_grounded",
+        "mea_bad"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
-    "priority": 550,
-    "dialogueId": "dlg_festival_shal",
+    "priority": 600,
+    "byAffection": true,
+    "dialogueId": "dlg_festival_mea",
     "effects": {
       "setFlags": [
         "festival_done"
+      ],
+      "affection": {
+        "mea": 5
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 4
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
+    "id": "ev_festival_run",
+    "type": "romance",
+    "timing": "after",
+    "heroine": "run",
+    "dayMin": 35,
+    "dayMax": 35,
+    "conditions": {
+      "flagsRequired": [
+        "lime_rui"
+      ],
+      "flagsForbidden": [
+        "festival_done",
+        "run_revealed",
+        "run_bad"
+      ],
+      "affectionMin": 30
+    },
+    "priority": 600,
+    "byAffection": true,
+    "dialogueId": "dlg_festival_run",
+    "effects": {
+      "setFlags": [
+        "festival_done"
+      ],
+      "affection": {
+        "run": 5
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 4
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
+    "id": "ev_festival_inoue",
+    "type": "romance",
+    "timing": "after",
+    "heroine": "inoue",
+    "dayMin": 35,
+    "dayMax": 35,
+    "conditions": {
+      "flagsRequired": [
+        "lime_inoue"
+      ],
+      "flagsForbidden": [
+        "festival_done",
+        "inoue_seen",
+        "inoue_bad"
+      ],
+      "affectionMin": 30
+    },
+    "priority": 600,
+    "byAffection": true,
+    "dialogueId": "dlg_festival_inoue",
+    "effects": {
+      "setFlags": [
+        "festival_done"
+      ],
+      "affection": {
+        "inoue": 5
+      },
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 4
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
+    "id": "ev_festival_nana",
+    "type": "romance",
+    "timing": "after",
+    "heroine": "nana",
+    "dayMin": 35,
+    "dayMax": 35,
+    "conditions": {
+      "flagsRequired": [
+        "lime_nana"
+      ],
+      "flagsForbidden": [
+        "festival_done",
+        "nana_closed",
+        "nana_bad"
+      ],
+      "affectionMin": 30
+    },
+    "priority": 600,
+    "byAffection": true,
+    "dialogueId": "dlg_festival_nana",
+    "effects": {
+      "setFlags": [
+        "festival_done"
+      ],
+      "affection": {
+        "nana": 5
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 4
+        }
       ],
       "stamina": 10
     }

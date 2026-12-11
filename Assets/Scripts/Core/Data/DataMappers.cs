@@ -342,6 +342,7 @@ namespace JeanKenChan.Core.Data
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),
                 EveryDays = JsonFields.OptionalInt(json, "everyDays", itemPath, 1),
                 Priority = JsonFields.OptionalInt(json, "priority", itemPath),
+                ByAffection = JsonFields.OptionalBool(json, "byAffection", itemPath),
                 DialogueId = JsonFields.OptionalString(json, "dialogueId", itemPath),
                 DialoguePool = JsonFields.StringList(json, "dialoguePool", itemPath),
                 WinDialogueId = JsonFields.OptionalString(json, "winDialogueId", itemPath),
@@ -382,6 +383,11 @@ namespace JeanKenChan.Core.Data
             if (def.EveryDays < 1)
             {
                 throw new DataLoadException("\"everyDays\" は1以上で書きます。", itemPath);
+            }
+
+            if (def.ByAffection && string.IsNullOrEmpty(def.Heroine))
+            {
+                throw new DataLoadException("\"byAffection\" を使うときは \"heroine\" も書きます。", itemPath);
             }
 
             if (def.DialogueId != null && def.DialoguePool.Count > 0)

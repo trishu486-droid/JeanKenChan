@@ -1274,5 +1274,49 @@ namespace JeanKenChan.Tests
                 Assert.That(fan.Current.Speaker, Is.EqualTo("prince"), id);
             }
         }
+
+        private static string FestivalWith(params (string heroine, int affection, string[] flags)[] girls)
+        {
+            var database = Load();
+            var selector = new JeanKenChan.Core.Events.EventSelector(database.EventList);
+            var progress = new GameProgress();
+            progress.SetCalendar(new GameCalendar(null, 35, TimeSlot.Day));
+            foreach (var (heroine, affection, flags) in girls)
+            {
+                progress.AddAffection(heroine, affection);
+                foreach (var flag in flags)
+                {
+                    progress.Flags.Add(flag);
+                }
+            }
+
+            return selector.Select(JeanKenChan.Core.Events.EventTiming.AfterAction, progress)?.Id;
+        }
+
+        [Test]
+        public void 夏祭りは好感度30以上でいちばん高い子と行く()
+        {
+            Assert.That(FestivalWith(("ribbon", 35, new[] { "lime_ribbon" }), ("mea", 50, new[] { "lime_mea" }), ("nana", 40, new[] { "lime_nana" })),
+                Is.EqualTo("ev_festival_mea"));
+            Assert.That(FestivalWith(("ribbon", 35, new[] { "lime_ribbon" }), ("inoue", 31, new[] { "lime_inoue" })), Is.EqualTo("ev_festival_ribbon"));
+            Assert.That(FestivalWith(("run", 45, new[] { "lime_rui" })), Is.EqualTo("ev_festival_run"));
+            Assert.That(FestivalWith(("nana", 30, new[] { "lime_nana" })), Is.EqualTo("ev_festival_nana"), "30ちょうどでも行く");
+        }
+
+        [Test]
+        public void 夏祭りに行ける子がいなければあきと行く()
+        {
+            Assert.That(FestivalWith(), Is.EqualTo("ev_summer_festival"));
+            Assert.That(FestivalWith(("ribbon", 29, new[] { "lime_ribbon" }), ("mea", 29, new[] { "lime_mea" })), Is.EqualTo("ev_summer_festival"), "30に届かない");
+            Assert.That(FestivalWith(("inoue", 60, new string[0])), Is.EqualTo("ev_summer_festival"), "LIME を知らない子とは行かない");
+        }
+
+        [Test]
+        public void 夏祭りでいちばん好感度が高い子が行けないときは次に高い子と行く()
+        {
+            Assert.That(FestivalWith(("run", 60, new[] { "lime_rui", "run_revealed" }), ("ribbon", 32, new[] { "lime_ribbon" })),
+                Is.EqualTo("ev_festival_ribbon"), "正体が分かったあとのるいは電話に出ない");
+            Assert.That(FestivalWith(("inoue", 60, new[] { "lime_inoue", "inoue_seen" })), Is.EqualTo("ev_summer_festival"), "駅前カップのあとの井上は来ない");
+        }
     }
 }

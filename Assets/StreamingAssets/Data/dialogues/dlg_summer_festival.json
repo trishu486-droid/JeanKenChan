@@ -3,13 +3,58 @@
   "nodes": [
     {
       "id": "a1",
-      "speaker": "player",
-      "text": "夏祭りか。屋台、河原にずらっと並んでるな。"
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "よう。どうせひとりだと思ったぞ。",
+      "background": "festival"
     },
     {
       "id": "a2",
       "speaker": "player",
-      "text": "ひとりで歩くと、思ってたより静かだな。"
+      "text": "うるさい。お前もだろ。"
+    },
+    {
+      "id": "a3",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "俺はデータ集めだ。輪投げの客、グーで握るやつとパーで添えるやつ、半々ってとこだな。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "祭りに来てまでノートかよ。"
+    },
+    {
+      "id": "a5",
+      "timePass": true
+    },
+    {
+      "id": "a6",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "……去年は、お前、あの子と来てたよな。"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "その話はいいって。"
+    },
+    {
+      "id": "a8",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "だから今年は俺が付き合ってやってんだろ。感謝しろよ。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "……たこ焼き、一個やる。"
+    },
+    {
+      "id": "a10",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "一個かよ。"
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "id": "dlg_festival_inoue",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "来たんだ。人混み、苦手そうなのに。",
+      "background": "festival"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "それは井上のほうだろ。"
+    },
+    {
+      "id": "a3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。だから、端っこを歩く。"
+    },
+    {
+      "id": "a4",
+      "timePass": true
+    },
+    {
+      "id": "a5",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "あなた、輪投げの前に、いつも右手を一回ぐっと握るよね。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "見すぎだろ。"
+    },
+    {
+      "id": "a7",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……癖なの。人の手を見るの。"
+    },
+    {
+      "id": "a8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "子どものころ、このお祭りでじゃんけん大会があった。今はもう無いみたい。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "出たのか？"
+    },
+    {
+      "id": "a10",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "昔の話。ほら、花火始まるよ。"
+    }
+  ]
+}
