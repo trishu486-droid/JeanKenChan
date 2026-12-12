@@ -1,13 +1,9 @@
 {
  "_説明": "ヒロインの無いイベントを、ページのどのタブに出すか。main＝メインストーリー、player＝主人公だけ、ほかはキャラの id（ヒロインのイベントは events.json の heroine で決まる）",
- "main": ["ev_prologue", "ev_cup_champion", "ev_qualifier", "ev_tournament_round1", "ev_tournament_semi", "ev_finals",
-  "ev_koyama_article", "ev_theft_news_known", "ev_theft_news", "ev_koyama_interview_known", "ev_koyama_interview",
-  "ev_touge_receiver", "ev_touge_koyama", "ev_alien_invasion", "ev_end_true", "ev_end_normal", "ev_end_unaware",
-  "ev_wafu_arrest_news", "ev_edgar_found", "ev_fly_ufo"],
- "aki": ["ev_aki_guide", "ev_aki_tour", "ev_summer_festival", "ev_aki_check", "ev_aki_note", "ev_aki_past", "ev_aki_match"],
- "shal": ["ev_shal_meet", "ev_shal_video1", "ev_shal_video2", "ev_shal_video3", "ev_shal_cook1", "ev_shal_cook2",
-  "ev_shal_cook3", "ev_shal_cook4", "ev_shal_cook5", "ev_shal_talk"],
- "edgar": ["ev_edgar_check", "ev_edgar_talk", "ev_edgar_stranger", "ev_edgar_closed", "ev_edgar_ask", "ev_edgar_wait"],
- "fly": ["ev_fly_meet", "ev_fly_talk", "ev_fly_star", "ev_fly_light"],
- "wafuwafu": ["ev_wafu_meet", "ev_wafu_second", "ev_wafu_third", "ev_girl_tanuki", "ev_tanuki_stakeout", "ev_girl_crying", "ev_wafu_visit"]
+ "main": ["ev_prologue", "ev_cup_champion", "ev_qualifier", "ev_tournament_round1", "ev_tournament_semi", "ev_finals", "ev_koyama_article", "ev_theft_news_known", "ev_theft_news", "ev_koyama_interview_known", "ev_koyama_interview", "ev_touge_receiver", "ev_touge_koyama", "ev_alien_invasion", "ev_end_true", "ev_end_normal", "ev_end_unaware", "ev_wafu_arrest_news", "ev_edgar_found", "ev_fly_ufo"],
+ "aki": ["ev_aki_guide", "ev_aki_tour", "ev_summer_festival", "ev_aki_check", "ev_aki_note", "ev_aki_spar", "ev_aki_past", "ev_aki_old", "ev_aki_match"],
+ "shal": ["ev_shal_meet", "ev_shal_video1", "ev_shal_video2", "ev_shal_video3", "ev_shal_cook1", "ev_shal_cook2", "ev_shal_cook3", "ev_shal_cook4", "ev_shal_cook5", "ev_shal_talk"],
+ "edgar": ["ev_edgar_check", "ev_edgar_talk", "ev_edgar_stranger", "ev_edgar_closed", "ev_edgar_ask", "ev_edgar_wait", "ev_edgar_robo1", "ev_edgar_robo2", "ev_edgar_robo3", "ev_edgar_robo4", "ev_edgar_robo5"],
+ "fly": ["ev_fly_meet", "ev_fly_talk", "ev_fly_star", "ev_fly_light", "ev_fly_coffee", "ev_fly_rematch", "ev_fly_sky", "ev_fly_dumped", "ev_fly_dawn"],
+ "wafuwafu": ["ev_wafu_meet", "ev_wafu_second", "ev_wafu_third", "ev_wafu_balloon", "ev_wafu_heat", "ev_wafu_rps", "ev_wafu_toyshop", "ev_wafu_name", "ev_girl_tanuki", "ev_tanuki_stakeout", "ev_girl_crying", "ev_wafu_visit"]
 }
