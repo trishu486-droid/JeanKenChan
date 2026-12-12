@@ -53,14 +53,25 @@
     {
       "id": "m10",
       "speaker": "edgar",
-      "text": "練習相手のお礼。ジャケッチ、出して。技、ひとつ入れとくヨ。",
+      "text": "練習相手のお礼。これ、アーツチップ。",
       "expression": "happy"
     },
     {
       "id": "m11",
       "speaker": "edgar",
-      "text": "ロボが君から覚えた動き、技にした。君のための技ネ。",
-      "expression": "normal",
+      "text": "ロボが君の手、たくさん見たでしょ。君に合いそうな技、ロボに選ばせたヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "m12",
+      "speaker": "player",
+      "text": "ロボが選んだんですか。"
+    },
+    {
+      "id": "m13",
+      "speaker": "edgar",
+      "text": "ロボ、君のこと、ぼくよりくわしいネ。",
+      "expression": "happy",
       "end": true
     }
   ]

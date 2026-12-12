@@ -15,24 +15,24 @@
     {
       "id": "l3",
       "speaker": "fly",
-      "text": "読ませねえよ。……ジャケッチ、こっちよこせ。",
+      "text": "読ませねえよ。……ほらよ。",
       "expression": "grin"
     },
     {
       "id": "l4",
       "speaker": "player",
-      "text": "なんだよ。"
+      "text": "うわっ。……アーツチップ？"
     },
     {
       "id": "l5",
       "speaker": "fly",
-      "text": "技、ひとつやる。おれが峠で考えたやつだ。",
+      "text": "峠のやつらとやって、取ったチップだ。おれはもう覚えてる。お前がかざしとけ。",
       "expression": "normal"
     },
     {
       "id": "l6",
       "speaker": "fly",
-      "text": "次は、これでおれに勝ってみろ。",
+      "text": "次は、それでおれに勝ってみろ。",
       "expression": "smirk",
       "end": true
     }

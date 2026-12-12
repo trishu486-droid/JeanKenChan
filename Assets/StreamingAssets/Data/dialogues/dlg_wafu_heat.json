@@ -54,19 +54,19 @@
     {
       "id": "a10",
       "speaker": "wafuwafu",
-      "text": "……水のお礼なのです。その時計を、出すのです。",
+      "text": "……水のお礼なのです。これを、あげるのです。",
       "expression": "normal"
     },
     {
       "id": "a11",
       "speaker": "player",
-      "text": "ジャケッチ？"
+      "text": "これ、アーツチップですか。"
     },
     {
       "id": "a12",
       "speaker": "wafuwafu",
-      "text": "技を、ひとつ入れておくのです。借りは作らない主義なのです。",
-      "expression": "normal",
+      "text": "借りは作らない主義なのです。",
+      "expression": "cold",
       "end": true
     }
   ]

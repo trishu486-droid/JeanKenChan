@@ -21,18 +21,18 @@
     {
       "id": "w4",
       "speaker": "fly",
-      "text": "覚えてやがったか。……ジャケッチ、こっちよこせ。",
+      "text": "覚えてやがったか。……ほらよ。",
       "expression": "smirk"
     },
     {
       "id": "w5",
       "speaker": "player",
-      "text": "なんだよ。"
+      "text": "うわっ。……アーツチップ？"
     },
     {
       "id": "w6",
       "speaker": "fly",
-      "text": "技、ひとつやる。おれが峠で考えたやつだ。速いぞ。",
+      "text": "峠のやつらとやって、取ったチップだ。おれはもう覚えてる。お前がかざしとけ。",
       "expression": "normal",
       "end": true
     }
