@@ -781,6 +781,12 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **最初から持っていたチャーム（`ab_hitoiki` ひと呼吸・`ab_maai` 間合い）も消した**。始めた直後はチャームを1つも持っていない（1日目のヤンキー戦はチャームなし。2日目のおかわりが最初）。ジャケッチの画面で、チャームを1つも持っていないときに枠が空で出るか、一覧が空でも落ちないかを見てほしい
 - 友だちのチャームの場面を移した：`ab_nigeashi` は `ev_fly_ufo` → `ev_fly_dawn`、`ab_tanuki` は `ev_wafu_visit` → `ev_wafu_name`、`ab_chousei` は `ev_edgar_found` → `ev_edgar_robo5`。面会の最後のキーホルダーの行と、調査結果の最後の「感度、上げといた」の行は消した
 
+### 62. チャームの絵を16枚取り込んだ（2026-12-12。クラウド側）
+- `Assets/Art/UI/Charms/<チャームの id>.png`（背景は透明、絵のまわりで切ってある。大きさはばらばら）。ジャケッチのチャームの欄と、手に入れたときのお知らせに出してほしい。絵の無いチャームは今の出し方のまま
+- 入っているもの：`ab_okawari`・`ab_hatsute`・`ab_tension`・`ab_tanuki`・`ab_chousei`・`ab_nigeashi`・`ab_haisui`・`ab_konjou`・`ab_kiai`・`ab_renshou`・`ab_onpu`・`ab_fullcombo`・`ab_centerpiece`・`ab_encore`・`ab_yomikiri`・`ab_mikiri`
+- まだ無いもの：めあ（`ab_heavylove`・`ab_heavyheavy`）となーちゃん（`ab_isshou`・`ab_champion`）
+- 横長・縦長がまざっているので、正方形の枠に切り詰めずに収めてほしい（上にキーホルダーの輪がある）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
