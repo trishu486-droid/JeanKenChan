@@ -906,11 +906,24 @@ def screen_prompt(s):
 
 MOB_CHIBI = ("Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: "
              "about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, "
-             "plain white background. No text, letters or logos anywhere. The character: ")
+             "plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: ")
+MOB_CHIBI_REF = ("Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style "
+                 "as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads "
+                 "tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on "
+                 "clothes. The character: ")
+# 強さの段で、ポーズの気合いを変える（弱い人はゆるく、強い人は落ち着いて迫力がある）
+MOB_TIER = {
+    1: "A loose, casual pose, not taking the match too seriously,",
+    2: "A ready, confident fighting stance,",
+    3: "A calm, composed but intimidating stance with a strong presence,",
+}
 
-def mob(key, title, desc, hand, note=None):
-    return screen(key, title, MOB_CHIBI + desc + " Energetic pose " + GESTURES[hand].format(pos="their") + ".",
-                  attach="主人公のちびキャラ（player_chibi）", kind="art",
+
+def mob(key, title, desc, hand, tier, first=False, note=None):
+    base = MOB_CHIBI if first else MOB_CHIBI_REF
+    attach = "主人公のちびキャラ（player_chibi）" if first else "主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）"
+    return screen(key, title, base + desc + " " + MOB_TIER[tier] + " " + GESTURES[hand].format(pos="their") + ".",
+                  attach=attach, kind="art",
                   note=("ファイル名：Characters/" + key + "/" + key + "_chibi.png" + ("。" + note if note else "")))
 
 KEY_CAST = (
@@ -996,15 +1009,17 @@ SCREEN_GROUPS = [
                note="ロゴは何度か作り直して、いちばん読みやすいものを選ぶ。"),
     ]),
     ("野良の相手（ちびキャラだけ）", [
-        mob("street_kid", "近所の小学生", "a cheeky elementary-school boy in a cap, tank top, shorts and sneakers, with a bandage on his knee.", "gu"),
-        mob("street_salaryman", "昼休みのサラリーマン", "a tired office worker in his 30s in a white shirt and loosened tie, holding a convenience-store rice ball.", "pa"),
-        mob("street_obachan", "買い物帰りのおばちゃん", "a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks.", "pa"),
-        mob("street_student", "暇な大学生", "a sleepy university student with bed hair, a hoodie, shorts and slides, holding a smartphone.", "choki"),
-        mob("street_regular", "広場の常連", "a cheerful regular of the plaza in his 40s with a towel around his neck, a polo shirt and a fishing hat.", "gu"),
-        mob("street_gambler", "ストリートの勝負師", "a sly street gambler in sunglasses and a flashy aloha shirt, with a toothpick and gold chain.", "choki"),
-        mob("street_veteran", "元選手のおじさん", "a burly former pro player in his 50s with a gray crew cut, an old faded team jacket and taped fingers.", "gu"),
-        mob("street_hustler", "賭けジャンブレの猛者", "an intimidating hustler with a scarred eyebrow, a black leather jacket and many rings.", "pa"),
-        mob("street_oldman", "謎の老人", "a small, mysterious old man with a long white beard, a cane and a plain gray yukata, eyes closed and smiling.", "choki",
+        mob("street_kid", "近所の小学生", "a cheeky little elementary-school boy, clearly the shortest of all, in a backward red cap, a white tank top, blue shorts and sneakers, with a bandage on one knee and a grin showing a missing front tooth.", "gu", 1, first=True,
+            note="最初にこれを作る。残りの8人は、主人公とこの子の2枚を貼って作る（大きさと線をそろえる）"),
+        mob("street_salaryman", "昼休みのサラリーマン", "a tired, slightly slouching office worker in his 30s, average height, in a white short-sleeved shirt, a loosened blue tie and gray slacks, an ID card on a lanyard tucked into his breast pocket, holding a half-eaten convenience-store rice ball in his other hand.", "pa", 1),
+        mob("street_obachan", "買い物帰りのおばちゃん", "a cheerful, plump middle-aged woman on her way home from the supermarket, short and round, with tight permed hair, a floral blouse, a cardigan and comfortable flat shoes, a big reusable shopping bag with green onions sticking out hanging from her arm.", "pa", 1),
+        mob("street_student", "暇な大学生", "a lanky, sleepy university student with messy bed hair and half-closed eyes, in an oversized gray hoodie, shorts and slides, holding a smartphone in his other hand.", "choki", 2),
+        mob("street_regular", "広場の常連", "a friendly, sun-tanned regular of the plaza in his 40s, a little round in the belly, with a towel around his neck, a faded green polo shirt, beige work pants and a bucket fishing hat.", "pa", 2,
+            note="あきの続きの話で「パーのおっさん」と呼ばれる人。だからパーを出している"),
+        mob("street_gambler", "ストリートの勝負師", "a sly, grinning street gambler in his 30s, thin and wiry, in round tinted sunglasses and a loud aloha shirt worn open over a tank top, with a toothpick in his mouth and a thin gold chain. A shady, talkative charm, not scary.", "choki", 2),
+        mob("street_veteran", "元選手のおじさん", "a big, burly former pro player in his 50s, broad-shouldered, with a gray crew cut and a thick neck, in an old, faded plain navy team jacket with no marks or lettering, his fingers wrapped in white tape.", "gu", 3),
+        mob("street_hustler", "賭けジャンブレの猛者", "a tall, silent and genuinely intimidating hustler in his 30s with a scar through one eyebrow, slicked-back black hair, a black leather jacket over a black shirt, and silver rings on several fingers. Cold, sharp eyes; no smile.", "pa", 3),
+        mob("street_oldman", "謎の老人", "a tiny, mysterious old man, about as short as the kid, with a long white beard and bushy eyebrows, in a plain gray yukata and wooden sandals, leaning on a cane with one hand, eyes closed and smiling calmly.", "choki", 3,
             note="ちびキャラが無くても、通常の立ち絵があればそれが出る"),
     ]),
     ("演出用（場面転換・日付）", [

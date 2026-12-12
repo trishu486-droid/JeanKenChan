@@ -999,87 +999,87 @@ Game logo design only, on a plain white background. The title "ジャンブレ�
 貼るもの：主人公のちびキャラ（player_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a cheeky elementary-school boy in a cap, tank top, shorts and sneakers, with a bandage on his knee. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a cheeky little elementary-school boy, clearly the shortest of all, in a backward red cap, a white tank top, blue shorts and sneakers, with a bandage on one knee and a grin showing a missing front tooth. A loose, casual pose, not taking the match too seriously, thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
 ```
 
-ファイル名：Characters/street_kid/street_kid_chibi.png
+ファイル名：Characters/street_kid/street_kid_chibi.png。最初にこれを作る。残りの8人は、主人公とこの子の2枚を貼って作る（大きさと線をそろえる）
 
 ##### 昼休みのサラリーマン
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a tired office worker in his 30s in a white shirt and loosened tie, holding a convenience-store rice ball. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a tired, slightly slouching office worker in his 30s, average height, in a white short-sleeved shirt, a loosened blue tie and gray slacks, an ID card on a lanyard tucked into his breast pocket, holding a half-eaten convenience-store rice ball in his other hand. A loose, casual pose, not taking the match too seriously, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_salaryman/street_salaryman_chibi.png
 
 ##### 買い物帰りのおばちゃん
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a lively middle-aged shopkeeper woman with permed hair, an apron and a shopping bag full of leeks. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a cheerful, plump middle-aged woman on her way home from the supermarket, short and round, with tight permed hair, a floral blouse, a cardigan and comfortable flat shoes, a big reusable shopping bag with green onions sticking out hanging from her arm. A loose, casual pose, not taking the match too seriously, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_obachan/street_obachan_chibi.png
 
 ##### 暇な大学生
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a sleepy university student with bed hair, a hoodie, shorts and slides, holding a smartphone. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a lanky, sleepy university student with messy bed hair and half-closed eyes, in an oversized gray hoodie, shorts and slides, holding a smartphone in his other hand. A ready, confident fighting stance, thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_student/street_student_chibi.png
 
 ##### 広場の常連
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a cheerful regular of the plaza in his 40s with a towel around his neck, a polo shirt and a fishing hat. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a friendly, sun-tanned regular of the plaza in his 40s, a little round in the belly, with a towel around his neck, a faded green polo shirt, beige work pants and a bucket fishing hat. A ready, confident fighting stance, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
-ファイル名：Characters/street_regular/street_regular_chibi.png
+ファイル名：Characters/street_regular/street_regular_chibi.png。あきの続きの話で「パーのおっさん」と呼ばれる人。だからパーを出している
 
 ##### ストリートの勝負師
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a sly street gambler in sunglasses and a flashy aloha shirt, with a toothpick and gold chain. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a sly, grinning street gambler in his 30s, thin and wiry, in round tinted sunglasses and a loud aloha shirt worn open over a tank top, with a toothpick in his mouth and a thin gold chain. A shady, talkative charm, not scary. A ready, confident fighting stance, thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_gambler/street_gambler_chibi.png
 
 ##### 元選手のおじさん
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a burly former pro player in his 50s with a gray crew cut, an old faded team jacket and taped fingers. Energetic pose thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a big, burly former pro player in his 50s, broad-shouldered, with a gray crew cut and a thick neck, in an old, faded plain navy team jacket with no marks or lettering, his fingers wrapped in white tape. A calm, composed but intimidating stance with a strong presence, thrusting their clenched fist forward, as if throwing "rock" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_veteran/street_veteran_chibi.png
 
 ##### 賭けジャンブレの猛者
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: an intimidating hustler with a scarred eyebrow, a black leather jacket and many rings. Energetic pose thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a tall, silent and genuinely intimidating hustler in his 30s with a scar through one eyebrow, slicked-back black hair, a black leather jacket over a black shirt, and silver rings on several fingers. Cold, sharp eyes; no smile. A calm, composed but intimidating stance with a strong presence, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_hustler/street_hustler_chibi.png
 
 ##### 謎の老人
 
-貼るもの：主人公のちびキャラ（player_chibi）
+貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make a chibi character for a rock-paper-scissors battle game, in the same art style as the attached chibi: about 2.5 heads tall, cute super-deformed proportions, clean lineart and flat cel shading, full body, plain white background. No text, letters or logos anywhere. The character: a small, mysterious old man with a long white beard, a cane and a plain gray yukata, eyes closed and smiling. Energetic pose thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a tiny, mysterious old man, about as short as the kid, with a long white beard and bushy eyebrows, in a plain gray yukata and wooden sandals, leaning on a cane with one hand, eyes closed and smiling calmly. A calm, composed but intimidating stance with a strong presence, thrusting a V sign with their index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors.
 ```
 
 ファイル名：Characters/street_oldman/street_oldman_chibi.png。ちびキャラが無くても、通常の立ち絵があればそれが出る
