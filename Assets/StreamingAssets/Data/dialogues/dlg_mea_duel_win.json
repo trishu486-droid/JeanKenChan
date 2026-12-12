@@ -63,14 +63,7 @@
     {
       "id": "w12",
       "speaker": "player",
-      "text": "ああ。いるよ。"
-    },
-    {
-      "id": "w13",
-      "speaker": "mea",
-      "expression": "surprised",
-      "text": "あ。ジャケッチのチャーム、光ってる。",
-      "se": "se_exp_up",
+      "text": "ああ。いるよ。",
       "end": true
     }
   ]

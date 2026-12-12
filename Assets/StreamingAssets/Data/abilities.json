@@ -181,25 +181,25 @@
   {
     "id": "ab_heavylove",
     "name": "ヘビーラブ",
-    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあを屋敷から連れ出して、ご主人様にジャンブレで勝つともらえる。",
+    "description": "勝つたびに、与えたダメージの 35% だけ HP が回復する。めあにもらう（ぱすてるの常連さん用のハート）。",
     "cost": 6,
     "trigger": "winHeal",
     "percent": 35,
     "obtain": {
       "type": "event",
-      "eventId": "ev_mea_duel"
+      "eventId": "ev_mea_charm"
     }
   },
   {
     "id": "ab_isshou",
     "name": "一生のお願い",
-    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんの彼氏になるともらえる。",
+    "description": "1バトルに1回、倒れるはずのダメージを耐え、HP が最大の 50% まで回復する。なーちゃんにもらう（すぴかのガチャのシークレット）。",
     "cost": 6,
     "trigger": "lastStand",
     "percent": 50,
     "obtain": {
       "type": "event",
-      "eventId": "ev_nana_couple"
+      "eventId": "ev_nana_charm"
     }
   },
   {

@@ -168,7 +168,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 確かめに行って全部やりきると彼女になり一生のお願いをもらう()
+        public void 確かめに行って全部やりきると彼女になる()
         {
             var session = NanaSession(29, 45, "met_nana", "lime_nana");
             var call = session.InviteDate("nana");
@@ -192,6 +192,9 @@ namespace JeanKenChan.Tests
             NextDay(session, 35);
             Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "理由を聞くまではメイドの日は来ない");
             NextDay(session, 36);
+            Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_charm"), "チャームが先");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_isshou"), Is.True, "チャーム「一生のお願い」");
+            NextDay(session, 37);
             Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_why"));
 
             NextDay(session, 38);
@@ -222,7 +225,6 @@ namespace JeanKenChan.Tests
             var night = session.EndDay();
             Assert.That(night.Event.Event.Id, Is.EqualTo("ev_nana_couple"));
             Assert.That(session.Progress.Flags.Contains("couple_nana"), Is.True);
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_isshou"), Is.True, "チャーム「一生のお願い」");
         }
 
         [Test]

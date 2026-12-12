@@ -46,8 +46,13 @@
       "id": "p7",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "これ、あげる。ジャケッチに付けといて。",
+      "text": "前にあげたチャームの一生のお願い、今ので使っちゃった。",
       "se": "se_exp_up"
+    },
+    {
+      "id": "p7b",
+      "speaker": "player",
+      "text": "いいよ。いちばんいい使い方だ。"
     },
     {
       "id": "p8",

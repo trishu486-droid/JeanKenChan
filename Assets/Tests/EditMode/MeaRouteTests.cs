@@ -137,7 +137,18 @@ namespace JeanKenChan.Tests
             Assert.That(duel.Event.BattleEnemyId, Is.EqualTo("en_master"));
             Assert.That(session.FinishBattle(duel.Event, true).Dialogue.Id, Is.EqualTo("dlg_mea_duel_win"));
             Assert.That(session.Progress.Flags.Contains("couple_mea"), Is.True);
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_heavylove"), Is.True, "チャーム「ヘビーラブ」");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_heavylove"), Is.False, "ヘビーラブは4週目からのデートでもらう");
+        }
+
+        [Test]
+        public void 四週目からデンキ街のデートでヘビーラブをもらう()
+        {
+            var session = MeaSession(21, 10, "lime_mea");
+            Assert.That(DateAt(session.ReadyToAct(), "denkigai").Event, Is.Null, "3週目まではふつうのデート");
+            NextDay(session, 22);
+            var charm = DateAt(session.ReadyToAct(), "denkigai");
+            Assert.That(charm.Event.Id, Is.EqualTo("ev_mea_charm"));
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_heavylove"), Is.True);
         }
 
         [Test]

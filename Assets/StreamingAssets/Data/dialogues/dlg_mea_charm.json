@@ -1,0 +1,85 @@
+{
+  "id": "dlg_mea_charm",
+  "nodes": [
+    {
+      "id": "c1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、ちょっと手、出して。",
+      "background": "denkigai"
+    },
+    {
+      "id": "c2",
+      "speaker": "player",
+      "text": "なんだよ、急に。"
+    },
+    {
+      "id": "c3",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "はい。ハートのチャーム。"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "……でかくないか、これ。"
+    },
+    {
+      "id": "c5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ぱすてるの、常連さん用のやつ。ほんとは十回通わないと、もらえないんだよ。"
+    },
+    {
+      "id": "c6",
+      "speaker": "player",
+      "text": "いいのか、勝手に。"
+    },
+    {
+      "id": "c7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "いいの。わたしの分を、あげるんだから。"
+    },
+    {
+      "id": "c8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "ちゃんとジャケッチに付けてね。外したら、すぐ分かるから。",
+      "choices": [
+        {
+          "text": "ありがとう。付けとく",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "mea": 5
+            }
+          }
+        },
+        {
+          "text": "……重いな",
+          "next": "h1",
+          "effects": {
+            "affection": {
+              "mea": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。ずーっとね。",
+      "end": true
+    },
+    {
+      "id": "h1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "重いよ。めあの愛だもん。",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dlg_nana_charm",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お兄さん、見て。すぴかのガチャ。",
+      "background": "anime_shop"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "またガチャか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "serious",
+      "text": "いいから、見てて。……えいっ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "なんか、すごいの出たのか。"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "シークレット。すぴかの「一生のお願い」のチャーム。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "一生のお願い？"
+    },
+    {
+      "id": "n8",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "すぴかが一回だけ使える魔法なの。どんなピンチでも、一回だけ、ひっくり返せるんだ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "これ、お兄さんにあげる。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "いいのか。シークレットなんだろ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。これはほんとに本物だよ。出たとこ、見てたでしょ。",
+      "choices": [
+        {
+          "text": "ありがとう。大事にする",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "nana": 5
+            }
+          }
+        },
+        {
+          "text": "一生のお願い、何に使うんだ？",
+          "next": "k1",
+          "effects": {
+            "affection": {
+              "nana": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "使うのは、ここぞってときだからね。",
+      "end": true
+    },
+    {
+      "id": "k1",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "それは、まだ秘密。"
+    },
+    {
+      "id": "k2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "いつか、言うかも。",
+      "end": true
+    }
+  ]
+}

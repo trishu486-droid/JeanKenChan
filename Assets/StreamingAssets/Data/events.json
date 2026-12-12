@@ -3043,6 +3043,44 @@
     }
   },
   {
+    "id": "ev_nana_charm",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "nana",
+    "place": "anime_shop",
+    "dayMin": 22,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_nana"
+      ],
+      "flagsForbidden": [
+        "nana_charm"
+      ],
+      "affectionMin": null
+    },
+    "priority": 80,
+    "dialogueId": "dlg_nana_charm",
+    "effects": {
+      "setFlags": [
+        "nana_charm"
+      ],
+      "affection": {
+        "nana": 4
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 6
+        }
+      ],
+      "stamina": 10,
+      "grantAbilities": [
+        "ab_isshou"
+      ]
+    }
+  },
+  {
     "id": "ev_nana_why",
     "type": "romance",
     "heroine": "nana",
@@ -3422,9 +3460,6 @@
         {
           "exp": 13
         }
-      ],
-      "grantAbilities": [
-        "ab_isshou"
       ]
     }
   },
@@ -3589,6 +3624,44 @@
     "repeatable": true,
     "dialogueId": "dlg_mea_absent",
     "effects": {}
+  },
+  {
+    "id": "ev_mea_charm",
+    "type": "romance",
+    "timing": "date",
+    "heroine": "mea",
+    "place": "denkigai",
+    "dayMin": 22,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "lime_mea"
+      ],
+      "flagsForbidden": [
+        "mea_charm"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_mea_charm",
+    "effects": {
+      "setFlags": [
+        "mea_charm"
+      ],
+      "affection": {
+        "mea": 4
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 6
+        }
+      ],
+      "stamina": 10,
+      "grantAbilities": [
+        "ab_heavylove"
+      ]
+    }
   },
   {
     "id": "ev_mea_dog",
@@ -3879,9 +3952,6 @@
         {
           "exp": 13
         }
-      ],
-      "grantAbilities": [
-        "ab_heavylove"
       ]
     },
     "onLose": {
