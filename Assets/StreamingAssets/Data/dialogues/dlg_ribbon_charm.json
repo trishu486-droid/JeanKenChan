@@ -2,21 +2,36 @@
   "id": "dlg_ribbon_charm",
   "nodes": [
     {
-      "id": "a1",
-      "speaker": "ribbon",
-      "expression": "normal",
-      "text": "ねえ。"
+      "id": "c1",
+      "speaker": "player",
+      "text": "お、りぼん。クレーンゲームやってるのか。"
     },
     {
-      "id": "a1b",
+      "id": "c2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "休憩中。……見てて。"
+    },
+    {
+      "id": "c3",
+      "timePass": true
+    },
+    {
+      "id": "c4",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "取れた。"
+    },
+    {
+      "id": "c5",
       "speaker": "player",
-      "text": "どうした？"
+      "text": "2個いっぺんにか。すごいな。"
     },
     {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "これ、あげる。"
+      "text": "……これ、あげる。"
     },
     {
       "id": "a3",
@@ -27,7 +42,7 @@
       "id": "a4",
       "speaker": "ribbon",
       "expression": "troubled",
-      "text": "クレーンで取った。2個、取れたから。",
+      "text": "2個取れたし。ひとつ、あまるから。",
       "choices": [
         {
           "text": "ありがとう。大事にする",
