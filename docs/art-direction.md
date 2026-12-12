@@ -232,7 +232,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）
 - イメージカラー：紺
 - ワンポイント：大きめの黒縁の伊達メガネ（変装）。山場の解決で外す
-- 10歳のころの服は、案A（大会の服）と案B（ふだんの服）の2つ。両方作って見比べて、使う方を young_normal にする。10歳のころの絵は、家で昔の動画を見る回想（dlg_inoue_past）にだけ出る。回想の背景は白黒（flashback_arena。今の arena を白黒にして、まわりを暗くした）。
+- 10歳のころの服は、ふつうの夏の私服（ゼッケンなし）。10歳のころの絵は、家で昔の動画を見る回想（dlg_inoue_past）にだけ出る。回想の背景は白黒（flashback_arena。今の arena を白黒にして、まわりを暗くした）。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -246,16 +246,10 @@ Character: a pretty 20-year-old university student with a cool, dry personality 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-**10歳のころ・案A 大会の服（10年前の回想）：通常の立ち絵を貼って（young_normal）**
+**10歳のころ（10年前の回想）：通常の立ち絵を貼って（young_normal）**
 
 ```
-Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much shorter, a round, childlike face with soft cheeks, and small, young proportions. The same glossy straight black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. Change her outfit completely (nothing from the adult outfit remains: no cardigan, no tights, no loafers). A cute, neat original kids' tournament outfit for a final match on stage: a navy and white sailor-style one-piece dress with a wide white sailor collar trimmed with a thin navy line, a big navy ribbon at the chest, short puffed sleeves, and a knee-length pleated skirt; a small white cloth number bib pinned on the front with safety pins (a plain number only); white knee-high socks and navy strap shoes. A small round star-shaped charm hanging from her wrist strap. A serious, focused face, looking straight ahead, standing straight with her hands at her sides. No logos, no other readable text. Plain solid light gray background.
-```
-
-**10歳のころ・案B ふだんの服（10年前の回想）：通常の立ち絵を貼って（young_normal）**
-
-```
-Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much shorter, a round, childlike face with soft cheeks, and small, young proportions. The same glossy straight black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. Change her outfit completely (nothing from the adult outfit remains: no cardigan, no tights, no loafers). Neat, well-kept everyday clothes that a careful parent picked out: a navy jumper skirt (pinafore dress) with wide shoulder straps and two small white buttons, worn over a white short-sleeved blouse with a round Peter Pan collar; white frilled ankle socks and shiny black patent leather strap shoes. A small white cloth number bib pinned on the front with safety pins (a plain number only), as she is at a tournament. A small round star-shaped charm hanging from her wrist strap. A serious, focused face, looking straight ahead, standing straight with her hands at her sides. No logos, no other readable text. Plain solid light gray background.
+Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much shorter, a round, childlike face with soft cheeks, and small, young proportions. The same glossy straight black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. Change her outfit completely (nothing from the adult outfit remains: no cardigan, no tights, no loafers). Ordinary, casual summer clothes a 10-year-old girl would wear on a day out: a navy and white horizontal-striped short-sleeved T-shirt, a light-blue denim skirt just above the knees, white ankle socks, and navy canvas sneakers. A small round star-shaped charm hanging from her wrist strap. No number bib, no name tag, no badge, nothing pinned on her clothes. A serious, focused face, looking straight ahead, standing straight with her hands at her sides. No logos, no readable text. Plain solid light gray background.
 ```
 
 **10歳のころの笑顔：上の10歳のころの絵を作った会話で（young_smile）**
