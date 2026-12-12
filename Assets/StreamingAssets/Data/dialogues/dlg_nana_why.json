@@ -1,0 +1,108 @@
+{
+  "id": "dlg_nana_why",
+  "nodes": [
+    {
+      "id": "y1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あ、すぴかの新しいポスター。",
+      "background": "anime_shop"
+    },
+    {
+      "id": "y2",
+      "speaker": "player",
+      "text": "前に見せてた、限定アクスタのアニメか。"
+    },
+    {
+      "id": "y3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "うん。『まじかる☆すぴか』。"
+    },
+    {
+      "id": "y4",
+      "speaker": "player",
+      "text": "そういえば、あのアクスタ。本物じゃなかったんだろ。"
+    },
+    {
+      "id": "y5",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "……ばれてた？"
+    },
+    {
+      "id": "y6",
+      "speaker": "player",
+      "text": "台紙のロゴ、ゆがんでたからな。"
+    },
+    {
+      "id": "y7",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "あはは。フリマで買ったの。本物は抽選で、100個だけだったから。"
+    },
+    {
+      "id": "y8",
+      "speaker": "player",
+      "text": "なんで、そこまでほしいんだ。"
+    },
+    {
+      "id": "y9",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "あたし、小さいころも入院してたんだ。けっこう長く。"
+    },
+    {
+      "id": "y10",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "病室のテレビで、毎週すぴかを見てた。すぴかってね、ふだんはメイドカフェで働いてる女の子なの。"
+    },
+    {
+      "id": "y11",
+      "speaker": "player",
+      "text": "それで、メイドか。"
+    },
+    {
+      "id": "y12",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。お客さんを笑顔にして、困ってる人がいたら、変身して助けに行くの。"
+    },
+    {
+      "id": "y13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "元気になったら、あんなふうになりたいって、ずっと思ってた。"
+    },
+    {
+      "id": "y14",
+      "speaker": "player",
+      "text": "ナンバーワンメイドの話も、そこからか。"
+    },
+    {
+      "id": "y15",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "……うん。なりたいものを言ってたら、いつの間にか、なったことになってた。"
+    },
+    {
+      "id": "y16",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "アクスタの抽選の日も、入院してて行けなかったんだ。だから、ずっとほしいまんま。"
+    },
+    {
+      "id": "y17",
+      "speaker": "player",
+      "text": "じゃあ、両方やるか。メイドも、本物のアクスタも。"
+    },
+    {
+      "id": "y18",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。まずは、メイドから。ぱすてるに、一日だけ働かせてって頼んでみる。",
+      "end": true
+    }
+  ]
+}

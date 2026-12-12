@@ -186,31 +186,39 @@ namespace JeanKenChan.Tests
             Assert.That(me, Is.Not.Null, "決勝の相手は主人公（今の装備）");
             Assert.That(session.FinishBattle(cup, false).Dialogue.Id, Is.EqualTo("dlg_nana_cup_lose"));
 
-            // やりきる1：メイドになる（めあが出る水曜だけ。めあのサイン入りチェキ）
+            // 前段：アニメショップで、すぴかとメイドの理由を聞く（聞くまでメイドの日は来ない）
             NextDay(session, 34);
             Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "火曜はめあがいない");
             NextDay(session, 35);
-            var work = DateAt(session, "maid_cafe");
-            Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
-            Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
-
-            // やりきる2：わらしべ長者（チェキ → しゃるのステッカー → オタクの限定アクスタ）
+            Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "理由を聞くまではメイドの日は来ない");
             NextDay(session, 36);
-            Assert.That(DateAt(session, "street_square").Event.Id, Is.EqualTo("ev_nana_trade_shal"));
-            NextDay(session, 37);
-            Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
-            Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.True);
-            Assert.That(session.EndDay().Event, Is.Null, "まだ全部やりきっていない");
+            Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_why"));
 
             NextDay(session, 38);
             var again = session.ChooseArea("street_square").Result;
             Assert.That(again.Event.Id, Is.EqualTo("ev_nana_cup_6"), "負けたら次の土曜にまた出る（大会の前の日）");
             Assert.That(session.FinishBattle(again, true).Dialogue.Id, Is.EqualTo("dlg_nana_cup_win"));
             Assert.That(session.Progress.Flags.Contains("nana_cup_won"), Is.True);
-            Assert.That(session.EndDay().Event, Is.Null, "山場（一生のお願い）は7週目から");
 
+            // やりきる1：メイドになる（めあが出る水曜だけ。めあのサイン入りチェキ）
+            NextDay(session, 42);
+            var work = DateAt(session, "maid_cafe");
+            Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
+            Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
+
+            // やりきる2：限定アクスタを持つオタクとジャンブレ（負けたら次のデートでもう一度）
             NextDay(session, 43);
-            session.Visit("gym_bench");
+            var otaku = DateAt(session, "anime_shop");
+            Assert.That(otaku.Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
+            Assert.That(session.FinishBattle(otaku, false).Dialogue.Id, Is.EqualTo("dlg_nana_trade_otaku_lose"));
+            Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.False);
+            Assert.That(session.EndDay().Event, Is.Null, "まだ全部やりきっていない");
+
+            NextDay(session, 44);
+            var otaku2 = DateAt(session, "anime_shop");
+            Assert.That(otaku2.Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
+            Assert.That(session.FinishBattle(otaku2, true).Dialogue.Id, Is.EqualTo("dlg_nana_trade_otaku_win"));
+            Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.True);
             var night = session.EndDay();
             Assert.That(night.Event.Event.Id, Is.EqualTo("ev_nana_couple"));
             Assert.That(session.Progress.Flags.Contains("couple_nana"), Is.True);

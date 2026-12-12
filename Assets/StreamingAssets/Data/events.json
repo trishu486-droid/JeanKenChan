@@ -3043,6 +3043,41 @@
     }
   },
   {
+    "id": "ev_nana_why",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "anime_shop",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "nana_why_heard"
+      ],
+      "affectionMin": null
+    },
+    "priority": 70,
+    "dialogueId": "dlg_nana_why",
+    "effects": {
+      "setFlags": [
+        "nana_why_heard"
+      ],
+      "affection": {
+        "nana": 4
+      },
+      "train": [
+        {
+          "hand": "choki",
+          "exp": 6
+        }
+      ],
+      "stamina": 10
+    }
+  },
+  {
     "id": "ev_nana_maid_work",
     "type": "romance",
     "heroine": "nana",
@@ -3052,7 +3087,8 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "nana_hospital"
+        "nana_hospital",
+        "nana_why_heard"
       ],
       "flagsForbidden": [
         "nana_maid_done"
@@ -3082,41 +3118,6 @@
     ]
   },
   {
-    "id": "ev_nana_trade_shal",
-    "type": "romance",
-    "heroine": "nana",
-    "timing": "date",
-    "place": "street_square",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "nana_item_cheki"
-      ],
-      "flagsForbidden": [
-        "nana_item_sticker"
-      ],
-      "affectionMin": null
-    },
-    "priority": 60,
-    "dialogueId": "dlg_nana_trade_shal",
-    "effects": {
-      "setFlags": [
-        "nana_item_sticker"
-      ],
-      "affection": {
-        "nana": 4
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 6
-        }
-      ],
-      "stamina": 10
-    }
-  },
-  {
     "id": "ev_nana_trade_otaku",
     "type": "romance",
     "heroine": "nana",
@@ -3126,7 +3127,7 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "nana_item_sticker"
+        "nana_maid_done"
       ],
       "flagsForbidden": [
         "nana_goods_done"
@@ -3134,8 +3135,15 @@
       "affectionMin": null
     },
     "priority": 60,
+    "repeatable": true,
     "dialogueId": "dlg_nana_trade_otaku",
+    "battle": "en_otaku",
+    "winDialogueId": "dlg_nana_trade_otaku_win",
+    "loseDialogueId": "dlg_nana_trade_otaku_lose",
     "effects": {
+      "stamina": -10
+    },
+    "onWin": {
       "setFlags": [
         "nana_goods_done"
       ],
@@ -3144,11 +3152,23 @@
       },
       "train": [
         {
+          "exp": 3
+        },
+        {
           "hand": "gu",
-          "exp": 6
+          "exp": 4
         }
-      ],
-      "stamina": 10
+      ]
+    },
+    "onLose": {
+      "affection": {
+        "nana": 1
+      },
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
     }
   },
   {

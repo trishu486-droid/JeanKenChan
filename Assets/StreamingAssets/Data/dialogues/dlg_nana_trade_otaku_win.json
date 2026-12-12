@@ -1,0 +1,42 @@
+{
+  "id": "dlg_nana_trade_otaku_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "otaku",
+      "expression": "angry",
+      "text": "む、無念。……約束は約束でござる。持っていくがよい。"
+    },
+    {
+      "id": "w2",
+      "notice": true,
+      "text": "本物の限定アクスタを手に入れた",
+      "se": "se_exp_up"
+    },
+    {
+      "id": "w3",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "ほんとに、本物だ。"
+    },
+    {
+      "id": "w4",
+      "speaker": "otaku",
+      "expression": "normal",
+      "text": "大事にするでござるよ。"
+    },
+    {
+      "id": "w5",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。"
+    },
+    {
+      "id": "w6",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "お兄さん、ありがと。……ずっと、ほしかったんだ。",
+      "end": true
+    }
+  ]
+}

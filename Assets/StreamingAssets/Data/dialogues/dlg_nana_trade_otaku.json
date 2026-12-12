@@ -5,62 +5,58 @@
       "id": "o1",
       "speaker": "nana",
       "expression": "surprised",
-      "text": "あ、あの人。ペンライト持ってる人。",
+      "text": "あ。",
       "background": "anime_shop"
     },
     {
       "id": "o2",
-      "speaker": "nana",
-      "expression": "surprised",
-      "text": "あっ、『まじかる☆すぴか』の限定アクスタ。本物だ。"
+      "speaker": "player",
+      "text": "どうした？"
     },
     {
       "id": "o3",
-      "speaker": "otaku",
-      "expression": "grin",
-      "text": "フッ。世界に100個しかない一品でござる。譲る気は、毛頭ないでござるよ。"
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あの人のかばん。すぴかの限定アクスタ。……本物だ。"
     },
     {
       "id": "o4",
-      "speaker": "nana",
-      "expression": "normal",
-      "text": "これと、交換してくれない？"
+      "speaker": "player",
+      "text": "ほんとだ。ちょっと、聞いてくる。"
     },
     {
       "id": "o5",
-      "speaker": "nana",
-      "expression": "serious",
-      "text": "るんちゃんの、非売品のステッカー。"
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "フッ。お目が高い。世界に100個しかない一品でござる。"
     },
     {
       "id": "o6",
-      "speaker": "otaku",
-      "expression": "angry",
-      "text": "な、なななな！　るんたんの、ライブ取材限定ステッカー!?　なぜそれを!?"
+      "speaker": "player",
+      "text": "それ、ゆずってもらえないか。こいつ、ずっと探してたんだ。"
     },
     {
       "id": "o7",
       "speaker": "otaku",
-      "expression": "grin",
-      "text": "くっ。持ってけでござる！"
+      "expression": "normal",
+      "text": "譲る気は毛頭ないでござる。……と言いたいところだが。"
     },
     {
       "id": "o8",
-      "notice": true,
-      "text": "本物の限定アクスタを手に入れた",
-      "se": "se_exp_up"
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "拙者にジャンブレで勝てたら、考えてやってもよいでござるよ。"
     },
     {
       "id": "o9",
       "speaker": "nana",
-      "expression": "tearsmile",
-      "text": "ほんとに、本物だ。"
+      "expression": "serious",
+      "text": "お兄さん。"
     },
     {
       "id": "o10",
-      "speaker": "nana",
-      "expression": "smile",
-      "text": "チェキが、ステッカーになって、アクスタになった。わらしべ長者みたい。",
+      "speaker": "player",
+      "text": "ああ。やるよ。",
       "end": true
     }
   ]

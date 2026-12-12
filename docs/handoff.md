@@ -756,6 +756,11 @@ if (!end.HasNextDay) { 夏休みおわり }
 - `dlg_mea_mother` で病室に入るところに `se_door_open` を付けた。病院の引き戸の「がらがら」の音があれば、あとで差し替えたい
 - るいへの電話（`dlg_run_noanswer`）は、選択肢を無くして「出ないな」だけにした
 
+### 57. なーちゃんの限定アクスタを、オタクとのジャンブレで手に入れるようにした（2026-12-12。クラウド側）
+- めあのサイン入りチェキを交換に出すのはやめた（チェキは、メイドの日の思い出としてなーちゃんが持っている）。`ev_nana_trade_shal` と `dlg_nana_trade_shal` は消した
+- 新しいデートのイベント `ev_nana_why`（アニメショップ。`dlg_nana_why`）：アクスタを探す理由と、メイドになりたい理由を話す。これを聞くまでメイドの日（`ev_nana_maid_work`）は起きない
+- `ev_nana_trade_otaku` は、**デートの中でバトルが起きるイベント**になった（アニメショップ。`battle: en_otaku`、勝ち `dlg_nana_trade_otaku_win`／負け `dlg_nana_trade_otaku_lose`。負けたら次のアニメショップのデートでもう一度）。**デートのイベントでバトルがあるのはこれが初めて**なので、デートの会話のあとにバトルへ進み、勝ち負けの会話を出すところを確かめてほしい（Core では `GoOnDate` の結果に `HasBattle` が立ち、`FinishBattle` で進む）
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
