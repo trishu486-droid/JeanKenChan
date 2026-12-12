@@ -1,0 +1,72 @@
+{
+  "id": "dlg_fly_dawn",
+  "nodes": [
+    {
+      "id": "d1",
+      "speaker": "player",
+      "text": "もう、こんな時間か。",
+      "background": "touge"
+    },
+    {
+      "id": "d2",
+      "speaker": "fly",
+      "text": "話しこんじまったな。……見ろ、東。",
+      "expression": "normal"
+    },
+    {
+      "id": "d3",
+      "timePass": "yawn"
+    },
+    {
+      "id": "d4",
+      "speaker": "player",
+      "text": "空、白くなってきた。"
+    },
+    {
+      "id": "d5",
+      "speaker": "fly",
+      "text": "峠で朝まで残ってたの、久しぶりだ。",
+      "expression": "smile"
+    },
+    {
+      "id": "d6",
+      "speaker": "player",
+      "text": "一限、絶対寝るな、これ。"
+    },
+    {
+      "id": "d7",
+      "speaker": "fly",
+      "text": "寝とけ寝とけ。",
+      "expression": "grin"
+    },
+    {
+      "id": "d8",
+      "speaker": "fly",
+      "text": "……これ、持ってけ。",
+      "expression": "normal"
+    },
+    {
+      "id": "d9",
+      "speaker": "player",
+      "text": "なんだ、これ。"
+    },
+    {
+      "id": "d10",
+      "speaker": "fly",
+      "text": "お守りだ。夜明けまで付き合ったやつにやることにしてる。",
+      "expression": "smirk"
+    },
+    {
+      "id": "d11",
+      "speaker": "player",
+      "text": "何人目だよ。"
+    },
+    {
+      "id": "d12",
+      "speaker": "fly",
+      "text": "お前が一人目だ。",
+      "expression": "grin",
+      "end": true
+    }
+  ]
+}

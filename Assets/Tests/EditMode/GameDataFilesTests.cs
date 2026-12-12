@@ -1036,7 +1036,7 @@ namespace JeanKenChan.Tests
 
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_star"), "1回目は流れ星を楽しむ（曜日は問わない）");
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_light"), "2回目は土曜の夜に光る物の話");
-            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "土曜でなければ光る物は見に行けない");
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.Not.EqualTo("ev_fly_ufo"), "土曜でなければ光る物は見に行けない");
 
             SkipTo(session, 17); // 土曜
             Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_ufo"), "土曜の夜に、おじさんと UFO");
@@ -1044,7 +1044,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("met_koyama"), Is.True);
 
             SkipTo(session, 24);
-            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.EqualTo("ev_fly_talk"), "それ以降は起きない");
+            Assert.That(session.ReadyToAct().Visit("touge").Event.Id, Is.Not.EqualTo("ev_fly_ufo"), "それ以降は起きない");
         }
 
         [Test]

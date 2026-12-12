@@ -3,48 +3,70 @@
   "nodes": [
     {
       "id": "n1",
-      "speaker": "aki",
-      "expression": "grin",
-      "text": "よう。朝飯、まだだろ。パン買ってきた。",
-      "background": "room"
+      "speaker": "player",
+      "text": "あき？　ベンチで何書いてんだ。",
+      "background": "street_square"
     },
     {
       "id": "n2",
-      "speaker": "player",
-      "text": "勝手に上がってくんなよ。"
+      "speaker": "aki",
+      "text": "よう。見りゃ分かるだろ。広場の勝負、メモってんの。",
+      "expression": "grin"
     },
     {
       "id": "n3",
-      "speaker": "aki",
-      "expression": "normal",
-      "text": "次のカップの相手、まとめといた。ほら。"
-    },
-    {
-      "id": "n4",
       "speaker": "player",
       "text": "（付箋だらけのノートだ。……最初のページだけ、ちぎれてる）"
     },
     {
+      "id": "n4",
+      "speaker": "aki",
+      "text": "ほら、あそこのおっさん。三本勝負の最初は、パーしか出さねえ。",
+      "expression": "normal"
+    },
+    {
       "id": "n5",
       "speaker": "player",
-      "text": "最初のページ、どうしたんだ。"
+      "text": "そんなの分かるのか。"
     },
     {
       "id": "n6",
       "speaker": "aki",
-      "expression": "serious",
-      "text": "……ああ、それな。書き損じ。"
+      "text": "先週から数えて、十一回中十一回。",
+      "expression": "normal"
     },
     {
       "id": "n7",
       "speaker": "player",
-      "text": "お前、書き損じたら二重線で消すタイプだろ。"
+      "text": "……ヒマなのか？"
     },
     {
       "id": "n8",
       "speaker": "aki",
+      "text": "研究って言え。",
+      "expression": "grin"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "最初のページ、どうしたんだ。ちぎれてるけど。"
+    },
+    {
+      "id": "n10",
+      "speaker": "aki",
+      "text": "……ああ、それな。書き損じ。",
+      "expression": "serious"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "お前、書き損じたら二重線で消すタイプだろ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "aki",
+      "text": "細けえな。ほら、おっさんの番だ。見とけ。",
       "expression": "grin",
-      "text": "細けえな。いいから食え。メロンパンとカレーパン、どっちだ。",
       "end": true
     }
   ]

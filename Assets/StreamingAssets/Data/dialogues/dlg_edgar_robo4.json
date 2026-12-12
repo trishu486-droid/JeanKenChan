@@ -1,0 +1,67 @@
+{
+  "id": "dlg_edgar_robo4",
+  "nodes": [
+    {
+      "id": "m1",
+      "speaker": "edgar",
+      "text": "来たネ。今日のロボ、本気モードヨ。",
+      "background": "junk_shop",
+      "expression": "happy"
+    },
+    {
+      "id": "m2",
+      "speaker": "player",
+      "text": "本気モード。"
+    },
+    {
+      "id": "m3",
+      "speaker": "edgar",
+      "text": "君がこの店で出した手、全部覚えてる。クセ、読むヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "m4",
+      "speaker": "player",
+      "text": "（それ、あきのノートと同じことしてないか）"
+    },
+    {
+      "id": "m5",
+      "timePass": "crash"
+    },
+    {
+      "id": "m6",
+      "speaker": "player",
+      "text": "……負けた。三回続けて。"
+    },
+    {
+      "id": "m7",
+      "speaker": "edgar",
+      "text": "やったネ！　ロボ、初めて勝ったヨ！",
+      "expression": "happy"
+    },
+    {
+      "id": "m8",
+      "speaker": "edgar",
+      "text": "君、二回勝つと、次は同じ手を出すネ。気をつけたほうがいいヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "m9",
+      "speaker": "player",
+      "text": "機械に言われると、へこみますね。"
+    },
+    {
+      "id": "m10",
+      "speaker": "edgar",
+      "text": "練習相手のお礼。ジャケッチ、出して。技、ひとつ入れとくヨ。",
+      "expression": "happy"
+    },
+    {
+      "id": "m11",
+      "speaker": "edgar",
+      "text": "ロボが君から覚えた動き、技にした。君のための技ネ。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

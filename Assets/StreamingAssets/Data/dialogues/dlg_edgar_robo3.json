@@ -1,0 +1,74 @@
+{
+  "id": "dlg_edgar_robo3",
+  "nodes": [
+    {
+      "id": "f1",
+      "speaker": "player",
+      "text": "あれ。ロボに、顔が描いてある。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "f2",
+      "speaker": "edgar",
+      "text": "描いたヨ。顔がないと、さびしいでしょ。",
+      "expression": "happy"
+    },
+    {
+      "id": "f3",
+      "speaker": "player",
+      "text": "目が三つありますけど。"
+    },
+    {
+      "id": "f4",
+      "speaker": "edgar",
+      "text": "真ん中がカメラ。今度は前向きネ。",
+      "expression": "normal"
+    },
+    {
+      "id": "f5",
+      "speaker": "player",
+      "text": "両側のは？"
+    },
+    {
+      "id": "f6",
+      "speaker": "edgar",
+      "text": "かざり。",
+      "expression": "happy"
+    },
+    {
+      "id": "f7",
+      "speaker": "player",
+      "text": "……かざりなんですね。"
+    },
+    {
+      "id": "f8",
+      "speaker": "edgar",
+      "text": "ぼくのふるさとじゃ、目が多い顔はお守りネ。よく見える、って意味。",
+      "expression": "normal"
+    },
+    {
+      "id": "f9",
+      "speaker": "edgar",
+      "text": "でも、まだ足りない。手を見てから出すの、間に合わないヨ。0.1秒、遅い。",
+      "expression": "serious"
+    },
+    {
+      "id": "f10",
+      "speaker": "player",
+      "text": "じゃあ、どうするんですか。"
+    },
+    {
+      "id": "f11",
+      "speaker": "edgar",
+      "text": "出す前に分かればいい。……むずかしいネ。",
+      "expression": "serious"
+    },
+    {
+      "id": "f12",
+      "speaker": "edgar",
+      "text": "今日はここまで。また来てネ。",
+      "expression": "happy",
+      "end": true
+    }
+  ]
+}

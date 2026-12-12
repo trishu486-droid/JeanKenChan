@@ -1,0 +1,85 @@
+{
+  "id": "dlg_aki_old",
+  "nodes": [
+    {
+      "id": "o1",
+      "speaker": "player",
+      "text": "あき、それ……ジャケッチ、古い型だよな。",
+      "background": "street_square"
+    },
+    {
+      "id": "o2",
+      "speaker": "aki",
+      "text": "ああ。小学生のとき、買ってもらったやつ。",
+      "expression": "normal"
+    },
+    {
+      "id": "o3",
+      "speaker": "player",
+      "text": "新しいの、出てるだろ。"
+    },
+    {
+      "id": "o4",
+      "speaker": "aki",
+      "text": "新しいのは、なんか気に入らねえ。",
+      "expression": "grin"
+    },
+    {
+      "id": "o5",
+      "speaker": "player",
+      "text": "理由になってないぞ。"
+    },
+    {
+      "id": "o6",
+      "speaker": "aki",
+      "text": "……決勝、これ付けて出たんだよ。負けたまんま、しまっとけなくてさ。",
+      "expression": "normal"
+    },
+    {
+      "id": "o7",
+      "speaker": "aki",
+      "text": "中に技がひとつ、残ってんだ。あのとき出しそびれたやつ。",
+      "expression": "normal"
+    },
+    {
+      "id": "o8",
+      "speaker": "player",
+      "text": "出しそびれた？"
+    },
+    {
+      "id": "o9",
+      "speaker": "aki",
+      "text": "最初の三回で終わったからな。使う前に。",
+      "expression": "serious"
+    },
+    {
+      "id": "o10",
+      "speaker": "aki",
+      "text": "お前のに移しとく。ジャケッチ貸せ。",
+      "expression": "grin"
+    },
+    {
+      "id": "o11",
+      "speaker": "player",
+      "text": "いいのかよ。大事なやつだろ。"
+    },
+    {
+      "id": "o12",
+      "speaker": "aki",
+      "text": "しまっといても、出せねえだろ。決勝まで行ったら、ちゃんと出せよ。",
+      "expression": "normal"
+    },
+    {
+      "id": "o13",
+      "speaker": "player",
+      "text": "……行けたらな。"
+    },
+    {
+      "id": "o14",
+      "speaker": "aki",
+      "text": "行くんだよ。",
+      "expression": "smile",
+      "end": true
+    }
+  ]
+}

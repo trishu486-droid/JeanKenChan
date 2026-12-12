@@ -15,7 +15,8 @@ namespace JeanKenChan.Tests
             session.Progress.SetCalendar(new GameCalendar(null, day, TimeSlot.Day));
             foreach (var flag in new[] { "prologue_done", "tutorial_done", "aki_guide_done", "town_tour_done", "met_inoue", "met_shal",
                 // デンキ街で先に起きる、ほかの子の出会いは済ませておく
-                "met_ribbon", "met_mea", "met_run", "met_wafu", "wafu_second", "knows_wafu_cafe", "met_fly" }.Concat(flags))
+                "met_ribbon", "met_mea", "met_run", "met_wafu", "wafu_second", "knows_wafu_cafe", "met_fly",
+                "wafu_side1", "wafu_side2", "wafu_side3", "wafu_side4", "wafu_side5" }.Concat(flags))
             {
                 session.Progress.Flags.Add(flag);
             }

@@ -1,4 +1,5 @@
 using JeanKenChan.Core;
+using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Progress;
 using NUnit.Framework;
 
@@ -25,34 +26,74 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void あきの話は朝のノートと夜の電話と本気の勝負の順で最後にチャームをもらう()
+        public void あきの話は駅前広場で5つ続いて最後にチャームをもらう()
         {
-            var session = SessionAt(10, "aki_check_told");
-            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_aki_note"));
+            var session = SessionAt(8, "aki_check_told", "met_fly", "met_shal");
+            Assert.That(session.BeginDay().Event?.Event.Id, Is.Not.EqualTo("ev_aki_note"), "朝の強制イベントではない");
+            Assert.That(session.ReadyToAct().Visit("street_square").Event.Id, Is.EqualTo("ev_aki_note"));
 
-            session.Progress.SetCalendar(new GameCalendar(null, 19));
-            session.ReadyToAct().Visit("gym_bench");
-            Assert.That(session.EndDay().Event?.Event.Id, Is.Not.EqualTo("ev_aki_past"), "夜の電話は20日目から");
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 9));
+            var spar = session.ReadyToAct().Visit("street_square");
+            Assert.That(spar.Event.Id, Is.EqualTo("ev_aki_spar"));
+            Assert.That(spar.BattleEnemyId, Is.EqualTo("en_street_regular"));
+            Assert.That(session.FinishBattle(spar, false).Dialogue.Id, Is.EqualTo("dlg_aki_spar_lose"));
+            Assert.That(session.Progress.Flags.Contains("aki_spar"), Is.True, "負けても先へ進む");
 
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 15));
+            Assert.That(session.ReadyToAct().Visit("street_square").Event.Id, Is.EqualTo("ev_aki_past"));
+
+            session.EndDay();
             session.Progress.SetCalendar(new GameCalendar(null, 20));
-            session.ReadyToAct().Visit("gym_bench");
-            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_aki_past"));
+            Assert.That(session.ReadyToAct().Visit("street_square").Event.Id, Is.EqualTo("ev_aki_old"));
 
-            session.Progress.SetCalendar(new GameCalendar(null, 30));
-            var match = session.BeginDay();
-            Assert.That(match.Event.Event.Id, Is.EqualTo("ev_aki_match"));
-            Assert.That(match.Event.BattleEnemyId, Is.EqualTo("en_aki"));
-            Assert.That(match.SkipsAction, Is.True);
-            var lose = session.FinishBattle(match.Event, false);
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 28));
+            var match = session.ReadyToAct().Visit("street_square");
+            Assert.That(match.Event.Id, Is.EqualTo("ev_aki_match"));
+            Assert.That(match.BattleEnemyId, Is.EqualTo("en_aki"));
+            var lose = session.FinishBattle(match, false);
             Assert.That(lose.Dialogue.Id, Is.EqualTo("dlg_aki_match_lose"));
             Assert.That(session.Progress.OwnedAbilityIds, Does.Contain("ab_hatsute"), "負けてもチャームはもらえる");
         }
 
         [Test]
-        public void あきとの勝負は日曜には起きない()
+        public void 仲間の続きの話はどれも行動で5つ続く()
         {
-            var session = SessionAt(32, "aki_check_told", "aki_note", "aki_past"); // 32日目は日曜（カップの日）
-            Assert.That(session.BeginDay().Event?.Event.Id, Is.Not.EqualTo("ev_aki_match"));
+            var database = GameDataFilesTests.Load();
+            var chains = new[]
+            {
+                new[] { "ev_aki_note", "ev_aki_spar", "ev_aki_past", "ev_aki_old", "ev_aki_match" },
+                new[] { "ev_edgar_robo1", "ev_edgar_robo2", "ev_edgar_robo3", "ev_edgar_robo4", "ev_edgar_robo5" },
+                new[] { "ev_fly_coffee", "ev_fly_rematch", "ev_fly_sky", "ev_fly_dumped", "ev_fly_dawn" },
+                new[] { "ev_wafu_balloon", "ev_wafu_heat", "ev_wafu_rps", "ev_wafu_toyshop", "ev_wafu_name" },
+            };
+            foreach (var chain in chains)
+            {
+                for (var i = 0; i < chain.Length; i++)
+                {
+                    var def = database.Events[chain[i]];
+                    Assert.That(def.Timing, Is.EqualTo(EventTiming.Visit), def.Id + " は行動のイベント");
+                    Assert.That(def.Place, Is.Not.Null, def.Id);
+                    if (i > 0)
+                    {
+                        var before = database.Events[chain[i - 1]].Effects.SetFlags;
+                        Assert.That(def.Conditions.FlagsRequired, Does.Contain(before[0]), def.Id + " は前の話のあと");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void エドガーのロボの最後は盗難の調査のあと()
+        {
+            var session = SessionAt(20, "aki_check_told", "edgar_checked", "edgar_robo1", "edgar_robo2", "edgar_robo3", "edgar_robo4", "theft_news", "thief_kigurumi", "edgar_asked", "edgar_waited");
+            session.Progress.SetCalendar(new GameCalendar(null, 43));
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_found"));
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 44));
+            Assert.That(session.ReadyToAct().Visit("junk_shop").Event.Id, Is.EqualTo("ev_edgar_robo5"));
         }
 
         [Test]

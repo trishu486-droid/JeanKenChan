@@ -1,0 +1,40 @@
+{
+  "id": "dlg_fly_rematch_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "fly",
+      "text": "まだまだだな。",
+      "expression": "smirk"
+    },
+    {
+      "id": "l2",
+      "speaker": "player",
+      "text": "くそ、今のは読めなかった。"
+    },
+    {
+      "id": "l3",
+      "speaker": "fly",
+      "text": "読ませねえよ。……ジャケッチ、こっちよこせ。",
+      "expression": "grin"
+    },
+    {
+      "id": "l4",
+      "speaker": "player",
+      "text": "なんだよ。"
+    },
+    {
+      "id": "l5",
+      "speaker": "fly",
+      "text": "技、ひとつやる。おれが峠で考えたやつだ。",
+      "expression": "normal"
+    },
+    {
+      "id": "l6",
+      "speaker": "fly",
+      "text": "次は、これでおれに勝ってみろ。",
+      "expression": "smirk",
+      "end": true
+    }
+  ]
+}

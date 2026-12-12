@@ -1,0 +1,46 @@
+{
+  "id": "dlg_aki_spar",
+  "nodes": [
+    {
+      "id": "s1",
+      "speaker": "aki",
+      "text": "お、来たな。今日もいるぞ、パーのおっさん。",
+      "background": "street_square",
+      "expression": "normal"
+    },
+    {
+      "id": "s2",
+      "speaker": "player",
+      "text": "最初はパーの？"
+    },
+    {
+      "id": "s3",
+      "speaker": "aki",
+      "text": "そ。やってこいよ。最初の一手、もう分かってんだから。",
+      "expression": "grin"
+    },
+    {
+      "id": "s4",
+      "speaker": "player",
+      "text": "分かってても、こっちはグーが出そうなんだよ。"
+    },
+    {
+      "id": "s5",
+      "speaker": "aki",
+      "text": "知ってる。だから練習。",
+      "expression": "normal"
+    },
+    {
+      "id": "s6",
+      "speaker": "aki",
+      "text": "おっちゃん、こいつと一本頼むわ。",
+      "expression": "grin"
+    },
+    {
+      "id": "s7",
+      "speaker": "regular",
+      "text": "おう、あきの連れか。手加減しねえぞ。",
+      "end": true
+    }
+  ]
+}

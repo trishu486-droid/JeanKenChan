@@ -1,0 +1,74 @@
+{
+  "id": "dlg_fly_coffee",
+  "nodes": [
+    {
+      "id": "c1",
+      "speaker": "fly",
+      "text": "おう。ほらよ、缶コーヒー。",
+      "background": "touge",
+      "se": "se_can_open",
+      "expression": "smirk"
+    },
+    {
+      "id": "c2",
+      "speaker": "player",
+      "text": "……これ、いつもと味違うな。",
+      "se": "se_drink"
+    },
+    {
+      "id": "c3",
+      "speaker": "fly",
+      "text": "お、分かるか。",
+      "expression": "grin"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "いや、なんとなく。"
+    },
+    {
+      "id": "c5",
+      "speaker": "fly",
+      "text": "じゃあ当ててみろ。今日は三本買ってある。",
+      "expression": "smirk"
+    },
+    {
+      "id": "c6",
+      "timePass": true
+    },
+    {
+      "id": "c7",
+      "speaker": "player",
+      "text": "全部、同じ味に思えてきた。"
+    },
+    {
+      "id": "c8",
+      "speaker": "fly",
+      "text": "一本も当たんねえのかよ。",
+      "expression": "grin"
+    },
+    {
+      "id": "c9",
+      "speaker": "player",
+      "text": "フライは分かんのかよ。目つぶって。"
+    },
+    {
+      "id": "c10",
+      "speaker": "fly",
+      "text": "微糖、ブラック、カフェオレ。",
+      "expression": "smirk"
+    },
+    {
+      "id": "c11",
+      "speaker": "player",
+      "text": "……全部当たってる。"
+    },
+    {
+      "id": "c12",
+      "speaker": "fly",
+      "text": "毎晩飲んでりゃ、舌が覚える。カーブと同じだ。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

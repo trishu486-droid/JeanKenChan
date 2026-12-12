@@ -1,0 +1,70 @@
+{
+  "id": "dlg_wafu_rps",
+  "nodes": [
+    {
+      "id": "g1",
+      "speaker": "girl",
+      "text": "たぬきさん、じゃんけんしよ！",
+      "background": "denkigai",
+      "expression": "happy"
+    },
+    {
+      "id": "g2",
+      "speaker": "wafuwafu",
+      "text": "ワフワフ〜！　いくのです！",
+      "expression": "happy"
+    },
+    {
+      "id": "g3",
+      "speaker": "girl",
+      "text": "やった、また勝ったー！",
+      "expression": "happy"
+    },
+    {
+      "id": "g4",
+      "speaker": "wafuwafu",
+      "text": "負けたのです〜！　風船なのです〜！",
+      "expression": "happy"
+    },
+    {
+      "id": "g5",
+      "speaker": "player",
+      "text": "……ワフワフさん、今の、わざとですよね。"
+    },
+    {
+      "id": "g6",
+      "speaker": "wafuwafu",
+      "text": "なんのことなのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "g7",
+      "speaker": "player",
+      "text": "出すの、ちょっと遅かった。"
+    },
+    {
+      "id": "g8",
+      "speaker": "wafuwafu",
+      "text": "……。",
+      "expression": "cold"
+    },
+    {
+      "id": "g9",
+      "speaker": "wafuwafu",
+      "text": "あの子は、家でいつも負けているのです。お兄ちゃんが強いのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "g10",
+      "speaker": "player",
+      "text": "だから、ここでは勝たせてるんですか。"
+    },
+    {
+      "id": "g11",
+      "speaker": "wafuwafu",
+      "text": "勝つ楽しさを知らないと、じゃんけんを嫌いになるのです。それは、もったいないのです。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

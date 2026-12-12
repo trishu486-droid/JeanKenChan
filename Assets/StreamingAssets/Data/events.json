@@ -351,17 +351,9 @@
   {
     "id": "ev_aki_note",
     "type": "story",
-    "timing": "before",
-    "dayMin": 10,
+    "place": "street_square",
+    "dayMin": 8,
     "dayMax": 40,
-    "weekdays": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat"
-    ],
     "conditions": {
       "flagsRequired": [
         "aki_check_told"
@@ -371,7 +363,7 @@
       ],
       "affectionMin": null
     },
-    "priority": 60,
+    "priority": 70,
     "dialogueId": "dlg_aki_note",
     "effects": {
       "setFlags": [
@@ -381,26 +373,65 @@
         {
           "exp": 2
         }
-      ],
-      "stamina": 5
+      ]
     }
   },
   {
-    "id": "ev_aki_past",
+    "id": "ev_aki_spar",
     "type": "story",
-    "timing": "after",
-    "dayMin": 20,
+    "place": "street_square",
     "dayMax": 45,
     "conditions": {
       "flagsRequired": [
         "aki_note"
       ],
       "flagsForbidden": [
+        "aki_spar"
+      ],
+      "affectionMin": null
+    },
+    "priority": 69,
+    "dialogueId": "dlg_aki_spar",
+    "battle": "en_street_regular",
+    "winDialogueId": "dlg_aki_spar_win",
+    "loseDialogueId": "dlg_aki_spar_lose",
+    "onWin": {
+      "train": [
+        {
+          "exp": 5
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    },
+    "effects": {
+      "setFlags": [
+        "aki_spar"
+      ],
+      "stamina": -10
+    }
+  },
+  {
+    "id": "ev_aki_past",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 15,
+    "dayMax": 48,
+    "conditions": {
+      "flagsRequired": [
+        "aki_spar"
+      ],
+      "flagsForbidden": [
         "aki_past"
       ],
       "affectionMin": null
     },
-    "priority": 60,
+    "priority": 68,
     "dialogueId": "dlg_aki_past",
     "effects": {
       "setFlags": [
@@ -409,43 +440,48 @@
     }
   },
   {
-    "id": "ev_aki_match",
+    "id": "ev_aki_old",
     "type": "story",
-    "timing": "before",
-    "dayMin": 30,
-    "dayMax": 52,
-    "weekdays": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat"
-    ],
+    "place": "street_square",
+    "dayMin": 20,
+    "dayMax": 50,
     "conditions": {
       "flagsRequired": [
         "aki_past"
+      ],
+      "flagsForbidden": [
+        "aki_old"
+      ],
+      "affectionMin": null
+    },
+    "priority": 67,
+    "dialogueId": "dlg_aki_old",
+    "effects": {
+      "setFlags": [
+        "aki_old"
+      ]
+    }
+  },
+  {
+    "id": "ev_aki_match",
+    "type": "story",
+    "place": "street_square",
+    "dayMin": 28,
+    "dayMax": 52,
+    "conditions": {
+      "flagsRequired": [
+        "aki_old"
       ],
       "flagsForbidden": [
         "aki_match_done"
       ],
       "affectionMin": null
     },
-    "priority": 60,
-    "endsDay": true,
+    "priority": 66,
     "dialogueId": "dlg_aki_match",
     "battle": "en_aki",
     "winDialogueId": "dlg_aki_match_win",
     "loseDialogueId": "dlg_aki_match_lose",
-    "effects": {
-      "setFlags": [
-        "aki_match_done"
-      ],
-      "grantAbilities": [
-        "ab_hatsute"
-      ],
-      "stamina": -10
-    },
     "onWin": {
       "train": [
         {
@@ -459,6 +495,15 @@
           "exp": 4
         }
       ]
+    },
+    "effects": {
+      "setFlags": [
+        "aki_match_done"
+      ],
+      "grantAbilities": [
+        "ab_hatsute"
+      ],
+      "stamina": -10
     }
   },
   {
@@ -861,6 +906,114 @@
     "repeatable": true
   },
   {
+    "id": "ev_edgar_robo1",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_checked"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "edgar_robo1"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_edgar_robo1",
+    "effects": {
+      "setFlags": [
+        "edgar_robo1"
+      ],
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_robo2",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_robo1"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "edgar_robo2"
+      ],
+      "affectionMin": null
+    },
+    "priority": 49,
+    "dialogueId": "dlg_edgar_robo2",
+    "effects": {
+      "setFlags": [
+        "edgar_robo2"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_robo3",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_robo2"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "edgar_robo3"
+      ],
+      "affectionMin": null
+    },
+    "priority": 48,
+    "dialogueId": "dlg_edgar_robo3",
+    "effects": {
+      "setFlags": [
+        "edgar_robo3"
+      ],
+      "train": [
+        {
+          "exp": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_edgar_robo4",
+    "type": "story",
+    "place": "junk_shop",
+    "conditions": {
+      "flagsRequired": [
+        "edgar_robo3"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "edgar_robo4"
+      ],
+      "affectionMin": null
+    },
+    "priority": 47,
+    "dialogueId": "dlg_edgar_robo4",
+    "effects": {
+      "setFlags": [
+        "edgar_robo4"
+      ],
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_edgar_stranger",
     "type": "story",
     "place": "junk_shop",
@@ -968,6 +1121,29 @@
       ]
     },
     "dayMin": 43
+  },
+  {
+    "id": "ev_edgar_robo5",
+    "type": "story",
+    "place": "junk_shop",
+    "dayMin": 43,
+    "conditions": {
+      "flagsRequired": [
+        "edgar_robo4",
+        "jakecchi_cover"
+      ],
+      "flagsForbidden": [
+        "edgar_robo5"
+      ],
+      "affectionMin": null
+    },
+    "priority": 50,
+    "dialogueId": "dlg_edgar_robo5",
+    "effects": {
+      "setFlags": [
+        "edgar_robo5"
+      ]
+    }
   },
   {
     "id": "ev_fly_star",
@@ -1170,6 +1346,121 @@
         "knows_wafu_cafe"
       ],
       "stamina": -5
+    }
+  },
+  {
+    "id": "ev_wafu_balloon",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_second"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "wafu_side1"
+      ],
+      "affectionMin": null
+    },
+    "priority": 45,
+    "dialogueId": "dlg_wafu_balloon",
+    "effects": {
+      "setFlags": [
+        "wafu_side1"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_heat",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_side1"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "wafu_side2"
+      ],
+      "affectionMin": null
+    },
+    "priority": 44,
+    "dialogueId": "dlg_wafu_heat",
+    "effects": {
+      "setFlags": [
+        "wafu_side2"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_rps",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_side2"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "wafu_side3"
+      ],
+      "affectionMin": null
+    },
+    "priority": 43,
+    "dialogueId": "dlg_wafu_rps",
+    "effects": {
+      "setFlags": [
+        "wafu_side3"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_toyshop",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_side3"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "wafu_side4"
+      ],
+      "affectionMin": null
+    },
+    "priority": 42,
+    "dialogueId": "dlg_wafu_toyshop",
+    "effects": {
+      "setFlags": [
+        "wafu_side4"
+      ]
+    }
+  },
+  {
+    "id": "ev_wafu_name",
+    "type": "story",
+    "place": "denkigai",
+    "dayMax": 40,
+    "conditions": {
+      "flagsRequired": [
+        "wafu_side4"
+      ],
+      "flagsForbidden": [
+        "theft_news",
+        "wafu_side5"
+      ],
+      "affectionMin": null
+    },
+    "priority": 41,
+    "dialogueId": "dlg_wafu_name",
+    "effects": {
+      "setFlags": [
+        "wafu_side5"
+      ]
     }
   },
   {
@@ -2947,6 +3238,139 @@
         }
       ],
       "stamina": 5
+    }
+  },
+  {
+    "id": "ev_fly_coffee",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "met_fly"
+      ],
+      "flagsForbidden": [
+        "fly_side1"
+      ],
+      "affectionMin": null
+    },
+    "priority": 55,
+    "dialogueId": "dlg_fly_coffee",
+    "effects": {
+      "setFlags": [
+        "fly_side1"
+      ],
+      "stamina": 5
+    }
+  },
+  {
+    "id": "ev_fly_rematch",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "fly_side1"
+      ],
+      "flagsForbidden": [
+        "fly_side2"
+      ],
+      "affectionMin": null
+    },
+    "priority": 54,
+    "dialogueId": "dlg_fly_rematch",
+    "battle": "en_fly",
+    "winDialogueId": "dlg_fly_rematch_win",
+    "loseDialogueId": "dlg_fly_rematch_lose",
+    "onWin": {
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 6
+        }
+      ]
+    },
+    "onLose": {
+      "train": [
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    },
+    "effects": {
+      "setFlags": [
+        "fly_side2"
+      ],
+      "stamina": -10
+    }
+  },
+  {
+    "id": "ev_fly_sky",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "fly_side2"
+      ],
+      "flagsForbidden": [
+        "fly_side3"
+      ],
+      "affectionMin": null
+    },
+    "priority": 53,
+    "dialogueId": "dlg_fly_sky",
+    "effects": {
+      "setFlags": [
+        "fly_side3"
+      ],
+      "stamina": 5
+    }
+  },
+  {
+    "id": "ev_fly_dumped",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "fly_side3"
+      ],
+      "flagsForbidden": [
+        "fly_side4"
+      ],
+      "affectionMin": null
+    },
+    "priority": 52,
+    "dialogueId": "dlg_fly_dumped",
+    "effects": {
+      "setFlags": [
+        "fly_side4"
+      ]
+    }
+  },
+  {
+    "id": "ev_fly_dawn",
+    "type": "story",
+    "place": "touge",
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "fly_side4"
+      ],
+      "flagsForbidden": [
+        "fly_side5"
+      ],
+      "affectionMin": null
+    },
+    "priority": 51,
+    "dialogueId": "dlg_fly_dawn",
+    "effects": {
+      "setFlags": [
+        "fly_side5"
+      ],
+      "stamina": -10
     }
   },
   {

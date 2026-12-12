@@ -1,0 +1,84 @@
+{
+  "id": "dlg_wafu_name",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "ワフワフさん、今日はもう終わりですか。",
+      "background": "denkigai"
+    },
+    {
+      "id": "n2",
+      "speaker": "wafuwafu",
+      "text": "風船が、なくなったのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "あの、前から気になってたんですけど。名前、なんていうんですか。中の人の。"
+    },
+    {
+      "id": "n4",
+      "speaker": "wafuwafu",
+      "text": "中の人など、いないのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "ですよね。"
+    },
+    {
+      "id": "n6",
+      "speaker": "wafuwafu",
+      "text": "……犬飼、なのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "いぬかい。……え、犬なのに、たぬき？"
+    },
+    {
+      "id": "n8",
+      "speaker": "wafuwafu",
+      "text": "犬の着ぐるみは、売り切れていたのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "そんな理由ですか。"
+    },
+    {
+      "id": "n10",
+      "speaker": "wafuwafu",
+      "text": "……これを、あげるのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "お守り、ですか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "wafuwafu",
+      "text": "子どもにしか、あげたことがないのです。あなたは、半分くらい子どもなのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "それ、ほめてます？"
+    },
+    {
+      "id": "n14",
+      "speaker": "wafuwafu",
+      "text": "……ほめていないのです。",
+      "expression": "cold",
+      "end": true
+    }
+  ]
+}

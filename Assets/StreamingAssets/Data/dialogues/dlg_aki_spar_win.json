@@ -1,0 +1,44 @@
+{
+  "id": "dlg_aki_spar_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "aki",
+      "text": "マジで勝った。最初、ちゃんとチョキ出したな。",
+      "expression": "surprised"
+    },
+    {
+      "id": "w2",
+      "speaker": "player",
+      "text": "お前がノートに書いてたからな。"
+    },
+    {
+      "id": "w3",
+      "speaker": "aki",
+      "text": "ノートのおかげって言え。",
+      "expression": "grin"
+    },
+    {
+      "id": "w4",
+      "speaker": "regular",
+      "text": "いやあ、読まれてたか。兄ちゃん、ジャケッチ出しな。負けた分、技をひとつ分けてやる。"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "いいんですか。"
+    },
+    {
+      "id": "w6",
+      "speaker": "regular",
+      "text": "この広場じゃ、そういう決まりなんだよ。昔っからな。"
+    },
+    {
+      "id": "w7",
+      "speaker": "aki",
+      "text": "……な。いい広場だろ。",
+      "expression": "smile",
+      "end": true
+    }
+  ]
+}

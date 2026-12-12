@@ -1,0 +1,79 @@
+{
+  "id": "dlg_edgar_robo2",
+  "nodes": [
+    {
+      "id": "c1",
+      "speaker": "edgar",
+      "text": "来たネ！　ロボ、新しくしたヨ。目、付けた。",
+      "background": "junk_shop",
+      "expression": "happy"
+    },
+    {
+      "id": "c2",
+      "speaker": "player",
+      "text": "目？"
+    },
+    {
+      "id": "c3",
+      "speaker": "edgar",
+      "text": "カメラ。君の手、見てから出す。だから、負けないヨ。",
+      "expression": "happy"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "それ、後出しじゃないですか。"
+    },
+    {
+      "id": "c5",
+      "speaker": "edgar",
+      "text": "ロボだから、ルール知らないネ。",
+      "expression": "happy"
+    },
+    {
+      "id": "c6",
+      "timePass": true
+    },
+    {
+      "id": "c7",
+      "speaker": "player",
+      "text": "……全部、あいこですね。"
+    },
+    {
+      "id": "c8",
+      "speaker": "edgar",
+      "text": "おかしいネ。",
+      "expression": "serious"
+    },
+    {
+      "id": "c9",
+      "speaker": "edgar",
+      "text": "……あ。カメラ、逆向きに付けてた。自分の手、見てる。",
+      "expression": "serious"
+    },
+    {
+      "id": "c10",
+      "speaker": "player",
+      "text": "自分のまねしてたのか。"
+    },
+    {
+      "id": "c11",
+      "speaker": "edgar",
+      "text": "ロボ、ずっと鏡とじゃんけんしてたネ。",
+      "expression": "sad"
+    },
+    {
+      "id": "c12",
+      "speaker": "edgar",
+      "text": "おわびに、ジャケッチ貸して。ロボのために作った技、ひとつ入れとくヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "c13",
+      "speaker": "edgar",
+      "text": "ロボより、君のほうがうまく使えそうネ。",
+      "expression": "happy",
+      "end": true
+    }
+  ]
+}

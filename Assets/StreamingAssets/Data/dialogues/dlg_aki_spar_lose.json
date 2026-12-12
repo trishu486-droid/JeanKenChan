@@ -1,0 +1,44 @@
+{
+  "id": "dlg_aki_spar_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "aki",
+      "text": "おい。最初の一手、なんでグーなんだよ。",
+      "expression": "grin"
+    },
+    {
+      "id": "l2",
+      "speaker": "player",
+      "text": "……体が勝手に。"
+    },
+    {
+      "id": "l3",
+      "speaker": "aki",
+      "text": "ノートの意味ねえじゃん。",
+      "expression": "normal"
+    },
+    {
+      "id": "l4",
+      "speaker": "regular",
+      "text": "はっはっは。兄ちゃん、正直な手だな。ジャケッチ出しな。技、ひとつ分けてやる。"
+    },
+    {
+      "id": "l5",
+      "speaker": "player",
+      "text": "負けたのに？"
+    },
+    {
+      "id": "l6",
+      "speaker": "regular",
+      "text": "負けたからだよ。この広場じゃ、そういう決まりなんだ。昔っからな。"
+    },
+    {
+      "id": "l7",
+      "speaker": "aki",
+      "text": "……な。いい広場だろ。",
+      "expression": "smile",
+      "end": true
+    }
+  ]
+}

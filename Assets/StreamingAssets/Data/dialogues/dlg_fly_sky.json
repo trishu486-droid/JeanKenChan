@@ -1,0 +1,68 @@
+{
+  "id": "dlg_fly_sky",
+  "nodes": [
+    {
+      "id": "s1",
+      "speaker": "player",
+      "text": "フライ、何見てんだ。",
+      "background": "touge"
+    },
+    {
+      "id": "s2",
+      "speaker": "fly",
+      "text": "あれ、白鳥座。でかい十字のやつ。",
+      "expression": "normal"
+    },
+    {
+      "id": "s3",
+      "speaker": "player",
+      "text": "十字？　……どれだよ。"
+    },
+    {
+      "id": "s4",
+      "speaker": "fly",
+      "text": "明るいの、真ん中から上下左右にたどってみろ。",
+      "expression": "normal"
+    },
+    {
+      "id": "s5",
+      "speaker": "player",
+      "text": "あ、分かった。お前、星くわしいのか。"
+    },
+    {
+      "id": "s6",
+      "speaker": "fly",
+      "text": "ガキのころ、図鑑ばっか見てたんだよ。",
+      "expression": "smirk"
+    },
+    {
+      "id": "s7",
+      "speaker": "player",
+      "text": "意外だ。"
+    },
+    {
+      "id": "s8",
+      "speaker": "fly",
+      "text": "うるせえ。",
+      "expression": "sweat"
+    },
+    {
+      "id": "s9",
+      "speaker": "fly",
+      "text": "あの白鳥な。神様が化けた姿なんだと。好きな女に会いに行くのに、わざわざ鳥になったんだってよ。",
+      "expression": "normal"
+    },
+    {
+      "id": "s10",
+      "speaker": "player",
+      "text": "そこまでするか。"
+    },
+    {
+      "id": "s11",
+      "speaker": "fly",
+      "text": "するんだろ。好きなら。",
+      "expression": "smirk",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "dlg_wafu_toyshop",
+  "nodes": [
+    {
+      "id": "o1",
+      "speaker": "player",
+      "text": "ワフワフさん。そのシャッターの前で、何してるんですか。",
+      "background": "denkigai"
+    },
+    {
+      "id": "o2",
+      "speaker": "wafuwafu",
+      "text": "……ここ、昔はおもちゃ屋だったのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "o3",
+      "speaker": "player",
+      "text": "へえ。知ってるんですか。"
+    },
+    {
+      "id": "o4",
+      "speaker": "wafuwafu",
+      "text": "よく知っている店なのです。毎週、子どものじゃんけん大会をやっていたのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "o5",
+      "speaker": "player",
+      "text": "じゃんけん大会？"
+    },
+    {
+      "id": "o6",
+      "speaker": "wafuwafu",
+      "text": "勝った子には、店のおじさんが、とっておきの技を教えていたのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "o7",
+      "speaker": "player",
+      "text": "店のおじさんって……。"
+    },
+    {
+      "id": "o8",
+      "speaker": "wafuwafu",
+      "text": "たぬきは、たぬきなのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "o9",
+      "speaker": "player",
+      "text": "……ですよね。"
+    },
+    {
+      "id": "o10",
+      "speaker": "wafuwafu",
+      "text": "あなたは、あの子の相手を何度もしてくれたのです。だから、特別なのです。時計を出すのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "o11",
+      "speaker": "wafuwafu",
+      "text": "店の、いちばんのとっておきなのです。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

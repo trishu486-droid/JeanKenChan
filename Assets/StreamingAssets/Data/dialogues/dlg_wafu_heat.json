@@ -1,0 +1,73 @@
+{
+  "id": "dlg_wafu_heat",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "player",
+      "text": "ワフワフさん？　ふらふらしてません？",
+      "background": "denkigai"
+    },
+    {
+      "id": "a2",
+      "speaker": "wafuwafu",
+      "text": "……問題、ないのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "a3",
+      "speaker": "wafuwafu",
+      "text": "……。",
+      "se": "se_fall",
+      "expression": "sad"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "ちょっと！　これ、水です。飲んでください。"
+    },
+    {
+      "id": "a5",
+      "timePass": true
+    },
+    {
+      "id": "a6",
+      "speaker": "wafuwafu",
+      "text": "……大人のくせに、気がきくのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "頭、外したらどうですか。"
+    },
+    {
+      "id": "a8",
+      "speaker": "wafuwafu",
+      "text": "子どもが見ているのです。中の人など、いないのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "いるでしょ、中の人。"
+    },
+    {
+      "id": "a10",
+      "speaker": "wafuwafu",
+      "text": "……水のお礼なのです。その時計を、出すのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "a11",
+      "speaker": "player",
+      "text": "ジャケッチ？"
+    },
+    {
+      "id": "a12",
+      "speaker": "wafuwafu",
+      "text": "技を、ひとつ入れておくのです。借りは作らない主義なのです。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

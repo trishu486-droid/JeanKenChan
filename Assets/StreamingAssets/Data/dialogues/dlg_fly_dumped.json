@@ -1,0 +1,85 @@
+{
+  "id": "dlg_fly_dumped",
+  "nodes": [
+    {
+      "id": "h1",
+      "speaker": "player",
+      "text": "フライ、今日は静かだな。",
+      "background": "touge"
+    },
+    {
+      "id": "h2",
+      "speaker": "fly",
+      "text": "……ちょっとな。",
+      "expression": "tired"
+    },
+    {
+      "id": "h3",
+      "speaker": "player",
+      "text": "何かあったのか。"
+    },
+    {
+      "id": "h4",
+      "speaker": "fly",
+      "text": "昔の話だ。ここに初めて来た夜な。フラれた帰りだったんだよ。",
+      "expression": "normal"
+    },
+    {
+      "id": "h5",
+      "speaker": "player",
+      "text": "フライが？"
+    },
+    {
+      "id": "h6",
+      "speaker": "fly",
+      "text": "おれだってフラれるわ。……じゃんけんで決めようぜ、って告ったんだよ。",
+      "expression": "sweat"
+    },
+    {
+      "id": "h7",
+      "speaker": "player",
+      "text": "じゃんけんで？"
+    },
+    {
+      "id": "h8",
+      "speaker": "fly",
+      "text": "勝ったら付き合ってくれって。勝ったけどな。",
+      "expression": "smirk"
+    },
+    {
+      "id": "h9",
+      "speaker": "player",
+      "text": "勝ったのに？"
+    },
+    {
+      "id": "h10",
+      "speaker": "fly",
+      "text": "「じゃんけんで決めるような人は、ちょっと」だとよ。",
+      "expression": "normal"
+    },
+    {
+      "id": "h11",
+      "speaker": "player",
+      "text": "……それは、そうかもな。"
+    },
+    {
+      "id": "h12",
+      "speaker": "fly",
+      "text": "笑っていいぞ。",
+      "expression": "grin"
+    },
+    {
+      "id": "h13",
+      "speaker": "fly",
+      "text": "そんとき、その子に勝つために作った技がある。勝ったのに、意味なかったやつ。",
+      "expression": "normal"
+    },
+    {
+      "id": "h14",
+      "speaker": "fly",
+      "text": "お前にやるよ。ジャケッチ出せ。使い道、まちがえんなよ。",
+      "expression": "smirk",
+      "end": true
+    }
+  ]
+}

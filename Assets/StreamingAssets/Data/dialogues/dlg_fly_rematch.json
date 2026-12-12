@@ -1,0 +1,35 @@
+{
+  "id": "dlg_fly_rematch",
+  "nodes": [
+    {
+      "id": "b1",
+      "speaker": "fly",
+      "text": "来たか。今日は、一本やってけよ。",
+      "background": "touge",
+      "expression": "smirk"
+    },
+    {
+      "id": "b2",
+      "speaker": "player",
+      "text": "急にどうした。"
+    },
+    {
+      "id": "b3",
+      "speaker": "fly",
+      "text": "広場でやったろ。あれから、ちょっとはマシになったか見てやる。",
+      "expression": "normal"
+    },
+    {
+      "id": "b4",
+      "speaker": "player",
+      "text": "手加減は？"
+    },
+    {
+      "id": "b5",
+      "speaker": "fly",
+      "text": "するわけねえだろ。",
+      "expression": "grin",
+      "end": true
+    }
+  ]
+}

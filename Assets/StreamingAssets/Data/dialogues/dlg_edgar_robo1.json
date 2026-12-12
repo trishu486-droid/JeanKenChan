@@ -1,0 +1,67 @@
+{
+  "id": "dlg_edgar_robo1",
+  "nodes": [
+    {
+      "id": "r1",
+      "speaker": "player",
+      "text": "エドガーさん。奥のロボ、動いてますね。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "r2",
+      "speaker": "edgar",
+      "text": "相手、してくれる？　ロボ、練習したいヨ。",
+      "expression": "happy"
+    },
+    {
+      "id": "r3",
+      "speaker": "player",
+      "text": "いいですよ。"
+    },
+    {
+      "id": "r4",
+      "timePass": true
+    },
+    {
+      "id": "r5",
+      "speaker": "edgar",
+      "text": "十回やって、君の九勝ネ。君、強いヨ。",
+      "expression": "happy"
+    },
+    {
+      "id": "r6",
+      "speaker": "player",
+      "text": "いや……。こいつ、グー、グー、パーの順番で出してます。ずっと。"
+    },
+    {
+      "id": "r7",
+      "speaker": "edgar",
+      "text": "……ほんと？",
+      "expression": "serious"
+    },
+    {
+      "id": "r8",
+      "speaker": "edgar",
+      "text": "あー。乱数の種、起動のたびに同じ値で入れてたヨ。だから毎回、同じ並び。",
+      "expression": "serious"
+    },
+    {
+      "id": "r9",
+      "speaker": "player",
+      "text": "らんすうのたね。"
+    },
+    {
+      "id": "r10",
+      "speaker": "edgar",
+      "text": "サイコロ、毎回同じ向きで振ってたってことネ。時計の秒を混ぜれば直るヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "r11",
+      "speaker": "edgar",
+      "text": "ありがとう。君、いいテスターネ。また来てヨ。",
+      "expression": "happy",
+      "end": true
+    }
+  ]
+}

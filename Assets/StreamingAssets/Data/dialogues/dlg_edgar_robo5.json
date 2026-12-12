@@ -1,0 +1,78 @@
+{
+  "id": "dlg_edgar_robo5",
+  "nodes": [
+    {
+      "id": "k1",
+      "speaker": "player",
+      "text": "エドガーさん。ロボ、また組んでるんですか。",
+      "background": "junk_shop"
+    },
+    {
+      "id": "k2",
+      "speaker": "edgar",
+      "text": "うん。あの子の顔、カバーに使ったから。新しい顔、作ってるヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "k3",
+      "speaker": "player",
+      "text": "顔だけじゃなくて、中身も変わってません？"
+    },
+    {
+      "id": "k4",
+      "speaker": "edgar",
+      "text": "泥棒、うちの部品も持ってったネ。残ったので組んでる。",
+      "expression": "sad"
+    },
+    {
+      "id": "k5",
+      "speaker": "edgar",
+      "text": "でも、前より軽くなったヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "k6",
+      "timePass": true
+    },
+    {
+      "id": "k7",
+      "speaker": "player",
+      "text": "あ、動いた。"
+    },
+    {
+      "id": "k8",
+      "speaker": "edgar",
+      "text": "おはよう、ロボ。",
+      "expression": "happy"
+    },
+    {
+      "id": "k9",
+      "speaker": "edgar",
+      "text": "次は、チャンピオンに勝つネ。君が先に勝ったら、その次でいいヨ。",
+      "expression": "normal"
+    },
+    {
+      "id": "k10",
+      "speaker": "player",
+      "text": "順番待ちですか。"
+    },
+    {
+      "id": "k11",
+      "speaker": "edgar",
+      "text": "そう、順番。……これ、持ってって。ロボの古い部品で作ったお守りネ。",
+      "expression": "happy"
+    },
+    {
+      "id": "k12",
+      "speaker": "player",
+      "text": "お守り？"
+    },
+    {
+      "id": "k13",
+      "speaker": "edgar",
+      "text": "この子、ずっと君と練習してたヨ。だから、君に付いてたほうがいいネ。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

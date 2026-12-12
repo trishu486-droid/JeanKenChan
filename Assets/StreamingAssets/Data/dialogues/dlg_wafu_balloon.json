@@ -1,0 +1,66 @@
+{
+  "id": "dlg_wafu_balloon",
+  "nodes": [
+    {
+      "id": "b1",
+      "speaker": "player",
+      "text": "すごいな。それ、犬ですか。",
+      "background": "denkigai"
+    },
+    {
+      "id": "b2",
+      "speaker": "wafuwafu",
+      "text": "……またあなたなのですか。",
+      "expression": "normal"
+    },
+    {
+      "id": "b3",
+      "speaker": "player",
+      "text": "どうやって作ってるんですか、それ。"
+    },
+    {
+      "id": "b4",
+      "speaker": "wafuwafu",
+      "text": "大人には、教えないのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "b5",
+      "speaker": "player",
+      "text": "見てるだけなら、いいですよね。"
+    },
+    {
+      "id": "b6",
+      "speaker": "wafuwafu",
+      "text": "……勝手にするのです。",
+      "expression": "cold"
+    },
+    {
+      "id": "b7",
+      "timePass": "tail"
+    },
+    {
+      "id": "b8",
+      "speaker": "player",
+      "text": "キリン、ウサギ、……速すぎて分かんないです。"
+    },
+    {
+      "id": "b9",
+      "speaker": "wafuwafu",
+      "text": "三十年、やっているのです。",
+      "expression": "normal"
+    },
+    {
+      "id": "b10",
+      "speaker": "player",
+      "text": "三十年？"
+    },
+    {
+      "id": "b11",
+      "speaker": "wafuwafu",
+      "text": "……しゃべりすぎたのです。",
+      "expression": "cold",
+      "end": true
+    }
+  ]
+}

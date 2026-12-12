@@ -4,19 +4,19 @@
     {
       "id": "t1",
       "speaker": "player",
-      "text": "エドガーさん。ロボ、今日も動いてますね。グー、グー、パー。",
+      "text": "エドガーさん。ロボ、今日も動いてますね。",
       "background": "junk_shop"
     },
     {
       "id": "t2",
       "speaker": "edgar",
-      "expression": "happy",
-      "text": "相手、してくれる？　ロボ、練習したいヨ。"
+      "text": "相手、してくれる？　ロボ、練習したいヨ。",
+      "expression": "happy"
     },
     {
       "id": "t3",
       "speaker": "player",
-      "text": "（グー、グー、パーの順番なのは、黙っとこう）",
+      "text": "一本だけですよ。",
       "end": true
     }
   ]

@@ -1,0 +1,40 @@
+{
+  "id": "dlg_fly_rematch_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "fly",
+      "text": "……マジか。",
+      "expression": "surprised"
+    },
+    {
+      "id": "w2",
+      "speaker": "fly",
+      "text": "くそ、パーで来ると思ったのによ。",
+      "expression": "sweat"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "前は、パーばっかだったからな。"
+    },
+    {
+      "id": "w4",
+      "speaker": "fly",
+      "text": "覚えてやがったか。……ジャケッチ、こっちよこせ。",
+      "expression": "smirk"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "なんだよ。"
+    },
+    {
+      "id": "w6",
+      "speaker": "fly",
+      "text": "技、ひとつやる。おれが峠で考えたやつだ。速いぞ。",
+      "expression": "normal",
+      "end": true
+    }
+  ]
+}

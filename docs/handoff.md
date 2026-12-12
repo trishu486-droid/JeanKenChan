@@ -769,6 +769,12 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **井上の予選**：`ev_qualifier_inoue`（39日目の朝。`ev_qualifier` と同じ3人抜きで、会話が `dlg_qualifier_inoue`・`dlg_qualifier_inoue_win`）。好感度50以上で、ふつうの予選の代わりに起きる。`ev_inoue_cup_5` と `dlg_inoue_cup`・`_win`・`_lose` は消した
 - **なーちゃん**：`ev_nana_trade_otaku` は `playAs: en_nana_cup`（なーちゃんを操作してオタクと戦う。デートの中のバトル）。`ev_nana_couple` は誘ったときの場面になった（行動のあとではない）。`ev_nana_champion` と `dlg_nana_champion` は消した
 - めあの屋敷の夜で、殴られる音に `se_gu_main` を使っている。人を叩く音があれば差し替えたい
+### 60. あき・エドガー・フライ・ワフワフさんの続きの話（各5つ。2026-12-12。クラウド側）
+- どれも**行動のイベント**（その場所へ行ったときに起きる）。あきの `ev_aki_note`・`ev_aki_past`・`ev_aki_match` は、朝・夜の強制イベントから、駅前広場の行動のイベントに変えた（背景も駅前広場。夜の電話ではなくなった）
+- 新しいイベント：あき `ev_aki_spar`（広場の常連とバトル）・`ev_aki_old`／エドガー `ev_edgar_robo1`〜`5`（ジャンク屋。5は調査結果のあと）／フライ `ev_fly_coffee`・`ev_fly_rematch`（フライとバトル）・`ev_fly_sky`・`ev_fly_dumped`・`ev_fly_dawn`（峠）／ワフワフさん `ev_wafu_balloon`・`ev_wafu_heat`・`ev_wafu_rps`・`ev_wafu_toyshop`・`ev_wafu_name`（デンキ街。盗難のニュースまで）
+- 2つ目と4つ目でアーツ、5つ目でチャームを渡す予定。**何を渡すかはまだ決めていない**ので、今はデータに入れていない（あきの5つ目の「最初の一手」だけは前から入っている）。決まったら `grantWeapons`／`grantAbilities` と、お知らせの行を足す
+- `dlg_edgar_talk` は、ロボの話のあとのいつもの会話（短く）にした
+- バトルのある `ev_aki_spar`・`ev_fly_rematch` は、行動のイベントでバトルに進むいつもの形。画面側は何もしなくてよいはず
 
 ## 物語で決まったこと（要約）
 
