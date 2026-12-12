@@ -4,13 +4,13 @@
     {
       "id": "w1",
       "speaker": "player",
-      "text": "あ。日かげで休んでる。たぬきの人だ。",
+      "text": "あれ、たぬきか？　あんなとこで何してんだ。",
       "background": "denkigai"
     },
     {
       "id": "w2",
       "speaker": "wafuwafu",
-      "text": "また来たのですか。変な大人なのです。",
+      "text": "……休憩なのです。また来たのですか。変な大人なのです。",
       "expression": "normal"
     },
     {
@@ -38,7 +38,7 @@
     {
       "id": "w7",
       "speaker": "player",
-      "text": "（たぬきの人とちゃんと話したの、はじめてだ）",
+      "text": "そういえば、たぬきの人とちゃんと話したの、初めてだな。",
       "end": true
     }
   ]

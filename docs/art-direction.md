@@ -232,6 +232,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）
 - イメージカラー：紺
 - ワンポイント：大きめの黒縁の伊達メガネ（変装）。山場の解決で外す
+- 10歳のころの絵は、家で昔の動画を見る回想（dlg_inoue_past）にだけ出る。回想の背景は白黒（flashback_arena。今の arena を白黒にして、まわりを暗くした）。
 
 ```
 Match the art style of the attached image exactly: the same line weight, cel shading, color saturation, and way of drawing eyes. Do not copy the face, hair, or outfit; draw the new character described below.
@@ -243,6 +244,24 @@ Full-body standing illustration of an original visual novel character, facing th
 Character: a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather shoulder bag.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+**10歳のころ（10年前の回想）：通常の立ち絵を貼って（young_normal）**
+
+```
+Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much shorter, a round, childlike face, and small, young proportions. The same glossy straight black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. A simple original kids' tournament outfit: a white short-sleeved polo shirt with a small navy number tag pinned on the chest, navy shorts, white socks and white sneakers, and a small round star-shaped charm hanging from her wrist strap. A serious, focused face, looking straight ahead. No logos, no readable text. Plain solid light gray background.
+```
+
+**10歳のころの笑顔：上の10歳のころの絵を作った会話で（young_smile）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a bright, innocent, happy smile.
+```
+
+**10歳のころのあわてた顔：上の10歳のころの絵を作った会話で（young_surprised）**
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: flustered and surprised, eyes wide, as if she realized she said something wrong.
 ```
 
 表情差分:
@@ -365,12 +384,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a wide, energetic smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding his smartphone up as if filming, other hand waving big. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his smartphone, fumbling to catch it. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 寂しい笑顔（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a sad smile, looking down, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: looking down at his smartphone screen, the other hand gripping the edge of his apron. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-バトル用ちびキャラ（パー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same fluffy orange-brown hair with the two colorful hair clips, the orange overshirt over the white graphic T-shirt, and the spotless orange apron. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### フライ（早瀬 翔（仮）・24）
 
@@ -516,12 +529,6 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 真剣（解説中）（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: serious and focused, as if explaining a strategy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the open notebook toward the viewer and pointing at a page with his pen. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: jumping back slightly, nearly dropping the notebook, pen flying. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - あせる（あきれる）（sweat）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: an awkward, exasperated face with a drop of sweat on his temple, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding a pink paper fan (uchiwa) limply in one hand, other hand scratching the back of his head. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
-
-バトル用ちびキャラ（グー）:
-
-```
-Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same messy light brown hair, the open khaki camp-collar shirt over a white T-shirt, the pen behind the ear and the sticky-note notebook. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
-```
 
 #### エドガー（（ジャンク屋の店主）・41）
 

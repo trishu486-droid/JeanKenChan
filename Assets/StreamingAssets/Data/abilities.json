@@ -295,7 +295,7 @@
     "trigger": "firstStrike",
     "percent": 40,
     "cost": 2,
-    "description": "1ターン目に勝つと、威力 +40%。（あきのノートの、ちぎれていたページ）",
+    "description": "1ターン目に勝つと、威力 +40%。（あきが小学生のとき、大会で付けていたお守り）",
     "obtain": {
       "type": "event",
       "eventId": "ev_aki_match"

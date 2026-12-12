@@ -4,8 +4,8 @@
     {
       "id": "a1",
       "speaker": "rui",
-      "expression": "normal",
-      "text": "これ、あげる。"
+      "text": "これ、あげる。",
+      "expression": "normal"
     },
     {
       "id": "a2",
@@ -15,25 +15,30 @@
     {
       "id": "a3",
       "speaker": "rui",
-      "expression": "normal",
-      "text": "ううん。売ってないやつ。ライブで、真ん中に立つ子だけが衣装に付けるの。"
+      "text": "うん。るんの、最初のワンマンライブの限定グッズ。会場でしか売ってなかったやつ。",
+      "expression": "normal"
     },
     {
       "id": "a4",
       "speaker": "player",
-      "text": "なんでそんなの持ってるんだよ。"
+      "text": "そんなレアなもん、もらっていいのか。"
     },
     {
       "id": "a5",
       "speaker": "rui",
-      "expression": "surprised",
-      "text": "……予備。知り合いに、もらった。"
+      "text": "いいの。君、ジャンブレの大会に出るんでしょ。",
+      "expression": "smile"
     },
     {
       "id": "a6",
       "speaker": "rui",
-      "expression": "smile",
-      "text": "君、ジャンブレの大会に出るんでしょ。真ん中、似合うと思う。"
+      "text": "るん、最初のワンマンのときは、すごく緊張してたんだって。だから、お守り。",
+      "expression": "smile"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "……ありがとう。付けとく。"
     }
   ]
 }

@@ -92,8 +92,19 @@
     {
       "id": "h4",
       "speaker": "ribbon",
-      "text": "片方だけね。",
-      "expression": "normal",
+      "text": "はい。",
+      "expression": "normal"
+    },
+    {
+      "id": "h5",
+      "speaker": "player",
+      "text": "……いい曲だな。"
+    },
+    {
+      "id": "h6",
+      "speaker": "ribbon",
+      "text": "うん。",
+      "expression": "smile",
       "end": true
     }
   ]

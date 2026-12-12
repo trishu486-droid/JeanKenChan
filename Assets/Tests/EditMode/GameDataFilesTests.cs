@@ -550,7 +550,7 @@ namespace JeanKenChan.Tests
             var call = session.InviteDate("run");
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_run_noanswer"));
             PlayDialogueWithBestChoices(session, call.Result);
-            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(19), "出なくても、かけることで好感度が上がる");
+            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(16), "出なくても、かけることで好感度が上がる");
         }
 
         [Test]

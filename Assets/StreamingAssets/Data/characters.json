@@ -143,6 +143,10 @@
     "name": "アナウンサー"
   },
   {
+    "id": "commentator",
+    "name": "実況"
+  },
+  {
     "id": "mea_mother",
     "name": "めあのお母さん"
   }

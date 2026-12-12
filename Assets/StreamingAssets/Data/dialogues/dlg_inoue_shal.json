@@ -45,26 +45,19 @@
     {
       "id": "v9",
       "speaker": "shal",
-      "expression": "normal",
-      "text": "これです。10年前の、元の配信。"
+      "text": "今、送りますね。……はい。10年前の、元の配信です。",
+      "expression": "normal"
     },
     {
       "id": "v10",
-      "speaker": "inoue",
-      "expression": "smile",
-      "text": "負ける人は、相手を見てないだけ。だから、わたしは、相手のことを一生懸命見るの。そしたらね、じゃんけんって、すっごく楽しいよ。みんなも、やってみて！"
-    },
-    {
-      "id": "v11",
       "speaker": "player",
-      "text": "続き、あったんじゃないか。"
+      "text": "ありがとう。帰って、ちゃんと見る。"
     },
     {
       "id": "v12",
       "speaker": "shal",
+      "text": "井上さんに、よろしくお願いします。",
       "expression": "smile",
-      "text": "この動画、送りますね。井上さんに、よろしくお願いします。",
-      "se": "se_exp_up",
       "end": true
     }
   ]

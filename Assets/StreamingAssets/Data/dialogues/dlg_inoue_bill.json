@@ -35,31 +35,25 @@
       "expression": "normal"
     },
     {
+      "id": "b0f",
+      "speaker": "player",
+      "text": "……それはそれとして。"
+    },
+    {
       "id": "b1",
       "speaker": "player",
-      "text": "じゃ、そろそろ会計するか。"
+      "text": "そろそろ会計するか。"
     },
     {
       "id": "b1a",
       "speaker": "inoue",
-      "text": "うん。",
+      "text": "ごまかした。",
       "expression": "normal"
     },
     {
       "id": "b2",
       "speaker": "player",
-      "text": "よし、じゃんけんで決め——"
-    },
-    {
-      "id": "b3",
-      "speaker": "inoue",
-      "expression": "serious",
-      "text": "…………。"
-    },
-    {
-      "id": "b4",
-      "speaker": "player",
-      "text": "いや、やっぱいいや。課題に付き合ってくれたし、ここは俺がおごる。"
+      "text": "ここは俺がおごるよ。課題、付き合ってもらったし。"
     },
     {
       "id": "b5",

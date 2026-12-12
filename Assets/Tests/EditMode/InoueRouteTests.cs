@@ -133,7 +133,7 @@ namespace JeanKenChan.Tests
         public void ファミレスで全部知ったと伝える(int choice, bool bad, bool resolved, string label)
         {
             var session = InoueSession(28, 50, "lime_inoue", "inoue_bill_done", "inoue_story_done", "inoue_honest", "inoue_seen",
-                "inoue_article_done", "inoue_believe", "inoue_video").ReadyToAct();
+                "inoue_article_done", "inoue_believe", "inoue_video", "inoue_past_seen").ReadyToAct();
             var face = session.Visit("family_restaurant");
             Assert.That(face.Event.Id, Is.EqualTo("ev_inoue_face"));
             Play(session, face, choice);

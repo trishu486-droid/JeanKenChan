@@ -92,8 +92,8 @@
     {
       "id": "t2",
       "speaker": "rui",
-      "expression": "sad",
-      "text": "そんなふうに、見えるんだ。"
+      "expression": "normal",
+      "text": "ふうん。変わったとこ見てるね。"
     },
     {
       "id": "m1",
@@ -121,7 +121,7 @@
     {
       "id": "m5",
       "speaker": "player",
-      "text": "行っちまった。楽屋口のほうに？"
+      "text": "行っちまった。忙しいやつだな。"
     }
   ]
 }

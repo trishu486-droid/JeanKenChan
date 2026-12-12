@@ -16,7 +16,7 @@
     {
       "id": "m2b",
       "speaker": "player",
-      "text": "あ、そうなんだ。じゃあ、また今度出かけようか。"
+      "text": "そうなんだ。じゃあ、また今度出かけようか。"
     },
     {
       "id": "m2c",
@@ -42,12 +42,19 @@
       "expression": "casual_normal",
       "text": "お母さん、寝ちゃってる。このところ、ずっとこうなの。",
       "background": "hospital_room",
-      "transition": "dash"
+      "transition": "dash",
+      "se": "se_door_open"
     },
     {
       "id": "m4b",
       "speaker": "player",
       "text": "お母さん、どこが悪いんだ。"
+    },
+    {
+      "id": "m4c",
+      "speaker": "mea",
+      "text": "心臓。前に一回、大きな手術をして、今は様子見なの。",
+      "expression": "casual_sad"
     },
     {
       "id": "m5",

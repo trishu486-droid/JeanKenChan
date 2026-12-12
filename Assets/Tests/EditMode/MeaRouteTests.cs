@@ -114,8 +114,11 @@ namespace JeanKenChan.Tests
             NextDay(session, 30);
             Assert.That(session.ReadyToAct().InviteDate("mea").NeedsSpotChoice, Is.True, "山場（外出禁止）は6週目から");
             NextDay(session, 36);
-            Assert.That(InviteEvent(session.ReadyToAct()), Is.EqualTo("ev_mea_grounded"));
+            session.ReadyToAct().Visit("gym_bench");
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_mea_mansion"), "先に、屋敷でご主人様に責められる夜");
             NextDay(session, 37);
+            Assert.That(InviteEvent(session.ReadyToAct()), Is.EqualTo("ev_mea_grounded"));
+            NextDay(session, 38);
             Assert.That(InviteEvent(session.ReadyToAct()), Is.EqualTo("ev_mea_noanswer"), "外出禁止のあいだは電話に出ない");
 
             NextDay(session, 40);

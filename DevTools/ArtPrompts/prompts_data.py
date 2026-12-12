@@ -195,9 +195,23 @@ CHARACTERS = [
               "shoulder bag."),
         expressions=[("見透かした笑み", "a faint, knowing smirk"),
                      ("気づかれて身構える", "startled and tense, as if she has been recognized")],
-        extras=[],
+        extras=[("10歳のころ（10年前の回想）：通常の立ち絵を貼って（young_normal）",
+                 "Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art "
+                 "style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much "
+                 "shorter, a round, childlike face, and small, young proportions. The same glossy straight black hair, but in a "
+                 "short bob with neat bangs and a small navy hairpin, and no glasses. A simple original kids' tournament "
+                 "outfit: a white short-sleeved polo shirt with a small navy number tag pinned on the chest, navy shorts, white "
+                 "socks and white sneakers, and a small round star-shaped charm hanging from her wrist strap. A serious, focused "
+                 "face, looking straight ahead. No logos, no readable text. Plain solid light gray background."),
+                ("10歳のころの笑顔：上の10歳のころの絵を作った会話で（young_smile）",
+                 "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
+                 "style. Only change her facial expression to: a bright, innocent, happy smile."),
+                ("10歳のころのあわてた顔：上の10歳のころの絵を作った会話で（young_surprised）",
+                 "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
+                 "style. Only change her facial expression to: flustered and surprised, eyes wide, as if she realized she "
+                 "said something wrong.")],
         chibi=("the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses", "gu"),
-        note="",
+        note="10歳のころの絵は、家で昔の動画を見る回想（dlg_inoue_past）にだけ出る。回想の背景は白黒（flashback_arena。今の arena を白黒にして、まわりを暗くした）。",
     ),
     dict(
         id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・ジャンブレ好きの嘘つき",

@@ -1,0 +1,68 @@
+{
+  "id": "dlg_mea_mansion",
+  "nodes": [
+    {
+      "id": "h1",
+      "speaker": "master",
+      "text": "愛。最近、ずいぶん出歩いているそうだね。",
+      "expression": "cold",
+      "background": "mansion"
+    },
+    {
+      "id": "h2",
+      "speaker": "mea",
+      "text": "……お店の、お手伝いです。",
+      "expression": "forced"
+    },
+    {
+      "id": "h3",
+      "speaker": "master",
+      "text": "お店、ね。駅前で、男と歩いていたと聞いたよ。",
+      "expression": "cold"
+    },
+    {
+      "id": "h4",
+      "speaker": "mea",
+      "text": "ちがいます。あの人は、ただの……。",
+      "expression": "sad"
+    },
+    {
+      "id": "h5",
+      "speaker": "master",
+      "text": "手首を、出しなさい。",
+      "expression": "cold"
+    },
+    {
+      "id": "h6",
+      "speaker": "mea",
+      "text": "……っ。",
+      "expression": "sad",
+      "se": "se_fall"
+    },
+    {
+      "id": "h7",
+      "speaker": "mea",
+      "text": "ごめんなさい。ごめんなさい。",
+      "expression": "sad"
+    },
+    {
+      "id": "h8",
+      "speaker": "master",
+      "text": "僕は、君を守っているんだよ。外は、危ないからね。",
+      "expression": "smile"
+    },
+    {
+      "id": "h9",
+      "speaker": "master",
+      "text": "しばらく、屋敷から出ないように。いいね。",
+      "expression": "cold"
+    },
+    {
+      "id": "h10",
+      "speaker": "mea",
+      "text": "……はい、ご主人様。",
+      "expression": "forced",
+      "end": true
+    }
+  ]
+}

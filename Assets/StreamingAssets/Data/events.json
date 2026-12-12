@@ -3537,7 +3537,7 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "met_mea"
+        "mea_secret"
       ],
       "flagsForbidden": [
         "mea_grounded"
@@ -3669,6 +3669,31 @@
     }
   },
   {
+    "id": "ev_mea_mansion",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "after",
+    "dayMin": 36,
+    "dayMax": 49,
+    "conditions": {
+      "flagsRequired": [
+        "mea_dog_known",
+        "mea_mother"
+      ],
+      "flagsForbidden": [
+        "mea_mansion_seen"
+      ],
+      "affectionMin": 40
+    },
+    "priority": 650,
+    "dialogueId": "dlg_mea_mansion",
+    "effects": {
+      "setFlags": [
+        "mea_mansion_seen"
+      ]
+    }
+  },
+  {
     "id": "ev_mea_grounded",
     "type": "romance",
     "heroine": "mea",
@@ -3678,7 +3703,8 @@
     "conditions": {
       "flagsRequired": [
         "mea_dog_known",
-        "mea_mother"
+        "mea_mother",
+        "mea_mansion_seen"
       ],
       "flagsForbidden": [
         "mea_grounded"
@@ -3976,6 +4002,30 @@
     }
   },
   {
+    "id": "ev_inoue_past",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "after",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_video"
+      ],
+      "flagsForbidden": [
+        "inoue_past_seen"
+      ],
+      "affectionMin": null
+    },
+    "priority": 650,
+    "dialogueId": "dlg_inoue_past",
+    "effects": {
+      "setFlags": [
+        "inoue_past_seen"
+      ]
+    }
+  },
+  {
     "id": "ev_inoue_face",
     "type": "romance",
     "heroine": "inoue",
@@ -3984,7 +4034,7 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "inoue_video"
+        "inoue_past_seen"
       ],
       "flagsForbidden": [
         "inoue_faced"

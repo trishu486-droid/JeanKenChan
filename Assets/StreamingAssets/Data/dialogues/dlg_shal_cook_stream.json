@@ -28,20 +28,15 @@
       "text": "作るのはナポリタン。ここ、母の店だったんです。"
     },
     {
-      "id": "s4b",
-      "speaker": "player",
-      "text": "（玉ねぎを切る手が、止まった）"
-    },
-    {
       "id": "s5",
       "speaker": "player",
-      "text": "玉ねぎ、目にしみてないか。"
+      "text": "……いい店だな。"
     },
     {
       "id": "s6",
       "speaker": "shal",
-      "expression": "sad",
-      "text": "しみてないです。"
+      "text": "はい。",
+      "expression": "smile"
     },
     {
       "id": "s7tp",

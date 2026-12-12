@@ -17,7 +17,7 @@
       "id": "h3",
       "speaker": "nana",
       "expression": "normal",
-      "text": "ごめん、しばらく会えないんだ。あたしね、入院してるの。"
+      "text": "ごめん、しばらく会えないんだ。あたしね、星見総合病院に入院してるの。"
     },
     {
       "id": "h4",
@@ -26,7 +26,7 @@
       "text": "今度は、ほんと。",
       "choices": [
         {
-          "text": "本当か確かめに行く",
+          "text": "そうか。お大事にな",
           "next": "h5",
           "effects": {
             "affection": {
@@ -69,19 +69,30 @@
     {
       "id": "b4",
       "speaker": "player",
-      "text": "切れた。",
+      "text": "切れた。……ちょっと、冷たかったかな。",
       "end": true
     },
     {
       "id": "h5",
       "speaker": "player",
-      "text": "どこの病院だ。",
+      "text": "そうか。お大事にな。"
+    },
+    {
+      "id": "h5b",
+      "speaker": "nana",
+      "text": "……うん。ありがと。",
+      "expression": "normal",
       "call": "end"
+    },
+    {
+      "id": "h5c",
+      "speaker": "player",
+      "text": "ほんとかどうか、分かんないけど。見舞いくらい、行ってやるか。"
     },
     {
       "id": "h6",
       "speaker": "player",
-      "text": "星見総合病院の、この部屋か。中から、声がする。",
+      "text": "この部屋か。中から、声がする。",
       "background": "hospital_room",
       "transition": "dash"
     },
@@ -96,44 +107,109 @@
       "text": "（半年？）"
     },
     {
+      "id": "h8b",
+      "speaker": "nana",
+      "text": "……そう、ですよね。",
+      "expression": "hospital_normal"
+    },
+    {
+      "id": "h8c",
+      "speaker": "doctor",
+      "text": "また明日、来ますね。",
+      "se": "se_door_open"
+    },
+    {
       "id": "h10",
       "speaker": "nana",
-      "expression": "hospital_normal",
-      "text": "ほんとに来た。"
+      "text": "え。……来たんだ。",
+      "expression": "hospital_normal"
     },
     {
       "id": "h11",
       "speaker": "player",
-      "text": "聞こえた。今の。"
+      "text": "そりゃ、来るだろ。"
     },
     {
       "id": "h12",
       "speaker": "nana",
-      "expression": "hospital_tearsmile",
-      "text": "そっか。"
+      "text": "嘘ばっかりついてたから、ほんとのこと言っても、信じてもらえないと思ってた。",
+      "expression": "hospital_tearsmile"
+    },
+    {
+      "id": "h12b",
+      "speaker": "player",
+      "text": "いつもだったらな。でも、声で分かった。"
+    },
+    {
+      "id": "h12c",
+      "speaker": "nana",
+      "text": "……ありがと。",
+      "expression": "hospital_tearsmile"
+    },
+    {
+      "id": "h12d",
+      "speaker": "player",
+      "text": "今の、聞こえた。半年って、本当なのか。"
     },
     {
       "id": "h13",
       "speaker": "nana",
-      "expression": "hospital_tearsmile",
-      "text": "嘘ばっかりついてたから、ほんとのことを言っても、もうだれも信じてくれないと思ってた。"
+      "text": "そっか。聞こえちゃったか。……うん、ほんと。",
+      "expression": "hospital_tearsmile"
     },
     {
       "id": "h14",
       "speaker": "nana",
-      "expression": "hospital_tearsmile",
-      "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。ほんとは、全部、やってみたかったことなんだ。"
+      "text": "世界チャンピオンも、限定グッズも、ナンバーワンメイドも。ほんとは、全部、やってみたかったことなんだ。",
+      "expression": "hospital_tearsmile"
     },
     {
       "id": "h15",
       "speaker": "player",
-      "text": "じゃあ、やろう。"
+      "text": "どう返す？",
+      "choices": [
+        {
+          "text": "じゃあ、やろう",
+          "next": "h16",
+          "effects": {
+            "affection": {
+              "nana": 3
+            }
+          }
+        },
+        {
+          "text": "なんで、嘘にしちゃったんだよ",
+          "next": "w1",
+          "effects": {
+            "affection": {
+              "nana": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "speaker": "nana",
+      "text": "本当のあたしじゃ、誰も見てくれないと思ったから。",
+      "expression": "hospital_normal"
+    },
+    {
+      "id": "w2",
+      "speaker": "player",
+      "text": "……じゃあ、今から本当にすればいい。",
+      "next": "h16b"
     },
     {
       "id": "h16",
+      "speaker": "player",
+      "text": "じゃあ、やろう。"
+    },
+    {
+      "id": "h16b",
       "speaker": "nana",
-      "expression": "hospital_normal",
-      "text": "……え？"
+      "text": "……え？",
+      "expression": "hospital_normal"
     },
     {
       "id": "h17",
@@ -154,14 +230,14 @@
     {
       "id": "h19",
       "speaker": "nana",
-      "expression": "hospital_tearsmile",
-      "text": "あはは。むちゃくちゃだよ、お兄さん。"
+      "text": "あはは。むちゃくちゃだよ、お兄さん。",
+      "expression": "hospital_tearsmile"
     },
     {
       "id": "h20",
       "speaker": "nana",
-      "expression": "hospital_serious",
       "text": "でも、うん。やる。外出許可、もぎ取ってくる！",
+      "expression": "hospital_serious",
       "end": true
     }
   ]

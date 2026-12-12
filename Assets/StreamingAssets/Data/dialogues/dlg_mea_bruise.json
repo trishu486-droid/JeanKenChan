@@ -33,7 +33,61 @@
     {
       "id": "b5",
       "speaker": "player",
-      "text": "……。",
+      "text": "どう言う？",
+      "choices": [
+        {
+          "text": "病院、行ったほうがいいんじゃないか",
+          "next": "c1",
+          "effects": {
+            "affection": {
+              "mea": 2
+            }
+          }
+        },
+        {
+          "text": "大丈夫か？",
+          "next": "d1",
+          "effects": {
+            "affection": {
+              "mea": 3
+            }
+          }
+        },
+        {
+          "text": "気をつけろよ",
+          "next": "e1",
+          "effects": {
+            "affection": {
+              "mea": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "speaker": "mea",
+      "text": "大げさだよ〜。こんなの、すぐ消えるって。ほら、アイス溶けちゃう。",
+      "expression": "casual_forced",
+      "end": true
+    },
+    {
+      "id": "d1",
+      "speaker": "mea",
+      "text": "うん、大丈夫。……ありがと。",
+      "expression": "casual_smile"
+    },
+    {
+      "id": "d2",
+      "speaker": "player",
+      "text": "（袖、すぐ下ろしたな）",
+      "end": true
+    },
+    {
+      "id": "e1",
+      "speaker": "mea",
+      "text": "うん。気をつける。",
+      "expression": "casual_forced",
       "end": true
     }
   ]

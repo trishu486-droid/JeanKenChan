@@ -1,0 +1,91 @@
+{
+  "id": "dlg_inoue_past",
+  "nodes": [
+    {
+      "id": "p1",
+      "speaker": "player",
+      "text": "しゃるからの動画。10年前の、ジュニア大会の決勝か。",
+      "background": "room_night"
+    },
+    {
+      "id": "p2",
+      "speaker": "commentator",
+      "text": "さあ、ジャンブレジュニア大会、いよいよ決勝です！　勝ち上がってきたのは、10歳の井上一花ちゃん！",
+      "background": "flashback_arena",
+      "se": "se_stadium_start"
+    },
+    {
+      "id": "p3",
+      "speaker": "crowd",
+      "text": "いちかちゃーん！　がんばれー！"
+    },
+    {
+      "id": "p4",
+      "speaker": "inoue",
+      "text": "……。",
+      "expression": "young_normal"
+    },
+    {
+      "id": "p5",
+      "speaker": "commentator",
+      "text": "井上選手、ここまで一度も手を読まれていません。じっと、相手の手を見ています！"
+    },
+    {
+      "id": "p6",
+      "speaker": "inoue",
+      "text": "……次、チョキ。",
+      "expression": "young_normal"
+    },
+    {
+      "id": "p7",
+      "speaker": "commentator",
+      "text": "じゃん、けん、ぽん！　グーだ！　井上選手、グーで勝ったー！　優勝は、井上一花ちゃんです！",
+      "se": "se_stadium_win"
+    },
+    {
+      "id": "p8",
+      "speaker": "crowd",
+      "text": "おおーーっ！"
+    },
+    {
+      "id": "p9",
+      "speaker": "commentator",
+      "text": "優勝おめでとう！　強さのひみつ、教えてもらえるかな？"
+    },
+    {
+      "id": "p10",
+      "speaker": "inoue",
+      "text": "えっと。負ける人は、相手を見てないだけ。",
+      "expression": "young_smile"
+    },
+    {
+      "id": "p11",
+      "speaker": "commentator",
+      "text": "おおっと、これは手厳しい！"
+    },
+    {
+      "id": "p12",
+      "speaker": "inoue",
+      "text": "あ、ちがくて。",
+      "expression": "young_surprised"
+    },
+    {
+      "id": "p13",
+      "speaker": "inoue",
+      "text": "だから、わたしは、相手のことを一生懸命見るの。そしたらね、じゃんけんって、すっごく楽しいよ。みんなも、やってみて！",
+      "expression": "young_smile"
+    },
+    {
+      "id": "p14",
+      "speaker": "player",
+      "text": "切り抜きは、「見てないだけ」で終わってた。",
+      "background": "room_night"
+    },
+    {
+      "id": "p15",
+      "speaker": "player",
+      "text": "続き、ちゃんとあるじゃないか。……明日、井上に会いに行こう。",
+      "end": true
+    }
+  ]
+}

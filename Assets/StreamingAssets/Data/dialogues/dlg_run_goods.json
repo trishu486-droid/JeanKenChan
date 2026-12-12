@@ -8,20 +8,26 @@
     },
     {
       "id": "a2",
-      "speaker": "player",
-      "text": "ん？　あの帽子とマスクの子、でかい客に肩つかまれてる。"
-    },
-    {
-      "id": "a3",
       "speaker": "otaku",
       "text": "おい、そこの帽子。さっきから、るんたんのグッズの前でうろうろと。転売でござるか？",
       "expression": "angry"
     },
     {
+      "id": "a3",
+      "speaker": "player",
+      "text": "なんだ？　もめてるのか。"
+    },
+    {
       "id": "a4",
       "speaker": "rui",
-      "expression": "normal",
-      "text": "……。"
+      "text": "……ちがう。見てただけ。",
+      "expression": "normal"
+    },
+    {
+      "id": "a4b",
+      "speaker": "otaku",
+      "text": "見てただけで、あんなに何度も往復するわけがないでござる！",
+      "expression": "angry"
     },
     {
       "id": "a5",

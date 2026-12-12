@@ -10,52 +10,89 @@
       "se": "se_cafe_door"
     },
     {
+      "id": "w1b",
+      "speaker": "nana",
+      "text": "お、おかえりなさいませ、ご主人様。……って、お兄さん!?",
+      "expression": "troubled"
+    },
+    {
+      "id": "w1c",
+      "speaker": "player",
+      "text": "客として来たんだよ。メイドになるとこ、見届けないとな。"
+    },
+    {
+      "id": "w1d",
+      "speaker": "nana",
+      "text": "うー。よりによって、最初のお客さんがお兄さんとか。",
+      "expression": "troubled"
+    },
+    {
       "id": "w2",
       "speaker": "mea",
-      "expression": "smile",
-      "text": "はーい、新人さん、こっち向いて〜！　萌え萌えきゅんはね、手でハートを作って、心をこめるの♡"
+      "text": "じゃあ新人さん、そのご主人様のオムライスに、萌え萌えきゅんしてあげて♡　手でハートを作って、心をこめるの。",
+      "expression": "smile"
     },
     {
       "id": "w3",
       "speaker": "nana",
-      "expression": "troubled",
-      "text": "も、萌え萌え、きゅん。"
+      "text": "も、萌え萌え、きゅん。",
+      "expression": "troubled"
+    },
+    {
+      "id": "w3b",
+      "speaker": "player",
+      "text": "聞こえないぞ。"
     },
     {
       "id": "w4",
       "speaker": "mea",
-      "expression": "smile",
-      "text": "声がちっちゃーい！　もう一回！"
+      "text": "声がちっちゃーい！　もう一回！",
+      "expression": "smile"
     },
     {
       "id": "w5",
       "speaker": "nana",
-      "expression": "smile",
-      "text": "萌え萌え、きゅーーん！"
+      "text": "萌え萌え、きゅーーん！",
+      "expression": "smile"
     },
     {
-      "id": "w6",
-      "speaker": "crowd",
-      "text": "おおー！"
+      "id": "w5b",
+      "speaker": "player",
+      "text": "……おお。オムライス、うまくなった気がする。"
+    },
+    {
+      "id": "w5c",
+      "speaker": "nana",
+      "text": "でしょ。本物のメイドの魔法だもん。",
+      "expression": "smile"
+    },
+    {
+      "id": "w6tp",
+      "timePass": true
     },
     {
       "id": "w7",
       "speaker": "nana",
-      "expression": "smile",
-      "text": "できた。ほんとに、メイドになれた。"
+      "text": "終わった。ほんとに、メイドになれた。",
+      "expression": "smile"
     },
     {
       "id": "w8",
       "speaker": "mea",
-      "expression": "smile",
       "text": "おつかれさま〜！　はい、これ。今日の記念に、めあのサイン入りチェキ。大事にしてね♡",
+      "expression": "smile",
       "se": "se_cheki"
     },
     {
+      "id": "w8b",
+      "speaker": "nana",
+      "text": "お兄さん、見て。本物のメイドさんの、サイン。",
+      "expression": "tearsmile"
+    },
+    {
       "id": "w9",
-      "notice": true,
-      "text": "めあのサイン入りチェキを手に入れた",
-      "se": "se_exp_up",
+      "speaker": "player",
+      "text": "よかったな。ちゃんと、メイドだったぞ。",
       "end": true
     }
   ]
