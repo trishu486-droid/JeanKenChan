@@ -61,22 +61,7 @@
       "id": "v10",
       "speaker": "wafuwafu",
       "text": "あの子に、じゃんけんの練習をさぼらないように、言っておいてほしいのです。",
-      "expression": "inner"
-    },
-    {
-      "id": "v11",
-      "speaker": "wafuwafu",
-      "text": "それと。受付に、預けてあるものがあるのです。"
-    },
-    {
-      "id": "v12",
-      "speaker": "wafuwafu",
-      "text": "着ぐるみのしっぽに、付けていたのです。転んでも、起き上がるお守りなのです。"
-    },
-    {
-      "id": "v13",
-      "speaker": "player",
-      "text": "（受付で、たぬきのキーホルダーを渡された。しっぽの先が、少しすり切れてる）",
+      "expression": "inner",
       "end": true
     }
   ]

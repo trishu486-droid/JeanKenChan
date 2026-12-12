@@ -1,27 +1,5 @@
 [
   {
-    "id": "ab_hitoiki",
-    "name": "ひと呼吸",
-    "description": "あいこのとき、HP が 6 回復する。",
-    "cost": 2,
-    "trigger": "drawHeal",
-    "amount": 6,
-    "obtain": {
-      "type": "initial"
-    }
-  },
-  {
-    "id": "ab_maai",
-    "name": "間合い",
-    "description": "あいこのとき、スペシャルゲージが 15 溜まる。",
-    "cost": 2,
-    "trigger": "drawGauge",
-    "amount": 15,
-    "obtain": {
-      "type": "initial"
-    }
-  },
-  {
     "id": "ab_okawari",
     "name": "おかわり",
     "description": "勝つたびに、HP が 5 回復する。",
@@ -36,13 +14,13 @@
   {
     "id": "ab_nigeashi",
     "name": "逃げ足",
-    "description": "負けたときに受けるダメージ −25%。（フライと UFO から逃げて身につく）",
+    "description": "負けたときに受けるダメージ −25%。（フライが峠の夜明けにくれたお守り）",
     "cost": 3,
     "trigger": "loseGuard",
     "percent": 25,
     "obtain": {
       "type": "event",
-      "eventId": "ev_fly_ufo"
+      "eventId": "ev_fly_dawn"
     }
   },
   {
@@ -241,7 +219,7 @@
     "description": "負けた次のターンに勝つと、威力 +30%。（ワフワフさんの着ぐるみのしっぽに付いていた）",
     "obtain": {
       "type": "event",
-      "eventId": "ev_wafu_visit"
+      "eventId": "ev_wafu_name"
     }
   },
   {
@@ -250,10 +228,10 @@
     "trigger": "criticalUp",
     "amount": 6,
     "cost": 2,
-    "description": "クリティカル率 +6。（エドガーがジャケッチの感度を上げた）",
+    "description": "クリティカル率 +6。（エドガーがロボの古い部品で作ったお守り）",
     "obtain": {
       "type": "event",
-      "eventId": "ev_edgar_found"
+      "eventId": "ev_edgar_robo5"
     }
   },
   {

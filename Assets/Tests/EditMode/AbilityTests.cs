@@ -220,8 +220,8 @@ namespace JeanKenChan.Tests
 
             var progress = new GameProgress();
             AbilityUnlockService.GrantInitial(database.AbilityList, progress);
-            Assert.That(progress.OwnedAbilityIds, Does.Contain("ab_hitoiki"));
-            Assert.That(progress.OwnedAbilityIds, Does.Not.Contain("ab_okawari"), "イベントでもらうチャームは最初は持っていない");
+            Assert.That(progress.OwnedAbilityIds, Is.Empty, "最初はチャームを持っていない");
+            Assert.That(progress.EquippedAbilityId, Is.Null);
 
             foreach (var hand in new[] { Hand.Gu, Hand.Choki, Hand.Pa })
             {
@@ -236,21 +236,21 @@ namespace JeanKenChan.Tests
         public void レベルアップで手に入るチャームは読み込みでエラーになる()
         {
             var database = GameDataFilesTests.Load();
-            database.Ability("ab_hitoiki").Obtain = new WeaponObtain { Type = "levelUp", Hand = Hand.Gu, Level = 5 };
-            Assert.That(() => GameDatabaseLoader.Validate(database), Throws.Exception.With.Message.Contains("ab_hitoiki"));
+            database.Ability("ab_okawari").Obtain = new WeaponObtain { Type = "levelUp", Hand = Hand.Gu, Level = 5 };
+            Assert.That(() => GameDatabaseLoader.Validate(database), Throws.Exception.With.Message.Contains("ab_okawari"));
         }
 
         [Test]
         public void 特殊能力はセーブして読み直せる()
         {
             var progress = new GameProgress();
-            progress.OwnedAbilityIds.Add("ab_hitoiki");
-            progress.EquippedAbilityId = "ab_hitoiki";
+            progress.OwnedAbilityIds.Add("ab_okawari");
+            progress.EquippedAbilityId = "ab_okawari";
 
             var loaded = Core.Save.SaveSerializer.FromJson(Core.Save.SaveSerializer.ToJson(progress));
 
-            Assert.That(loaded.OwnedAbilityIds, Does.Contain("ab_hitoiki"));
-            Assert.That(loaded.EquippedAbilityId, Is.EqualTo("ab_hitoiki"));
+            Assert.That(loaded.OwnedAbilityIds, Does.Contain("ab_okawari"));
+            Assert.That(loaded.EquippedAbilityId, Is.EqualTo("ab_okawari"));
         }
 
         [Test]

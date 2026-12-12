@@ -1115,9 +1115,6 @@
       "setFlags": [
         "jakecchi_suspect",
         "jakecchi_cover"
-      ],
-      "grantAbilities": [
-        "ab_chousei"
       ]
     },
     "dayMin": 43
@@ -1142,6 +1139,9 @@
     "effects": {
       "setFlags": [
         "edgar_robo5"
+      ],
+      "grantAbilities": [
+        "ab_chousei"
       ]
     }
   },
@@ -1224,10 +1224,7 @@
           "exp": 4
         }
       ],
-      "stamina": -10,
-      "grantAbilities": [
-        "ab_nigeashi"
-      ]
+      "stamina": -10
     }
   },
   {
@@ -1460,6 +1457,9 @@
     "effects": {
       "setFlags": [
         "wafu_side5"
+      ],
+      "grantAbilities": [
+        "ab_tanuki"
       ]
     }
   },
@@ -1602,10 +1602,7 @@
       "setFlags": [
         "wafu_visited"
       ],
-      "stamina": -5,
-      "grantAbilities": [
-        "ab_tanuki"
-      ]
+      "stamina": -5
     }
   },
   {
@@ -3370,7 +3367,10 @@
       "setFlags": [
         "fly_side5"
       ],
-      "stamina": -10
+      "stamina": -10,
+      "grantAbilities": [
+        "ab_nigeashi"
+      ]
     }
   },
   {

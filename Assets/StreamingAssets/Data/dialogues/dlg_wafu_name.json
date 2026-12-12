@@ -60,7 +60,13 @@
     {
       "id": "n11",
       "speaker": "player",
-      "text": "お守り、ですか。"
+      "text": "たぬきの、キーホルダー？"
+    },
+    {
+      "id": "n11b",
+      "speaker": "wafuwafu",
+      "expression": "normal",
+      "text": "着ぐるみのしっぽに、付けていたのです。転んでも、起き上がるお守りなのです。"
     },
     {
       "id": "n12",

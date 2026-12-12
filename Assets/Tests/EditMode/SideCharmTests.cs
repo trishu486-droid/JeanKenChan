@@ -102,9 +102,9 @@ namespace JeanKenChan.Tests
             var database = GameDataFilesTests.Load();
             Assert.That(database.Events["ev_shal_meet"].Effects.GrantAbilityIds, Does.Not.Contain("ab_tension"), "しゃるのテンションは出会いではもらわない");
             Assert.That(database.Events["ev_shal_cook5"].Effects.GrantAbilityIds, Does.Contain("ab_tension"));
-            Assert.That(database.Events["ev_fly_ufo"].Effects.GrantAbilityIds, Does.Contain("ab_nigeashi"));
-            Assert.That(database.Events["ev_wafu_visit"].Effects.GrantAbilityIds, Does.Contain("ab_tanuki"));
-            Assert.That(database.Events["ev_edgar_found"].Effects.GrantAbilityIds, Does.Contain("ab_chousei"));
+            Assert.That(database.Events["ev_fly_dawn"].Effects.GrantAbilityIds, Does.Contain("ab_nigeashi"));
+            Assert.That(database.Events["ev_wafu_name"].Effects.GrantAbilityIds, Does.Contain("ab_tanuki"));
+            Assert.That(database.Events["ev_edgar_robo5"].Effects.GrantAbilityIds, Does.Contain("ab_chousei"));
         }
 
         [Test]
