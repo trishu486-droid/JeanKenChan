@@ -73,10 +73,18 @@ EPILOGUES = {
     "dlg_epilogue_inoue_bad": "inoue_bad",
 }
 
+# タブ：メインストーリー → 彼女 → 友だち → 主人公だけ（2026-12-12 本人）。ヒロインの無いイベントの持ち主は owners.json
 GROUPS = [
-    ("story", "物語"), ("ribbon", "りぼん"), ("nana", "なーちゃん"), ("mea", "めあ"), ("inoue", "井上"),
-    ("run", "るん"), ("training", "トレーニング"), ("dates", "デート（いつでも）"), ("epilogue", "エピローグ"),
+    ("main", "メイン"), ("ribbon", "りぼん"), ("nana", "なーちゃん"), ("mea", "めあ"), ("inoue", "井上"), ("run", "るん"),
+    ("aki", "あき"), ("shal", "しゃる"), ("edgar", "エドガー"), ("fly", "フライ"), ("wafuwafu", "ワフワフさん"),
+    ("player", "主人公"), ("dates", "デート（いつでも）"), ("epilogue", "エピローグ"),
 ]
+OWNERS = {}
+for _g, _ids in json.loads((Path(__file__).parent / "owners.json").read_text(encoding="utf-8")).items():
+    if not _g.startswith("_"):
+        for _id in _ids:
+            OWNERS[_id] = _g
+GROUP_LABEL = dict(GROUPS)
 
 
 def e(text):
@@ -117,13 +125,11 @@ def first_text(did):
 def group_of(ev):
     if ev.get("heroine"):
         return ev["heroine"]
-    return "training" if ev["type"] == "training" else "story"
+    return OWNERS.get(ev["id"], "player")
 
 
 def who_of(ev):
-    if ev.get("heroine"):
-        return name_of(ev["heroine"])
-    return "トレーニング" if ev["type"] == "training" else "物語"
+    return GROUP_LABEL.get(group_of(ev), group_of(ev))
 
 
 # ---------------------------------------------------------------------
@@ -757,9 +763,9 @@ main{max-width:1240px;margin:0 auto;padding-bottom:64px}
 .tm{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap;justify-self:start}
 .tm-強制①{color:var(--red)}.tm-強制②{color:var(--blue)}.tm-行動{color:var(--green)}.tm-デート{color:#c4456b}.tm-エピローグ{color:var(--mute)}
 .who-chip{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;color:#fff;white-space:nowrap;justify-self:start;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.g-story{background:#3a3a3a}.g-ribbon{background:#d2457f}.g-nana{background:#c98a00}.g-mea{background:#9b4fc0}.g-inoue{background:#2f6fb8}.g-run{background:#e0601b}.g-training{background:#2e8b57}.g-dates{background:#c4456b}.g-epilogue{background:#6d6d6d}
+.g-main{background:#3a3a3a}.g-aki{background:#5a7d2a}.g-shal{background:#c2563e}.g-edgar{background:#4a9a8f}.g-fly{background:#6b5b95}.g-wafuwafu{background:#8a6a3f}.g-player{background:#2e8b57}.g-ribbon{background:#d2457f}.g-nana{background:#c98a00}.g-mea{background:#9b4fc0}.g-inoue{background:#2f6fb8}.g-run{background:#e0601b}.g-training{background:#2e8b57}.g-dates{background:#c4456b}.g-epilogue{background:#6d6d6d}
 .open{border-left:4px solid var(--ink);margin:0 0 14px 8px;padding:10px 4px 4px 18px}
-.g-line-ribbon{border-color:#d2457f}.g-line-nana{border-color:#c98a00}.g-line-mea{border-color:#9b4fc0}.g-line-inoue{border-color:#2f6fb8}.g-line-run{border-color:#e0601b}.g-line-training{border-color:#2e8b57}.g-line-dates{border-color:#c4456b}.g-line-epilogue{border-color:#6d6d6d}
+.g-line-ribbon{border-color:#d2457f}.g-line-nana{border-color:#c98a00}.g-line-mea{border-color:#9b4fc0}.g-line-inoue{border-color:#2f6fb8}.g-line-run{border-color:#e0601b}.g-line-main{border-color:#3a3a3a}.g-line-aki{border-color:#5a7d2a}.g-line-shal{border-color:#c2563e}.g-line-edgar{border-color:#4a9a8f}.g-line-fly{border-color:#6b5b95}.g-line-wafuwafu{border-color:#8a6a3f}.g-line-player{border-color:#2e8b57}.g-line-dates{border-color:#c4456b}.g-line-epilogue{border-color:#6d6d6d}
 .conds{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;margin:0 0 14px;padding:12px 14px;background:var(--panel);border-radius:8px;font-size:14px}
 .conds dt{color:var(--mute);font-size:13px;white-space:nowrap}
 .conds dd{margin:0}
