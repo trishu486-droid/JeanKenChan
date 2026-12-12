@@ -18,7 +18,12 @@
       "id": "d4",
       "speaker": "mea",
       "expression": "serious",
-      "text": "わたしが教えたこと、全部使って。",
+      "text": "わたしが教えたこと、全部使って。"
+    },
+    {
+      "id": "d5",
+      "speaker": "player",
+      "text": "ああ。見てろよ。",
       "end": true
     }
   ]

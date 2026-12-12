@@ -11,12 +11,18 @@
       "id": "c2",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "もしもし、お兄さん？　うん、今日なら少し出られる！"
+      "text": "もしもし、お兄さん？　どうしたの？"
     },
     {
       "id": "c3",
       "speaker": "player",
-      "text": "どこか行こうぜ。"
+      "text": "今日、どこか行かないか。"
+    },
+    {
+      "id": "c4",
+      "speaker": "mea",
+      "text": "行く行く！　今日なら、少し出られるよ。",
+      "expression": "casual_smile"
     }
   ]
 }

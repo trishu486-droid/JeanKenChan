@@ -45,6 +45,11 @@
       "transition": "dash"
     },
     {
+      "id": "m4b",
+      "speaker": "player",
+      "text": "お母さん、どこが悪いんだ。"
+    },
+    {
       "id": "m5",
       "speaker": "mea",
       "expression": "casual_normal",

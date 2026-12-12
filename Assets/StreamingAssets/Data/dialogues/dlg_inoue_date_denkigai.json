@@ -10,21 +10,26 @@
       "music": "date_lively"
     },
     {
+      "id": "d1b",
+      "speaker": "player",
+      "text": "デンキ街に来て、本屋ばっかり見てるよな。"
+    },
+    {
       "id": "d2",
       "speaker": "inoue",
-      "expression": "normal",
-      "text": "人の多いところ、あんまり好きじゃない。帽子とメガネ、取らないでね。"
+      "text": "人の多いところ、あんまり好きじゃないから。",
+      "expression": "normal"
     },
     {
       "id": "d3",
       "speaker": "player",
-      "text": "メガネ、ずっとかけてるよな。"
+      "text": "それで、帽子とメガネか。"
     },
     {
       "id": "d4",
       "speaker": "inoue",
-      "expression": "cold",
       "text": "ないと、落ち着かないの。",
+      "expression": "normal",
       "end": true
     }
   ]

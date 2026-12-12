@@ -90,6 +90,11 @@
       ]
     },
     {
+      "id": "a9b",
+      "speaker": "player",
+      "text": "そろそろ、花火の時間だな。"
+    },
+    {
       "id": "a10",
       "speaker": "mea",
       "expression": "casual_sad",

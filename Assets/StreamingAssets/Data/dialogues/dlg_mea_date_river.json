@@ -10,10 +10,26 @@
       "music": "date"
     },
     {
+      "id": "r2b",
+      "speaker": "player",
+      "text": "お屋敷だと、自由に出かけられないのか。"
+    },
+    {
       "id": "r3",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "いつか、自分のお金で部屋を借りて、自分の好きな時間に、好きなところに行くの。それが夢。",
+      "text": "うん。だから、いつか自分のお金で部屋を借りて、好きな時間に、好きなところに行くの。それが夢。"
+    },
+    {
+      "id": "r4",
+      "speaker": "player",
+      "text": "そしたら、ここにも一人で来られるな。"
+    },
+    {
+      "id": "r5",
+      "speaker": "mea",
+      "text": "一人じゃ、つまんないよ。",
+      "expression": "casual_smile",
       "end": true
     }
   ]

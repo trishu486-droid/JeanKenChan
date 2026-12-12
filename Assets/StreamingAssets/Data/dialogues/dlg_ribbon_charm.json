@@ -8,6 +8,11 @@
       "text": "ねえ。"
     },
     {
+      "id": "a1b",
+      "speaker": "player",
+      "text": "どうした？"
+    },
+    {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "normal",

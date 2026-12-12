@@ -11,13 +11,18 @@
       "id": "c2",
       "speaker": "rui",
       "expression": "normal",
-      "text": "もしもし。うん、今日は空いてるよ。"
+      "text": "もしもし。どうしたの？"
+    },
+    {
+      "id": "c2b",
+      "speaker": "player",
+      "text": "今日、空いてたら出かけないか。"
     },
     {
       "id": "c3",
       "speaker": "rui",
       "expression": "smile",
-      "text": "どこ行こっか。"
+      "text": "いいよ。どこ行こっか。"
     }
   ]
 }

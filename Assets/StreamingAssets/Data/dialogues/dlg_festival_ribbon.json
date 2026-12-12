@@ -10,30 +10,61 @@
     {
       "id": "a1b",
       "speaker": "ribbon",
-      "expression": "normal",
-      "text": "パーカーが、いちばん動きやすい。"
+      "text": "パーカーが、いちばん動きやすい。",
+      "expression": "normal"
+    },
+    {
+      "id": "a1c",
+      "speaker": "player",
+      "text": "動きやすいって、祭りでか。"
     },
     {
       "id": "a2",
       "speaker": "ribbon",
-      "expression": "normal",
-      "text": "人、多すぎ。"
+      "text": "人、多すぎるから。すぐ抜けられるように。",
+      "expression": "normal"
+    },
+    {
+      "id": "a2b",
+      "speaker": "player",
+      "text": "抜けるなよ。せっかく来たんだし。"
     },
     {
       "id": "a3",
       "speaker": "ribbon",
-      "expression": "smile",
-      "text": "でも、太鼓のリズムは好き。ドン、ドン、カッ。"
+      "text": "……太鼓は、好き。ドン、ドン、カッ。",
+      "expression": "smile"
+    },
+    {
+      "id": "a3b",
+      "speaker": "player",
+      "text": "指、動いてるぞ。叩きたいんだろ。"
+    },
+    {
+      "id": "a3c",
+      "speaker": "ribbon",
+      "text": "動いてない。",
+      "expression": "normal"
+    },
+    {
+      "id": "a3tp",
+      "timePass": true
     },
     {
       "id": "a4",
       "speaker": "player",
-      "text": "射的、一発も外してない。"
+      "text": "射的、一発も外してないじゃん。"
+    },
+    {
+      "id": "a4b",
+      "speaker": "ribbon",
+      "text": "的、止まってるから。譜面より簡単。",
+      "expression": "normal"
     },
     {
       "id": "drop",
       "speaker": "ribbon",
-      "text": "あれ、落ちものだ。やって。見てる。",
+      "text": "……あ、落ちもの。おにーさん、やって。見てる。",
       "minigame": "tanuki_game"
     },
     {
@@ -67,6 +98,28 @@
       "flagsRequired": [
         "tanuki_game_c"
       ]
+    },
+    {
+      "id": "a5",
+      "speaker": "player",
+      "text": "りぼんも、やってみるか？"
+    },
+    {
+      "id": "a6",
+      "speaker": "ribbon",
+      "text": "やらない。おにーさんの記録、消しちゃうから。",
+      "expression": "smile"
+    },
+    {
+      "id": "a7",
+      "speaker": "player",
+      "text": "言ったな。"
+    },
+    {
+      "id": "a8",
+      "speaker": "ribbon",
+      "text": "ほら。花火、始まる。",
+      "expression": "normal"
     }
   ]
 }

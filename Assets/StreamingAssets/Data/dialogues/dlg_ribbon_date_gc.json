@@ -2,11 +2,32 @@
   "id": "dlg_ribbon_date_gc",
   "nodes": [
     {
+      "id": "a1",
+      "speaker": "player",
+      "text": "もう一回。今度こそ、ランクに載せる。",
+      "music": "date_lively"
+    },
+    {
+      "id": "a1tp",
+      "timePass": "tail"
+    },
+    {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "さっきより、0.02秒早くなった。おにーさん、意外と伸びる。",
-      "music": "date_lively"
+      "text": "さっきより、0.02秒早くなった。おにーさん、意外と伸びる。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "0.02秒って、見て分かるのかよ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "分かる。ずっと見てたから。",
+      "end": true
     }
   ]
 }

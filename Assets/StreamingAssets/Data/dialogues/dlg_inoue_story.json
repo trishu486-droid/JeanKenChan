@@ -9,10 +9,15 @@
       "background": "family_restaurant"
     },
     {
+      "id": "s1b",
+      "speaker": "player",
+      "text": "なんだよ。"
+    },
+    {
       "id": "s2",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "ねえ。なんでRSPトーナメントなんか出るの。あなた、正直そんなに強くないでしょ。"
+      "text": "なんでRSPトーナメントなんか出るの。あなた、正直そんなに強くないでしょ。"
     },
     {
       "id": "s3",

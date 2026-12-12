@@ -31,6 +31,17 @@
       "text": "電話、ずっと出なくてごめん。留守電、全部聞いてた。"
     },
     {
+      "id": "a5b",
+      "speaker": "player",
+      "text": "聞いてたなら、返事くらいしろよ。"
+    },
+    {
+      "id": "a5c",
+      "speaker": "rui",
+      "text": "ごめん。なんて返せばいいか、分かんなかった。",
+      "expression": "normal"
+    },
+    {
       "id": "a6",
       "speaker": "rui",
       "expression": "sad",
@@ -41,6 +52,11 @@
       "speaker": "rui",
       "expression": "sad",
       "text": "かわいくなれば、好きになってもらえる。だから、るんになった。"
+    },
+    {
+      "id": "a7b",
+      "speaker": "player",
+      "text": "……それで、るんか。"
     },
     {
       "id": "a9",

@@ -42,10 +42,20 @@
       "text": "ねえ。こっち。"
     },
     {
+      "id": "c7b",
+      "speaker": "player",
+      "text": "井上。見てたのか。"
+    },
+    {
       "id": "c8",
       "speaker": "inoue",
       "expression": "shy",
       "text": "ばか。全国放送で、何言ってるの。"
+    },
+    {
+      "id": "c8b",
+      "speaker": "player",
+      "text": "本当のことだろ。"
     },
     {
       "id": "c9",

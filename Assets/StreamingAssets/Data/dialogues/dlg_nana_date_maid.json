@@ -11,6 +11,11 @@
       "se": "se_cafe_door"
     },
     {
+      "id": "m1b",
+      "speaker": "player",
+      "text": "ほんとだ。ハート、でかいな。"
+    },
+    {
       "id": "m2",
       "flagsRequired": [
         "nana_maid_done"
@@ -26,13 +31,18 @@
       ],
       "speaker": "nana",
       "expression": "normal",
-      "text": "めあさん、今日はいないね。水曜日なら、いるのかな。"
+      "text": "めあさん、今日はいないね。"
+    },
+    {
+      "id": "m3b",
+      "speaker": "player",
+      "text": "めあは、水曜だけだからな。"
     },
     {
       "id": "m4",
       "speaker": "nana",
       "expression": "smile",
-      "text": "オムライス、おいしい！",
+      "text": "そっか。じゃあ、今日はあたしが看板メイドってことで。オムライス、おいしい！",
       "end": true
     }
   ]

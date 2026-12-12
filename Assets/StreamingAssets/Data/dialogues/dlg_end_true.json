@@ -65,7 +65,17 @@
     {
       "id": "e12",
       "speaker": "player",
-      "text": "風船、思ったより軽いな。"
+      "text": "それ、売る気あるんですか。"
+    },
+    {
+      "id": "e12b",
+      "speaker": "edgar",
+      "text": "あるヨ。……たぶん。"
+    },
+    {
+      "id": "e12c",
+      "speaker": "player",
+      "text": "（風船、思ったより軽いな）"
     },
     {
       "id": "z1",

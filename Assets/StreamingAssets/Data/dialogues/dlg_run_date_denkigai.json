@@ -9,9 +9,25 @@
       "music": "date_lively"
     },
     {
+      "id": "a2b",
+      "speaker": "player",
+      "text": "よく見つけたな。こんな端っこの棚。"
+    },
+    {
       "id": "a3",
       "speaker": "rui",
       "text": "この顔、ちょっと盛りすぎ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "player",
+      "text": "そうか？　本物も、こんな感じだったぞ。"
+    },
+    {
+      "id": "a5",
+      "speaker": "rui",
+      "text": "……そう。",
+      "expression": "normal"
     }
   ]
 }

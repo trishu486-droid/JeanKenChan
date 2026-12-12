@@ -2,11 +2,28 @@
   "id": "dlg_ribbon_date_river",
   "nodes": [
     {
+      "id": "a1",
+      "speaker": "player",
+      "text": "ゲーセンとは、えらい違いだな。静かで。",
+      "music": "date"
+    },
+    {
       "id": "a2",
       "speaker": "ribbon",
       "expression": "eyesclosed",
-      "text": "ここ、風が気持ちいいね。",
-      "music": "date"
+      "text": "ここ、風が気持ちいいね。"
+    },
+    {
+      "id": "a3",
+      "speaker": "player",
+      "text": "りぼんがそういうこと言うの、ちょっと意外だ。"
+    },
+    {
+      "id": "a4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "たまには、言う。",
+      "end": true
     }
   ]
 }

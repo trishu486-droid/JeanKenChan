@@ -10,7 +10,7 @@
     {
       "id": "a1b",
       "speaker": "player",
-      "text": "ん。風、気持ちいいな。"
+      "text": "おう。風、気持ちいいな。"
     },
     {
       "id": "a2",
@@ -87,7 +87,13 @@
     {
       "id": "h3",
       "speaker": "player",
-      "text": "いや、いいよ。",
+      "text": "……聞かせてくれ。"
+    },
+    {
+      "id": "h4",
+      "speaker": "ribbon",
+      "text": "片方だけね。",
+      "expression": "normal",
       "end": true
     }
   ]

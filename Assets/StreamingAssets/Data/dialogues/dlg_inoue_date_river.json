@@ -10,10 +10,26 @@
       "music": "date"
     },
     {
+      "id": "r2b",
+      "speaker": "player",
+      "text": "井上、ここだと顔がゆるむよな。"
+    },
+    {
+      "id": "r2c",
+      "speaker": "inoue",
+      "text": "あなたもね。",
+      "expression": "normal"
+    },
+    {
       "id": "r3",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "あなたの手、さっきからずっとパーになってる。落ち着いてるとき、そうなるよね。",
+      "text": "手、さっきからずっとパーになってる。落ち着いてるとき、そうなるよね。"
+    },
+    {
+      "id": "r4",
+      "speaker": "player",
+      "text": "そんなとこまで見てんのかよ。",
       "end": true
     }
   ]

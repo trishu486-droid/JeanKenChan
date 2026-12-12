@@ -5,20 +5,25 @@
       "id": "d2",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "見て見て、このメイド服の新作！　あ、職業病かも。",
+      "text": "見て見て、このメイド服の新作！",
       "background": "denkigai",
       "music": "date_lively"
     },
     {
+      "id": "d2b",
+      "speaker": "player",
+      "text": "休みの日まで、メイド服見るのかよ。"
+    },
+    {
       "id": "d3",
       "speaker": "mea",
-      "expression": "casual_normal",
-      "text": "ねえ、お兄さん。あそこの人、次の信号で右に曲がるよ。ほら、当たった。"
+      "text": "あ、職業病かも。……ねえ、あそこの人。次の信号で、右に曲がるよ。",
+      "expression": "casual_smile"
     },
     {
       "id": "d4",
       "speaker": "player",
-      "text": "なんで分かるんだ。"
+      "text": "……ほんとに曲がった。なんで分かるんだ。"
     },
     {
       "id": "d5",

@@ -106,10 +106,20 @@
       "text": "このメガネ、ほんとは伊達なの。顔を、隠したかっただけ。"
     },
     {
+      "id": "f7c",
+      "speaker": "player",
+      "text": "全然、気づかなかった。"
+    },
+    {
       "id": "f8",
       "speaker": "inoue",
       "expression": "smile",
       "text": "あなたが王者に勝つの、見てた。最後の相手は、私。"
+    },
+    {
+      "id": "f8a",
+      "speaker": "player",
+      "text": "……井上が、最後の相手か。"
     },
     {
       "id": "f8b",
