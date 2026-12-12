@@ -1,5 +1,5 @@
 {
-  "_note": "2026-12-12：あき・エドガー・フライ・ワフワフさんの続きの話で2個ずつ渡す（風船の女の子・ヤンキー・小山の分を回した）。アーツの入手方法の案（2026-12-11。まだ本人の確認前）。手ごとにレベルアップ8個（最初から・Lv2・3・5・6・7・9・12）とイベント7個（メイン1・サブ4・スペシャル2）。イベントはアーツチップでもらう。from はだれから・どこで、when はいつの案",
+  "_note": "2026-12-12：あき・エドガー・フライ・ワフワフさんの続きの話で2個ずつ渡す（風船の女の子・ヤンキー・小山の分を回した）。トーナメントは景品なし（3個は配り先が未定）。夏祭りはたぬきゲームでたぬきまで作れたとき。アーツの入手方法の案（2026-12-11。まだ本人の確認前）。手ごとにレベルアップ8個（最初から・Lv2・3・5・6・7・9・12）とイベント7個（メイン1・サブ4・スペシャル2）。イベントはアーツチップでもらう。from はだれから・どこで、when はいつの案",
   "rapid_blow": {"type": "initial"},
   "twin_blow": {"type": "level", "level": 2},
   "frost_jab": {"type": "level", "level": 5},
@@ -25,10 +25,10 @@
   "cross_cutter": {"type": "event", "from": "あき", "when": "駅前広場の続きの話の2つ目（ev_aki_spar）。パーのおっさんとの勝負のあと、広場の常連がくれる"},
   "mist_scissor": {"type": "event", "from": "るん", "when": "ライブハウスの夜"},
   "shadow_stitch": {"type": "event", "from": "ワフワフさん", "when": "デンキ街の続きの話の4つ目（ev_wafu_toyshop）。おもちゃ屋をたたんだとき、景品で一枚だけ残ったチップ"},
-  "leaf_cutter": {"type": "event", "from": "夏祭り", "when": "屋台のじゃんけんの景品"},
+  "leaf_cutter": {"type": "event", "from": "夏祭り", "when": "屋台のたぬきゲームで、たぬき（いちばん大きいちび）まで作れたときの景品"},
   "guillotine_edge": {"type": "level", "level": 6},
   "thousand_needle": {"type": "level", "level": 12},
-  "shadow_bind": {"type": "event", "from": "RSPトーナメント", "when": "予選を勝ち抜いた賞品"},
+  "shadow_bind": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
   "time_slicer": {"type": "event", "from": "フライ", "when": "峠の続きの話の4つ目（ev_fly_dumped）。フラれた夜の勝負のために買って、使わなかったチップ"},
   "palm_shot": {"type": "initial"},
   "shield_palm": {"type": "level", "level": 2},
@@ -39,10 +39,10 @@
   "ground_smash": {"type": "level", "level": 9},
   "twist_throw": {"type": "event", "from": "エドガーのじゃんけんロボ", "when": "じゃんけんロボの4つ目（ev_edgar_robo4）。本気モードのロボが選んだチップ"},
   "last_stand": {"type": "event", "from": "るい", "when": "るいとの勝負のあと"},
-  "frozen_palm": {"type": "event", "from": "RSPトーナメント", "when": "本戦1回戦の勝ち"},
+  "frozen_palm": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
   "spring_heal": {"type": "event", "from": "ワフワフさん", "when": "デンキ街の続きの話の2つ目（ev_wafu_heat）。水のお礼"},
   "gigant_throw": {"type": "level", "level": 6},
   "grand_drain": {"type": "level", "level": 12},
-  "aegis_wall": {"type": "event", "from": "RSPトーナメント", "when": "優勝の賞品"},
+  "aegis_wall": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
   "life_bloom": {"type": "event", "from": "なーちゃん", "when": "病院の話のあと"}
 }
