@@ -22,39 +22,6 @@
     }
   },
   {
-    "id": "ab_senkou",
-    "name": "先手必勝",
-    "description": "1ターン目に勝つと、威力 +60%。",
-    "cost": 2,
-    "trigger": "firstStrike",
-    "percent": 60,
-    "obtain": {
-      "type": "event"
-    }
-  },
-  {
-    "id": "ab_shoubukan",
-    "name": "勝負勘",
-    "description": "クリティカル率 +10。",
-    "cost": 3,
-    "trigger": "criticalUp",
-    "amount": 10,
-    "obtain": {
-      "type": "event"
-    }
-  },
-  {
-    "id": "ab_tatenaoshi",
-    "name": "立て直し",
-    "description": "勝つたびに、HP が 8 回復する。",
-    "cost": 3,
-    "trigger": "winHeal",
-    "amount": 8,
-    "obtain": {
-      "type": "event"
-    }
-  },
-  {
     "id": "ab_okawari",
     "name": "おかわり",
     "description": "勝つたびに、HP が 5 回復する。",

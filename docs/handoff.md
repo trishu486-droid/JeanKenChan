@@ -776,6 +776,9 @@ if (!end.HasNextDay) { 夏休みおわり }
 - `dlg_edgar_talk` は、ロボの話のあとのいつもの会話（短く）にした
 - バトルのある `ev_aki_spar`・`ev_fly_rematch` は、行動のイベントでバトルに進むいつもの形。画面側は何もしなくてよいはず
 
+### 61. チャームを3個消した（2026-12-12。クラウド側）
+- 入手先の決まっていなかった `ab_senkou`（先手必勝）・`ab_shoubukan`（勝負勘）・`ab_tatenaoshi`（立て直し）を abilities.json から消した。入手できるチャームは15個（彼女5・友だち5・駅前カップ4・おかわり1）。画面側にこの3つの id を直に書いているところがあれば外してほしい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

@@ -221,7 +221,7 @@ namespace JeanKenChan.Tests
             var progress = new GameProgress();
             AbilityUnlockService.GrantInitial(database.AbilityList, progress);
             Assert.That(progress.OwnedAbilityIds, Does.Contain("ab_hitoiki"));
-            Assert.That(progress.OwnedAbilityIds, Does.Not.Contain("ab_senkou"));
+            Assert.That(progress.OwnedAbilityIds, Does.Not.Contain("ab_okawari"), "イベントでもらうチャームは最初は持っていない");
 
             foreach (var hand in new[] { Hand.Gu, Hand.Choki, Hand.Pa })
             {
