@@ -786,6 +786,9 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 入っているもの：`ab_okawari`・`ab_hatsute`・`ab_tension`・`ab_tanuki`・`ab_chousei`・`ab_nigeashi`・`ab_haisui`・`ab_konjou`・`ab_kiai`・`ab_renshou`・`ab_onpu`・`ab_fullcombo`・`ab_centerpiece`・`ab_encore`・`ab_yomikiri`・`ab_mikiri`・`ab_heavylove`・`ab_heavyheavy`・`ab_isshou`・`ab_champion`（入手できる15個と進化の5個、全部）
 - 横長・縦長がまざっているので、正方形の枠に切り詰めずに収めてほしい（上にキーホルダーの輪がある）
 
+### 63. 10歳の井上の絵を3枚取り込んだ（2026-12-12。クラウド側）
+- `Assets/Art/Characters/inoue/inoue_young_normal.png`・`_smile`・`_surprised`。回想（`dlg_inoue_past`）で使っている3つの顔。.meta を作って ArtLibrary を作り直してほしい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
