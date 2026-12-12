@@ -110,20 +110,22 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void なーちゃんは恋人になったあと好感度70で誘うとチャンピオンのチャームになる()
+        public void なーちゃんは全部やりきって好感度70で誘うと彼女になりチャンピオンのチャームになる()
         {
-            var session = WithCharm(SessionWith(44, 70, "nana", "met_nana", "lime_nana", "couple_nana"), "ab_isshou");
+            var session = WithCharm(SessionWith(44, 70, "nana", "met_nana", "lime_nana", "nana_hospital",
+                "nana_maid_done", "nana_goods_done", "nana_cup_won"), "ab_isshou");
 
             var date = Invite(session, "nana");
 
-            Assert.That(date.Event.Id, Is.EqualTo("ev_nana_champion"));
+            Assert.That(date.Event.Id, Is.EqualTo("ev_nana_couple"), "一生のお願いと、そのおかわりは1つの場面");
+            Assert.That(session.Progress.Flags.Contains("couple_nana"), Is.True);
             Assert.That(session.Progress.EquippedAbilityId, Is.EqualTo("ab_champion"));
         }
 
         [Test]
         public void るいとデンキ街に行くと山場の前にチャームをもらえる()
         {
-            var session = SessionWith(22, 20, "run", "met_run", "run_goods", "lime_rui");
+            var session = SessionWith(22, 30, "run", "met_run", "run_goods", "lime_rui");
 
             var date = Invite(session, "run", "denkigai");
 

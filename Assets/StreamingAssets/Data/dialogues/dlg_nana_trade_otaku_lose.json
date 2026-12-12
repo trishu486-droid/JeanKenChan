@@ -11,12 +11,18 @@
       "id": "l2",
       "speaker": "nana",
       "expression": "troubled",
-      "text": "……次は、勝ってよね。"
+      "text": "……くやしい。"
     },
     {
       "id": "l3",
       "speaker": "player",
-      "text": "ああ。次は勝つ。",
+      "text": "また来ればいい。"
+    },
+    {
+      "id": "l4",
+      "speaker": "nana",
+      "expression": "serious",
+      "text": "うん。次は、絶対取る。",
       "end": true
     }
   ]

@@ -125,24 +125,28 @@
       "id": "f8b",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "そのチャーム、まだ付けてくれてるんだ。"
+      "text": "そのチャーム、まだ付けてくれてるんだ。",
+      "charmEquipped": "ab_mikiri"
     },
     {
       "id": "f8c",
       "speaker": "inoue",
       "expression": "sad",
-      "text": "10年前、最後の試合で付けてたの。負けて、炎上して、もう二度と見たくなかった。"
+      "text": "10年前、最後の試合で付けてたの。負けて、炎上して、もう二度と見たくなかった。",
+      "charmEquipped": "ab_mikiri"
     },
     {
       "id": "f8d",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "でも、あなたの手に付いてるのを見てたら、また好きになれた。ジャンブレも。……あなたも。"
+      "text": "でも、あなたの手に付いてるのを見てたら、また好きになれた。ジャンブレも。……あなたも。",
+      "charmEquipped": "ab_mikiri"
     },
     {
       "id": "f8e",
       "speaker": "player",
-      "text": "（チャームが、光ってる）"
+      "text": "（チャームが、光ってる）",
+      "charmEquipped": "ab_mikiri"
     },
     {
       "id": "f9",

@@ -565,6 +565,7 @@ namespace JeanKenChan.Core.Data
                 GrantWeaponIds = JsonFields.StringList(json, "grantWeapons", path),
                 GrantAbilityIds = JsonFields.StringList(json, "grantAbilities", path),
                 EvolveAbilityIds = JsonFields.StringMap(json, "evolveAbilities", path),
+                EvolveOnlyIfEquipped = JsonFields.OptionalBool(json, "evolveOnlyIfEquipped", path),
                 Trains = TrainEffects(json, path),
                 Stamina = JsonFields.OptionalInt(json, "stamina", path),
             };
@@ -862,6 +863,8 @@ namespace JeanKenChan.Core.Data
                     Choices = choices,
                     FlagsRequired = JsonFields.StringList(nodeJson, "flagsRequired", itemPath),
                     FlagsForbidden = JsonFields.StringList(nodeJson, "flagsForbidden", itemPath),
+                    CharmEquipped = JsonFields.OptionalString(nodeJson, "charmEquipped", itemPath),
+                    CharmNotEquipped = JsonFields.OptionalString(nodeJson, "charmNotEquipped", itemPath),
                 });
             }
 

@@ -1,0 +1,92 @@
+{
+  "id": "dlg_qualifier_inoue_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "crowd",
+      "text": "予選ブロック、突破ー！",
+      "background": "street_square"
+    },
+    {
+      "id": "w2",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "くそ。また、グーから来ると思ったのによ。"
+    },
+    {
+      "id": "w3",
+      "speaker": "player",
+      "text": "もう、最初にグーは出さない。"
+    },
+    {
+      "id": "w4",
+      "speaker": "yankee",
+      "expression": "grin",
+      "text": "へっ。"
+    },
+    {
+      "id": "w5",
+      "speaker": "yankee",
+      "expression": "normal",
+      "text": "本戦、負けたら承知しねえぞ。俺に勝ったやつが、すぐ消えたらダセえからな。"
+    },
+    {
+      "id": "w6",
+      "speaker": "aki",
+      "expression": "smile",
+      "text": "あいつ、案外いいやつだな。"
+    },
+    {
+      "id": "w8",
+      "speaker": "crowd",
+      "text": "キャーーー！！　王子ーーー！！　こっち見てーー！！"
+    },
+    {
+      "id": "w9",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "なんだありゃ。ジャンブレの会場だよな、ここ。"
+    },
+    {
+      "id": "w11",
+      "speaker": "kazumi",
+      "expression": "normal",
+      "text": "予選決勝。グー 38%、チョキ 29%、パー 33%。最後の3手はチョキ、パー、グー。サンプルが足りないな。"
+    },
+    {
+      "id": "w12",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "今の、お前の手か？　気持ちわる。"
+    },
+    {
+      "id": "i1",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "予選突破、おめでと。"
+    },
+    {
+      "id": "i2",
+      "speaker": "crowd",
+      "text": "あれ、井上一花じゃね？　10年前のジュニア王者の。"
+    },
+    {
+      "id": "i3",
+      "speaker": "crowd",
+      "text": "炎上した子だろ。マジ？　写真撮っとこ。",
+      "se": "se_phone_photo"
+    },
+    {
+      "id": "i4",
+      "speaker": "inoue",
+      "expression": "troubled",
+      "text": "……っ。"
+    },
+    {
+      "id": "i5",
+      "speaker": "player",
+      "text": "井上！　待てって！",
+      "end": true
+    }
+  ]
+}

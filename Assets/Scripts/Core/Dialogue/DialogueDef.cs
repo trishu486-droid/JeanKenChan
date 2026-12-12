@@ -129,6 +129,15 @@ namespace JeanKenChan.Core.Dialogue
         /// <summary>このフラグが1つでも立っていたら、このノードを飛ばす。</summary>
         public IReadOnlyList<string> FlagsForbidden { get; set; } = Array.Empty<string>();
 
+        /// <summary>
+        /// このチャームを付けているときだけ出す（"charmEquipped"。2026-12-12）。
+        /// 決勝の井上が「そのチャーム、まだ付けてくれてるんだ」と言う場面など。
+        /// </summary>
+        public string CharmEquipped { get; set; }
+
+        /// <summary>このチャームを付けていたら飛ばす（"charmNotEquipped"）。</summary>
+        public string CharmNotEquipped { get; set; }
+
         public bool HasChoices => Choices != null && Choices.Count > 0;
     }
 

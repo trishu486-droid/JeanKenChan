@@ -51,12 +51,24 @@
       "id": "o9",
       "speaker": "nana",
       "expression": "serious",
-      "text": "お兄さん。"
+      "text": "……あたしがやる。"
     },
     {
       "id": "o10",
       "speaker": "player",
-      "text": "ああ。やるよ。",
+      "text": "お前が？"
+    },
+    {
+      "id": "o11",
+      "speaker": "nana",
+      "expression": "serious",
+      "text": "自分で取らなきゃ、意味ないもん。"
+    },
+    {
+      "id": "o12",
+      "speaker": "otaku",
+      "expression": "grin",
+      "text": "ほう。受けて立つでござる。",
       "end": true
     }
   ]

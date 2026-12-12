@@ -29,21 +29,41 @@
     {
       "id": "h5",
       "speaker": "master",
-      "text": "手首を、出しなさい。",
-      "expression": "cold"
+      "expression": "cold",
+      "text": "言い訳は、いらない。"
     },
     {
       "id": "h6",
       "speaker": "mea",
-      "text": "……っ。",
       "expression": "sad",
-      "se": "se_fall"
+      "text": "……っ！",
+      "se": "se_gu_main"
     },
     {
       "id": "h7",
       "speaker": "mea",
+      "expression": "sad",
+      "text": "ごめんなさい。"
+    },
+    {
+      "id": "h7b",
+      "speaker": "master",
+      "expression": "cold",
+      "text": "誰が、しゃべっていいと言った。"
+    },
+    {
+      "id": "h7c",
+      "speaker": "mea",
+      "expression": "sad",
+      "text": "……っ。ごめんなさい。",
+      "se": "se_gu_main"
+    },
+    {
+      "id": "h7d",
+      "speaker": "mea",
+      "expression": "sad",
       "text": "ごめんなさい。ごめんなさい。",
-      "expression": "sad"
+      "se": "se_fall"
     },
     {
       "id": "h8",

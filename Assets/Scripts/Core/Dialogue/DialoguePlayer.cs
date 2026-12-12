@@ -145,6 +145,7 @@ namespace JeanKenChan.Core.Dialogue
                 GrantWeaponIds = effects.GrantWeaponIds,
                 GrantAbilityIds = effects.GrantAbilityIds,
                 EvolveAbilityIds = effects.EvolveAbilityIds,
+                EvolveOnlyIfEquipped = effects.EvolveOnlyIfEquipped,
                 Trains = effects.Trains,
                 Stamina = effects.Stamina,
             };
@@ -192,6 +193,16 @@ namespace JeanKenChan.Core.Dialogue
                         return false;
                     }
                 }
+            }
+
+            if (node.CharmEquipped != null && _progress.EquippedAbilityId != node.CharmEquipped)
+            {
+                return false;
+            }
+
+            if (node.CharmNotEquipped != null && _progress.EquippedAbilityId == node.CharmNotEquipped)
+            {
+                return false;
             }
 
             return true;

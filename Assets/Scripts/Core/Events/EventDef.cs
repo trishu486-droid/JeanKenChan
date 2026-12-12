@@ -43,6 +43,12 @@ namespace JeanKenChan.Core.Events
         public IReadOnlyDictionary<string, string> EvolveAbilityIds { get; set; } = new Dictionary<string, string>();
 
         /// <summary>
+        /// true なら、もとのチャームを付けているときだけ進化する（"evolveOnlyIfEquipped"。2026-12-12）。
+        /// 決勝の井上：チャームを付けていなければ、覚醒の流れは無しでそのまま戦う。
+        /// </summary>
+        public bool EvolveOnlyIfEquipped { get; set; }
+
+        /// <summary>
         /// 経験値・ステータスのごほうび（野良試合・大会・ヒロインとの時間など）。経験値が溜まればレベルも上がる。
         /// </summary>
         public IReadOnlyList<TrainEffect> Trains { get; set; } = Array.Empty<TrainEffect>();

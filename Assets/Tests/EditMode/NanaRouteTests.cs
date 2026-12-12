@@ -150,7 +150,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 入院の電話を嘘だと決めつけるとBADに入る()
         {
-            var session = NanaSession(29, 0, "met_nana", "lime_nana");
+            var session = NanaSession(29, 50, "met_nana", "lime_nana");
             var call = session.InviteDate("nana");
             Assert.That(call.NeedsSpotChoice, Is.False);
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_nana_hospital"));
@@ -170,7 +170,7 @@ namespace JeanKenChan.Tests
         [Test]
         public void 確かめに行って全部やりきると彼女になる()
         {
-            var session = NanaSession(29, 45, "met_nana", "lime_nana");
+            var session = NanaSession(29, 50, "met_nana", "lime_nana");
             var call = session.InviteDate("nana");
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_nana_hospital"));
             Play(session, call.Result, 0);
@@ -222,9 +222,15 @@ namespace JeanKenChan.Tests
             Assert.That(otaku2.Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
             Assert.That(session.FinishBattle(otaku2, true).Dialogue.Id, Is.EqualTo("dlg_nana_trade_otaku_win"));
             Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.True);
-            var night = session.EndDay();
-            Assert.That(night.Event.Event.Id, Is.EqualTo("ev_nana_couple"));
+            Assert.That(session.EndDay().Event, Is.Null, "彼女になるのは、誘ったときの場面");
+
+            // 一生のお願いと、そのおかわり（好感度70で誘ったとき。チャームが進化する）
+            session.Progress.AddAffection("nana", 100);
+            NextDay(session, 45);
+            var couple = session.InviteDate("nana");
+            Assert.That(couple.Result.Event.Id, Is.EqualTo("ev_nana_couple"));
             Assert.That(session.Progress.Flags.Contains("couple_nana"), Is.True);
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_champion"), Is.True, "チャンピオンのお願い");
         }
 
         [Test]

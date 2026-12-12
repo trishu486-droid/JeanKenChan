@@ -139,6 +139,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
 - `refillAfterSpecial`（任意、0〜100）：スペシャルアーツを撃ったあと、1バトルに1回だけ、ゲージがこの値まで戻る（ログ「〇〇の「…」でゲージが戻った！」。2026-12-11。今は「アンコール」だけ）
 - **進化**：イベントや選択肢の効果 `evolveAbilities`（`{ "もと": "進化したあと" }`）で、もとのチャームが消えて進化したほうが手に入る。もとを付けていたら、進化したほうに付け替わる。もとを持っていなくても、進化したほうは手に入る。すでに進化したほうを持っていれば何もしない。結果は `EventOutcome.EvolvedAbilities`（もと → 進化。もとを持っていなかったときは もと が null）。id は読み込みで確かめる（2026-12-11）
+- **付けているときだけ進化**：効果に `"evolveOnlyIfEquipped": true` を足すと、もとのチャームを付けているときだけ進化する（決勝の井上。2026-12-12）
+- **会話のノードの条件（チャーム）**：`"charmEquipped": "<チャームの id>"` はそのチャームを付けているときだけ出す、`"charmNotEquipped"` は付けていたら飛ばす。イベントの効果は会話より先に入るので、進化したあとの id で書く（決勝の井上は `ab_mikiri`）
 
 ```json
 "effects": { "evolveAbilities": { "ab_onpu": "ab_fullcombo" } }

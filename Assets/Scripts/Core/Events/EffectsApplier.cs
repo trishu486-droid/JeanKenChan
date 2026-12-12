@@ -146,6 +146,11 @@ namespace JeanKenChan.Core.Events
                         continue;
                     }
 
+                    if (effects.EvolveOnlyIfEquipped && progress.EquippedAbilityId != pair.Key)
+                    {
+                        continue;
+                    }
+
                     var hadBase = progress.OwnedAbilityIds.Remove(pair.Key);
                     progress.OwnedAbilityIds.Add(pair.Value);
                     if (progress.EquippedAbilityId == pair.Key)

@@ -764,6 +764,11 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 新しいデートのイベント `ev_mea_charm`（デンキ街。`dlg_mea_charm`。「ヘビーラブ」）と `ev_nana_charm`（アニメショップ。`dlg_nana_charm`。「一生のお願い」）。どちらも22日目から。りぼん・るいと同じころ
 - ご主人様との勝負（`ev_mea_duel`）と、彼女になった夜（`ev_nana_couple`）では、もうチャームを渡さない。`dlg_mea_duel_win` の最後の「チャーム、光ってる」の行は消した
 - 進化（ママの退院・チャンピオンになってよ）は今のまま
+### 59. 好感度の条件、井上の予選、なーちゃんの彼女の場面など（2026-12-12。クラウド側）
+- **会話のノードの新しい条件**：`charmEquipped`／`charmNotEquipped`（そのチャームを付けているときだけ出す／付けていたら飛ばす）。Core の `DialoguePlayer` が飛ばすので、画面側は何もしなくてよいはず。決勝の井上で使っている
+- **井上の予選**：`ev_qualifier_inoue`（39日目の朝。`ev_qualifier` と同じ3人抜きで、会話が `dlg_qualifier_inoue`・`dlg_qualifier_inoue_win`）。好感度50以上で、ふつうの予選の代わりに起きる。`ev_inoue_cup_5` と `dlg_inoue_cup`・`_win`・`_lose` は消した
+- **なーちゃん**：`ev_nana_trade_otaku` は `playAs: en_nana_cup`（なーちゃんを操作してオタクと戦う。デートの中のバトル）。`ev_nana_couple` は誘ったときの場面になった（行動のあとではない）。`ev_nana_champion` と `dlg_nana_champion` は消した
+- めあの屋敷の夜で、殴られる音に `se_gu_main` を使っている。人を叩く音があれば差し替えたい
 
 ## 物語で決まったこと（要約）
 

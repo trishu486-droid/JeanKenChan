@@ -67,12 +67,12 @@
       "id": "c10",
       "speaker": "inoue",
       "expression": "blush",
-      "text": "ねえ。ゼミの外でも、向かいに座っていい？"
+      "text": "ねえ。ゼミの外でも、隣に座っていい？"
     },
     {
       "id": "c11",
       "speaker": "player",
-      "text": "ああ。どこでも、向かいに座れよ。",
+      "text": "ああ。どこでも、隣に座れよ。",
       "end": true
     }
   ]

@@ -55,6 +55,62 @@
       "text": "いいよ。いちばんいい使い方だ。"
     },
     {
+      "id": "c1",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "あ、でもね。いいこと思いついちゃった。"
+    },
+    {
+      "id": "c2",
+      "speaker": "player",
+      "text": "また嘘じゃないだろうな。"
+    },
+    {
+      "id": "c3",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "ほんと。あたし、駅前のカップの決勝で、お兄さんに勝ったでしょ。"
+    },
+    {
+      "id": "c4",
+      "speaker": "player",
+      "text": "……勝ったな。"
+    },
+    {
+      "id": "c5",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "で、お兄さんが RSP トーナメントで優勝したら。チャンピオンに勝ったことのあるあたしは、実質、世界チャンピオンでしょ。"
+    },
+    {
+      "id": "c6",
+      "speaker": "player",
+      "text": "どういう理屈だよ。"
+    },
+    {
+      "id": "c7",
+      "speaker": "nana",
+      "expression": "hospital_serious",
+      "text": "最後の嘘、お兄さんに本当にしてほしいの。"
+    },
+    {
+      "id": "c8",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "だから、チャンピオンになってよ。一生のお願いの、おかわり。"
+    },
+    {
+      "id": "c9",
+      "speaker": "player",
+      "text": "おかわりって。……わかった。なってくる。"
+    },
+    {
+      "id": "c10",
+      "speaker": "nana",
+      "expression": "hospital_tearsmile",
+      "text": "チャーム、貸して。おまじない、かけとく。"
+    },
+    {
       "id": "p8",
       "speaker": "player",
       "text": "RSPトーナメント。絶対に優勝してくるから。見てろよ。"

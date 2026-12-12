@@ -80,7 +80,7 @@ namespace JeanKenChan.Tests
         [TestCase(2, "……なんとなく")]
         public void 出る理由をごまかすと駅前カップに見に来ない(int choice, string label)
         {
-            var session = InoueSession(22, 8, "lime_inoue", "inoue_bill_done").ReadyToAct();
+            var session = InoueSession(22, 30, "lime_inoue", "inoue_bill_done").ReadyToAct();
             var story = session.Visit("family_restaurant");
             Assert.That(story.Event.Id, Is.EqualTo("ev_inoue_story"));
             Play(session, story, choice);
@@ -91,27 +91,36 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 振られたと正直に話すと駅前カップに見に来て_正体がばれて逃げる()
+        public void 振られたと正直に話すと予選に見に来て_正体がばれて逃げる()
         {
-            var session = InoueSession(22, 8, "lime_inoue", "inoue_bill_done").ReadyToAct();
+            var session = InoueSession(22, 30, "lime_inoue", "inoue_bill_done").ReadyToAct();
             Play(session, session.Visit("family_restaurant"), 0);
             Assert.That(session.Progress.Flags.Contains("inoue_honest"), Is.True);
 
-            NextDay(session, 25);
+            NextDay(session, 32);
             var normal = session.ChooseArea("street_square").Result;
-            Assert.That(normal.Event.Id, Is.EqualTo("ev_street_cup_4"), "4週目のカップには来ない");
+            Assert.That(normal.Event.Id, Is.EqualTo("ev_street_cup_5"), "5週目のカップには来ない（6週目の予選に来る）");
             session.FinishBattle(normal, true);
 
-            NextDay(session, 32);
-            var cup = session.ChooseArea("street_square").Result;
-            Assert.That(cup.Event.Id, Is.EqualTo("ev_inoue_cup_5"));
-            Assert.That(cup.BattleEnemyIds.Count, Is.EqualTo(3), "ふつうの駅前カップと同じ3人抜き");
-            Assert.That(session.FinishBattle(cup, true).Dialogue.Id, Is.EqualTo("dlg_inoue_cup_win"));
-            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_renshou"), Is.True, "優勝のごほうびはふつうのカップと同じ");
+            session.Progress.AddAffection("inoue", 50);
+            session.EndDay();
+            session.Progress.SetCalendar(new GameCalendar(null, 39, TimeSlot.Day));
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_qualifier_inoue"));
+            Assert.That(start.Event.BattleEnemyIds.Last(), Is.EqualTo("en_yankee_rival"), "予選の流れはふつうと同じ。最後はヤンキー");
+            Assert.That(session.FinishBattle(start.Event, true).Dialogue.Id, Is.EqualTo("dlg_qualifier_inoue_win"));
             Assert.That(session.Progress.Flags.Contains("inoue_seen"), Is.True);
+            Assert.That(session.Progress.Flags.Contains("qualifier_won"), Is.True);
 
-            NextDay(session, 33);
+            NextDay(session, 40);
             Assert.That(session.Visit("family_restaurant").Event.Id, Is.EqualTo("ev_inoue_empty"), "ファミレスに来なくなる");
+        }
+
+        [Test]
+        public void 好感度が50に届かないと予選には見に来ない()
+        {
+            var session = InoueSession(39, 49, "lime_inoue", "inoue_bill_done", "inoue_story_done", "inoue_honest");
+            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_qualifier"));
         }
 
         [TestCase(1)]

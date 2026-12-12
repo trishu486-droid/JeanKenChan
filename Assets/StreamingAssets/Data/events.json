@@ -134,7 +134,7 @@
         "ribbon_end",
         "ribbon_bad"
       ],
-      "affectionMin": 30
+      "affectionMin": 40
     },
     "priority": 600,
     "dialogueId": "dlg_festival_ribbon",
@@ -171,7 +171,7 @@
         "mea_grounded",
         "mea_bad"
       ],
-      "affectionMin": 30
+      "affectionMin": 40
     },
     "priority": 600,
     "byAffection": true,
@@ -208,7 +208,7 @@
         "run_revealed",
         "run_bad"
       ],
-      "affectionMin": 30
+      "affectionMin": 40
     },
     "priority": 600,
     "byAffection": true,
@@ -245,7 +245,7 @@
         "inoue_seen",
         "inoue_bad"
       ],
-      "affectionMin": 30
+      "affectionMin": 40
     },
     "priority": 600,
     "byAffection": true,
@@ -282,7 +282,7 @@
         "nana_closed",
         "nana_bad"
       ],
-      "affectionMin": 30
+      "affectionMin": 40
     },
     "priority": 600,
     "byAffection": true,
@@ -539,6 +539,57 @@
     "effects": {
       "setFlags": [
         "qualifier_done"
+      ],
+      "stamina": -20
+    },
+    "onWin": {
+      "setFlags": [
+        "qualifier_won"
+      ],
+      "train": [
+        {
+          "exp": 8
+        },
+        {
+          "hand": "top",
+          "exp": 6
+        }
+      ]
+    },
+    "gameOverOnLose": true
+  },
+  {
+    "id": "ev_qualifier_inoue",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "before",
+    "endsDay": true,
+    "dayMin": 39,
+    "dayMax": 39,
+    "conditions": {
+      "flagsRequired": [
+        "tutorial_done",
+        "inoue_honest"
+      ],
+      "flagsForbidden": [
+        "inoue_seen",
+        "inoue_bad"
+      ],
+      "affectionMin": 50
+    },
+    "priority": 910,
+    "dialogueId": "dlg_qualifier_inoue",
+    "battles": [
+      "en_street_veteran",
+      "en_street_hustler",
+      "en_yankee_rival"
+    ],
+    "battleMusic": "battle_cup",
+    "winDialogueId": "dlg_qualifier_inoue_win",
+    "effects": {
+      "setFlags": [
+        "qualifier_done",
+        "inoue_seen"
       ],
       "stamina": -20
     },
@@ -1663,7 +1714,7 @@
       "flagsForbidden": [
         "ribbon_charm"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
     "priority": 50,
     "dialogueId": "dlg_ribbon_charm",
@@ -1702,7 +1753,7 @@
         "ribbon_wrist",
         "ribbon_bad"
       ],
-      "affectionMin": 40
+      "affectionMin": 50
     },
     "priority": 100,
     "dialogueId": "dlg_ribbon_wrist",
@@ -2237,7 +2288,7 @@
       "flagsForbidden": [
         "run_revealed"
       ],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "priority": 100,
     "dialogueId": "dlg_run_reveal",
@@ -2287,7 +2338,7 @@
       "flagsForbidden": [
         "run_outside_met"
       ],
-      "affectionMin": 40
+      "affectionMin": 60
     },
     "priority": 700,
     "dialogueId": "dlg_run_outside",
@@ -2733,7 +2784,7 @@
         "inoue_story_done",
         "inoue_bad"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
     "priority": 70,
     "dialogueId": "dlg_inoue_story",
@@ -2775,7 +2826,8 @@
       "stamina": -20,
       "evolveAbilities": {
         "ab_yomikiri": "ab_mikiri"
-      }
+      },
+      "evolveOnlyIfEquipped": true
     },
     "onWin": {
       "setFlags": [
@@ -3034,7 +3086,7 @@
         "nana_hospital",
         "nana_bad"
       ],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "priority": 100,
     "dialogueId": "dlg_nana_hospital",
@@ -3057,7 +3109,7 @@
       "flagsForbidden": [
         "nana_charm"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
     "priority": 80,
     "dialogueId": "dlg_nana_charm",
@@ -3175,6 +3227,7 @@
     "priority": 60,
     "repeatable": true,
     "dialogueId": "dlg_nana_trade_otaku",
+    "playAs": "en_nana_cup",
     "battle": "en_otaku",
     "winDialogueId": "dlg_nana_trade_otaku_win",
     "loseDialogueId": "dlg_nana_trade_otaku_lose",
@@ -3432,10 +3485,10 @@
   {
     "id": "ev_nana_couple",
     "type": "romance",
+    "timing": "date",
     "heroine": "nana",
-    "timing": "after",
     "dayMin": 43,
-    "dayMax": 58,
+    "dayMax": 56,
     "conditions": {
       "flagsRequired": [
         "nana_maid_done",
@@ -3443,15 +3496,17 @@
         "nana_cup_won"
       ],
       "flagsForbidden": [
-        "couple_nana"
+        "couple_nana",
+        "nana_bad"
       ],
-      "affectionMin": 40
+      "affectionMin": 70
     },
-    "priority": 700,
+    "priority": 100,
     "dialogueId": "dlg_nana_couple",
     "effects": {
       "setFlags": [
-        "couple_nana"
+        "couple_nana",
+        "nana_champion"
       ],
       "affection": {
         "nana": 10
@@ -3460,7 +3515,10 @@
         {
           "exp": 13
         }
-      ]
+      ],
+      "evolveAbilities": {
+        "ab_isshou": "ab_champion"
+      }
     }
   },
   {
@@ -3640,7 +3698,7 @@
       "flagsForbidden": [
         "mea_charm"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
     "priority": 50,
     "dialogueId": "dlg_mea_charm",
@@ -3776,7 +3834,7 @@
       "flagsForbidden": [
         "mea_mansion_seen"
       ],
-      "affectionMin": 40
+      "affectionMin": 50
     },
     "priority": 650,
     "dialogueId": "dlg_mea_mansion",
@@ -3802,7 +3860,7 @@
       "flagsForbidden": [
         "mea_grounded"
       ],
-      "affectionMin": 40
+      "affectionMin": 50
     },
     "priority": 100,
     "dialogueId": "dlg_mea_grounded",
@@ -3958,64 +4016,6 @@
       "setFlags": [
         "mea_bad",
         "mea_end"
-      ]
-    }
-  },
-  {
-    "id": "ev_inoue_cup_5",
-    "type": "romance",
-    "heroine": "inoue",
-    "place": "street_square",
-    "dayMin": 32,
-    "dayMax": 32,
-    "conditions": {
-      "flagsRequired": [
-        "inoue_honest"
-      ],
-      "flagsForbidden": [
-        "inoue_seen",
-        "inoue_bad"
-      ],
-      "affectionMin": null
-    },
-    "priority": 140,
-    "dialogueId": "dlg_inoue_cup",
-    "battles": [
-      "en_street_veteran",
-      "en_street_hustler",
-      "en_street_oldman"
-    ],
-    "battleMusic": "battle_cup",
-    "winDialogueId": "dlg_inoue_cup_win",
-    "loseDialogueId": "dlg_inoue_cup_lose",
-    "effects": {
-      "setFlags": [
-        "inoue_seen"
-      ],
-      "stamina": -20
-    },
-    "onWin": {
-      "setFlags": [
-        "street_cup_5_won"
-      ],
-      "train": [
-        {
-          "exp": 7
-        },
-        {
-          "hand": "top",
-          "exp": 2
-        }
-      ],
-      "grantAbilities": [
-        "ab_renshou"
-      ]
-    },
-    "onLose": {
-      "train": [
-        {
-          "exp": 2
-        }
       ]
     }
   },
@@ -4217,7 +4217,7 @@
         "run_revealed",
         "rui_charm"
       ],
-      "affectionMin": null
+      "affectionMin": 30
     },
     "priority": 50,
     "dialogueId": "dlg_rui_charm",
@@ -4343,43 +4343,6 @@
       ],
       "evolveAbilities": {
         "ab_heavylove": "ab_heavyheavy"
-      }
-    }
-  },
-  {
-    "id": "ev_nana_champion",
-    "type": "romance",
-    "timing": "date",
-    "heroine": "nana",
-    "dayMin": 43,
-    "dayMax": 56,
-    "conditions": {
-      "flagsRequired": [
-        "couple_nana"
-      ],
-      "flagsForbidden": [
-        "nana_champion",
-        "nana_bad"
-      ],
-      "affectionMin": 70
-    },
-    "priority": 100,
-    "dialogueId": "dlg_nana_champion",
-    "effects": {
-      "setFlags": [
-        "nana_champion"
-      ],
-      "affection": {
-        "nana": 5
-      },
-      "train": [
-        {
-          "hand": "gu",
-          "exp": 6
-        }
-      ],
-      "evolveAbilities": {
-        "ab_isshou": "ab_champion"
       }
     }
   }

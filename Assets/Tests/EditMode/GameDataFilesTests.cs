@@ -228,7 +228,7 @@ namespace JeanKenChan.Tests
         [TestCase(1, "テーピングして、叩けよ")]
         public void りぼんの手首の場面で夢を否定するか止めないとBADに入る(int choice, string label)
         {
-            var session = RibbonSession(36, 45, "met_ribbon", "ribbon_coins", "ribbon_after_hours", "ribbon_gamer_known",
+            var session = RibbonSession(36, 55, "met_ribbon", "ribbon_coins", "ribbon_after_hours", "ribbon_gamer_known",
                 "lime_ribbon", "ribbon_river_date", "ribbon_charm");
 
             var wrist = session.InviteDate("ribbon");
@@ -538,7 +538,7 @@ namespace JeanKenChan.Tests
             var early = RunSession(31, TimeSlot.Day, 10, flags);
             Assert.That(early.ReadyToAct().InviteDate("run").NeedsSpotChoice, Is.True, "31日目までは普通にデートできる");
 
-            var session = RunSession(32, TimeSlot.Day, 10, flags);
+            var session = RunSession(32, TimeSlot.Day, 50, flags);
             var reveal = session.ReadyToAct().InviteDate("run");
             Assert.That(reveal.NeedsSpotChoice, Is.False, "断られる");
             Assert.That(reveal.Result.Event.Id, Is.EqualTo("ev_run_reveal"));
@@ -550,7 +550,7 @@ namespace JeanKenChan.Tests
             var call = session.InviteDate("run");
             Assert.That(call.Result.Event.Id, Is.EqualTo("ev_run_noanswer"));
             PlayDialogueWithBestChoices(session, call.Result);
-            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(16), "出なくても、かけることで好感度が上がる");
+            Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(56), "出なくても、かけることで好感度が上がる");
         }
 
         [Test]
@@ -817,6 +817,7 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("round1_won");
             session.Progress.AddAffection("inoue", 20);
             session.Progress.OwnedAbilityIds.Add("ab_yomikiri");
+            session.Progress.EquippedAbilityId = "ab_yomikiri";
             session.Progress.SetCalendar(new GameCalendar(null, 53));
 
             var semi = session.BeginDay();
@@ -839,6 +840,33 @@ namespace JeanKenChan.Tests
             Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_confess"), "勝ったあとに告白");
 
             Assert.That(session.EndDay().HasNextDay, Is.False);
+        }
+
+        [Test]
+        public void 決勝で読み切りを付けていなければチャームの場面は無く進化もしない()
+        {
+            var session = InoueAtStory();
+            session.Progress.Flags.Add("inoue_resolved");
+            session.Progress.Flags.Add("semi_won");
+            session.Progress.Flags.Add("inoue_finals");
+            session.Progress.OwnedAbilityIds.Add("ab_yomikiri");
+            session.Progress.SetCalendar(new GameCalendar(null, 60));
+
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals_inoue"));
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_mikiri"), Is.False, "付けていないので覚醒しない");
+            Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_yomikiri"), Is.True);
+
+            var player = session.CreateDialoguePlayer(start.Event.Dialogue);
+            var ids = new System.Collections.Generic.List<string>();
+            while (!player.IsFinished)
+            {
+                ids.Add(player.Current.Id);
+                player.Advance();
+            }
+
+            Assert.That(ids, Does.Not.Contain("f8b"), "「そのチャーム、まだ付けてくれてるんだ」は出ない");
+            Assert.That(ids, Does.Contain("f9"));
         }
 
         [Test]
@@ -1342,27 +1370,27 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 夏祭りは好感度30以上でいちばん高い子と行く()
+        public void 夏祭りは好感度40以上でいちばん高い子と行く()
         {
-            Assert.That(FestivalWith(("ribbon", 35, new[] { "lime_ribbon" }), ("mea", 50, new[] { "lime_mea" }), ("nana", 40, new[] { "lime_nana" })),
+            Assert.That(FestivalWith(("ribbon", 45, new[] { "lime_ribbon" }), ("mea", 50, new[] { "lime_mea" }), ("nana", 40, new[] { "lime_nana" })),
                 Is.EqualTo("ev_festival_mea"));
-            Assert.That(FestivalWith(("ribbon", 35, new[] { "lime_ribbon" }), ("inoue", 31, new[] { "lime_inoue" })), Is.EqualTo("ev_festival_ribbon"));
+            Assert.That(FestivalWith(("ribbon", 45, new[] { "lime_ribbon" }), ("inoue", 41, new[] { "lime_inoue" })), Is.EqualTo("ev_festival_ribbon"));
             Assert.That(FestivalWith(("run", 45, new[] { "lime_rui" })), Is.EqualTo("ev_festival_run"));
-            Assert.That(FestivalWith(("nana", 30, new[] { "lime_nana" })), Is.EqualTo("ev_festival_nana"), "30ちょうどでも行く");
+            Assert.That(FestivalWith(("nana", 40, new[] { "lime_nana" })), Is.EqualTo("ev_festival_nana"), "40ちょうどでも行く");
         }
 
         [Test]
         public void 夏祭りに行ける子がいなければあきと行く()
         {
             Assert.That(FestivalWith(), Is.EqualTo("ev_summer_festival"));
-            Assert.That(FestivalWith(("ribbon", 29, new[] { "lime_ribbon" }), ("mea", 29, new[] { "lime_mea" })), Is.EqualTo("ev_summer_festival"), "30に届かない");
+            Assert.That(FestivalWith(("ribbon", 39, new[] { "lime_ribbon" }), ("mea", 39, new[] { "lime_mea" })), Is.EqualTo("ev_summer_festival"), "40に届かない");
             Assert.That(FestivalWith(("inoue", 60, new string[0])), Is.EqualTo("ev_summer_festival"), "LIME を知らない子とは行かない");
         }
 
         [Test]
         public void 夏祭りでいちばん好感度が高い子が行けないときは次に高い子と行く()
         {
-            Assert.That(FestivalWith(("run", 60, new[] { "lime_rui", "run_revealed" }), ("ribbon", 32, new[] { "lime_ribbon" })),
+            Assert.That(FestivalWith(("run", 60, new[] { "lime_rui", "run_revealed" }), ("ribbon", 42, new[] { "lime_ribbon" })),
                 Is.EqualTo("ev_festival_ribbon"), "正体が分かったあとのるいは電話に出ない");
             Assert.That(FestivalWith(("inoue", 60, new[] { "lime_inoue", "inoue_seen" })), Is.EqualTo("ev_summer_festival"), "駅前カップのあとの井上は来ない");
         }
