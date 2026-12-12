@@ -1,5 +1,5 @@
 {
-  "_note": "2026-12-12：あき・エドガー・フライ・ワフワフさんの続きの話で2個ずつ渡す（風船の女の子・ヤンキー・小山の分を回した）。トーナメントは景品なし（3個は配り先が未定）。夏祭りはたぬきゲームでたぬきまで作れたとき。アーツの入手方法の案（2026-12-11。まだ本人の確認前）。手ごとにレベルアップ8個（最初から・Lv2・3・5・6・7・9・12）とイベント7個（メイン1・サブ4・スペシャル2）。イベントはアーツチップでもらう。from はだれから・どこで、when はいつの案",
+  "_note": "2026-12-12：あき・エドガー・フライ・ワフワフさんの続きの話で2個ずつ渡す（風船の女の子・ヤンキー・小山の分を回した）。トーナメントは景品なし。その3個は、りぼん・井上・めあに回して、彼女も2個ずつ（なーちゃんはガチャの日の分を数える）。夏祭りはたぬきゲームでたぬきまで作れたとき。アーツの入手方法の案（2026-12-11。まだ本人の確認前）。手ごとにレベルアップ8個（最初から・Lv2・3・5・6・7・9・12）とイベント7個（メイン1・サブ4・スペシャル2）。イベントはアーツチップでもらう。from はだれから・どこで、when はいつの案",
   "rapid_blow": {"type": "initial"},
   "twin_blow": {"type": "level", "level": 2},
   "frost_jab": {"type": "level", "level": 5},
@@ -18,7 +18,7 @@
   "edge_slash": {"type": "initial"},
   "needle_shot": {"type": "level", "level": 2},
   "zigzag_edge": {"type": "level", "level": 5},
-  "spirit_cut": {"type": "event", "from": "アニメショップのガチャ", "when": "なーちゃんとガチャの列に並んだ日"},
+  "spirit_cut": {"type": "event", "from": "なーちゃん", "when": "アニメショップのガチャの列に一緒に並んだ日"},
   "bind_thread": {"type": "level", "level": 3},
   "frostbite": {"type": "level", "level": 7},
   "quick_scissor": {"type": "level", "level": 9},
@@ -28,7 +28,7 @@
   "leaf_cutter": {"type": "event", "from": "夏祭り", "when": "屋台のたぬきゲームで、たぬき（いちばん大きいちび）まで作れたときの景品"},
   "guillotine_edge": {"type": "level", "level": 6},
   "thousand_needle": {"type": "level", "level": 12},
-  "shadow_bind": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
+  "shadow_bind": {"type": "event", "from": "めあ", "when": "じゃんけんチェキ（ev_mea_cheki）"},
   "time_slicer": {"type": "event", "from": "フライ", "when": "峠の続きの話の4つ目（ev_fly_dumped）。フラれた夜の勝負のために買って、使わなかったチップ"},
   "palm_shot": {"type": "initial"},
   "shield_palm": {"type": "level", "level": 2},
@@ -39,10 +39,10 @@
   "ground_smash": {"type": "level", "level": 9},
   "twist_throw": {"type": "event", "from": "エドガーのじゃんけんロボ", "when": "じゃんけんロボの4つ目（ev_edgar_robo4）。本気モードのロボが選んだチップ"},
   "last_stand": {"type": "event", "from": "るい", "when": "るいとの勝負のあと"},
-  "frozen_palm": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
+  "frozen_palm": {"type": "event", "from": "りぼん", "when": "河原で何もしない日（ev_ribbon_river）"},
   "spring_heal": {"type": "event", "from": "ワフワフさん", "when": "デンキ街の続きの話の2つ目（ev_wafu_heat）。水のお礼"},
   "gigant_throw": {"type": "level", "level": 6},
   "grand_drain": {"type": "level", "level": 12},
-  "aegis_wall": {"type": "event", "from": "未定", "when": "（トーナメントの景品はやめた。配り先はまだ決めていない）"},
+  "aegis_wall": {"type": "event", "from": "井上", "when": "最初のファミレスで（ev_inoue_face）"},
   "life_bloom": {"type": "event", "from": "なーちゃん", "when": "病院の話のあと"}
 }
