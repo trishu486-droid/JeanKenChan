@@ -341,7 +341,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 出会うとエリアの行き先が増える()
+        public void デンキ街の出会いはエリアを選んだ時点で起きる()
         {
             var session = new GameSession(Load());
             session.Progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
@@ -351,14 +351,13 @@ namespace JeanKenChan.Tests
             session.Progress.Flags.Add("met_inoue");
             session.Progress.Flags.Add("met_mea");
 
-            Assert.That(SpotIds(session, "denkigai"), Does.Not.Contain("game_center"));
+            // ゲーセンとライブハウスは最初から選べる（2026-12-13、本人）
+            Assert.That(SpotIds(session, "denkigai"), Does.Contain("game_center"));
+            Assert.That(SpotIds(session, "denkigai"), Does.Contain("live_house"));
 
             var choice = session.ReadyToAct().ChooseArea("denkigai");
             Assert.That(choice.NeedsSpotChoice, Is.False, "出会いはエリアを選んだ時点で起きる");
             Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
-
-            session.Progress.SetCalendar(new GameCalendar(null, 6, TimeSlot.Day));
-            Assert.That(SpotIds(session, "denkigai"), Does.Contain("game_center"));
         }
 
         private static System.Collections.Generic.List<string> SpotIds(GameSession session, string areaId)

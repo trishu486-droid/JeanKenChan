@@ -68,6 +68,10 @@
       "se": "se_coaster_scream"
     },
     {
+      "id": "c8t",
+      "timePass": true
+    },
+    {
       "id": "c9",
       "speaker": "player",
       "text": "降りてから、ずっと黙ってるな。"

@@ -14,6 +14,8 @@
     {
       "id": "a3",
       "speaker": "player",
+      "background": "live_house",
+      "transition": "dash",
       "text": "うわ、せまいのに人でぎっしりだ。床まで揺れてる。"
     },
     {
@@ -42,6 +44,10 @@
       "id": "a5d",
       "speaker": "player",
       "text": "（なんだこれ。気づいたら、俺まで手、上げてる）"
+    },
+    {
+      "id": "a6t",
+      "timePass": true
     },
     {
       "id": "a7",

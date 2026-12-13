@@ -4,9 +4,9 @@
     {
       "id": "s1",
       "speaker": "inoue",
+      "background": "cafe_charlotte",
       "expression": "normal",
       "text": "ここ。路地裏の、小さいカフェ。",
-      "background": "denkigai",
       "music": "date_lively"
     },
     {

@@ -10,9 +10,10 @@
     {
       "id": "a2",
       "speaker": "mea_mother",
+      "background": "hospital_room",
+      "transition": "dash",
       "expression": "smile",
-      "text": "あなたが、愛のお友だちね。",
-      "background": "hospital_room"
+      "text": "あなたが、愛のお友だちね。"
     },
     {
       "id": "a3",

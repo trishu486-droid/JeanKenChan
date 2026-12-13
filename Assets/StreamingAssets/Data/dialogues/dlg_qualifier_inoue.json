@@ -4,9 +4,9 @@
     {
       "id": "q1",
       "speaker": "aki",
+      "background": "arena",
       "expression": "serious",
-      "text": "着いたぞ。市民体育館。ここが予選の会場だ。",
-      "background": "street_square"
+      "text": "着いたぞ。市民体育館。ここが予選の会場だ。"
     },
     {
       "id": "q2",

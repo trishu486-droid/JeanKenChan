@@ -56,8 +56,13 @@
       "text": "平気なわけあるか。手首、赤く腫れてるし、指も震えてるじゃないか。"
     },
     {
+      "id": "a9t",
+      "timePass": true
+    },
+    {
       "id": "a10",
       "speaker": "doctor",
+      "background": "hospital_room",
       "text": "腱鞘炎ですね。全治一週間。そのあいだは、手首を使わないように。"
     },
     {
