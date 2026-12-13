@@ -1749,8 +1749,12 @@ OUTFIT_EXPRESSIONS = {
             "pink eyes; fluffy bangs; black twin tails with pink tips tied with plain black hair ties (no ribbon bows); "
             "heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; "
             "black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers",
-            [("笑顔", "smile", "a soft, genuine smile, a little shy",
-              "both hands holding the strap of her shoulder bag in front of her, head tilted slightly"),
+            # 2026-12-13：1枚目はふつうと同じポーズで、口だけ笑った絵になった（本人「あんま変わってない」）。
+            # 口を開けた明るい笑顔と、手を振るポーズにして、ふつうと見分けがつくようにした
+            [("笑顔", "smile", "a big, bright, happy smile with her mouth open and eyes curved in joy, clearly much "
+              "happier than the attached image",
+              "leaning forward toward the viewer and waving with one hand raised near her face, the other hand on the "
+              "strap of her shoulder bag; this pose must look clearly different from the attached image"),
              ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears",
               "hugging herself, her right hand gently holding the long sleeve of her left arm"),
              ("作り笑い", "forced", "a forced, hollow smile with sad eyes",
