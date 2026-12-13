@@ -240,7 +240,19 @@ CHARACTERS = [
                  "pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin "
                  "white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her "
                  "back, leaning forward a little with a cheeky grin, as if nothing were wrong. A slightly paler complexion, "
-                 "but still bright and cute, not sickly. Plain solid light gray background.")],
+                 "but still bright and cute, not sickly. Plain solid light gray background."),
+                ("すぴかの衣装：手作りの衣装を主人公にだけ見せる場面。通常の立ち絵を貼って（spika_smile）",
+                 "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
+                 "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
+                 "same size. Remove the sunflower hair clips. Change only her outfit to a handmade cosplay costume of an "
+                 "original magical-girl heroine whose motif is a single bright star: a short white dress with a "
+                 "pale-lavender layered skirt, puffed short sleeves, a big star-shaped yellow felt brooch at the chest, "
+                 "small hand-sewn yellow felt stars along the hem (a little uneven, clearly homemade), a short lavender "
+                 "cape tied at the neck with a ribbon, white knee socks and white canvas sneakers, and a small star "
+                 "hair clip next to the scrunchie. A few visible safety pins and slightly uneven seams show she made it "
+                 "herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no "
+                 "school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the "
+                 "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.")],
         chibi=("the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
@@ -757,6 +769,83 @@ BACKGROUNDS = [
      "めあが自分のお金で借りた部屋。エピローグで使う。絵柄の見本として主人公の部屋（room.png）を貼ってから、新しい会話で送る。"
      "2026-12-07：1回目は写真のようにリアル、2回目は正面の壁が抜けて部屋が台形にゆがんだので、カメラの向き（奥の壁に正面から向く）と"
      "部屋の形（ただの箱）を細かく書き、窓の外の電車（実在の路線の色に似やすい）と台所・玄関は描かないことにした。ファイル名：Backgrounds/mea_room.png"),
+    # ---- デートの小さいイベントの背景（2026-12-13。本人「物置と倉庫は一緒でいい。他は全部作る」）----
+    # どれも新しい会話で、絵柄の見本として主人公の部屋（room.png）を貼ってから送る
+    ("映画館の中（デート）", "cinema",
+     "The inside of a small, modern movie theater in a city building, during a film. Rows of plush dark-red seats seen "
+     "from a few rows back, slightly from the side, so the backs of the seats and the armrests are clearly visible; the "
+     "big screen ahead glows with soft white and blue light from the film, which lights the edges of the seats; tiny "
+     "aisle step lights on the floor; dark walls with acoustic panels. The theater is almost empty and quiet. Keep the "
+     "screen itself plain glowing light with no picture on it. No people. No readable text, no logos. 16:9 landscape.",
+     "デートの映画（りぼんの「映画で寝る」・井上の「レイトショー」・なーちゃんの「アニメ映画」）。ファイル名：Backgrounds/cinema.png"),
+    ("プリクラの中（デート）", "purikura",
+     "The inside of a photo sticker booth in a Japanese game center, seen from where the people stand. A bright, white "
+     "and pastel-pink booth: a big camera lens and a touch screen at eye level in the front wall, soft box lights above "
+     "and on both sides, a plain white backdrop curtain, a bright floor, and a small shelf with a few cute hair clips "
+     "for customers. Very bright and soft lighting, cheerful. The screen shows only soft pastel shapes. No people. No "
+     "readable text, no logos, no brand names. 16:9 landscape.",
+     "るいの「プリクラ」・りぼんの「写真ぎらい」。ファイル名：Backgrounds/purikura.png"),
+    ("せまい物置（デート・閉じ込め）", "storage_room",
+     "A cramped, windowless back storeroom, seen from just inside the closed door. Metal shelves on both sides packed "
+     "with stacked cardboard boxes, clear plastic bags full of small plush toys, a few folded winter blankets and a "
+     "rolled-up rug; a narrow walkway down the middle; a single bare bulb with a pull cord hanging from the ceiling, "
+     "giving warm, dim light, with deep shadows in the corners. Dusty but not dirty, a little cozy. No people. No "
+     "readable text on the boxes, no logos. 16:9 landscape.",
+     "めあの「物置に閉じ込め」（アパートの物置）と、りぼんの「景品の倉庫に閉じ込め」（ゲーセンの景品倉庫）の両方に使う"
+     "（本人「物置と倉庫は一緒でもいい」）。だから、ぬいぐるみの袋と冬の毛布の両方を置いている。ファイル名：Backgrounds/storage_room.png"),
+    ("カラオケの部屋（デート）", "karaoke",
+     "A small private karaoke room in a modern Japanese karaoke shop at night. A U-shaped dark sofa around a low table "
+     "with two glasses of soda, a tablet-style song remote and two microphones lying on the table; a big wall screen "
+     "glowing with soft colorful abstract light; colorful LED lights in pink and blue along the ceiling; a small "
+     "tambourine on the sofa. Cozy and lively. No people. No readable text, no logos. 16:9 landscape.",
+     "るいの「カラオケ」。ファイル名：Backgrounds/karaoke.png"),
+    ("せまいエレベーターの中（デート）", "elevator",
+     "The inside of a small, old elevator in a narrow multi-tenant building in the electric town, seen from the back "
+     "corner toward the closed doors. Brushed steel walls with a few scratches, a handrail, a panel of round floor "
+     "buttons with a red emergency button and a small speaker grille, a flat ceiling light. The elevator has stopped, "
+     "so the light is slightly dim and still. Small and cramped: just enough room for two people. No people. Buttons "
+     "show only simple dots, no readable numbers or text, no logos. 16:9 landscape.",
+     "るいの「止まったエレベーター」。ここだけは、古いビルなので少し古びていてよい。ファイル名：Backgrounds/elevator.png"),
+    ("図書館（デート）", "library",
+     "The quiet reading area of a modern public library in the city on a summer afternoon. Long light-wood reading "
+     "tables with small desk lamps, tall bookshelves in neat rows, a big window with sunlight coming through a sheer "
+     "blind and falling on the tables, a few books stacked on one table. Calm, cool and quiet. No people. Book spines "
+     "show only plain colors, no readable text, no logos. 16:9 landscape.",
+     "井上の「図書館」。ファイル名：Backgrounds/library.png"),
+    ("夜の公園（デート）", "park_night",
+     "A small neighborhood park between apartment buildings on a summer night. A set of two swings in the center, a "
+     "small slide and a sandbox to the side, a single tall street lamp giving a pool of white light around the swings, a "
+     "few trees, a bench, and a vending machine glowing at the edge of the park. Lit apartment windows behind the trees, "
+     "a dark blue night sky with a few stars. Quiet and a little lonely, but gentle. No people. No readable text, no "
+     "logos. 16:9 landscape.",
+     "井上の「夜のブランコ」。ファイル名：Backgrounds/park_night.png"),
+    ("井上の家の玄関（雨・デート）", "inoue_entrance",
+     "The small entrance hall (genkan) of a modern one-room apartment of a female university student, seen from the "
+     "step up into the room, looking toward the open front door, on a summer afternoon in heavy rain. A small tiled "
+     "genkan with a pair of navy sneakers, a shoe cabinet with a neat stack of books and a small pudding-shaped key "
+     "holder on top, an umbrella stand, a light-blue towel hanging on a hook; through the open door, heavy rain falling "
+     "on the outside corridor of the apartment building and gray sky. Neat, simple and quiet. No people. No readable "
+     "text, no logos. 16:9 landscape.",
+     "井上の「タオルを借りる」。部屋の中は描かない（玄関だけ）。ファイル名：Backgrounds/inoue_entrance.png"),
+    ("大学のゼミ室（夏休み・デート）", "seminar_room",
+     "A small university seminar room during summer vacation, on a hot afternoon. A long table made of two desks pushed "
+     "together, a few office chairs, stacks of papers and binders, a whiteboard with only a few erased smudges, a wall "
+     "air conditioner that is clearly turned off, and a single small electric fan on the table. A big window with the "
+     "blinds half open, bright summer sunlight and tall summer clouds outside, and the green trees of the campus. A bit "
+     "messy and warm. No people. No readable text, no logos. 16:9 landscape.",
+     "井上の「ゼミ室の扇風機」。ファイル名：Backgrounds/seminar_room.png"),
+    ("夜の病院の中庭（なーちゃん）", "hospital_courtyard_night",
+     "The inner courtyard garden of a large, modern city hospital at night in summer. A small stone path between low "
+     "trimmed hedges and flower beds, a wooden bench, a few garden lights glowing softly on the ground, the tall hospital "
+     "building around the courtyard with only some windows lit, and a dark blue night sky with many stars above. Quiet, "
+     "a little secret, and gentle, not scary. No people. No readable text, no logos. 16:9 landscape.",
+     "なーちゃんの「夜の中庭」（こっそり抜け出す）。病室の絵（hospital_room.png）を貼ると、同じ病院らしくなる。ファイル名：Backgrounds/hospital_courtyard_night.png"),
+    ("バスの中（夕方・デート）", "bus",
+     "The inside of a city bus in Japan in the early evening, seen from a seat in the middle, looking toward the front. "
+     "Rows of blue seats, hanging straps and yellow handrails, a stop button on a pole, and big windows with warm orange "
+     "sunset light coming through and passing city buildings outside. Almost empty and quiet. No people, no driver "
+     "visible. No readable text on signs or the display, no logos. 16:9 landscape.",
+     "なーちゃんの「帰りのバス」。ファイル名：Backgrounds/bus.png"),
 ]
 
 FINISHING = [
@@ -1665,7 +1754,18 @@ OUTFIT_EXPRESSIONS = {
              ("悲しみ", "sad", "sad, eyes downcast, on the verge of tears",
               "hugging herself, her right hand gently holding the long sleeve of her left arm"),
              ("作り笑い", "forced", "a forced, hollow smile with sad eyes",
-              "hands clasped stiffly together in front of her, shoulders tense")]),
+              "hands clasped stiffly together in front of her, shoulders tense"),
+             # 2026-12-13：デートの小さいイベント（照れる場面が多い）のために足した
+             ("照れ", "blush", "blushing deeply and looking away, embarrassed but happy",
+              "both hands covering her mouth, twisting her body shyly"),
+             ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open",
+              "both hands raised in front of her chest, leaning back a little"),
+             ("困り", "troubled", "troubled, eyebrows raised in worry, a wry, awkward smile",
+              "pressing the tips of her index fingers together in front of her chest"),
+             ("目を閉じた笑顔", "eyesclosed", "a happy smile with eyes closed, cheeks slightly flushed",
+              "palms pressed together beside her cheek, head tilted sweetly"),
+             ("むくれ", "pout", "pouting with puffed cheeks, a little sulky but cute",
+              "both hands balled into small fists at her sides, leaning forward slightly")]),
     "nana": ("入院着", "hospital",
              "amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and no sunflower clips; "
              "small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow "
@@ -1676,12 +1776,28 @@ OUTFIT_EXPRESSIONS = {
               ("泣き笑い", "tearsmile", "crying, but smiling",
                "wiping tears with the back of one hand, the other hand making a small peace sign")]),
 }
+
+# すぴかの衣装の表情（2026-12-13。なーちゃんの「すぴかの衣装」。衣装の立ち絵を作った会話の続きで）
+SPIKA_KEEP = ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and a small star hair "
+              "clip, no sunflower clips; small fang; the handmade star costume: short white dress, pale-lavender layered "
+              "skirt, yellow felt star brooch, uneven felt stars on the hem, short lavender cape, white knee socks, white "
+              "canvas sneakers; thin white hospital wristband on her left wrist")
+SPIKA_EXPRESSIONS = [
+    ("ふつう", "normal", "a nervous little smile, waiting for an opinion",
+     "standing with both hands holding the edge of her cape in front of her, peeking up at the viewer"),
+    ("照れ", "blush", "blushing deeply, happy and embarrassed",
+     "rubbing the back of her head, laughing it off, the cape hanging down"),
+]
 for _c in CHARACTERS:
     if _c["id"] in OUTFIT_EXPRESSIONS:
         _name, _prefix, _keep, _rows = OUTFIT_EXPRESSIONS[_c["id"]]
         _c["extras"] = list(_c["extras"]) + [
             (_name + "：" + _label + "（" + _prefix + "_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + _keep))
             for _label, _key, _face, _pose in _rows]
+    if _c["id"] == "nana":
+        _c["extras"] = list(_c["extras"]) + [
+            ("すぴかの衣装：" + _label + "（spika_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + SPIKA_KEEP))
+            for _label, _key, _face, _pose in SPIKA_EXPRESSIONS]
 
 
 # =====================================================================

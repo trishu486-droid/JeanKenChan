@@ -160,7 +160,7 @@ dialogue: dlg_ribbon_date_river
 === ribbon_31 景品の倉庫に閉じ込め
 req: ribbon_promise
 ---
-@game_center [prize_storage]
+@game_center [storage_room]
 ribbon staff_normal: 在庫、数えるの、手伝って。
 player: いいけど。休みの日に悪いな、って店長に言われたぞ。
 ribbon staff_normal: 手首、まだだから。箱、持てない。
