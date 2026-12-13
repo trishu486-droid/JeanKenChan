@@ -31,10 +31,19 @@
 /* ---- 立ち絵（画面中央） ----
  * 立ち絵は全身（1696x2528）。大きく出して、腰から下はメッセージウィンドウと画面の下端で隠す */
 
+/* 立ち絵の入れ物（画面いっぱい）。中に1人ずつ .dlg-figure を置く（1〜3人。DialogueScreen.Cast） */
 .dlg-portrait {
     position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* 1人分の立ち絵。left は画面の中の位置（その人の真ん中）をコードで入れる */
+.dlg-figure {
+    position: absolute;
     top: 20px;
-    left: 50%;
     width: 1000px;
     height: 1490px;
     translate: -50% 0;
