@@ -95,14 +95,14 @@ namespace JeanKenChan.Tests
             Play(session, goods, 1);
 
             NextDay(session, 9);
-            var maid = session.ChooseArea("denkigai").Result;
+            var maid = session.Visit("hokoten");
             Assert.That(maid.Event.Id, Is.EqualTo("ev_nana_maid"));
             Play(session, maid, 1);
 
             NextDay(session, 10);
-            Assert.That(session.ChooseArea("denkigai").Result?.Event?.Id, Is.Not.EqualTo("ev_nana_alone"), "LIME は3週目（15日目）から");
+            Assert.That(session.Visit("hokoten")?.Event?.Id, Is.Not.EqualTo("ev_nana_alone"), "LIME は3週目（15日目）から");
             NextDay(session, 15);
-            var alone = session.ChooseArea("denkigai").Result;
+            var alone = session.Visit("hokoten");
             Assert.That(alone.Event.Id, Is.EqualTo("ev_nana_alone"));
             Assert.That(session.AvailableDates().Select(d => d.Heroine), Does.Not.Contain("nana"));
             Play(session, alone, 2);
@@ -117,19 +117,19 @@ namespace JeanKenChan.Tests
         }
 
         [TestCase("ev_nana_goods", "anime_shop")]
-        [TestCase("ev_nana_maid", "denkigai")]
+        [TestCase("ev_nana_maid", "hokoten")]
         public void 嘘の話を無視するとルートが終わる(string eventId, string place)
         {
             var session = eventId == "ev_nana_goods"
                 ? NanaSession(8, 3, "met_nana")
                 : NanaSession(9, 6, "met_nana", "nana_goods_heard");
-            var result = place == "denkigai" ? session.ChooseArea(place).Result : session.Visit(place);
+            var result = session.Visit(place);
             Assert.That(result.Event.Id, Is.EqualTo(eventId));
             Play(session, result, 0);
 
             Assert.That(session.Progress.Flags.Contains("nana_closed"), Is.True);
             NextDay(session, 10);
-            Assert.That(session.ChooseArea("denkigai").Result?.Event?.Id ?? "", Does.Not.StartWith("ev_nana"));
+            Assert.That(session.Visit("hokoten")?.Event?.Id ?? "", Does.Not.StartWith("ev_nana"));
             NextDay(session, 11);
             Assert.That(session.Visit("anime_shop").Event?.Id ?? "", Does.Not.StartWith("ev_nana"));
         }
@@ -139,7 +139,7 @@ namespace JeanKenChan.Tests
         public void 仕方ないな以外だとLIMEを交換せずルートが終わる(int choice, string label)
         {
             var session = NanaSession(15, 6, "met_nana", "nana_goods_heard", "nana_maid_heard");
-            var alone = session.ChooseArea("denkigai").Result;
+            var alone = session.Visit("hokoten");
             Assert.That(alone.Event.Id, Is.EqualTo("ev_nana_alone"));
             Play(session, alone, choice);
 

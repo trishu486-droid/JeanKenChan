@@ -70,7 +70,7 @@ namespace JeanKenChan.Tests
         public void 貴族のメイドを見かけて水曜のメイドカフェで内緒にしてと頼まれる()
         {
             var session = MeaSession(13, 0).ReadyToAct();
-            Assert.That(session.ChooseArea("denkigai").Result.Event.Id, Is.EqualTo("ev_mea_meet"));
+            Assert.That(session.Visit("maid_cafe").Event.Id, Is.EqualTo("ev_mea_meet"));
 
             NextDay(session, 14);
             var cafe = session.ReadyToAct().Visit("maid_cafe");

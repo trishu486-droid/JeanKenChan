@@ -32,7 +32,24 @@
     {
       "id": "a7",
       "speaker": "player",
-      "text": "俺とは、住む世界が違うんだろうなー。",
+      "text": "俺とは、住む世界が違うんだろうなー。"
+    },
+    {
+      "id": "a8",
+      "speaker": "player",
+      "background": "maid_cafe",
+      "transition": "dash",
+      "text": "メイドカフェ『ぱすてる』。……あれ、ドアに貼り紙がある。"
+    },
+    {
+      "id": "a9",
+      "speaker": "player",
+      "text": "『本日はお休みです。次回の営業日は、水曜日です』。"
+    },
+    {
+      "id": "a10",
+      "speaker": "player",
+      "text": "水曜か。出直すか。",
       "end": true
     }
   ]

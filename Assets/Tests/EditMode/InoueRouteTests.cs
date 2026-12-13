@@ -162,9 +162,9 @@ namespace JeanKenChan.Tests
             NextDay(session, 27);
             Assert.That(Invite(session).Event.Id, Is.EqualTo("ev_inoue_noanswer"), "まだ電話に出ない");
             NextDay(session, 35);
-            Assert.That(session.ChooseArea("denkigai").Result?.Event?.Id, Is.Not.EqualTo("ev_inoue_shal"), "山場は6週目（36日目）から");
+            Assert.That(session.Visit("hokoten").Event?.Id, Is.Not.EqualTo("ev_inoue_shal"), "山場は6週目（36日目）から");
             NextDay(session, 36);
-            Assert.That(session.ChooseArea("denkigai").Result.Event.Id, Is.EqualTo("ev_inoue_shal"));
+            Assert.That(session.Visit("hokoten").Event.Id, Is.EqualTo("ev_inoue_shal"));
             Assert.That(session.Progress.Flags.Contains("inoue_video"), Is.True);
 
             NextDay(session, 37);

@@ -91,6 +91,12 @@
     }
   },
   {
+    "id": "hokoten",
+    "name": "歩行者天国",
+    "parent": "denkigai",
+    "gain": {}
+  },
+  {
     "id": "game_center",
     "name": "ゲーセン",
     "parent": "denkigai",

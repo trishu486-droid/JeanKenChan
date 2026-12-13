@@ -1298,7 +1298,7 @@
   {
     "id": "ev_wafu_second",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 6,
     "dayMax": 40,
     "conditions": {
@@ -1323,7 +1323,7 @@
   {
     "id": "ev_wafu_third",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 12,
     "dayMax": 40,
     "conditions": {
@@ -1348,7 +1348,7 @@
   {
     "id": "ev_wafu_balloon",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [
@@ -1371,7 +1371,7 @@
   {
     "id": "ev_wafu_heat",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [
@@ -1394,7 +1394,7 @@
   {
     "id": "ev_wafu_rps",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [
@@ -1417,7 +1417,7 @@
   {
     "id": "ev_wafu_toyshop",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [
@@ -1440,7 +1440,7 @@
   {
     "id": "ev_wafu_name",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 40,
     "conditions": {
       "flagsRequired": [
@@ -1466,7 +1466,7 @@
   {
     "id": "ev_girl_tanuki",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMax": 35,
     "conditions": {
       "flagsRequired": [
@@ -1564,7 +1564,7 @@
   {
     "id": "ev_girl_crying",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "conditions": {
       "flagsRequired": [
         "wafu_arrested"
@@ -1776,7 +1776,7 @@
     "id": "ev_ribbon_meet",
     "type": "romance",
     "heroine": "ribbon",
-    "place": "denkigai",
+    "place": "game_center",
     "dayMin": 1,
     "dayMax": 40,
     "conditions": {
@@ -2426,7 +2426,7 @@
     "id": "ev_run_meet",
     "type": "romance",
     "heroine": "run",
-    "place": "denkigai",
+    "place": "live_house",
     "dayMin": 1,
     "dayMax": 45,
     "conditions": {
@@ -3139,7 +3139,7 @@
   {
     "id": "ev_wafu_meet",
     "type": "story",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 3,
     "dayMax": 30,
     "conditions": {
@@ -3446,7 +3446,7 @@
     "id": "ev_nana_maid",
     "type": "romance",
     "heroine": "nana",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 8,
     "dayMax": 60,
     "conditions": {
@@ -3471,7 +3471,7 @@
     "id": "ev_nana_alone",
     "type": "romance",
     "heroine": "nana",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 15,
     "dayMax": 60,
     "conditions": {
@@ -3946,7 +3946,7 @@
     "id": "ev_mea_meet",
     "type": "romance",
     "heroine": "mea",
-    "place": "denkigai",
+    "place": "maid_cafe",
     "dayMin": 1,
     "dayMax": 45,
     "conditions": {
@@ -3977,7 +3977,7 @@
     "weekdays": [
       "wed"
     ],
-    "dayMin": 8,
+    "dayMin": 1,
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
@@ -4490,7 +4490,7 @@
     "id": "ev_inoue_shal",
     "type": "romance",
     "heroine": "inoue",
-    "place": "denkigai",
+    "place": "hokoten",
     "dayMin": 36,
     "dayMax": 49,
     "conditions": {

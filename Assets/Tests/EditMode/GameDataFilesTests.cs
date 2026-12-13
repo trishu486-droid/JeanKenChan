@@ -125,7 +125,7 @@ namespace JeanKenChan.Tests
             progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             progress.Flags.Add("met_inoue");
             progress.Flags.Add("met_mea");
-            var meet = selector.Select("denkigai", progress);
+            var meet = selector.Select("game_center", progress);
             Assert.That(meet, Is.Not.Null);
             Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
 
@@ -202,7 +202,7 @@ namespace JeanKenChan.Tests
         public void りぼんはゲーセンに5回通うとLIMEを交換してデートに誘える()
         {
             var session = RibbonSession(5, 0, "met_mea");
-            Assert.That(session.ReadyToAct().ChooseArea("denkigai").Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
+            Assert.That(session.ReadyToAct().Visit("game_center").Event.Id, Is.EqualTo("ev_ribbon_meet"));
             Assert.That(session.AvailableDates(), Is.Empty);
             Assert.That(session.ReadyToAct().Visit("game_center").Event, Is.Null, "2週目（8日目）までは何も起きない");
             session.EndDay();
@@ -341,23 +341,26 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void デンキ街の出会いはエリアを選んだ時点で起きる()
+        public void デンキ街を初めて選ぶと井上に会い_そのあとは行き先を選ぶ()
         {
             var session = new GameSession(Load());
             session.Progress.SetCalendar(new GameCalendar(null, 5, TimeSlot.Day));
             session.Progress.Flags.Add("prologue_done");
             session.Progress.Flags.Add("tutorial_done");
             session.Progress.Flags.Add("town_tour_done");
-            session.Progress.Flags.Add("met_inoue");
-            session.Progress.Flags.Add("met_mea");
 
-            // ゲーセンとライブハウスは最初から選べる（2026-12-13、本人）
-            Assert.That(SpotIds(session, "denkigai"), Does.Contain("game_center"));
-            Assert.That(SpotIds(session, "denkigai"), Does.Contain("live_house"));
+            // 井上との出会いは、デンキ街を押した時点で起きる（2026-12-13、本人）
+            var first = session.ReadyToAct().ChooseArea("denkigai");
+            Assert.That(first.NeedsSpotChoice, Is.False);
+            Assert.That(first.Result.Event.Id, Is.EqualTo("ev_inoue_meet"));
+            session.EndDay();
 
-            var choice = session.ReadyToAct().ChooseArea("denkigai");
-            Assert.That(choice.NeedsSpotChoice, Is.False, "出会いはエリアを選んだ時点で起きる");
-            Assert.That(choice.Result.Event.Id, Is.EqualTo("ev_ribbon_meet"));
+            session.Progress.SetCalendar(new GameCalendar(null, 6, TimeSlot.Day));
+            var next = session.ReadyToAct().ChooseArea("denkigai");
+            Assert.That(next.NeedsSpotChoice, Is.True, "2回目からは行き先を選ぶ");
+            // ゲーセンとライブハウスは最初から選べる。ほかの子との出会いは、それぞれの行き先で起きる
+            Assert.That(SpotIds(session, "denkigai"), Is.SupersetOf(new[] { "hokoten", "game_center", "live_house", "anime_shop", "maid_cafe" }));
+            Assert.That(session.Visit("game_center").Event.Id, Is.EqualTo("ev_ribbon_meet"));
         }
 
         private static System.Collections.Generic.List<string> SpotIds(GameSession session, string areaId)
@@ -1087,8 +1090,8 @@ namespace JeanKenChan.Tests
             var session = SessionWith(30, "met_wafu", "wafu_second", "knows_wafu_cafe",
                 "aki_check_told", "edgar_checked", "theft_news", "thief_kigurumi");
 
-            var girl = session.ReadyToAct().ChooseArea("denkigai");
-            Assert.That(girl.Result.Event.Id, Is.EqualTo("ev_girl_tanuki"), "最近たぬきさん、いないの");
+            var girl = session.ReadyToAct().Visit("hokoten");
+            Assert.That(girl.Event.Id, Is.EqualTo("ev_girl_tanuki"), "最近たぬきさん、いないの");
 
             var stakeout = session.ReadyToAct().Visit("maid_cafe");
             Assert.That(stakeout.Event.Id, Is.EqualTo("ev_tanuki_stakeout"));
@@ -1110,8 +1113,8 @@ namespace JeanKenChan.Tests
             Assert.That(session.ReadyToAct().Visit("maid_cafe").Event?.Id, Is.Not.EqualTo("ev_tanuki_stakeout"), "張り込めるのは5週目（35日目）まで");
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_wafu_arrest_news"));
 
-            var crying = session.ReadyToAct().ChooseArea("denkigai");
-            Assert.That(crying.Result.Event.Id, Is.EqualTo("ev_girl_crying"));
+            var crying = session.ReadyToAct().Visit("hokoten");
+            Assert.That(crying.Event.Id, Is.EqualTo("ev_girl_crying"));
             session.EndDay();
             Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_wafu_visit"));
         }
@@ -1212,7 +1215,7 @@ namespace JeanKenChan.Tests
 
                 if (!f.Contains("knows_wafu_cafe") && !f.Contains("theft_news"))
                 {
-                    return GoTo(session, "denkigai", "junk_shop");
+                    return GoTo(session, "denkigai", "hokoten");
                 }
 
                 if (f.Contains("theft_news") && !f.Contains("thief_kigurumi"))
@@ -1222,7 +1225,7 @@ namespace JeanKenChan.Tests
 
                 if (f.Contains("thief_kigurumi") && !f.Contains("girl_tanuki"))
                 {
-                    return GoTo(session, "denkigai", "junk_shop");
+                    return GoTo(session, "denkigai", "hokoten");
                 }
 
                 if (f.Contains("girl_tanuki") && !f.Contains("tanuki_caught"))
