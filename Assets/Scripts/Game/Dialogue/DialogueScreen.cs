@@ -561,6 +561,7 @@ namespace JeanKenChan.Game.Dialogue
                 _fade.style.opacity = 0f;
             }
 
+            ClearFigures();
             _player = null;
             _onDialogueFinished = null;
             _onSystemMessageClicked = null;
@@ -761,13 +762,6 @@ namespace JeanKenChan.Game.Dialogue
             {
                 SePlayer.PlayCue(node.Se);
             }
-        }
-
-        private void ShowPortrait()
-        {
-            var texture = _art != null ? _art.Character(_stage.PortraitCharacterId, _stage.PortraitExpression) : null;
-            SetVisible(_portrait, texture != null);
-            _portrait.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
         }
 
         private void ShowWindow(DialogueNode node)
