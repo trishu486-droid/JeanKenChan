@@ -1743,6 +1743,9 @@ for _c in CHARACTERS:
     elif _c["id"] not in ("wafuwafu",):
         _c["expressions"] = []  # 主要キャラ以外は通常の1枚だけ
 
+# 取り込み済みだが作り直す表情（ページに、もう一度プロンプトを出す）。作り直して取り込んだら消す
+REDO_EXPRESSIONS = {"mea_casual_smile"}
+
 # 服違いの表情差分（服違いの立ち絵を作った会話の続きで、その絵を貼って1つずつ）
 OUTFIT_EXPRESSIONS = {
     "mea": ("私服", "casual",

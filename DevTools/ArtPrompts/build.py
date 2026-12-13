@@ -194,6 +194,8 @@ def exp_done(c, label):
     k = label_key(label)
     if not k:
         return None
+    if sid(c) + "_" + k in getattr(P, "REDO_EXPRESSIONS", ()):
+        return False  # 取り込み済みでも、作り直すもの
     return _real(sid(c) + "_" + k) or _real(k)
 
 
