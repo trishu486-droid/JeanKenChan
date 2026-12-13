@@ -958,10 +958,15 @@ PROLOGUE_TAIL = ("Keep the bottom quarter of the picture simple (wet road and re
                  "the breakup scene of a TV drama.\n\nNo text, letters, logos or user interface anywhere. 16:9.")
 
 CG_STYLE = (
-    "Anime visual novel event illustration in the style of a modern Japanese dating sim. Anime-film-style background "
-    "with realistic lighting; attractive, appealing characters with large expressive eyes, clean fine lineart and "
-    "cel shading with soft highlights. Whenever the hero appears, draw him as " + HERO + "; never show his eyes. "
-    "Cinematic composition. 16:9."
+    "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern "
+    "Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: "
+    "volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color "
+    "grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to "
+    "their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading "
+    "with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single "
+    "most memorable shot of a movie. Whenever the hero appears, draw him as " + HERO + "; never show his eyes. Keep "
+    "the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, "
+    "letters, logos, watermarks or user interface anywhere. 16:9 widescreen."
 )
 
 FRIEND = ("the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an "
@@ -1219,7 +1224,7 @@ SCREEN_GROUPS = [
                     "枠の中は白。「・・・・」は画面で出す。2コマを交互に出す。"
                     "ファイル名：Characters/player/player_busy1.png・Characters/player/player_busy2.png"),
     ]),
-    ("イベントCG（物語の山場）", [
+    ("イベントCG（物語の山場）：劇場アニメのワンシーンのように・立ち絵を貼る・GPTで1枚ごとに新しいチャット", [
         screen("cg_prologue", "プロローグ（雨に打たれる主人公と、去っていく彼女）",
                "Scene: " + PROLOGUE_PLACE + " except the two of them.\n\n"
                "A wide cinematic shot of the moment right after the hero has been dumped. On the left side, the hero "
@@ -1237,82 +1242,145 @@ SCREEN_GROUPS = [
                     "元カノの顔や髪が見えたら「Her face and hair must be completely hidden by the umbrella.」、"
                     "主人公の目が見えたら「His eyes must not be visible.」と送る。"
                     "ファイル名：Backgrounds/prologue_rain.png（会話がこの名前で使っている）"),
-        screen("cg_run_reveal", "るんの正体が明かされる（ライブ）",
-               "A small underground live stage. A sudden gust from a stage fan blows the twin-tail wig off the idol from "
-               "the attached image in the middle of a song, revealing short black hair. Frozen moment, the crowd's "
-               "lightsticks stopped in the air, pastel blue and pink stage lights.",
-               kind="cg", attach="るんの立ち絵 ＋ るいの立ち絵"),
-        screen("cg_wafu_meet", "ワフワフさんと子どもたち",
-               "A hot summer afternoon on the main street of an Akihabara-like electric town. The shabby mascot from the "
-               "attached image hands red balloons to a crowd of happy children, while in the foreground the hero's hand "
-               "reaches out and is ignored. Heat haze, bright sunlight.",
-               kind="cg", attach="ワフワフさんの立ち絵"),
+        screen("cg_wafu_meet", "風船を配るたぬき（出会い）",
+               "A blazing summer afternoon in the pedestrian-only main street of an Akihabara-like electric town, heat "
+               "haze over the asphalt, colorful shop signs with only abstract shapes. The shabby tanuki mascot costume "
+               "from the attached image hands red balloons to a crowd of happy children. In front of it, a small girl "
+               "(the girl from the attached image) has just won rock-paper-scissors against the mascot and throws both "
+               "arms up in triumph, while the mascot holds out its losing paw. A little apart, the hero stands with one "
+               "hand half raised, as if he wanted to join in, completely ignored. Bright, cheerful and a little funny.",
+               kind="cg", attach="ワフワフさんの立ち絵（wafuwafu_normal）＋ 風船の女の子（girl_normal）",
+               note="ev_wafu_meet（歩行者天国）。大人の相手はしない、と断られる場面。ファイル名：Backgrounds/cg_wafu_meet.png"),
+        screen("cg_run_reveal", "ステージの上で、ウィッグが落ちる（るんの正体）",
+               "A small, packed underground live house. A scuffle breaks out in the front row, and the idol from the "
+               "attached image leans far out from the edge of the stage, one hand stretched toward the crowd to stop "
+               "the fight. In that instant her pastel light-blue twin-tail wig slips off and hangs in mid-air, "
+               "revealing short black hair underneath: the young man from the second attached image, wide-eyed. "
+               "Frozen moment: the crowd's glow sticks stop in the air, every face turned to the stage, pastel blue and "
+               "pink stage lights cutting through the haze, a few loose strands of the wig glittering in the light.",
+               kind="cg", attach="るんの立ち絵（run_surprised）＋ るいの立ち絵（rui_surprised）",
+               note="ev_run_reveal。物販の前の客がもめて、止めに入ったところで落ちる（前の案の「扇風機で飛ぶ」はやめた）。"
+                    "ファイル名：Backgrounds/cg_run_reveal.png"),
         screen("cg_tanuki_alley", "路地裏のたぬき（目が青く光る）",
-               "Night in a narrow back alley of an Akihabara-like electric town. The shabby tanuki mascot costume from the "
-               "attached image crouches at the back door of an electronics shop, holding stolen circuit boards, and slowly "
-               "turns its head toward the viewer; its eyes glow an eerie blue. Neon light spills in from the main street. "
-               "Creepy, but a little sad.",
-               kind="cg", attach="ワフワフさんの立ち絵",
-               note="メイドカフェで張り込んだ夜（ev_tanuki_stakeout）。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
-        screen("cg_wafu_news", "逮捕のニュース",
-               "A small TV screen in a convenience store showing a news report: a mascot costume being pushed into a police car "
-               "at night, red lights flashing, and a caption bar at the bottom. The TV is the focus, the shop blurred "
-               "around it.",
-               kind="cg", attach="ワフワフさんの立ち絵"),
-        screen("cg_interrogation", "面会室の中の人",
-               "An ordinary, slightly old visiting room in a Japanese police station with flat pale mint-green walls, in the morning. Behind a wide glass window in a silver aluminum frame, with a small round speaking hole, sits the tired man from the attached image, the "
-               "person inside the mascot costume, looking down sadly. The reflection of the hero is faint on the glass.",
-               kind="cg", attach="ワフワフさんの「中の人」"),
-        screen("cg_antenna", "峠のアンテナ",
-               "Night at the far end of a mountain pass. The hero, seen from behind with a flashlight, discovers a "
-               "crooked homemade antenna built from electronic parts, pointing at the starry sky. A tiny screen at its "
-               "base shows the number \"59\".",
-               kind="cg"),
-        screen("cg_koyama_touge", "峠の上の小山（59日目の夜）",
-               "The summit of a mountain pass at night, the lights of a huge city spread far below. The tired middle-aged "
-               "man in a worn navy suit from the attached image stands alone in a small clearing, looking up at the starry "
-               "sky; the smartwatch on his wrist and his empty eyes glow an eerie blue, and a pale light gathers above the "
-               "mountaintop. Seen from a little behind and to the side, as if the hero has secretly followed him.",
-               kind="cg", attach="小山の「うつろ（blank）」",
-               note="ファイル名：Backgrounds/cg_koyama_touge.png"),
-        screen("cg_alien", "宇宙人襲来（59日目の夜）",
-               "The night before the grand final. The sky over a big Japanese city glows an impossible blue, and the "
-               "octopus-like alien from the attached image descends slowly, its glowing tentacles trailing, three of them "
-               "ending in rock, scissors and paper hands. The "
-               "hero and " + FRIEND + " look up from the street, stunned.",
-               kind="cg", attach="宇宙人の立ち絵 ＋ あきの立ち絵"),
+               "Night in a narrow back alley of an Akihabara-like electric town, wet pavement, tangled cables and air "
+               "conditioner units, pink and cyan neon spilling in from the main street. The shabby tanuki mascot costume "
+               "from the attached image crouches at the back door of an electronics shop, its arms full of stolen "
+               "circuit boards, and slowly turns its head toward the viewer; its eyes glow an eerie blue. In the near "
+               "foreground, the hero's wrist device lights up blue by itself. Creepy, but a little sad.",
+               kind="cg", attach="ワフワフさんの立ち絵（wafuwafu_blank）",
+               note="ev_tanuki_stakeout。メイドカフェで張り込んだ夜。この絵のあと、たぬきとバトル。ファイル名：Backgrounds/cg_tanuki_alley.png"),
+        screen("cg_wafu_news", "逮捕のニュース（夜の部屋のテレビ）",
+               "The hero's small apartment room at night, lit only by a TV. On the TV screen, a night news report: the "
+               "shabby tanuki mascot costume from the attached image is being led to a police car by two officers, red "
+               "lights flashing. It does not resist at all; its head is tilted back, looking up at the night sky. "
+               "The hero's silhouette sits in the dark in the foreground, seen from behind, frozen. The TV is the focus.",
+               kind="cg", attach="ワフワフさんの立ち絵（wafuwafu_blank）",
+               note="ev_wafu_arrest_news（家のテレビで見る。前の案のコンビニはやめた）。テレビの字幕は入れない。ファイル名：Backgrounds/cg_wafu_news.png"),
+        screen("cg_interrogation", "面会室のワフワフさん（中の人）",
+               "An ordinary, slightly old visiting room in a Japanese police station with flat pale mint-green walls, "
+               "morning light. Behind a wide glass window in a silver aluminum frame, with a small round speaking hole, "
+               "sits the tired middle-aged man from the attached image, the person inside the mascot costume, smiling "
+               "faintly and a little sadly. The hero's reflection is faint on the glass.",
+               kind="cg", attach="ワフワフさんの「中の人」（wafuwafu_inner）",
+               note="ev_wafu_visit。今は背景（detention_room）と立ち絵で出しているので、後回しでよい。ファイル名：Backgrounds/cg_interrogation.png"),
+        screen("cg_antenna", "峠の草むらのアンテナ",
+               "Dusk at the far end of a mountain pass, tall summer grass glowing orange in the low sun, the city small "
+               "and hazy far below. The hero's hands part the grass to reveal a crooked homemade antenna built from "
+               "scavenged electronic parts: an amplifier wrapped round and round with wire, half-finished, a tiny red "
+               "light blinking at its base, and a single tuft of brown tanuki-costume fur caught on a screw. Quiet and "
+               "ominous.",
+               kind="cg",
+               note="ev_touge_receiver。組みかけで半分止まっている（前の案の「59」の画面はやめた）。ファイル名：Backgrounds/cg_antenna.png"),
+        screen("cg_koyama_touge", "峠の上の小山社長（決勝前夜）",
+               "The summit of a mountain pass at night, the lights of a huge city spread far below and a sky full of "
+               "stars. Beside a now fully built, tall homemade antenna that hums with pale blue light, stands the "
+               "handsome young company president from the attached image, in his tailored navy three-piece suit with "
+               "the star lapel pin. He turns toward the viewer with a calm, empty smile; his eyes and the smartwatch on "
+               "his wrist glow an eerie blue. In the foreground, the hero, out of breath, seen from behind; his own "
+               "wrist device glows blue too.",
+               kind="cg", attach="小山の「うつろ（koyama_blank）」",
+               note="ev_touge_koyama。前の案の「くたびれた中年」はまちがい（32歳の若社長）。ファイル名：Backgrounds/cg_koyama_touge.png"),
+        screen("cg_alien", "光の中から降りてきたもの（決勝前夜）",
+               "The summit of a mountain pass at night. A huge column of blue light pierces the sky, and the alien from "
+               "the attached image descends slowly inside it, its three glowing arms joined into a ring above it, "
+               "the ends shaped like rock, scissors and paper hands. Grass and dust blow outward, the city lights far "
+               "below. The hero stands alone facing it, small in the frame, seen from behind, fists clenched, his wrist "
+               "device shining.",
+               kind="cg", attach="宇宙人の立ち絵（alien_normal）",
+               note="ev_alien_invasion。小山社長に勝ったあと、峠で主人公ひとりが見る（前の案の「町の上・あきと一緒」はやめた）。"
+                    "3本の腕の輪は、星見電機のロゴと同じ形。ファイル名：Backgrounds/cg_alien.png"),
         screen("cg_champion_cup", "駅前カップに王者が飛び入り（4日目）",
-               "Sunday morning in a station-front plaza in a big Japanese city. A small, homemade tournament stage with a "
-               "hand-painted banner showing only abstract shapes and a few folding chairs. The reigning champion from the "
-               "attached image steps onto the little stage with his arms crossed, and the small crowd of locals turns in "
-               "shock. In the foreground, seen from behind, " + HERO + " and " + FRIEND + " freeze.",
-               kind="cg", attach="RSPチャンピオンの立ち絵",
-               note="最初の日曜の強制イベント。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png"),
+               "Sunday morning in a station-front plaza in a big Japanese city, summer sun. A small, homemade tournament "
+               "stage with a hand-painted banner showing only abstract shapes and a few folding chairs. The reigning "
+               "champion from the attached image steps onto the little stage with his arms crossed, and the small "
+               "crowd of locals turns in shock. Beside the stage, a cheerful young streamer with fluffy orange-brown "
+               "hair, two colorful hair clips and an orange apron holds a microphone, mouth wide open in surprise. In "
+               "the foreground, seen from behind, the hero and " + FRIEND + " freeze.",
+               kind="cg", attach="RSPチャンピオンの立ち絵（champion_normal）",
+               note="ev_cup_champion。司会はしゃる。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png"),
         screen("cg_prince_entrance", "ジャン王子の入場（本戦1回戦）",
                "A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached "
                "image walks down the runway holding a red rose in his teeth, blowing a kiss, while the audience screams, "
                "waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no "
                "letters. Comical and over the top.",
-               kind="cg", attach="ジャン王子の立ち絵",
-               note="ネタ枠。会場の9割が王子のファン。ファイル名：Backgrounds/cg_prince_entrance.png"),
-        screen("cg_inoue_finals", "決勝に井上が上がってくる",
-               "A huge tournament stage under spotlights. The young woman from the attached image walks up the steps "
-               "onto the stage, taking off her black-rimmed glasses with one hand, eyes fixed on the viewer. The crowd "
-               "is a blur of light behind her.",
-               kind="cg", attach="井上の「メガネを外す」"),
-        screen("cg_inoue_confess", "井上の告白（決勝のあと）",
-               "Behind the tournament arena after the award ceremony, late summer evening. The young woman from the "
-               "attached image, without glasses, leans on a railing and looks back at the viewer with a small, shy "
-               "smile. Soft orange light.",
-               kind="cg", attach="井上の「メガネを外す」"),
-        screen("couple", "恋人になった瞬間",
-               "The moment two characters become a couple: the character from the attached image, blushing, under soft "
-               "summer evening light, with an elegant banner \"恋人になった\" and a gentle glow.",
-               kind="cg", attach="その子の立ち絵"),
-        screen("ending", "エンディング",
-               "Ending illustration: a late-summer evening, the hero and the character from the attached image walking "
-               "side by side seen from behind on a riverside path at sunset. Small text at the bottom: \"9/29 — 夏の終わり\".",
-               kind="cg", attach="その子の立ち絵"),
+               kind="cg", attach="ジャン王子の立ち絵（prince_normal）",
+               note="ev_tournament_round1。ネタ枠。会場の9割が王子のファン。ファイル名：Backgrounds/cg_prince_entrance.png"),
+        screen("cg_inoue_finals", "決勝の相手は井上",
+               "A huge tournament arena under blinding spotlights, the crowd a blur of light and pink paper fans behind. "
+               "The young woman from the attached image walks up the steps onto the final stage without her glasses, "
+               "holding them folded in one hand, her eyes fixed on the viewer, calm and fierce. Light glints off the "
+               "glasses' lenses. Her hair moves slightly in the air from the stage fans.",
+               kind="cg", attach="井上の「メガネなし（inoue_noglasses）」",
+               note="ev_finals_inoue。メガネはもう外している（伊達だった）。ファイル名：Backgrounds/cg_inoue_finals.png"),
+        screen("cg_inoue_confess", "優勝インタビューのあと、井上が呼ぶ",
+               "Right after the final, in the arena. Gold confetti still drifts through the spotlights over the empty "
+               "stage in the background. In the dim side passage near the stage, the young woman from the attached "
+               "image, without glasses, leans out from the shadow and looks back at the viewer, cheeks red, a small, "
+               "embarrassed but happy smile, one hand slightly raised as if calling \"over here.\"",
+               kind="cg", attach="井上の「メガネなし（inoue_noglasses）」と「照れ（inoue_shy）」",
+               note="dlg_inoue_confess（優勝インタビューで井上のことを話したあと「ねえ。こっち」）。ファイル名：Backgrounds/cg_inoue_confess.png"),
+        screen("cg_ribbon_number1", "2人ともナンバーワン（りぼん）",
+               "A riverbank at sunset in late summer, the grassy slope and the river glowing gold, a railway bridge far "
+               "off. The hero and the young woman from the attached image sit side by side on the slope. She is "
+               "carefully tying a second tiny music-note charm onto the small charm on the hero's wrist device, her "
+               "head bowed, a gentle smile, her own wrist free of bandages. Warm backlight, the wind moving the grass "
+               "and her cyan hair ribbon.",
+               kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
+               note="ev_ribbon_number1（河原のデート）。ファイル名：Backgrounds/cg_ribbon_number1.png"),
+        screen("cg_rui_private_live", "観客ひとりの引退ライブ（るい）",
+               "A small underground live house, completely empty, the floor dark. On the stage, under a single soft "
+               "white spotlight with dust floating in the beam, the young man from the attached image, short black "
+               "hair, no wig, no idol costume, in plain everyday clothes, sings into a microphone with his eyes closed. "
+               "In the middle of the empty floor, the hero stands alone, seen from behind, the only audience. Quiet, "
+               "intimate and beautiful.",
+               kind="cg", attach="るいの立ち絵（rui_normal）",
+               note="ev_run_private_live。服は「るい」の普段の服のまま。ファイル名：Backgrounds/cg_rui_private_live.png"),
+        screen("cg_nana_couple", "一生のお願い（なーちゃん）",
+               "A hospital room in the evening, orange light through the window. The windowsill is crowded with a small "
+               "trophy, an acrylic character stand and a photo from a maid café day. The young woman from the attached "
+               "image, in hospital clothes, sits on the bed and holds the hero's sleeve with both hands, looking up at "
+               "him with a shy, serious, slightly teary smile, cheeks red. The hero stands beside the bed, seen from "
+               "the side, his eyes hidden by his bangs.",
+               kind="cg", attach="なーちゃんの入院服の立ち絵（nana_hospital_tearsmile）",
+               note="ev_nana_couple。「一生のお願い。あたしの、彼氏になって」。アクスタの絵柄は、実在のキャラにしない。ファイル名：Backgrounds/cg_nana_couple.png"),
+        screen("cg_mea_rescue", "屋敷の窓から連れ出す（めあ）",
+               "Night at a grand Western-style mansion on a hill. In the foreground, the hero has climbed up to a "
+               "lit second-floor window and holds out his hand; the young woman from the first attached image, in her "
+               "maid outfit, leans out of the window and grabs it, eyes wide and teary. Far below, by the open front "
+               "door, the aristocratic young man from the second attached image kneels hugging a scruffy gray "
+               "miniature schnauzer (the dog from the third attached image) in pure bliss, not noticing anything. "
+               "Moonlight and warm window light, a little funny and very romantic.",
+               kind="cg", attach="めあの立ち絵（mea_surprised）＋ ご主人様（master_smile）＋ すず（suzu_normal）",
+               note="ev_mea_rescue。すずにご主人様の気を引かせて、そのすきに連れ出す。ファイル名：Backgrounds/cg_mea_rescue.png"),
+        screen("cg_end_true", "夏の終わり、ワフワフさんが戻る（トゥルーエンド）",
+               "The last day of summer vacation, late afternoon in the crowded pedestrian-only main street of an "
+               "Akihabara-like electric town, golden light and long shadows. The shabby tanuki mascot costume from the "
+               "attached image is back, surrounded by laughing children; the little girl from the attached image jumps "
+               "beside it. The mascot holds out a single red balloon to the hero, who reaches up to take the string, "
+               "seen from a three-quarter back angle. Bright, warm and a little bittersweet, like the last shot of a "
+               "summer movie.",
+               kind="cg", attach="ワフワフさんの立ち絵（wafuwafu_happy）＋ 風船の女の子（girl_happy）",
+               note="ev_end_true。「大人に配る風船は、ないのです。今日だけ、なのです」。ファイル名：Backgrounds/cg_end_true.png"),
     ]),
     ("ストア用（あとで）", [
         screen("store_wide", "横長のバナー",
