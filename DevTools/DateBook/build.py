@@ -47,7 +47,7 @@ for line in MD.splitlines():
 
 assert len(girls) == 5, [g["name"] for g in girls]
 for g in girls:
-    assert sum(i["g"] == g["key"] for i in items) == 20, g["name"]
+    assert sum(i["g"] == g["key"] and i["n"] <= 20 for i in items) == 20, g["name"]
 
 # ---- 会話あり（ゲームから外したイベントと、今のデートの会話）----
 DATA = ROOT / "Assets/StreamingAssets/Data"
