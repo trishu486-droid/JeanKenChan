@@ -2006,7 +2006,9 @@ TANUKI_FACES = [
      "the messy black hair with long bangs makes a few chunky tufts sticking out on top and at the sides.",
      "a goofy, wide-open grin; his eyes stay completely hidden by his bangs"),
     ("ribbon", "りぼん", "りぼんのちびキャラ（ribbon_chibi）",
-     "the big headphones stick out at both sides of the head, and the cyan hair ribbon stands up on top as a big loop.",
+     "the cyan hair ribbon on one side of the head sticks out as a big bow with its two tails hanging down, the "
+     "cyan hair clip sits just above it, and the cyan inner color at the ends of the black bob flares out a little "
+     "at the bottom. (Her headphones are around her neck, so leave them out.)",
      "puffed-out cheeks, sulky, eyes looking away"),
     ("mea", "めあ", "めあのちびキャラ（mea_chibi）",
      "the black twin tails with pink tips stick out to both sides as thick bundles with the ribbon bows on them; keep "
