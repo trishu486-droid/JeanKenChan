@@ -8,6 +8,7 @@ using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Text;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
+using JeanKenChan.Game.Dialogue;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -47,6 +48,9 @@ namespace JeanKenChan.Game.Jakecchi
         private bool _swallowClick;
         private ArtLibrary _art;
         private JkShape _guideBubble;
+
+        /// <summary>吹き出しの文の幅（字の数。uss の .jk-guide-bubble の幅 860 − 文の左 232 − 右 30、字の大きさ 30）。句読点で折り返すのに使う。</summary>
+        private const float GuideTextWidthEm = (860f - 232f - 30f) / 30f;
         private Label _guideName;
         private Label _guideText;
         private Label _guideNext;
@@ -324,7 +328,7 @@ namespace JeanKenChan.Game.Jakecchi
 
             var phase = Phase;
             _guideName.text = _database != null ? _database.SpeakerName(step.Speaker) ?? step.Speaker : step.Speaker;
-            _guideText.text = Kinsoku.Apply(PhaseText(step, phase));
+            _guideText.text = HardWrap.Apply(PhaseText(step, phase), GuideTextWidthEm);
             _guideNext.style.display = phase == GuidePhase.Done ? DisplayStyle.Flex : DisplayStyle.None;
             if (_guideFaceId != step.Speaker)
             {

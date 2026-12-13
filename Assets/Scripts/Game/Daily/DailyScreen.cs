@@ -266,7 +266,8 @@ namespace JeanKenChan.Game.Daily
         /// <summary>
         /// 日付が変わる演出。夜の部屋にパッと切り替わり、まん中の枠の中でちびが寝て、窓が夜から朝になる。
         /// 外の部屋も朝になったら、左上の日付がめくれて次の日になり、枠が消える。決定キー・クリック・タップで飛ばせる。
-        /// 終わったら画面は隠す（そのあと <see cref="Open"/> すれば、同じ部屋と日付のままメニューが出る）。
+        /// 終わっても、朝の部屋と日付を出したままにする（そのまま <see cref="Open"/> すればメニューが出る。会話を出すときは <see cref="Hide"/>）。
+        /// ここで隠すと、メニューが出るまでの1コマに、下にある会話の画面（前の日のイベントの場面）が見えてしまう（2026-12-13。handoff 67）。
         /// </summary>
         /// <param name="fromDate">前の日の日付（"8/1" の形）。</param>
         /// <param name="fromWeekday">前の日の曜日（"月" など）。</param>
@@ -367,7 +368,6 @@ namespace JeanKenChan.Game.Daily
             _dayLayer.style.opacity = 0f;
             _sleepPanel.Hide();
             _sleepMessage.style.display = DisplayStyle.None;
-            SetVisible(false);
         }
 
         /// <summary>決定キー・クリック・タップが押されたか（演出を飛ばす）。</summary>

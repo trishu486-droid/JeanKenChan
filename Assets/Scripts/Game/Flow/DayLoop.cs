@@ -126,6 +126,12 @@ namespace JeanKenChan.Game.Flow
         /// <summary>タイトルのミニゲームの背景（夏祭り）。</summary>
         private const string MinigameBackgroundId = "festival";
 
+        /// <summary>
+        /// デバッグ用（2026-12-13。handoff 67）：true なら、一度も遊んでいなくても、タイトルのメニューにミニゲームを全部出す。
+        /// 製品にするときは false にする（ここ1か所だけで切りかわる）。
+        /// </summary>
+        private const bool DebugShowAllMinigames = true;
+
         public DialogueScreen Screen => _screen;
 
         public BattleScreen Battle => _battle;
@@ -322,7 +328,7 @@ namespace JeanKenChan.Game.Flow
                 TitleChoice choice = null;
                 _screen.SetHud(null);
                 _screen.SetScreenVisible(false);
-                var minigames = _lasting.PlayableMinigames(_database)
+                var minigames = (DebugShowAllMinigames ? _database.MinigameList : _lasting.PlayableMinigames(_database))
                     .Select(m => new KeyValuePair<string, string>(m.Id, m.Name)).ToList();
                 _title.Open(save, _music, c => choice = c, minigames, fromMinigame);
                 while (choice == null)
@@ -580,6 +586,7 @@ namespace JeanKenChan.Game.Flow
                     _record.MarkUnsaved();
                     if (start.Event != null)
                     {
+                        HideDailyAfterDateChange();
                         yield return PlayEvent(start.Event, _roomBackgroundId);
                     }
 
@@ -607,6 +614,7 @@ namespace JeanKenChan.Game.Flow
                 if (end.Event != null)
                 {
                     // 行動のあとのイベントは夜（decisions.md「行動のあとのイベントは夜」）
+                    HideDailyAfterDateChange();
                     yield return PlayEvent(end.Event, NightRoomBackgroundId);
                 }
 
@@ -624,6 +632,7 @@ namespace JeanKenChan.Game.Flow
                 if (_daily != null)
                 {
                     yield return _daily.PlayDateChange(fromDate, fromWeekday, _session.Calendar, _roomBackgroundId, NightRoomBackgroundId);
+                    _dailyLeftShown = true;
                 }
             }
         }
@@ -641,6 +650,7 @@ namespace JeanKenChan.Game.Flow
             {
                 DailyChoice chosen = null;
                 _screen.SetScreenVisible(false);
+                _dailyLeftShown = false;
                 _daily.Open(_session, _roomBackgroundId, first, c => chosen = c);
                 first = false;
                 while (chosen == null)
@@ -1167,11 +1177,7 @@ namespace JeanKenChan.Game.Flow
                 }
             }
 
-            // 好感度の画面に新しい人が出るようになったら、アナウンス（ピンポーン・かっこ書き・緑。2026-12-08）
-            if (outcome.UnlockedAffectionHeroine != null)
-            {
-                lines.AddRange(Announcement("好感度に『" + SpeakerName(outcome.UnlockedAffectionHeroine) + "』が追加されました"));
-            }
+            // 「好感度に〇〇が追加されました」のお知らせは出さない（2026-12-13・本人。handoff 67）
 
             return lines;
         }
@@ -1421,15 +1427,20 @@ namespace JeanKenChan.Game.Flow
         }
 
         /// <summary>
-        /// 行が多いときは、何ページかに分けて出す。ページを出すときに、そのページの行に付いた効果音を1つ鳴らす
-        /// （お知らせ ＞ 経験値が入った ＞ 経験値が減った の順に優先）。
+        /// 行が多いときは、何ページかに分けて出す。ページを出すときに、そのページの行に付いた効果音を、
+        /// 行の順に <see cref="PageSeInterval"/> 秒ずつずらして全部鳴らす（同じ音が続くときは1回。2026-12-13・本人「ピロン → ブブー」。handoff 67）。
         /// </summary>
         private IEnumerator Pages(MessageLines lines)
         {
             for (var i = 0; i < lines.Count; i += LinesPerPage)
             {
                 var count = Mathf.Min(LinesPerPage, lines.Count - i);
-                SePlayer.Play(lines.PageSe(i, count));
+                if (_pageSeRoutine != null)
+                {
+                    StopCoroutine(_pageSeRoutine);
+                }
+
+                _pageSeRoutine = StartCoroutine(PlayInTurn(lines.PageSes(i, count)));
                 _screen.ChangeStamina(lines.PageStamina(i, count)); // 「体力 -30」の行が出たら、左上のゲージも動かす
                 var clicked = false;
                 _screen.ShowSystemMessage(string.Join("\n", Enumerable.Range(i, count).Select(lines.Colored)), () => clicked = true);
@@ -1450,11 +1461,27 @@ namespace JeanKenChan.Game.Flow
             }
         }
 
+        private const float PageSeInterval = 0.3f;
+        private Coroutine _pageSeRoutine;
+
+        private IEnumerator PlayInTurn(List<string> ses)
+        {
+            for (var i = 0; i < ses.Count; i++)
+            {
+                if (i > 0)
+                {
+                    yield return new WaitForSecondsRealtime(PageSeInterval);
+                }
+
+                SePlayer.Play(ses[i]);
+            }
+
+            _pageSeRoutine = null;
+        }
+
         /// <summary>お知らせの文の行と、その行を出すときの効果音（無ければ null）。</summary>
         private sealed class MessageLines
         {
-            private static readonly string[] SePriority = { SeIds.Notice, SeIds.ExpUp, SeIds.ExpDown };
-
             private const string GainColor = "#7CC8FF";
             private const string LossColor = "#FF7A7A";
             private const string AnnounceColor = "#4CD66A";
@@ -1541,20 +1568,20 @@ namespace JeanKenChan.Game.Flow
                 return sum;
             }
 
-            public string PageSe(int start, int count)
+            /// <summary>そのページの行の効果音を、行の順に（同じ音が続くときは1回）。</summary>
+            public List<string> PageSes(int start, int count)
             {
-                foreach (var se in SePriority)
+                var list = new List<string>();
+                for (var i = start; i < start + count; i++)
                 {
-                    for (var i = start; i < start + count; i++)
+                    var se = _ses[i];
+                    if (se != null && (list.Count == 0 || list[list.Count - 1] != se))
                     {
-                        if (_ses[i] == se)
-                        {
-                            return se;
-                        }
+                        list.Add(se);
                     }
                 }
 
-                return null;
+                return list;
             }
         }
 
@@ -1608,7 +1635,29 @@ namespace JeanKenChan.Game.Flow
                         ? "出かける先の" + PlainName(group.Key.Name) + "に" + names + "が追加されました"
                         : "出かける先に" + names + "が追加されました";
                 }).ToArray();
+            HideDailyAfterDateChange();
             yield return Pages(Announcement(texts));
+        }
+
+        /// <summary>日付が変わる演出のあと、朝の部屋を出したままにしているか（<see cref="DailyScreen.PlayDateChange"/>）。</summary>
+        private bool _dailyLeftShown;
+
+        /// <summary>
+        /// 日付が変わる演出のあとに出したままの朝の部屋を、会話を出す前に隠す。
+        /// 下の会話の画面は前の日のイベントの場面のままなので、朝の部屋にして、立ち絵と文の欄をしまっておく（2026-12-13。handoff 67）。
+        /// </summary>
+        private void HideDailyAfterDateChange()
+        {
+            if (!_dailyLeftShown)
+            {
+                return;
+            }
+
+            _dailyLeftShown = false;
+            _screen.ClearStage();
+            _screen.SetBackground(_roomBackgroundId);
+            _daily?.Hide();
+            _screen.SetScreenVisible(true);
         }
 
         /// <summary>「A」「AとB」「A、BとC」。</summary>

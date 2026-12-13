@@ -789,11 +789,8 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_namePlate, !string.IsNullOrEmpty(name));
             _window.EnableInClassList(NarrationClass, _stage.IsNarration);
 
-            var face = _stage.PlayerFaceExpression != null && _art != null
-                ? _art.Character(DialogueStage.PlayerId, _stage.PlayerFaceExpression)
-                : null;
-            SetVisible(_face, face != null);
-            _face.style.backgroundImage = face != null ? new StyleBackground(face) : StyleKeyword.None;
+            // 主人公の小さい顔アイコンは出さない（2026-12-13・本人「なくてもいいんじゃない？」。handoff 67）。名前の札で分かる
+            SetVisible(_face, false);
 
             var text = PlayerNames.Fill(node.Text, PlayerName);
             SetMessage(text);

@@ -893,8 +893,9 @@ namespace JeanKenChan.Game.Jakecchi
 
             element.RegisterCallback<PointerEnterEvent>(_ =>
             {
-                // マウスを乗せた行の詳細を右に出す（案内の途中は、一覧で選ぶところでだけ）
-                if (Guiding && !_listFocused)
+                // マウスを乗せた行の詳細を右に出す（案内の途中は、一覧で選ぶところでだけ）。
+                // 画面を閉じたあと（セーブが無い）に残った行へマウスが乗っても何もしない
+                if (_progress == null || (Guiding && !_listFocused))
                 {
                     return;
                 }
