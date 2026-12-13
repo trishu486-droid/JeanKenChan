@@ -1,0 +1,94 @@
+{
+  "id": "dlg_date_nana_19",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "手紙、書こうと思って。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "誰に？"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "来年の夏の、あたしに。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……そっか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "お兄さんも書いて。来年の夏、一緒に開けるの。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "来年の夏の俺に、か。何を書けばいいんだ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "なんでもいいよ。チャンピオンになってますか、とか。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "書いた。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "見せて。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "だめだ。来年な。"
+    },
+    {
+      "id": "n12",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ずるい。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "なーちゃんのは。"
+    },
+    {
+      "id": "n14",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ないしょ。……でも、ひとつだけ教えてあげる。嘘は、ひとつも書いてない。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "そりゃ、すごいな。"
+    },
+    {
+      "id": "n16",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "でしょ。"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "dlg_date_mea_02",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "宿題、やってきた？",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "やった。駅で10人。6人当たった。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ふーん。じゃあ今日は上級編。あの自販機の前の人、何を買うと思う？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "学生か。汗かいてるし、スポーツドリンク。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ブー。あの子、財布の小銭を数えてる。いちばん安いお茶だよ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……お茶だ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "でしょ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "じゃあ次。あのおじさん、缶コーヒーだ。「いつもの」って顔してる。"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "え〜？　めあは、炭酸だと思う。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "見てろよ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "ほら、缶コーヒー。ブラック。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "うそ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "当たった。はじめて、めあに勝った。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "い、今のはまぐれ。もう1回。もう1回やろ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "負けず嫌いだな。"
+    },
+    {
+      "id": "n16",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "「いつもの」って顔か。めあ、そこは見てなかった。"
+    },
+    {
+      "id": "n17",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、ちゃんと見えてるじゃん。"
+    }
+  ]
+}

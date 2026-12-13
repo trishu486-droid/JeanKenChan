@@ -1,0 +1,77 @@
+{
+  "id": "dlg_date_ribbon_09",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "格ゲー、やる？",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "音ゲーじゃないのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "店のは、全部やってる。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "よし。じゃんけんで鍛えた反射神経、見せてやる。"
+    },
+    {
+      "id": "n5",
+      "timePass": "crash"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……一回も、触れなかった。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "起き上がるとき、毎回同じ技を出すから。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "じゃんけんでも言われた気がする、それ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "じゃんけんより簡単。ボタン、6個しかない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "いや、6個のほうが多いだろ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……ふふ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "今、笑ったか。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "笑ってない。もう1回。"
+    }
+  ]
+}

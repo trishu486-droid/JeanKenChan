@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_inoue_17",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "このファミレス、デザートが4つ新しくなった。",
+      "background": "family_restaurant",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "4つ全部たのむ気か。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "2人で4つ。1人2つ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "夕飯、入らなくなるぞ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "わらびもち、7点。ブリュレ、8点。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "パンケーキ、9点。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "7点。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "シャーベット、7点。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "4点。酸っぱい。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "意見、合わないな。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。でも、そのほうが面白い。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "面白いのか。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "ノートが、にぎやかになる。"
+    }
+  ]
+}

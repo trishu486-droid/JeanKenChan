@@ -1,0 +1,96 @@
+{
+  "id": "dlg_date_mea_38",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "めあちゃーん、お兄さーん。すず、連れてきましたよ。",
+      "background": "street_square",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "すず〜。また会えたね。"
+    },
+    {
+      "id": "n3",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "ぶふっ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "今日は撮影があるんで、1時間だけお願いします。散歩、ゆっくりでいいんで。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "任せとけ。"
+    },
+    {
+      "id": "n6",
+      "timePass": true
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "すず、そっち行っちゃだめ。あ、こら。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "おい、ぐるぐる回るな。リードが——"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "足、からまった。動けない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "動くなよ、倒れる。"
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "……お兄さん、近い。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "すずに言ってくれ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "suzu",
+      "expression": "normal",
+      "text": "ぶふっ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "今のすずの顔。わざとやった顔だよ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "犬の顔まで読めるのか。"
+    },
+    {
+      "id": "n16",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。すず、ほめてほしいって。……めあも、ちょっとだけ、ありがとうって思ってる。"
+    }
+  ]
+}

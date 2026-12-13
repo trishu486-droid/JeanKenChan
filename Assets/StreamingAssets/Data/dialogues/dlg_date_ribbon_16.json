@@ -1,0 +1,79 @@
+{
+  "id": "dlg_date_ribbon_16",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "石切り、できる？",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "昔はできたけど。……ほら、2回。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "投げる前に、ためすぎ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "ためないと飛ばないだろ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "リズムで投げるの。いち、に、で。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "いち、に。……4回。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "見てて。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "5、6、7。7回も跳ねた。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "前は、8回いけた。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "前？"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "昔、ここでよくやってた。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "誰かと？"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。……もう1回、投げて。"
+    }
+  ]
+}

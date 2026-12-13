@@ -1,0 +1,90 @@
+{
+  "id": "dlg_date_ribbon_42",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "なあ。",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "なに。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "……結。"
+    },
+    {
+      "id": "n4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "りぼん？"
+    },
+    {
+      "id": "n6",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "おい、止まってるぞ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……もう1回。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "え？"
+    },
+    {
+      "id": "n10",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "今の。ゲーセンの音で、聞こえなかった。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "聞こえてただろ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "聞こえなかった。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……結。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "……うん。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "店の外でだけ、ね。"
+    }
+  ]
+}

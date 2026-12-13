@@ -4747,5 +4747,1144 @@
         "ab_heavylove": "ab_heavyheavy"
       }
     }
+  },
+  {
+    "id": "ev_date_mea_01",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_01",
+    "effects": {
+      "setFlags": [
+        "mea_read1"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_mea_02",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "mea_read1"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_02",
+    "effects": {
+      "setFlags": [
+        "mea_read2"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_mea_05",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "mea_rescued"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_05",
+    "effects": {
+      "stamina": -5
+    }
+  },
+  {
+    "id": "ev_date_mea_06",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "mea_mother"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_06"
+  },
+  {
+    "id": "ev_date_mea_10",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_10"
+  },
+  {
+    "id": "ev_date_mea_12",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_12"
+  },
+  {
+    "id": "ev_date_mea_19",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "mea_mother"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_19"
+  },
+  {
+    "id": "ev_date_mea_31",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_31"
+  },
+  {
+    "id": "ev_date_mea_33",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_33"
+  },
+  {
+    "id": "ev_date_mea_34",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_34"
+  },
+  {
+    "id": "ev_date_mea_36",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_36"
+  },
+  {
+    "id": "ev_date_mea_38",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_38"
+  },
+  {
+    "id": "ev_date_mea_39",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_39"
+  },
+  {
+    "id": "ev_date_mea_40",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [
+        "mea_discharge"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_40"
+  },
+  {
+    "id": "ev_date_mea_23",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "riverbank",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_mea_date_river"
+  },
+  {
+    "id": "ev_date_run_01",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_01"
+  },
+  {
+    "id": "ev_date_run_02",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_02"
+  },
+  {
+    "id": "ev_date_run_03",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_03"
+  },
+  {
+    "id": "ev_date_run_04",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_04"
+  },
+  {
+    "id": "ev_date_run_06",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_06"
+  },
+  {
+    "id": "ev_date_run_14",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_14"
+  },
+  {
+    "id": "ev_date_run_17",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_17"
+  },
+  {
+    "id": "ev_date_run_18",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_18"
+  },
+  {
+    "id": "ev_date_run_23",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_23"
+  },
+  {
+    "id": "ev_date_run_24",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "run_revealed"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_run_date_denkigai"
+  },
+  {
+    "id": "ev_date_run_07",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_07",
+    "effects": {
+      "stamina": -5
+    }
+  },
+  {
+    "id": "ev_date_run_21",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "priority": 1,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_rui_date1"
+  },
+  {
+    "id": "ev_date_run_22",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_rui_talk"
+  },
+  {
+    "id": "ev_date_run_31",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_31"
+  },
+  {
+    "id": "ev_date_run_33",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_33"
+  },
+  {
+    "id": "ev_date_run_36",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_36"
+  },
+  {
+    "id": "ev_date_run_37",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_37"
+  },
+  {
+    "id": "ev_date_run_38",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_38"
+  },
+  {
+    "id": "ev_date_run_41",
+    "type": "dateSub",
+    "heroine": "run",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_41"
+  },
+  {
+    "id": "ev_date_ribbon_09",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_09"
+  },
+  {
+    "id": "ev_date_ribbon_10",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_10"
+  },
+  {
+    "id": "ev_date_ribbon_12",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_12"
+  },
+  {
+    "id": "ev_date_ribbon_13",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_13"
+  },
+  {
+    "id": "ev_date_ribbon_15",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_15"
+  },
+  {
+    "id": "ev_date_ribbon_16",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_16"
+  },
+  {
+    "id": "ev_date_ribbon_19",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_19"
+  },
+  {
+    "id": "ev_date_ribbon_20",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_20"
+  },
+  {
+    "id": "ev_date_ribbon_23",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "place": "riverbank",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_ribbon_date_river"
+  },
+  {
+    "id": "ev_date_ribbon_31",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_31"
+  },
+  {
+    "id": "ev_date_ribbon_33",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_33"
+  },
+  {
+    "id": "ev_date_ribbon_35",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_35"
+  },
+  {
+    "id": "ev_date_ribbon_38",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_38"
+  },
+  {
+    "id": "ev_date_ribbon_39",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_39"
+  },
+  {
+    "id": "ev_date_ribbon_42",
+    "type": "dateSub",
+    "heroine": "ribbon",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_42"
+  },
+  {
+    "id": "ev_date_inoue_22",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "priority": 2,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_inoue_sweets",
+    "effects": {
+      "setFlags": [
+        "inoue_sweets"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_inoue_01",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_sweets"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_01",
+    "effects": {
+      "setFlags": [
+        "inoue_note1"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_inoue_02",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_note1"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_02",
+    "effects": {
+      "setFlags": [
+        "inoue_note2"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_inoue_03",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_note2"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_03",
+    "effects": {
+      "setFlags": [
+        "inoue_note3"
+      ]
+    }
+  },
+  {
+    "id": "ev_date_inoue_17",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_note3"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_17"
+  },
+  {
+    "id": "ev_date_inoue_05",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_05"
+  },
+  {
+    "id": "ev_date_inoue_07",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_07"
+  },
+  {
+    "id": "ev_date_inoue_10",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_10"
+  },
+  {
+    "id": "ev_date_inoue_13",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_13"
+  },
+  {
+    "id": "ev_date_inoue_18",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_18"
+  },
+  {
+    "id": "ev_date_inoue_19",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_19"
+  },
+  {
+    "id": "ev_date_inoue_32",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_32"
+  },
+  {
+    "id": "ev_date_inoue_35",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_35"
+  },
+  {
+    "id": "ev_date_inoue_40",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_40"
+  },
+  {
+    "id": "ev_date_inoue_44",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_44"
+  },
+  {
+    "id": "ev_date_inoue_46",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_46"
+  },
+  {
+    "id": "ev_date_inoue_47",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_47"
+  },
+  {
+    "id": "ev_date_inoue_53",
+    "type": "dateSub",
+    "heroine": "inoue",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_53"
+  },
+  {
+    "id": "ev_date_nana_02",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_02"
+  },
+  {
+    "id": "ev_date_nana_07",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_07"
+  },
+  {
+    "id": "ev_date_nana_10",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_10"
+  },
+  {
+    "id": "ev_date_nana_15",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_15"
+  },
+  {
+    "id": "ev_date_nana_16",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_16"
+  },
+  {
+    "id": "ev_date_nana_17",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_17"
+  },
+  {
+    "id": "ev_date_nana_21",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "anime_shop",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_nana_date_shop"
+  },
+  {
+    "id": "ev_date_nana_22",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "riverbank",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_nana_date_river"
+  },
+  {
+    "id": "ev_date_nana_23",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "street_square",
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_nana_date_square"
+  },
+  {
+    "id": "ev_date_nana_13",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_13"
+  },
+  {
+    "id": "ev_date_nana_19",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_19"
+  },
+  {
+    "id": "ev_date_nana_31",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_31"
+  },
+  {
+    "id": "ev_date_nana_33",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_33"
+  },
+  {
+    "id": "ev_date_nana_37",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_37"
+  },
+  {
+    "id": "ev_date_nana_38",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_38"
   }
 ]

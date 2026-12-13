@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_ribbon_20",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "プリクラ、撮らないか。",
+      "background": "game_center",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "やだ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "頼む。1枚だけ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……1枚だけ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……目、閉じてる。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "光るの、苦手。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "撮り直すか。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "1枚だけって、言った。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "じゃあ、これ、俺がもらっていいか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "目、閉じてるのに？"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "これがいい。りぼんっぽい。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……変なの。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "次は、開けとく。たぶん。"
+    }
+  ]
+}

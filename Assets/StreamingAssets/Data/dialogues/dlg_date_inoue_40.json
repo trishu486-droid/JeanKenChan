@@ -1,0 +1,95 @@
+{
+  "id": "dlg_date_inoue_40",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "ゼミの集まり、長かったな。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。先生、話が長い。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "井上、顔赤いぞ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "梅酒、1杯だけ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "1杯で？"
+    },
+    {
+      "id": "n6",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "ねえ。家まで、送って。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "いいけど。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "今日の先生のネクタイ、ずっと曲がってた。言ってあげればよかった。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "よく見てるな。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "それと、あなた、乾杯のときグラスを左手で持ってた。右手はテーブルの下で、グーにしてた。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "緊張してたんだよ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "知ってる。……今日、よくしゃべるでしょ、私。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "うん。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "明日、忘れて。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "覚えとく。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……ばか。"
+    }
+  ]
+}

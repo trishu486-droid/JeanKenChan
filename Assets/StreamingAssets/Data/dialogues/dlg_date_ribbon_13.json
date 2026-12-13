@@ -1,0 +1,92 @@
+{
+  "id": "dlg_date_ribbon_13",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "regular",
+      "text": "お、りぼんさん。休みの日に店に来てるの、めずらしいな。",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……うん。"
+    },
+    {
+      "id": "n3",
+      "speaker": "regular",
+      "text": "そっちのは？　まさか、りぼんさんの彼氏？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "え、いや——"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n6",
+      "speaker": "regular",
+      "text": "否定しねえのかよ。おーい、りぼんさんの彼氏だってよ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "ちょ、待て。"
+    },
+    {
+      "id": "n8",
+      "speaker": "crowd",
+      "text": "マジで？　あのりぼんさんに？"
+    },
+    {
+      "id": "n9",
+      "timePass": true
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "なんで否定しなかったんだよ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "説明するの、めんどう。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "明日から、俺、どんな顔して来ればいいんだ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "いつもの顔。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……それに、まちがってても、べつにいい。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n16",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "なんでもない。音ゲー、空いた。"
+    }
+  ]
+}

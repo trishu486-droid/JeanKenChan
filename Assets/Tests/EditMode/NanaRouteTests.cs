@@ -189,9 +189,9 @@ namespace JeanKenChan.Tests
 
             // 前段：アニメショップで、すぴかとメイドの理由を聞く（聞くまでメイドの日は来ない）
             NextDay(session, 34);
-            Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "火曜はめあがいない");
+            Assert.That(DateAt(session, "maid_cafe").RouteEvent, Is.Null, "火曜はめあがいない");
             NextDay(session, 35);
-            Assert.That(DateAt(session, "maid_cafe").Event, Is.Null, "理由を聞くまではメイドの日は来ない");
+            Assert.That(DateAt(session, "maid_cafe").RouteEvent, Is.Null, "理由を聞くまではメイドの日は来ない");
             NextDay(session, 36);
             Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_charm"), "チャームが先");
             Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_isshou"), Is.True, "チャーム「一生のお願い」");

@@ -1,0 +1,74 @@
+{
+  "id": "dlg_date_inoue_46",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "雑貨屋、寄っていい？",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "何を探してるんだ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "マグカップ。ゼミの部屋の紙コップ、きらいだから。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "これとかは。紺の。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "いい。……2つ、買う。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "2つも使うのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ゼミの部屋用。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……ひとつは、あなたの。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "俺の？"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "いつも紙コップ、つぶしてるでしょ。考えてるとき。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "そうだっけ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "マグなら、つぶせない。"
+    }
+  ]
+}

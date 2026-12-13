@@ -73,7 +73,7 @@ namespace JeanKenChan.Tests
             var invite = session.InviteDate("inoue");
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_inoue_date_call"));
             Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank", "family_restaurant" }), "人の多い駅前広場には行かない");
-            Assert.That(session.GoOnDate("inoue", "denkigai").Dialogue.Id, Is.EqualTo("dlg_inoue_date_denkigai"));
+            Assert.That(session.GoOnDate("inoue", "denkigai").Dialogue.Id, Is.EqualTo("dlg_inoue_sweets"), "はじめてのデートは、スプーンが立つプリン");
         }
 
         [TestCase(1, "賞金が欲しいからだよ")]
@@ -172,7 +172,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("inoue_resolved"), Is.True);
             NextDay(session, 38);
             Assert.That(session.InviteDate("inoue").NeedsSpotChoice, Is.True, "向き合ったあとも、ふつうにデートできる");
-            Assert.That(session.GoOnDate("inoue", "riverbank").Event, Is.Null);
+            Assert.That(session.GoOnDate("inoue", "riverbank").RouteEvent, Is.Null);
 
             // 準決勝は王者、決勝は井上
             session.Progress.Flags.Add("round1_won");

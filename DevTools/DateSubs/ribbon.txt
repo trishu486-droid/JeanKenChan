@@ -1,0 +1,284 @@
+// りぼん（デートの小さいイベント）。無口で短く話す。主人公は「あなた」
+// 山場のあとの話は、河川敷で約束したあと（ribbon_promise）
+
+=== ribbon_09 対戦ゲーム
+---
+@game_center
+ribbon normal: 格ゲー、やる？
+player: 音ゲーじゃないのか。
+ribbon normal: 店のは、全部やってる。
+player: よし。じゃんけんで鍛えた反射神経、見せてやる。
+~crash
+player: ……一回も、触れなかった。
+ribbon normal: 起き上がるとき、毎回同じ技を出すから。
+player: じゃんけんでも言われた気がする、それ。
+ribbon normal: じゃんけんより簡単。ボタン、6個しかない。
+player: いや、6個のほうが多いだろ。
+ribbon smile: ……ふふ。
+player: 今、笑ったか。
+ribbon normal: 笑ってない。もう1回。
+
+=== ribbon_10 映画で寝る
+---
+@denkigai_night [cinema]
+player: 音楽の映画、これだよな。りぼんが見たいって言ってたやつ。
+ribbon normal: うん。ピアノの人の話。
+~
+player: （始まって10分。左の肩が重い）
+ribbon eyesclosed: ……すー……。
+player: りぼん。おい。
+ribbon eyesclosed: ……ん。
+~yawn
+player: 終わったぞ。
+ribbon surprised: ……え。終わった？
+player: 最初の10分で寝てたな。
+ribbon troubled: 音が、気持ちよすぎた。
+player: 見たいって言ったの、りぼんだろ。
+ribbon normal: 肩、いい枕だった。
+player: 感想、それかよ。
+ribbon smile: また来よ。続き、見たいから。
+player: 続きって、最初からだろ。
+
+=== ribbon_12 自販機の当たり
+---
+@riverbank
+ribbon normal: のど、かわいた。
+player: 自販機あるぞ。……お、ルーレット回ってる。7が4つ。当たりじゃん。
+ribbon normal: うん。
+player: もっと喜べよ。
+ribbon normal: よくあるから。
+player: よくあるのか。
+ribbon normal: ルーレットの音と同じリズムでボタンを押すと、ちょっと当たる。
+player: それ、本当か？
+ribbon normal: 分かんない。……はい。もう1本。
+player: くれるのか。
+ribbon normal: 2本は、飲めない。
+player: ありがとう。
+ribbon smile: 当たるの、あなたといるときだけ、だけど。
+player: さっき、よくあるって。
+ribbon normal: 言った。忘れて。
+
+=== ribbon_13 常連に紹介される
+---
+@game_center
+regular: お、りぼんさん。休みの日に店に来てるの、めずらしいな。
+ribbon normal: ……うん。
+regular: そっちのは？　まさか、りぼんさんの彼氏？
+player: え、いや——
+ribbon normal: ……。
+regular: 否定しねえのかよ。おーい、りぼんさんの彼氏だってよ。
+player: ちょ、待て。
+crowd: マジで？　あのりぼんさんに？
+~
+player: なんで否定しなかったんだよ。
+ribbon normal: 説明するの、めんどう。
+player: 明日から、俺、どんな顔して来ればいいんだ。
+ribbon normal: いつもの顔。
+ribbon smile: ……それに、まちがってても、べつにいい。
+player: え。
+ribbon normal: なんでもない。音ゲー、空いた。
+
+=== ribbon_15 雨のゲーセン
+---
+@game_center
+player: 雨のせいか、ガラガラだな。
+ribbon normal: 雨の日は、いつもこう。
+ribbon normal: 太鼓の、やる？
+player: 太鼓か。いいぞ。
+~
+player: ……何曲やった？
+ribbon normal: 23曲。
+player: 腕、もう上がらないぞ。
+ribbon normal: まだ、雨やんでない。
+player: 雨がやむまでやるのか。
+ribbon smile: うん。
+player: なんでそんなに楽しそうなんだよ。
+ribbon normal: 隣で誰かが叩いてるの、ひさしぶりだから。
+player: ……じゃあ、あと1曲な。
+ribbon smile: あと5曲。
+
+=== ribbon_16 河原の石切り
+---
+@riverbank
+ribbon normal: 石切り、できる？
+player: 昔はできたけど。……ほら、2回。
+ribbon normal: 投げる前に、ためすぎ。
+player: ためないと飛ばないだろ。
+ribbon normal: リズムで投げるの。いち、に、で。
+player: いち、に。……4回。
+ribbon normal: 見てて。
+player: 5、6、7。7回も跳ねた。
+ribbon smile: 前は、8回いけた。
+player: 前？
+ribbon normal: 昔、ここでよくやってた。
+player: 誰かと？
+ribbon normal: うん。……もう1回、投げて。
+
+=== ribbon_19 パーカーの色
+---
+@denkigai
+player: りぼんって、いつも灰色のパーカーだよな。
+ribbon normal: うん。
+player: 何着も持ってるのか。
+ribbon normal: 同じの、5枚。
+player: 5枚。なんで灰色なんだ。
+ribbon normal: 目立たないから。
+player: たまには、ちがう色も着てみたら？
+ribbon normal: ……何色。
+player: え、俺が選ぶのか。
+~
+player: この水色とか。
+ribbon troubled: 明るすぎる。
+player: じゃあ、こっちの紺。
+ribbon normal: ……。
+ribbon normal: これ、買う。
+player: 即決だな。
+ribbon smile: 選んでもらったから。
+
+=== ribbon_20 写真ぎらい
+---
+@game_center [purikura]
+player: プリクラ、撮らないか。
+ribbon normal: やだ。
+player: 頼む。1枚だけ。
+ribbon normal: ……1枚だけ。
+~
+player: ……目、閉じてる。
+ribbon normal: 光るの、苦手。
+player: 撮り直すか。
+ribbon normal: 1枚だけって、言った。
+player: じゃあ、これ、俺がもらっていいか。
+ribbon surprised: 目、閉じてるのに？
+player: これがいい。りぼんっぽい。
+ribbon normal: ……変なの。
+ribbon smile: 次は、開けとく。たぶん。
+
+=== ribbon_23 今のデート：河原
+place: riverbank
+dialogue: dlg_ribbon_date_river
+
+=== ribbon_31 景品の倉庫に閉じ込め
+req: ribbon_promise
+---
+@game_center [prize_storage]
+ribbon staff_normal: 在庫、数えるの、手伝って。
+player: いいけど。休みの日に悪いな、って店長に言われたぞ。
+ribbon staff_normal: 手首、まだだから。箱、持てない。
+player: 箱は俺が持つ。
+~
+player: ぬいぐるみ、200個。……電気、消えた？
+ribbon staff_normal: あ。
+player: 扉、開かないぞ。
+ribbon staff_normal: 店長、帰るとき鍵かける。中に人がいるの、知らない。
+player: 電話は？
+ribbon staff_normal: 倉庫、電波ない。
+player: マジか。
+ribbon staff_normal: 夜の見回りが、10時に来る。
+player: あと2時間か。
+ribbon normal: ……これ。
+player: イヤホン？
+ribbon normal: 片方。スマホに、曲は入ってる。
+~
+ribbon normal: この曲、前は、片方ずつ聞いてた。
+player: 昔の友だちと？
+ribbon normal: うん。……今は、あなたと聞いてる。
+player: ……そっか。
+ribbon eyesclosed: 見回り、遅れてもいい。
+
+=== ribbon_33 ひざまくら
+req: ribbon_promise
+---
+@riverbank
+ribbon normal: ひざ、貸して。
+player: ひざ？
+ribbon normal: 新曲、寝転がって聞きたい。
+player: ……どうぞ。
+ribbon eyesclosed: ……。
+~yawn
+player: りぼん。寝てるのか。
+ribbon eyesclosed: ……すー……。
+player: （足、しびれてきた）
+player: 動けないな、これ。
+ribbon eyesclosed: ……動かないで。
+player: 起きてるだろ。
+ribbon eyesclosed: 寝てる。
+
+=== ribbon_35 色ちがいのイヤホン
+req: ribbon_promise
+---
+@denkigai
+ribbon normal: イヤホン、買う。
+player: 前のが壊れたのか。
+ribbon normal: まだ使える。でも、新しいのにする。
+player: どれにするんだ。
+ribbon normal: これ。白と、黒。
+player: 2つ？
+ribbon normal: 片方ずつじゃなくて、ちゃんと2つ。
+player: 片方ずつでも聞けるだろ。
+ribbon normal: 片方ずつだと、あなたが右で、私が左。いつも同じ。
+ribbon normal: 2つあれば、同じ曲を、2人とも両耳で聞ける。
+player: どっちがいい。
+ribbon smile: あなたが黒。私が白。
+player: 逆じゃないか。りぼん、いつも灰色だし。
+ribbon normal: 新しいのは、紺のパーカーに合わせるから。
+
+=== ribbon_38 ランキングに2人
+req: ribbon_promise
+---
+@game_center
+ribbon staff_normal: 閉店した。……1曲だけ、やってく？
+player: 手首、いいのか。
+ribbon staff_normal: 1曲だけ。簡単なの。
+~
+player: お、スコア出た。2位だ。
+ribbon normal: 名前、入れて。
+player: 1位は……RIBBONBONBORI。
+ribbon normal: うん。私も、さっきやった。
+player: 1位と2位、並んだな。
+ribbon normal: うん。
+ribbon smile: ……並んだ。
+player: 何回も見るなよ。
+ribbon smile: 明日、常連が見たら、騒ぐ。
+player: また彼氏かって言われるな。
+ribbon normal: 言わせとけばいい。
+
+=== ribbon_39 ふたりで一台
+req: ribbon_promise
+---
+@game_center
+player: 手首、もうやっていいのか。
+ribbon normal: 右だけなら、いいって。
+player: 左は？
+ribbon normal: だから、左は、あなた。
+player: 2人で1台か。
+~crash
+player: 腕、当たる。
+ribbon normal: 当たらないと、届かない。
+player: 左のノーツ、速すぎだろ。
+ribbon normal: 遅れてる。半拍。
+player: 分かってる。
+ribbon smile: でも、さっきより合ってる。
+player: りぼん、楽しそうだな。
+ribbon normal: うん。ひとりより、いい。
+player: スコアは、ひどいけどな。
+ribbon smile: ランキングには、載せない。
+
+=== ribbon_42 本当の名前
+req: ribbon_promise
+---
+@game_center
+player: なあ。
+ribbon normal: なに。
+player: ……結。
+ribbon normal: ……。
+player: りぼん？
+ribbon normal: ……。
+player: おい、止まってるぞ。
+ribbon normal: ……もう1回。
+player: え？
+ribbon normal: 今の。ゲーセンの音で、聞こえなかった。
+player: 聞こえてただろ。
+ribbon blush: 聞こえなかった。
+player: ……結。
+ribbon blush: ……うん。
+ribbon smile: 店の外でだけ、ね。

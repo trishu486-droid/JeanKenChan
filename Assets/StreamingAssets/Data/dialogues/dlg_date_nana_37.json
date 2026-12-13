@@ -1,0 +1,84 @@
+{
+  "id": "dlg_date_nana_37",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "お兄さん、ちょっと目つぶってて。",
+      "background": "hospital_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "なんだよ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "いいから。"
+    },
+    {
+      "id": "n4",
+      "timePass": true
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "……いいよ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "すぴかの衣装か。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "子どもたちの交換会で着ようと思って。看護師さんにミシン借りて、作ったの。"
+    },
+    {
+      "id": "n8",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "くるっ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "感想は？"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "すぴかに見える。"
+    },
+    {
+      "id": "n12",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "それだけ？"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……かわいい。"
+    },
+    {
+      "id": "n14",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "子どもたちより先に、お兄さんに見せたの。それは、ほんと。"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_mea_01",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、あのスーツの人。改札を出たら、右に行くよ。",
+      "background": "street_square",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "なんで分かるんだよ。まだ歩いてもいないのに。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "右の肩、ちょっと下がってるでしょ。かばんを持ちかえたの。曲がるほうに、体が先に向くんだよ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……ほんとに右に行った。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "じゃあ次、お兄さんの番。あの、ベビーカーのお母さん。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "えーと、左。"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "どうして？"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "なんとなく。"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "なんとなく、はなし〜。ほら、まっすぐ行っちゃった。"
+    },
+    {
+      "id": "n10",
+      "timePass": true
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "10人やって、俺は3人。めあは10人か。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "見るところが決まってないからだよ。顔じゃなくて、足と肩。じゃんけんも一緒。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "足と肩、な。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "今日の宿題ね。明日、駅で10人見てきて。"
+    }
+  ]
+}

@@ -5,7 +5,9 @@
       "id": "a1",
       "speaker": "rui",
       "expression": "smile",
-      "text": "あ、来た。ここ、いいでしょ。高架の下は電車の音で、誰にも声を聞かれない。"
+      "text": "あ、来た。ここ、いいでしょ。高架の下は電車の音で、誰にも声を聞かれない。",
+      "background": "denkigai_alley",
+      "music": "date"
     },
     {
       "id": "a2",

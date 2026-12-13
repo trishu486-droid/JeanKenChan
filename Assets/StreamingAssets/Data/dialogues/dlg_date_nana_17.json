@@ -1,0 +1,100 @@
+{
+  "id": "dlg_date_nana_17",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "寝転がると、雲がよく見えるよ。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "……ほんとだ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "あの雲、すぴかに見える。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "どこがだよ。ただの丸だろ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "丸いところが、すぴかの帽子。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "じゃあ、あれは。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "あっちは。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴかの、後ろ姿。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "全部すぴかじゃないか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "だって、そう見えるんだもん。"
+    },
+    {
+      "id": "n12",
+      "timePass": "yawn"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ねえ。お兄さんには、あの雲、何に見える？"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "……アイス。"
+    },
+    {
+      "id": "n15",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "おなかすいてるだけでしょ。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "ばれたか。"
+    },
+    {
+      "id": "n17",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "帰りに、買お。"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "dlg_date_ribbon_12",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "のど、かわいた。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "自販機あるぞ。……お、ルーレット回ってる。7が4つ。当たりじゃん。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "もっと喜べよ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "よくあるから。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "よくあるのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "ルーレットの音と同じリズムでボタンを押すと、ちょっと当たる。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "それ、本当か？"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "分かんない。……はい。もう1本。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "くれるのか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "2本は、飲めない。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "ありがとう。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "当たるの、あなたといるときだけ、だけど。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "さっき、よくあるって。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "言った。忘れて。"
+    }
+  ]
+}

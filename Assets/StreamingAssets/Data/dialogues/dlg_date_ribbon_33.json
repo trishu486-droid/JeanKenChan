@@ -1,0 +1,77 @@
+{
+  "id": "dlg_date_ribbon_33",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "ひざ、貸して。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "ひざ？"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "新曲、寝転がって聞きたい。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……どうぞ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……。"
+    },
+    {
+      "id": "n6",
+      "timePass": "yawn"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "りぼん。寝てるのか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……すー……。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "（足、しびれてきた）"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "動けないな、これ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……動かないで。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "起きてるだろ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "寝てる。"
+    }
+  ]
+}

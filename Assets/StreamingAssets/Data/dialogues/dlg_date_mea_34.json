@@ -1,0 +1,111 @@
+{
+  "id": "dlg_date_mea_34",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "もう9時だ。",
+      "background": "riverbank_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "遅くなったな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "門限、もうないんだよ。何時まででもいいの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "そっか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "でも、なんか落ち着かない。帰らなきゃって、体が勝手に思っちゃう。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "じゃあ、今日は帰るか。家に着いたら電話する。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "もしもし。着いた。",
+      "background": "room_night",
+      "call": "mea"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "おかえり〜。めあも、もう布団。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "早いな。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ねえ。電話って、どうやって切るの？"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "どうやってって、切ればいいだろ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "だって、もう切らなくていいんだよ。前は、ご主人様に聞かれないように、すぐ切ってたから。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……じゃあ、眠くなるまで話すか。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。"
+    },
+    {
+      "id": "n15",
+      "timePass": "yawn"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "それで、そのとき、あきが——めあ？"
+    },
+    {
+      "id": "n17",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "……すー……。"
+    },
+    {
+      "id": "n18",
+      "speaker": "player",
+      "text": "寝た。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "（切るタイミング、今度はこっちが分からない）"
+    }
+  ]
+}

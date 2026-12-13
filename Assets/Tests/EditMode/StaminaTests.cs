@@ -102,7 +102,7 @@ namespace JeanKenChan.Tests
                 }
 
                 var date = session.GoOnDate("ribbon", place);
-                if (date.Event == null)
+                if (date.RouteEvent == null && date.Event?.Id != "ev_date_mea_05")
                 {
                     generic++;
                     Assert.That(date.StaminaChange, Is.EqualTo(10), place);

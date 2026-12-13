@@ -1,0 +1,74 @@
+{
+  "id": "dlg_date_mea_19",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お兄さん、手紙って書いたことある？",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "年賀状くらいかな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お母さんにね、書こうと思って。面会、いつも時間が短いから。言いたいことを言えないまま、終わっちゃうの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "何て書くんだ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "それが決まらないの。書きはじめると、全部「ありがとう」になっちゃう。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ありがとう、って、何回書いてもいいのかな。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "いいんじゃないか。言われるほうは、何回でもうれしいだろ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "そうかな。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "俺がもらったら、うれしいけど。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さんには、まだ書かないよ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "なんでだよ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "言えば済むもん。ありがと、お兄さん。"
+    }
+  ]
+}

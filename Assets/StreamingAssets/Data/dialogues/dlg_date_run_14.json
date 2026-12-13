@@ -1,0 +1,88 @@
+{
+  "id": "dlg_date_run_14",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "プリクラ、撮るか。",
+      "background": "game_center",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "いいよ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "なんか、慣れてるな。"
+    },
+    {
+      "id": "n4",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "そう？"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "ちょっと待て。お前、写るときだけ顔がちがうな。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "え。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "目線も角度も完璧。アイドルみたいだ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "く、クセ。カメラを向けられると、こうなる。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "俺だけ半目なんだけど。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "落書きで、目、描いてあげる。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "よけいひどくなるだろ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ふふ。……でも、この1枚だけ、僕も変な顔してる。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "ほんとだ。笑ってる。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "これ、いちばん好き。"
+    }
+  ]
+}

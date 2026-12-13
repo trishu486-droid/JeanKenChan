@@ -1,0 +1,93 @@
+{
+  "id": "dlg_date_run_38",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "帽子、新しいのがほしいんだ。目立たないやつ。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "黒のキャップとか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "これ、どう。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "いいんじゃないか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "君も、同じの。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "なんで俺も。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "2人とも同じなら、2人とも目立たない。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "そういう理屈か。"
+    },
+    {
+      "id": "n9",
+      "timePass": true
+    },
+    {
+      "id": "n10",
+      "speaker": "crowd",
+      "text": "見て、あの2人。おそろいだ。かわいい。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "……めちゃくちゃ見られてるぞ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "え。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "おそろいだと、かえって目立つんじゃないか。"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……そうかも。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "でも、外さない。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "外さないのかよ。"
+    }
+  ]
+}

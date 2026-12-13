@@ -1,0 +1,97 @@
+{
+  "id": "dlg_date_run_23",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "ごめん。今日、急に用事が入っちゃって。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "会ったばっかりだぞ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ほんとにごめん。……あ、今日、るんのライブあるよ。行ってきなよ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "お前は行かないのか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "僕は、いいの。じゃあね。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "終演後の特典会。るんの列、今日もいちばん長い。",
+      "background": "live_house",
+      "transition": "dash"
+    },
+    {
+      "id": "n7",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "来てくれたんだ。うれしい。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "なんて言う？",
+      "choices": [
+        {
+          "text": "今日のセンター、すごかった",
+          "next": "g1",
+          "effects": {
+            "affection": {
+              "run": 2
+            }
+          }
+        },
+        {
+          "text": "いつも完璧だけど、疲れない？",
+          "next": "t1",
+          "effects": {
+            "affection": {
+              "run": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "ありがと。るん、もっとがんばるね。",
+      "end": true
+    },
+    {
+      "id": "t1",
+      "speaker": "run",
+      "expression": "surprised",
+      "text": "……え。"
+    },
+    {
+      "id": "n11",
+      "speaker": "run",
+      "expression": "smile",
+      "text": "つかれないよ〜。アイドルだもん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "（握手した手、少しこわばってた。……るいも来ればよかったのにな）"
+    }
+  ]
+}

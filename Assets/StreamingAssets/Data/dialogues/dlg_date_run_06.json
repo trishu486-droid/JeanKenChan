@@ -1,0 +1,94 @@
+{
+  "id": "dlg_date_run_06",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……。",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "さっきから、そのクレーンゲーム見てるな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "見てない。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "うさぎのぬいぐるみか。取ってやるよ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "よし、取れた。300円。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "すごい。……ありがとう。"
+    },
+    {
+      "id": "n8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ねえ。かわいいもの好きなの、引かない？"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "引かないけど。"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "男なのに、って言われたこと、あるから。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "好きなもんは好きでいいだろ。俺だって、ちっちゃい犬とか好きだし。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "……そっか。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "この子、名前つけていい？"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "どうぞ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "じゃあ、君の名前にする。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "やめろ。"
+    }
+  ]
+}

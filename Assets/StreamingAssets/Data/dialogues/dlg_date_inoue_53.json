@@ -1,0 +1,94 @@
+{
+  "id": "dlg_date_inoue_53",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "クーラー、壊れてる。",
+      "background": "room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "夏休みのゼミ室、誰もいないと思ったら、そういうことか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "資料の整理、今日中。扇風機、1台だけ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "こっちに向けてくれ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "だめ。"
+    },
+    {
+      "id": "n6",
+      "timePass": true
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "首振りにしよう。公平に。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……いいよ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "今、首振り止めたろ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "止めてない。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "井上のほうで止まってるぞ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "扇風機のクセ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "扇風機にクセはない。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "……じゃあ、近くに来れば。風、来るよ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "近くに、って。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "資料、こっちに持ってきて。そういう意味。"
+    }
+  ]
+}

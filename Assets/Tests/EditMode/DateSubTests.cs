@@ -178,5 +178,48 @@ namespace JeanKenChan.Tests
             var noTiming = @"{ ""id"": ""sub_x"", ""type"": ""dateSub"", ""heroine"": ""ribbon"" }";
             Assert.That(() => Session(noTiming), Throws.InstanceOf<DataLoadException>().With.Message.Contains("dateSub"));
         }
+
+        [Test]
+        public void 本番のデータ_5人分の小さいイベントがそろっていて_出る条件のフラグはどれもどこかで立つ()
+        {
+            var database = GameDataFilesTests.Load();
+            var subs = database.EventList.Where(e => e.IsDateSub).ToList();
+            var expected = new[] { ("mea", 15), ("run", 19), ("ribbon", 15), ("inoue", 18), ("nana", 15) };
+            foreach (var (heroine, count) in expected)
+            {
+                Assert.That(subs.Count(e => e.Heroine == heroine), Is.EqualTo(count), heroine);
+            }
+
+            var setSomewhere = new System.Collections.Generic.HashSet<string>();
+            foreach (var def in database.EventList)
+            {
+                foreach (var effects in new[] { def.Effects, def.WinEffects, def.LoseEffects })
+                {
+                    setSomewhere.UnionWith(effects.SetFlags);
+                }
+            }
+
+            foreach (var dialogue in database.Dialogues.Values)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    foreach (var choice in node.Choices)
+                    {
+                        if (choice.Effects != null)
+                        {
+                            setSomewhere.UnionWith(choice.Effects.SetFlags);
+                        }
+                    }
+                }
+            }
+
+            foreach (var def in subs)
+            {
+                foreach (var flag in def.Conditions.FlagsRequired)
+                {
+                    Assert.That(setSomewhere, Does.Contain(flag), def.Id + " の " + flag);
+                }
+            }
+        }
     }
 }

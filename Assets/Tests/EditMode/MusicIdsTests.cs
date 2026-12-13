@@ -102,8 +102,23 @@ namespace JeanKenChan.Tests
             {
                 foreach (var spot in heroine.Spots)
                 {
+                    if (spot.DialogueId == null)
+                    {
+                        continue;
+                    }
+
                     var expected = spot.Place == "riverbank" ? MusicIds.Date : MusicIds.DateLively;
                     Assert.That(database.Dialogues[spot.DialogueId].Nodes[0].Music, Is.EqualTo(expected), spot.DialogueId);
+                    count++;
+                }
+            }
+
+            // デートの小さいイベントも、ふつうのデートの曲（2026-12-13）
+            foreach (var def in database.EventList)
+            {
+                if (def.IsDateSub)
+                {
+                    Assert.That(database.Dialogues[def.DialogueId].Nodes[0].Music, Is.AnyOf(MusicIds.Date, MusicIds.DateLively), def.Id);
                     count++;
                 }
             }

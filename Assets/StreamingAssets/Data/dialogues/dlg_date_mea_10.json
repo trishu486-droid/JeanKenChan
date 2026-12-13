@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_mea_10",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "いらっしゃいませ、ご主人様〜。なんてね。今日はお休み。店長に、厨房だけ借りたの。",
+      "background": "maid_cafe",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "休みの日まで店にいるのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ケチャップで字を書く練習。お客さんの名前を書いてあげると、すごく喜ぶの。はい、練習台。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "練習台って、俺のオムライスか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "そう。何て書いてほしい？"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "じゃあ、「ジャンブレ優勝」。"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "長いよ〜。卵からはみ出ちゃう。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "「ジャンブレ優」で終わっちゃった。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "優しい、みたいになってるな。"
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "いいじゃん。お兄さん、優しいし。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "食べにくいだろ、これ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "たぬきの常連さんはね、毎回「たぬき」って書いてって言うの。たぬきの絵まで、上手くなっちゃった。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "ワフワフさんか。毎週来てるのか、あの人。"
+    },
+    {
+      "id": "n15",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。次はお兄さんの番ね。今度は、ちゃんと字数を考えてきて。"
+    }
+  ]
+}

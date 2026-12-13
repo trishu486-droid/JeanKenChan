@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_nana_13",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "外出許可、今日は夕方まで。",
+      "background": "street_square",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "どこ行く？"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "たこ焼き。病院のご飯、味がしないの。"
+    },
+    {
+      "id": "n4",
+      "timePass": true
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "半分こね。4個ずつ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "熱いぞ、気をつけろ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "熱っ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "言っただろ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "熱っ。熱っ。……おいしい。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "熱いって言いながら、全部食べたな。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お兄さんのも、1個ちょうだい。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "半分こって言ったのは誰だ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あたし。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "……ほら。"
+    },
+    {
+      "id": "n15",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "やった。……看護師さんには、ないしょね。"
+    }
+  ]
+}

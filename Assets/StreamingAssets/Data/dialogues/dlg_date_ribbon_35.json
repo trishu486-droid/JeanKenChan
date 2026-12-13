@@ -1,0 +1,85 @@
+{
+  "id": "dlg_date_ribbon_35",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "イヤホン、買う。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "前のが壊れたのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "まだ使える。でも、新しいのにする。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "どれにするんだ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "これ。白と、黒。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "2つ？"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "片方ずつじゃなくて、ちゃんと2つ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "片方ずつでも聞けるだろ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "片方ずつだと、あなたが右で、私が左。いつも同じ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "2つあれば、同じ曲を、2人とも両耳で聞ける。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "どっちがいい。"
+    },
+    {
+      "id": "n12",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "あなたが黒。私が白。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "逆じゃないか。りぼん、いつも灰色だし。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "新しいのは、紺のパーカーに合わせるから。"
+    }
+  ]
+}

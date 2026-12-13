@@ -1,0 +1,97 @@
+{
+  "id": "dlg_date_ribbon_10",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "音楽の映画、これだよな。りぼんが見たいって言ってたやつ。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。ピアノの人の話。"
+    },
+    {
+      "id": "n3",
+      "timePass": true
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "（始まって10分。左の肩が重い）"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……すー……。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "りぼん。おい。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "……ん。"
+    },
+    {
+      "id": "n8",
+      "timePass": "yawn"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "終わったぞ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "……え。終わった？"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "最初の10分で寝てたな。"
+    },
+    {
+      "id": "n12",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "音が、気持ちよすぎた。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "見たいって言ったの、りぼんだろ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "肩、いい枕だった。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "感想、それかよ。"
+    },
+    {
+      "id": "n16",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "また来よ。続き、見たいから。"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "続きって、最初からだろ。"
+    }
+  ]
+}

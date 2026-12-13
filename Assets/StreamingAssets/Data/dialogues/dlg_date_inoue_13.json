@@ -1,0 +1,90 @@
+{
+  "id": "dlg_date_inoue_13",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "何を買うか、当てる。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "自販機の前で？"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "迷ってるときの手、見てるから。……レモンの炭酸。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……当たり。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "もう1回。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "じゃあ今度は、わざと——"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "お茶。わざと変えるとき、いちばん無難なのにする。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "……当たり。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "最後。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "決めた。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "コーラ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "なんでだよ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "3回とも、指が止まる場所が同じ。最初から、コーラが飲みたかったでしょ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "……正解。"
+    },
+    {
+      "id": "n15",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "クセ、まだ直ってない。"
+    }
+  ]
+}

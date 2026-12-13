@@ -1,0 +1,78 @@
+{
+  "id": "dlg_date_mea_39",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、ドライヤー、お願いしていい？",
+      "background": "mea_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "自分でやらないのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お屋敷では、ずっと人の髪をやる係だったの。一回、やってもらう側になってみたくて。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "下手でも文句言うなよ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "あったかい。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "熱くないか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ちょうどいい。……メイドなのに、してもらう側って、変な感じ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "もうメイドじゃなくていいだろ。ここ、めあの部屋なんだから。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "そっか。そうだね。"
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "じゃあ、来週もお願いしていい？"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "来週もか。"
+    },
+    {
+      "id": "n13",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "再来週も。"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "dlg_date_nana_07",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴかの映画、今日からなんだよ。初日。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "timePass": true
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "なーちゃん、ハンカチ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "ずびっ。……ありがと。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "最初の10分から泣いてなかったか。"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "オープニングの曲がずるいの。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "最後、続編の予告やってたな。来年の夏だって。"
+    },
+    {
+      "id": "n8",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "……うん。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "続編も見ようぜ。来年も、初日に。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "sad",
+      "text": "…………。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お兄さん、ポップコーン、まだ残ってるよ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "話、そらしたな。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "そらしてないもん。"
+    }
+  ]
+}

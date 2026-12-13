@@ -1,0 +1,115 @@
+{
+  "id": "dlg_date_run_36",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "このビルの5階に、古いレコード屋があるんだって。",
+      "background": "denkigai",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "エレベーター、ちっちゃいな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "2人で、ぎりぎり。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……止まった。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "え。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "非常ボタン、押すぞ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "clerk",
+      "text": "はい、管理室です。すみません、点検の者が向かいますので、15分ほどお待ちください。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "15分か。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……せまいね。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "動くなよ、肩が当たる。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ごめん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……ラ、ラ、ラ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "歌ってる？"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "歌ってないと、落ち着かない。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "いいよ。続けて。"
+    },
+    {
+      "id": "n16",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "……君だけの、ステージ。"
+    },
+    {
+      "id": "n17",
+      "timePass": true
+    },
+    {
+      "id": "n18",
+      "speaker": "clerk",
+      "text": "お待たせしました。動きます。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "……動いた。"
+    },
+    {
+      "id": "n20",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "もうちょっと、止まっててもよかったかも。"
+    }
+  ]
+}

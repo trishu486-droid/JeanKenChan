@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_nana_33",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "バス、空いててよかった。",
+      "background": "street_square",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "今日はよく歩いたな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "楽しかった。……ちょっと、目つぶっていい？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "いいよ。着いたら起こす。"
+    },
+    {
+      "id": "n5",
+      "timePass": "yawn"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "eyesclosed",
+      "text": "……。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "（肩に、頭が乗ってきた）"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "なーちゃん。次、病院前だぞ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "……はっ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "今の、嘘寝だから。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "よだれ、ついてるぞ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "ついてない。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "ついてない。今のは嘘。"
+    },
+    {
+      "id": "n14",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "……お兄さん、嘘つくの下手だね。"
+    }
+  ]
+}

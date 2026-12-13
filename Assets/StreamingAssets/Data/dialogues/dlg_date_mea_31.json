@@ -1,0 +1,128 @@
+{
+  "id": "dlg_date_mea_31",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "段ボール、これで最後？",
+      "background": "mea_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "あと、物置に入れる冬物だけ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "アパートの物置、廊下のいちばん奥なの。一緒に来て。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "せまいな。電気どこだ。",
+      "background": "mea_room"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "そこのひも。あ、扉——"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "閉まった。……あれ、開かない。"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "その扉、外からしか開かないんだって。大家さんが言ってた。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "先に言ってくれ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "今、思い出したの。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "スマホは？"
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "部屋。お兄さんは？"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "……部屋。"
+    },
+    {
+      "id": "n13",
+      "timePass": true
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "大家さん、夕方に見回りに来るって言ってたよな。"
+    },
+    {
+      "id": "n15",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "うん。それまで、ふたりきりだね。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "暗いけど、平気か。"
+    },
+    {
+      "id": "n17",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "平気。暗いのは慣れてるもん。"
+    },
+    {
+      "id": "n18",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "……でも、ちょっとだけ、手。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "……ほら。"
+    },
+    {
+      "id": "n20",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さんの手、汗かいてる。"
+    },
+    {
+      "id": "n21",
+      "speaker": "player",
+      "text": "暑いんだよ。"
+    },
+    {
+      "id": "n22",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うそ。顔が見えなくても分かるもん。"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "dlg_date_mea_36",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "今日、なんでこんなに人が多いんだ。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "新作のゲームの発売日だって。みんな同じ紙袋持ってる。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "はぐれそうだな。"
+    },
+    {
+      "id": "n4",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "……じゃあ、はい。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "手？"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "はぐれないように。それだけ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "それだけ、な。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "めあ、顔、赤いぞ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "赤くない。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "人の顔は読めるのに、自分の顔は隠せないんだな。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "うるさい。お兄さんだって、さっきから手に力入ってる。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "はぐれないようにだよ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "ふふ。それだけ、ね。"
+    }
+  ]
+}

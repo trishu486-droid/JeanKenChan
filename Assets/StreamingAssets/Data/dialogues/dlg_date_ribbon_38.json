@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_ribbon_38",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "閉店した。……1曲だけ、やってく？",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "手首、いいのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "1曲だけ。簡単なの。"
+    },
+    {
+      "id": "n4",
+      "timePass": true
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "お、スコア出た。2位だ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "名前、入れて。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "1位は……RIBBONBONBORI。"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。私も、さっきやった。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "1位と2位、並んだな。"
+    },
+    {
+      "id": "n10",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "……並んだ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "何回も見るなよ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "明日、常連が見たら、騒ぐ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "また彼氏かって言われるな。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "言わせとけばいい。"
+    }
+  ]
+}

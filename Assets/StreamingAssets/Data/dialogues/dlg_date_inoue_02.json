@@ -1,0 +1,94 @@
+{
+  "id": "dlg_date_inoue_02",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "新しいパフェ、出てる。",
+      "background": "family_restaurant",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "また採点か。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。……はい、ここ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "なんだ、この欄。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "あなたの点。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "俺のも書くのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "比べたほうが、正確になる。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "うまい。8点。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "甘すぎ。5点。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "3点もちがうぞ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "あなた、何を食べても7点以上つけてる。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "うまいからな。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "cold",
+      "text": "採点の意味、ない。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "ひどくないか。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "でも、おいしそうに食べてるから、1点足しとく。"
+    }
+  ]
+}

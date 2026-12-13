@@ -1,0 +1,72 @@
+{
+  "id": "dlg_date_run_18",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ジャンブレ、やろうか。",
+      "background": "denkigai_alley",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "るいって、ジャンブレやるのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ちょっとだけ。"
+    },
+    {
+      "id": "n4",
+      "timePass": "crash"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "3連敗。ちょっとだけって言ったよな。"
+    },
+    {
+      "id": "n6",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ちょっとだけ、だよ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "なんで手が読めるんだ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "人の顔を見るの、得意なんだ。どこで笑うか、どこで飽きるか、ずっと気にしてきたから。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "なんの話だよ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ないしょ。……君は、勝つ前に口の端が上がる。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "マジか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。だから、次も勝てる。"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "dlg_date_run_33",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "急に降ってきたな。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "高架の下、入ろう。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うわ、前髪びしょびしょ。",
+      "background": "denkigai_alley",
+      "transition": "dash"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "タオル、ないや。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "いいよ。すぐ乾く。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "なに。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "いや。化粧、落ちてるなと思って。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "え。……あ、ほんとだ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "変？"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "変じゃない。そっちのほうが、るいって感じがする。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……見すぎ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "見られて困る顔じゃないだろ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "困る。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "……でも、ちょっとうれしい。"
+    }
+  ]
+}

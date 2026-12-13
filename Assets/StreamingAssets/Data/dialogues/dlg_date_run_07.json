@@ -1,0 +1,92 @@
+{
+  "id": "dlg_date_run_07",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "このお店、ずっと来てみたかったんだ。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "crowd",
+      "text": "ねえ、あの人、るんちゃんに似てない？"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "聞こえたか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。行こう。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "走るのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "走る。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "はあ……ここまで来れば、平気だろ。",
+      "background": "denkigai_alley",
+      "transition": "dash"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "はあ、はあ……あはは。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "何笑ってんだ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "るんだったころは、見つかったら終わりだと思ってた。今は、ちょっと楽しい。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "こっちは息が切れてるけどな。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "帽子、新しいの買おうかな。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "今度は、もっと目立たないやつな。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。……でも、似てるって言われるの、ちょっとうれしかった。"
+    }
+  ]
+}

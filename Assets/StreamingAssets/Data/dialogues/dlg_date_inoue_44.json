@@ -1,0 +1,67 @@
+{
+  "id": "dlg_date_inoue_44",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "この公園、夜は誰もいない。",
+      "background": "riverbank_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "ブランコか。何年ぶりだろ。"
+    },
+    {
+      "id": "n3",
+      "timePass": true
+    },
+    {
+      "id": "n4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "子どものころ、ここで練習してた。ジャンブレ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "ひとりで？"
+    },
+    {
+      "id": "n6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ひとりで。人がいないほうが、集中できた。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "今も、人の少ないところが好きなのか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。人の少ない夜は、好き。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "……あなたがいるのも、悪くない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "それ、ほめてるのか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ほめてる。めずらしく。"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+// るい（デートの小さいイベント）。デートの相手は男の子の「るい」（speaker は rui）。主人公は「君」
+// 正体が明かされる前（run_revealed が無い）と、外で会ったあと（run_good）で出るものを分ける
+
+=== run_01 推し語り
+forb: run_revealed
+---
+@denkigai
+rui smile: この前の配信、見た？　るんの。
+player: 見た見た。新曲の振り付けを、はじめてやったやつ。
+rui normal: サビの前、ちょっとだけ息が上がってたでしょ。
+player: そうか？　完璧に見えたけどな。
+rui normal: あの日は、喉の調子が悪かったはず。2曲目、高いところを下げて歌ってた。
+player: そこまで見てるのか。
+rui smile: ファンだから。
+player: 俺もファンだけど、全然気づかなかった。
+rui normal: 君は、どこが好きなの。るんの。
+player: うーん。笑うとき、ちょっと目を細めるとこ。あれ、作ってない感じがして。
+rui surprised: ……。
+rui blush: そう。……そうなんだ。
+player: どうした。
+rui normal: なんでもない。いいとこ、見てるね。
+
+=== run_02 缶バッジのガチャ
+forb: run_revealed
+---
+@anime_shop
+player: お、ぷりずむ☆りっぷの缶バッジのガチャだ。
+rui normal: 5人のうち、だれが出るか分からないやつ。
+player: 1回だけ回すか。るん、来い。
+player: ……リーダーの子だ。
+rui smile: 残念。僕もやってみる。
+rui surprised: あ。
+player: るんじゃん。いいな。
+rui normal: ……自引きした。
+player: 自引き？
+rui surprised: な、なんでもない。推しを自分で引いたって意味。
+player: ふつうに言うよな、それ。
+rui normal: これ、君にあげる。
+player: いいのか。せっかくのるんだぞ。
+rui smile: うん。僕が持ってるより、君が持ってたほうが、るんも喜ぶと思うから。
+
+=== run_03 コスメの店
+forb: run_revealed
+---
+@denkigai
+rui normal: ちょっと、寄っていい？
+player: コスメの店か。
+rui normal: 妹に頼まれてて。リップ。
+player: 色とか、決まってるのか。
+rui normal: 「いい感じのやつ」って。
+player: ざっくりだな。
+~
+rui normal: こっちの赤は強すぎる。こっちは、ライトの下だと沈む。
+player: ライトの下って、どこで使うんだよ。
+rui surprised: ……学校。教室、蛍光灯だから。
+player: 妹さん、そこまで気にするのか。
+rui normal: うん。気にする子なの。
+rui smile: これにする。いちばん、元気に見える色。
+player: 喜ぶといいな、妹さん。
+rui smile: うん。喜ぶと思う。
+
+=== run_04 カラオケ
+forb: run_revealed
+---
+@denkigai_night [karaoke]
+player: よし、るんの新曲、入れたぞ。
+rui surprised: え、僕が歌うの？
+player: 推し仲間なら歌えるだろ。
+rui normal: ……1回だけね。
+~
+player: …………。
+rui normal: どうしたの。
+player: うますぎるだろ。振りまで完璧じゃん。
+rui surprised: れ、練習したから。ファンだから。
+player: ファンでも、ふつうあそこまでいかないって。本人かと思った。
+rui blush: ほ、本人なわけないでしょ。次、君の番。
+player: この後に歌うのか、俺。
+rui smile: うん。聞きたい。
+
+=== run_06 クレーンゲーム
+---
+@game_center
+rui normal: ……。
+player: さっきから、そのクレーンゲーム見てるな。
+rui surprised: 見てない。
+player: うさぎのぬいぐるみか。取ってやるよ。
+~
+player: よし、取れた。300円。
+rui smile: すごい。……ありがとう。
+rui normal: ねえ。かわいいもの好きなの、引かない？
+player: 引かないけど。
+rui normal: 男なのに、って言われたこと、あるから。
+player: 好きなもんは好きでいいだろ。俺だって、ちっちゃい犬とか好きだし。
+rui smile: ……そっか。
+rui smile: この子、名前つけていい？
+player: どうぞ。
+rui blush: じゃあ、君の名前にする。
+player: やめろ。
+
+=== run_14 プリクラ
+---
+@game_center [purikura]
+player: プリクラ、撮るか。
+rui normal: いいよ。
+player: なんか、慣れてるな。
+rui normal: そう？
+~
+player: ちょっと待て。お前、写るときだけ顔がちがうな。
+rui surprised: え。
+player: 目線も角度も完璧。アイドルみたいだ。
+rui normal: く、クセ。カメラを向けられると、こうなる。
+player: 俺だけ半目なんだけど。
+rui smile: 落書きで、目、描いてあげる。
+player: よけいひどくなるだろ。
+rui smile: ふふ。……でも、この1枚だけ、僕も変な顔してる。
+player: ほんとだ。笑ってる。
+rui blush: これ、いちばん好き。
+
+=== run_17 手作りのお弁当
+---
+@denkigai
+rui normal: お昼、作ってきた。
+player: え、弁当？
+rui normal: 1人分も2人分も、手間は一緒だから。
+player: ……かわいすぎないか、これ。
+rui surprised: そう？　ふつうだよ。
+player: タコのウインナーに目がついてる。卵焼き、ハートになってるし。
+rui normal: キャラ弁じゃないよ。ふつう。
+player: これがふつうなら、俺の弁当は何なんだ。
+rui smile: 食べて。
+player: ……うまい。
+rui smile: よかった。
+rui normal: 人に作ったの、はじめて。
+
+=== run_18 高架下のジャンブレ
+---
+@denkigai_alley
+rui normal: ジャンブレ、やろうか。
+player: るいって、ジャンブレやるのか。
+rui normal: ちょっとだけ。
+~crash
+player: 3連敗。ちょっとだけって言ったよな。
+rui smile: ちょっとだけ、だよ。
+player: なんで手が読めるんだ。
+rui normal: 人の顔を見るの、得意なんだ。どこで笑うか、どこで飽きるか、ずっと気にしてきたから。
+player: なんの話だよ。
+rui smile: ないしょ。……君は、勝つ前に口の端が上がる。
+player: マジか。
+rui smile: うん。だから、次も勝てる。
+
+=== run_23 特典会で声をかける
+forb: run_revealed
+---
+@denkigai
+rui sad: ごめん。今日、急に用事が入っちゃって。
+player: 会ったばっかりだぞ。
+rui normal: ほんとにごめん。……あ、今日、るんのライブあるよ。行ってきなよ。
+player: お前は行かないのか。
+rui normal: 僕は、いいの。じゃあね。
+@live_house dash
+player: 終演後の特典会。るんの列、今日もいちばん長い。
+run smile: 来てくれたんだ。うれしい。
+player: なんて言う？
+  * 今日のセンター、すごかった -> g1 +2
+  * いつも完璧だけど、疲れない？ -> t1 +3
+:g1
+run smile: ありがと。るん、もっとがんばるね。
+end
+:t1
+run surprised: ……え。
+run smile: つかれないよ〜。アイドルだもん。
+player: （握手した手、少しこわばってた。……るいも来ればよかったのにな）
+
+=== run_24 今のデート：デンキ街
+forb: run_revealed
+dialogue: dlg_run_date_denkigai
+
+=== run_07 見つかりそう
+req: run_good
+stamina: -5
+---
+@denkigai
+rui normal: このお店、ずっと来てみたかったんだ。
+crowd: ねえ、あの人、るんちゃんに似てない？
+rui surprised: ……。
+player: 聞こえたか。
+rui normal: うん。行こう。
+player: 走るのか。
+rui smile: 走る。
+@denkigai_alley dash
+player: はあ……ここまで来れば、平気だろ。
+rui smile: はあ、はあ……あはは。
+player: 何笑ってんだ。
+rui smile: るんだったころは、見つかったら終わりだと思ってた。今は、ちょっと楽しい。
+player: こっちは息が切れてるけどな。
+rui normal: 帽子、新しいの買おうかな。
+player: 今度は、もっと目立たないやつな。
+rui smile: うん。……でも、似てるって言われるの、ちょっとうれしかった。
+
+=== run_21 グッズ売り場にいたわけ
+req: run_good
+pri: 1
+dialogue: dlg_rui_date1
+
+=== run_22 高架下はいい場所
+req: run_good
+dialogue: dlg_rui_talk
+
+=== run_31 とっさに隠れる
+req: run_good
+---
+@denkigai
+rui normal: 次、あっちの店——
+rui surprised: あ。
+player: どうした。
+rui normal: 向こうから来る人。るんの握手会に、毎回来てた人。
+player: こっちに来るぞ。
+rui surprised: ごめん、ちょっと。
+player: お、おい。
+player: ……行ったぞ。
+rui normal: ……うん。
+player: いつまでくっついてるんだ。
+rui blush: ご、ごめん。顔、見られたくなかったから。
+player: いや、いいけど。
+rui blush: ……。
+player: なんで目をそらすんだ。
+rui blush: 今、こっち見ないで。
+player: （心臓の音、聞こえてなかったよな）
+
+=== run_33 すっぴん
+req: run_good
+---
+@denkigai
+player: 急に降ってきたな。
+rui normal: 高架の下、入ろう。
+@denkigai_alley dash
+rui normal: うわ、前髪びしょびしょ。
+player: タオル、ないや。
+rui normal: いいよ。すぐ乾く。
+player: ……。
+rui normal: なに。
+player: いや。化粧、落ちてるなと思って。
+rui surprised: え。……あ、ほんとだ。
+rui sad: 変？
+player: 変じゃない。そっちのほうが、るいって感じがする。
+rui blush: ……見すぎ。
+player: 見られて困る顔じゃないだろ。
+rui blush: 困る。
+rui smile: ……でも、ちょっとうれしい。
+
+=== run_36 止まったエレベーター
+req: run_good
+---
+@denkigai [elevator]
+rui normal: このビルの5階に、古いレコード屋があるんだって。
+player: エレベーター、ちっちゃいな。
+rui smile: 2人で、ぎりぎり。
+player: ……止まった。
+rui surprised: え。
+player: 非常ボタン、押すぞ。
+clerk: はい、管理室です。すみません、点検の者が向かいますので、15分ほどお待ちください。
+player: 15分か。
+rui normal: ……せまいね。
+player: 動くなよ、肩が当たる。
+rui normal: ごめん。
+rui normal: ……ラ、ラ、ラ。
+player: 歌ってる？
+rui normal: 歌ってないと、落ち着かない。
+player: いいよ。続けて。
+rui smile: ……君だけの、ステージ。
+~
+clerk: お待たせしました。動きます。
+player: ……動いた。
+rui blush: もうちょっと、止まっててもよかったかも。
+
+=== run_37 ひとくち
+req: run_good
+---
+@denkigai
+rui smile: タピオカ、新しい味。ひとくち、飲んでみて。
+player: いいのか。
+rui normal: うん。はい。
+player: 甘いな。ミルクティーか。
+rui normal: 黒糖。おいしいでしょ。
+player: うまい。
+rui normal: ……。
+rui blush: あ。
+player: どうした。
+rui blush: ストロー。……なんでもない。
+player: ストロー？　あ。
+rui blush: 言わなくていい。
+player: 言ってない。
+rui blush: 顔で言ってる。
+
+=== run_38 おそろいの帽子
+req: run_good
+---
+@denkigai
+rui normal: 帽子、新しいのがほしいんだ。目立たないやつ。
+player: 黒のキャップとか。
+rui smile: これ、どう。
+player: いいんじゃないか。
+rui smile: 君も、同じの。
+player: なんで俺も。
+rui normal: 2人とも同じなら、2人とも目立たない。
+player: そういう理屈か。
+~
+crowd: 見て、あの2人。おそろいだ。かわいい。
+player: ……めちゃくちゃ見られてるぞ。
+rui surprised: え。
+player: おそろいだと、かえって目立つんじゃないか。
+rui blush: ……そうかも。
+rui smile: でも、外さない。
+player: 外さないのかよ。
+
+=== run_41 ネオンの下
+req: run_good
+---
+@denkigai_night
+rui normal: 夜のデンキ街、好き。
+player: 明るいもんな。
+rui normal: 看板の光で、みんなの顔がちょっとずつちがう色になるでしょ。誰が誰だか、あんまり分からない。
+player: 隠れやすいってことか。
+rui smile: うん。昔は、そういう意味で好きだった。
+player: 今は？
+rui normal: 今は……
+player: あ。
+rui surprised: ……。
+player: 手、当たった。
+rui normal: うん。
+player: ……。
+rui blush: 離さないの？
+player: そっちこそ。
+rui blush: ……今は、こういう意味で好き。

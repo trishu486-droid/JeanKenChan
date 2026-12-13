@@ -792,6 +792,13 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 64. 駅前広場の野良の9人のちびキャラを取り込んだ（2026-12-13。クラウド側）
 - `Assets/Art/Characters/street_〈kid・salaryman・obachan・student・regular・gambler・veteran・hustler・oldman〉/street_〈id〉_chibi.png`。敵の id（`en_street_kid` など）から `en_` を取った名前。バトルのちびキャラに出してほしい。.meta を作って ArtLibrary を作り直してほしい
 
+### 65. デートの小さいイベントを入れた（2026-12-13。クラウド側）
+- 本人の決まり：デートのたびに、その子の小さいイベントから1つ（同じ話は二度出ない）。**1週間に4回まで**、出さなかった週の分は次の週へくりこす（話の時期が合わない週・電話に出ない週はくりこさない）。5人で82本。`events.json` の `"type": "dateSub"`（くわしくは data-format.md）
+- **Core の動き**：`GoOnDate` は、ルートのデートのイベント → 小さいイベント → ふつうのデート の順。小さいイベントのときも `Event` と `Dialogue` が入る（`DateSpot` も入る。好感度・経験値・体力は、ふつうのデートと同じだけ入る）。ルートの話かどうかは `VisitResult.RouteEvent`（小さいイベントなら null）。残りの回数は `GameSession.DateSubCredit(子)`（出すかどうかは自由。出すなら、デートの行き先選びの横など）
+- **お願い1**：`dates.json` の行き先から、決まった会話（`dialogueId`）を全部外した。ふつうのデートは**会話なし**になるので、会話の欄に一言のお知らせを出してほしい（例：「めあと河原で、のんびり過ごした。」のあとに、好感度・経験値の行）。文は Unity 側で決めてよい（「〈子〉と〈行き先〉で過ごした。」くらいの、短いお知らせの言い方で）
+- **お願い2**：新しい会話の `.meta` を作ってほしい（`dialogues/dlg_date_*.json` が72本。ほかに `dlg_rui_date1`・`dlg_rui_talk`・`dlg_inoue_sweets` を OnHold から戻した。.meta ごと戻してある）。外した会話7本は `DevTools/OnHold/date_spot_dialogues/` に移した（.meta ごと）
+- 背景は今ある絵で代わりにしている（映画館・プリクラ・倉庫など12種類は、まだ絵が無い。`DevTools/DateSubs/bg_needed.md`）。絵ができたら、こちらで差しかえる
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

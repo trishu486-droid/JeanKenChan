@@ -31,94 +31,6 @@
     }
   },
   {
-    "id": "ev_run_talk",
-    "type": "romance",
-    "heroine": "run",
-    "place": "live_house",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "met_run"
-      ],
-      "flagsForbidden": [
-        "run_revealed"
-      ],
-      "affectionMin": null
-    },
-    "priority": 5,
-    "dialogueId": "dlg_run_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "run": 6
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 12
-        }
-      ]
-    }
-  },
-  {
-    "id": "ev_rui_date1",
-    "type": "romance",
-    "timing": "date",
-    "heroine": "run",
-    "place": "denkigai",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_good"
-      ],
-      "flagsForbidden": [
-        "rui_date1_done"
-      ],
-      "affectionMin": null
-    },
-    "priority": 60,
-    "dialogueId": "dlg_rui_date1",
-    "effects": {
-      "setFlags": [
-        "rui_date1_done"
-      ],
-      "stamina": 10
-    }
-  },
-  {
-    "id": "ev_rui_talk",
-    "type": "romance",
-    "timing": "date",
-    "heroine": "run",
-    "place": "denkigai",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "run_good"
-      ],
-      "flagsForbidden": [],
-      "affectionMin": null
-    },
-    "priority": 10,
-    "dialogueId": "dlg_rui_talk",
-    "repeatable": true,
-    "effects": {
-      "affection": {
-        "run": 4
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 8
-        }
-      ],
-      "stamina": 10
-    }
-  },
-  {
     "id": "ev_inoue_talk",
     "type": "romance",
     "heroine": "inoue",
@@ -209,41 +121,6 @@
           "exp": 12
         }
       ]
-    }
-  },
-  {
-    "id": "ev_inoue_sweets",
-    "type": "romance",
-    "heroine": "inoue",
-    "timing": "date",
-    "place": "denkigai",
-    "dayMin": 1,
-    "dayMax": 60,
-    "conditions": {
-      "flagsRequired": [
-        "lime_inoue"
-      ],
-      "flagsForbidden": [
-        "inoue_sweets"
-      ],
-      "affectionMin": null
-    },
-    "priority": 50,
-    "dialogueId": "dlg_inoue_sweets",
-    "effects": {
-      "setFlags": [
-        "inoue_sweets"
-      ],
-      "affection": {
-        "inoue": 5
-      },
-      "train": [
-        {
-          "hand": "choki",
-          "exp": 6
-        }
-      ],
-      "stamina": 10
     }
   }
 ]

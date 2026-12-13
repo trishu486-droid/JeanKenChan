@@ -1,0 +1,90 @@
+{
+  "id": "dlg_date_nana_38",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ねえ、指切りしよ。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "何の約束だ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "明日の約束。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "明日？"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "来年の約束は、できないから。明日の約束なら、守れる。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……何にするんだ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "明日も、LIME する。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "いいよ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ゆびきりげんまん、嘘ついたら——"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "針千本？"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴかのガチャ、千回。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "破産するぞ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "だから、守ってね。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "なーちゃんも守れよ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "うん。明日も、ちゃんといる。"
+    }
+  ]
+}

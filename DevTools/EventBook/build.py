@@ -146,7 +146,8 @@ for _ev in EVENTS:
 for _dt in DATES:
     OWNER.setdefault(_dt["callDialogueId"], "date:" + _dt["heroine"])
     for _s in _dt["spots"]:
-        OWNER.setdefault(_s["dialogueId"], "date:" + _dt["heroine"])
+        if _s.get("dialogueId"):
+            OWNER.setdefault(_s["dialogueId"], "date:" + _dt["heroine"])
 
 SETTERS = {}  # flag → [(イベント id か "date:..." か None, どうすると立つか)]
 
@@ -563,9 +564,12 @@ def render_event(ev):
     tlabel, tnote = TIMINGS.get(timing, (timing, ""))
     if timing == "date":
         tnote = "その子をデートに誘ったとき（LIME の電話）" if not ev.get("place") else "その子とのデートの行き先で"
+        if ev.get("type") == "dateSub":
+            tnote = ("デートの小さいイベント（ルートの話が無い日に、出せるものから1つ。1週間に4回まで・くりこしあり）"
+                     + ("。この行き先でだけ" if ev.get("place") else "。行き先はどこでも"))
     cond = ev.get("conditions") or {}
     who = who_of(ev)
-    kind = {"romance": "恋愛", "story": "物語", "training": "トレーニング"}.get(ev["type"], ev["type"])
+    kind = {"romance": "恋愛", "story": "物語", "training": "トレーニング", "dateSub": "デートの小さいイベント"}.get(ev["type"], ev["type"])
     rows = [("だれの", f'<span class="who-chip g-{e(g)}">{e(who)}</span>' + (f"（{e(kind)}）" if ev.get("heroine") else "")),
             ("いつ", e(when_text(ev))),
             ("きっかけ", f'<span class="tm tm-{e(tlabel)}">{e(tlabel)}</span> {e(tnote)}'),
@@ -636,12 +640,14 @@ def render_date(dt):
         rows.append(("起きない", "<br>".join("・" + flag_needs(f) + " のあと" for f in dt["forbiddenFlags"])))
     rows.append(("行き先", "<br>".join(f"{e(place_of(s['place']))}：好感度 +{s.get('affection', 0)}・経験値 {s.get('exp', 0)}（グー・チョキ・パーにばらけて入る）・体力 {s.get('stamina', 10):+d}"
                                      for s in dt["spots"])))
-    rows.append(("ほか", "その子と行き先のデートのイベントがあれば、こちらより先にそれが起きる"))
+    rows.append(("ほか", "その子と行き先のデートのイベントがあれば、こちらより先にそれが起きる。"
+                         "その次に、デートの小さいイベント（1週間に4回まで・くりこしあり）。どれも無ければ、会話なしのふつうのデート"))
     body = render_dialogue(dt["callDialogueId"], "誘う電話")
     dids = [dt["callDialogueId"]]
     for s in dt["spots"]:
-        body += render_dialogue(s["dialogueId"], place_of(s["place"]))
-        dids.append(s["dialogueId"])
+        if s.get("dialogueId"):
+            body += render_dialogue(s["dialogueId"], place_of(s["place"]))
+            dids.append(s["dialogueId"])
     return row_html("date_" + h, "dates", name_of(h), "デート", "<b>いつでも</b>", name_of(h) + "とのふつうのデート",
                     "", "", search_text(dids), conds_html(rows) + body, sig_of(dt, [DIALOGUES.get(d) for d in dids]))
 

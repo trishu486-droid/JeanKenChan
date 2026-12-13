@@ -1,0 +1,84 @@
+{
+  "id": "dlg_date_run_02",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "お、ぷりずむ☆りっぷの缶バッジのガチャだ。",
+      "background": "anime_shop",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "5人のうち、だれが出るか分からないやつ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "1回だけ回すか。るん、来い。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……リーダーの子だ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "残念。僕もやってみる。"
+    },
+    {
+      "id": "n6",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "あ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "るんじゃん。いいな。"
+    },
+    {
+      "id": "n8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……自引きした。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "自引き？"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "な、なんでもない。推しを自分で引いたって意味。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "ふつうに言うよな、それ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "これ、君にあげる。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "いいのか。せっかくのるんだぞ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。僕が持ってるより、君が持ってたほうが、るんも喜ぶと思うから。"
+    }
+  ]
+}

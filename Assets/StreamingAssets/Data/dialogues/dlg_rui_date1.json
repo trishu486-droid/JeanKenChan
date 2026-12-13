@@ -4,7 +4,9 @@
     {
       "id": "a1",
       "speaker": "player",
-      "text": "あ、グッズの店。"
+      "text": "あ、グッズの店。",
+      "background": "denkigai",
+      "music": "date_lively"
     },
     {
       "id": "a1b",

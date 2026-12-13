@@ -571,7 +571,8 @@ namespace JeanKenChan.Tests
             Assert.That(session.Progress.Flags.Contains("run_bad"), Is.False);
 
             var date1 = Date(session.ReadyToAct(), "run", "denkigai");
-            Assert.That(date1.Dialogue.Id, Is.EqualTo("dlg_run_date_denkigai"), "電話に出るようになり、デンキ街でデート");
+            Assert.That(date1.Event.Id, Is.EqualTo("ev_date_run_21"), "電話に出るようになり、デンキ街でデート（まずは、グッズ売り場にいたわけ）");
+            Assert.That(date1.Dialogue.Id, Is.EqualTo("dlg_rui_date1"));
             PlayDialogueWithBestChoices(session, date1);
 
             Assert.That(session.Progress.Flags.Contains("couple_run"), Is.False, "引退ライブは無く、解散したあとも友だちのまま");

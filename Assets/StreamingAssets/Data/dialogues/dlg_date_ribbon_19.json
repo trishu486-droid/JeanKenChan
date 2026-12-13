@@ -1,0 +1,99 @@
+{
+  "id": "dlg_date_ribbon_19",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "りぼんって、いつも灰色のパーカーだよな。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "何着も持ってるのか。"
+    },
+    {
+      "id": "n4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "同じの、5枚。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "5枚。なんで灰色なんだ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "目立たないから。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "たまには、ちがう色も着てみたら？"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……何色。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "え、俺が選ぶのか。"
+    },
+    {
+      "id": "n10",
+      "timePass": true
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "この水色とか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "明るすぎる。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "じゃあ、こっちの紺。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "これ、買う。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "即決だな。"
+    },
+    {
+      "id": "n17",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "選んでもらったから。"
+    }
+  ]
+}

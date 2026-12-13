@@ -22,6 +22,9 @@ namespace JeanKenChan.Core
         /// <summary>発生したイベント。何も起きなければ null。</summary>
         public EventDef Event { get; internal set; }
 
+        /// <summary>ルートの話のイベント（デートの小さいイベントは数えない）。何も起きないか、小さいイベントなら null。</summary>
+        public EventDef RouteEvent => Event != null && !Event.IsDateSub ? Event : null;
+
         public EventOutcome EventOutcome { get; internal set; }
 
         /// <summary>再生する会話。イベントに会話が無ければ null。</summary>

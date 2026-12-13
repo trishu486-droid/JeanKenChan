@@ -1,0 +1,93 @@
+{
+  "id": "dlg_date_inoue_05",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "21時半の回なら、人がいない。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "なに見るんだ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "これ。サメの映画。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "B級っぽいな。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "B級だから、いい。"
+    },
+    {
+      "id": "n6",
+      "timePass": true
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……今の、絶対サメじゃない。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "着ぐるみだったな。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "主人公、さっき食べられた人と顔が一緒。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "同じ俳優なんじゃないか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "予算、足りてない。"
+    },
+    {
+      "id": "n12",
+      "timePass": true
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "面白かったな。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "うん。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "映画が面白かったのか、ツッコミが面白かったのか。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "両方。……人がいるところだと、こういう話、できないから。"
+    }
+  ]
+}

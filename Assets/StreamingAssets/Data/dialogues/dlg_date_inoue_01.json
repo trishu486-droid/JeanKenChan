@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_inoue_01",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "かき氷、食べる？",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "河原で売ってるのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "夏だけ。あそこの、おじいさんの。"
+    },
+    {
+      "id": "n4",
+      "timePass": true
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……6点。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "点数つけるのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。氷がちょっと粗い。シロップは、いい。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "なんだ、そのノート。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "甘いものノート。食べたものと、点数。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "見せて。……プリン9点。パフェ4点。かき氷、5点、6点、6点。きびしいな。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "甘いものには、まじめなの。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "10点、ないじゃん。"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "10点は、まだない。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "いつか出るのか。"
+    },
+    {
+      "id": "n15",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "出たら、教える。"
+    }
+  ]
+}

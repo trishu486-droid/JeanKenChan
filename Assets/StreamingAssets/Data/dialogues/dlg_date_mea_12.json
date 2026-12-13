@@ -1,0 +1,84 @@
+{
+  "id": "dlg_date_mea_12",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お兄さん、ちょっとピースして。",
+      "background": "street_square",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "こうか？"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "やっぱり。指、ちょっと開きすぎ。で、顔が右に傾くの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "ピースにクセとかあるのか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "あるよ。チェキのとき、みんな同じポーズするでしょ。でも、指の開き方とか首の角度とか、毎回おんなじなの。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "じゃんけんもそう。お兄さんのチョキ、今のピースと同じ開き方してる。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "……相手にもばれてるってことか。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "めあには、ばれてる。じゃあ、ちがうポーズの練習しよ。はい、ハート。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "いや、ハートはいいだろ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "だめ〜。はい、撮るよ。"
+    },
+    {
+      "id": "n11",
+      "timePass": true
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。さっきより、ずっと読みにくい。"
+    },
+    {
+      "id": "n13",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "……顔は、真っ赤だけど。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "うるさい。"
+    }
+  ]
+}

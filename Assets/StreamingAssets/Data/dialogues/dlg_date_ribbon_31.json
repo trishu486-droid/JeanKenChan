@@ -1,0 +1,131 @@
+{
+  "id": "dlg_date_ribbon_31",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "在庫、数えるの、手伝って。",
+      "background": "game_center",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "いいけど。休みの日に悪いな、って店長に言われたぞ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "手首、まだだから。箱、持てない。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "箱は俺が持つ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "ぬいぐるみ、200個。……電気、消えた？"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "あ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "扉、開かないぞ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "店長、帰るとき鍵かける。中に人がいるの、知らない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "電話は？"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "倉庫、電波ない。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "マジか。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "夜の見回りが、10時に来る。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "あと2時間か。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……これ。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "イヤホン？"
+    },
+    {
+      "id": "n17",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "片方。スマホに、曲は入ってる。"
+    },
+    {
+      "id": "n18",
+      "timePass": true
+    },
+    {
+      "id": "n19",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "この曲、前は、片方ずつ聞いてた。"
+    },
+    {
+      "id": "n20",
+      "speaker": "player",
+      "text": "昔の友だちと？"
+    },
+    {
+      "id": "n21",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。……今は、あなたと聞いてる。"
+    },
+    {
+      "id": "n22",
+      "speaker": "player",
+      "text": "……そっか。"
+    },
+    {
+      "id": "n23",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "見回り、遅れてもいい。"
+    }
+  ]
+}

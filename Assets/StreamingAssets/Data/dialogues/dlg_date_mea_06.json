@@ -1,0 +1,98 @@
+{
+  "id": "dlg_date_mea_06",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お母さんにね、ラジオを持っていきたいの。病室のテレビ、カードですぐ切れちゃうから。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "電器屋なら、そこらじゅうにあるけど。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "新しいのは、ちょっと高くて。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "それなら、いい店知ってる。裏の路地の、ジャンク屋。"
+    },
+    {
+      "id": "n5",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "いらっしゃい。あ、君か。今日もロボの相手？",
+      "background": "junk_shop"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "今日は客。安いラジオ、ないかな。"
+    },
+    {
+      "id": "n7",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "ラジオ……あるヨ。でも、こっちは音が出ない。こっちは、つまみが取れてる。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "そっか。"
+    },
+    {
+      "id": "n9",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "待ってネ。……ここ、線が切れてるだけ。5分で直るヨ。"
+    },
+    {
+      "id": "n10",
+      "timePass": true
+    },
+    {
+      "id": "n11",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "はい。500円でいいヨ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "ほんとに？　ありがとう。"
+    },
+    {
+      "id": "n13",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "お母さんに、よろしくネ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、すごい知り合いがいるんだね。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "ロボの相手してるうちに、仲良くなったんだ。"
+    },
+    {
+      "id": "n16",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お母さん、昔の歌が好きなの。ラジオでよく聞いてた。きっと喜ぶ。"
+    }
+  ]
+}

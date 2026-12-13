@@ -1,0 +1,93 @@
+{
+  "id": "dlg_date_inoue_32",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "雷、すごいな。",
+      "background": "family_restaurant_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "近い。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "あ、消えた。"
+    },
+    {
+      "id": "n4",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "停電。"
+    },
+    {
+      "id": "n5",
+      "speaker": "clerk",
+      "text": "お客様、申し訳ありません。すぐ戻ると思いますので、そのままお待ちください。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "真っ暗だ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "井上？"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……となり、行っていい？"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "向かいだと、顔が見えない。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "……いいよ。"
+    },
+    {
+      "id": "n13",
+      "timePass": true
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "雷、遠くなった。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "電気、まだだな。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "……戻らなくても、いい。"
+    }
+  ]
+}

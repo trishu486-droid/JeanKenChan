@@ -1,0 +1,77 @@
+{
+  "id": "dlg_date_inoue_10",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "急に降ってきたな。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "コンビニの軒下。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "しばらくやまなそうだ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "（何も話してないのに、なんか落ち着く）"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "黙ってるの、平気な人なんだね。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "井上こそ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "人といて黙ってて平気なの、めずらしい。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "ほめてる？"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "ほめてない。……やんできた。"
+    }
+  ]
+}

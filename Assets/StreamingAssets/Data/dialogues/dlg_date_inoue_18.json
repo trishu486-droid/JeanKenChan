@@ -1,0 +1,87 @@
+{
+  "id": "dlg_date_inoue_18",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "図書館。冷房、効いてるから。",
+      "background": "denkigai",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "デートで図書館か。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "嫌？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "いや。いいよ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "（となりで、ずっと本を読んでる）"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "閉館。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "けっきょく、3時間なにも話さなかったな。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "楽しかったのか、これ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "今日、よかった。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "そうか。"
+    },
+    {
+      "id": "n15",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "あなたがページをめくる音。ずっと一定だった。落ち着く。"
+    }
+  ]
+}

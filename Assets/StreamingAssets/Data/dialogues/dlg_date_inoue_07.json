@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_inoue_07",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "発表、来週でしょ。練習して。",
+      "background": "family_restaurant",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "ここで？"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ここで。私が先生の役。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "えー、それでは、わたくしの研究は……"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "止めて。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "まだ3分だぞ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "「えー」が14回。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "数えてたのか。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "それと、大事なところで右手がポケットに入る。自信がないとき、そうなる。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "じゃんけんのクセみたいに言うな。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "同じ。クセは、どこでも出る。"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "でも、最後の結論は、よかった。声が、まっすぐだった。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "ほめた？"
+    },
+    {
+      "id": "n15",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ほめてない。事実。"
+    }
+  ]
+}

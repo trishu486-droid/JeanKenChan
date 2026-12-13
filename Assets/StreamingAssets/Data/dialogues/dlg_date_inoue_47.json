@@ -1,0 +1,109 @@
+{
+  "id": "dlg_date_inoue_47",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "うわ、すごい雨だ。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うち、すぐそこ。走って。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "タオル。",
+      "background": "denkigai_alley",
+      "transition": "dash"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "助かる。びしょびしょだ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "私も。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "なに。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "いや。メガネ、曇ってる。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "noglasses",
+      "text": "……見えない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "外したら、もっと見えないだろ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "noglasses",
+      "text": "うるさい。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "noglasses",
+      "text": "……上がってく？"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "い、今のは、雨が。雨がやむまで、っていう意味。"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "分かってる。分かってるから。"
+    },
+    {
+      "id": "n18",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "……傘、貸す。今日は、帰って。"
+    }
+  ]
+}

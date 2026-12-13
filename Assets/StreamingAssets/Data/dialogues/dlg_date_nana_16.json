@@ -1,0 +1,79 @@
+{
+  "id": "dlg_date_nana_16",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "しゃるみたいに撮ってみたい。お兄さん、横に来て。",
+      "background": "street_square",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "自撮りか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "はい、どうも〜。なーちゃんチャンネルです。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……俺、写ってるか？"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "えっと。耳だけ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "耳だけ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "もう1回。……今度は、あご。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "わざとやってないか。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "やってないよ。腕が短いの。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "貸せ。俺が持つ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あ、今度はあたしが見切れた。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "腕が短いんじゃなくて、2人とも下手なんだな。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "いいじゃん。見切れてるの、全部とっとこ。"
+    }
+  ]
+}

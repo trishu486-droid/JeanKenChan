@@ -1,0 +1,68 @@
+{
+  "id": "dlg_date_nana_15",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "はーい、交換会、はじめまーす。",
+      "background": "anime_shop",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "kids",
+      "text": "なーちゃん、すぴかのダブり、3個ある！"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "じゃあ、こよりちゃんのダブりと交換しよ。そっちの子が持ってるって。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "子どもたち、すごい集まってるな。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "前はね、あたしが嘘をついて集めてた。今日は、本当にダブりを持ってきただけ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "kids",
+      "text": "なーちゃん、シークレット持ってる？"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "持ってない。……あ、ほんとに持ってないからね。"
+    },
+    {
+      "id": "n8",
+      "speaker": "kids",
+      "text": "知ってるー。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "知ってるって。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "信じてもらえてるじゃん。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。……嘘つかないほうが、楽しいね。"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "dlg_date_nana_02",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴかの12話、見た？　見てないよね。じゃあ説明するね。",
+      "background": "anime_shop",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "見てないって決めつけるなよ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "見たの？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……見てない。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "でしょ。12話はね、すぴかが魔法を一回だけ使うか迷う回で、親友のこよりちゃんが倒れて、でも魔法を使ったら自分の夢が——"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "うん。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "それでね、こよりちゃんが「使わないで」って言うの。そのときのすぴかの顔が——"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "へえ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "今の「へえ」、聞いてないときの「へえ」でしょ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "聞いてたって。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "じゃあ、こよりちゃんは何て言った？"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "……「使わないで」。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "聞いてた。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "だから、聞いてたって。"
+    },
+    {
+      "id": "n15",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "じゃあ13話も話す。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "まだあるのか。"
+    },
+    {
+      "id": "n17",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "52話まである。"
+    }
+  ]
+}

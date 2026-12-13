@@ -1,0 +1,77 @@
+{
+  "id": "dlg_date_run_04",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "よし、るんの新曲、入れたぞ。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "え、僕が歌うの？"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "推し仲間なら歌えるだろ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……1回だけね。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "…………。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "どうしたの。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "うますぎるだろ。振りまで完璧じゃん。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "れ、練習したから。ファンだから。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "ファンでも、ふつうあそこまでいかないって。本人かと思った。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "ほ、本人なわけないでしょ。次、君の番。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "この後に歌うのか、俺。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。聞きたい。"
+    }
+  ]
+}

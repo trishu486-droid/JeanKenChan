@@ -1,0 +1,96 @@
+{
+  "id": "dlg_date_inoue_35",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "プリン、また作った。採点して。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "10点、取りに来たな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "うん。はい。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……え。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "口、開けて。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "スプーンで？"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "タッパー、私のほうにあるから。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "早く。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "……うまい。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "今の、なし。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "なしって。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "何してるか、今気づいた。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "点数は？"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "……あとで、ノートに書く。"
+    }
+  ]
+}

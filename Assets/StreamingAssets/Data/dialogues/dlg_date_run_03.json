@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_run_03",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ちょっと、寄っていい？",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "コスメの店か。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "妹に頼まれてて。リップ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "色とか、決まってるのか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "「いい感じのやつ」って。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "ざっくりだな。"
+    },
+    {
+      "id": "n7",
+      "timePass": true
+    },
+    {
+      "id": "n8",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "こっちの赤は強すぎる。こっちは、ライトの下だと沈む。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "ライトの下って、どこで使うんだよ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……学校。教室、蛍光灯だから。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "妹さん、そこまで気にするのか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。気にする子なの。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "これにする。いちばん、元気に見える色。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "喜ぶといいな、妹さん。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。喜ぶと思う。"
+    }
+  ]
+}

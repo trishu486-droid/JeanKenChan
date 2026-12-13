@@ -1,0 +1,88 @@
+{
+  "id": "dlg_date_ribbon_15",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "雨のせいか、ガラガラだな。",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "雨の日は、いつもこう。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "太鼓の、やる？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "太鼓か。いいぞ。"
+    },
+    {
+      "id": "n5",
+      "timePass": true
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……何曲やった？"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "23曲。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "腕、もう上がらないぞ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "まだ、雨やんでない。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "雨がやむまでやるのか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "うん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "なんでそんなに楽しそうなんだよ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "隣で誰かが叩いてるの、ひさしぶりだから。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "……じゃあ、あと1曲な。"
+    },
+    {
+      "id": "n15",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "あと5曲。"
+    }
+  ]
+}

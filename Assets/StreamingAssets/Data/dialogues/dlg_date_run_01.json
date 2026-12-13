@@ -1,0 +1,85 @@
+{
+  "id": "dlg_date_run_01",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "この前の配信、見た？　るんの。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "見た見た。新曲の振り付けを、はじめてやったやつ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "サビの前、ちょっとだけ息が上がってたでしょ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "そうか？　完璧に見えたけどな。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "あの日は、喉の調子が悪かったはず。2曲目、高いところを下げて歌ってた。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "そこまで見てるのか。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ファンだから。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "俺もファンだけど、全然気づかなかった。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "君は、どこが好きなの。るんの。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "うーん。笑うとき、ちょっと目を細めるとこ。あれ、作ってない感じがして。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "そう。……そうなんだ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "どうした。"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "なんでもない。いいとこ、見てるね。"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_inoue_19",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "線香花火、買ってきた。",
+      "background": "riverbank_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "いいな。夏っぽい。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "勝負。先に落ちたほうの負け。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "じゃんけんの代わりか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "手の読み合いじゃないから、いい。"
+    },
+    {
+      "id": "n6",
+      "timePass": true
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "……落ちた。"
+    },
+    {
+      "id": "n8",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "私の勝ち。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "なんで井上のは長持ちするんだ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "息、止めてるから。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "そこまでするか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "負けるのは、きらい。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "もう1本。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "いいよ。何本でも。"
+    }
+  ]
+}

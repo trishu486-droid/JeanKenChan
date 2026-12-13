@@ -1,0 +1,253 @@
+// なーちゃん（デートの小さいイベント）。元気で、ちょっと嘘をつく。主人公は「お兄さん」
+// 入院を確かめに行ったあと（nana_hospital）は外出許可の日。病院の中は入院着（hospital_*）の表情
+
+=== nana_02 すぴか語り
+forb: nana_hospital
+---
+@anime_shop
+nana smile: すぴかの12話、見た？　見てないよね。じゃあ説明するね。
+player: 見てないって決めつけるなよ。
+nana normal: 見たの？
+player: ……見てない。
+nana smile: でしょ。12話はね、すぴかが魔法を一回だけ使うか迷う回で、親友のこよりちゃんが倒れて、でも魔法を使ったら自分の夢が——
+player: うん。
+nana normal: それでね、こよりちゃんが「使わないで」って言うの。そのときのすぴかの顔が——
+player: へえ。
+nana angry: 今の「へえ」、聞いてないときの「へえ」でしょ。
+player: 聞いてたって。
+nana normal: じゃあ、こよりちゃんは何て言った？
+player: ……「使わないで」。
+nana surprised: 聞いてた。
+player: だから、聞いてたって。
+nana smile: じゃあ13話も話す。
+player: まだあるのか。
+nana smile: 52話まである。
+
+=== nana_07 アニメ映画
+forb: nana_hospital
+---
+@denkigai_night [cinema]
+nana smile: すぴかの映画、今日からなんだよ。初日。
+~
+player: なーちゃん、ハンカチ。
+nana tearsmile: ずびっ。……ありがと。
+player: 最初の10分から泣いてなかったか。
+nana troubled: オープニングの曲がずるいの。
+player: 最後、続編の予告やってたな。来年の夏だって。
+nana normal: ……うん。
+player: 続編も見ようぜ。来年も、初日に。
+nana sad: …………。
+nana smile: お兄さん、ポップコーン、まだ残ってるよ。
+player: 話、そらしたな。
+nana smile: そらしてないもん。
+
+=== nana_10 ペンライト
+forb: nana_hospital
+---
+@denkigai
+nana normal: ねえ、るんって知ってる？　アイドルの。
+player: 知ってるよ。ライブも行ったことある。
+nana surprised: ほんとに？　いいなあ。あたし、ライブって行ったことないの。
+player: 行ってみればいいじゃん。
+nana normal: 人がいっぱいのところ、あんまり行けなかったから。
+@live_house
+nana smile: ここがライブハウス？　ちっちゃい。
+player: そのぶん、ステージが近いんだよ。
+nana smile: お兄さん、ペンライト売ってる。
+player: 買うのか。今日はライブないぞ。
+nana smile: 練習するの。いつか本番で、ちゃんと振れるように。
+player: 何色にするんだ。
+nana normal: るんの色。ピンク。
+nana smile: 見て。光った。
+
+=== nana_15 ガチャのダブり
+---
+@anime_shop
+nana smile: はーい、交換会、はじめまーす。
+kids: なーちゃん、すぴかのダブり、3個ある！
+nana normal: じゃあ、こよりちゃんのダブりと交換しよ。そっちの子が持ってるって。
+player: 子どもたち、すごい集まってるな。
+nana normal: 前はね、あたしが嘘をついて集めてた。今日は、本当にダブりを持ってきただけ。
+kids: なーちゃん、シークレット持ってる？
+nana troubled: 持ってない。……あ、ほんとに持ってないからね。
+kids: 知ってるー。
+nana smile: 知ってるって。
+player: 信じてもらえてるじゃん。
+nana smile: うん。……嘘つかないほうが、楽しいね。
+
+=== nana_16 自撮りの練習
+---
+@street_square
+nana smile: しゃるみたいに撮ってみたい。お兄さん、横に来て。
+player: 自撮りか。
+nana smile: はい、どうも〜。なーちゃんチャンネルです。
+player: ……俺、写ってるか？
+nana normal: えっと。耳だけ。
+player: 耳だけ。
+nana smile: もう1回。……今度は、あご。
+player: わざとやってないか。
+nana troubled: やってないよ。腕が短いの。
+player: 貸せ。俺が持つ。
+nana smile: あ、今度はあたしが見切れた。
+player: 腕が短いんじゃなくて、2人とも下手なんだな。
+nana smile: いいじゃん。見切れてるの、全部とっとこ。
+
+=== nana_17 雲の形
+---
+@riverbank
+nana smile: 寝転がると、雲がよく見えるよ。
+player: ……ほんとだ。
+nana normal: あの雲、すぴかに見える。
+player: どこがだよ。ただの丸だろ。
+nana normal: 丸いところが、すぴかの帽子。
+player: じゃあ、あれは。
+nana smile: すぴか。
+player: あっちは。
+nana smile: すぴかの、後ろ姿。
+player: 全部すぴかじゃないか。
+nana smile: だって、そう見えるんだもん。
+~yawn
+nana normal: ねえ。お兄さんには、あの雲、何に見える？
+player: ……アイス。
+nana smile: おなかすいてるだけでしょ。
+player: ばれたか。
+nana smile: 帰りに、買お。
+
+=== nana_21 今のデート：アニメショップ
+place: anime_shop
+forb: nana_hospital
+dialogue: dlg_nana_date_shop
+
+=== nana_22 今のデート：河原
+place: riverbank
+forb: nana_hospital
+dialogue: dlg_nana_date_river
+
+=== nana_23 今のデート：駅前広場
+place: street_square
+forb: nana_hospital
+dialogue: dlg_nana_date_square
+
+=== nana_13 たこ焼き
+req: nana_hospital
+---
+@street_square
+nana smile: 外出許可、今日は夕方まで。
+player: どこ行く？
+nana smile: たこ焼き。病院のご飯、味がしないの。
+~
+nana smile: 半分こね。4個ずつ。
+player: 熱いぞ、気をつけろ。
+nana surprised: 熱っ。
+player: 言っただろ。
+nana smile: 熱っ。熱っ。……おいしい。
+player: 熱いって言いながら、全部食べたな。
+nana smile: お兄さんのも、1個ちょうだい。
+player: 半分こって言ったのは誰だ。
+nana smile: あたし。
+player: ……ほら。
+nana smile: やった。……看護師さんには、ないしょね。
+
+=== nana_19 未来への手紙
+req: nana_hospital
+---
+@riverbank
+nana normal: 手紙、書こうと思って。
+player: 誰に？
+nana normal: 来年の夏の、あたしに。
+player: ……そっか。
+nana normal: お兄さんも書いて。来年の夏、一緒に開けるの。
+player: 来年の夏の俺に、か。何を書けばいいんだ。
+nana smile: なんでもいいよ。チャンピオンになってますか、とか。
+~
+player: 書いた。
+nana normal: 見せて。
+player: だめだ。来年な。
+nana normal: ずるい。
+player: なーちゃんのは。
+nana smile: ないしょ。……でも、ひとつだけ教えてあげる。嘘は、ひとつも書いてない。
+player: そりゃ、すごいな。
+nana tearsmile: でしょ。
+
+=== nana_31 夜の中庭
+req: nana_hospital
+---
+@hospital_room
+nana hospital_smile: お兄さん。来てくれたんだ。
+player: 外出許可、出なかったって聞いたから。
+nana hospital_normal: 熱があったから。もう下がったのに。
+nana hospital_smile: ねえ。中庭、行こ。夜の中庭。
+player: 夜は出ちゃだめなんじゃないのか。
+nana hospital_smile: だから、こっそり。
+@hospital_room [hospital_courtyard_night]
+nana hospital_smile: 見て。ここ、夜は星が見えるの。
+player: 病院の中なのに、静かだな。
+nana hospital_serious: しっ。足音。
+player: 看護師さんか。
+nana hospital_normal: こっち。植え込みの陰。
+~
+player: ……近いな。
+nana hospital_normal: しゃべっちゃだめ。
+player: ……。
+nana hospital_smile: お兄さんの心臓の音、聞こえる。
+player: なーちゃんのも聞こえるぞ。
+nana hospital_smile: ……行ったみたい。
+nana hospital_smile: ねえ。もうちょっと、ここにいよ。
+
+=== nana_33 帰りのバス
+req: nana_hospital
+---
+@street_square [bus]
+nana normal: バス、空いててよかった。
+player: 今日はよく歩いたな。
+nana smile: 楽しかった。……ちょっと、目つぶっていい？
+player: いいよ。着いたら起こす。
+~yawn
+nana eyesclosed: ……。
+player: （肩に、頭が乗ってきた）
+player: なーちゃん。次、病院前だぞ。
+nana surprised: ……はっ。
+nana normal: 今の、嘘寝だから。
+player: よだれ、ついてるぞ。
+nana angry: ついてない。
+player: ついてない。今のは嘘。
+nana smile: ……お兄さん、嘘つくの下手だね。
+
+=== nana_37 すぴかの衣装
+req: nana_hospital
+---
+@hospital_room
+nana hospital_smile: お兄さん、ちょっと目つぶってて。
+player: なんだよ。
+nana hospital_normal: いいから。
+~
+nana hospital_smile: ……いいよ。
+player: すぴかの衣装か。
+nana hospital_smile: 子どもたちの交換会で着ようと思って。看護師さんにミシン借りて、作ったの。
+nana hospital_smile: くるっ。
+player: ……。
+nana hospital_normal: 感想は？
+player: すぴかに見える。
+nana hospital_normal: それだけ？
+player: ……かわいい。
+nana hospital_smile: 子どもたちより先に、お兄さんに見せたの。それは、ほんと。
+
+=== nana_38 明日の指切り
+req: nana_hospital
+---
+@riverbank
+nana smile: ねえ、指切りしよ。
+player: 何の約束だ。
+nana normal: 明日の約束。
+player: 明日？
+nana normal: 来年の約束は、できないから。明日の約束なら、守れる。
+player: ……何にするんだ。
+nana smile: 明日も、LIME する。
+player: いいよ。
+nana smile: ゆびきりげんまん、嘘ついたら——
+player: 針千本？
+nana smile: すぴかのガチャ、千回。
+player: 破産するぞ。
+nana smile: だから、守ってね。
+player: なーちゃんも守れよ。
+nana normal: うん。明日も、ちゃんといる。

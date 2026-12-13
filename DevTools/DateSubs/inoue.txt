@@ -1,0 +1,344 @@
+// 井上（デートの小さいイベント）。ドライで短く話す。主人公は「あなた」。人の多い所は苦手
+// 山場のあとの話は、ファミレスで向き合ったあと（inoue_resolved）。大会に出ることは、デートでは言わない
+
+=== inoue_22 スプーンが立つプリン
+pri: 2
+set: inoue_sweets
+dialogue: dlg_inoue_sweets
+
+=== inoue_01 甘いものノート①：かき氷
+req: inoue_sweets
+set: inoue_note1
+---
+@riverbank
+inoue normal: かき氷、食べる？
+player: 河原で売ってるのか。
+inoue normal: 夏だけ。あそこの、おじいさんの。
+~
+inoue normal: ……6点。
+player: 点数つけるのか。
+inoue normal: うん。氷がちょっと粗い。シロップは、いい。
+player: なんだ、そのノート。
+inoue normal: 甘いものノート。食べたものと、点数。
+player: 見せて。……プリン9点。パフェ4点。かき氷、5点、6点、6点。きびしいな。
+inoue normal: 甘いものには、まじめなの。
+player: 10点、ないじゃん。
+inoue normal: 10点は、まだない。
+player: いつか出るのか。
+inoue smile: 出たら、教える。
+
+=== inoue_02 甘いものノート②：パフェ
+req: inoue_note1
+set: inoue_note2
+---
+@family_restaurant
+inoue normal: 新しいパフェ、出てる。
+player: また採点か。
+inoue normal: うん。……はい、ここ。
+player: なんだ、この欄。
+inoue normal: あなたの点。
+player: 俺のも書くのか。
+inoue normal: 比べたほうが、正確になる。
+~
+player: うまい。8点。
+inoue normal: 甘すぎ。5点。
+player: 3点もちがうぞ。
+inoue normal: あなた、何を食べても7点以上つけてる。
+player: うまいからな。
+inoue cold: 採点の意味、ない。
+player: ひどくないか。
+inoue smile: でも、おいしそうに食べてるから、1点足しとく。
+
+=== inoue_03 甘いものノート③：自分で作る
+req: inoue_note2
+set: inoue_note3
+---
+@riverbank
+inoue normal: これ。
+player: タッパー？
+inoue normal: プリン。作ってきた。
+player: 井上が作ったのか。
+inoue normal: 作るほうが、点をつけやすいと思って。何が足りないか、分かるから。
+player: ……固い。スプーン、立つぞ。
+inoue smile: あの店のを、まねしてみた。
+player: うまい。
+inoue normal: 何点。
+player: 9点。
+inoue normal: 1点は、どこ。
+player: カラメル、ちょっと苦い。
+inoue normal: ……正直。
+inoue smile: 次は、10点取る。
+player: 俺が点数をつける係になってないか。
+inoue normal: なってる。
+
+=== inoue_17 新メニュー全部
+req: inoue_note3
+---
+@family_restaurant
+inoue normal: このファミレス、デザートが4つ新しくなった。
+player: 4つ全部たのむ気か。
+inoue normal: 2人で4つ。1人2つ。
+player: 夕飯、入らなくなるぞ。
+~
+inoue normal: わらびもち、7点。ブリュレ、8点。
+player: パンケーキ、9点。
+inoue normal: 7点。
+player: シャーベット、7点。
+inoue normal: 4点。酸っぱい。
+player: 意見、合わないな。
+inoue normal: うん。でも、そのほうが面白い。
+player: 面白いのか。
+inoue smile: ノートが、にぎやかになる。
+
+=== inoue_05 レイトショー
+---
+@denkigai_night [cinema]
+inoue normal: 21時半の回なら、人がいない。
+player: なに見るんだ。
+inoue normal: これ。サメの映画。
+player: B級っぽいな。
+inoue smile: B級だから、いい。
+~
+inoue normal: ……今の、絶対サメじゃない。
+player: 着ぐるみだったな。
+inoue normal: 主人公、さっき食べられた人と顔が一緒。
+player: 同じ俳優なんじゃないか。
+inoue normal: 予算、足りてない。
+~
+player: 面白かったな。
+inoue smile: うん。
+player: 映画が面白かったのか、ツッコミが面白かったのか。
+inoue normal: 両方。……人がいるところだと、こういう話、できないから。
+
+=== inoue_07 ゼミの発表練習
+---
+@family_restaurant
+inoue normal: 発表、来週でしょ。練習して。
+player: ここで？
+inoue normal: ここで。私が先生の役。
+player: えー、それでは、わたくしの研究は……
+~
+inoue normal: 止めて。
+player: まだ3分だぞ。
+inoue normal: 「えー」が14回。
+player: 数えてたのか。
+inoue normal: それと、大事なところで右手がポケットに入る。自信がないとき、そうなる。
+player: じゃんけんのクセみたいに言うな。
+inoue normal: 同じ。クセは、どこでも出る。
+inoue smile: でも、最後の結論は、よかった。声が、まっすぐだった。
+player: ほめた？
+inoue normal: ほめてない。事実。
+
+=== inoue_10 雨宿り
+---
+@denkigai
+player: 急に降ってきたな。
+inoue normal: コンビニの軒下。
+player: しばらくやまなそうだ。
+inoue normal: うん。
+~
+player: ……。
+inoue normal: ……。
+player: （何も話してないのに、なんか落ち着く）
+inoue normal: 黙ってるの、平気な人なんだね。
+player: 井上こそ。
+inoue normal: 人といて黙ってて平気なの、めずらしい。
+player: ほめてる？
+inoue smile: ほめてない。……やんできた。
+
+=== inoue_13 自販機の読み
+---
+@denkigai
+inoue normal: 何を買うか、当てる。
+player: 自販機の前で？
+inoue normal: 迷ってるときの手、見てるから。……レモンの炭酸。
+player: ……当たり。
+inoue normal: もう1回。
+player: じゃあ今度は、わざと——
+inoue normal: お茶。わざと変えるとき、いちばん無難なのにする。
+player: ……当たり。
+inoue normal: 最後。
+player: 決めた。
+inoue normal: コーラ。
+player: なんでだよ。
+inoue smile: 3回とも、指が止まる場所が同じ。最初から、コーラが飲みたかったでしょ。
+player: ……正解。
+inoue normal: クセ、まだ直ってない。
+
+=== inoue_18 図書館
+---
+@denkigai [library]
+inoue normal: 図書館。冷房、効いてるから。
+player: デートで図書館か。
+inoue normal: 嫌？
+player: いや。いいよ。
+~
+player: （となりで、ずっと本を読んでる）
+inoue normal: ……。
+~
+inoue normal: 閉館。
+player: けっきょく、3時間なにも話さなかったな。
+inoue normal: うん。
+player: 楽しかったのか、これ。
+inoue smile: 今日、よかった。
+player: そうか。
+inoue normal: あなたがページをめくる音。ずっと一定だった。落ち着く。
+
+=== inoue_19 線香花火の勝負
+---
+@riverbank_night
+inoue normal: 線香花火、買ってきた。
+player: いいな。夏っぽい。
+inoue normal: 勝負。先に落ちたほうの負け。
+player: じゃんけんの代わりか。
+inoue normal: 手の読み合いじゃないから、いい。
+~
+player: ……落ちた。
+inoue normal: 私の勝ち。
+player: なんで井上のは長持ちするんだ。
+inoue normal: 息、止めてるから。
+player: そこまでするか。
+inoue smile: 負けるのは、きらい。
+player: もう1本。
+inoue normal: いいよ。何本でも。
+
+=== inoue_32 ファミレスの停電
+req: inoue_resolved
+---
+@family_restaurant_night
+player: 雷、すごいな。
+inoue normal: 近い。
+player: あ、消えた。
+inoue surprised: 停電。
+clerk: お客様、申し訳ありません。すぐ戻ると思いますので、そのままお待ちください。
+player: 真っ暗だ。
+inoue normal: ……。
+player: 井上？
+inoue normal: ……となり、行っていい？
+player: え。
+inoue normal: 向かいだと、顔が見えない。
+player: ……いいよ。
+~
+inoue normal: 雷、遠くなった。
+player: 電気、まだだな。
+inoue shy: ……戻らなくても、いい。
+
+=== inoue_35 あーん
+req: inoue_resolved
+---
+@riverbank
+inoue normal: プリン、また作った。採点して。
+player: 10点、取りに来たな。
+inoue normal: うん。はい。
+player: ……え。
+inoue normal: 口、開けて。
+player: スプーンで？
+inoue normal: タッパー、私のほうにあるから。
+player: ……。
+inoue normal: 早く。
+player: ……うまい。
+inoue surprised: ……。
+inoue blush: 今の、なし。
+player: なしって。
+inoue blush: 何してるか、今気づいた。
+player: 点数は？
+inoue blush: ……あとで、ノートに書く。
+
+=== inoue_40 送って
+req: inoue_resolved
+---
+@denkigai_night
+player: ゼミの集まり、長かったな。
+inoue normal: うん。先生、話が長い。
+player: 井上、顔赤いぞ。
+inoue normal: 梅酒、1杯だけ。
+player: 1杯で？
+inoue smile: ねえ。家まで、送って。
+player: いいけど。
+inoue smile: 今日の先生のネクタイ、ずっと曲がってた。言ってあげればよかった。
+player: よく見てるな。
+inoue smile: それと、あなた、乾杯のときグラスを左手で持ってた。右手はテーブルの下で、グーにしてた。
+player: 緊張してたんだよ。
+inoue smile: 知ってる。……今日、よくしゃべるでしょ、私。
+player: うん。
+inoue normal: 明日、忘れて。
+player: 覚えとく。
+inoue shy: ……ばか。
+
+=== inoue_44 夜のブランコ
+req: inoue_resolved
+---
+@riverbank_night [park_night]
+inoue normal: この公園、夜は誰もいない。
+player: ブランコか。何年ぶりだろ。
+~
+inoue normal: 子どものころ、ここで練習してた。ジャンブレ。
+player: ひとりで？
+inoue normal: ひとりで。人がいないほうが、集中できた。
+player: 今も、人の少ないところが好きなのか。
+inoue normal: うん。人の少ない夜は、好き。
+inoue smile: ……あなたがいるのも、悪くない。
+player: それ、ほめてるのか。
+inoue normal: ほめてる。めずらしく。
+
+=== inoue_46 おそろいのマグ
+req: inoue_resolved
+---
+@denkigai
+inoue normal: 雑貨屋、寄っていい？
+player: 何を探してるんだ。
+inoue normal: マグカップ。ゼミの部屋の紙コップ、きらいだから。
+player: これとかは。紺の。
+inoue normal: いい。……2つ、買う。
+player: 2つも使うのか。
+inoue normal: ゼミの部屋用。
+inoue shy: ……ひとつは、あなたの。
+player: 俺の？
+inoue normal: いつも紙コップ、つぶしてるでしょ。考えてるとき。
+player: そうだっけ。
+inoue smile: マグなら、つぶせない。
+
+=== inoue_47 タオルを借りる
+req: inoue_resolved
+---
+@denkigai
+player: うわ、すごい雨だ。
+inoue normal: うち、すぐそこ。走って。
+@denkigai_alley [inoue_entrance] dash
+inoue normal: タオル。
+player: 助かる。びしょびしょだ。
+inoue normal: 私も。
+player: ……。
+inoue normal: なに。
+player: いや。メガネ、曇ってる。
+inoue noglasses: ……見えない。
+player: 外したら、もっと見えないだろ。
+inoue noglasses: うるさい。
+inoue noglasses: ……上がってく？
+player: え。
+inoue surprised: ……。
+player: ……。
+inoue blush: い、今のは、雨が。雨がやむまで、っていう意味。
+player: 分かってる。分かってるから。
+inoue blush: ……傘、貸す。今日は、帰って。
+
+=== inoue_53 ゼミ室の扇風機
+req: inoue_resolved
+---
+@room [seminar_room]
+inoue normal: クーラー、壊れてる。
+player: 夏休みのゼミ室、誰もいないと思ったら、そういうことか。
+inoue normal: 資料の整理、今日中。扇風機、1台だけ。
+player: こっちに向けてくれ。
+inoue normal: だめ。
+~
+player: 首振りにしよう。公平に。
+inoue normal: ……いいよ。
+player: 今、首振り止めたろ。
+inoue normal: 止めてない。
+player: 井上のほうで止まってるぞ。
+inoue normal: 扇風機のクセ。
+player: 扇風機にクセはない。
+inoue smile: ……じゃあ、近くに来れば。風、来るよ。
+player: 近くに、って。
+inoue shy: 資料、こっちに持ってきて。そういう意味。

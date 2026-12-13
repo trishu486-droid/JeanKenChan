@@ -1,0 +1,90 @@
+{
+  "id": "dlg_date_run_41",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "夜のデンキ街、好き。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "明るいもんな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "看板の光で、みんなの顔がちょっとずつちがう色になるでしょ。誰が誰だか、あんまり分からない。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "隠れやすいってことか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。昔は、そういう意味で好きだった。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "今は？"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "今は……"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "あ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "手、当たった。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "離さないの？"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "そっちこそ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……今は、こういう意味で好き。"
+    }
+  ]
+}

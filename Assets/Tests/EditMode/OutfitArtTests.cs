@@ -37,8 +37,8 @@ namespace JeanKenChan.Tests
         /// <summary>デート・屋敷の外・独り立ちのあとの会話のめあは私服。お店・お屋敷の中・決着の場面はいつもの服。</summary>
         private static readonly string[] MeaCasualDialogues =
         {
-            "dlg_mea_bruise", "dlg_mea_dog", "dlg_mea_date_call", "dlg_mea_date_denkigai", "dlg_mea_date_river",
-            "dlg_mea_date_square", "dlg_mea_master", "dlg_mea_mother", "dlg_epilogue_mea_true",
+            "dlg_mea_bruise", "dlg_mea_dog", "dlg_mea_date_call", "dlg_mea_date_river",
+            "dlg_mea_master", "dlg_mea_mother", "dlg_epilogue_mea_true",
         };
 
         [Test]
@@ -47,7 +47,18 @@ namespace JeanKenChan.Tests
             var database = GameDataFilesTests.Load();
             var characters = Directory.GetParent(GameDataFilesTests.FindDataDirectory()).Parent.FullName;
             characters = Path.Combine(characters, "Art", "Characters", "mea");
-            foreach (var id in MeaCasualDialogues)
+            var ids = new System.Collections.Generic.List<string>(MeaCasualDialogues);
+            foreach (var id in database.Dialogues.Keys)
+            {
+                // デートの小さいイベントのめあも、全部私服
+                if (id.StartsWith("dlg_date_mea_", System.StringComparison.Ordinal))
+                {
+                    ids.Add(id);
+                }
+            }
+
+            Assert.That(ids.Count, Is.GreaterThan(MeaCasualDialogues.Length));
+            foreach (var id in ids)
             {
                 Assert.That(database.Dialogues.ContainsKey(id), Is.True, id);
                 var count = 0;

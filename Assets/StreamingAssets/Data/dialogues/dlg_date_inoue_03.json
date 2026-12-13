@@ -1,0 +1,96 @@
+{
+  "id": "dlg_date_inoue_03",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "これ。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "タッパー？"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "プリン。作ってきた。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "井上が作ったのか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "作るほうが、点をつけやすいと思って。何が足りないか、分かるから。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "……固い。スプーン、立つぞ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "あの店のを、まねしてみた。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "うまい。"
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "何点。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "9点。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "1点は、どこ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "カラメル、ちょっと苦い。"
+    },
+    {
+      "id": "n13",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……正直。"
+    },
+    {
+      "id": "n14",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "次は、10点取る。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "俺が点数をつける係になってないか。"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "なってる。"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "dlg_date_mea_40",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "あら、愛。そちらの方は？",
+      "background": "hospital_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "えっと、この人は、その……"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "どうも。"
+    },
+    {
+      "id": "n4",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "か、彼氏。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "まあ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "お、お茶買ってくる。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "あ、おい。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "逃げちゃった。あの子、昔からああなの。うれしいことがあると、どこかに隠れちゃう。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "知りませんでした。"
+    },
+    {
+      "id": "n10",
+      "speaker": "mea_mother",
+      "expression": "normal",
+      "text": "人の顔ばかり見て、自分のことは後回しにする子だから。あなたの前では、そうじゃないといいんだけど。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "たぶん、大丈夫です。さっき、すごい顔してましたから。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea_mother",
+      "expression": "smile",
+      "text": "ふふ。そうね。"
+    }
+  ]
+}

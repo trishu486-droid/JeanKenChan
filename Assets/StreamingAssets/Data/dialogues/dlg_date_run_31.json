@@ -1,0 +1,95 @@
+{
+  "id": "dlg_date_run_31",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "次、あっちの店——",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "あ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "どうした。"
+    },
+    {
+      "id": "n4",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "向こうから来る人。るんの握手会に、毎回来てた人。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "こっちに来るぞ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "ごめん、ちょっと。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "お、おい。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "……行ったぞ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……うん。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "いつまでくっついてるんだ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "ご、ごめん。顔、見られたくなかったから。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "いや、いいけど。"
+    },
+    {
+      "id": "n13",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "……。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "なんで目をそらすんだ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "今、こっち見ないで。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "（心臓の音、聞こえてなかったよな）"
+    }
+  ]
+}

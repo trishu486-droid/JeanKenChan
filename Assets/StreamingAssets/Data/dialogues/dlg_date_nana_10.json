@@ -1,0 +1,81 @@
+{
+  "id": "dlg_date_nana_10",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ねえ、るんって知ってる？　アイドルの。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "知ってるよ。ライブも行ったことある。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "ほんとに？　いいなあ。あたし、ライブって行ったことないの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "行ってみればいいじゃん。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "人がいっぱいのところ、あんまり行けなかったから。"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ここがライブハウス？　ちっちゃい。",
+      "background": "live_house"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "そのぶん、ステージが近いんだよ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "お兄さん、ペンライト売ってる。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "買うのか。今日はライブないぞ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "練習するの。いつか本番で、ちゃんと振れるように。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "何色にするんだ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "るんの色。ピンク。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "見て。光った。"
+    }
+  ]
+}

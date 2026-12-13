@@ -1,0 +1,85 @@
+{
+  "id": "dlg_date_run_37",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "タピオカ、新しい味。ひとくち、飲んでみて。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "いいのか。"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。はい。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "甘いな。ミルクティーか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "黒糖。おいしいでしょ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "うまい。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "……。"
+    },
+    {
+      "id": "n8",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "あ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "どうした。"
+    },
+    {
+      "id": "n10",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "ストロー。……なんでもない。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "ストロー？　あ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "言わなくていい。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "言ってない。"
+    },
+    {
+      "id": "n14",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "顔で言ってる。"
+    }
+  ]
+}

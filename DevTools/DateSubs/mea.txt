@@ -1,0 +1,293 @@
+// めあ（デートの小さいイベント）。めあの表情は私服の casual_normal・casual_smile・casual_sad・casual_forced だけ
+// お兄さんと呼ぶ。明るく、人の顔を読む
+
+=== mea_01 読みの練習①：人間観察
+set: mea_read1
+---
+@street_square
+mea casual_smile: お兄さん、あのスーツの人。改札を出たら、右に行くよ。
+player: なんで分かるんだよ。まだ歩いてもいないのに。
+mea casual_normal: 右の肩、ちょっと下がってるでしょ。かばんを持ちかえたの。曲がるほうに、体が先に向くんだよ。
+player: ……ほんとに右に行った。
+mea casual_smile: じゃあ次、お兄さんの番。あの、ベビーカーのお母さん。
+player: えーと、左。
+mea casual_normal: どうして？
+player: なんとなく。
+mea casual_smile: なんとなく、はなし〜。ほら、まっすぐ行っちゃった。
+~
+player: 10人やって、俺は3人。めあは10人か。
+mea casual_normal: 見るところが決まってないからだよ。顔じゃなくて、足と肩。じゃんけんも一緒。
+player: 足と肩、な。
+mea casual_smile: 今日の宿題ね。明日、駅で10人見てきて。
+
+=== mea_02 読みの練習②：自販機
+req: mea_read1
+set: mea_read2
+---
+@denkigai
+mea casual_smile: 宿題、やってきた？
+player: やった。駅で10人。6人当たった。
+mea casual_normal: ふーん。じゃあ今日は上級編。あの自販機の前の人、何を買うと思う？
+player: 学生か。汗かいてるし、スポーツドリンク。
+mea casual_normal: ブー。あの子、財布の小銭を数えてる。いちばん安いお茶だよ。
+player: ……お茶だ。
+mea casual_smile: でしょ。
+player: じゃあ次。あのおじさん、缶コーヒーだ。「いつもの」って顔してる。
+mea casual_normal: え〜？　めあは、炭酸だと思う。
+player: 見てろよ。
+player: ほら、缶コーヒー。ブラック。
+mea casual_sad: うそ。
+player: 当たった。はじめて、めあに勝った。
+mea casual_forced: い、今のはまぐれ。もう1回。もう1回やろ。
+player: 負けず嫌いだな。
+mea casual_normal: 「いつもの」って顔か。めあ、そこは見てなかった。
+mea casual_smile: お兄さん、ちゃんと見えてるじゃん。
+
+=== mea_05 門限
+forb: mea_rescued
+stamina: -5
+---
+@denkigai_night
+mea casual_normal: あれ、もう暗い。
+player: ほんとだ。ゲーム屋で、けっこう粘ったもんな。
+mea casual_sad: お兄さん、今何時？
+player: 6時40分。
+mea casual_forced: やば。7時までに帰らないと。
+player: 門限か？
+mea casual_normal: お屋敷の決まり。1分でも遅れたら、ご主人様が……ううん、なんでもない。走ろ。
+@street_square dash
+player: はあ、はあ……間に合うか？
+mea casual_smile: 電車、あと2分。ぎりぎりセーフ。
+player: 毎回、こんなに走ってるのか。
+mea casual_normal: 今日が楽しかったから、忘れてただけ。いつもは、ちゃんと時計見てるもん。
+mea casual_smile: じゃあね、お兄さん。また走ろうね。
+player: 次は、俺が時計見とくよ。
+
+=== mea_06 お見舞いのおみやげ
+req: mea_mother
+---
+@denkigai
+mea casual_normal: お母さんにね、ラジオを持っていきたいの。病室のテレビ、カードですぐ切れちゃうから。
+player: 電器屋なら、そこらじゅうにあるけど。
+mea casual_sad: 新しいのは、ちょっと高くて。
+player: それなら、いい店知ってる。裏の路地の、ジャンク屋。
+@junk_shop
+edgar happy: いらっしゃい。あ、君か。今日もロボの相手？
+player: 今日は客。安いラジオ、ないかな。
+edgar normal: ラジオ……あるヨ。でも、こっちは音が出ない。こっちは、つまみが取れてる。
+mea casual_sad: そっか。
+edgar normal: 待ってネ。……ここ、線が切れてるだけ。5分で直るヨ。
+~
+edgar happy: はい。500円でいいヨ。
+mea casual_smile: ほんとに？　ありがとう。
+edgar happy: お母さんに、よろしくネ。
+mea casual_smile: お兄さん、すごい知り合いがいるんだね。
+player: ロボの相手してるうちに、仲良くなったんだ。
+mea casual_normal: お母さん、昔の歌が好きなの。ラジオでよく聞いてた。きっと喜ぶ。
+
+=== mea_10 オムライスの練習
+---
+@maid_cafe
+mea casual_smile: いらっしゃいませ、ご主人様〜。なんてね。今日はお休み。店長に、厨房だけ借りたの。
+player: 休みの日まで店にいるのか。
+mea casual_normal: ケチャップで字を書く練習。お客さんの名前を書いてあげると、すごく喜ぶの。はい、練習台。
+player: 練習台って、俺のオムライスか。
+mea casual_normal: そう。何て書いてほしい？
+player: じゃあ、「ジャンブレ優勝」。
+mea casual_forced: 長いよ〜。卵からはみ出ちゃう。
+~
+mea casual_sad: 「ジャンブレ優」で終わっちゃった。
+player: 優しい、みたいになってるな。
+mea casual_smile: いいじゃん。お兄さん、優しいし。
+player: 食べにくいだろ、これ。
+mea casual_normal: たぬきの常連さんはね、毎回「たぬき」って書いてって言うの。たぬきの絵まで、上手くなっちゃった。
+player: ワフワフさんか。毎週来てるのか、あの人。
+mea casual_smile: うん。次はお兄さんの番ね。今度は、ちゃんと字数を考えてきて。
+
+=== mea_12 チェキのポーズ講座
+---
+@street_square
+mea casual_normal: お兄さん、ちょっとピースして。
+player: こうか？
+mea casual_smile: やっぱり。指、ちょっと開きすぎ。で、顔が右に傾くの。
+player: ピースにクセとかあるのか。
+mea casual_normal: あるよ。チェキのとき、みんな同じポーズするでしょ。でも、指の開き方とか首の角度とか、毎回おんなじなの。
+mea casual_normal: じゃんけんもそう。お兄さんのチョキ、今のピースと同じ開き方してる。
+player: ……相手にもばれてるってことか。
+mea casual_smile: めあには、ばれてる。じゃあ、ちがうポーズの練習しよ。はい、ハート。
+player: いや、ハートはいいだろ。
+mea casual_smile: だめ〜。はい、撮るよ。
+~
+mea casual_smile: うん。さっきより、ずっと読みにくい。
+mea casual_forced: ……顔は、真っ赤だけど。
+player: うるさい。
+
+=== mea_19 手紙の相談
+req: mea_mother
+---
+@riverbank
+mea casual_normal: お兄さん、手紙って書いたことある？
+player: 年賀状くらいかな。
+mea casual_normal: お母さんにね、書こうと思って。面会、いつも時間が短いから。言いたいことを言えないまま、終わっちゃうの。
+player: 何て書くんだ。
+mea casual_sad: それが決まらないの。書きはじめると、全部「ありがとう」になっちゃう。
+mea casual_normal: ありがとう、って、何回書いてもいいのかな。
+player: いいんじゃないか。言われるほうは、何回でもうれしいだろ。
+mea casual_normal: そうかな。
+player: 俺がもらったら、うれしいけど。
+mea casual_smile: お兄さんには、まだ書かないよ。
+player: なんでだよ。
+mea casual_smile: 言えば済むもん。ありがと、お兄さん。
+
+=== mea_31 物置に閉じ込め
+req: couple_mea
+---
+@mea_room
+mea casual_smile: 段ボール、これで最後？
+player: あと、物置に入れる冬物だけ。
+mea casual_normal: アパートの物置、廊下のいちばん奥なの。一緒に来て。
+@mea_room [apartment_storage]
+player: せまいな。電気どこだ。
+mea casual_normal: そこのひも。あ、扉——
+player: 閉まった。……あれ、開かない。
+mea casual_sad: その扉、外からしか開かないんだって。大家さんが言ってた。
+player: 先に言ってくれ。
+mea casual_forced: 今、思い出したの。
+player: スマホは？
+mea casual_sad: 部屋。お兄さんは？
+player: ……部屋。
+~
+player: 大家さん、夕方に見回りに来るって言ってたよな。
+mea casual_normal: うん。それまで、ふたりきりだね。
+player: 暗いけど、平気か。
+mea casual_smile: 平気。暗いのは慣れてるもん。
+mea casual_sad: ……でも、ちょっとだけ、手。
+player: ……ほら。
+mea casual_smile: お兄さんの手、汗かいてる。
+player: 暑いんだよ。
+mea casual_smile: うそ。顔が見えなくても分かるもん。
+
+=== mea_33 夕立の相合傘
+req: couple_mea
+---
+@denkigai
+player: 降ってきたな。
+mea casual_normal: 夕立だ。お兄さん、傘ある？
+player: 折りたたみが1本だけ。
+mea casual_smile: じゃあ、入れて。
+player: せまいぞ。肩、濡れる。
+mea casual_smile: くっついたほうが、濡れないでしょ。
+player: ……近い。
+mea casual_normal: 近くないと、入らないもん。
+~
+mea casual_normal: お兄さん、右の肩、びしょびしょ。
+player: 気のせいだ。
+mea casual_smile: 傘、めあのほうに寄せてたでしょ。見てたよ。
+player: 読むなよ、そういうの。
+mea casual_forced: 読まなくても分かるよ。……ありがと。
+
+=== mea_34 寝落ち電話
+req: couple_mea
+---
+@riverbank_night
+mea casual_smile: もう9時だ。
+player: 遅くなったな。
+mea casual_smile: 門限、もうないんだよ。何時まででもいいの。
+player: そっか。
+mea casual_normal: でも、なんか落ち着かない。帰らなきゃって、体が勝手に思っちゃう。
+player: じゃあ、今日は帰るか。家に着いたら電話する。
+@room_night
++call=mea
+player: もしもし。着いた。
+mea casual_smile: おかえり〜。めあも、もう布団。
+player: 早いな。
+mea casual_normal: ねえ。電話って、どうやって切るの？
+player: どうやってって、切ればいいだろ。
+mea casual_normal: だって、もう切らなくていいんだよ。前は、ご主人様に聞かれないように、すぐ切ってたから。
+player: ……じゃあ、眠くなるまで話すか。
+mea casual_smile: うん。
+~yawn
+player: それで、そのとき、あきが——めあ？
+mea casual_normal: ……すー……。
+player: 寝た。
+player: （切るタイミング、今度はこっちが分からない）
+
+=== mea_36 人ごみで手
+req: couple_mea
+---
+@denkigai
+player: 今日、なんでこんなに人が多いんだ。
+mea casual_normal: 新作のゲームの発売日だって。みんな同じ紙袋持ってる。
+player: はぐれそうだな。
+mea casual_normal: ……じゃあ、はい。
+player: 手？
+mea casual_forced: はぐれないように。それだけ。
+player: それだけ、な。
+~
+player: めあ、顔、赤いぞ。
+mea casual_sad: 赤くない。
+player: 人の顔は読めるのに、自分の顔は隠せないんだな。
+mea casual_forced: うるさい。お兄さんだって、さっきから手に力入ってる。
+player: はぐれないようにだよ。
+mea casual_smile: ふふ。それだけ、ね。
+
+=== mea_38 すずのリード
+req: couple_mea
+---
+@street_square
+shal smile: めあちゃーん、お兄さーん。すず、連れてきましたよ。
+mea casual_smile: すず〜。また会えたね。
+suzu normal: ぶふっ。
+shal normal: 今日は撮影があるんで、1時間だけお願いします。散歩、ゆっくりでいいんで。
+player: 任せとけ。
+~
+mea casual_smile: すず、そっち行っちゃだめ。あ、こら。
+player: おい、ぐるぐる回るな。リードが——
+mea casual_sad: 足、からまった。動けない。
+player: 動くなよ、倒れる。
+mea casual_normal: ……お兄さん、近い。
+player: すずに言ってくれ。
+suzu normal: ぶふっ。
+mea casual_smile: 今のすずの顔。わざとやった顔だよ。
+player: 犬の顔まで読めるのか。
+mea casual_smile: うん。すず、ほめてほしいって。……めあも、ちょっとだけ、ありがとうって思ってる。
+
+=== mea_39 ドライヤー
+req: couple_mea
+---
+@mea_room
+mea casual_smile: お兄さん、ドライヤー、お願いしていい？
+player: 自分でやらないのか。
+mea casual_normal: お屋敷では、ずっと人の髪をやる係だったの。一回、やってもらう側になってみたくて。
+player: 下手でも文句言うなよ。
+~
+mea casual_smile: あったかい。
+player: 熱くないか。
+mea casual_normal: ちょうどいい。……メイドなのに、してもらう側って、変な感じ。
+player: もうメイドじゃなくていいだろ。ここ、めあの部屋なんだから。
+mea casual_normal: そっか。そうだね。
+mea casual_smile: じゃあ、来週もお願いしていい？
+player: 来週もか。
+mea casual_smile: 再来週も。
+
+=== mea_40 お母さんに紹介
+req: couple_mea
+forb: mea_discharge
+---
+@hospital_room
+mea_mother smile: あら、愛。そちらの方は？
+mea casual_normal: えっと、この人は、その……
+player: どうも。
+mea casual_forced: か、彼氏。
+mea_mother smile: まあ。
+mea casual_sad: お、お茶買ってくる。
+player: あ、おい。
+mea_mother smile: 逃げちゃった。あの子、昔からああなの。うれしいことがあると、どこかに隠れちゃう。
+player: 知りませんでした。
+mea_mother normal: 人の顔ばかり見て、自分のことは後回しにする子だから。あなたの前では、そうじゃないといいんだけど。
+player: たぶん、大丈夫です。さっき、すごい顔してましたから。
+mea_mother smile: ふふ。そうね。
+
+=== mea_23 今のデート：河原
+place: riverbank
+dialogue: dlg_mea_date_river

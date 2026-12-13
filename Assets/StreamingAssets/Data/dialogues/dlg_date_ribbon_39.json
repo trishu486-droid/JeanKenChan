@@ -1,0 +1,93 @@
+{
+  "id": "dlg_date_ribbon_39",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "手首、もうやっていいのか。",
+      "background": "game_center",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "右だけなら、いいって。"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "左は？"
+    },
+    {
+      "id": "n4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "だから、左は、あなた。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "2人で1台か。"
+    },
+    {
+      "id": "n6",
+      "timePass": "crash"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "腕、当たる。"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "当たらないと、届かない。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "左のノーツ、速すぎだろ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "遅れてる。半拍。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "分かってる。"
+    },
+    {
+      "id": "n12",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "でも、さっきより合ってる。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "りぼん、楽しそうだな。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。ひとりより、いい。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "スコアは、ひどいけどな。"
+    },
+    {
+      "id": "n16",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "ランキングには、載せない。"
+    }
+  ]
+}

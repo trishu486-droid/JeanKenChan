@@ -1,0 +1,83 @@
+{
+  "id": "dlg_date_mea_33",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "降ってきたな。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "夕立だ。お兄さん、傘ある？"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "折りたたみが1本だけ。"
+    },
+    {
+      "id": "n4",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "じゃあ、入れて。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "せまいぞ。肩、濡れる。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "くっついたほうが、濡れないでしょ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "……近い。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "近くないと、入らないもん。"
+    },
+    {
+      "id": "n9",
+      "timePass": true
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お兄さん、右の肩、びしょびしょ。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "気のせいだ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "傘、めあのほうに寄せてたでしょ。見てたよ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "読むなよ、そういうの。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "読まなくても分かるよ。……ありがと。"
+    }
+  ]
+}

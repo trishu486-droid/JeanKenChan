@@ -12,13 +12,11 @@
     "spots": [
       {
         "place": "game_center",
-        "dialogueId": "dlg_ribbon_date_gc",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "riverbank",
-        "dialogueId": "dlg_ribbon_date_river",
         "affection": 4,
         "exp": 8
       }
@@ -36,7 +34,6 @@
     "spots": [
       {
         "place": "denkigai",
-        "dialogueId": "dlg_run_date_denkigai",
         "affection": 4,
         "exp": 8
       }
@@ -55,25 +52,21 @@
     "spots": [
       {
         "place": "anime_shop",
-        "dialogueId": "dlg_nana_date_shop",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "riverbank",
-        "dialogueId": "dlg_nana_date_river",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "street_square",
-        "dialogueId": "dlg_nana_date_square",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "maid_cafe",
-        "dialogueId": "dlg_nana_date_maid",
         "affection": 4,
         "exp": 8,
         "requiredFlags": [
@@ -94,19 +87,16 @@
     "spots": [
       {
         "place": "denkigai",
-        "dialogueId": "dlg_mea_date_denkigai",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "riverbank",
-        "dialogueId": "dlg_mea_date_river",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "street_square",
-        "dialogueId": "dlg_mea_date_square",
         "affection": 4,
         "exp": 8
       }
@@ -124,19 +114,16 @@
     "spots": [
       {
         "place": "denkigai",
-        "dialogueId": "dlg_inoue_date_denkigai",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "riverbank",
-        "dialogueId": "dlg_inoue_date_river",
         "affection": 4,
         "exp": 8
       },
       {
         "place": "family_restaurant",
-        "dialogueId": "dlg_inoue_date_family",
         "affection": 4,
         "exp": 8
       }

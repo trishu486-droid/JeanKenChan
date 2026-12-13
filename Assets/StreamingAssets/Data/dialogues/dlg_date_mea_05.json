@@ -1,0 +1,81 @@
+{
+  "id": "dlg_date_mea_05",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "あれ、もう暗い。",
+      "background": "denkigai_night",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "ほんとだ。ゲーム屋で、けっこう粘ったもんな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "お兄さん、今何時？"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "6時40分。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_forced",
+      "text": "やば。7時までに帰らないと。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "門限か？"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お屋敷の決まり。1分でも遅れたら、ご主人様が……ううん、なんでもない。走ろ。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "はあ、はあ……間に合うか？",
+      "background": "street_square",
+      "transition": "dash"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "電車、あと2分。ぎりぎりセーフ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "毎回、こんなに走ってるのか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "今日が楽しかったから、忘れてただけ。いつもは、ちゃんと時計見てるもん。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "じゃあね、お兄さん。また走ろうね。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "次は、俺が時計見とくよ。"
+    }
+  ]
+}

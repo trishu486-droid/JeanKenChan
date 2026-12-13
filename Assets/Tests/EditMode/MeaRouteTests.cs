@@ -144,7 +144,7 @@ namespace JeanKenChan.Tests
         public void 四週目からデンキ街のデートでヘビーラブをもらう()
         {
             var session = MeaSession(21, 30, "lime_mea");
-            Assert.That(DateAt(session.ReadyToAct(), "denkigai").Event, Is.Null, "3週目まではふつうのデート");
+            Assert.That(DateAt(session.ReadyToAct(), "denkigai").RouteEvent, Is.Null, "3週目まではふつうのデート");
             NextDay(session, 22);
             var charm = DateAt(session.ReadyToAct(), "denkigai");
             Assert.That(charm.Event.Id, Is.EqualTo("ev_mea_charm"));

@@ -1,0 +1,113 @@
+{
+  "id": "dlg_date_nana_31",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "お兄さん。来てくれたんだ。",
+      "background": "hospital_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "外出許可、出なかったって聞いたから。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "熱があったから。もう下がったのに。"
+    },
+    {
+      "id": "n4",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "ねえ。中庭、行こ。夜の中庭。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "夜は出ちゃだめなんじゃないのか。"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "だから、こっそり。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "見て。ここ、夜は星が見えるの。",
+      "background": "hospital_room"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "病院の中なのに、静かだな。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "hospital_serious",
+      "text": "しっ。足音。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "看護師さんか。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "こっち。植え込みの陰。"
+    },
+    {
+      "id": "n12",
+      "timePass": true
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……近いな。"
+    },
+    {
+      "id": "n14",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "しゃべっちゃだめ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n16",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "お兄さんの心臓の音、聞こえる。"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "なーちゃんのも聞こえるぞ。"
+    },
+    {
+      "id": "n18",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "……行ったみたい。"
+    },
+    {
+      "id": "n19",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "ねえ。もうちょっと、ここにいよ。"
+    }
+  ]
+}

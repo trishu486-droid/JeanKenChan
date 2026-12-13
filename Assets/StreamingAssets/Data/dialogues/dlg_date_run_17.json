@@ -1,0 +1,74 @@
+{
+  "id": "dlg_date_run_17",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "お昼、作ってきた。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "え、弁当？"
+    },
+    {
+      "id": "n3",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "1人分も2人分も、手間は一緒だから。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "……かわいすぎないか、これ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "そう？　ふつうだよ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "タコのウインナーに目がついてる。卵焼き、ハートになってるし。"
+    },
+    {
+      "id": "n7",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "キャラ弁じゃないよ。ふつう。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "これがふつうなら、俺の弁当は何なんだ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "食べて。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "……うまい。"
+    },
+    {
+      "id": "n11",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "よかった。"
+    },
+    {
+      "id": "n12",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "人に作ったの、はじめて。"
+    }
+  ]
+}
