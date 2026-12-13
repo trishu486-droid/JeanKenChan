@@ -122,6 +122,28 @@ namespace JeanKenChan.Game.Dev
                 {
                     battle?.DevFinish(step == "w");
                 }
+                else if ((step.StartsWith("af", StringComparison.Ordinal) && int.TryParse(step.Substring(2), out var advanceFrames)) ||
+                         (step.StartsWith("f", StringComparison.Ordinal) && int.TryParse(step.Substring(1), out advanceFrames)))
+                {
+                    // 1コマずつ続けて撮る（af60 ＝ 会話を1つ進めてから60コマ、f60 ＝ そのまま60コマ）。一瞬だけ出るものを探す用（handoff 67）。
+                    // 撮るのに時間がかかっても動きが飛ばないように、そのあいだは1コマを1/30秒として進める
+                    if (step[0] == 'a')
+                    {
+                        screen?.Advance();
+                    }
+
+                    Time.captureDeltaTime = 1f / 30f;
+                    for (var frame = 0; frame < advanceFrames; frame++)
+                    {
+                        yield return new WaitForEndOfFrame();
+                        var frameTexture = ScreenCapture.CaptureScreenshotAsTexture();
+                        File.WriteAllBytes(Path.Combine(Folder, "shot_" + i.ToString("00") + "_f" + frame.ToString("000") + ".png"), frameTexture.EncodeToPNG());
+                        Destroy(frameTexture);
+                        yield return null;
+                    }
+
+                    Time.captureDeltaTime = 0f;
+                }
                 else if (step == "anyloss" && loop != null)
                 {
                     loop.DevAnyLossIsGameOver = true;

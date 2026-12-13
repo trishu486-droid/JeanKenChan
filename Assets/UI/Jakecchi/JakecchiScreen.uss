@@ -674,18 +674,19 @@
 
 /* ---- ジャケッチの案内（チュートリアル。会話のノードの "jakecchiGuide"。2026-12-07） ----
    上の題字の右に吹き出し（バトルの案内と同じ形）。やってほしいところは脈打つ。 */
+/* 「ジャケッチ」の見出しと「メモリ」のあいだに収める（右下の「会心」にかからない高さ。2026-12-13 に横を広げた） */
 .jk-guide-bubble {
     position: absolute;
     left: 680px;
-    top: 20px;
-    width: 760px;
-    height: 150px;
+    top: 14px;
+    width: 860px;
+    height: 142px;
 }
 
 .jk-guide-texts {
     position: absolute;
     left: 232px;
-    right: 20px;
+    right: 30px;
     top: 0;
     bottom: 0;
     justify-content: center;
@@ -717,12 +718,13 @@
     color: rgb(76, 214, 106);
 }
 
+/* やってほしい所の脈打ち。大きさを変えると、となりの行や外の枠からはみ出すので、明るさだけで脈打つ（2026-12-13。handoff 67） */
 .jk-guide-pick {
-    transition-property: scale;
+    transition-property: opacity;
     transition-duration: 0.4s;
     transition-timing-function: ease-in-out-sine;
 }
 
 .jk-guide-pick.jk-guide-pulse {
-    scale: 1.06 1.06;
+    opacity: 0.72;
 }
