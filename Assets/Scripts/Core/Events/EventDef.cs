@@ -80,8 +80,17 @@ namespace JeanKenChan.Core.Events
     {
         public string Id { get; set; }
 
-        /// <summary>"romance" / "training" / "story" / "weapon" など。</summary>
+        /// <summary>
+        /// デートの小さいイベントの種類（2026-12-13）。ルートの話とは別に、デートのたびに1つずつランダムに出る。
+        /// 1週間に <see cref="Progress.GameRules.DateSubPerWeek"/> 回まで（くりこしあり）。くわしくは docs/data-format.md。
+        /// </summary>
+        public const string DateSubType = "dateSub";
+
+        /// <summary>"romance" / "training" / "story" / "weapon" / "dateSub" など。</summary>
         public string Type { get; set; }
+
+        /// <summary>デートの小さいイベントか（<see cref="DateSubType"/>）。</summary>
+        public bool IsDateSub => Type == DateSubType;
 
         /// <summary>恋愛イベントの対象ヒロインID。</summary>
         public string Heroine { get; set; }

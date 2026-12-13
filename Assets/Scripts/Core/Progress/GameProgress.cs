@@ -49,6 +49,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>発生済みのイベントID。1回限りのイベントの再発生を防ぐ。</summary>
         public HashSet<string> FiredEventIds { get; } = new HashSet<string>(StringComparer.Ordinal);
 
+        /// <summary>
+        /// デートの小さいイベントを出せた週（"ヒロインID:週"。週は <see cref="GameCalendar.Week"/>）。
+        /// その子とデートでき、出せる話が1つでもあった週が入る。週の数 × 週の回数 − 見た数が、今出せる回数。
+        /// </summary>
+        public HashSet<string> DateSubWeeks { get; } = new HashSet<string>(StringComparer.Ordinal);
+
         /// <summary>ヒロインごとの好感度。</summary>
         public Dictionary<string, int> Affection { get; } = new Dictionary<string, int>(StringComparer.Ordinal);
 

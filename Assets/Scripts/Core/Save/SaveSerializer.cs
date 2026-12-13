@@ -52,6 +52,7 @@ namespace JeanKenChan.Core.Save
                 { "stats", JsonValue.NewObject(stats0) },
                 { "flags", StringArray(progress.Flags) },
                 { "firedEvents", StringArray(progress.FiredEventIds) },
+                { "dateSubWeeks", StringArray(progress.DateSubWeeks) },
                 { "affection", IntMap(progress.Affection) },
                 { "affectionUnlocked", StringArray(progress.AffectionUnlocked) },
                 { "ownedWeapons", StringArray(progress.OwnedWeaponIds) },
@@ -131,6 +132,7 @@ namespace JeanKenChan.Core.Save
 
             AddAll(JsonFields.StringList(root, "flags", path), progress.Flags);
             AddAll(JsonFields.StringList(root, "firedEvents", path), progress.FiredEventIds);
+            AddAll(JsonFields.StringList(root, "dateSubWeeks", path), progress.DateSubWeeks);
             AddAll(JsonFields.StringList(root, "affectionUnlocked", path), progress.AffectionUnlocked);
             AddAll(JsonFields.StringList(root, "ownedWeapons", path), progress.OwnedWeaponIds);
             AddAll(JsonFields.StringList(root, "zukan", path), progress.ZukanWeaponIds);

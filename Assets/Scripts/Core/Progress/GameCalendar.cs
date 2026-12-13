@@ -47,6 +47,9 @@ namespace JeanKenChan.Core.Progress
         /// <summary>曜日。0=月 … 6=日。1日目の曜日は <see cref="GameRules.StartWeekday"/>。</summary>
         public int Weekday => (Day - 1 + _rules.StartWeekday % 7 + 7) % 7;
 
+        /// <summary>何週目か。0 から（1〜7日目が 0）。デートの小さいイベントの数え方に使う。</summary>
+        public int Week => (Day - 1) / 7;
+
         /// <summary>曜日の1文字（月〜日）。</summary>
         public string WeekdayLabel => "月火水木金土日".Substring(Weekday, 1);
 

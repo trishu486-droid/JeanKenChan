@@ -52,6 +52,12 @@ namespace JeanKenChan.Core.Progress
         /// <summary>「休む」で戻る体力（1日の行動を使う）。夜に寝るだけでは戻らない。</summary>
         public int RestStamina { get; set; } = 50;
 
+        /// <summary>
+        /// デートの小さいイベント（"type": "dateSub"）が1週間に出る数（2026-12-13・本人）。
+        /// 出せなかった週の分は次の週へくりこす。その子とのデートで出せる話が1つも無かった週は数えない。
+        /// </summary>
+        public int DateSubPerWeek { get; set; } = 4;
+
         /// <summary>好感度の上限。メーターの満タン。</summary>
         public int AffectionMax { get; set; } = 100;
 

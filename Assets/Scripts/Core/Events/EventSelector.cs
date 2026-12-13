@@ -72,7 +72,7 @@ namespace JeanKenChan.Core.Events
             var matched = new List<EventDef>();
             foreach (var def in _events)
             {
-                if (def != null && def.Timing == EventTiming.Date && def.Heroine == heroine && def.Place == place &&
+                if (def != null && def.Timing == EventTiming.Date && !def.IsDateSub && def.Heroine == heroine && def.Place == place &&
                     Matches(def, place, progress))
                 {
                     matched.Add(def);
@@ -81,6 +81,30 @@ namespace JeanKenChan.Core.Events
 
             matched.Sort((a, b) => Compare(a, b, progress));
             return matched.Count > 0 ? matched[0] : null;
+        }
+
+        /// <summary>
+        /// その子とその行き先で、今出せるデートの小さいイベント（<see cref="EventDef.IsDateSub"/>）。
+        /// 場所の決まっていないもの（place なし）は、どの行き先でも出せる。並びは events.json の順。
+        /// </summary>
+        public List<EventDef> DateSubCandidates(string heroine, string place, GameProgress progress)
+        {
+            if (progress == null)
+            {
+                throw new ArgumentNullException(nameof(progress));
+            }
+
+            var matched = new List<EventDef>();
+            foreach (var def in _events)
+            {
+                if (def != null && def.IsDateSub && def.Timing == EventTiming.Date && def.Heroine == heroine &&
+                    Matches(def, place, progress))
+                {
+                    matched.Add(def);
+                }
+            }
+
+            return matched;
         }
 
         public bool Matches(EventDef def, string place, GameProgress progress)

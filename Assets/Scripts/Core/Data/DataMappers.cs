@@ -367,6 +367,12 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"battleMusic\" はバトルのあるイベントにだけ書けます。", itemPath);
             }
 
+            if (def.IsDateSub && (def.Timing != EventTiming.Date || def.Heroine == null || def.Repeatable || def.HasBattle))
+            {
+                throw new DataLoadException(
+                    "デートの小さいイベント（\"type\": \"dateSub\"）は \"timing\": \"date\" と \"heroine\" が要ります（くり返し・バトルは無し）。", itemPath);
+            }
+
             if (def.PlayAs != null && !def.HasBattle)
             {
                 throw new DataLoadException("\"playAs\" はバトルのあるイベントにだけ書けます。", itemPath);

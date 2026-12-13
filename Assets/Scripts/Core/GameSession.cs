@@ -286,6 +286,7 @@ namespace JeanKenChan.Core
             }
 
             Phase = start.SkipsAction ? DayPhase.AfterAction : DayPhase.Action;
+            NoteDateSubWeeks();
             return start;
         }
 
@@ -297,6 +298,7 @@ namespace JeanKenChan.Core
         {
             RequirePhase(DayPhase.BeforeAction, "ResumeAtAction");
             Phase = DayPhase.Action;
+            NoteDateSubWeeks();
         }
 
         /// <summary>
@@ -602,11 +604,20 @@ namespace JeanKenChan.Core
             }
 
             var place = Database.Place(placeId);
+            NoteDateSubWeeks();
             var def = _selector.SelectDate(heroineId, placeId, Progress);
             VisitResult result;
             if (def != null)
             {
                 result = RunEvent(def, place);
+            }
+            else if ((def = PickDateSub(heroineId, placeId)) != null)
+            {
+                // 小さいイベント：会話のほかに、ふつうのデートと同じ好感度・経験値・体力も入る
+                result = RunEvent(def, place);
+                result.DateSpot = spot;
+                EffectsApplier.Apply(DateEffects(heroineId, spot), Progress, result.EventOutcome);
+                result.UnlockedWeaponList.AddRange(WeaponUnlockService.GrantByLevel(Database.WeaponList, Progress));
             }
             else
             {
@@ -624,6 +635,97 @@ namespace JeanKenChan.Core
             result.DateHeroine = heroineId;
             FinishAction(result);
             return result;
+        }
+
+        /// <summary>
+        /// その子とのデートで、今出せる小さいイベントの残りの回数（2026-12-13）。
+        /// 出せる話のあった週の数 × <see cref="GameRules.DateSubPerWeek"/> − もう見た数。
+        /// </summary>
+        public int DateSubCredit(string heroineId)
+        {
+            NoteDateSubWeeks();
+            var weeks = 0;
+            var prefix = heroineId + ":";
+            foreach (var key in Progress.DateSubWeeks)
+            {
+                if (key.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    weeks++;
+                }
+            }
+
+            var seen = 0;
+            foreach (var def in Database.EventList)
+            {
+                if (def.IsDateSub && def.Heroine == heroineId && Progress.FiredEventIds.Contains(def.Id))
+                {
+                    seen++;
+                }
+            }
+
+            return Math.Max(0, weeks * Calendar.Rules.DateSubPerWeek - seen);
+        }
+
+        /// <summary>
+        /// 今日、デートに誘える子のうち、小さいイベントを出せる子の今週を「出せた週」に入れる。
+        /// 電話に出ない・会えないなどのイベントが起きる日や、出せる話が1つも無い日は入れない
+        /// （話の時期が合わない週は、くりこさない）。
+        /// </summary>
+        private void NoteDateSubWeeks()
+        {
+            if (Phase != DayPhase.Action && Phase != DayPhase.AfterAction)
+            {
+                return;
+            }
+
+            foreach (var date in AvailableDates())
+            {
+                var key = date.Heroine + ":" + Calendar.Week;
+                if (Progress.DateSubWeeks.Contains(key) || _selector.SelectDate(date.Heroine, null, Progress) != null)
+                {
+                    continue;
+                }
+
+                foreach (var spot in AvailableDateSpots(date))
+                {
+                    if (_selector.DateSubCandidates(date.Heroine, spot.Place, Progress).Count > 0)
+                    {
+                        Progress.DateSubWeeks.Add(key);
+                        break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 小さいイベントを1つ選ぶ。残りの回数が無ければ null（汎用のデート）。
+        /// 優先度の高いもの → その行き先だけの話 → 残りからランダム、の順。
+        /// </summary>
+        private EventDef PickDateSub(string heroineId, string placeId)
+        {
+            var candidates = _selector.DateSubCandidates(heroineId, placeId, Progress);
+            if (candidates.Count == 0 || DateSubCredit(heroineId) <= 0)
+            {
+                return null;
+            }
+
+            var best = new List<EventDef>();
+            foreach (var def in candidates)
+            {
+                if (best.Count == 0 || Rank(def) > Rank(best[0]))
+                {
+                    best.Clear();
+                    best.Add(def);
+                }
+                else if (Rank(def) == Rank(best[0]))
+                {
+                    best.Add(def);
+                }
+            }
+
+            return best[_random.NextInt(best.Count)];
+
+            long Rank(EventDef def) => (long)def.Priority * 2 + (def.Place != null ? 1 : 0);
         }
 
         private DateDef RequireDate(string heroineId)
