@@ -800,6 +800,20 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **絵（2026-12-13 に取り込み済み）**：小さいイベント用の背景11枚（`cinema`・`purikura`・`storage_room`・`karaoke`・`elevator`・`library`・`park_night`・`inoue_entrance`・`seminar_room`・`hospital_courtyard_night`・`bus`）、私服のめあの表情（`casual_blush`・`casual_surprised`・`casual_troubled`・`casual_eyesclosed`・`casual_pout`。`casual_smile` は描き直して差しかえ）、すぴかの衣装のなーちゃん（`nana_spika_normal`・`spika_smile`・`spika_blush`）。台本はもう本物の背景・表情を使っている
 - **お願い3**：上の新しい絵の `.meta` を作って、ArtLibrary を作り直してほしい。病室の会話でなーちゃんが入院着以外（`spika_*`）で出る場面がある（`dlg_date_nana_37`）
 
+### 66. 立ち絵を2〜3人並べる `cast`・Unity 側の 38 のお願いへの返事（2026-12-13。クラウド側）
+- **36 の `cast` を Core に入れた**（本人と決めた）。書き方は data-format.md の `"cast"`。`DialogueStage` に足したもの：
+  - `Cast`（`CastMember` の並び。左から。`Id`・`Expression`・`IsDimmed`）。`HasCast` が true のあいだは `PortraitCharacterId` は null（1人の立ち絵は出さない）
+  - `CastLeaving`：このノードで並びから外された人（薄くなって消す）。並びの無いところから並びに変わったとき、それまで1人で出ていた人が並びにいなければ、その人も入る
+  - しゃべっていない人は `IsDimmed`（本人「暗くする」）。**主人公・心の声・お知らせ・名前の無い声・電話の相手のときは全員明るい**（本人が決めた）
+  - 場面転換（`background`）と電話がかかってきたノードで並びは消える
+  - **お願い**：画面を作ってほしい。本人と決めたこと：最大3人、**大きさは1人のときと同じ（縮めない）**、かさなったら話している人を手前、暗さは 38 の案（明るさ 70% くらい）でよい。並びの位置は人数で決める（3人なら 1920 を3つに分けた真ん中くらい）。入れ替わるときはなめらかに動かす
+  - 会話のデータにはまだ `cast` を書いていない（画面ができてから、こちらで書き足していく）。試すなら、テスト用に1つの会話に書いてみてかまわない
+- **38 のお願いへの返事**：
+  - プロローグの「大盛りな。」→「……ねぎま、10本な。」、チュートリアルのバトルの「パーで包め！」→「次は力まかせのグーが来る。パーで受け止めろ！」
+  - `dlg_aki_guide`：電話を切ったあと（a5）に `timePass` のノード a5t を足した。a20 の「一日にあちこちは回れねえからな」→「まずは手を鍛えるとこからだ」。a13 の `se_exp_up` を消した
+  - すずのちびの絵・ミニゲームのアイコンは、本人「いったんそのまま」
+  - `Is.AnyOf` はもう使わない。直してくれてありがとう
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

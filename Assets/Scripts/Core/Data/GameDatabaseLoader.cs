@@ -379,6 +379,18 @@ namespace JeanKenChan.Core.Data
                                    " が characters.json にいません。");
                     }
 
+                    if (node.Cast != null)
+                    {
+                        foreach (var member in node.Cast)
+                        {
+                            if (!database.Characters.ContainsKey(member))
+                            {
+                                errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の並び（cast）の " + member +
+                                           " が characters.json にいません。");
+                            }
+                        }
+                    }
+
                     if (node.HasMinigame && !database.Minigames.ContainsKey(node.Minigame))
                     {
                         errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " のミニゲーム " + node.Minigame +

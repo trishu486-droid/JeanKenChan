@@ -94,6 +94,16 @@ namespace JeanKenChan.Core.Dialogue
         public const string CallEnd = "end";
 
         /// <summary>
+        /// 立ち絵を並べる人（左から。最大 <see cref="MaxCast"/> 人。2026-12-13）。null なら直前の並びのまま。
+        /// 空の並びなら、並びをやめて今までどおり1人ずつ（話した人を真ん中）に戻る。
+        /// 並びから外された人は、少しずつ薄くなって消える（立ち去る）。
+        /// </summary>
+        public IReadOnlyList<string> Cast { get; set; }
+
+        /// <summary>並べられる人数。</summary>
+        public const int MaxCast = 3;
+
+        /// <summary>
         /// ジャケッチの案内（"jakecchiGuide"。2026-12-07）。空でなければ、このノードのセリフから進めたところでジャケッチが開き、
         /// 吹き出しで1歩ずつ操作してもらう。全部済んでジャケッチをとじたら、会話の次のノードへ進む。
         /// </summary>

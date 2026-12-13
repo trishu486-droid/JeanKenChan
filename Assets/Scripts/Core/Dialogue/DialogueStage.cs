@@ -14,7 +14,30 @@ namespace JeanKenChan.Core.Dialogue
     /// - 立ち絵を出さない人（<see cref="HasNoPortrait"/>。元カノ）が話すときは、立ち絵を消して名前と文だけ出す
     /// - LIME の電話（ノードの <see cref="DialogueNode.Call"/>）：かかってきたら立ち絵を消し、電話の相手が話しても立ち絵は出さない。
     ///   相手の表情はスマホのアイコン（<see cref="CallerExpression"/>）に出す。"end" のノードで切れる
+    /// - 並び（ノードの <see cref="DialogueNode.Cast"/>。2026-12-13）：書いたノードから、左から最大3人を並べる（<see cref="Cast"/>）。
+    ///   並んでいる人が話すと、その人だけ明るく、ほかの人は少し暗く（<see cref="CastMember.IsDimmed"/>）。
+    ///   主人公・心の声・お知らせ・名前の無い声・電話の相手のときは、全員ふつうの明るさ。
+    ///   並びから外された人は <see cref="CastLeaving"/> に入る（薄くなって消える）。場面転換と電話で並びは消える。
+    ///   並んでいない人が話したら、並びをやめて今までどおりその人1人を出す（台本の書きもれ。テストで見つける）
     /// </summary>
+    /// <summary>並んでいる1人。</summary>
+    public sealed class CastMember
+    {
+        public CastMember(string id, string expression, bool isDimmed)
+        {
+            Id = id;
+            Expression = expression;
+            IsDimmed = isDimmed;
+        }
+
+        public string Id { get; }
+
+        public string Expression { get; }
+
+        /// <summary>しゃべっていないので少し暗くする。</summary>
+        public bool IsDimmed { get; }
+    }
+
     public sealed class DialogueStage
     {
         public const string PlayerId = "player";
@@ -43,6 +66,19 @@ namespace JeanKenChan.Core.Dialogue
 
         /// <summary>立ち絵を出している登場キャラ。まだ誰も出ていなければ null。</summary>
         public string PortraitCharacterId { get; private set; }
+
+        /// <summary>並び（左から）。並べていないときは空（立ち絵は <see cref="PortraitCharacterId"/> の1人）。</summary>
+        public IReadOnlyList<CastMember> Cast => _cast;
+
+        public bool HasCast => _cast.Count > 0;
+
+        /// <summary>このノードで並びから外された人（薄くなって消える）。</summary>
+        public IReadOnlyList<string> CastLeaving { get; private set; } = Array.Empty<string>();
+
+        /// <summary>並んでいない人が話したので、並びをやめた（台本の書きもれ）。</summary>
+        public bool CastBroken { get; private set; }
+
+        private List<CastMember> _cast = new List<CastMember>();
 
         /// <summary>立ち絵の表情。</summary>
         public string PortraitExpression { get; private set; }
@@ -80,6 +116,8 @@ namespace JeanKenChan.Core.Dialogue
             PlayerFaceExpression = null;
             CallStarted = false;
             CallEnded = false;
+            CastLeaving = Array.Empty<string>();
+            CastBroken = false;
 
             if (node.Call == DialogueNode.CallEnd)
             {
@@ -98,12 +136,36 @@ namespace JeanKenChan.Core.Dialogue
                 ClearPortrait();
             }
 
+            if (node.Cast != null)
+            {
+                SetCast(node.Cast);
+            }
+
             if (SpeakerId == null)
             {
+                LightAll();
                 return;
             }
 
             var expression = ResolveExpression(SpeakerId, node.Expression);
+            if (HasCast && !HasNoPortrait(SpeakerId))
+            {
+                if (SpeakerId == PlayerId || SpeakerId == CallerId || IsVoice(SpeakerId))
+                {
+                    LightAll();
+                }
+                else if (IndexInCast(SpeakerId) >= 0)
+                {
+                    LightOnly(SpeakerId);
+                    return;
+                }
+                else
+                {
+                    CastBroken = true;
+                    _cast = new List<CastMember>();
+                }
+            }
+
             if (SpeakerId == PlayerId)
             {
                 PlayerFaceExpression = expression;
@@ -144,11 +206,86 @@ namespace JeanKenChan.Core.Dialogue
             CallEnded = true;
         }
 
-        /// <summary>立ち絵を消す（場面転換など）。表情の記憶は残す。</summary>
+        /// <summary>立ち絵を消す（場面転換など）。並びも消す。表情の記憶は残す。</summary>
         public void ClearPortrait()
         {
             PortraitCharacterId = null;
             PortraitExpression = null;
+            _cast = new List<CastMember>();
+        }
+
+        private void SetCast(IReadOnlyList<string> ids)
+        {
+            var leaving = new List<string>();
+            foreach (var member in _cast)
+            {
+                if (!Contains(ids, member.Id))
+                {
+                    leaving.Add(member.Id);
+                }
+            }
+
+            if (_cast.Count == 0 && PortraitCharacterId != null && !Contains(ids, PortraitCharacterId))
+            {
+                leaving.Add(PortraitCharacterId);
+            }
+
+            CastLeaving = leaving;
+            _cast = new List<CastMember>();
+            foreach (var id in ids)
+            {
+                _cast.Add(new CastMember(id, ResolveExpression(id, null), false));
+            }
+
+            if (_cast.Count > 0)
+            {
+                PortraitCharacterId = null;
+                PortraitExpression = null;
+            }
+        }
+
+        private void LightAll()
+        {
+            for (var i = 0; i < _cast.Count; i++)
+            {
+                _cast[i] = new CastMember(_cast[i].Id, _cast[i].Expression, false);
+            }
+        }
+
+        private void LightOnly(string speakerId)
+        {
+            for (var i = 0; i < _cast.Count; i++)
+            {
+                var id = _cast[i].Id;
+                var expression = id == speakerId ? ResolveExpression(id, null) : _cast[i].Expression;
+                _cast[i] = new CastMember(id, expression, id != speakerId);
+            }
+        }
+
+        private int IndexInCast(string id)
+        {
+            for (var i = 0; i < _cast.Count; i++)
+            {
+                if (_cast[i].Id == id)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        private static bool Contains(IReadOnlyList<string> ids, string id)
+        {
+            foreach (var item in ids)
+            {
+                if (item == id)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private string ResolveExpression(string characterId, string requested)

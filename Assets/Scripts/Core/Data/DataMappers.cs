@@ -847,9 +847,31 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("\"jakecchiGuide\" は選択肢のあるノードには書けません。", itemPath + " ノード \"" + nodeId + "\"");
                 }
 
+                IReadOnlyList<string> cast = null;
+                if (nodeJson.TryGet("cast", out var castJson) && !castJson.IsNull)
+                {
+                    cast = JsonFields.StringList(nodeJson, "cast", itemPath);
+                    if (cast.Count > DialogueNode.MaxCast)
+                    {
+                        throw new DataLoadException("\"cast\" に並べられるのは " + DialogueNode.MaxCast + " 人までです。", itemPath + " ノード \"" + nodeId + "\"");
+                    }
+                    if (new HashSet<string>(cast).Count != cast.Count)
+                    {
+                        throw new DataLoadException("\"cast\" に同じ人が2回あります。", itemPath + " ノード \"" + nodeId + "\"");
+                    }
+                    foreach (var member in cast)
+                    {
+                        if (member == DialogueStage.PlayerId || DialogueStage.IsVoice(member) || DialogueStage.HasNoPortrait(member))
+                        {
+                            throw new DataLoadException("\"cast\" に立ち絵の無い人（" + member + "）は書けません。", itemPath + " ノード \"" + nodeId + "\"");
+                        }
+                    }
+                }
+
                 nodes.Add(new DialogueNode
                 {
                     JakecchiGuide = jakecchiGuide,
+                    Cast = cast,
                     Id = nodeId,
                     Speaker = JsonFields.OptionalString(nodeJson, "speaker", itemPath),
                     IsNotice = isNotice,
