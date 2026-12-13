@@ -797,7 +797,8 @@ if (!end.HasNextDay) { 夏休みおわり }
 - **Core の動き**：`GoOnDate` は、ルートのデートのイベント → 小さいイベント → ふつうのデート の順。小さいイベントのときも `Event` と `Dialogue` が入る（`DateSpot` も入る。好感度・経験値・体力は、ふつうのデートと同じだけ入る）。ルートの話かどうかは `VisitResult.RouteEvent`（小さいイベントなら null）。残りの回数は `GameSession.DateSubCredit(子)`（出すかどうかは自由。出すなら、デートの行き先選びの横など）
 - **お願い1**：`dates.json` の行き先から、決まった会話（`dialogueId`）を全部外した。ふつうのデートは**会話なし**になるので、会話の欄に一言のお知らせを出してほしい（例：「めあと河原で、のんびり過ごした。」のあとに、好感度・経験値の行）。文は Unity 側で決めてよい（「〈子〉と〈行き先〉で過ごした。」くらいの、短いお知らせの言い方で）
 - **お願い2**：新しい会話の `.meta` を作ってほしい（`dialogues/dlg_date_*.json` が72本。ほかに `dlg_rui_date1`・`dlg_rui_talk`・`dlg_inoue_sweets` を OnHold から戻した。.meta ごと戻してある）。外した会話7本は `DevTools/OnHold/date_spot_dialogues/` に移した（.meta ごと）
-- 背景は今ある絵で代わりにしている（映画館・プリクラ・倉庫など12種類は、まだ絵が無い。`DevTools/DateSubs/bg_needed.md`）。絵ができたら、こちらで差しかえる
+- **絵（2026-12-13 に取り込み済み）**：小さいイベント用の背景11枚（`cinema`・`purikura`・`storage_room`・`karaoke`・`elevator`・`library`・`park_night`・`inoue_entrance`・`seminar_room`・`hospital_courtyard_night`・`bus`）、私服のめあの表情（`casual_blush`・`casual_surprised`・`casual_troubled`・`casual_eyesclosed`・`casual_pout`。`casual_smile` は描き直して差しかえ）、すぴかの衣装のなーちゃん（`nana_spika_normal`・`spika_smile`・`spika_blush`）。台本はもう本物の背景・表情を使っている
+- **お願い3**：上の新しい絵の `.meta` を作って、ArtLibrary を作り直してほしい。病室の会話でなーちゃんが入院着以外（`spika_*`）で出る場面がある（`dlg_date_nana_37`）
 
 ## 物語で決まったこと（要約）
 
