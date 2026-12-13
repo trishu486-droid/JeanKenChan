@@ -130,7 +130,8 @@ namespace JeanKenChan.Tests
             Assert.That(meet.Id, Is.EqualTo("ev_ribbon_meet"));
 
             var outcome = EventRunner.Apply(meet, progress);
-            Assert.That(outcome.UnlockedAffectionHeroine, Is.EqualTo("ribbon"));
+            // 好感度の画面には、好感度が初めて上がったときに出る（「追加されました」のお知らせは出さない。2026-12-13）
+            Assert.That(outcome.UnlockedAffectionHeroine, Is.Null);
             Assert.That(database.Dialogues.ContainsKey(outcome.DialogueId), Is.True);
         }
 

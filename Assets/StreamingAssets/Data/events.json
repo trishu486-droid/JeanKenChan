@@ -1792,7 +1792,6 @@
       "setFlags": [
         "met_ribbon"
       ],
-      "unlockAffectionMeter": "ribbon",
       "train": [
         {
           "exp": 2
@@ -2443,7 +2442,6 @@
       "setFlags": [
         "met_run"
       ],
-      "unlockAffectionMeter": "run",
       "train": [
         {
           "exp": 2
@@ -3018,7 +3016,6 @@
       "setFlags": [
         "met_inoue"
       ],
-      "unlockAffectionMeter": "inoue",
       "train": [
         {
           "exp": 2
@@ -3965,7 +3962,6 @@
       "setFlags": [
         "met_mea"
       ],
-      "unlockAffectionMeter": "mea",
       "train": [
         {
           "exp": 2

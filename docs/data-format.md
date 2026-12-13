@@ -83,7 +83,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
 - `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要
-- `unlockAffectionMeter` は好感度画面にその子を出す。書かなくても、**好感度が上がったときにメーターは開く**（2026-12-07）。開くのは攻略対象の5人（`GameRules.HeroineIds`）だけ。好感度が上がる前から画面に出したいときだけ書く
+- `unlockAffectionMeter` は好感度画面にその子を出す。書かなくても、**好感度が上がったときにメーターは開く**（2026-12-07）。開くのは攻略対象の5人（`GameRules.HeroineIds`）だけ。好感度が上がる前から画面に出したいときだけ書く。**今は使わない**（2026-12-13、本人「好感度が初めて上がったときに追加されればいい」。「好感度に〇〇が追加されました」のお知らせも出さない）
 - 好感度画面の名前は `characters.json` の名前、顔は `{id}_smile` の立ち絵。好感度が上がる子は `characters.json` にも入れる
 - 同じ条件が重なったときは `priority` の大きい順、同値なら ID 順（＝結果が再現する）
 - `byAffection: true`（`heroine` が要る）は、`priority` が同じ候補どうしを、その子の好感度が高い順に並べる。夏祭りのように「好感度がいちばん高い子と行く」場面に使う（2026-12-11）

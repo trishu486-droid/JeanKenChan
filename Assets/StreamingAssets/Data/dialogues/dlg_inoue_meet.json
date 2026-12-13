@@ -9,6 +9,8 @@
     {
       "id": "m2",
       "speaker": "player",
+      "background": "family_restaurant",
+      "transition": "dash",
       "text": "（あ。窓際の席、同じゼミの井上だ。ちゃんと話したこと、あんまりないけど）",
       "se": "se_cafe_door"
     },
