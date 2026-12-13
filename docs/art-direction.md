@@ -2869,6 +2869,118 @@ GPT（ChatGPT）で、1技ごとに新しいチャットにして送る（同じ
 
 白い背景で作る（取り込みで背景を消す）。ファイル名：UI/Charms/ab_champion.png
 
+#### たぬきゲームの顔：ちびを貼る・顔だけ・わざと歪に・小さい順（最後がたぬき）
+
+##### 1. 主人公
+
+貼るもの：主人公のちびキャラ（player_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the whole head is squashed wide and flat like a half-melted rice cake, the right side sagging lower than the left, with one big chunky tuft of black hair sticking up and leaning hard to one side. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a goofy, wide-open grin; his eyes stay completely hidden by his bangs. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（1番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/player/player_tanuki.png
+
+##### 2. りぼん
+
+貼るもの：りぼんのちびキャラ（ribbon_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: one ear cup of the big headphones has slipped down by her cheek and makes a thick bulge on that side only, and the cyan hair ribbon sticks up off-center on top as a big fat loop; the head itself leans about 20 degrees. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: puffed-out cheeks, sulky, eyes looking away. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（2番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/ribbon/ribbon_tanuki.png
+
+##### 3. めあ
+
+貼るもの：めあのちびキャラ（mea_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the two black twin tails with pink tips stick straight out sideways as thick chunky bundles at very different heights and lengths, one long and drooping, one short and perky, with the ribbon bows on them, making a wide crooked shape; keep the heart hair clip. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a cheeky wink with the tongue sticking out. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（3番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/mea/mea_tanuki.png
+
+##### 4. 井上
+
+貼るもの：井上のちびキャラ（inoue_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: a boxy, lopsided trapezoid: the black bob is cut flat and slanted on top, much wider on one side at the bottom than the other, and the black-rimmed glasses sit crooked on her face. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a deadpan, unimpressed stare with flat half-closed eyes. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（4番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/inoue/inoue_tanuki.png
+
+##### 5. るん
+
+貼るもの：るんのちびキャラ（run_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the head is stretched tall like an upside-down pear, and both pastel light-blue twin tails are clumped together into one heavy lump hanging down to one side; keep the tiny round mole just below the eye on the left side of the picture. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: an idol's sparkly smile that is clearly strained, one eye twitching. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（5番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/run/run_tanuki.png
+
+##### 6. なーちゃん
+
+貼るもの：なーちゃんのちびキャラ（nana_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the light brown side ponytail bursts out from one side as a huge fluffy lump almost as big as the face, tied with the big yellow scrunchie, with the sunflower hair clips poking out of the outline as round bumps. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a huge open-mouthed laugh, eyes squeezed shut. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（6番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/nana/nana_tanuki.png
+
+##### 7. あき
+
+貼るもの：あきのちびキャラ（aki_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the messy light brown hair is blown hard to one side like a strong wind hit it, making the head a long sideways blob, and the pen behind his ear sticks out of the outline as a short thick nub. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a tired, troubled half-smile with a sweat drop drawn inside the face. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（7番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/aki/aki_tanuki.png
+
+##### 8. しゃる
+
+貼るもの：しゃるのちびキャラ（shal_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the fluffy orange-brown hair puffs up into a huge, bumpy cloud shape much bigger than the face, with uneven round lumps all around the outline; keep the two colorful hair clips. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: excited, eyes wide and sparkling, mouth open as if shouting "look at this!". Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（8番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/shal/shal_tanuki.png
+
+##### 9. フライ
+
+貼るもの：フライのちびキャラ（fly_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the swept-back spiky red-brown hair is fused into one big, thick wedge that juts far back like the tail of a sports car, so the head is a sideways teardrop; keep the small silver earring as a round bump. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a cocky toothy grin with one eyebrow raised. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（9番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/fly/fly_tanuki.png
+
+##### 10. エドガー
+
+貼るもの：エドガーの立ち絵（edgar_normal）。ちびが無いので立ち絵を貼り、絵柄は「ちびと同じ太い線・ベタ塗り」と書き足してもよい
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: a tall, narrow head with a long sharp jaw, topped by the neon-green mohawk as one huge chunky fin leaning to one side, the orange-lensed welding goggles bulging out on the forehead, and the tiny homemade antenna over one ear as a short thick nub; draw him in the same simple chibi-like style (thick lines, flat colors, big eyes) so he matches the other pieces. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: a huge mischievous toothy grin, eyes wide with excitement. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（10番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/edgar/edgar_tanuki.png
+
+##### 11. ワフワフさん（たぬき）
+
+貼るもの：ワフワフさんのちびキャラ（wafuwafu_chibi）
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. Definitely not a circle and not a smooth oval: the head of the shabby tanuki mascot costume, the biggest and heaviest-looking piece: a saggy, squashed lump, wider at the bottom, one round ear standing and the other bent and flopped over, the cheek fur bulging out unevenly, a visible seam and a small mended patch. It is a costume head, so the face does not change. Push the distortion far, like a squishy rubber toy, but keep the face clearly recognizable as this character. Expression: the same fixed round black eyes and blank costume face as always. Keep every bump chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
+
+たぬきゲームのコマ（11番目に小さい）。丸い地は付けず、この形のまま転がす。丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら「Merge the thin strands into chunky rounded lumps.」と送る。ファイル名：Characters/wafuwafu/wafuwafu_tanuki.png
+
 ### 曲（BGM）
 
 - どのプロンプトも1行目が曲名（Title: …）。できた曲をダウンロードしたとき、どの曲か分かるように、曲名を付けたまま保存する
