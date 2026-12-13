@@ -214,8 +214,20 @@ namespace JeanKenChan.Core.Dialogue
             _cast = new List<CastMember>();
         }
 
-        private void SetCast(IReadOnlyList<string> ids)
+        private void SetCast(IReadOnlyList<string> entries)
         {
+            var ids = new List<string>();
+            foreach (var entry in entries)
+            {
+                var id = DialogueNode.CastId(entry);
+                ids.Add(id);
+                var expression = DialogueNode.CastExpression(entry);
+                if (expression != null)
+                {
+                    _lastExpressions[id] = expression;
+                }
+            }
+
             var leaving = new List<string>();
             foreach (var member in _cast)
             {

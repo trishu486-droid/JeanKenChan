@@ -97,8 +97,23 @@ namespace JeanKenChan.Core.Dialogue
         /// 立ち絵を並べる人（左から。最大 <see cref="MaxCast"/> 人。2026-12-13）。null なら直前の並びのまま。
         /// 空の並びなら、並びをやめて今までどおり1人ずつ（話した人を真ん中）に戻る。
         /// 並びから外された人は、少しずつ薄くなって消える（立ち去る）。
+        /// "mea:casual_smile" のように「:」のあとに表情を書くと、その表情で並ぶ（話す前から私服で出すときなど）。
         /// </summary>
         public IReadOnlyList<string> Cast { get; set; }
+
+        /// <summary>並びの1人分（"id" か "id:表情"）から id を取り出す。</summary>
+        public static string CastId(string entry)
+        {
+            var colon = entry.IndexOf(':');
+            return colon < 0 ? entry : entry.Substring(0, colon);
+        }
+
+        /// <summary>並びの1人分から表情を取り出す。書いていなければ null。</summary>
+        public static string CastExpression(string entry)
+        {
+            var colon = entry.IndexOf(':');
+            return colon < 0 || colon == entry.Length - 1 ? null : entry.Substring(colon + 1);
+        }
 
         /// <summary>並べられる人数。</summary>
         public const int MaxCast = 3;

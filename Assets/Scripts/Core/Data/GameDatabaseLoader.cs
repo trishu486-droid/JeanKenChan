@@ -381,8 +381,9 @@ namespace JeanKenChan.Core.Data
 
                     if (node.Cast != null)
                     {
-                        foreach (var member in node.Cast)
+                        foreach (var entry in node.Cast)
                         {
+                            var member = DialogueNode.CastId(entry);
                             if (!database.Characters.ContainsKey(member))
                             {
                                 errors.Add("会話 " + dialogue.Id + ": ノード " + node.Id + " の並び（cast）の " + member +

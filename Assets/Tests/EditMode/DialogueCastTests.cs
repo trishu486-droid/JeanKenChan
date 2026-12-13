@@ -40,6 +40,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 並びに表情を書くとその表情で並ぶ()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("shalu", null, "mea:casual_smile", "shalu"));
+
+            Assert.That(stage.Cast[0].Id, Is.EqualTo("mea"));
+            Assert.That(stage.Cast[0].Expression, Is.EqualTo("casual_smile"));
+
+            stage.Show(Line("mea"));
+            Assert.That(stage.Cast[0].Expression, Is.EqualTo("casual_smile"));
+        }
+
+        [Test]
         public void 主人公とお知らせと名前の無い声のときは全員明るい()
         {
             var stage = new DialogueStage();
@@ -122,6 +135,8 @@ namespace JeanKenChan.Tests
         {
             Assert.That(() => Load("[\"aki\", \"shalu\", \"mea\", \"nana\"]"), Throws.TypeOf<DataLoadException>());
             Assert.That(() => Load("[\"aki\", \"aki\"]"), Throws.TypeOf<DataLoadException>());
+            Assert.That(() => Load("[\"aki:grin\", \"aki\"]"), Throws.TypeOf<DataLoadException>());
+            Assert.That(() => Load("[\"player:smile\"]"), Throws.TypeOf<DataLoadException>());
             Assert.That(() => Load("[\"aki\", \"player\"]"), Throws.TypeOf<DataLoadException>());
             Assert.That(() => Load("[\"aki\", \"crowd\"]"), Throws.TypeOf<DataLoadException>());
             Assert.That(Load("[\"aki\", \"shalu\"]").Nodes[0].Cast, Is.EqualTo(new[] { "aki", "shalu" }));

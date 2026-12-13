@@ -855,11 +855,16 @@ namespace JeanKenChan.Core.Data
                     {
                         throw new DataLoadException("\"cast\" に並べられるのは " + DialogueNode.MaxCast + " 人までです。", itemPath + " ノード \"" + nodeId + "\"");
                     }
-                    if (new HashSet<string>(cast).Count != cast.Count)
+                    var castIds = new List<string>();
+                    foreach (var entry in cast)
+                    {
+                        castIds.Add(DialogueNode.CastId(entry));
+                    }
+                    if (new HashSet<string>(castIds).Count != cast.Count)
                     {
                         throw new DataLoadException("\"cast\" に同じ人が2回あります。", itemPath + " ノード \"" + nodeId + "\"");
                     }
-                    foreach (var member in cast)
+                    foreach (var member in castIds)
                     {
                         if (member == DialogueStage.PlayerId || DialogueStage.IsVoice(member) || DialogueStage.HasNoPortrait(member))
                         {
