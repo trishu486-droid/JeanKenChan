@@ -1,0 +1,48 @@
+{
+ "_note": "取り込んだあと、絵のまわりの透明な余白を切りつめた（8px 残す）。井上は髪の両わきのすき間の白が残ったので、そこだけ手で消した（取り込み直すときは同じことをする）",
+ "variants": {
+  "edgar": {
+   "tanuki": "UPLOADS/f111ceaa-image.png"
+  },
+  "wafuwafu": {
+   "tanuki": "UPLOADS/1dbc67d3-image.png"
+  },
+  "fly": {
+   "tanuki": "UPLOADS/11a720ca-image.jpg"
+  },
+  "shal": {
+   "tanuki": "UPLOADS/772abfcd-image.jpg"
+  },
+  "aki": {
+   "tanuki": "UPLOADS/7ca8b021-image.jpg"
+  },
+  "nana": {
+   "tanuki": "UPLOADS/64cf77a2-image.jpg"
+  },
+  "run": {
+   "tanuki": "UPLOADS/4373be57-image.jpg"
+  },
+  "inoue": {
+   "tanuki": "UPLOADS/1897a970-image.jpg"
+  },
+  "mea": {
+   "tanuki": "UPLOADS/7cde57e1-image.jpg"
+  },
+  "ribbon": {
+   "tanuki": "UPLOADS/137fd81e-image.jpg"
+  },
+  "player": {
+   "tanuki": "UPLOADS/e16c0f20-image.jpg"
+  }
+ },
+ "keepEnclosed": [
+  "edgar",
+  "wafuwafu",
+  "fly",
+  "shal",
+  "aki",
+  "nana",
+  "run",
+  "player"
+ ]
+}

@@ -19,10 +19,16 @@ namespace JeanKenChan.Tests
             var game = GameDataFilesTests.Load().Minigame("tanuki_game");
 
             Assert.That(game.Name, Is.EqualTo("たぬきゲーム"));
-            Assert.That(new[] { game.Pieces[0].Character, game.Pieces[1].Character, game.Pieces[2].Character, game.Pieces[3].Character, game.Pieces[4].Character },
-                Is.EqualTo(new[] { "player", "aki", "shal", "suzu", "wafuwafu" }));
+            var order = new string[game.Pieces.Count];
+            for (var i = 0; i < order.Length; i++) order[i] = game.Pieces[i].Character;
+            Assert.That(order, Is.EqualTo(new[]
+            {
+                "player", "ribbon", "mea", "inoue", "run", "nana", "aki", "shal", "fly", "edgar", "wafuwafu",
+            }), "イベント台本のタブの11人。最後がたぬき");
+            for (var i = 1; i < game.Pieces.Count; i++)
+                Assert.That(game.Pieces[i].Size, Is.GreaterThan(game.Pieces[i - 1].Size), "大きい順に並ぶ");
             Assert.That(game.MergeOf(0), Is.EqualTo(1));
-            Assert.That(game.MergeOf(4), Is.EqualTo(-1), "たぬきはそれ以上くっつかない");
+            Assert.That(game.MergeOf(10), Is.EqualTo(-1), "たぬきはそれ以上くっつかない");
         }
 
         [Test]
@@ -32,9 +38,11 @@ namespace JeanKenChan.Tests
 
             Assert.That(game.RankFor(0).Id, Is.EqualTo("c"));
             Assert.That(game.RankFor(1).Id, Is.EqualTo("c"));
-            Assert.That(game.RankFor(2).Id, Is.EqualTo("b"), "しゃるまで");
-            Assert.That(game.RankFor(3).Id, Is.EqualTo("a"), "すずまで");
-            Assert.That(game.RankFor(4).Id, Is.EqualTo("s"), "たぬきまで");
+            Assert.That(game.RankFor(5).Id, Is.EqualTo("c"));
+            Assert.That(game.RankFor(6).Id, Is.EqualTo("b"), "あきまで");
+            Assert.That(game.RankFor(8).Id, Is.EqualTo("a"), "フライまで");
+            Assert.That(game.RankFor(9).Id, Is.EqualTo("a"));
+            Assert.That(game.RankFor(10).Id, Is.EqualTo("s"), "たぬきまで");
         }
 
         [Test]
@@ -43,7 +51,7 @@ namespace JeanKenChan.Tests
             var database = GameDataFilesTests.Load();
             foreach (var id in FestivalDialogues)
             {
-                foreach (var (reached, rank) in new[] { (1, "c"), (2, "b"), (3, "a"), (4, "s") })
+                foreach (var (reached, rank) in new[] { (1, "c"), (6, "b"), (8, "a"), (10, "s") })
                 {
                     var progress = new GameProgress();
                     var player = new DialoguePlayer(database.Dialogue(id), progress);
@@ -74,7 +82,7 @@ namespace JeanKenChan.Tests
             var progress = new GameProgress();
             var game = database.Minigame("tanuki_game");
 
-            Play(database, progress, 4, "nana");
+            Play(database, progress, 10, "nana");
             Assert.That(progress.AffectionOf("nana"), Is.EqualTo(3));
             Assert.That(progress.Flags.Contains("tanuki_game_s"), Is.True);
 

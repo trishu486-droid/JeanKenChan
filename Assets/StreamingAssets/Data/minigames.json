@@ -2,30 +2,54 @@
   {
     "id": "tanuki_game",
     "name": "たぬきゲーム",
-    "_note": "夏祭りの屋台の、小さなミニゲーム（2026-12-11。形だけ。動かしてから直す）。同じちびが2つふれると1つ大きいちびになる。主人公 → あき → しゃる → すず → たぬき。いちばん大きく作れたちびで景品が決まる（minPiece はちびの番号。0 が主人公、4 がたぬき）。たぬきまで作れたら（s）、アーツチップ（leaf_cutter の案）も渡す予定。アーツを weapons.json に入れ直すときに s の effects に足す",
+    "_note": "夏祭りの屋台の、小さなミニゲーム。同じ顔が2つふれると1つ大きい顔になる。主人公 → りぼん → めあ → 井上 → るん → なーちゃん → あき → しゃる → フライ → エドガー → たぬき（2026-12-13 本人「タブの11人全員・最後はたぬき・順番は任せる」）。絵は Characters/<id>/<id>_tanuki.png（顔だけ。丸い地は無く、髪型や小物で凸凹がある）。落とせるのは小さいほうから dropCount 個。いちばん大きく作れた顔で景品が決まる（minPiece は顔の番号。0 が主人公、6 があき、8 がフライ、10 がたぬき）。たぬきまで作れたら（s）、アーツチップ（leaf_cutter の案）も渡す予定。アーツを weapons.json に入れ直すときに s の effects に足す",
     "pieces": [
       {
         "character": "player",
-        "size": 100
+        "size": 80
+      },
+      {
+        "character": "ribbon",
+        "size": 98
+      },
+      {
+        "character": "mea",
+        "size": 120
+      },
+      {
+        "character": "inoue",
+        "size": 145
+      },
+      {
+        "character": "run",
+        "size": 175
+      },
+      {
+        "character": "nana",
+        "size": 215
       },
       {
         "character": "aki",
-        "size": 140
+        "size": 260
       },
       {
         "character": "shal",
-        "size": 190
+        "size": 315
       },
       {
-        "character": "suzu",
-        "size": 250
+        "character": "fly",
+        "size": 385
+      },
+      {
+        "character": "edgar",
+        "size": 470
       },
       {
         "character": "wafuwafu",
-        "size": 330
+        "size": 570
       }
     ],
-    "dropCount": 2,
+    "dropCount": 5,
     "limitLine": 85,
     "ranks": [
       {
@@ -42,7 +66,7 @@
       },
       {
         "id": "b",
-        "minPiece": 2,
+        "minPiece": 6,
         "flag": "tanuki_game_b",
         "effects": {
           "train": [
@@ -57,7 +81,7 @@
       },
       {
         "id": "a",
-        "minPiece": 3,
+        "minPiece": 8,
         "flag": "tanuki_game_a",
         "effects": {
           "train": [
@@ -72,7 +96,7 @@
       },
       {
         "id": "s",
-        "minPiece": 4,
+        "minPiece": 10,
         "flag": "tanuki_game_s",
         "effects": {
           "train": [
