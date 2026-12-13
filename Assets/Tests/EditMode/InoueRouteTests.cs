@@ -171,7 +171,8 @@ namespace JeanKenChan.Tests
             Play(session, session.Visit("family_restaurant"), 1);
             Assert.That(session.Progress.Flags.Contains("inoue_resolved"), Is.True);
             NextDay(session, 38);
-            Assert.That(Invite(session).Event.Id, Is.EqualTo("ev_inoue_busy"), "トーナメントに集中して");
+            Assert.That(session.InviteDate("inoue").NeedsSpotChoice, Is.True, "向き合ったあとも、ふつうにデートできる");
+            Assert.That(session.GoOnDate("inoue", "riverbank").Event, Is.Null);
 
             // 準決勝は王者、決勝は井上
             session.Progress.Flags.Add("round1_won");

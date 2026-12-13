@@ -1,0 +1,24 @@
+[
+  {
+    "id": "ev_inoue_busy",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "inoue_resolved"
+      ],
+      "flagsForbidden": [
+        "finals_done",
+        "inoue_bad"
+      ],
+      "affectionMin": null
+    },
+    "priority": 90,
+    "repeatable": true,
+    "dialogueId": "dlg_inoue_busy",
+    "effects": {}
+  }
+]
