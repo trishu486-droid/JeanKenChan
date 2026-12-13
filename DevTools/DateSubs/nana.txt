@@ -221,16 +221,16 @@ nana hospital_smile: お兄さん、ちょっと目つぶってて。
 player: なんだよ。
 nana hospital_normal: いいから。
 ~
-nana hospital_smile: ……いいよ。
+nana spika_normal: ……いいよ。
 player: すぴかの衣装か。
-nana hospital_smile: 子どもたちの交換会で着ようと思って。看護師さんにミシン借りて、作ったの。
-nana hospital_smile: くるっ。
+nana spika_normal: 子どもたちの交換会で着ようと思って。看護師さんにミシン借りて、作ったの。
+nana spika_smile: くるっ。
 player: ……。
-nana hospital_normal: 感想は？
+nana spika_normal: 感想は？
 player: すぴかに見える。
-nana hospital_normal: それだけ？
+nana spika_normal: それだけ？
 player: ……かわいい。
-nana hospital_smile: 子どもたちより先に、お兄さんに見せたの。それは、ほんと。
+nana spika_blush: 子どもたちより先に、お兄さんに見せたの。それは、ほんと。
 
 === nana_38 明日の指切り
 req: nana_hospital

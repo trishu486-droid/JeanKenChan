@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace JeanKenChan.Tests
 {
-    /// <summary>服違いの立ち絵（なーちゃんの入院着など）を、その場面の会話で使っているか。</summary>
+    /// <summary>服違いの立ち絵（なーちゃんの入院着など）を、その場面の会話で使っているか。病室では入院着か、すぴかの衣装。</summary>
     public class OutfitArtTests
     {
         [Test]
@@ -25,7 +25,7 @@ namespace JeanKenChan.Tests
                     }
 
                     var where = dialogue.Id + " " + node.Id;
-                    Assert.That(node.Expression, Does.StartWith("hospital_"), where);
+                    Assert.That(node.Expression, Does.StartWith("hospital_").Or.StartWith("spika_"), where);
                     Assert.That(File.Exists(Path.Combine(characters, "nana_" + node.Expression + ".png")), Is.True, where);
                     count++;
                 }

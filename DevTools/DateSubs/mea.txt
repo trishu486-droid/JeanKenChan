@@ -1,4 +1,4 @@
-// めあ（デートの小さいイベント）。めあの表情は私服の casual_normal・casual_smile・casual_sad・casual_forced だけ
+// めあ（デートの小さいイベント）。めあの表情は私服の casual_*（normal・smile・sad・forced・blush・surprised・troubled・eyesclosed・pout）
 // お兄さんと呼ぶ。明るく、人の顔を読む
 
 === mea_01 読みの練習①：人間観察
@@ -36,9 +36,9 @@ player: じゃあ次。あのおじさん、缶コーヒーだ。「いつもの
 mea casual_normal: え〜？　めあは、炭酸だと思う。
 player: 見てろよ。
 player: ほら、缶コーヒー。ブラック。
-mea casual_sad: うそ。
+mea casual_surprised: うそ。
 player: 当たった。はじめて、めあに勝った。
-mea casual_forced: い、今のはまぐれ。もう1回。もう1回やろ。
+mea casual_pout: い、今のはまぐれ。もう1回。もう1回やろ。
 player: 負けず嫌いだな。
 mea casual_normal: 「いつもの」って顔か。めあ、そこは見てなかった。
 mea casual_smile: お兄さん、ちゃんと見えてるじゃん。
@@ -52,7 +52,7 @@ mea casual_normal: あれ、もう暗い。
 player: ほんとだ。ゲーム屋で、けっこう粘ったもんな。
 mea casual_sad: お兄さん、今何時？
 player: 6時40分。
-mea casual_forced: やば。7時までに帰らないと。
+mea casual_surprised: やば。7時までに帰らないと。
 player: 門限か？
 mea casual_normal: お屋敷の決まり。1分でも遅れたら、ご主人様が……ううん、なんでもない。走ろ。
 @street_square dash
@@ -94,9 +94,9 @@ mea casual_normal: ケチャップで字を書く練習。お客さんの名前�
 player: 練習台って、俺のオムライスか。
 mea casual_normal: そう。何て書いてほしい？
 player: じゃあ、「ジャンブレ優勝」。
-mea casual_forced: 長いよ〜。卵からはみ出ちゃう。
+mea casual_troubled: 長いよ〜。卵からはみ出ちゃう。
 ~
-mea casual_sad: 「ジャンブレ優」で終わっちゃった。
+mea casual_troubled: 「ジャンブレ優」で終わっちゃった。
 player: 優しい、みたいになってるな。
 mea casual_smile: いいじゃん。お兄さん、優しいし。
 player: 食べにくいだろ、これ。
@@ -119,7 +119,7 @@ player: いや、ハートはいいだろ。
 mea casual_smile: だめ〜。はい、撮るよ。
 ~
 mea casual_smile: うん。さっきより、ずっと読みにくい。
-mea casual_forced: ……顔は、真っ赤だけど。
+mea casual_blush: ……顔は、真っ赤だけど。
 player: うるさい。
 
 === mea_19 手紙の相談
@@ -152,7 +152,7 @@ mea casual_normal: そこのひも。あ、扉——
 player: 閉まった。……あれ、開かない。
 mea casual_sad: その扉、外からしか開かないんだって。大家さんが言ってた。
 player: 先に言ってくれ。
-mea casual_forced: 今、思い出したの。
+mea casual_troubled: 今、思い出したの。
 player: スマホは？
 mea casual_sad: 部屋。お兄さんは？
 player: ……部屋。
@@ -161,7 +161,7 @@ player: 大家さん、夕方に見回りに来るって言ってたよな。
 mea casual_normal: うん。それまで、ふたりきりだね。
 player: 暗いけど、平気か。
 mea casual_smile: 平気。暗いのは慣れてるもん。
-mea casual_sad: ……でも、ちょっとだけ、手。
+mea casual_blush: ……でも、ちょっとだけ、手。
 player: ……ほら。
 mea casual_smile: お兄さんの手、汗かいてる。
 player: 暑いんだよ。
@@ -184,7 +184,7 @@ mea casual_normal: お兄さん、右の肩、びしょびしょ。
 player: 気のせいだ。
 mea casual_smile: 傘、めあのほうに寄せてたでしょ。見てたよ。
 player: 読むなよ、そういうの。
-mea casual_forced: 読まなくても分かるよ。……ありがと。
+mea casual_eyesclosed: 読まなくても分かるよ。……ありがと。
 
 === mea_34 寝落ち電話
 req: couple_mea
@@ -221,13 +221,13 @@ mea casual_normal: 新作のゲームの発売日だって。みんな同じ紙�
 player: はぐれそうだな。
 mea casual_normal: ……じゃあ、はい。
 player: 手？
-mea casual_forced: はぐれないように。それだけ。
+mea casual_blush: はぐれないように。それだけ。
 player: それだけ、な。
 ~
 player: めあ、顔、赤いぞ。
-mea casual_sad: 赤くない。
+mea casual_pout: 赤くない。
 player: 人の顔は読めるのに、自分の顔は隠せないんだな。
-mea casual_forced: うるさい。お兄さんだって、さっきから手に力入ってる。
+mea casual_blush: うるさい。お兄さんだって、さっきから手に力入ってる。
 player: はぐれないようにだよ。
 mea casual_smile: ふふ。それだけ、ね。
 
@@ -243,9 +243,9 @@ player: 任せとけ。
 ~
 mea casual_smile: すず、そっち行っちゃだめ。あ、こら。
 player: おい、ぐるぐる回るな。リードが——
-mea casual_sad: 足、からまった。動けない。
+mea casual_surprised: 足、からまった。動けない。
 player: 動くなよ、倒れる。
-mea casual_normal: ……お兄さん、近い。
+mea casual_blush: ……お兄さん、近い。
 player: すずに言ってくれ。
 suzu normal: ぶふっ。
 mea casual_smile: 今のすずの顔。わざとやった顔だよ。
@@ -278,9 +278,9 @@ forb: mea_discharge
 mea_mother smile: あら、愛。そちらの方は？
 mea casual_normal: えっと、この人は、その……
 player: どうも。
-mea casual_forced: か、彼氏。
+mea casual_blush: か、彼氏。
 mea_mother smile: まあ。
-mea casual_sad: お、お茶買ってくる。
+mea casual_blush: お、お茶買ってくる。
 player: あ、おい。
 mea_mother smile: 逃げちゃった。あの子、昔からああなの。うれしいことがあると、どこかに隠れちゃう。
 player: 知りませんでした。
