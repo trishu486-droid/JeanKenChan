@@ -789,6 +789,9 @@ if (!end.HasNextDay) { 夏休みおわり }
 ### 63. 10歳の井上の絵を3枚取り込んだ（2026-12-12。クラウド側）
 - `Assets/Art/Characters/inoue/inoue_young_normal.png`・`_smile`・`_surprised`。回想（`dlg_inoue_past`）で使っている3つの顔。.meta を作って ArtLibrary を作り直してほしい
 
+### 64. 駅前広場の野良の9人のちびキャラを取り込んだ（2026-12-13。クラウド側）
+- `Assets/Art/Characters/street_〈kid・salaryman・obachan・student・regular・gambler・veteran・hustler・oldman〉/street_〈id〉_chibi.png`。敵の id（`en_street_kid` など）から `en_` を取った名前。バトルのちびキャラに出してほしい。.meta を作って ArtLibrary を作り直してほしい
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。
