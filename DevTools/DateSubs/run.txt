@@ -62,7 +62,7 @@ rui smile: うん。喜ぶと思う。
 === run_04 カラオケ
 forb: run_revealed
 ---
-@denkigai_night [karaoke]
+@karaoke
 player: よし、るんの新曲、入れたぞ。
 rui surprised: え、僕が歌うの？
 player: 推し仲間なら歌えるだろ。
@@ -99,7 +99,7 @@ player: やめろ。
 
 === run_14 プリクラ
 ---
-@game_center [purikura]
+@purikura
 player: プリクラ、撮るか。
 rui normal: いいよ。
 player: なんか、慣れてるな。
@@ -251,7 +251,7 @@ rui smile: ……でも、ちょっとうれしい。
 === run_36 止まったエレベーター
 req: run_good
 ---
-@denkigai [elevator]
+@elevator
 rui normal: このビルの5階に、古いレコード屋があるんだって。
 player: エレベーター、ちっちゃいな。
 rui smile: 2人で、ぎりぎり。

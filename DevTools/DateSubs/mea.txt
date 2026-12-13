@@ -146,7 +146,7 @@ req: couple_mea
 mea casual_smile: 段ボール、これで最後？
 player: あと、物置に入れる冬物だけ。
 mea casual_normal: アパートの物置、廊下のいちばん奥なの。一緒に来て。
-@mea_room [storage_room]
+@storage_room
 player: せまいな。電気どこだ。
 mea casual_normal: そこのひも。あ、扉——
 player: 閉まった。……あれ、開かない。

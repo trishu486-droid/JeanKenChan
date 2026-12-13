@@ -20,7 +20,7 @@ ribbon normal: 笑ってない。もう1回。
 
 === ribbon_10 映画で寝る
 ---
-@denkigai_night [cinema]
+@cinema
 player: 音楽の映画、これだよな。りぼんが見たいって言ってたやつ。
 ribbon normal: うん。ピアノの人の話。
 ~
@@ -137,7 +137,7 @@ ribbon smile: 選んでもらったから。
 
 === ribbon_20 写真ぎらい
 ---
-@game_center [purikura]
+@purikura
 player: プリクラ、撮らないか。
 ribbon normal: やだ。
 player: 頼む。1枚だけ。
@@ -160,7 +160,7 @@ dialogue: dlg_ribbon_date_river
 === ribbon_31 景品の倉庫に閉じ込め
 req: ribbon_promise
 ---
-@game_center [storage_room]
+@storage_room
 ribbon staff_normal: 在庫、数えるの、手伝って。
 player: いいけど。休みの日に悪いな、って店長に言われたぞ。
 ribbon staff_normal: 手首、まだだから。箱、持てない。

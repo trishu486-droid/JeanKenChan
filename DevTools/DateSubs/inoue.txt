@@ -92,7 +92,7 @@ inoue smile: ノートが、にぎやかになる。
 
 === inoue_05 レイトショー
 ---
-@denkigai_night [cinema]
+@cinema
 inoue normal: 21時半の回なら、人がいない。
 player: なに見るんだ。
 inoue normal: これ。サメの映画。
@@ -167,7 +167,7 @@ inoue normal: クセ、まだ直ってない。
 
 === inoue_18 図書館
 ---
-@denkigai [library]
+@library
 inoue normal: 図書館。冷房、効いてるから。
 player: デートで図書館か。
 inoue normal: 嫌？
@@ -268,7 +268,7 @@ inoue shy: ……ばか。
 === inoue_44 夜のブランコ
 req: inoue_resolved
 ---
-@riverbank_night [park_night]
+@park_night
 inoue normal: この公園、夜は誰もいない。
 player: ブランコか。何年ぶりだろ。
 ~
@@ -304,7 +304,7 @@ req: inoue_resolved
 @denkigai
 player: うわ、すごい雨だ。
 inoue normal: うち、すぐそこ。走って。
-@denkigai_alley [inoue_entrance] dash
+@inoue_entrance dash
 inoue normal: タオル。
 player: 助かる。びしょびしょだ。
 inoue normal: 私も。
@@ -325,7 +325,7 @@ inoue blush: ……傘、貸す。今日は、帰って。
 === inoue_53 ゼミ室の扇風機
 req: inoue_resolved
 ---
-@room [seminar_room]
+@seminar_room
 inoue normal: クーラー、壊れてる。
 player: 夏休みのゼミ室、誰もいないと思ったら、そういうことか。
 inoue normal: 資料の整理、今日中。扇風機、1台だけ。

@@ -26,7 +26,7 @@ nana smile: 52話まである。
 === nana_07 アニメ映画
 forb: nana_hospital
 ---
-@denkigai_night [cinema]
+@cinema
 nana smile: すぴかの映画、今日からなんだよ。初日。
 ~
 player: なーちゃん、ハンカチ。
@@ -179,7 +179,7 @@ nana hospital_normal: 熱があったから。もう下がったのに。
 nana hospital_smile: ねえ。中庭、行こ。夜の中庭。
 player: 夜は出ちゃだめなんじゃないのか。
 nana hospital_smile: だから、こっそり。
-@hospital_room [hospital_courtyard_night]
+@hospital_courtyard_night
 nana hospital_smile: 見て。ここ、夜は星が見えるの。
 player: 病院の中なのに、静かだな。
 nana hospital_serious: しっ。足音。
@@ -197,7 +197,7 @@ nana hospital_smile: ねえ。もうちょっと、ここにいよ。
 === nana_33 帰りのバス
 req: nana_hospital
 ---
-@street_square [bus]
+@bus
 nana normal: バス、空いててよかった。
 player: 今日はよく歩いたな。
 nana smile: 楽しかった。……ちょっと、目つぶっていい？
