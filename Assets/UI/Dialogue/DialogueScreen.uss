@@ -197,6 +197,145 @@
     margin: 0;
 }
 
+/* ---- 会話のログ（2026-12-09・本人「過去のチャットログが見えるように」） ---- */
+
+/* 会話の欄の右上の「ログ」 */
+.dlg-log-button {
+    position: absolute;
+    right: 40px;
+    top: -26px;
+    height: 46px;
+    padding: 0 26px 0 24px;
+    justify-content: center;
+}
+
+.dlg-log-button-text {
+    font-size: 22px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
+    padding: 0;
+    margin: 0;
+}
+
+.dlg-log-button:hover .dlg-log-button-text {
+    color: rgb(255, 210, 63);
+}
+
+/* ログの画面：画面いっぱいに暗くして、まん中に文の列 */
+.dlg-log {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 9, 14, 0.97);
+    padding: 60px 220px 50px 220px;
+}
+
+.dlg-log-title {
+    font-size: 44px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
+    padding: 0;
+    margin: 0 0 6px 0;
+}
+
+.dlg-log-hint {
+    position: absolute;
+    right: 220px;
+    top: 76px;
+    font-size: 22px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(170, 164, 180);
+    padding: 0;
+    margin: 0;
+}
+
+.dlg-log-scroll {
+    flex-grow: 1;
+    border-top-width: 3px;
+    border-color: rgb(255, 244, 220);
+    padding-top: 10px;
+}
+
+.dlg-log-row {
+    flex-direction: row;
+    padding: 12px 0;
+    border-bottom-width: 1px;
+    border-color: rgba(255, 244, 220, 0.18);
+}
+
+.dlg-log-name {
+    width: 220px;
+    flex-shrink: 0;
+    font-size: 28px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 122, 122);
+    padding: 0;
+    margin: 0;
+}
+
+.dlg-log-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 30px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
+    white-space: normal;
+    padding: 0;
+    margin: 0;
+}
+
+/* 選んだ選択肢は、名前の欄に ▶ を出して字の色を落とす */
+.dlg-log-row--choice .dlg-log-name,
+.dlg-log-row--choice .dlg-log-text {
+    color: rgb(180, 174, 192);
+}
+
+/* ---- 日付の下の体力のゲージ（2026-12-09・本人「常に出して」。色はスクリプトで、半分を切ったら黄・3割を切ったら赤） ---- */
+
+.dlg-stamina {
+    position: absolute;
+    left: 50px;
+    top: 116px;
+}
+
+.dlg-stamina-box {
+    height: 50px;
+    padding: 0 26px 0 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.dlg-stamina-label {
+    font-size: 22px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 244, 220);
+    padding: 0;
+    margin: 0 12px 0 0;
+}
+
+.dlg-stamina-bar {
+    width: 200px;
+    height: 16px;
+    background-color: rgb(60, 56, 70);
+    border-width: 2px;
+    border-color: rgb(255, 244, 220);
+}
+
+.dlg-stamina-fill {
+    height: 100%;
+}
+
+.dlg-stamina-num {
+    font-size: 22px;
+    -unity-font-definition: url("/Assets/Fonts/MPLUSRounded1c-ExtraBold.ttf");
+    color: rgb(255, 255, 255);
+    padding: 0;
+    margin: 0 0 0 12px;
+    min-width: 88px;
+}
+
 /* ---- ゲームオーバー（画面を暗くして、横いっぱいの墨色の帯に赤い大きな文字） ---- */
 
 .dlg-gameover {
@@ -620,4 +759,89 @@
 
 .dlg-lv-badge .dlg-lv-to {
     font-size: 62px;
+}
+
+/* ---- たぬきゲーム（TanukiGame.cs。2026-12-13。形だけ） ---- */
+.tnk-title {
+    position: absolute;
+    top: 96px;
+    left: 0;
+    right: 0;
+    font-size: 64px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 244, 220);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(21, 20, 27);
+}
+
+.tnk-box {
+    position: absolute;
+    left: 674px;
+    top: 200px;
+    background-color: rgb(255, 247, 227);
+    border-width: 6px;
+    border-color: rgb(21, 20, 27);
+    overflow: hidden;
+}
+
+.tnk-limit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: rgba(255, 77, 94, 0.8);
+}
+
+.tnk-side {
+    position: absolute;
+    top: 230px;
+    width: 200px;
+    padding: 16px 0;
+    align-items: center;
+    background-color: rgba(26, 24, 34, 0.94);
+    border-width: 4px;
+    border-color: rgb(21, 20, 27);
+}
+
+.tnk-side--left {
+    left: 440px;
+}
+
+.tnk-side--right {
+    left: 1280px;
+}
+
+.tnk-side-label {
+    font-size: 36px;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 244, 220);
+}
+
+.tnk-next {
+    width: 160px;
+    height: 160px;
+    margin-top: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.tnk-ladder-arrow {
+    font-size: 18px;
+    color: rgb(255, 244, 220);
+    -unity-text-align: middle-center;
+    margin: 2px 0;
+}
+
+.tnk-clear {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 420px;
+    font-size: 150px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    color: rgb(255, 77, 94);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(255, 244, 220);
 }

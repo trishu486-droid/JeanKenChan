@@ -17,6 +17,8 @@ namespace JeanKenChan.EditorTools
         public const string CharactersFolder = "Assets/Art/Characters";
         public const string BackgroundsFolder = "Assets/Art/Backgrounds";
         public const string ArtsFolder = "Assets/Art/UI/Arts";
+        public const string CharmsFolder = "Assets/Art/UI/Charms";
+        public const string UiFolder = "Assets/Art/UI";
 
         [MenuItem("JeanKenChan/絵の一覧を作り直す")]
         public static ArtLibrary Rebuild()
@@ -30,14 +32,16 @@ namespace JeanKenChan.EditorTools
 
             library.Replace(Collect(CharactersFolder), Collect(BackgroundsFolder));
             library.ReplaceArtsPictures(Collect(ArtsFolder));
+            library.ReplaceUiPictures(Collect(CharmsFolder), Collect(UiFolder, topOnly: true));
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();
             Debug.Log("絵の一覧を作り直しました（立ち絵 " + library.CharacterCount + " 枚、背景 " +
-                      library.BackgroundCount + " 枚、アーツ " + library.ArtsPictureCount + " 枚）");
+                      library.BackgroundCount + " 枚、アーツ " + library.ArtsPictureCount + " 枚、チャーム " +
+                      library.CharmPictureCount + " 枚、画面の部品 " + library.UiPictureCount + " 枚）");
             return library;
         }
 
-        private static List<ArtLibrary.Entry> Collect(string folder)
+        private static List<ArtLibrary.Entry> Collect(string folder, bool topOnly = false)
         {
             var entries = new List<ArtLibrary.Entry>();
             if (!AssetDatabase.IsValidFolder(folder))
@@ -48,6 +52,11 @@ namespace JeanKenChan.EditorTools
             foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (topOnly && Path.GetDirectoryName(path)?.Replace('\\', '/') != folder)
+                {
+                    continue;
+                }
+
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
                 if (texture != null)
                 {
@@ -93,7 +102,7 @@ namespace JeanKenChan.EditorTools
             {
                 if ((path.StartsWith(ArtLibraryBuilder.CharactersFolder + "/") ||
                      path.StartsWith(ArtLibraryBuilder.BackgroundsFolder + "/") ||
-                     path.StartsWith(ArtLibraryBuilder.ArtsFolder + "/")) &&
+                     path.StartsWith(ArtLibraryBuilder.UiFolder + "/")) &&
                     path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
                 {
                     return true;

@@ -15,6 +15,18 @@ MonoBehaviour:
   _effects:
   - Key: se_art_set
     Clip: {fileID: 8300000, guid: c67ed265204c471499747731556366d9, type: 3}
+  - Key: se_brake
+    Clip: {fileID: 8300000, guid: 271f1e7ab88653d498626b2c18024a4f, type: 3}
+  - Key: se_cafe_door
+    Clip: {fileID: 8300000, guid: 5de9b00bef2bdd44c9de94dfb054e334, type: 3}
+  - Key: se_can_open
+    Clip: {fileID: 8300000, guid: 6bd1a9b4b39220241b3b19caf9ef5cc7, type: 3}
+  - Key: se_car_crash
+    Clip: {fileID: 8300000, guid: 22197ec6f31b23d409cffc49ab494820, type: 3}
+  - Key: se_car_drive
+    Clip: {fileID: 8300000, guid: 4c571090c62549c4084520b9fbb2b20b, type: 3}
+  - Key: se_cheki
+    Clip: {fileID: 8300000, guid: f1761aaacf2c78e41b846280bc7bdb6e, type: 3}
   - Key: se_choki_main
     Clip: {fileID: 8300000, guid: 055f35606f7c06e4b8bc49de538e8239, type: 3}
   - Key: se_choki_special
@@ -23,8 +35,18 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 9ffed978077dae24995aebc6dd523506, type: 3}
   - Key: se_clash
     Clip: {fileID: 8300000, guid: 803ca4626b7aabc4ab6720de22d3758f, type: 3}
+  - Key: se_coaster_scream
+    Clip: {fileID: 8300000, guid: a96ed19697a22d94cac92576b03d3c51, type: 3}
+  - Key: se_coaster_up
+    Clip: {fileID: 8300000, guid: fcd22433082b94e46bf76f6fb89636d6, type: 3}
+  - Key: se_coin_scatter
+    Clip: {fileID: 8300000, guid: f81721642fb035249aafb229135fb265, type: 3}
   - Key: se_cursor
     Clip: {fileID: 8300000, guid: e01a8a76b6c60354291af4b19974d43e, type: 3}
+  - Key: se_door_open
+    Clip: {fileID: 8300000, guid: a25d1dc6043c2bc4e9d2263cf76e62a0, type: 3}
+  - Key: se_drink
+    Clip: {fileID: 8300000, guid: 5bdada0b42c2ddd49adaadc89952db08, type: 3}
   - Key: se_exp_down
     Clip: {fileID: 8300000, guid: c955efd65387eb94dab0a2f1d4736672, type: 3}
   - Key: se_exp_up
@@ -37,6 +59,8 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 1369144febc6ef84bb4645d9f1f6d245, type: 3}
   - Key: se_gu_sub
     Clip: {fileID: 8300000, guid: 5bf8cd654004be243a56eff12282293e, type: 3}
+  - Key: se_jakecchi_beep
+    Clip: {fileID: 8300000, guid: a285f0a2e9589024abcd4fee595ae184, type: 3}
   - Key: se_jakecchi_close
     Clip: {fileID: 8300000, guid: 2c2ef6f86f7305a469b46c367a23c60c, type: 3}
   - Key: se_jakecchi_open
@@ -55,12 +79,26 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 1a17e93b0eec7e848b7db07127cd8943, type: 3}
   - Key: se_pa_main_sub
     Clip: {fileID: 8300000, guid: 3823b675f530bb241b237826e8ad9cc2, type: 3}
+  - Key: se_phone_photo
+    Clip: {fileID: 8300000, guid: e23ddf90bd4172e46817dec3a5ec2bfa, type: 3}
   - Key: se_run_away
     Clip: {fileID: 8300000, guid: 4122d5fd3d7cabf4a87bd9e70a25a17f, type: 3}
   - Key: se_scene
     Clip: {fileID: 8300000, guid: 202ec3da479f8404ebcf2001c2cb3f51, type: 3}
+  - Key: se_shutter_knock
+    Clip: {fileID: 8300000, guid: c04f31fad718ae2448467a50142009da, type: 3}
+  - Key: se_siren
+    Clip: {fileID: 8300000, guid: 02f851e5d3fba3c499292b3caebf8bde, type: 3}
+  - Key: se_smoke
+    Clip: {fileID: 8300000, guid: 6b2e1daa308da5a44b4f21a7bd23fa3e, type: 3}
+  - Key: se_stadium_start
+    Clip: {fileID: 8300000, guid: 5d5d4c7bfb770934398ad755e251a0d2, type: 3}
+  - Key: se_stadium_win
+    Clip: {fileID: 8300000, guid: a655ef9b9e019fc439d1f56165c7db74, type: 3}
   - Key: se_tanuki_sneak
     Clip: {fileID: 8300000, guid: 0e19c22f4ef5ead4ebe80394edf0e1ec, type: 3}
+  - Key: se_walk_away
+    Clip: {fileID: 8300000, guid: 945f18424afe4b947881e66908b3d726, type: 3}
   _ambience:
   - Key: amb_prologue_rain
     Clip: {fileID: 8300000, guid: c5929e6489132f6499a589ab943dfedd, type: 3}

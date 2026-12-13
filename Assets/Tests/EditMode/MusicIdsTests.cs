@@ -118,7 +118,7 @@ namespace JeanKenChan.Tests
             {
                 if (def.IsDateSub)
                 {
-                    Assert.That(database.Dialogues[def.DialogueId].Nodes[0].Music, Is.AnyOf(MusicIds.Date, MusicIds.DateLively), def.Id);
+                    Assert.That(database.Dialogues[def.DialogueId].Nodes[0].Music, Is.EqualTo(MusicIds.Date).Or.EqualTo(MusicIds.DateLively), def.Id);
                     count++;
                 }
             }

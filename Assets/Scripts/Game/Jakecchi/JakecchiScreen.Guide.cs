@@ -21,6 +21,8 @@ namespace JeanKenChan.Game.Jakecchi
     ///   手のタブを選ぶ（ちがう手のときだけ）→ 枠を選ぶ → 一覧で選んで決定 → 「これでOKだ！」（決定キーかクリックで次へ）
     ///   とじる歩は「もどる」だけ。全部済むまでとじられない。「おまかせで組む」も押せない
     /// もう付けているものを選び直しても済む。持っていなくてできない歩は飛ばす。
+    /// 2026-12-09（本人「その項目以外を暗くして、その項目の選択のみを許可する方式で」）から、
+    /// 案内の途中は、やってほしいところと吹き出し以外の部品の色を暗くして（<see cref="ApplyGuideShade"/>）、暗いところはクリックも通さない（<see cref="UpdateGuideDim"/>）。
     /// </summary>
     public sealed partial class JakecchiScreen
     {
@@ -50,6 +52,39 @@ namespace JeanKenChan.Game.Jakecchi
         private Label _guideNext;
         private string _guideFaceId;
         private JkShape _backButton;
+
+        /// <summary>案内の途中に、やってほしいところ以外のクリックを止める透明な幕（穴のまわりの上・下・左・右の4枚）。</summary>
+        private readonly List<VisualElement> _guideDimParts = new List<VisualElement>();
+
+        /// <summary>幕を出しているか。</summary>
+        private bool _guideDimShown;
+
+        /// <summary>今の幕の穴（_root の中の位置）。幅 0 なら穴なし。</summary>
+        private RectInt _guideDimRect;
+
+        /// <summary>
+        /// やってほしいところ以外の明るさにかける数。
+        /// 半透明の黒を上に重ねる形は、この画面では暗く描かれなかった（2026-12-09 に何通りも確かめた。重ねた色が足されるだけになる）ので、
+        /// 部品の色そのものを暗くする（<see cref="ApplyGuideShade"/>）。
+        /// </summary>
+        private const float GuideShade = 0.12f;
+
+        /// <summary>暗くした部品と、暗くする前のスタイル（もどす用）。</summary>
+        private readonly Dictionary<VisualElement, (StyleColor Color, StyleColor Tint, StyleColor Background)> _guideShaded =
+            new Dictionary<VisualElement, (StyleColor, StyleColor, StyleColor)>();
+
+        /// <summary>暗くした文字に付けた色（画面の側で付け直されたかを見る用）。</summary>
+        private readonly Dictionary<VisualElement, StyleColor> _guideShadeApplied = new Dictionary<VisualElement, StyleColor>();
+
+        /// <summary>次のフレームで暗くし直すのを待っているか。</summary>
+        private bool _guideShadeWaiting;
+
+        /// <summary>幕の穴（やってほしいところ）。null なら全部暗くする。</summary>
+        private VisualElement _guideHole;
+
+        /// <summary>穴を、やってほしいところより少し広げる（脈打って大きくなっても隠れないように）。</summary>
+        private const float GuideHolePadding = 12f;
+
 
         /// <summary>案内の途中（まだ済んでいない歩がある）。</summary>
         private bool Guiding => _guide != null && _guideIndex < _guide.Count;
@@ -320,6 +355,236 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 pick.AddToClassList(GuidePickClass);
             }
+
+            // 暗くしないところ：やってほしいところ。一覧で選ぶものが決まっていなければ一覧ぜんたい。
+            // 「これでOKだ！」のところは、今付けた枠を見せる
+            switch (phase)
+            {
+                case GuidePhase.Pick:
+                    _guideHole = picks.FirstOrDefault(p => p != null) ?? _list;
+                    break;
+                case GuidePhase.Done:
+                    _guideHole = step.Task == JakecchiGuideTask.Close ? null : _slotCards[TargetSlotIndex(step)];
+                    break;
+                default:
+                    _guideHole = picks.FirstOrDefault(p => p != null);
+                    break;
+            }
+
+            UpdateGuideDim();
+            ApplyGuideShade();
+        }
+
+        /// <summary>
+        /// やってほしいところ（穴）と吹き出し以外の部品を暗くし、穴になったものや案内が済んだものはもどす。
+        /// 一覧や枠は作り直されるので、RefreshGuide のたびにかけ直す（もう暗くしたものはそのまま）。
+        /// 作ったばかりの部品は USS の色がまだ決まっていないので、ななめの形（JkShape）だけ先に暗くして、文字や絵は次のフレームで暗くする。
+        /// </summary>
+        private void ApplyGuideShade()
+        {
+            var targets = new HashSet<VisualElement>();
+            if (_guideDimShown && _root != null)
+            {
+                CollectShadeTargets(_root, targets);
+            }
+
+            foreach (var element in _guideShaded.Keys.Where(e => !targets.Contains(e)).ToList())
+            {
+                RestoreShade(element, _guideShaded[element]);
+                _guideShaded.Remove(element);
+                _guideShadeApplied.Remove(element);
+            }
+
+            var waiting = false;
+            foreach (var element in targets)
+            {
+                if (_guideShaded.ContainsKey(element))
+                {
+                    // 文字の色を画面の側で付け直された（会心の数字など）ときは、色が決まる次のフレームで暗くし直す
+                    if (element is TextElement && _guideShadeApplied.TryGetValue(element, out var applied) && element.style.color != applied)
+                    {
+                        _guideShaded.Remove(element);
+                        _guideShadeApplied.Remove(element);
+                        waiting = true;
+                    }
+
+                    continue;
+                }
+
+                if (!(element is JkShape) && float.IsNaN(element.layout.width))
+                {
+                    waiting = true;
+                    continue;
+                }
+
+                ShadeOne(element);
+            }
+
+            if (waiting && !_guideShadeWaiting)
+            {
+                _guideShadeWaiting = true;
+                _root.schedule.Execute(() =>
+                {
+                    _guideShadeWaiting = false;
+                    ApplyGuideShade();
+                });
+            }
+        }
+
+        private void CollectShadeTargets(VisualElement element, HashSet<VisualElement> targets)
+        {
+            foreach (var child in element.hierarchy.Children())
+            {
+                if (child == _guideBubble || child == _guideHole || _guideDimParts.Contains(child))
+                {
+                    continue;
+                }
+
+                targets.Add(child);
+                CollectShadeTargets(child, targets);
+            }
+        }
+
+        private void ShadeOne(VisualElement element)
+        {
+            _guideShaded[element] = (element.style.color, element.style.unityBackgroundImageTintColor, element.style.backgroundColor);
+            if (element is JkShape shape)
+            {
+                shape.Dim = GuideShade;
+                shape.MarkDirtyRepaint();
+            }
+
+            if (float.IsNaN(element.layout.width))
+            {
+                return;
+            }
+
+            var resolved = element.resolvedStyle;
+            if (element is TextElement)
+            {
+                element.style.color = Shade(resolved.color);
+                _guideShadeApplied[element] = element.style.color;
+            }
+
+            var image = resolved.backgroundImage;
+            if (image.texture != null || image.sprite != null || image.renderTexture != null || image.vectorImage != null)
+            {
+                element.style.unityBackgroundImageTintColor = Shade(resolved.unityBackgroundImageTintColor);
+            }
+
+            if (resolved.backgroundColor.a > 0f)
+            {
+                element.style.backgroundColor = Shade(resolved.backgroundColor);
+            }
+        }
+
+        private static Color Shade(Color color)
+        {
+            return new Color(color.r * GuideShade, color.g * GuideShade, color.b * GuideShade, color.a);
+        }
+
+        private static void RestoreShade(VisualElement element, (StyleColor Color, StyleColor Tint, StyleColor Background) saved)
+        {
+            if (element is JkShape shape)
+            {
+                shape.Dim = 1f;
+                shape.MarkDirtyRepaint();
+            }
+
+            element.style.color = saved.Color;
+            element.style.unityBackgroundImageTintColor = saved.Tint;
+            element.style.backgroundColor = saved.Background;
+        }
+
+        /// <summary>
+        /// 幕の穴を、やってほしいところに合わせる。毎フレーム呼ぶ（一覧のスクロールに付いていく）が、穴が動いたときだけ作り直す。
+        /// 脈打ち（大きさの変化）では動かさない：穴は、やってほしいところの真ん中と、拡大前の大きさで決める。
+        /// 部品を足したすぐあとは、やってほしいところの位置が読めない（NaN）。そのときは今の幕のまま待つ（「穴なし」にすると毎フレーム作り直しになる）。
+        /// </summary>
+        private void UpdateGuideDim()
+        {
+            if (!_guideDimShown || _root == null || _guideBubble == null)
+            {
+                return;
+            }
+
+            RectInt rect;
+            if (_guideHole == null || _guideHole.panel == null)
+            {
+                rect = new RectInt(0, 0, 0, 0); // 穴なし：全部暗くする
+            }
+            else
+            {
+                // 部品を足したすぐあとは、まだ位置が決まっていない。決まるまで今の幕のまま待つ
+                var hole = _guideHole.worldBound;
+                if (float.IsNaN(hole.x) || float.IsNaN(hole.width) || hole.width <= 0f || hole.height <= 0f)
+                {
+                    return;
+                }
+
+                var center = hole.center - _root.worldBound.position;
+                var size = _guideHole.layout.size + new Vector2(GuideHolePadding * 2f, GuideHolePadding * 2f);
+                rect = new RectInt(Mathf.RoundToInt(center.x - size.x / 2f), Mathf.RoundToInt(center.y - size.y / 2f),
+                    Mathf.RoundToInt(size.x), Mathf.RoundToInt(size.y));
+            }
+
+            if (_guideDimParts.Count > 0 && rect.Equals(_guideDimRect))
+            {
+                return;
+            }
+
+            ClearGuideDim();
+            _guideDimRect = rect;
+            var width = _root.layout.width;
+            var height = _root.layout.height;
+            if (float.IsNaN(width) || float.IsNaN(height) || width <= 0f || height <= 0f)
+            {
+                return;
+            }
+
+            if (rect.width <= 0 || rect.height <= 0)
+            {
+                AddGuideDimPart(0f, 0f, width, height);
+                return;
+            }
+
+            var left = Mathf.Clamp(rect.xMin, 0f, width);
+            var right = Mathf.Clamp(rect.xMax, left, width);
+            var top = Mathf.Clamp(rect.yMin, 0f, height);
+            var bottom = Mathf.Clamp(rect.yMax, top, height);
+            AddGuideDimPart(0f, 0f, width, top);
+            AddGuideDimPart(0f, bottom, width, height);
+            AddGuideDimPart(0f, top, left, bottom);
+            AddGuideDimPart(right, top, width, bottom);
+        }
+
+        /// <summary>幕の1枚（透明）を、吹き出しのすぐ下に足す。クリックとホイールを受けて、下の部品に届かせない。</summary>
+        private void AddGuideDimPart(float x0, float y0, float x1, float y1)
+        {
+            if (x1 <= x0 || y1 <= y0)
+            {
+                return;
+            }
+
+            var part = new VisualElement { pickingMode = PickingMode.Position };
+            part.style.position = Position.Absolute;
+            part.style.left = x0;
+            part.style.top = y0;
+            part.style.width = x1 - x0;
+            part.style.height = y1 - y0;
+            part.RegisterCallback<WheelEvent>(evt => evt.StopPropagation());
+            _root.Insert(_root.IndexOf(_guideBubble), part);
+            _guideDimParts.Add(part);
+        }
+
+        private void ClearGuideDim()
+        {
+            foreach (var part in _guideDimParts)
+            {
+                part.RemoveFromHierarchy();
+            }
+
+            _guideDimParts.Clear();
         }
 
         private void SetGuideVisible(bool visible)
@@ -328,6 +593,18 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 _guideBubble.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             }
+
+            _guideDimShown = visible;
+            if (visible)
+            {
+                UpdateGuideDim();
+            }
+            else
+            {
+                ClearGuideDim();
+            }
+
+            ApplyGuideShade();
         }
 
         /// <summary>吹き出しを作る（初めて要るときに1回）。バトルの案内と同じ形（左に顔、右に名前と一言）。</summary>
@@ -363,8 +640,11 @@ namespace JeanKenChan.Game.Jakecchi
             _guideBubble.Add(texts);
             _guideNext = MakeLabel("▼", "jk-guide-next", "f-bold");
             _guideBubble.Add(_guideNext);
+
+            // 暗くする幕（UpdateGuideDim）は吹き出しのすぐ下に足す（吹き出しは明るいまま）
             _root.Add(_guideBubble);
             _guideFaceId = null;
+            _root.schedule.Execute(UpdateGuideDim).Every(16);
 
             // 「これでOKだ！」のところは、どこをクリックしても次へ（下の部品には届かせない）
             _root.RegisterCallback<PointerDownEvent>(evt =>

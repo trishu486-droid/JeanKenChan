@@ -17,6 +17,9 @@ namespace JeanKenChan.Game.Title
 
         /// <summary>はじめから（名前を決めた）。</summary>
         NewGame,
+
+        /// <summary>ミニゲーム（一度遊んだもの。2026-12-13。<see cref="TitleChoice.MinigameId"/>）。遊んだらタイトルに戻る。</summary>
+        Minigame,
     }
 
     /// <summary>タイトルで選んだこと。</summary>
@@ -26,6 +29,9 @@ namespace JeanKenChan.Game.Title
 
         /// <summary>はじめからのとき、名前入力で決めた名前（何も入れなければ null ＝「主人公」）。</summary>
         public string PlayerName;
+
+        /// <summary>ミニゲームのとき、遊ぶミニゲームの id。</summary>
+        public string MinigameId;
     }
 
     /// <summary>「つづきから」に出す、セーブの中身のあらまし。</summary>
@@ -109,6 +115,17 @@ namespace JeanKenChan.Game.Title
         private const int MenuSettings = 3;
         private const int MenuQuit = 5;
 
+        /// <summary>空いているマス（下の段のまんなか）。一度遊んだミニゲームがあれば「ミニゲーム」を出す（2026-12-13・本人「タイトルだけ」）。</summary>
+        private const int MenuMinigame = 4;
+
+        // 今出しているメニュー（ミニゲームのマスは、遊んだことがあるときだけ埋まる）
+        private string[] _menuItems = MenuItems;
+        private string[] _menuSubs = MenuSubs;
+        private bool[] _menuReady = MenuReady;
+        private string[] _menuIcons = MenuIcons;
+        private string[] _menuDescs = MenuDescs;
+        private string _minigameId;
+
         private const int SettingsVolume = 0;
         private const int SettingsSeVolume = 1;
         private const int SettingsScreen = 2;
@@ -171,9 +188,12 @@ namespace JeanKenChan.Game.Title
         /// </summary>
         /// <param name="save">セーブのあらまし。セーブが無ければ null（つづきからは選べない）。</param>
         /// <param name="music">曲と音量の設定に使う。null なら曲を流さない（音量の設定も出さない）。</param>
-        public void Open(TitleSaveInfo save, MusicPlayer music, Action<TitleChoice> onDone)
+        /// <param name="minigames">メニューから遊べるミニゲーム（id と名前）。空なら「ミニゲーム」のマスは出さない。</param>
+        public void Open(TitleSaveInfo save, MusicPlayer music, Action<TitleChoice> onDone,
+            IReadOnlyList<KeyValuePair<string, string>> minigames = null, bool atMinigame = false)
         {
             Bind();
+            SetMinigames(minigames);
             _save = save;
             _music = music;
             _onDone = onDone ?? throw new ArgumentNullException(nameof(onDone));
@@ -185,6 +205,36 @@ namespace JeanKenChan.Game.Title
             _background.style.backgroundImage = texture != null ? new StyleBackground(texture) : StyleKeyword.None;
             SetVisible(true);
             SetPage(Page.Title);
+
+            // ミニゲームから戻ってきたら、メニューのミニゲームのマスのところから
+            if (atMinigame && _minigameId != null)
+            {
+                SetPage(Page.Menu);
+                _menuCursor = MenuMinigame;
+                Refresh();
+            }
+        }
+
+        private void SetMinigames(IReadOnlyList<KeyValuePair<string, string>> minigames)
+        {
+            _menuItems = (string[])MenuItems.Clone();
+            _menuSubs = (string[])MenuSubs.Clone();
+            _menuReady = (bool[])MenuReady.Clone();
+            _menuIcons = (string[])MenuIcons.Clone();
+            _menuDescs = (string[])MenuDescs.Clone();
+            _minigameId = null;
+            if (minigames == null || minigames.Count == 0)
+            {
+                return;
+            }
+
+            // 今はたぬきゲームだけなので、選んだらすぐそれを遊ぶ（ミニゲームが増えたら、選ぶ画面を足す）
+            _minigameId = minigames[0].Key;
+            _menuItems[MenuMinigame] = "ミニゲーム";
+            _menuSubs[MenuMinigame] = minigames[0].Value;
+            _menuReady[MenuMinigame] = true;
+            _menuIcons[MenuMinigame] = "minigame";
+            _menuDescs[MenuMinigame] = "一度遊んだミニゲームで、\nいつでも遊べる。";
         }
 
         public void Hide()
@@ -420,15 +470,15 @@ namespace JeanKenChan.Game.Title
                     column = Wrap(column + dx, MenuColumns);
                     index = row * MenuColumns + column;
                 }
-                while (MenuItems[index] == null);
+                while (_menuItems[index] == null);
             }
             else
             {
                 row = Wrap(row + dy, MenuRows);
                 index = row * MenuColumns + column;
-                if (MenuItems[index] == null)
+                if (_menuItems[index] == null)
                 {
-                    index = column + 1 < MenuColumns && MenuItems[index + 1] != null ? index + 1 : index - 1;
+                    index = column + 1 < MenuColumns && _menuItems[index + 1] != null ? index + 1 : index - 1;
                 }
             }
 
@@ -449,7 +499,7 @@ namespace JeanKenChan.Game.Title
                     SetPage(Page.Menu);
                     break;
                 case Page.Menu:
-                    if (!MenuReady[_menuCursor])
+                    if (!_menuReady[_menuCursor])
                     {
                         break;
                     }
@@ -465,6 +515,10 @@ namespace JeanKenChan.Game.Title
                     else if (_menuCursor == MenuQuit)
                     {
                         Quit();
+                    }
+                    else if (_menuCursor == MenuMinigame && _minigameId != null)
+                    {
+                        Finish(new TitleChoice { Kind = TitleChoiceKind.Minigame, MinigameId = _minigameId });
                     }
 
                     break;
@@ -670,19 +724,19 @@ namespace JeanKenChan.Game.Title
         /// <summary>メニューの大きなタイル（横3つ×縦2段）。ストーリーなどを開いているあいだは、選んだタイルをクリーム色にしておく。</summary>
         private void BuildMenuGrid()
         {
-            for (var i = 0; i < MenuItems.Length; i++)
+            for (var i = 0; i < _menuItems.Length; i++)
             {
                 var slot = new VisualElement { pickingMode = PickingMode.Ignore };
                 slot.AddToClassList("tt-slot");
                 _grid.Add(slot);
-                if (MenuItems[i] == null)
+                if (_menuItems[i] == null)
                 {
                     continue;
                 }
 
                 var cursor = _page == Page.Menu && _menuCursor == i;
                 var path = _page != Page.Menu && _menuCursor == i;
-                var tile = MakeTile(Page.Menu, i, MenuItems[i], MenuSubs[i], MenuDescs[i], cursor, path, !MenuReady[i], "tt-tile--menu", MenuIcons[i]);
+                var tile = MakeTile(Page.Menu, i, _menuItems[i], _menuSubs[i], _menuDescs[i], cursor, path, !_menuReady[i], "tt-tile--menu", _menuIcons[i]);
                 slot.Add(tile);
             }
         }

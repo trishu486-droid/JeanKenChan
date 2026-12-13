@@ -29,7 +29,7 @@ namespace JeanKenChan.Game.Art
 
         private static readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>
         {
-            { "story", Go }, { "newgame", Go }, { "ok", Go }, { "goout", Go }, { "fight", Go },
+            { "story", Go }, { "newgame", Go }, { "minigame", Go }, { "ok", Go }, { "goout", Go }, { "fight", Go },
             { "zukan", Look }, { "status", Look }, { "log", Look },
             { "netbattle", People }, { "lime", People },
             { "affection", Heart },

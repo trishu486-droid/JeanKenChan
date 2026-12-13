@@ -153,6 +153,7 @@ namespace JeanKenChan.Game.Daily
         private readonly HashSet<PlaceDef> _tired = new HashSet<PlaceDef>();
 
         private VisualElement _stamina;
+        private StaminaGauge _staminaGauge;
 
         /// <summary>今誘える子（LIME の「だれに？」で、あきの下に並べる）。</summary>
         private readonly List<DateDef> _dates = new List<DateDef>();
@@ -750,7 +751,10 @@ namespace JeanKenChan.Game.Daily
             _leftHolder.Add(box);
         }
 
-        /// <summary>日付の下の体力のゲージ（2026-12-08）。「体力」・バー・「70 / 100」。</summary>
+        /// <summary>
+        /// 日付の下の体力のゲージ（2026-12-08）。「体力」・バー・「70 / 100」。
+        /// 半分を切ったら黄、3割を切ったら赤（2026-12-09・本人。<see cref="StaminaGauge"/>）。
+        /// </summary>
         private void BuildStamina()
         {
             if (_stamina == null)
@@ -759,22 +763,12 @@ namespace JeanKenChan.Game.Daily
                 _stamina.AddToClassList("dl-stamina");
                 // 日付と同じ層に置く（あとから開くステータスなどの板の下になるように）
                 _leftHolder.parent.Insert(_leftHolder.parent.IndexOf(_leftHolder), _stamina);
+                _staminaGauge = new StaminaGauge("dl-stamina", InkShape(Ink, 4, new Vector2(6, 6), Shadow), "f-head");
+                _stamina.Add(_staminaGauge);
             }
 
-            _stamina.Clear();
             var progress = _session.Progress;
-            var box = InkShape(Ink, 4, new Vector2(6, 6), Shadow);
-            box.AddToClassList("dl-stamina-box");
-            box.Add(MakeLabel("体力", "dl-stamina-label", "f-head"));
-            var bar = new VisualElement { pickingMode = PickingMode.Ignore };
-            bar.AddToClassList("dl-stamina-bar");
-            var fill = new VisualElement { pickingMode = PickingMode.Ignore };
-            fill.AddToClassList("dl-stamina-fill");
-            fill.style.width = Length.Percent(100f * progress.Stamina / Mathf.Max(1, progress.StaminaMax));
-            bar.Add(fill);
-            box.Add(bar);
-            box.Add(MakeLabel(progress.Stamina + " / " + progress.StaminaMax, "dl-stamina-num", "f-head"));
-            _stamina.Add(box);
+            _staminaGauge.Set(progress.Stamina, progress.StaminaMax);
         }
 
         private void Refresh()

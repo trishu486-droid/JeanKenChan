@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: ArtLibrary
   m_EditorClassIdentifier: JeanKenChan.Game::JeanKenChan.Game.Art.ArtLibrary
   _characters:
+  - Key: aki_chibi
+    Texture: {fileID: 2800000, guid: 7bd4ff83fbb88774fb6bb97729e643e0, type: 3}
   - Key: aki_grin
     Texture: {fileID: 2800000, guid: 37ff92e04ed41084f9aeee42e957e826, type: 3}
   - Key: aki_normal
@@ -29,6 +31,10 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 10607b9f6b149c34092b45725c9308b1, type: 3}
   - Key: alien_normal
     Texture: {fileID: 2800000, guid: fe0911207008d9b4fa45ed862b5cd9d7, type: 3}
+  - Key: bonbori_normal
+    Texture: {fileID: 2800000, guid: 8a90aed31bba10740a5d1b12209710be, type: 3}
+  - Key: bonbori_smile
+    Texture: {fileID: 2800000, guid: 5eb84dbd61fd1f3458e89088c52712df, type: 3}
   - Key: champion_calm
     Texture: {fileID: 2800000, guid: 468cb00583c425b4497f1b35c0a8ceb9, type: 3}
   - Key: champion_chibi
@@ -101,6 +107,12 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 1fcfe7d1815501245b39318c3853d523, type: 3}
   - Key: inoue_troubled
     Texture: {fileID: 2800000, guid: ac527f7d9065edf40a1a82875942ab95, type: 3}
+  - Key: inoue_young_normal
+    Texture: {fileID: 2800000, guid: 75af9dabdd4ed1249bcc2c528ec6c0ef, type: 3}
+  - Key: inoue_young_smile
+    Texture: {fileID: 2800000, guid: facc065d8c3b96b41a63497eccfebf1d, type: 3}
+  - Key: inoue_young_surprised
+    Texture: {fileID: 2800000, guid: 387f5a85d18b4df438283f0ca35bb950, type: 3}
   - Key: kazumi_chibi
     Texture: {fileID: 2800000, guid: 916e0f106644fb549afc8f71198fa0ea, type: 3}
   - Key: kazumi_normal
@@ -133,14 +145,24 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 4c2cfc498036a9748a762ebd927e3523, type: 3}
   - Key: mea_blush
     Texture: {fileID: 2800000, guid: f4630afbbd6c4aa4688ff8510840040c, type: 3}
+  - Key: mea_casual_blush
+    Texture: {fileID: 2800000, guid: 2bd0cb0ab5ea2aa449736969b9f7a8c5, type: 3}
+  - Key: mea_casual_eyesclosed
+    Texture: {fileID: 2800000, guid: 7b307b5990423954ab583a02217d8817, type: 3}
   - Key: mea_casual_forced
     Texture: {fileID: 2800000, guid: a340d6535951a96488fecd83251d6a3b, type: 3}
   - Key: mea_casual_normal
     Texture: {fileID: 2800000, guid: 492055624eed54d4b8b891300ca2d38b, type: 3}
+  - Key: mea_casual_pout
+    Texture: {fileID: 2800000, guid: f3ccf89c22405b34591529902d7fcfce, type: 3}
   - Key: mea_casual_sad
     Texture: {fileID: 2800000, guid: 5eda707b0eba67c418632e8237d8e365, type: 3}
   - Key: mea_casual_smile
     Texture: {fileID: 2800000, guid: c2a3dcf7ac2694f4fad1f487b8d3f1a7, type: 3}
+  - Key: mea_casual_surprised
+    Texture: {fileID: 2800000, guid: 130510be49f393f45aa1d173890bc9a4, type: 3}
+  - Key: mea_casual_troubled
+    Texture: {fileID: 2800000, guid: 217f9cac0fba98e4a905db25b5c8d487, type: 3}
   - Key: mea_chibi
     Texture: {fileID: 2800000, guid: a07f29371c5480c4db239438843ad221, type: 3}
   - Key: mea_eyesclosed
@@ -183,6 +205,12 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: fa84d6c3931d2394d8fa73d8ebda5137, type: 3}
   - Key: nana_smile
     Texture: {fileID: 2800000, guid: dde90e4020ff19841ba1f433dc954e9a, type: 3}
+  - Key: nana_spika_blush
+    Texture: {fileID: 2800000, guid: e50cd79f8456af545b4beec0483ead2d, type: 3}
+  - Key: nana_spika_normal
+    Texture: {fileID: 2800000, guid: eb7e3fbc18520974d8f08350e6bbe8d2, type: 3}
+  - Key: nana_spika_smile
+    Texture: {fileID: 2800000, guid: 3f0e7bf9840fd8d4394d935e060bfa2e, type: 3}
   - Key: nana_surprised
     Texture: {fileID: 2800000, guid: f4ee607bb57df8944aba853ddda71fd4, type: 3}
   - Key: nana_tearsmile
@@ -201,6 +229,10 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 5643209b7109fdd48af171f7241735c0, type: 3}
   - Key: player_bench2
     Texture: {fileID: 2800000, guid: d62e8d5a00728c143a8428cec94f6b1b, type: 3}
+  - Key: player_busy1
+    Texture: {fileID: 2800000, guid: 0164a98b13bdf024290cd5488fc4cc89, type: 3}
+  - Key: player_busy2
+    Texture: {fileID: 2800000, guid: 74e4e52de6b32b44baad64ab8c4b8686, type: 3}
   - Key: player_chibi
     Texture: {fileID: 2800000, guid: ac322c5786252db40bcf4b61fda6f100, type: 3}
   - Key: player_nap1
@@ -265,6 +297,12 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 429d460ce4bd60f4f82600d7145de6c3, type: 3}
   - Key: ribbon_troubled
     Texture: {fileID: 2800000, guid: ea47e525e9285d848a9e974e8ff52441, type: 3}
+  - Key: ribbon_young_normal
+    Texture: {fileID: 2800000, guid: 44c3b056f2b1a0945bae237cf572c170, type: 3}
+  - Key: ribbon_young_smile
+    Texture: {fileID: 2800000, guid: 6e87a72a40fd4b64fab910a717d8471c, type: 3}
+  - Key: ribbon_young_surprised
+    Texture: {fileID: 2800000, guid: 9edaa2fcf2ddb4d41ba33461e8e86455, type: 3}
   - Key: rui_blush
     Texture: {fileID: 2800000, guid: 3a8df3c669aaeb745b26c35c2476cb56, type: 3}
   - Key: rui_normal
@@ -297,6 +335,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 98f58c35c421d024994bfc7055ae7637, type: 3}
   - Key: run_troubled
     Texture: {fileID: 2800000, guid: 050de2e553af6284ead82bf1507bc0d0, type: 3}
+  - Key: shal_chibi
+    Texture: {fileID: 2800000, guid: ff87601adcb64d2458c108dd3443e850, type: 3}
   - Key: shal_normal
     Texture: {fileID: 2800000, guid: 90f1f16ed11b21745a13865817471f86, type: 3}
   - Key: shal_sad
@@ -305,8 +345,58 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6f15819d045a8e34f8f609aff4130210, type: 3}
   - Key: shal_surprised
     Texture: {fileID: 2800000, guid: 26976097a9c2c4a40b26729cb205e472, type: 3}
+  - Key: street_gambler_chibi
+    Texture: {fileID: 2800000, guid: fdff0c0b9809f3d4ea4b52a352252e91, type: 3}
+  - Key: street_hustler_chibi
+    Texture: {fileID: 2800000, guid: 328bb0c4f69015a4cadaf323aba1d8c7, type: 3}
+  - Key: street_kid_chibi
+    Texture: {fileID: 2800000, guid: 2d1c74426a745f147b298d733511d712, type: 3}
+  - Key: street_obachan_chibi
+    Texture: {fileID: 2800000, guid: 0c19a8429daa93e46ae64fef028c8bff, type: 3}
+  - Key: street_oldman_chibi
+    Texture: {fileID: 2800000, guid: d678c91abfb54974389e9b9bec1e9b8d, type: 3}
+  - Key: street_regular_chibi
+    Texture: {fileID: 2800000, guid: 5e45ceb8a785736409d537fddc9b8e37, type: 3}
+  - Key: street_salaryman_chibi
+    Texture: {fileID: 2800000, guid: 77aa7b2f833bb82468ca0c1a0ce95a98, type: 3}
+  - Key: street_student_chibi
+    Texture: {fileID: 2800000, guid: 9abca4bddf8fad146a355916d37a6489, type: 3}
+  - Key: street_veteran_chibi
+    Texture: {fileID: 2800000, guid: 68bd6b1688cd9824d87babe65cbf38a0, type: 3}
+  - Key: suzu_bite1
+    Texture: {fileID: 2800000, guid: d5265e900e0e4914395ecdcfeaae3e6d, type: 3}
+  - Key: suzu_bite2
+    Texture: {fileID: 2800000, guid: c606c9536b3f8314885dcdeb639cc3e7, type: 3}
+  - Key: suzu_crash1
+    Texture: {fileID: 2800000, guid: 95526c0d4bd8bea4ab2e91374207b23d, type: 3}
+  - Key: suzu_crash2
+    Texture: {fileID: 2800000, guid: 73620a4a64a3061418e00af06c171e2a, type: 3}
+  - Key: suzu_doze1
+    Texture: {fileID: 2800000, guid: eab149aa4f335564ca0b10ba2e93955d, type: 3}
+  - Key: suzu_doze2
+    Texture: {fileID: 2800000, guid: 2d6206090effa5647a46dd2411d94936, type: 3}
   - Key: suzu_normal
     Texture: {fileID: 2800000, guid: 957c8019ae29fbe4bb03924a8f710d9f, type: 3}
+  - Key: suzu_pull1
+    Texture: {fileID: 2800000, guid: 008e315edc990dd49af3b0c728be7993, type: 3}
+  - Key: suzu_pull2
+    Texture: {fileID: 2800000, guid: 6171606146fbc124cb63841547292097, type: 3}
+  - Key: suzu_run1
+    Texture: {fileID: 2800000, guid: 2ac16bc7f4b491b4497f31f3f72b3eb7, type: 3}
+  - Key: suzu_run2
+    Texture: {fileID: 2800000, guid: f39ca2d1ae5f9544384fd8a402a30e05, type: 3}
+  - Key: suzu_tail1
+    Texture: {fileID: 2800000, guid: 901931a8c276c8a40982b0b77fec588e, type: 3}
+  - Key: suzu_tail2
+    Texture: {fileID: 2800000, guid: 91305f80567bbf348b5e61459e9f77f2, type: 3}
+  - Key: suzu_turn1
+    Texture: {fileID: 2800000, guid: a403162241337124d90f57d954c2472d, type: 3}
+  - Key: suzu_turn2
+    Texture: {fileID: 2800000, guid: f873ae3a1c66cd3438d3933b39b3d1e9, type: 3}
+  - Key: suzu_yawn1
+    Texture: {fileID: 2800000, guid: b3637f2250e48e447912d2d07d86d845, type: 3}
+  - Key: suzu_yawn2
+    Texture: {fileID: 2800000, guid: 6b1860835898a6846aac5355ad68a64d, type: 3}
   - Key: wafuwafu_blank
     Texture: {fileID: 2800000, guid: d2ced1c005f00374b8c927bfafdc5bd1, type: 3}
   - Key: wafuwafu_chibi
@@ -330,10 +420,20 @@ MonoBehaviour:
   - Key: yankee_normal
     Texture: {fileID: 2800000, guid: 65dba17335758d041b43827c269c22a9, type: 3}
   _backgrounds:
+  - Key: amusement_park
+    Texture: {fileID: 2800000, guid: 300209c2b099a5740ba4624feb87637c, type: 3}
+  - Key: amusement_park_night
+    Texture: {fileID: 2800000, guid: 5562bd1bc586e0848822fcebbdde285c, type: 3}
   - Key: anime_shop
     Texture: {fileID: 2800000, guid: c1913458fd8636e43bd16f9ff7141880, type: 3}
   - Key: arena
     Texture: {fileID: 2800000, guid: 34e5bf4cfe8f34f4096dd49e73b3bc50, type: 3}
+  - Key: bus
+    Texture: {fileID: 2800000, guid: 554daca93aa66004f947bc8b8ed9ec09, type: 3}
+  - Key: cafe_charlotte
+    Texture: {fileID: 2800000, guid: 2d9c3e13de59bb147bee67c8ce21e6d8, type: 3}
+  - Key: cinema
+    Texture: {fileID: 2800000, guid: 19df42ccc876732409ead0924a3babd7, type: 3}
   - Key: denkigai
     Texture: {fileID: 2800000, guid: 266386ac060e4fe48a00792aa00b3910, type: 3}
   - Key: denkigai_alley
@@ -342,12 +442,18 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 3328b2c952cd24c48af0ae43a49488a3, type: 3}
   - Key: detention_room
     Texture: {fileID: 2800000, guid: 38a44ee6bd9761046a91145698591d48, type: 3}
+  - Key: elevator
+    Texture: {fileID: 2800000, guid: 4ab7c705d61eee947be9d71b498b21d3, type: 3}
   - Key: family_restaurant
     Texture: {fileID: 2800000, guid: dbb93555c24e80b43800edc74fdfaec5, type: 3}
   - Key: family_restaurant_night
     Texture: {fileID: 2800000, guid: accfa4f6aa2513d43a1d3cbc13270e09, type: 3}
   - Key: festival
     Texture: {fileID: 2800000, guid: d9517e42e6791bd42ae812c3f66a564a, type: 3}
+  - Key: flashback_arena
+    Texture: {fileID: 2800000, guid: 8f93ca8c0e11057459022c68eeec1176, type: 3}
+  - Key: flashback_riverbank
+    Texture: {fileID: 2800000, guid: 23a755c5c7de9cd4d821a1c033b7cb65, type: 3}
   - Key: game_center
     Texture: {fileID: 2800000, guid: a652663dcbf18ed459dcc958db0b38a8, type: 3}
   - Key: gym_bench
@@ -366,12 +472,20 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: fbc41f51640daca49a392796bdff23f3, type: 3}
   - Key: gym_sparring
     Texture: {fileID: 2800000, guid: 0f3af7064f263ce44a40351fc2e53628, type: 3}
+  - Key: hospital_courtyard_night
+    Texture: {fileID: 2800000, guid: 5463c6cc8521b66498797dd7cdc19beb, type: 3}
   - Key: hospital_room
     Texture: {fileID: 2800000, guid: 354adf8ff1a8b914ea7df48888996524, type: 3}
+  - Key: inoue_entrance
+    Texture: {fileID: 2800000, guid: 46fc18edd9d28ca419c032f0a7107dba, type: 3}
   - Key: junk_shop
     Texture: {fileID: 2800000, guid: 656da692edc6b8543a23b2e80e608279, type: 3}
   - Key: junk_shop_night
     Texture: {fileID: 2800000, guid: 19e865eb6dcad31498d36537ab6eb3e6, type: 3}
+  - Key: karaoke
+    Texture: {fileID: 2800000, guid: 50a69733edd70c04a90ffbd7e35f15ea, type: 3}
+  - Key: library
+    Texture: {fileID: 2800000, guid: 390cd3e1b9233fe45901635ecee23549, type: 3}
   - Key: live_house
     Texture: {fileID: 2800000, guid: 681c1c013c992b540b9a00e1875bd149, type: 3}
   - Key: maid_cafe
@@ -380,8 +494,12 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 1a3020ab92580954e8e5d5a5c2dba5b8, type: 3}
   - Key: mea_room
     Texture: {fileID: 2800000, guid: a07a23926f72ed14d8089f79def69ebc, type: 3}
+  - Key: park_night
+    Texture: {fileID: 2800000, guid: 99177c45093f0884dac3e7386428ce16, type: 3}
   - Key: prologue_rain
     Texture: {fileID: 2800000, guid: b86e674467adbdc4baeb6b349eaace2f, type: 3}
+  - Key: purikura
+    Texture: {fileID: 2800000, guid: f84bf76de7bf7bf4c93cb970c35b1216, type: 3}
   - Key: rest_panel
     Texture: {fileID: 2800000, guid: 033f006c22704fb4d9f3e648592996c4, type: 3}
   - Key: riverbank
@@ -392,10 +510,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6b43d9a7ced143a4187c9c81ce6791a2, type: 3}
   - Key: room_night
     Texture: {fileID: 2800000, guid: dee67d3e06daa914b9f4742a0cc2a064, type: 3}
+  - Key: seminar_room
+    Texture: {fileID: 2800000, guid: 956c0d6e2cbda484eb41ba1b667237df, type: 3}
   - Key: sleep_panel
     Texture: {fileID: 2800000, guid: f0fa3e00a47d26644a19467df8d30c03, type: 3}
   - Key: sleep_panel_night
     Texture: {fileID: 2800000, guid: 1735cb4aba3700848843d1652c879147, type: 3}
+  - Key: storage_room
+    Texture: {fileID: 2800000, guid: 5dfa7de3e89fb774baec72c2e179a427, type: 3}
   - Key: street_square
     Texture: {fileID: 2800000, guid: 1e55354636ff40945b77b3270419ae2a, type: 3}
   - Key: title
@@ -406,4 +528,152 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: b66b7ada67406a844b61f6eaff971e4f, type: 3}
   - Key: training_night
     Texture: {fileID: 2800000, guid: 5ca20e353273c4d4687b8c6080c75c6c, type: 3}
-  _arts: []
+  _arts:
+  - Key: art_aegis_wall
+    Texture: {fileID: 2800000, guid: 8c2d6c8d43b949c4a82aec783bbb94b0, type: 3}
+  - Key: art_aura_palm
+    Texture: {fileID: 2800000, guid: 0fe3edf86ead18d48b6be39dc9055012, type: 3}
+  - Key: art_bind_thread
+    Texture: {fileID: 2800000, guid: 064a0d35b4b35c943af961fb0ace887a, type: 3}
+  - Key: art_blaze_knuckle
+    Texture: {fileID: 2800000, guid: dcc42dcbb44334e4da47b331807d7d15, type: 3}
+  - Key: art_breeze_palm
+    Texture: {fileID: 2800000, guid: ae9be91eefa2f1e4db0709f6d2b4a564, type: 3}
+  - Key: art_burning_soul
+    Texture: {fileID: 2800000, guid: 06ef4935ab3b0bb46842c443c95b6861, type: 3}
+  - Key: art_buster_knuckle
+    Texture: {fileID: 2800000, guid: 8662034617ca73c41b529e5605d901fb, type: 3}
+  - Key: art_cross_cutter
+    Texture: {fileID: 2800000, guid: f13e6bce069df4d46b8c8686d982f998, type: 3}
+  - Key: art_drain_hand
+    Texture: {fileID: 2800000, guid: 3aad8369aa854764e9245fbb2be4143f, type: 3}
+  - Key: art_eclipse_blow
+    Texture: {fileID: 2800000, guid: bdff568e6b07e544d9beac1a59efbfd8, type: 3}
+  - Key: art_edge_slash
+    Texture: {fileID: 2800000, guid: 933937807a650c043bc854c73e45234a, type: 3}
+  - Key: art_final_impact
+    Texture: {fileID: 2800000, guid: 584f0ad1837f9674cad261cbb9b2c9c6, type: 3}
+  - Key: art_forest_blow
+    Texture: {fileID: 2800000, guid: 1dcec385b2dc09443a7ad302a9156112, type: 3}
+  - Key: art_frost_jab
+    Texture: {fileID: 2800000, guid: 96684f29f05896b448aceb6f53b08206, type: 3}
+  - Key: art_frostbite
+    Texture: {fileID: 2800000, guid: 423081b98d3ec2542a3635ad58d01d8b, type: 3}
+  - Key: art_frozen_palm
+    Texture: {fileID: 2800000, guid: fc4f49da3af0c724180b62bbad8204e7, type: 3}
+  - Key: art_gigant_throw
+    Texture: {fileID: 2800000, guid: 86890a3f7efb6ba4abb4d7ef7db860c8, type: 3}
+  - Key: art_glacial_impact
+    Texture: {fileID: 2800000, guid: 6d8ffd4fc31a47d469ced26130835a13, type: 3}
+  - Key: art_grand_drain
+    Texture: {fileID: 2800000, guid: 4c8cdfb2913d3ac46bdb378e36e53a9d, type: 3}
+  - Key: art_gravity_blow
+    Texture: {fileID: 2800000, guid: 96b00cdd74534b245aad9730928ddd9a, type: 3}
+  - Key: art_ground_smash
+    Texture: {fileID: 2800000, guid: a00f5a4b39388ed4fad448760b66903c, type: 3}
+  - Key: art_guillotine_edge
+    Texture: {fileID: 2800000, guid: e73f8338c421f044b9f8e5d7ca3c2f62, type: 3}
+  - Key: art_iron_guard
+    Texture: {fileID: 2800000, guid: 3dd86a85f66d4b0499d4e41de72c65a4, type: 3}
+  - Key: art_last_stand
+    Texture: {fileID: 2800000, guid: c394632c0a2405240ac184cc94b491a4, type: 3}
+  - Key: art_leaf_cutter
+    Texture: {fileID: 2800000, guid: a64aa18cd6f861c4f86aa533b546b1be, type: 3}
+  - Key: art_life_bloom
+    Texture: {fileID: 2800000, guid: 71d50213fe452b148825ed56d41e4cbf, type: 3}
+  - Key: art_mist_scissor
+    Texture: {fileID: 2800000, guid: ba1fc7459e0551847ba6d40772ef3504, type: 3}
+  - Key: art_needle_shot
+    Texture: {fileID: 2800000, guid: 5b662239bbe0aed44b71b099dee3c43f, type: 3}
+  - Key: art_overdrive
+    Texture: {fileID: 2800000, guid: b776ef8df7107cd40ae8a530d3e145c5, type: 3}
+  - Key: art_palm_shot
+    Texture: {fileID: 2800000, guid: 6d5e62e442b4c7d4c9f30ccd9520ba00, type: 3}
+  - Key: art_push_wave
+    Texture: {fileID: 2800000, guid: 8ffe26b1652a64c4eb26c1e497bedb08, type: 3}
+  - Key: art_quick_scissor
+    Texture: {fileID: 2800000, guid: 9dfcf4842bc15b64bb45f29accf8aed6, type: 3}
+  - Key: art_rapid_blow
+    Texture: {fileID: 2800000, guid: 44f9bfcd3b0e05248bfe0aeb4d0394da, type: 3}
+  - Key: art_revenge_blow
+    Texture: {fileID: 2800000, guid: 3797639b3594d2c4b8dc2945e3f366c2, type: 3}
+  - Key: art_shadow_bind
+    Texture: {fileID: 2800000, guid: 2705ed0070e8f8b4d86d92535a26ed8f, type: 3}
+  - Key: art_shadow_stitch
+    Texture: {fileID: 2800000, guid: a180834307b5e0644afe677f135f1988, type: 3}
+  - Key: art_shield_palm
+    Texture: {fileID: 2800000, guid: ce7b51d68c4c08740941a4d1521f58da, type: 3}
+  - Key: art_spirit_cut
+    Texture: {fileID: 2800000, guid: fa663e528b31cdd4a9e970041989fe2b, type: 3}
+  - Key: art_spring_heal
+    Texture: {fileID: 2800000, guid: 040bd2d4eb1dc464490bac1244166ecd, type: 3}
+  - Key: art_sunrise_knuckle
+    Texture: {fileID: 2800000, guid: 0a5925f065e48504e87f04de6003bf99, type: 3}
+  - Key: art_thousand_needle
+    Texture: {fileID: 2800000, guid: 5fbca7f4bd367084991857174b685bad, type: 3}
+  - Key: art_time_slicer
+    Texture: {fileID: 2800000, guid: 3b3719e5f8e12b643a5d7cef60e0eabd, type: 3}
+  - Key: art_twin_blow
+    Texture: {fileID: 2800000, guid: 3c3936745fcac484fbd41b0929e0187f, type: 3}
+  - Key: art_twist_throw
+    Texture: {fileID: 2800000, guid: 562daa7a19251a0448d99f70e4a812c6, type: 3}
+  - Key: art_zigzag_edge
+    Texture: {fileID: 2800000, guid: 5d0b3d68a9ed22e409d4185bc323d6b3, type: 3}
+  _charms:
+  - Key: ab_centerpiece
+    Texture: {fileID: 2800000, guid: c24d2591167b8314faf4d5e577eddc31, type: 3}
+  - Key: ab_champion
+    Texture: {fileID: 2800000, guid: fe35d741b85f6fb40bd8fd70a0aaacb8, type: 3}
+  - Key: ab_chousei
+    Texture: {fileID: 2800000, guid: 736434c9f0e8aad43a9ad2bd95e76ca1, type: 3}
+  - Key: ab_encore
+    Texture: {fileID: 2800000, guid: 5b43d0fce6ca31245821e6e031888b15, type: 3}
+  - Key: ab_fullcombo
+    Texture: {fileID: 2800000, guid: ee72f93be6859914a8939e887d862746, type: 3}
+  - Key: ab_haisui
+    Texture: {fileID: 2800000, guid: a55f293049a405545a3f07565218f332, type: 3}
+  - Key: ab_hatsute
+    Texture: {fileID: 2800000, guid: abdea7e306169f140af6ab339fdd43d7, type: 3}
+  - Key: ab_heavyheavy
+    Texture: {fileID: 2800000, guid: a1976032518b45246ab68fd5129d5844, type: 3}
+  - Key: ab_heavylove
+    Texture: {fileID: 2800000, guid: 82c495cedf945ab43b0a0bbc7e6d82af, type: 3}
+  - Key: ab_isshou
+    Texture: {fileID: 2800000, guid: 11b357ec7b2f3a24eb0d253718cf6393, type: 3}
+  - Key: ab_kiai
+    Texture: {fileID: 2800000, guid: 0d273538ce084464e892efa21e02ee66, type: 3}
+  - Key: ab_konjou
+    Texture: {fileID: 2800000, guid: b961088198b0dfb4397b8b1413c40d57, type: 3}
+  - Key: ab_mikiri
+    Texture: {fileID: 2800000, guid: 5825f2e1c204bed4dbe4b23579d2657b, type: 3}
+  - Key: ab_nigeashi
+    Texture: {fileID: 2800000, guid: fdabaffe9aa9f4f4699769a991974b42, type: 3}
+  - Key: ab_okawari
+    Texture: {fileID: 2800000, guid: 7d7e46f958cd1d447a00b445f72d5a31, type: 3}
+  - Key: ab_onpu
+    Texture: {fileID: 2800000, guid: be2c428ea6451694da5d8b53a5c077cc, type: 3}
+  - Key: ab_renshou
+    Texture: {fileID: 2800000, guid: d3d2bd40fe0e5884d938c586f3660989, type: 3}
+  - Key: ab_tanuki
+    Texture: {fileID: 2800000, guid: a73a2f85af0c626419fcf59c6edde6b9, type: 3}
+  - Key: ab_tension
+    Texture: {fileID: 2800000, guid: 0fa9e3b5dc3977449ad2be4d2d33fa80, type: 3}
+  - Key: ab_yomikiri
+    Texture: {fileID: 2800000, guid: bbc85940686732f41a8cb714f0aa02f1, type: 3}
+  _ui:
+  - Key: hand_choki
+    Texture: {fileID: 2800000, guid: b6f30ab0f230af44b954aa88eb55494e, type: 3}
+  - Key: hand_gu
+    Texture: {fileID: 2800000, guid: 4ad04987fa8dd3f4db3fdfd1c469e2b0, type: 3}
+  - Key: hand_icon_choki
+    Texture: {fileID: 2800000, guid: 5c7ce96d6c08801417fbfc9be4c5b156, type: 3}
+  - Key: hand_icon_gu
+    Texture: {fileID: 2800000, guid: 96faad521f47f40e9230f335d3924a38, type: 3}
+  - Key: hand_icon_pa
+    Texture: {fileID: 2800000, guid: 20865d44ba401bdfc863d26349db5b76, type: 3}
+  - Key: hand_pa
+    Texture: {fileID: 2800000, guid: b73d3271f42c0dd4688b671d0ed46dad, type: 3}
+  - Key: lime_phone
+    Texture: {fileID: 2800000, guid: 75edff5dc75c6a64e54261906674e2c7, type: 3}
+  - Key: logo_janbre
+    Texture: {fileID: 2800000, guid: 9411c88438112c147a1c3534288e986a, type: 3}

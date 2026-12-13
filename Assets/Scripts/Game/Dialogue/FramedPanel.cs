@@ -8,7 +8,7 @@ namespace JeanKenChan.Game.Dialogue
     /// <summary>
     /// 白い縁の枠（寝る場面・ジムの特訓・LIME のスマホ）。墨の細いふち → 白い縁 → 中身、右下に墨の影。
     /// 中身は <see cref="Content"/> に足す（はみ出しは切る）。位置と大きさは 1920x1080 の画面で決める。
-    ///   - <see cref="Landscape"/>：横 4:3。画面の高さの 40% を中心に、幅は画面の 44%（下の会話の欄と重ならない）
+    ///   - <see cref="Landscape"/>：横 4:3。画面の高さの 35% を中心に、幅は画面の 44%（下の会話の欄と、影まで重ならない。2026-12-09 に 40% から上げた）
     ///   - <see cref="Portrait"/>：縦 3:4。上から 5%、高さは画面の 64%（LIME のスマホ）
     /// 出し入れは <see cref="PopIn"/>（ポンと出る）と <see cref="PopOut"/>（小さくなって消える）。
     /// </summary>
@@ -85,13 +85,13 @@ namespace JeanKenChan.Game.Dialogue
 
         public bool IsShowing => Root.resolvedStyle.display != DisplayStyle.None && Root.style.display != DisplayStyle.None;
 
-        /// <summary>横 4:3。画面の高さの 40% を中心に、幅は画面の 44%（寝る場面・ジム）。</summary>
+        /// <summary>横 4:3。画面の高さの 35% を中心に、幅は画面の 44%（寝る場面・ジム・休む）。</summary>
         public static FramedPanel Landscape()
         {
             var width = Mathf.Round(ScreenWidth * 0.44f);
             var panel = new FramedPanel(width, Mathf.Round(width * 3f / 4f));
             panel.Root.style.left = new Length(50, LengthUnit.Percent);
-            panel.Root.style.top = new Length(40, LengthUnit.Percent);
+            panel.Root.style.top = new Length(35, LengthUnit.Percent);
             panel.Root.style.marginLeft = -panel.Width / 2f;
             panel.Root.style.marginTop = -panel.Height / 2f;
             return panel;

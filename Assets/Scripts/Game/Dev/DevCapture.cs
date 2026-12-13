@@ -39,6 +39,8 @@ namespace JeanKenChan.Game.Dev
     ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc。cal でカレンダーを開く。開いているあいだはカレンダーのキーになり、memo:&lt;文&gt; で選んでいる日のメモを書く）
     ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
     ///   name:&lt;文字&gt; … 名前入力の欄に文字を入れたことにする
+    ///   m:&lt;キー&gt;  … たぬきゲームでキーを押したことにする（left / right / drop。auto は自動で落としつづける）
+    ///   charm:&lt;id&gt;[&lt;もとの id] … チャームを手に入れた（進化した）お知らせと、白い縁の枠の絵だけを出す
     /// タイトルは、-jkc-title を付けたときだけ出す（付けなければ、セーブがあればつづきから・無ければはじめから、で始まる）。
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
     ///   t&lt;秒&gt;    …その秒数だけ待つ（フェードや曲の進みを見るとき）
@@ -200,6 +202,25 @@ namespace JeanKenChan.Game.Dev
                 else if (step.StartsWith("k:", StringComparison.Ordinal))
                 {
                     loop?.Jakecchi?.DevKey(step.Substring(2));
+                }
+                else if (step.StartsWith("charm:", StringComparison.Ordinal) && screen != null)
+                {
+                    var ids = step.Substring(6).Split('<');
+                    screen.ShowSystemMessage(ids.Length > 1 ? "<color=#7CC8FF>チャームが進化した！</color>" : "<color=#7CC8FF>チャームを手に入れた！</color>");
+                    screen.ShowCharmPicture(ids[0], ids.Length > 1 ? ids[1] : null);
+                }
+                else if (step.StartsWith("m:", StringComparison.Ordinal))
+                {
+                    // たぬきゲーム（left / right / drop / auto）
+                    Minigame.TanukiGame.Current?.DevKey(step.Substring(2));
+                }
+                else if (screen != null && step == "log")
+                {
+                    screen.DevOpenLog(); // 会話のログを開く（unlog で閉じる）
+                }
+                else if (screen != null && step == "unlog")
+                {
+                    screen.DevCloseLog();
                 }
                 else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {

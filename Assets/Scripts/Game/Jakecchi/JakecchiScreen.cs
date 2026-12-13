@@ -5,6 +5,7 @@ using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Text;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using UnityEngine;
@@ -444,7 +445,7 @@ namespace JeanKenChan.Game.Jakecchi
             if (CharmSelected)
             {
                 removed = PlayerLoadout.SetCharm(_database, _progress, row.Charm);
-                _message.text = row.Charm != null ? "チャーム「" + row.Charm.Name + "」を付けた" : "チャームをはずした";
+                _message.text = row.Charm != null ? "チャーム「" + row.Charm.Name + "」を装備した" : "チャームをはずした";
             }
             else
             {
@@ -551,10 +552,28 @@ namespace JeanKenChan.Game.Jakecchi
                 charm != null ? "jk-icon--charm" : "jk-icon--none",
                 "チャーム",
                 charm != null ? charm.Name : string.Empty,
-                charm != null ? "メモリ " + charm.Cost : null);
+                charm != null ? "メモリ " + charm.Cost : null,
+                picture: CharmPicture(charm));
         }
 
-        private JkShape MakeSlotCard(int index, string icon, string caption, string name, string memory, bool dimIcon = false)
+        /// <summary>チャームの絵（Art/UI/Charms/〈id〉.png。handoff 62）。無ければ null（今までのアイコンのまま）。</summary>
+        private Texture2D CharmPicture(AbilityDef charm)
+        {
+            return charm != null && _art != null ? _art.CharmPicture(charm.Id) : null;
+        }
+
+        /// <summary>アイコンを、チャームの絵だけにする（今までのアイコンの金色の丸は消す）。</summary>
+        private static void UsePicture(VisualElement icon, Texture2D picture)
+        {
+            icon.style.backgroundImage = new StyleBackground(picture);
+            icon.style.backgroundColor = Color.clear;
+            icon.style.borderTopWidth = 0;
+            icon.style.borderBottomWidth = 0;
+            icon.style.borderLeftWidth = 0;
+            icon.style.borderRightWidth = 0;
+        }
+
+        private JkShape MakeSlotCard(int index, string icon, string caption, string name, string memory, bool dimIcon = false, Texture2D picture = null)
         {
             const float Block = 118f;
             var card = new JkShape { BlockWidth = Block, BlockA = BlockA[index], BlockB = BlockB[index], BlockStripes = index == 2 };
@@ -565,8 +584,13 @@ namespace JeanKenChan.Game.Jakecchi
             var shiftAtMiddle = height / 2f * card.Slant;
 
             // 色のブロックの真ん中にアイコン
-            var iconSize = index == CharmIndex ? 52f : 62f;
+            var iconSize = index == CharmIndex ? (picture != null ? 84f : 52f) : 62f;
             var iconElement = MakeIcon("jk-card-icon", icon);
+            if (picture != null)
+            {
+                UsePicture(iconElement, picture);
+            }
+
             iconElement.style.width = iconSize;
             iconElement.style.height = iconSize;
             iconElement.style.left = shiftAtMiddle + Block / 2f - iconSize / 2f;
@@ -793,7 +817,14 @@ namespace JeanKenChan.Game.Jakecchi
 
             var body = new VisualElement { pickingMode = PickingMode.Ignore };
             body.AddToClassList("jk-row-body");
-            body.Add(MakeIcon("jk-row-icon", row.IsRemove ? "jk-icon--none" : iconClass));
+            var rowIcon = MakeIcon("jk-row-icon", row.IsRemove ? "jk-icon--none" : iconClass);
+            var rowPicture = CharmPicture(row.Charm);
+            if (rowPicture != null)
+            {
+                UsePicture(rowIcon, rowPicture);
+            }
+
+            body.Add(rowIcon);
 
             var texts = new VisualElement { pickingMode = PickingMode.Ignore };
             texts.AddToClassList("jk-row-texts");
@@ -812,7 +843,7 @@ namespace JeanKenChan.Game.Jakecchi
             else
             {
                 title = "はずす";
-                sub = CharmSelected ? "チャームを付けない" : "この枠を空ける";
+                sub = CharmSelected ? "チャームを装備しない" : "この枠を空ける";
             }
 
             if (!row.Fits)
@@ -835,7 +866,7 @@ namespace JeanKenChan.Game.Jakecchi
             {
                 var badge = new JkShape { FillA = Amber, FillB = Amber, pickingMode = PickingMode.Ignore };
                 badge.AddToClassList("jk-badge");
-                badge.Add(MakeLabel(row.IsRemove ? "空き" : CharmSelected ? "付けている" : "セット中", "f-bold"));
+                badge.Add(MakeLabel(row.IsRemove ? "空き" : CharmSelected ? "装備中" : "セット中", "f-bold"));
                 body.Add(badge);
             }
 
@@ -1053,18 +1084,30 @@ namespace JeanKenChan.Game.Jakecchi
                 }
                 else
                 {
-                    _detail.Add(MakeLabel(ArtsText.ArtEffects(weapon), "jk-effect", "f-bold"));
-                    _detail.Add(MakeLabel("覚え方：" + ArtsText.ArtObtain(weapon), "jk-obtain", "f-bold"));
+                    _detail.Add(MakeLabel(Kinsoku.Apply(ArtsText.ArtEffects(weapon)), "jk-effect", "f-bold"));
+                    _detail.Add(MakeLabel(Kinsoku.Apply("覚え方：" + ArtsText.ArtObtain(weapon)), "jk-obtain", "f-bold"));
                 }
             }
             else if (charm != null)
             {
-                _detail.Add(MakeIcon("jk-hero-charm"));
+                // チャームの絵があれば、アーツの絵と同じ大きな枠に切り詰めずに出す（handoff 62）
+                var charmPicture = CharmPicture(charm);
+                if (charmPicture != null)
+                {
+                    var hero = MakeIcon("jk-hero", "jk-hero--art");
+                    hero.style.backgroundImage = new StyleBackground(charmPicture);
+                    _detail.Add(hero);
+                }
+                else
+                {
+                    _detail.Add(MakeIcon("jk-hero-charm"));
+                }
+
                 _detail.Add(MakeLabel(charm.Name, "jk-dname", "f-head"));
                 _detail.Add(MakePill(pillText));
                 _detail.Add(MakeStats(("メモリ", charm.Cost.ToString())));
-                _detail.Add(MakeLabel(charm.Description, "jk-effect", "f-bold"));
-                _detail.Add(MakeLabel("手に入れ方：" + ArtsText.CharmObtain(charm), "jk-obtain", "f-bold"));
+                _detail.Add(MakeLabel(Kinsoku.Apply(charm.Description), "jk-effect", "f-bold"));
+                _detail.Add(MakeLabel(Kinsoku.Apply("手に入れ方：" + ArtsText.CharmObtain(charm)), "jk-obtain", "f-bold"));
             }
             else
             {
@@ -1072,7 +1115,7 @@ namespace JeanKenChan.Game.Jakecchi
                 _detail.Add(MakeLabel(row != null ? "はずす" : CharmSelected ? "チャーム" : ArtsText.SlotLabel(Slot), "jk-dname", "f-head"));
                 _detail.Add(MakePill(pillText));
                 _detail.Add(MakeLabel(
-                    row != null ? (CharmSelected ? "チャームを付けない" : "この枠を空けて、メモリを空ける") : "まだ何も入っていない",
+                    row != null ? (CharmSelected ? "チャームを装備しない" : "この枠を空けて、メモリを空ける") : "まだ何も入っていない",
                     "jk-effect", "f-bold"));
             }
 
@@ -1085,7 +1128,7 @@ namespace JeanKenChan.Game.Jakecchi
             if (row != null && after.HasValue)
             {
                 var afterLabel = MakeLabel(
-                    (CharmSelected && row.Charm != null ? "付けると" : row.IsRemove ? "はずすと" : "セットすると")
+                    (CharmSelected && row.Charm != null ? "装備すると" : row.IsRemove ? "はずすと" : "セットすると")
                     + " メモリ " + total + " → " + after.Value + " / " + capacity,
                     "jk-after", "f-bold");
                 afterLabel.EnableInClassList("is-over", after.Value > capacity);
@@ -1103,10 +1146,10 @@ namespace JeanKenChan.Game.Jakecchi
 
             if (row != null)
             {
-                var text = row.IsCurrent ? (row.IsRemove ? "空いている" : CharmSelected ? "付けている" : "セット中")
+                var text = row.IsCurrent ? (row.IsRemove ? "空いている" : CharmSelected ? "装備中" : "セット中")
                     : !row.Fits ? "メモリ不足"
                     : row.IsRemove ? "はずす"
-                    : CharmSelected ? "付ける" : "セットする";
+                    : CharmSelected ? "装備する" : "セットする";
                 var target = row;
                 _detail.Add(MakeSetButton(text, !row.IsCurrent && row.Fits, () =>
                 {

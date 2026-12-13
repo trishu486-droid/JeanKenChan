@@ -7,6 +7,8 @@ using JeanKenChan.Core.Progress;
 using JeanKenChan.Core.Text;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
+using JeanKenChan.Game.Daily;
+using JeanKenChan.Game.Flow;
 using JeanKenChan.Game.Jakecchi;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -73,6 +75,15 @@ namespace JeanKenChan.Game.Dialogue
         private VisualElement _choices;
         private VisualElement _hud;
         private Label _hudText;
+
+        /// <summary>日付の下の体力のゲージ（2026-12-09・本人「常に出して」）。日付の札と一緒に出る。</summary>
+        private StaminaGauge _stamina;
+
+        /// <summary>会話の途中のお知らせを待っているときの、クリックされたときの処理。</summary>
+        private Action _onNoticeClicked;
+
+        /// <summary>会話の途中で「手に入れた！」と出したチャーム（<see cref="TakeAnnouncedAbility"/>）。</summary>
+        private readonly HashSet<string> _announcedAbilityIds = new HashSet<string>();
         private VisualElement _gameOver;
         private Label _gameOverSub;
 
@@ -105,6 +116,21 @@ namespace JeanKenChan.Game.Dialogue
         /// 会話のノードの "music"（曲の id か "day"）を流す処理。1日の進行（DayLoop）が入れる。null なら曲は変えない。
         /// </summary>
         public Action<string> MusicRunner { get; set; }
+
+        /// <summary>
+        /// 会話のノードの "minigame" を遊ぶ処理（2026-12-11。たぬきゲーム）。1日の進行（DayLoop）が入れる。
+        /// ミニゲームを出して、終わったら <see cref="DialoguePlayer.FinishMinigame"/> まで呼ぶ（会話は次のノードへ進む）。
+        /// null なら、遊ばずにいちばん小さいちびで終えたことにする。
+        /// </summary>
+        public Func<DialogueNode, DialoguePlayer, IEnumerator> MinigameRunner { get; set; }
+
+        /// <summary>
+        /// 場面転換（ちび主人公ダッシュ）。会話の途中の "transition": "dash" に使う（handoff 38）。null ならいつものフェード。
+        /// </summary>
+        public SceneTransition Transition { get; set; }
+
+        /// <summary>お知らせのノード（"notice"）の字の色（アナウンスと同じ緑）。</summary>
+        private const string NoticeColor = "#4CD66A";
 
         /// <summary>
         /// 会話を最初から再生する。最後まで進んだら onFinished を呼ぶ。
@@ -151,7 +177,36 @@ namespace JeanKenChan.Game.Dialogue
         {
             Bind();
             _hudText.text = text ?? string.Empty;
-            SetVisible(_hud, !string.IsNullOrEmpty(text));
+            SetHudVisible(!string.IsNullOrEmpty(text));
+        }
+
+        /// <summary>体力のゲージを、すぐにその値にする（朝・セーブを読んだときなど）。</summary>
+        public void SetStamina(int value, int max)
+        {
+            Bind();
+            _stamina.Set(value, max);
+            SetHudVisible(IsShown(_hud));
+        }
+
+        /// <summary>体力のゲージを、今の値から delta だけぎゅいーんと動かす（「体力 -30」の行を出すときなど）。</summary>
+        public void ChangeStamina(int delta)
+        {
+            Bind();
+            if (delta != 0 && _stamina.HasValue)
+            {
+                _stamina.AnimateTo(_stamina.Value + delta);
+            }
+        }
+
+        private void SetHudVisible(bool visible)
+        {
+            SetVisible(_hud, visible);
+            SetVisible(_stamina, visible && _stamina.HasValue);
+        }
+
+        private static bool IsShown(VisualElement element)
+        {
+            return element != null && !element.ClassListContains(HiddenClass);
         }
 
         /// <summary>画面全体を出す・隠す（バトルなど別の画面を出している間は隠す）。</summary>
@@ -193,7 +248,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_window, false);
             SetVisible(_choices, false);
             SetVisible(_portrait, false);
-            SetVisible(_hud, false);
+            SetHudVisible(false);
             _gameOverSub.text = sub ?? string.Empty;
             SetVisible(_gameOver, true);
             _onSystemMessageClicked = () =>
@@ -226,6 +281,20 @@ namespace JeanKenChan.Game.Dialogue
         /// <summary>次のセリフへ。選択肢を待っているときは何もしない。</summary>
         public void Advance()
         {
+            if (IsLogOpen)
+            {
+                return;
+            }
+
+            // 会話の途中のお知らせ（チャームを手に入れた、など）
+            if (_onNoticeClicked != null)
+            {
+                var noticeClicked = _onNoticeClicked;
+                _onNoticeClicked = null;
+                noticeClicked();
+                return;
+            }
+
             if (_onMenuChosen != null || _switching)
             {
                 return;
@@ -261,8 +330,35 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
+            // ミニゲームのあるノード：セリフのあとにミニゲームを遊んで、終わったら次へ
+            if (_player.IsWaitingForMinigame)
+            {
+                if (MinigameRunner != null)
+                {
+                    StartCoroutine(RunMinigame(_player.Current));
+                    return;
+                }
+
+                _player.FinishMinigame(_database.Minigame(_player.Current.Minigame), 0, null);
+                Render();
+                return;
+            }
+
             _player.Advance();
             Render();
+        }
+
+        private IEnumerator RunMinigame(DialogueNode node)
+        {
+            _switching = true;
+            SetVisible(_nextIndicator, false);
+            var player = _player;
+            yield return MinigameRunner(node, player);
+            _switching = false;
+            if (_player == player && player.Current != node)
+            {
+                Render();
+            }
         }
 
         private IEnumerator RunJakecchiGuide(DialogueNode node)
@@ -270,6 +366,18 @@ namespace JeanKenChan.Game.Dialogue
             _switching = true;
             SetVisible(_nextIndicator, false);
             var player = _player;
+
+            // 案内で付けるチャームは、ジャケッチを開く前に「チャーム『おかわり』を手に入れた！」と音つきで出す
+            // （2026-12-09・本人。会話の中で受け取るときは音を鳴らさず、ここで出す）
+            foreach (var step in node.JakecchiGuide)
+            {
+                if (step.Task == JakecchiGuideTask.Charm && step.Id != null && _database != null &&
+                    _announcedAbilityIds.Add(step.Id))
+                {
+                    yield return Notice("チャーム『" + _database.Ability(step.Id).Name + "』を手に入れた！", step.Id);
+                }
+            }
+
             yield return JakecchiGuideRunner(_database, player.Progress, node.JakecchiGuide);
             _switching = false;
             if (_player == player && player.Current == node)
@@ -277,6 +385,39 @@ namespace JeanKenChan.Game.Dialogue
                 player.Advance();
                 Render();
             }
+        }
+
+        /// <summary>会話の途中のお知らせ（手に入れた・上がった色の青、se_exp_up）。クリックされるまで待つ。会話の続きは捨てない。</summary>
+        private IEnumerator Notice(string text, string charmId = null)
+        {
+            ShowPlainWindow(string.Empty);
+            if (charmId != null)
+            {
+                ShowCharmPicture(charmId);
+            }
+
+            SetMessage("<color=#7CC8FF>" + text + "</color>");
+            AddLog(null, "<color=#7CC8FF>" + text + "</color>");
+            SetVisible(_nextIndicator, true);
+            SePlayer.Play(SeIds.ExpUp);
+            var clicked = false;
+            _onNoticeClicked = () => clicked = true;
+            while (!clicked)
+            {
+                yield return null;
+            }
+
+            SetVisible(_nextIndicator, false);
+            HideCharmPicture();
+        }
+
+        /// <summary>
+        /// 会話の中で（ジャケッチの案内の前に）もう「手に入れた！」と出したチャームなら true（1回だけ）。
+        /// 1日の進行が、会話のあとのお知らせで同じことを2回出さないように見る。
+        /// </summary>
+        public bool TakeAnnouncedAbility(string abilityId)
+        {
+            return abilityId != null && _announcedAbilityIds.Remove(abilityId);
         }
 
         /// <summary>選択肢を選ぶ（0 始まり）。会話の選択肢にもメニューにも使える。</summary>
@@ -307,15 +448,17 @@ namespace JeanKenChan.Game.Dialogue
             }
 
             // 選択肢でもらった経験値でレベルが上がったら、行動の終わりの演出にまとめる（DayLoop が取り出す）
+            AddLog(null, PlayerNames.Fill(_player.Current.Choices[index].Text, PlayerName), isChoice: true);
             var outcome = _player.Choose(index);
             if (outcome != null)
             {
                 _choiceLevelUps.AddRange(outcome.LevelUps());
 
-                // 選択肢で体力が変わったら、音だけ鳴らす（2026-12-08。今のデータでは使っていない）
+                // 選択肢で体力が変わったら、音を鳴らして左上のゲージを動かす（2026-12-08。今のデータでは使っていない）
                 if (outcome.StaminaChange != 0)
                 {
                     SePlayer.Play(outcome.StaminaChange > 0 ? SeIds.StaminaUp : SeIds.StaminaDown);
+                    ChangeStamina(outcome.StaminaChange);
                 }
             }
             Render();
@@ -331,6 +474,12 @@ namespace JeanKenChan.Game.Dialogue
             AnimatePhone();
             var keyboard = Keyboard.current;
             if (keyboard == null)
+            {
+                return;
+            }
+
+            // ログを開いているあいだは、ログの操作だけ
+            if (HandleLogKeys(keyboard))
             {
                 return;
             }
@@ -383,7 +532,7 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_face, false);
             SetVisible(_choices, false);
             SetVisible(_window, false);
-            SetVisible(_hud, false);
+            SetHudVisible(false);
         }
 
         private void OnPointerDown(PointerDownEvent evt)
@@ -415,9 +564,12 @@ namespace JeanKenChan.Game.Dialogue
             _player = null;
             _onDialogueFinished = null;
             _onSystemMessageClicked = null;
+            _onNoticeClicked = null;
             _onMenuChosen = null;
             _menuCount = 0;
             HideGymParts();
+            HideTimePassParts();
+            HideCharmPicture();
         }
 
         /// <summary>名前も顔も立ち絵も無い、地の文だけのウィンドウ。</summary>
@@ -430,16 +582,16 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_portrait, false);
             _window.AddToClassList(NarrationClass);
             _speakerName.text = string.Empty;
-            _message.text = Kinsoku.Apply(text ?? string.Empty);
+            SetMessage(text);
+            AddLog(null, text);
         }
 
         private void Render()
         {
-            // 長い効果音（走って逃げる足音など）は、次のセリフに進んだら止める
-            SePlayer.FadeOutCue();
-
             if (_player.IsFinished)
             {
+                // 会話の最後の文の効果音（立ち去る足音など）は、会話が終わっても最後まで鳴らす（handoff 43）
+
                 // 会話が終わったら背景の音は止める（曲は止めない）
                 SePlayer.StopAmbience();
 
@@ -466,6 +618,9 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
+            // 長い効果音（走って逃げる足音など）は、次のセリフに進んだら止める
+            SePlayer.FadeOutCue();
+
             var node = _player.Current;
             if (!string.IsNullOrEmpty(node.Background) && node.Background != _backgroundId && _fade != null)
             {
@@ -476,7 +631,10 @@ namespace JeanKenChan.Game.Dialogue
                     EndCall();
                 }
 
-                StartCoroutine(SwitchScene(node));
+                // 会話の途中で別の場所へ移るところは、ちび主人公ダッシュ（handoff 38）
+                StartCoroutine(node.Transition == DialogueNode.TransitionDash && Transition != null
+                    ? DashScene(node)
+                    : SwitchScene(node));
                 return;
             }
 
@@ -485,6 +643,13 @@ namespace JeanKenChan.Game.Dialogue
 
         private void ShowNode(DialogueNode node)
         {
+            // その場で時間がたつだけのノード：白い縁の枠の中で、ちびすずがロゴにからむ（handoff 44・45）
+            if (node.IsTimePass)
+            {
+                StartCoroutine(RunTimePass(node));
+                return;
+            }
+
             _stage.Show(node);
             PlaySounds(node);
             if (!string.IsNullOrEmpty(node.Music))
@@ -525,6 +690,41 @@ namespace JeanKenChan.Game.Dialogue
             }
 
             yield return FadeTo(0f, FadeInSeconds);
+            _switching = false;
+            ShowNode(node);
+        }
+
+        /// <summary>
+        /// 背景が変わるノード（"transition": "dash"）：今の画面を写し取って、その下を次の背景だけにし、
+        /// 行き先へ移動するときと同じちび主人公ダッシュで切り替えてから文を出す（se_scene も鳴らす）。
+        /// </summary>
+        private IEnumerator DashScene(DialogueNode node)
+        {
+            _switching = true;
+            SetVisible(_nextIndicator, false);
+
+            // 電話を切ったところなら、枠がしまわれてから
+            while (_hangUpRoutine != null)
+            {
+                yield return null;
+            }
+
+            if (!Transition.IsHolding)
+            {
+                yield return Transition.Capture();
+            }
+
+            SetVisible(_window, false);
+            SetVisible(_choices, false);
+            SetVisible(_portrait, false);
+            SetBackground(node.Background);
+            SePlayer.Play(SeIds.Scene);
+            if (!string.IsNullOrEmpty(node.Ambience))
+            {
+                SePlayer.PlayAmbience(node.Ambience);
+            }
+
+            yield return Transition.Dash();
             _switching = false;
             ShowNode(node);
         }
@@ -574,6 +774,21 @@ namespace JeanKenChan.Game.Dialogue
         {
             SetVisible(_window, true);
 
+            // ゲームからのお知らせ（"notice"。LIME を交換した、など）：名前も顔も出さず、かっこ書き・緑の字・ピンポーン（handoff 37）
+            if (node.IsNotice)
+            {
+                SetVisible(_namePlate, false);
+                SetVisible(_face, false);
+                _speakerName.text = string.Empty;
+                _window.AddToClassList(NarrationClass);
+                var notice = "<color=" + NoticeColor + ">（" + PlayerNames.Fill(node.Text, PlayerName) + "）</color>";
+                SetMessage(notice);
+                AddLog(null, notice);
+                SePlayer.Play(SeIds.Notice);
+                SetVisible(_nextIndicator, !node.HasChoices);
+                return;
+            }
+
             // 主人公のセリフは、名前入力で決めた名前で出す
             var name = _stage.SpeakerId == DialogueStage.PlayerId ? PlayerNames.Display(PlayerName) : _database.SpeakerName(_stage.SpeakerId);
             _speakerName.text = name ?? string.Empty;
@@ -586,7 +801,9 @@ namespace JeanKenChan.Game.Dialogue
             SetVisible(_face, face != null);
             _face.style.backgroundImage = face != null ? new StyleBackground(face) : StyleKeyword.None;
 
-            _message.text = Kinsoku.Apply(PlayerNames.Fill(node.Text, PlayerName) ?? string.Empty);
+            var text = PlayerNames.Fill(node.Text, PlayerName);
+            SetMessage(text);
+            AddLog(name, text);
             SetVisible(_nextIndicator, !node.HasChoices);
         }
 
@@ -667,6 +884,22 @@ namespace JeanKenChan.Game.Dialogue
             hud.BlockWidth = 16;
             hud.BlockA = hud.BlockB = Red;
 
+            // 日付の下の体力のゲージ（2026-12-09）
+            _stamina = new StaminaGauge("dlg-stamina", new JkShape
+            {
+                Slant = Slant,
+                FillA = CardFill,
+                FillB = CardFill,
+                Border = Ink,
+                BorderWidth = 4,
+                ShadowOffset = new Vector2(6, 6),
+                ShadowColor = Shadow,
+                pickingMode = PickingMode.Ignore,
+            });
+            _stamina.AddToClassList("dlg-stamina");
+            _screen.Insert(_screen.IndexOf(_hud) + 1, _stamina);
+            SetVisible(_stamina, false);
+
             // ゲームオーバー：画面を暗くして、横いっぱいの墨色の帯に赤い大きな文字
             _gameOver = new VisualElement { name = "game-over", pickingMode = PickingMode.Ignore };
             _gameOver.AddToClassList("dlg-gameover");
@@ -698,6 +931,9 @@ namespace JeanKenChan.Game.Dialogue
             _fade.style.backgroundColor = Color.black;
             _fade.style.opacity = 0f;
             _screen.Add(_fade);
+
+            // 会話のログ（2026-12-09。いちばん手前）
+            BuildLog();
         }
 
         /// <summary>部品の中のいちばん下に、ぴったりの大きさのななめの地を敷く。</summary>

@@ -12,6 +12,8 @@ namespace JeanKenChan.Game.Art
     /// - 立ち絵: Art/Characters/&lt;キャラID&gt;/&lt;キャラID&gt;_&lt;表情&gt;.png
     /// - 背景:   Art/Backgrounds/&lt;行き先ID&gt;.png
     /// - アーツの絵: Art/UI/Arts/art_&lt;アーツの id&gt;.png（ジャケッチの右の詳細。2026-12-08）
+    /// - チャームの絵: Art/UI/Charms/&lt;チャームの id&gt;.png（ジャケッチのチャームの欄と、手に入れたときのお知らせ。2026-12-13）
+    /// - 画面の部品の絵: Art/UI/&lt;名前&gt;.png（そのフォルダの直下だけ。時間がたつ枠のロゴ logo_janbre など）
     /// </summary>
     public sealed class ArtLibrary : ScriptableObject
     {
@@ -33,9 +35,54 @@ namespace JeanKenChan.Game.Art
         [SerializeField]
         private List<Entry> _arts = new List<Entry>();
 
+        [SerializeField]
+        private List<Entry> _charms = new List<Entry>();
+
+        [SerializeField]
+        private List<Entry> _ui = new List<Entry>();
+
         private Dictionary<string, Texture2D> _characterIndex;
         private Dictionary<string, Texture2D> _backgroundIndex;
         private Dictionary<string, Texture2D> _artIndex;
+        private Dictionary<string, Texture2D> _charmIndex;
+        private Dictionary<string, Texture2D> _uiIndex;
+
+        public int CharmPictureCount => _charms.Count;
+
+        public int UiPictureCount => _ui.Count;
+
+        /// <summary>チャームの絵（Art/UI/Charms/〈id〉.png）。無ければ null。</summary>
+        public Texture2D CharmPicture(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId))
+            {
+                return null;
+            }
+
+            var index = _charmIndex ??= BuildIndex(_charms);
+            return index.TryGetValue(abilityId, out var texture) ? texture : null;
+        }
+
+        /// <summary>画面の部品の絵（Art/UI/〈名前〉.png）。無ければ null。</summary>
+        public Texture2D UiPicture(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return null;
+            }
+
+            var index = _uiIndex ??= BuildIndex(_ui);
+            return index.TryGetValue(name, out var texture) ? texture : null;
+        }
+
+        /// <summary>エディタからチャームの絵と画面の部品の絵を差し替える（自動生成用）。</summary>
+        public void ReplaceUiPictures(IEnumerable<Entry> charms, IEnumerable<Entry> ui)
+        {
+            _charms = new List<Entry>(charms);
+            _ui = new List<Entry>(ui);
+            _charmIndex = null;
+            _uiIndex = null;
+        }
 
         public int CharacterCount => _characters.Count;
 
@@ -127,6 +174,8 @@ namespace JeanKenChan.Game.Art
             _characterIndex = null;
             _backgroundIndex = null;
             _artIndex = null;
+            _charmIndex = null;
+            _uiIndex = null;
         }
 
         private static Dictionary<string, Texture2D> BuildIndex(List<Entry> entries)

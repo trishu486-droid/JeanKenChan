@@ -1929,7 +1929,9 @@
     text-shadow: 2px 2px 0 rgb(21, 20, 27);
 }
 
+/* 右下の「勝負！」の札は出さない（2026-12-09・本人「勝負はいらない」。アーツのダブルクリックか Enter で出す） */
 .bt-detail-go {
+    display: none;
     position: absolute;
     left: 50px;
     right: 20px;

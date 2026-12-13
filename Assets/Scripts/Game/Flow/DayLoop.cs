@@ -17,6 +17,7 @@ using JeanKenChan.Game.Daily;
 using JeanKenChan.Game.Data;
 using JeanKenChan.Game.Dialogue;
 using JeanKenChan.Game.Jakecchi;
+using JeanKenChan.Game.Minigame;
 using JeanKenChan.Game.Save;
 using JeanKenChan.Game.Title;
 using UnityEngine;
@@ -111,6 +112,20 @@ namespace JeanKenChan.Game.Flow
 
         private string _gameOverEnemyName;
 
+        /// <summary>周回しても消えない記録（一度遊んだミニゲーム。セーブと同じフォルダの lasting.json。2026-12-13）。</summary>
+        private Core.Save.LastingRecord _lasting = new Core.Save.LastingRecord();
+
+        private string _lastingPath;
+
+        /// <summary>今流しているイベントの相手の子（ミニゲームの景品の好感度が入る。あきの夏祭りなどは null）。</summary>
+        private string _eventHeroine;
+
+        /// <summary>会話の途中のミニゲームで入った景品（会話が終わったら、イベントの結果と一緒に出す）。</summary>
+        private readonly List<EventOutcome> _minigameOutcomes = new List<EventOutcome>();
+
+        /// <summary>タイトルのミニゲームの背景（夏祭り）。</summary>
+        private const string MinigameBackgroundId = "festival";
+
         public DialogueScreen Screen => _screen;
 
         public BattleScreen Battle => _battle;
@@ -140,6 +155,8 @@ namespace JeanKenChan.Game.Flow
             {
                 _screen.JakecchiGuideRunner = (database, progress, guide) => OpenJakecchi(database, progress, guide);
                 _screen.MusicRunner = PlayDialogueMusic;
+                _screen.MinigameRunner = RunMinigame;
+                _screen.Transition = _transition;
                 if (_jakecchi != null)
                 {
                     _jakecchi.SetArt(_screen.Art);
@@ -248,6 +265,7 @@ namespace JeanKenChan.Game.Flow
             var directory = SaveDirectory();
             _saves = new SaveFileRepository(directory);
             _record = new PlayRecord(directory);
+            LoadLasting(directory);
             _random = new XorShiftRandom(_seed == 0 ? Random.Range(1, int.MaxValue) : _seed);
 
             while (true)
@@ -298,18 +316,88 @@ namespace JeanKenChan.Game.Flow
                 yield break;
             }
 
-            TitleChoice choice = null;
-            _screen.SetHud(null);
-            _screen.SetScreenVisible(false);
-            _title.Open(save, _music, c => choice = c);
-            while (choice == null)
+            var fromMinigame = false;
+            while (true)
             {
-                yield return null;
+                TitleChoice choice = null;
+                _screen.SetHud(null);
+                _screen.SetScreenVisible(false);
+                var minigames = _lasting.PlayableMinigames(_database)
+                    .Select(m => new KeyValuePair<string, string>(m.Id, m.Name)).ToList();
+                _title.Open(save, _music, c => choice = c, minigames, fromMinigame);
+                while (choice == null)
+                {
+                    yield return null;
+                }
+
+                _title.Hide();
+                _screen.SetScreenVisible(true);
+                if (choice.Kind != TitleChoiceKind.Minigame)
+                {
+                    chosen(choice);
+                    yield break;
+                }
+
+                // タイトルから遊ぶミニゲーム（景品なし・日にちも進まない。handoff 52）
+                _screen.ClearStage();
+                _screen.SetBackground(MinigameBackgroundId);
+                var game = new TanukiGame(_database.Minigame(choice.MinigameId), _screen.Art, _screen.OverlayRoot);
+                yield return game.Run();
+                fromMinigame = true;
+            }
+        }
+
+        // ---- 周回しても消えない記録 ----
+
+        private void LoadLasting(string directory)
+        {
+            _lastingPath = System.IO.Path.Combine(directory, "lasting.json");
+            try
+            {
+                _lasting = Core.Save.LastingRecord.FromJson(System.IO.File.Exists(_lastingPath) ? System.IO.File.ReadAllText(_lastingPath) : null);
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogError("lasting.json を読めませんでした: " + exception.Message);
+                _lasting = new Core.Save.LastingRecord();
+            }
+        }
+
+        /// <summary>今の進み具合から、周回しても残すもの（遊んだミニゲーム）を取りこんで、増えていたら書く。</summary>
+        private void AbsorbLasting()
+        {
+            if (_session == null || _lastingPath == null || !_lasting.Absorb(_session.Progress, _database))
+            {
+                return;
             }
 
-            _title.Hide();
-            _screen.SetScreenVisible(true);
-            chosen(choice);
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(_lastingPath));
+                System.IO.File.WriteAllText(_lastingPath, _lasting.ToJson());
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogError("lasting.json を書けませんでした: " + exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// 会話の途中のミニゲーム（夏祭りのたぬきゲーム。handoff 49）：遊んで、作れたいちばん大きいちびで景品を入れる。
+        /// 景品の経験値・好感度は、会話が終わってからイベントの結果と一緒に出す。
+        /// </summary>
+        private IEnumerator RunMinigame(DialogueNode node, DialoguePlayer player)
+        {
+            var def = _database.Minigame(node.Minigame);
+            var game = new TanukiGame(def, _screen.Art, _screen.OverlayRoot);
+            yield return game.Run();
+            var result = player.FinishMinigame(def, game.Reached, _eventHeroine);
+            if (result.Outcome != null)
+            {
+                _minigameOutcomes.Add(result.Outcome);
+            }
+
+            AbsorbLasting();
         }
 
         /// <summary>「つづきから」に出すセーブのあらまし。セーブが無い・読めないなら null。</summary>
@@ -413,6 +501,7 @@ namespace JeanKenChan.Game.Flow
         {
             _saves.Save(SaveSlot, _session.Progress);
             _record.MarkSaved();
+            AbsorbLasting();
         }
 
         // ---- ゲームオーバー ----
@@ -472,6 +561,8 @@ namespace JeanKenChan.Game.Flow
                 var calendar = _session.Calendar;
                 var dateLabel = calendar.DateLabel;
                 _screen.SetHud(WeekdayColors.HudLabel(calendar)); // 土日は曜日の字に色
+                // 日付の下の体力のゲージ（2026-12-09）。朝に今の値にそろえて、あとは「体力 -30」などの行を出すときに動かす
+                _screen.SetStamina(_session.Progress.Stamina, _session.Progress.StaminaMax);
                 PlayMusic(MusicIds.Morning(calendar));
 
                 // 出かける先が増えていたら知らせる（セーブを読んだ・やり直した最初は、今の状態を覚えるだけ）
@@ -730,7 +821,8 @@ namespace JeanKenChan.Game.Flow
                 yield return _transition.Dash();
             }
 
-            if (result.Event != null)
+            // デートの小さいイベント（ルートの話ではないイベント。handoff 65）は、汎用のデートと同じ流れ（会話 → 好感度・経験値）
+            if (result.Event != null && !(result.DateHeroine != null && result.RouteEvent == null && !result.HasBattle))
             {
                 yield return PlayEvent(result, background);
                 yield break;
@@ -738,7 +830,7 @@ namespace JeanKenChan.Game.Flow
 
             _screen.SetBackground(background);
 
-            // 汎用のデート（その子とその場所のイベントが無かった）
+            // 汎用のデート（その子とその場所のイベントが無かった）・デートの小さいイベント
             if (result.DateHeroine != null)
             {
                 yield return PlayDateOutcome(result, place, background);
@@ -751,10 +843,11 @@ namespace JeanKenChan.Game.Flow
             if (result.Training != null && gym != null)
             {
                 yield return _screen.PlayTraining(gym);
+                // 体力を払って経験値を得るので、体力の行が先（2026-12-09・本人）
                 var gymLines = new MessageLines();
                 gymLines.Add(gym.Message);
-                gymLines.AddRange(TrainingLines(new[] { result.Training }));
                 gymLines.AddRange(StaminaLines(OwnStamina(result)));
+                gymLines.AddRange(TrainingLines(new[] { result.Training }));
                 yield return ShowResults(gymLines, result.LevelUps(),
                     UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
                 yield break;
@@ -762,12 +855,11 @@ namespace JeanKenChan.Game.Flow
 
             var lines = new MessageLines();
             lines.Add(place.Name + "で過ごした。");
+            lines.AddRange(StaminaLines(OwnStamina(result)));
             if (result.Training != null)
             {
                 lines.AddRange(TrainingLines(new[] { result.Training }));
             }
-
-            lines.AddRange(StaminaLines(OwnStamina(result)));
 
             yield return ShowResults(lines, result.LevelUps(),
                 UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome));
@@ -785,7 +877,8 @@ namespace JeanKenChan.Game.Flow
             }
             else
             {
-                yield return Message(SpeakerName(result.DateHeroine) + "と" + PlainName(place.Name) + "で楽しくすごした。");
+                // 会話の無いデート：短いお知らせの一言（2026-12-13。handoff 65「〈子〉と〈行き先〉で過ごした。」）
+                yield return Message(SpeakerName(result.DateHeroine) + "と" + PlainName(place.Name) + "で過ごした。");
             }
 
             yield return ShowResults(OutcomeLines(result.EventOutcome), result.LevelUps(),
@@ -797,6 +890,8 @@ namespace JeanKenChan.Game.Flow
         /// <param name="outgoingCall">会話の電話を、主人公からかける電話として流す（デートに誘ったときのイベント）。</param>
         private IEnumerator PlayEvent(VisitResult result, string background, bool outgoingCall = false)
         {
+            _eventHeroine = result.Event?.Heroine;
+            _minigameOutcomes.Clear();
             if (result.HasDialogue)
             {
                 yield return PlayDialogue(result.Dialogue, background, outgoingCall, keepMusic: result.HasBattle);
@@ -805,15 +900,26 @@ namespace JeanKenChan.Game.Flow
             // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
             background = _screen.CurrentBackgroundId ?? background;
 
-            var expLines = OutcomeLines(result.EventOutcome);
+            // バトルが続くときは、イベントの体力の分はバトルのあと、経験値と一緒に出す（2026-12-09・本人）
+            var expLines = OutcomeLines(result.EventOutcome, includeStamina: !result.HasBattle);
             var unlockLines = UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome);
+
+            // 会話の途中のミニゲームの景品（2026-12-11）
+            var levelUps = result.LevelUps();
+            foreach (var prize in _minigameOutcomes)
+            {
+                expLines.AddRange(OutcomeLines(prize, includeStamina: false));
+                levelUps = LevelUpSummary.Merge(levelUps, prize.LevelUps());
+            }
+
+            _minigameOutcomes.Clear();
             if (expLines.Count + unlockLines.Count > 0)
             {
                 _screen.SetBackground(background);
             }
 
             // バトルが続くときは、レベルアップはバトルのごほうびのあとにまとめて出す
-            yield return ShowResults(expLines, result.LevelUps(), unlockLines, deferLevelUps: result.HasBattle);
+            yield return ShowResults(expLines, levelUps, unlockLines, deferLevelUps: result.HasBattle);
 
             if (result.HasBattle)
             {
@@ -899,7 +1005,7 @@ namespace JeanKenChan.Game.Flow
             }
             var lines = new MessageLines();
             lines.Add(won ? "勝った！" : "負けた……");
-            lines.AddRange(OutcomeLines(finish.Outcome));
+            lines.AddRange(OutcomeLines(finish.Outcome, extraStamina: result.EventOutcome?.StaminaChange ?? 0));
             _screen.SetBackground(background);
             yield return ShowResults(lines, finish.LevelUps(),
                 UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
@@ -1032,12 +1138,22 @@ namespace JeanKenChan.Game.Flow
             return lines.Count > 0 ? "好感度\n" + string.Join("\n", lines) : "まだ、好感度が分かる相手はいない。";
         }
 
-        private MessageLines OutcomeLines(EventOutcome outcome)
+        /// <param name="includeStamina">false なら体力の行を出さない（バトルの前。バトルのあとにまとめて出す）。</param>
+        /// <param name="extraStamina">体力の行に足す分（バトルの前のイベントで変わった分を、バトルのあとに出すとき）。</param>
+        private MessageLines OutcomeLines(EventOutcome outcome, bool includeStamina = true, int extraStamina = 0)
         {
             var lines = new MessageLines();
             if (outcome == null)
             {
+                lines.AddRange(StaminaLines(extraStamina));
                 return lines;
+            }
+
+            // 体力（2026-12-08）。イベント・バトルの勝ち負け・会話の選択肢の分。
+            // 体力を使って経験値を得るので、経験値より先に出す（2026-12-09・本人）
+            if (includeStamina)
+            {
+                lines.AddRange(StaminaLines(outcome.StaminaChange + extraStamina));
             }
 
             lines.AddRange(TrainingLines(outcome.TrainingResults));
@@ -1050,9 +1166,6 @@ namespace JeanKenChan.Game.Flow
                               (pair.Value > 0 ? "+" : string.Empty) + pair.Value, pair.Value > 0 ? SeIds.ExpUp : SeIds.ExpDown);
                 }
             }
-
-            // 体力（2026-12-08）。イベント・バトルの勝ち負け・会話の選択肢の分
-            lines.AddRange(StaminaLines(outcome.StaminaChange));
 
             // 好感度の画面に新しい人が出るようになったら、アナウンス（ピンポーン・かっこ書き・緑。2026-12-08）
             if (outcome.UnlockedAffectionHeroine != null)
@@ -1074,8 +1187,9 @@ namespace JeanKenChan.Game.Flow
             {
                 var hand = t.Hand.HasValue ? HandLabel(t.Hand.Value) + " " : string.Empty;
                 AddGain(lines, hand + "経験値", t.ExpGained);
-                AddGain(lines, "会心", t.CriticalGained);
-                AddGain(lines, "メモリ上限", t.CostGained);
+                // 会心・メモリはレベルが上がったときだけ入る（handoff 35）。ほかの手のレベルが上がった分も足して1行にする
+                AddGain(lines, "会心", t.CriticalGained + t.SideResults.Sum(r => r.CriticalGained));
+                AddGain(lines, "メモリ上限", t.CostGained + t.SideResults.Sum(r => r.CostGained));
                 foreach (var group in t.SideResults
                              .Where(r => r.Hand.HasValue && r.ExpGained != 0)
                              .GroupBy(r => r.ExpGained))
@@ -1152,7 +1266,7 @@ namespace JeanKenChan.Game.Flow
             var lines = new MessageLines();
             if (change != 0)
             {
-                lines.Add("体力 " + Signed(change), change > 0 ? SeIds.StaminaUp : SeIds.StaminaDown);
+                lines.Add("体力 " + Signed(change), change > 0 ? SeIds.StaminaUp : SeIds.StaminaDown, change);
             }
 
             return lines;
@@ -1168,7 +1282,7 @@ namespace JeanKenChan.Game.Flow
         /// 手に入れたアーツ・チャームのお知らせ。イベントでもらったアーツ（outcome の GrantedWeaponIds）は、
         /// アーツチップをもらってその場でジャケッチにかざした、という形で出す（チップは持ち物に残らない）。
         /// </summary>
-        private static MessageLines UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities, EventOutcome outcome)
+        private MessageLines UnlockLines(IEnumerable<WeaponDef> weapons, IEnumerable<AbilityDef> abilities, EventOutcome outcome)
         {
             var lines = new MessageLines();
             foreach (var weapon in weapons)
@@ -1183,8 +1297,31 @@ namespace JeanKenChan.Game.Flow
 
             foreach (var ability in abilities)
             {
+                // 会話の中（ジャケッチの案内の前）でもう出したものは出さない（2026-12-09）
+                if (_screen.TakeAnnouncedAbility(ability.Id))
+                {
+                    continue;
+                }
+
                 // 何をもらったかは名前だけ。効き目はジャケッチの一覧で見る楽しみに取っておく（2026-12-08・本人）
-                lines.Add("チャーム『" + ability.Name + "』を手に入れた！", SeIds.ExpUp);
+                lines.Add("チャーム『" + ability.Name + "』を手に入れた！", SeIds.ExpUp, charm: ability.Id);
+            }
+
+            // 好感度70でチャームが進化した（2026-12-11。handoff 48）：もとの絵が光って、進化したほうに変わる
+            if (outcome != null)
+            {
+                foreach (var pair in outcome.EvolvedAbilities)
+                {
+                    var evolved = _database.Ability(pair.Value);
+                    if (pair.Key == null)
+                    {
+                        lines.Add("チャーム『" + evolved.Name + "』を手に入れた！", SeIds.ExpUp, charm: evolved.Id);
+                        continue;
+                    }
+
+                    lines.Add("チャーム『" + _database.Ability(pair.Key).Name + "』が『" + evolved.Name + "』に進化した！",
+                        SeIds.ExpUp, charm: evolved.Id, evolvedFrom: pair.Key);
+                }
             }
 
             return lines;
@@ -1293,7 +1430,23 @@ namespace JeanKenChan.Game.Flow
             {
                 var count = Mathf.Min(LinesPerPage, lines.Count - i);
                 SePlayer.Play(lines.PageSe(i, count));
-                yield return Message(string.Join("\n", Enumerable.Range(i, count).Select(lines.Colored)));
+                _screen.ChangeStamina(lines.PageStamina(i, count)); // 「体力 -30」の行が出たら、左上のゲージも動かす
+                var clicked = false;
+                _screen.ShowSystemMessage(string.Join("\n", Enumerable.Range(i, count).Select(lines.Colored)), () => clicked = true);
+
+                // チャームを手に入れた・進化した行があるページは、白い縁の枠にチャームの絵を出す（handoff 48・62）
+                var charm = lines.PageCharm(i, count, out var evolvedFrom);
+                if (charm != null)
+                {
+                    _screen.ShowCharmPicture(charm, evolvedFrom);
+                }
+
+                while (!clicked)
+                {
+                    yield return null;
+                }
+
+                _screen.HideCharmPicture();
             }
         }
 
@@ -1308,6 +1461,9 @@ namespace JeanKenChan.Game.Flow
 
             public readonly List<string> Texts = new List<string>();
             private readonly List<string> _ses = new List<string>();
+            private readonly List<int> _stamina = new List<int>();
+            private readonly List<string> _charms = new List<string>();
+            private readonly List<string> _evolvedFrom = new List<string>();
 
             public MessageLines()
             {
@@ -1337,16 +1493,52 @@ namespace JeanKenChan.Game.Flow
                 return color == null ? text : "<color=" + color + ">" + text + "</color>";
             }
 
-            public void Add(string text, string se = null)
+            /// <param name="stamina">その行で変わった体力（行を出すときに、左上のゲージをその分動かす）。</param>
+            /// <param name="charm">その行で手に入れたチャームの id（白い縁の枠に絵を出す）。</param>
+            /// <param name="evolvedFrom">進化したときの、もとのチャームの id。</param>
+            public void Add(string text, string se = null, int stamina = 0, string charm = null, string evolvedFrom = null)
             {
                 Texts.Add(text);
                 _ses.Add(se);
+                _stamina.Add(stamina);
+                _charms.Add(charm);
+                _evolvedFrom.Add(evolvedFrom);
             }
 
             public void AddRange(MessageLines other)
             {
                 Texts.AddRange(other.Texts);
                 _ses.AddRange(other._ses);
+                _stamina.AddRange(other._stamina);
+                _charms.AddRange(other._charms);
+                _evolvedFrom.AddRange(other._evolvedFrom);
+            }
+
+            /// <summary>そのページで最初に手に入れたチャーム（無ければ null）。</summary>
+            public string PageCharm(int start, int count, out string evolvedFrom)
+            {
+                for (var i = start; i < start + count; i++)
+                {
+                    if (_charms[i] != null)
+                    {
+                        evolvedFrom = _evolvedFrom[i];
+                        return _charms[i];
+                    }
+                }
+
+                evolvedFrom = null;
+                return null;
+            }
+
+            public int PageStamina(int start, int count)
+            {
+                var sum = 0;
+                for (var i = start; i < start + count; i++)
+                {
+                    sum += _stamina[i];
+                }
+
+                return sum;
             }
 
             public string PageSe(int start, int count)
@@ -1406,15 +1598,28 @@ namespace JeanKenChan.Game.Flow
                 yield break;
             }
 
-            var texts = added.Select(p =>
-            {
-                var name = PlainName(p.Name);
-                var parent = p.IsArea ? null : _database.PlaceList.FirstOrDefault(a => a.Id == p.Parent);
-                return parent != null
-                    ? "出かける先の" + PlainName(parent.Name) + "に『" + name + "』が追加されました"
-                    : "出かける先に『" + name + "』が追加されました";
-            }).ToArray();
+            // 同じところに増えた分は1行にまとめる（2026-12-09・本人「どことどこが追加されました、でいいよ」）
+            var texts = added
+                .GroupBy(p => p.IsArea ? null : _database.PlaceList.FirstOrDefault(a => a.Id == p.Parent))
+                .Select(group =>
+                {
+                    var names = JoinNames(group.Select(p => "『" + PlainName(p.Name) + "』").ToList());
+                    return group.Key != null
+                        ? "出かける先の" + PlainName(group.Key.Name) + "に" + names + "が追加されました"
+                        : "出かける先に" + names + "が追加されました";
+                }).ToArray();
             yield return Pages(Announcement(texts));
+        }
+
+        /// <summary>「A」「AとB」「A、BとC」。</summary>
+        private static string JoinNames(IReadOnlyList<string> names)
+        {
+            if (names.Count <= 1)
+            {
+                return names.Count == 1 ? names[0] : string.Empty;
+            }
+
+            return string.Join("、", names.Take(names.Count - 1)) + "と" + names[names.Count - 1];
         }
 
         private bool FlagsOpen(PlaceDef place)

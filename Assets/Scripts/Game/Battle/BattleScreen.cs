@@ -1084,7 +1084,7 @@ namespace JeanKenChan.Game.Battle
                 player ? _playerFace : _enemyFace,
                 fighter.Name + "のチャーム",
                 ability != null ? ability.Name : "チャーム",
-                ability != null ? ability.Description : null);
+                ability != null ? Kinsoku.Apply(ability.Description) : null);
             yield return Wait(BattleEffects.CutInSeconds);
         }
 
@@ -1656,7 +1656,7 @@ namespace JeanKenChan.Game.Battle
             _detailTitle.text = weapon.Name;
             _detailDamage.text = DamageCalculator.BaseDamage(weapon, stats, buff).ToString();
             _detailDamageNote.text = buff != 0 ? "攻撃↑ +" + buff : string.Empty;
-            _detailBody.text = string.Join("\n", WeaponLines(weapon, action.Slot));
+            _detailBody.text = string.Join("\n", WeaponLines(weapon, action.Slot).ConvertAll(t => Kinsoku.Apply(t)));
             _detailStatus.text = availability.IsAvailable ? string.Empty : availability.Reason;
         }
 

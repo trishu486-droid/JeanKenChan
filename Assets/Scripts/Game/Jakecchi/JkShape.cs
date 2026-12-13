@@ -54,6 +54,12 @@ namespace JeanKenChan.Game.Jakecchi
 
         public Color Divider = Color.clear;
 
+        /// <summary>
+        /// 描く色の明るさにかける数（1 ならそのまま）。ジャケッチの案内で、やってほしいところ以外を暗くするのに使う。
+        /// 半透明の幕を上に重ねる形は、この画面では暗く描かれなかった（2026-12-09）ので、色そのものを暗くする。
+        /// </summary>
+        public float Dim = 1f;
+
         private readonly List<Vertex> _vertices = new List<Vertex>();
         private readonly List<ushort> _indices = new List<ushort>();
 
@@ -103,6 +109,17 @@ namespace JeanKenChan.Game.Jakecchi
         {
             if (_vertices.Count > 0)
             {
+                if (Dim < 1f)
+                {
+                    for (var i = 0; i < _vertices.Count; i++)
+                    {
+                        var vertex = _vertices[i];
+                        var tint = vertex.tint;
+                        vertex.tint = new Color32((byte)(tint.r * Dim), (byte)(tint.g * Dim), (byte)(tint.b * Dim), tint.a);
+                        _vertices[i] = vertex;
+                    }
+                }
+
                 var mesh = texture != null
                     ? context.Allocate(_vertices.Count, _indices.Count, texture)
                     : context.Allocate(_vertices.Count, _indices.Count);

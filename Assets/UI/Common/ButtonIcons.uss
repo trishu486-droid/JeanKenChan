@@ -124,3 +124,8 @@
 .jk-icon--running {
     background-image: url("/Assets/Art/UI/Icons/icon_running.png");
 }
+
+/* ミニゲーム（タイトル。2026-12-13。仮にたぬき＝ワフワフさんのちび） */
+.jk-icon--minigame {
+    background-image: url("/Assets/Art/Characters/wafuwafu/wafuwafu_chibi.png");
+}
