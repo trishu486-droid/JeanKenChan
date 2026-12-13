@@ -1069,10 +1069,10 @@ Make another chibi character for the same rock-paper-scissors battle game, in ex
 貼るもの：主人公のちびキャラ（player_chibi）と、近所の小学生のちび（street_kid_chibi）
 
 ```
-Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a tall, silent and genuinely intimidating hustler in his 30s with a scar through one eyebrow, slicked-back black hair, a black leather jacket over a black shirt, and silver rings on several fingers. Cold, sharp eyes; no smile. A calm, composed but intimidating stance with a strong presence, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
+Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a wild-looking, intimidating hustler in his 30s, medium build, with long, unkempt dark-brown hair tied back in a loose low ponytail, stubble, and a wide, fearless grin with sharp, gleaming eyes. A dark-red embroidered souvenir jacket with an original white crane design on the back, worn open over a plain white T-shirt, baggy black pants, and wooden geta sandals. A thick wad of play money sticking out of his jacket pocket. Not sleek or stylish: rough and dangerous. A calm, composed but intimidating stance with a strong presence, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
-ファイル名：Characters/street_hustler/street_hustler_chibi.png
+ファイル名：Characters/street_hustler/street_hustler_chibi.png。RSPチャンピオン（オールバック・黒と金のジャージ・静かでクール）と似ないように、長髪をしばった荒っぽい見た目と赤いスカジャンにした
 
 ##### 謎の老人
 
