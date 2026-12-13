@@ -1988,75 +1988,70 @@ assert len(CHARMS_ART) == 20
 
 
 # たぬきゲーム用の顔（2026-12-13 本人「種類が少ない・形が歪じゃないから簡単・丸い背景があって正円」）。
-# 11人。小さい順に並べる（最後がたぬき）。顔だけを、わざと歪な形で描く。形はそのまま当たり判定に使う
+# 11人。小さい順に並べる（最後がたぬき）。顔の形はふつうのまま、髪型・メガネ・アクセサリーの出っぱりで凸凹を出す
+# （同日 本人「そんなに歪めなくていい」）。形はそのまま当たり判定に使う
 TANUKI_FACE_BASE = (
     "Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a "
     "game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, "
-    "flat cel shading, the same colors. The head must have a strongly irregular, lumpy, lopsided silhouette. "
-    "Definitely not a circle and not a smooth oval: {shape} Push the distortion far, like a squishy rubber toy, "
-    "but keep the face clearly recognizable as this character. Expression: {face}. Keep every bump chunky and "
-    "rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the "
-    "background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame "
-    "behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of "
-    "empty space around it.")
+    "flat cel shading, the same colors. Keep the face and head a normal, natural shape. Do not stretch or squash "
+    "it. The outline should come from the character's own hairstyle and accessories, so it is not a plain circle: "
+    "{shape} Let these parts stick out clearly past the round shape of the head so the outline is bumpy and "
+    "uneven. Expression: {face}. Keep the sticking-out parts chunky and rounded: no thin spikes, no loose strands "
+    "of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be "
+    "used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. "
+    "Plain white background, the head centered with plenty of empty space around it.")
 
 TANUKI_FACES = [
     ("player", "主人公", "主人公のちびキャラ（player_chibi）",
-     "the whole head is squashed wide and flat like a half-melted rice cake, the right side sagging lower than the "
-     "left, with one big chunky tuft of black hair sticking up and leaning hard to one side.",
+     "the messy black hair with long bangs makes a few chunky tufts sticking out on top and at the sides.",
      "a goofy, wide-open grin; his eyes stay completely hidden by his bangs"),
     ("ribbon", "りぼん", "りぼんのちびキャラ（ribbon_chibi）",
-     "one ear cup of the big headphones has slipped down by her cheek and makes a thick bulge on that side only, "
-     "and the cyan hair ribbon sticks up off-center on top as a big fat loop; the head itself leans about 20 degrees.",
+     "the big headphones stick out at both sides of the head, and the cyan hair ribbon stands up on top as a big loop.",
      "puffed-out cheeks, sulky, eyes looking away"),
     ("mea", "めあ", "めあのちびキャラ（mea_chibi）",
-     "the two black twin tails with pink tips stick straight out sideways as thick chunky bundles at very different "
-     "heights and lengths, one long and drooping, one short and perky, with the ribbon bows on them, making a wide "
-     "crooked shape; keep the heart hair clip.",
+     "the black twin tails with pink tips stick out to both sides as thick bundles with the ribbon bows on them; keep "
+     "the heart hair clip.",
      "a cheeky wink with the tongue sticking out"),
     ("inoue", "井上", "井上のちびキャラ（inoue_chibi）",
-     "a boxy, lopsided trapezoid: the black bob is cut flat and slanted on top, much wider on one side at the bottom "
-     "than the other, and the black-rimmed glasses sit crooked on her face.",
+     "the black bob makes a squarish outline with straight-cut ends at the sides, and the black-rimmed glasses stick "
+     "out a little past the sides of the face.",
      "a deadpan, unimpressed stare with flat half-closed eyes"),
     ("run", "るん", "るんのちびキャラ（run_chibi）",
-     "the head is stretched tall like an upside-down pear, and both pastel light-blue twin tails are clumped together "
-     "into one heavy lump hanging down to one side; keep the tiny round mole just below the eye on the left side of "
-     "the picture.",
+     "the pastel light-blue twin tails hang down at both sides as thick bundles; keep the tiny round mole just below "
+     "the eye on the left side of the picture.",
      "an idol's sparkly smile that is clearly strained, one eye twitching"),
     ("nana", "なーちゃん", "なーちゃんのちびキャラ（nana_chibi）",
-     "the light brown side ponytail bursts out from one side as a huge fluffy lump almost as big as the face, tied "
-     "with the big yellow scrunchie, with the sunflower hair clips poking out of the outline as round bumps.",
+     "the light brown side ponytail sticks out on one side as a big fluffy bundle tied with the big yellow scrunchie, "
+     "and the sunflower hair clips make small round bumps on the outline.",
      "a huge open-mouthed laugh, eyes squeezed shut"),
     ("aki", "あき", "あきのちびキャラ（aki_chibi）",
-     "the messy light brown hair is blown hard to one side like a strong wind hit it, making the head a long sideways "
-     "blob, and the pen behind his ear sticks out of the outline as a short thick nub.",
-     "a tired, troubled half-smile with a sweat drop drawn inside the face"),
+     "the messy light brown hair makes uneven chunky tufts, and the pen behind his ear sticks out as a short thick nub.",
+     "a tired, troubled half-smile"),
     ("shal", "しゃる", "しゃるのちびキャラ（shal_chibi）",
-     "the fluffy orange-brown hair puffs up into a huge, bumpy cloud shape much bigger than the face, with uneven "
-     "round lumps all around the outline; keep the two colorful hair clips.",
+     "the fluffy orange-brown hair makes a bumpy outline of round puffs, and the two colorful hair clips stick out "
+     "a little.",
      "excited, eyes wide and sparkling, mouth open as if shouting \"look at this!\""),
     ("fly", "フライ", "フライのちびキャラ（fly_chibi）",
-     "the swept-back spiky red-brown hair is fused into one big, thick wedge that juts far back like the tail of a "
-     "sports car, so the head is a sideways teardrop; keep the small silver earring as a round bump.",
+     "the spiky red-brown hair is swept back into a few thick, chunky points sticking out behind the head; keep the "
+     "small silver earring.",
      "a cocky toothy grin with one eyebrow raised"),
-    ("edgar", "エドガー", "エドガーの立ち絵（edgar_normal）。ちびが無いので立ち絵を貼り、絵柄は「ちびと同じ太い線・ベタ塗り」と書き足してもよい",
-     "a tall, narrow head with a long sharp jaw, topped by the neon-green mohawk as one huge chunky fin leaning to "
-     "one side, the orange-lensed welding goggles bulging out on the forehead, and the tiny homemade antenna over "
-     "one ear as a short thick nub; draw him in the same simple chibi-like style (thick lines, flat colors, big "
-     "eyes) so he matches the other pieces.",
+    ("edgar", "エドガー", "エドガーの立ち絵（edgar_normal）。ちびが無いので立ち絵を貼る",
+     "the neon-green mohawk stands up on top as one big chunky fin, the orange-lensed welding goggles sit on the "
+     "forehead and stick out a little, and the tiny homemade antenna over one ear sticks out as a short thick nub. "
+     "Draw him in a simple chibi style (big head, big eyes, thick lines, flat colors) so he matches the other pieces.",
      "a huge mischievous toothy grin, eyes wide with excitement"),
     ("wafuwafu", "ワフワフさん（たぬき）", "ワフワフさんのちびキャラ（wafuwafu_chibi）",
-     "the head of the shabby tanuki mascot costume, the biggest and heaviest-looking piece: a saggy, squashed lump, "
-     "wider at the bottom, one round ear standing and the other bent and flopped over, the cheek fur bulging out "
-     "unevenly, a visible seam and a small mended patch. It is a costume head, so the face does not change.",
+     "the head of the shabby tanuki mascot costume, the biggest piece: the two round ears stick up on top, and the "
+     "cheek fur puffs out a little at both sides; keep the dull, matted fur and a small mended patch. It is a "
+     "costume head, so the face does not change.",
      "the same fixed round black eyes and blank costume face as always"),
 ]
 
-SCREEN_GROUPS = SCREEN_GROUPS + [("たぬきゲームの顔：ちびを貼る・顔だけ・わざと歪に・小さい順（最後がたぬき）", [
+SCREEN_GROUPS = SCREEN_GROUPS + [("たぬきゲームの顔：ちびを貼る・顔だけ・髪型や小物の出っぱりで凸凹・小さい順（最後がたぬき）", [
     screen("tanuki_" + _id, str(_i + 1) + ". " + _name,
            TANUKI_FACE_BASE.format(shape=_shape, face=_face), attach=_attach, kind="art",
            note=("たぬきゲームのコマ（" + str(_i + 1) + "番目に小さい）。丸い地は付けず、この形のまま転がす。"
-                 "丸っこくなったら「Make the silhouette much more lopsided and lumpy.」、細い毛先が出たら"
+                 "丸っこくなったら「Let the hair and accessories stick out more past the head.」、細い毛先が出たら"
                  "「Merge the thin strands into chunky rounded lumps.」と送る。"
                  "ファイル名：Characters/" + _id + "/" + _id + "_tanuki.png"))
     for _i, (_id, _name, _attach, _shape, _face) in enumerate(TANUKI_FACES)])]
