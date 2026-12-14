@@ -600,6 +600,11 @@ namespace JeanKenChan.Core
         {
             RequirePhase(DayPhase.Action, "GoOnDate");
             var date = RequireDate(heroineId);
+            if (_selector.SelectDate(heroineId, null, Progress) != null)
+            {
+                throw new InvalidOperationException(heroineId + " との電話イベントがあるため、行き先は選べません。");
+            }
+
             var spot = date.Spot(placeId);
             if (spot == null || !spot.IsAvailable(Progress))
             {

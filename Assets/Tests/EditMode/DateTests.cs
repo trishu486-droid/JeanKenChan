@@ -88,6 +88,19 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
+        public void 電話イベントがある日は行き先を直接指定しても話を飛ばせない()
+        {
+            var session = Session();
+            session.Progress.Flags.Add("lime_ribbon");
+            session.Progress.Flags.Add("wrist");
+
+            Assert.That(() => session.GoOnDate("ribbon", "riverbank"), Throws.InvalidOperationException);
+            Assert.That(session.Progress.Flags.Contains("river_done"), Is.False);
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.Action));
+            Assert.That(session.InviteDate("ribbon").Result.Event.Id, Is.EqualTo("ev_busy"));
+        }
+
+        [Test]
         public void 誘ったときのイベントがあれば電話の場面で行動が終わる()
         {
             var session = Session();
