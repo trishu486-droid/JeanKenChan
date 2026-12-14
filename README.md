@@ -4,6 +4,8 @@
 
 > PC の Unity 側で作業を始めるときは、まず [docs/handoff.md](docs/handoff.md)（引き継ぎメモ）を読む。
 
+[共通作業ルール](docs/共通作業ルール.md) ・ [開発体制](docs/開発体制.md) ・ [作業一覧](docs/作業一覧.md) ・ [品質管理](docs/品質管理.md) ・ [夜間作業](docs/夜間作業.md)
+
 今の状態: **Unity プロジェクトを作成済み（Unity 6.3 LTS / Universal 2D）。ゲームロジックとデータはあり、画面は会話画面と、夏休みを通して遊べる仮の1日進行まで（見た目は仮）。**
 このフォルダを Unity Hub で開けばそのまま動く。手順は [docs/unity-setup.md](docs/unity-setup.md)。
 
