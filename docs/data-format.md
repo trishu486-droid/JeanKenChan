@@ -184,7 +184,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## dates.json（LIME でデート）
 
-子ごとに1つ。日常画面の「LIME」で子を選ぶ → 電話 → 行き先を選ぶ → イベントか汎用のデート。
+子ごとに1つ。日常画面の「LIME」で子を選ぶ → 電話 → **電話のまま**行き先を選ぶ → 相手のひと言を聞いて電話を切る → イベントか汎用のデート（2026-12-15）。
 
 ```json
 {
@@ -192,6 +192,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "requiredFlags": ["lime_ribbon"],
   "forbiddenFlags": ["ribbon_bad"],
   "callDialogueId": "dlg_ribbon_date_call",
+  "callEndDialogueId": "dlg_ribbon_date_call_end",
   "spots": [
     { "place": "game_center", "dialogueId": "dlg_ribbon_date_gc", "affection": 2, "exp": 6 },
     { "place": "riverbank" },
@@ -205,14 +206,15 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `heroine` | 相手の子のキャラID（characters.json）。1人に1つ |
 | `requiredFlags` / `forbiddenFlags` | 誘える条件（LIME を交換した、など）／1つでも立っていたら誘えない（BAD のあと、など） |
 | `callDialogueId` | 誘う電話の会話。最初のノードに `"call": "その子"` を書く（かける電話として流す）。省くと電話の会話なしで行き先選びへ |
-| `spots` | 行き先の選択肢。並んだ順に出る |
+| `callEndDialogueId` | 行き先を選んだあと、電話を切る前に流す会話（相手のひと言。「わかった。あとで。」など）。この会話が終わってから電話を切る。省くと行き先を選んだらすぐ切る |
+| `spots` | 行き先の選択肢。並んだ順に出る。**デンキ街の中の店（ゲーセン・アニメショップ・メイドカフェ・ファミレス）は書かず、`denkigai` にまとめる**（2026-12-15。ゲーセンを選んで映画館の話になるのが変だったため） |
 | `spots[].place` | places.json のID。**普段行けない場所（`dateOnly`・まだ解放されていない場所）も書ける**。場所の解放条件は見ない |
 | `spots[].requiredFlags` / `dayMin` / `dayMax` | この行き先を選べる条件 |
 | `spots[].dialogueId` | 汎用のデート（イベントが起きなかったとき）の会話。省くとゲームが決まった一言を出す |
 | `spots[].affection` / `exp` | 汎用のデートの好感度と経験値の合計（省くと 2 と 6）。経験値はグー・チョキ・パーに毎回ランダムに分かれる |
 
 - イベントは events.json に `"timing": "date"` で書く（上の events.json）。誘ったときのイベント（`place` なし）→ 行き先のイベント（`place` あり）→ **小さいイベント**（下）→ 汎用のデート、の順に見る
-- **デートの小さいイベント**（2026-12-13）：`"type": "dateSub"`、`"timing": "date"`、`heroine` を書く。ルートの話が無い日のデートで、出せるものから1つが選ばれる（`priority` の高いもの → `place` のあるもの → 残りからランダム）。`place` を省くとどの行き先でも出る。`dayMin`・`dayMax`・`conditions` で時期を合わせる（ルートの山場のあとの話は、そのフラグを `flagsRequired` に書く）
+- **デートの小さいイベント**（2026-12-13）：`"type": "dateSub"`、`"timing": "date"`、`heroine` を書く。ルートの話が無い日のデートで、出せるものから1つが選ばれる（`priority` の高いもの → `place` のあるもの → 残りからランダム）。`place` を省くとどの行き先でも出る。DateSubs の台本では、最初の背景がデンキ街の中（ゲーセン・映画館・カラオケ・ファミレス など）なら `place: denkigai`、河原なら `riverbank`、駅前広場なら `street_square` を書く。病室・自分の部屋・図書館など、どこから行ってもおかしくない話は省く。`dayMin`・`dayMax`・`conditions` で時期を合わせる（ルートの山場のあとの話は、そのフラグを `flagsRequired` に書く）
   - 同じ話は二度出ない。1週間（1〜7日目、8〜14日目…）に4回まで（`GameRules.DateSubPerWeek`）。その週に出しきれなかった分は、次の週へくりこす
   - その子とデートでき、出せる話が1つでもあった週だけ数える。電話に出ない・会えない週や、話の時期が合わない週はくりこさない（セーブの `dateSubWeeks`）
   - 回数が残っていないとき・出せる話が無いときは汎用のデート。小さいイベントでも、汎用のデートと同じ好感度・経験値・体力が入る（イベントの `effects` はその上に足す）

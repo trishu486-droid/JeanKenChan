@@ -221,8 +221,26 @@ namespace JeanKenChan.Tests
             var invite = session.InviteDate("ribbon");
             Assert.That(invite.NeedsSpotChoice, Is.True);
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_ribbon_date_call"));
-            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "game_center", "riverbank" }));
+            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank" }), "ゲーセンはデンキ街にまとめる");
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "riverbank"), Is.False, "河原はデートでしか行けない");
+        }
+
+        [Test]
+        public void デートの電話は行き先を決めたら相手のひと言を聞いて切る()
+        {
+            var database = Load();
+            foreach (var date in database.Dates.Values)
+            {
+                Assert.That(date.CallEndDialogueId, Is.Not.Null, date.Heroine + "：電話を切る前のひと言が無い");
+                var end = database.Dialogue(date.CallEndDialogueId);
+                Assert.That(end.Nodes.Count, Is.GreaterThan(0));
+                Assert.That(end.Nodes[0].Speaker, Is.Not.EqualTo("player"), date.Heroine + "：最後は相手が話して切る");
+                foreach (var spot in date.Spots)
+                {
+                    Assert.That(new[] { "game_center", "anime_shop", "maid_cafe", "family_restaurant" }, Does.Not.Contain(spot.Place),
+                        date.Heroine + "：デンキ街の中の店は、デートの行き先ではデンキ街にまとめる");
+                }
+            }
         }
 
         [TestCase(0, "もう音ゲーなんかやめろ")]

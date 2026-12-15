@@ -49,7 +49,7 @@ namespace JeanKenChan.Core.Training
     ///   1. 日常画面の「LIME」で子を選んで、電話をかける（<see cref="CallDialogueId"/>）
     ///      その子の「誘ったとき」のイベント（events.json の timing "date"、place なし）があれば、ここで起きて行動が終わる
     ///      （断られる・忙しいと言われる、など）
-    ///   2. 電話のあと、行き先を選ぶ（<see cref="Spots"/>。選択肢）
+    ///   2. 電話のまま、行き先を選ぶ（<see cref="Spots"/>。選択肢）。選んだら <see cref="CallEndDialogueId"/> を流して電話を切る
     ///   3. 行き先で、その子とその場所のイベント（timing "date"、place あり）があれば起きる。
     ///      無ければ汎用のデート（好感度と経験値）
     /// </summary>
@@ -69,6 +69,12 @@ namespace JeanKenChan.Core.Training
         /// ゲームは、かける電話として流す。null なら電話の会話は無しで行き先選びへ。
         /// </summary>
         public string CallDialogueId { get; set; }
+
+        /// <summary>
+        /// 行き先を選んだあと、電話を切る前に流す会話（2026-12-15。本人「電話しながら行き先を決めて、決まったら切る」）。
+        /// 相手のひと言（「わかった。あとで。」など）。電話はこの会話が終わってから切る。null なら行き先を選んだらすぐ切る。
+        /// </summary>
+        public string CallEndDialogueId { get; set; }
 
         public IReadOnlyList<DateSpot> Spots { get; set; } = Array.Empty<DateSpot>();
 

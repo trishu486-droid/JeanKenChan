@@ -130,7 +130,7 @@ namespace JeanKenChan.Tests
             Play(session, master.Event, 1);
             Assert.That(session.Progress.Flags.Contains("mea_bad"), Is.False);
 
-            session.ReadyToAct().Visit("gym_bench");
+            session.ReadyToAct().Rest(); // 外出禁止からここまで、つらい出来事で体力が減っているので休む
             session.EndDay();
             var duel = session.BeginDay();
             Assert.That(duel.Event.Event.Id, Is.EqualTo("ev_mea_duel"));

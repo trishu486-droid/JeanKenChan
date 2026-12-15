@@ -1,0 +1,11 @@
+{
+  "id": "dlg_mea_date_call_end",
+  "nodes": [
+    {
+      "id": "e1",
+      "speaker": "mea",
+      "expression": "smile",
+      "text": "うん。お兄さん、待っててね。"
+    }
+  ]
+}

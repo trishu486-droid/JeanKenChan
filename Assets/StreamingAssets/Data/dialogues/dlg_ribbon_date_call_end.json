@@ -1,0 +1,11 @@
+{
+  "id": "dlg_ribbon_date_call_end",
+  "nodes": [
+    {
+      "id": "e1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "わかった。あとで。"
+    }
+  ]
+}

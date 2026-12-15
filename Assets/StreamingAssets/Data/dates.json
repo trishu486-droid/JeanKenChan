@@ -9,9 +9,10 @@
       "ribbon_search_call"
     ],
     "callDialogueId": "dlg_ribbon_date_call",
+    "callEndDialogueId": "dlg_ribbon_date_call_end",
     "spots": [
       {
-        "place": "game_center",
+        "place": "denkigai",
         "affection": 4,
         "exp": 8
       },
@@ -31,6 +32,7 @@
       "run_bad"
     ],
     "callDialogueId": "dlg_run_date_call",
+    "callEndDialogueId": "dlg_run_date_call_end",
     "spots": [
       {
         "place": "denkigai",
@@ -49,9 +51,10 @@
       "nana_bad"
     ],
     "callDialogueId": "dlg_nana_date_call",
+    "callEndDialogueId": "dlg_nana_date_call_end",
     "spots": [
       {
-        "place": "anime_shop",
+        "place": "denkigai",
         "affection": 4,
         "exp": 8
       },
@@ -64,14 +67,6 @@
         "place": "street_square",
         "affection": 4,
         "exp": 8
-      },
-      {
-        "place": "maid_cafe",
-        "affection": 4,
-        "exp": 8,
-        "requiredFlags": [
-          "nana_hospital"
-        ]
       }
     ]
   },
@@ -84,6 +79,7 @@
       "mea_bad"
     ],
     "callDialogueId": "dlg_mea_date_call",
+    "callEndDialogueId": "dlg_mea_date_call_end",
     "spots": [
       {
         "place": "denkigai",
@@ -111,6 +107,7 @@
       "inoue_bad"
     ],
     "callDialogueId": "dlg_inoue_date_call",
+    "callEndDialogueId": "dlg_inoue_date_call_end",
     "spots": [
       {
         "place": "denkigai",
@@ -119,11 +116,6 @@
       },
       {
         "place": "riverbank",
-        "affection": 4,
-        "exp": 8
-      },
-      {
-        "place": "family_restaurant",
         "affection": 4,
         "exp": 8
       }

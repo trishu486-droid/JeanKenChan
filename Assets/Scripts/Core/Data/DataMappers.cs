@@ -742,6 +742,7 @@ namespace JeanKenChan.Core.Data
                 RequiredFlags = JsonFields.StringList(json, "requiredFlags", itemPath),
                 ForbiddenFlags = JsonFields.StringList(json, "forbiddenFlags", itemPath),
                 CallDialogueId = JsonFields.OptionalString(json, "callDialogueId", itemPath),
+                CallEndDialogueId = JsonFields.OptionalString(json, "callEndDialogueId", itemPath),
                 Spots = spots,
             };
         }

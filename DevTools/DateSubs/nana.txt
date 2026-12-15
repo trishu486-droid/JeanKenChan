@@ -3,6 +3,7 @@
 
 === nana_02 すぴか語り
 forb: nana_hospital
+place: denkigai
 ---
 @anime_shop
 nana smile: すぴかの12話、見た？　見てないよね。じゃあ説明するね。
@@ -25,6 +26,7 @@ nana smile: 52話まである。
 
 === nana_07 アニメ映画
 forb: nana_hospital
+place: denkigai
 ---
 @cinema
 nana smile: すぴかの映画、今日からなんだよ。初日。
@@ -43,6 +45,7 @@ nana smile: そらしてないもん。
 
 === nana_10 ペンライト
 forb: nana_hospital
+place: denkigai
 ---
 @denkigai
 nana normal: ねえ、るんって知ってる？　アイドルの。
@@ -61,6 +64,7 @@ nana normal: るんの色。ピンク。
 nana smile: 見て。光った。
 
 === nana_15 ガチャのダブり
+place: denkigai
 ---
 @anime_shop
 nana smile: はーい、交換会、はじめまーす。
@@ -76,6 +80,7 @@ player: 信じてもらえてるじゃん。
 nana smile: うん。……嘘つかないほうが、楽しいね。
 
 === nana_16 自撮りの練習
+place: street_square
 ---
 @street_square
 nana smile: しゃるみたいに撮ってみたい。お兄さん、横に来て。
@@ -93,6 +98,7 @@ player: 腕が短いんじゃなくて、2人とも下手なんだな。
 nana smile: いいじゃん。見切れてるの、全部とっとこ。
 
 === nana_17 雲の形
+place: riverbank
 ---
 @riverbank
 nana smile: 寝転がると、雲がよく見えるよ。
@@ -114,7 +120,7 @@ player: ばれたか。
 nana smile: 帰りに、買お。
 
 === nana_21 今のデート：アニメショップ
-place: anime_shop
+place: denkigai
 forb: nana_hospital
 dialogue: dlg_nana_date_shop
 
@@ -130,6 +136,7 @@ dialogue: dlg_nana_date_square
 
 === nana_13 たこ焼き
 req: nana_hospital
+place: street_square
 ---
 @street_square
 nana smile: 外出許可、今日は夕方まで。
@@ -150,6 +157,7 @@ nana smile: やった。……看護師さんには、ないしょね。
 
 === nana_19 未来への手紙
 req: nana_hospital
+place: riverbank
 ---
 @riverbank
 nana normal: 手紙、書こうと思って。
@@ -234,6 +242,7 @@ nana spika_blush: 子どもたちより先に、お兄さんに見せたの。�
 
 === nana_38 明日の指切り
 req: nana_hospital
+place: riverbank
 ---
 @riverbank
 nana smile: ねえ、指切りしよ。

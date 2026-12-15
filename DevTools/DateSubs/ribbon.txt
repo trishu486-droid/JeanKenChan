@@ -2,6 +2,7 @@
 // 山場のあとの話は、河川敷で約束したあと（ribbon_promise）
 
 === ribbon_09 対戦ゲーム
+place: denkigai
 ---
 @game_center
 ribbon normal: 格ゲー、やる？
@@ -19,6 +20,7 @@ player: 今、笑ったか。
 ribbon normal: 笑ってない。もう1回。
 
 === ribbon_10 映画で寝る
+place: denkigai
 ---
 @cinema
 player: 音楽の映画、これだよな。りぼんが見たいって言ってたやつ。
@@ -40,6 +42,7 @@ ribbon smile: また来よ。続き、見たいから。
 player: 続きって、最初からだろ。
 
 === ribbon_12 自販機の当たり
+place: riverbank
 ---
 @riverbank
 ribbon normal: のど、かわいた。
@@ -59,6 +62,7 @@ player: さっき、よくあるって。
 ribbon normal: 言った。忘れて。
 
 === ribbon_13 常連に紹介される
+place: denkigai
 ---
 @game_center
 regular: お、りぼんさん。休みの日に店に来てるの、めずらしいな。
@@ -79,6 +83,7 @@ player: え。
 ribbon normal: なんでもない。音ゲー、空いた。
 
 === ribbon_15 雨のゲーセン
+place: denkigai
 ---
 @game_center
 player: 雨のせいか、ガラガラだな。
@@ -98,6 +103,7 @@ player: ……じゃあ、あと1曲な。
 ribbon smile: あと5曲。
 
 === ribbon_16 河原の石切り
+place: riverbank
 ---
 @riverbank
 ribbon normal: 石切り、できる？
@@ -115,6 +121,7 @@ player: 誰かと？
 ribbon normal: うん。……もう1回、投げて。
 
 === ribbon_19 パーカーの色
+place: denkigai
 ---
 @denkigai
 player: りぼんって、いつも灰色のパーカーだよな。
@@ -136,6 +143,7 @@ player: 即決だな。
 ribbon smile: 選んでもらったから。
 
 === ribbon_20 写真ぎらい
+place: denkigai
 ---
 @purikura
 player: プリクラ、撮らないか。
@@ -159,6 +167,7 @@ dialogue: dlg_ribbon_date_river
 
 === ribbon_31 景品の倉庫に閉じ込め
 req: ribbon_promise
+place: denkigai
 ---
 @storage_room
 ribbon staff_normal: 在庫、数えるの、手伝って。
@@ -187,6 +196,7 @@ ribbon eyesclosed: 見回り、遅れてもいい。
 
 === ribbon_33 ひざまくら
 req: ribbon_promise
+place: riverbank
 ---
 @riverbank
 ribbon normal: ひざ、貸して。
@@ -205,6 +215,7 @@ ribbon eyesclosed: 寝てる。
 
 === ribbon_35 色ちがいのイヤホン
 req: ribbon_promise
+place: denkigai
 ---
 @denkigai
 ribbon normal: イヤホン、買う。
@@ -224,6 +235,7 @@ ribbon normal: 新しいのは、紺のパーカーに合わせるから。
 
 === ribbon_38 ランキングに2人
 req: ribbon_promise
+place: denkigai
 ---
 @game_center
 ribbon staff_normal: 閉店した。……1曲だけ、やってく？
@@ -244,6 +256,7 @@ ribbon normal: 言わせとけばいい。
 
 === ribbon_39 ふたりで一台
 req: ribbon_promise
+place: denkigai
 ---
 @game_center
 player: 手首、もうやっていいのか。
@@ -265,6 +278,7 @@ ribbon smile: ランキングには、載せない。
 
 === ribbon_42 本当の名前
 req: ribbon_promise
+place: denkigai
 ---
 @game_center
 player: なあ。
