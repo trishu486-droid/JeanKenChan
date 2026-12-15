@@ -1,0 +1,14 @@
+{
+  "id": "dlg_aki_arcade",
+  "nodes": [
+    {"id":"a1","speaker":"aki","text":"お、ちょうどいい。これ、二人でやろうぜ。"},
+    {"id":"a2","speaker":"player","text":"さっき一人でやってたろ。何点だった？"},
+    {"id":"a3","speaker":"aki","text":"点は見なくていい。曲を聞け、曲を。"},
+    {"id":"a4","speaker":"player","text":"分かった。一曲だけな。"},
+    {"id":"a5","timePass":true},
+    {"id":"a6","speaker":"aki","text":"お前、俺より下手じゃん。"},
+    {"id":"a7","speaker":"player","text":"曲を聞いてたんだよ。"},
+    {"id":"a8","speaker":"aki","text":"その言い訳、俺もさっき使った。もう一曲いくか。"},
+    {"id":"a9","speaker":"player","text":"次はお前のおごりな。"}
+  ]
+}

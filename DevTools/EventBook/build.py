@@ -176,6 +176,7 @@ for _ev in EVENTS:
 # 起きる順の目安：いちばん早くて何日目のどのきっかけで起きるか。
 # dayMin と、前提のイベントの日（その日の後のきっかけなら同じ日、そうでなければ次の日）から決める。好感度は見ていない
 TIMING_ORDER = {"before": 0, None: 1, "date": 1, "after": 2}
+FOLLOW_FROM = {ev["followUpBattle"]: ev for ev in EVENTS if ev.get("followUpBattle")}
 EARLIEST = {i: (ev.get("dayMin") or 1, TIMING_ORDER.get(ev.get("timing"), 1)) for i, ev in BY_ID.items()}
 for _ in range(100):
     _changed = False
@@ -189,7 +190,8 @@ for _ in range(100):
                     _cands.append((1, _t))
                     continue
                 _sd, _st = EARLIEST[_s]
-                _cands.append((_sd, _t) if _st < _t else (_sd + 1, _t))
+                same_scene = FOLLOW_FROM.get(_i) is BY_ID[_s]
+                _cands.append((_sd, _t) if same_scene or _st < _t else (_sd + 1, _t))
             _best = max(_best, min(_cands))
         if _best != EARLIEST[_i]:
             EARLIEST[_i] = _best
@@ -562,6 +564,10 @@ def render_event(ev):
     g = group_of(ev)
     timing = ev.get("timing")
     tlabel, tnote = TIMINGS.get(timing, (timing, ""))
+    if ev["id"] in FOLLOW_FROM:
+        parent = FOLLOW_FROM[ev["id"]]
+        tlabel = TIMINGS[parent.get("timing")][0]
+        tnote = f'「{TITLES.get(parent["id"], parent["id"])}」の会話直後、条件に合うとその場で勝負'
     if timing == "date":
         tnote = "その子をデートに誘ったとき（LIME の電話）" if not ev.get("place") else "その子とのデートの行き先で"
         if ev.get("type") == "dateSub":

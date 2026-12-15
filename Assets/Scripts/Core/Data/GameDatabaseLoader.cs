@@ -103,6 +103,15 @@ namespace JeanKenChan.Core.Data
 
             foreach (var def in database.EventList)
             {
+                if (def.FollowUpBattleId != null &&
+                    (def.HasBattle || def.DialogueId == null ||
+                     (def.Timing != EventTiming.Visit && def.Timing != EventTiming.BeforeAction) ||
+                     !database.Events.TryGetValue(def.FollowUpBattleId, out var followUp) ||
+                     !followUp.HasBattle || followUp.EndsDay || followUp.Repeatable || followUp.FollowUpBattleId != null))
+                {
+                    errors.Add("イベント " + def.Id + ": followUpBattle には会話直後の一度きりの対戦を指定してください。");
+                }
+
                 foreach (var dialogueId in new[] { def.DialogueId, def.WinDialogueId, def.LoseDialogueId }.Concat(def.DialoguePool))
                 {
                     if (dialogueId != null && !database.Dialogues.ContainsKey(dialogueId))

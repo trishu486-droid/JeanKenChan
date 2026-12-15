@@ -3,10 +3,9 @@
   "nodes": [
     {
       "id": "d2",
-      "speaker": "master",
-      "expression": "normal",
-      "text": "逃げずに来たね。では、始めようか。",
-      "background": "mansion"
+      "speaker": "player",
+      "text": "俺が勝ったら、もうめあに指一本触れるなよ。",
+      "background": "room"
     },
     {
       "id": "d3",

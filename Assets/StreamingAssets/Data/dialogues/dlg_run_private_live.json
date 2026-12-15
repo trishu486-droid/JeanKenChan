@@ -53,9 +53,17 @@
     },
     {
       "id": "a10",
+      "flagsRequired": ["run_help"],
       "speaker": "rui",
       "expression": "normal",
       "text": "グッズ売り場で、かばってくれたでしょ。顔も名前も知らない僕を。あのときから、ずっと。"
+    },
+    {
+      "id": "a10b",
+      "flagsForbidden": ["run_help"],
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "物販の列でさ、君、僕の名前を聞いてくれたでしょ。あの日、るいって名乗れてよかった。"
     },
     {
       "id": "a11",

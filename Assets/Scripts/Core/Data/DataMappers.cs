@@ -339,6 +339,7 @@ namespace JeanKenChan.Core.Data
                 TimeSlot = timeSlotId == null ? (TimeSlot?)null : ParseTimeSlot(timeSlotId, itemPath),
                 Timing = ParseTiming(JsonFields.OptionalString(json, "timing", itemPath), itemPath),
                 EndsDay = JsonFields.OptionalBool(json, "endsDay", itemPath),
+                FollowUpBattleId = JsonFields.OptionalString(json, "followUpBattle", itemPath),
                 Weekdays = ParseWeekdays(JsonFields.StringList(json, "weekdays", itemPath), itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),

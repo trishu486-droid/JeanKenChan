@@ -110,6 +110,9 @@ namespace JeanKenChan.Core.Events
         /// </summary>
         public bool EndsDay { get; set; }
 
+        /// <summary>会話の選択後、条件が合えばその場で続けて起こす対戦イベント。</summary>
+        public string FollowUpBattleId { get; set; }
+
         /// <summary>発生する行動枠。null なら昼夜どちらでも。1日1行動では使わない（昼夜の2行動制の名残）。</summary>
         public TimeSlot? TimeSlot { get; set; }
 

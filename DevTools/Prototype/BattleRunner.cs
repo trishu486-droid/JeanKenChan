@@ -21,7 +21,7 @@ namespace JeanKenChan.Prototype
             var state = engine.Start(player, enemy);
 
             Ui.Rule(enemy.Name + "戦");
-            Console.WriteLine("（勝った側だけが攻撃できる。あいこは何も起きない）");
+            Console.WriteLine("（勝った側が攻撃。あいこなら、両者のアーツのダメージを足して半分ずつ受ける）");
 
             while (!state.IsFinished)
             {

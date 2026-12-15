@@ -26,6 +26,7 @@ namespace JeanKenChan.Prototype
 
             Console.WriteLine("夏休みを " + summers + " 回ずつ自動で回し、最後に決勝・裏ボスと 200 戦ずつ戦わせた結果");
             Console.WriteLine("（バトルは両者とも簡易AI。勝率は下限の目安）");
+            Console.WriteLine("（ミニゲームは最小のちびで終了した扱い）");
             Console.WriteLine();
             Console.WriteLine(string.Format("{0,-16}{1,8}{2,8}{3,7}{4,7}{5,7}{6,8}{7,8}{8,8}",
                 "遊び方", "決勝", "裏ボス", "Lv平均", "攻平均", "HP", "コスト", "大会優勝", "彼女"));
@@ -169,6 +170,11 @@ namespace JeanKenChan.Prototype
         private static void PlayResult(GameDatabase database, GameSession session, VisitResult result, IRandomSource random)
         {
             PlayDialogue(session, result.Dialogue);
+            var followUp = session.StartFollowUpBattle(result);
+            if (followUp != null)
+            {
+                PlayResult(database, session, followUp, random);
+            }
             if (result.HasBattle)
             {
                 var record = new BattleRecord();
@@ -287,6 +293,14 @@ namespace JeanKenChan.Prototype
             var player = session.CreateDialoguePlayer(dialogue);
             while (!player.IsFinished)
             {
+                if (player.IsWaitingForMinigame)
+                {
+                    // Unity の会話画面でミニゲームを省く場合と同じ結果にする。
+                    var game = session.Database.Minigame(player.Current.Minigame);
+                    player.FinishMinigame(game, reachedPiece: 0, partnerHeroine: null);
+                    continue;
+                }
+
                 if (!player.IsWaitingForChoice)
                 {
                     player.Advance();

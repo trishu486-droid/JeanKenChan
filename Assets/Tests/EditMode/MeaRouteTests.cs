@@ -130,13 +130,17 @@ namespace JeanKenChan.Tests
             Play(session, master.Event, 1);
             Assert.That(session.Progress.Flags.Contains("mea_bad"), Is.False);
 
-            session.ReadyToAct().Visit("gym_bench");
-            session.EndDay();
-            var duel = session.BeginDay();
-            Assert.That(duel.Event.Event.Id, Is.EqualTo("ev_mea_duel"));
-            Assert.That(duel.Event.BattleEnemyId, Is.EqualTo("en_master"));
-            Assert.That(session.FinishBattle(duel.Event, true).Dialogue.Id, Is.EqualTo("dlg_mea_duel_win"));
+            var duel = session.StartFollowUpBattle(master.Event);
+            Assert.That(session.Calendar.Day, Is.EqualTo(master.Day));
+            Assert.That(duel.Event.Id, Is.EqualTo("ev_mea_duel"));
+            Assert.That(duel.BattleEnemyId, Is.EqualTo("en_master"));
+            Assert.That(session.FinishBattle(duel, true).Dialogue.Id, Is.EqualTo("dlg_mea_duel_win"));
+            Assert.That(session.StartFollowUpBattle(master.Event), Is.Null);
             Assert.That(session.Progress.Flags.Contains("couple_mea"), Is.True);
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.Action));
+            session.Visit("gym_bench");
+            session.EndDay();
+            Assert.That(session.BeginDay().Event?.Event?.Id, Is.Not.EqualTo("ev_mea_duel"));
             Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_heavylove"), Is.False, "ヘビーラブは4週目からのデートでもらう");
         }
 
@@ -158,6 +162,7 @@ namespace JeanKenChan.Tests
             var master = session.BeginDay();
             Assert.That(master.Event.Event.Id, Is.EqualTo("ev_mea_master"));
             Play(session, master.Event, 0);
+            Assert.That(session.StartFollowUpBattle(master.Event), Is.Null);
 
             Assert.That(session.Progress.Flags.Contains("mea_bad"), Is.True);
             Assert.That(session.AvailableDates().Select(d => d.Heroine), Does.Not.Contain("mea"));
@@ -167,14 +172,29 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void ご主人様とのジャンブレに負けるとBADに入る()
+        public void 古いセーブで対戦だけ残っていてもご主人様と戦える()
         {
             var session = MeaSession(28, 60, "met_mea", "mea_secret", "lime_mea", "mea_grounded", "mea_suzu", "mea_rescued", "mea_master_done");
             var duel = session.BeginDay();
             Assert.That(duel.Event.Event.Id, Is.EqualTo("ev_mea_duel"));
             Assert.That(session.FinishBattle(duel.Event, false).Dialogue.Id, Is.EqualTo("dlg_mea_duel_lose"));
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.Action));
             Assert.That(session.Progress.Flags.Contains("mea_bad"), Is.True);
             Assert.That(session.Progress.Flags.Contains("couple_mea"), Is.False);
+        }
+
+        [Test]
+        public void ご主人様にその場で負けても同じ日に出かけられる()
+        {
+            var session = MeaSession(38, 60, "met_mea", "lime_mea", "mea_rescued");
+            var morning = session.BeginDay();
+            Play(session, morning.Event, 1);
+            var battle = session.StartFollowUpBattle(morning.Event);
+            Assert.That(session.FinishBattle(battle, false).Dialogue.Id, Is.EqualTo("dlg_mea_duel_lose"));
+            Assert.That(session.Progress.Flags.Contains("mea_bad"), Is.True);
+            Assert.That(session.Calendar.Day, Is.EqualTo(38));
+            session.Visit("gym_bench");
+            Assert.That(session.Phase, Is.EqualTo(DayPhase.AfterAction));
         }
     }
 }

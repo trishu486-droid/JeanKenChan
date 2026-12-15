@@ -1830,6 +1830,16 @@
     }
   },
   {
+    "id": "ev_aki_arcade",
+    "type": "story",
+    "place": "game_center",
+    "dayMin": 10,
+    "dayMax": 14,
+    "priority": -1,
+    "conditions": {"flagsRequired": [], "flagsForbidden": [], "affectionMin": null},
+    "dialogueId": "dlg_aki_arcade"
+  },
+  {
     "id": "ev_ribbon_after_hours",
     "type": "romance",
     "heroine": "ribbon",
@@ -2467,6 +2477,7 @@
     },
     "priority": 90,
     "dialogueId": "dlg_run_goods",
+    "followUpBattle": "ev_run_otaku",
     "effects": {
       "setFlags": [
         "run_goods"
@@ -4382,6 +4393,7 @@
     },
     "priority": 860,
     "dialogueId": "dlg_mea_master",
+    "followUpBattle": "ev_mea_duel",
     "effects": {
       "setFlags": [
         "mea_master_done"
@@ -4406,7 +4418,6 @@
       "affectionMin": null
     },
     "priority": 870,
-    "endsDay": true,
     "dialogueId": "dlg_mea_duel",
     "battle": "en_master",
     "battleMusic": "battle_cup",

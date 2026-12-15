@@ -4,6 +4,7 @@ using JeanKenChan.Core.Minigame;
 using JeanKenChan.Game.Art;
 using JeanKenChan.Game.Audio;
 using JeanKenChan.Core.Progress;
+using JeanKenChan.Core.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -11,11 +12,8 @@ using UnityEngine.UIElements;
 namespace JeanKenChan.Game.Minigame
 {
     /// <summary>
-    /// 夏祭りの屋台のミニゲーム「たぬきゲーム」（handoff 49。2026-12-11。形だけ。動かしてから直す）。
-    /// 縦長の小さい箱の上で、ちびを左右に動かしてクリック（決定キー）で落とす。Unity の 2D の物理で丸として転がり、
-    /// 同じちびが2つふれたら、ふれた所に1つ大きいちびが出る（主人公 → あき → しゃる → すず → たぬき。たぬきどうしはくっつかない）。
-    /// 落とせるのは小さいほうから <see cref="MinigameDef.DropCount"/> 個。箱の <see cref="MinigameDef.LimitLine"/> より上でちびが止まるか、
-    /// たぬきができたら終わり。終わったら「クリア！」（2026-12-13・本人「クリア！だけでいいかな」）を出して、クリックで閉じる。
+    /// 夏祭りの屋台。顔を落とし、同じ顔を合わせてたぬきを作る。
+    /// 線を超えて止まるか、たぬきができたら終了。
     /// 景品（経験値・好感度）は呼ぶ側で <c>DialoguePlayer.FinishMinigame</c> を呼んで入れる。メニューから遊ぶときは景品なし。
     ///
     /// 見た目は会話画面の上に重ねる（画面を少し暗くして、まんなかに箱。左に「つぎ」、右に大きさの順）。
@@ -26,14 +24,14 @@ namespace JeanKenChan.Game.Minigame
         /// <summary>撮影用：今遊んでいるたぬきゲーム（無ければ null）。</summary>
         public static TanukiGame Current { get; private set; }
 
-        private const float BoxWidth = 560f;
-        private const float BoxHeight = 780f;
+        private const float BoxWidth = 700f;
+        private const float BoxHeight = 880f;
         private const float PixelsPerUnit = 100f;
 
         /// <summary>箱の墨のふちの太さ（USS の .tnk-box と同じ）。</summary>
         private const float BoxBorder = 6f;
 
-        /// <summary>ちびの直径（px）＝ minigames.json の size × これ。</summary>
+        /// <summary>顔の長辺（px）＝ minigames.json の size × これ。</summary>
         private const float SizeToPixels = 0.62f;
 
         private const float DropCooldown = 0.6f;
@@ -42,16 +40,13 @@ namespace JeanKenChan.Game.Minigame
         /// <summary>線より上で、これだけ止まっていたら終わり（秒）。</summary>
         private const float OverflowSeconds = 1.0f;
 
-        /// <summary>落としてすぐのちびは、線より上にいても数えない（秒）。</summary>
+        /// <summary>落としてすぐの顔は、線より上にいても数えない（秒）。</summary>
         private const float GraceSeconds = 1.2f;
 
-        private static readonly Color Ink = Rgba(21, 20, 27);
-
-        /// <summary>ちびの丸の地の色（小さい順。黄色は「選んでいる」に使うので使わない）。</summary>
-        private static readonly Color[] PieceColors =
-        {
-            Rgba(255, 247, 227), Rgba(255, 170, 160), Rgba(255, 190, 220), Rgba(150, 210, 255), Rgba(214, 170, 120),
-        };
+        private readonly List<Vector2[]> _outlines = new List<Vector2[]>();
+        private readonly List<Vector2> _sizes = new List<Vector2>();
+        private PhysicsMaterial2D _faceMaterial;
+        private PhysicsMaterial2D _wallMaterial;
 
         private readonly MinigameDef _def;
         private readonly ArtLibrary _art;
@@ -78,7 +73,7 @@ namespace JeanKenChan.Game.Minigame
         private int _autoCount;
         private float _endDelay = -1f;
 
-        /// <summary>いちばん大きく作れたちびの番号（0 から）。</summary>
+        /// <summary>いちばん大きく作れた顔の番号（0 から）。</summary>
         public int Reached { get; private set; }
 
         public TanukiGame(MinigameDef def, ArtLibrary art, VisualElement parent)
@@ -210,7 +205,7 @@ namespace JeanKenChan.Game.Minigame
                 return;
             }
 
-            // 線より上で止まっているちびがいたら終わり
+            // 線より上で止まっている顔がいたら終わり
             var limitY = BoxHeight * _def.LimitLine / 100f;
             var over = false;
             foreach (var piece in _pieces)
@@ -220,7 +215,7 @@ namespace JeanKenChan.Game.Minigame
                     continue;
                 }
 
-                var top = (piece.Body.position.y - _origin.y) * PixelsPerUnit + Diameter(piece.Index) / 2f;
+                var top = (piece.GetComponent<PolygonCollider2D>().bounds.max.y - _origin.y) * PixelsPerUnit;
                 if (top > limitY && piece.Body.linearVelocity.magnitude < 0.6f)
                 {
                     over = true;
@@ -237,16 +232,17 @@ namespace JeanKenChan.Game.Minigame
 
         private void Drop()
         {
-            var y = BoxHeight - Diameter(_currentIndex) / 2f - 6f;
+            var y = BoxHeight - _sizes[_currentIndex].y / 2f - 6f;
             Spawn(_currentIndex, new Vector2(_dropX, y));
             SePlayer.Play(SeIds.Cursor);
             _currentIndex = _nextIndex;
             _nextIndex = RandomDrop();
             _cooldown = DropCooldown;
+            _dropX = Mathf.Clamp(_dropX, DropMin(), DropMax());
             ShowDropper();
         }
 
-        /// <summary>同じちびが2つふれた：ふれた所に1つ大きいちびを出す（<see cref="TanukiPiece"/> から呼ぶ）。</summary>
+        /// <summary>同じ顔が2つふれた：ふれた所に1つ大きい顔を出す（<see cref="TanukiPiece"/> から呼ぶ）。</summary>
         internal void Merge(TanukiPiece a, TanukiPiece b, Vector2 point)
         {
             var bigger = _def.MergeOf(a.Index);
@@ -260,9 +256,9 @@ namespace JeanKenChan.Game.Minigame
             Remove(a);
             Remove(b);
             var local = (point - _origin) * PixelsPerUnit;
-            var radius = Diameter(bigger) / 2f;
-            local.x = Mathf.Clamp(local.x, radius, BoxWidth - radius);
-            local.y = Mathf.Max(local.y, radius);
+            var half = _sizes[bigger] / 2f;
+            local.x = Mathf.Clamp(local.x, half.x, BoxWidth - half.x);
+            local.y = Mathf.Max(local.y, half.y);
             var piece = Spawn(bigger, local);
             piece.Age = GraceSeconds;
             SePlayer.Play(SeIds.ExpUp);
@@ -286,10 +282,10 @@ namespace JeanKenChan.Game.Minigame
             body.gravityScale = 1.6f;
             body.angularDamping = 0.4f;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            var collider = go.AddComponent<CircleCollider2D>();
-            collider.radius = Diameter(index) / 2f / PixelsPerUnit;
-            collider.sharedMaterial = new PhysicsMaterial2D { friction = 0.35f, bounciness = 0.08f };
-            body.mass = Mathf.Pow(Diameter(index) / 100f, 2f);
+            var collider = go.AddComponent<PolygonCollider2D>();
+            collider.SetPath(0, _outlines[index]);
+            collider.sharedMaterial = _faceMaterial;
+            body.mass = Mathf.Pow(LongSide(index) / 100f, 2f);
             var piece = go.AddComponent<TanukiPiece>();
             piece.Index = index;
             piece.Body = body;
@@ -331,14 +327,14 @@ namespace JeanKenChan.Game.Minigame
                 }
 
                 var local = (piece.Body.position - _origin) * PixelsPerUnit;
-                var d = Diameter(piece.Index);
-                view.style.left = local.x - d / 2f;
-                view.style.top = BoxHeight - local.y - d / 2f;
+                var half = _sizes[piece.Index] / 2f;
+                view.style.left = local.x - half.x;
+                view.style.top = BoxHeight - local.y - half.y;
                 view.style.rotate = new Rotate(new Angle(-piece.Body.rotation, AngleUnit.Degree));
             }
 
-            var size = Diameter(_currentIndex);
-            _dropper.style.left = _dropX - size / 2f;
+            var size = _sizes[_currentIndex];
+            _dropper.style.left = _dropX - size.x / 2f;
         }
 
         private void ShowDropper()
@@ -347,9 +343,9 @@ namespace JeanKenChan.Game.Minigame
             var piece = MakePiece(_currentIndex);
             piece.style.position = Position.Relative;
             _dropper.Add(piece);
-            var size = Diameter(_currentIndex);
-            _dropper.style.width = size;
-            _dropper.style.height = size;
+            var size = _sizes[_currentIndex];
+            _dropper.style.width = size.x;
+            _dropper.style.height = size.y;
             _dropper.style.top = 6f;
 
             _next.Clear();
@@ -361,53 +357,64 @@ namespace JeanKenChan.Game.Minigame
 
         private int RandomDrop() => Random.Range(0, Mathf.Max(1, Mathf.Min(_def.DropCount, _def.Pieces.Count)));
 
-        private float Diameter(int index) => _def.Pieces[index].Size * SizeToPixels;
+        private float LongSide(int index) => _def.Pieces[index].Size * SizeToPixels;
 
-        private float DropMin() => Diameter(_currentIndex) / 2f;
+        private float DropMin() => _sizes[_currentIndex].x / 2f;
 
-        private float DropMax() => BoxWidth - Diameter(_currentIndex) / 2f;
+        private float DropMax() => BoxWidth - _sizes[_currentIndex].x / 2f;
 
-        /// <summary>ちびの丸（地の色の丸に、墨のふちと、ちびの絵）。</summary>
+        // 透明部分を除いた外周を、中心から放射状に拾う。座標は画像も物理も上が正。
+        // 細い髪の隙間は埋め、顔ごとに一度だけ計算して使い回す。
+        private void PrepareFaces()
+        {
+            for (var i = 0; i < _def.Pieces.Count; i++)
+            {
+                var texture = Face(i);
+                var size = new Vector2(texture.width, texture.height);
+                var scale = LongSide(i) / Mathf.Max(size.x, size.y);
+                _sizes.Add(size * scale);
+                var pixels = texture.GetPixels32();
+                var width = texture.width;
+                var points = new List<Vector2>();
+                const int samples = 96;
+                for (var ray = 0; ray < samples; ray++)
+                {
+                    var angle = 2f * Mathf.PI * ray / samples;
+                    var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    var edge = Mathf.Min(size.x / Mathf.Abs(dir.x), size.y / Mathf.Abs(dir.y)) / 2f;
+                    for (var r = edge - 0.5f; r > 0f; r -= 1f)
+                    {
+                        var pixel = size / 2f + dir * r;
+                        if (pixels[(int)pixel.y * width + (int)pixel.x].a < 128)
+                        {
+                            continue;
+                        }
+
+                        points.Add(dir * (r * scale / PixelsPerUnit));
+                        break;
+                    }
+                }
+
+                points.Add(points[0]);
+                var outline = new List<Vector2>();
+                LineUtility.Simplify(points, LongSide(i) * 0.009f / PixelsPerUnit, outline);
+                outline.RemoveAt(outline.Count - 1);
+                _outlines.Add(outline.ToArray());
+            }
+        }
+
+        private Texture2D Face(int index) => _art.Character(_def.Pieces[index].Character, "tanuki");
+
         private VisualElement MakePiece(int index)
         {
-            var d = Diameter(index);
-            var circle = new VisualElement { pickingMode = PickingMode.Ignore };
-            circle.AddToClassList("tnk-piece");
-            circle.style.position = Position.Absolute;
-            circle.style.width = d;
-            circle.style.height = d;
-            circle.style.backgroundColor = PieceColors[Mathf.Clamp(index, 0, PieceColors.Length - 1)];
-            var radius = new StyleLength(d / 2f);
-            circle.style.borderTopLeftRadius = radius;
-            circle.style.borderTopRightRadius = radius;
-            circle.style.borderBottomLeftRadius = radius;
-            circle.style.borderBottomRightRadius = radius;
-            var border = Mathf.Max(3f, d * 0.04f);
-            circle.style.borderTopWidth = border;
-            circle.style.borderBottomWidth = border;
-            circle.style.borderLeftWidth = border;
-            circle.style.borderRightWidth = border;
-            circle.style.borderTopColor = Ink;
-            circle.style.borderBottomColor = Ink;
-            circle.style.borderLeftColor = Ink;
-            circle.style.borderRightColor = Ink;
-            circle.style.overflow = Overflow.Hidden;
-
-            var picture = new VisualElement { pickingMode = PickingMode.Ignore };
-            picture.style.position = Position.Absolute;
-            picture.style.left = Length.Percent(6);
-            picture.style.right = Length.Percent(6);
-            picture.style.top = Length.Percent(4);
-            picture.style.bottom = Length.Percent(2);
-            var texture = _art != null ? _art.Character(_def.Pieces[index].Character, "chibi") : null;
-            if (texture != null)
-            {
-                picture.style.backgroundImage = new StyleBackground(texture);
-                picture.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            }
-
-            circle.Add(picture);
-            return circle;
+            var face = new VisualElement { pickingMode = PickingMode.Ignore };
+            face.AddToClassList("tnk-piece");
+            face.style.position = Position.Absolute;
+            face.style.width = _sizes[index].x;
+            face.style.height = _sizes[index].y;
+            face.style.backgroundImage = new StyleBackground(Face(index));
+            face.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            return face;
         }
 
         private void Build()
@@ -421,18 +428,14 @@ namespace JeanKenChan.Game.Minigame
             _root.style.bottom = 0;
             _root.pickingMode = PickingMode.Position;
 
-            // 後ろを暗くする（会話画面の暗転と同じ作り）。色はリニアで重なるので、見た目で半分くらい暗くなるよう 0.8 にする
+            PrepareFaces();
+            _root.style.backgroundImage = new StyleBackground(_art.Background("festival"));
+            _root.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
             var dim = new VisualElement { pickingMode = PickingMode.Ignore };
-            dim.style.position = Position.Absolute;
-            dim.style.left = 0;
-            dim.style.top = 0;
-            dim.style.right = 0;
-            dim.style.bottom = 0;
-            dim.style.backgroundColor = Color.black;
-            dim.style.opacity = 0.8f;
+            dim.AddToClassList("tnk-dim");
             _root.Add(dim);
 
-            var title = new Label(_def.Name);
+            var title = new Label(Kinsoku.Apply(_def.Name));
             title.AddToClassList("tnk-title");
             _root.Add(title);
 
@@ -458,7 +461,7 @@ namespace JeanKenChan.Game.Minigame
             var nextPanel = new VisualElement { pickingMode = PickingMode.Ignore };
             nextPanel.AddToClassList("tnk-side");
             nextPanel.AddToClassList("tnk-side--left");
-            var nextLabel = new Label("つぎ");
+            var nextLabel = new Label(Kinsoku.Apply("つぎ"));
             nextLabel.AddToClassList("tnk-side-label");
             nextPanel.Add(nextLabel);
             _next = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -470,22 +473,19 @@ namespace JeanKenChan.Game.Minigame
             var ladder = new VisualElement { pickingMode = PickingMode.Ignore };
             ladder.AddToClassList("tnk-side");
             ladder.AddToClassList("tnk-side--right");
+            var order = new Label(Kinsoku.Apply("大きさの順"));
+            order.AddToClassList("tnk-order");
+            ladder.Add(order);
             for (var i = 0; i < _def.Pieces.Count; i++)
             {
                 var piece = MakePiece(i);
                 piece.style.position = Position.Relative;
-                piece.style.width = 64;
-                piece.style.height = 64;
-                var r = new StyleLength(32f);
-                piece.style.borderTopLeftRadius = r;
-                piece.style.borderTopRightRadius = r;
-                piece.style.borderBottomLeftRadius = r;
-                piece.style.borderBottomRightRadius = r;
-                piece.AddToClassList("tnk-ladder-piece");
+                piece.style.width = 56;
+                piece.style.height = 56;
                 ladder.Add(piece);
                 if (i + 1 < _def.Pieces.Count)
                 {
-                    var arrow = new Label("▼");
+                    var arrow = new Label(Kinsoku.Apply("▼"));
                     arrow.AddToClassList("tnk-ladder-arrow");
                     ladder.Add(arrow);
                 }
@@ -493,7 +493,7 @@ namespace JeanKenChan.Game.Minigame
 
             _root.Add(ladder);
 
-            _clear = new Label("クリア！");
+            _clear = new Label(Kinsoku.Apply("クリア！"));
             _clear.AddToClassList("tnk-clear");
             _clear.style.display = DisplayStyle.None;
             _root.Add(_clear);
@@ -502,7 +502,7 @@ namespace JeanKenChan.Game.Minigame
             _root.RegisterCallback<PointerMoveEvent>(evt =>
             {
                 var local = _box.WorldToLocal(evt.position);
-                _dropX = local.x;
+                _dropX = local.x - BoxBorder;
             });
             _root.RegisterCallback<PointerDownEvent>(evt =>
             {
@@ -511,7 +511,7 @@ namespace JeanKenChan.Game.Minigame
                     var local = _box.WorldToLocal(evt.position);
                     if (!_finished)
                     {
-                        _dropX = local.x;
+                        _dropX = local.x - BoxBorder;
                     }
 
                     _dropRequested = true;
@@ -524,6 +524,8 @@ namespace JeanKenChan.Game.Minigame
 
             // 物理：画面の外の遠いところに、箱の左右と底の壁を置く
             _world = new GameObject("TanukiGameWorld");
+            _faceMaterial = new PhysicsMaterial2D { friction = 0.35f, bounciness = 0.08f };
+            _wallMaterial = new PhysicsMaterial2D { friction = 0.4f, bounciness = 0f };
             _origin = new Vector2(5000f, 5000f);
             const float thick = 1f;
             var w = BoxWidth / PixelsPerUnit;
@@ -540,7 +542,7 @@ namespace JeanKenChan.Game.Minigame
             go.transform.position = _origin + center;
             var collider = go.AddComponent<BoxCollider2D>();
             collider.size = size;
-            collider.sharedMaterial = new PhysicsMaterial2D { friction = 0.4f, bounciness = 0f };
+            collider.sharedMaterial = _wallMaterial;
         }
 
         private void Destroy()
@@ -550,11 +552,13 @@ namespace JeanKenChan.Game.Minigame
                 Object.Destroy(_world);
             }
 
+            Object.Destroy(_faceMaterial);
+            Object.Destroy(_wallMaterial);
+            _sizes.Clear();
+            _outlines.Clear();
             _pieces.Clear();
             _views.Clear();
             _root?.RemoveFromHierarchy();
         }
-
-        private static Color Rgba(int r, int g, int b, float a = 1f) => new Color(r / 255f, g / 255f, b / 255f, a);
     }
 }

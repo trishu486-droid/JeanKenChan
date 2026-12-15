@@ -87,6 +87,11 @@ namespace JeanKenChan.Prototype
             }
 
             PrintEventOutcome(database, result);
+            var followUp = session.StartFollowUpBattle(result);
+            if (followUp != null)
+            {
+                PlayEventResult(database, session, followUp, random);
+            }
             if (result.HasBattle)
             {
                 PlayBattles(database, session, result, random);
@@ -315,6 +320,11 @@ namespace JeanKenChan.Prototype
                 Console.WriteLine(speaker == null
                     ? "  " + node.Text
                     : "  " + speaker + "「" + node.Text + "」");
+                if (player.IsWaitingForMinigame)
+                {
+                    player.FinishMinigame(database.Minigame(node.Minigame), 0, null);
+                    continue;
+                }
                 player.Advance();
             }
         }

@@ -519,8 +519,10 @@ namespace JeanKenChan.Tests
 
             Assert.That(session.Progress.AffectionOf("run"), Is.EqualTo(5), "手伝って +5");
             Assert.That(session.AvailableDates(), Is.Empty, "まだ LIME を知らない");
-            var otaku = session.EndDay();
-            Assert.That(otaku.Event?.Event.Id, Is.EqualTo("ev_run_otaku"), "助けたら、その場で厄介オタと勝負");
+            var otaku = session.StartFollowUpBattle(goods);
+            Assert.That(otaku.Event.Id, Is.EqualTo("ev_run_otaku"), "助けたら、その場で厄介オタと勝負");
+            session.FinishBattle(otaku, true);
+            Assert.That(session.EndDay().Event?.Event.Id, Is.Not.EqualTo("ev_run_otaku"));
 
             var boy = session.ReadyToAct().Visit("live_house");
             Assert.That(boy.Event.Id, Is.EqualTo("ev_run_boy"));
@@ -531,6 +533,38 @@ namespace JeanKenChan.Tests
             Assert.That(invite.NeedsSpotChoice, Is.True);
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_run_date_call"));
             Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai" }));
+        }
+
+        [TestCase(true, true, "ev_festival_ribbon")]
+        [TestCase(true, false, "ev_summer_festival")]
+        [TestCase(false, false, "ev_summer_festival")]
+        public void 物販で助けても見送ってもその夜の夏祭りは残る(bool help, bool win, string festival)
+        {
+            var session = RunSession(28, TimeSlot.Day, 0, "met_run");
+            if (festival == "ev_festival_ribbon")
+            {
+                session.Progress.Flags.Add("lime_ribbon");
+                session.Progress.AddAffection("ribbon", 45);
+            }
+            var goods = session.ReadyToAct().Visit("live_house");
+            var player = session.CreateDialoguePlayer(goods.Dialogue);
+            while (!player.IsFinished)
+            {
+                if (player.IsWaitingForChoice) player.Choose(help ? 0 : 1);
+                else player.Advance();
+            }
+            var battle = session.StartFollowUpBattle(goods);
+            Assert.That(battle != null, Is.EqualTo(help));
+            if (help)
+            {
+                Assert.That(battle.BattleEnemyId, Is.EqualTo("en_otaku"));
+                Assert.That(session.FinishBattle(battle, win).Dialogue.Id,
+                    Is.EqualTo(win ? "dlg_run_otaku_win" : "dlg_run_otaku_lose"));
+            }
+            Assert.That(session.StartFollowUpBattle(goods), Is.Null);
+            Assert.That(session.Calendar.Day, Is.EqualTo(28));
+            Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo(festival));
+            Assert.That(session.Calendar.Day, Is.EqualTo(29));
         }
 
         [Test]

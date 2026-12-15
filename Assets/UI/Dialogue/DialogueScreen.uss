@@ -770,12 +770,32 @@
     font-size: 62px;
 }
 
-/* ---- たぬきゲーム（TanukiGame.cs。2026-12-13。形だけ） ---- */
+/* ---- たぬきゲーム（TanukiGame.cs） ---- */
+.tnk-dim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(18, 17, 54, 0.46);
+}
+
+.tnk-piece {
+    flex-shrink: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 .tnk-title {
     position: absolute;
-    top: 96px;
-    left: 0;
-    right: 0;
+    top: 24px;
+    left: 650px;
+    width: 620px;
+    height: 100px;
+    background-color: rgb(177, 40, 49);
+    border-color: rgb(255, 207, 109);
+    border-width: 4px;
+    border-radius: 16px;
     font-size: 64px;
     -unity-text-align: middle-center;
     -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
@@ -786,11 +806,11 @@
 
 .tnk-box {
     position: absolute;
-    left: 674px;
-    top: 200px;
-    background-color: rgb(255, 247, 227);
+    left: 604px;
+    top: 140px;
+    background-color: rgba(255, 247, 227, 0.94);
     border-width: 6px;
-    border-color: rgb(21, 20, 27);
+    border-color: rgb(255, 193, 87);
     overflow: hidden;
 }
 
@@ -804,21 +824,22 @@
 
 .tnk-side {
     position: absolute;
-    top: 230px;
+    top: 140px;
     width: 200px;
     padding: 16px 0;
     align-items: center;
-    background-color: rgba(26, 24, 34, 0.94);
+    background-color: rgba(22, 32, 69, 0.95);
     border-width: 4px;
-    border-color: rgb(21, 20, 27);
+    border-color: rgb(255, 207, 109);
+    border-radius: 18px;
 }
 
 .tnk-side--left {
-    left: 440px;
+    left: 368px;
 }
 
 .tnk-side--right {
-    left: 1280px;
+    left: 1352px;
 }
 
 .tnk-side-label {
@@ -835,11 +856,21 @@
     justify-content: center;
 }
 
+.tnk-order {
+    height: 48px;
+    font-size: 26px;
+    color: rgb(255, 210, 119);
+    -unity-font-definition: url("/Assets/Fonts/DelaGothicOne-Regular.ttf");
+    -unity-text-align: middle-center;
+}
+
 .tnk-ladder-arrow {
-    font-size: 18px;
+    font-size: 14px;
+    height: 18px;
+    padding: 0;
     color: rgb(255, 244, 220);
     -unity-text-align: middle-center;
-    margin: 2px 0;
+    margin: 0;
 }
 
 .tnk-clear {

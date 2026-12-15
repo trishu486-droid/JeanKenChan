@@ -16,9 +16,9 @@ namespace JeanKenChan.Game.Save
     {
         private readonly string _path;
 
-        public PlayRecord(string directory)
+        public PlayRecord(string directory, int slot = 1)
         {
-            _path = Path.Combine(directory, "record.json");
+            _path = Path.Combine(directory, slot == 1 ? "record.json" : "record02.json");
             Load();
         }
 
@@ -36,7 +36,7 @@ namespace JeanKenChan.Game.Save
             GameOverCount = 0;
             HasUnsavedProgress = false;
             HasRunSave = false;
-            Write();
+            // 初回の保存までは、同じ枠の前の主人公の記録を残す。
         }
 
         public void AddGameOver()
@@ -103,6 +103,7 @@ namespace JeanKenChan.Game.Save
 
         private void Write()
         {
+            if (!HasRunSave) return;
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(_path));

@@ -230,6 +230,7 @@ namespace JeanKenChan.Core
     public sealed class GameSession
     {
         private readonly EventSelector _selector;
+        private VisitResult _pendingFollowUp;
         private readonly IRandomSource _random;
 
         /// <param name="random">野良試合の相手選びに使う乱数。省くと毎回ちがう相手になる。</param>
@@ -310,6 +311,7 @@ namespace JeanKenChan.Core
         public DayEnd EndDay()
         {
             RequirePhase(DayPhase.AfterAction, "EndDay");
+            _pendingFollowUp = null;
             var end = new DayEnd { Day = Calendar.Day };
             var def = _selector.Select(EventTiming.AfterAction, Progress);
             if (def != null)
@@ -800,10 +802,29 @@ namespace JeanKenChan.Core
 #pragma warning restore 618
         }
 
+        /// <summary>会話を最後まで見た直後に呼ぶ。選択結果を反映し、夜の予定を使わずに対戦する。</summary>
+        public VisitResult StartFollowUpBattle(VisitResult visit)
+        {
+            if (visit == null || visit != _pendingFollowUp)
+            {
+                return null;
+            }
+
+            _pendingFollowUp = null;
+            var battle = Database.Events[visit.Event.FollowUpBattleId];
+            if (!_selector.Matches(battle, null, Progress))
+            {
+                return null;
+            }
+
+            return RunEvent(battle, null);
+        }
+
         /// <summary>イベントを1件起こして、結果をまとめる。</summary>
         private VisitResult RunEvent(EventDef def, PlaceDef place)
         {
             var result = new VisitResult { Place = place };
+            _pendingFollowUp = def.FollowUpBattleId == null ? null : result;
             {
                 result.Event = def;
                 result.EventOutcome = EventRunner.Apply(def, Progress);

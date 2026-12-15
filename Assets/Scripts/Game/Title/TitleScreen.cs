@@ -26,6 +26,7 @@ namespace JeanKenChan.Game.Title
     public sealed class TitleChoice
     {
         public TitleChoiceKind Kind;
+        public int Slot = 1;
 
         /// <summary>はじめからのとき、名前入力で決めた名前（何も入れなければ null ＝「主人公」）。</summary>
         public string PlayerName;
@@ -39,6 +40,7 @@ namespace JeanKenChan.Game.Title
     {
         /// <summary>セーブした日（例：8/3（土））。</summary>
         public string DateLabel;
+        public bool Unreadable;
 
         public string PlayerName;
 
@@ -155,7 +157,9 @@ namespace JeanKenChan.Game.Title
         private int _confirmCursor;
         private int _settingsCursor;
 
-        private TitleSaveInfo _save;
+        private readonly TitleSaveInfo[] _slots = new TitleSaveInfo[2];
+        private int _slot;
+        private TitleSaveInfo _save => _slot == 0 ? null : _slots[_slot - 1];
         private MusicPlayer _music;
         private Action<TitleChoice> _onDone;
 
@@ -190,11 +194,13 @@ namespace JeanKenChan.Game.Title
         /// <param name="music">曲と音量の設定に使う。null なら曲を流さない（音量の設定も出さない）。</param>
         /// <param name="minigames">メニューから遊べるミニゲーム（id と名前）。空なら「ミニゲーム」のマスは出さない。</param>
         public void Open(TitleSaveInfo save, MusicPlayer music, Action<TitleChoice> onDone,
-            IReadOnlyList<KeyValuePair<string, string>> minigames = null, bool atMinigame = false)
+            IReadOnlyList<KeyValuePair<string, string>> minigames = null, bool atMinigame = false, TitleSaveInfo secondSave = null)
         {
             Bind();
             SetMinigames(minigames);
-            _save = save;
+            _slots[0] = save;
+            _slots[1] = secondSave;
+            _slot = 0;
             _music = music;
             _onDone = onDone ?? throw new ArgumentNullException(nameof(onDone));
             _menuCursor = 0;
@@ -358,7 +364,8 @@ namespace JeanKenChan.Game.Title
 
             if (page == Page.Story && from != Page.Confirm && from != Page.Name)
             {
-                _storyCursor = _save != null ? 0 : 1;
+                _slot = 0;
+                _storyCursor = _slots[0]?.Unreadable == true ? 1 : 0;
             }
 
             if (page == Page.Confirm)
@@ -523,7 +530,14 @@ namespace JeanKenChan.Game.Title
 
                     break;
                 case Page.Story:
-                    if (_storyCursor == 0)
+                    if (_slot == 0)
+                    {
+                        if (_slots[_storyCursor]?.Unreadable == true) break;
+                        _slot = _storyCursor + 1;
+                        _storyCursor = _save == null ? 1 : 0;
+                        Refresh();
+                    }
+                    else if (_storyCursor == 0)
                     {
                         if (_save != null)
                         {
@@ -564,6 +578,17 @@ namespace JeanKenChan.Game.Title
                     SetPage(Page.Title);
                     break;
                 case Page.Story:
+                    if (_slot == 0)
+                    {
+                        SetPage(Page.Menu);
+                    }
+                    else
+                    {
+                        _storyCursor = _slot - 1;
+                        _slot = 0;
+                        Refresh();
+                    }
+                    break;
                 case Page.Settings:
                     SetPage(Page.Menu);
                     break;
@@ -587,12 +612,13 @@ namespace JeanKenChan.Game.Title
 
         private void Finish(TitleChoice choice)
         {
+            if (_slot != 0) choice.Slot = _slot;
             var onDone = _onDone;
             _onDone = null;
             onDone?.Invoke(choice);
         }
 
-        private static void Quit()
+        internal static void Quit()
         {
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -800,9 +826,25 @@ namespace JeanKenChan.Game.Title
         private void BuildStorySheet()
         {
             _modal.style.display = DisplayStyle.Flex;
-            var sheet = MakeSheet("tt-story", "ストーリー");
+            var sheet = MakeSheet("tt-story", _slot == 0 ? "セーブ先を選ぶ" : "セーブ " + _slot);
             var row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList("tt-story-row");
+
+            if (_slot == 0)
+            {
+                for (var i = 0; i < _slots.Length; i++)
+                {
+                    var info = _slots[i];
+                    var blocked = info?.Unreadable == true;
+                    var sub = blocked ? "読み込み失敗" : info == null ? "空き" : info.PlayerName;
+                    var desc = blocked ? "記録を保護しています。" : info == null ? "ここから始める。" : info.DateLabel + "　" + info.Summary;
+                    row.Add(MakeTile(Page.Story, i, "セーブ " + (i + 1), sub, desc, _storyCursor == i,
+                        false, blocked, "tt-tile--story", info == null ? "newgame" : "continue"));
+                }
+                sheet.Add(row);
+                _modal.Add(sheet);
+                return;
+            }
 
             string continueSub;
             string continueDesc;
@@ -930,7 +972,7 @@ namespace JeanKenChan.Game.Title
 
         private Label MakeStepButton(string text, int delta, int index)
         {
-            var label = new Label(text) { pickingMode = PickingMode.Position };
+            var label = new Label(Core.Text.Kinsoku.Apply(text)) { pickingMode = PickingMode.Position };
             label.AddToClassList("tt-step");
             label.AddToClassList("f-head");
             label.RegisterCallback<ClickEvent>(evt =>
@@ -971,7 +1013,7 @@ namespace JeanKenChan.Game.Title
         private void BuildConfirmSheet()
         {
             _modal.style.display = DisplayStyle.Flex;
-            var sheet = MakeSheet("tt-confirm", "セーブデータがあります");
+            var sheet = MakeSheet("tt-confirm", "セーブ " + _slot + " に記録があります");
             sheet.Add(MakeLabel(
                 "はじめからにすると、この周回で最初にセーブしたときに、今のセーブデータ（" +
                 (_save != null ? _save.DateLabel + "・" + _save.PlayerName : "前の周回") + "）は上書きされます。\nはじめから遊びますか？",
@@ -1474,7 +1516,7 @@ namespace JeanKenChan.Game.Title
 
         private static Label MakeLabel(string text, params string[] classes)
         {
-            var label = new Label(text) { pickingMode = PickingMode.Ignore };
+            var label = new Label(Core.Text.Kinsoku.Apply(text)) { pickingMode = PickingMode.Ignore };
             foreach (var name in classes)
             {
                 label.AddToClassList(name);

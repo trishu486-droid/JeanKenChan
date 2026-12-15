@@ -27,6 +27,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6275e93dc2a51d040a069ce5d5bb679c, type: 3}
   - Key: aki_sweat
     Texture: {fileID: 2800000, guid: 2bcef40c7d2ed4344b6a9c68fd912d85, type: 3}
+  - Key: aki_tanuki
+    Texture: {fileID: 2800000, guid: 982b39fb6dd3422a9c73cfd7d281e9a0, type: 3}
   - Key: alien_chibi
     Texture: {fileID: 2800000, guid: 10607b9f6b149c34092b45725c9308b1, type: 3}
   - Key: alien_normal
@@ -55,6 +57,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: d74f7a5bfe6a3b24991f28dc57ee5fb3, type: 3}
   - Key: edgar_serious
     Texture: {fileID: 2800000, guid: 455bc7c1af926dd4689315bf1a39e9f5, type: 3}
+  - Key: edgar_tanuki
+    Texture: {fileID: 2800000, guid: fbd90758d3584dd8a8bbf753a412d42d, type: 3}
   - Key: ex_girlfriend_cold
     Texture: {fileID: 2800000, guid: 1bafff9086b120c4bba5d59f73cc8d29, type: 3}
   - Key: ex_girlfriend_normal
@@ -73,6 +77,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 791bf09b4cc5bb84996f9ed6654e698e, type: 3}
   - Key: fly_sweat
     Texture: {fileID: 2800000, guid: d02d0ba6b1522b546b756a069e8ac7e1, type: 3}
+  - Key: fly_tanuki
+    Texture: {fileID: 2800000, guid: 042c4957ad284d7f9d9da676ee39d2e6, type: 3}
   - Key: fly_tired
     Texture: {fileID: 2800000, guid: 9b02c3897af52d4449479fa36ac61969, type: 3}
   - Key: girl_happy
@@ -105,6 +111,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 92bc64fabc159c84a87feb551ba10064, type: 3}
   - Key: inoue_surprised
     Texture: {fileID: 2800000, guid: 1fcfe7d1815501245b39318c3853d523, type: 3}
+  - Key: inoue_tanuki
+    Texture: {fileID: 2800000, guid: a2805f6b9aef4f379180155121fd832f, type: 3}
   - Key: inoue_troubled
     Texture: {fileID: 2800000, guid: ac527f7d9065edf40a1a82875942ab95, type: 3}
   - Key: inoue_young_normal
@@ -179,6 +187,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: c5463fe8f95da6444ba1c114313fd7e3, type: 3}
   - Key: mea_surprised
     Texture: {fileID: 2800000, guid: d3bf79d12f9c5fa4e911906040c9d407, type: 3}
+  - Key: mea_tanuki
+    Texture: {fileID: 2800000, guid: 3873f26ac7c341849df6631af4e31ea9, type: 3}
   - Key: mea_troubled
     Texture: {fileID: 2800000, guid: 07169280a26c1a04f9fb0bca515d6ad4, type: 3}
   - Key: nana_angry
@@ -213,6 +223,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 3f0e7bf9840fd8d4394d935e060bfa2e, type: 3}
   - Key: nana_surprised
     Texture: {fileID: 2800000, guid: f4ee607bb57df8944aba853ddda71fd4, type: 3}
+  - Key: nana_tanuki
+    Texture: {fileID: 2800000, guid: 0cfab1bc0f3944b99b3e5745295b6709, type: 3}
   - Key: nana_tearsmile
     Texture: {fileID: 2800000, guid: 346599ffc2f3f244687d8225229265f4, type: 3}
   - Key: nana_troubled
@@ -259,6 +271,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: db256b64e784c6940bca359936f6e93d, type: 3}
   - Key: player_sparring2
     Texture: {fileID: 2800000, guid: 23abc336b1354d5409e6465ae22dba65, type: 3}
+  - Key: player_tanuki
+    Texture: {fileID: 2800000, guid: 4f8832126d9c455a80b7ed6a166c317d, type: 3}
   - Key: player_treadmill1
     Texture: {fileID: 2800000, guid: f005552a832cf3740a89f4d962314d37, type: 3}
   - Key: player_treadmill2
@@ -293,6 +307,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: e8fc0adc6d02af14bbe95b029f7ff0d7, type: 3}
   - Key: ribbon_surprised
     Texture: {fileID: 2800000, guid: eb7b9bd49bce05b41bfe269784874aa1, type: 3}
+  - Key: ribbon_tanuki
+    Texture: {fileID: 2800000, guid: 4bf6493aab3844ea8bb888a06414654d, type: 3}
   - Key: ribbon_tired
     Texture: {fileID: 2800000, guid: 429d460ce4bd60f4f82600d7145de6c3, type: 3}
   - Key: ribbon_troubled
@@ -333,6 +349,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 2467a523e5774e348bb5668750334990, type: 3}
   - Key: run_surprised
     Texture: {fileID: 2800000, guid: 98f58c35c421d024994bfc7055ae7637, type: 3}
+  - Key: run_tanuki
+    Texture: {fileID: 2800000, guid: e53f2ccd8854433db2ae48e08821f2a9, type: 3}
   - Key: run_troubled
     Texture: {fileID: 2800000, guid: 050de2e553af6284ead82bf1507bc0d0, type: 3}
   - Key: shal_chibi
@@ -345,6 +363,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 6f15819d045a8e34f8f609aff4130210, type: 3}
   - Key: shal_surprised
     Texture: {fileID: 2800000, guid: 26976097a9c2c4a40b26729cb205e472, type: 3}
+  - Key: shal_tanuki
+    Texture: {fileID: 2800000, guid: 8fbd8fc7abf04ec488fe18d4b5e275e7, type: 3}
   - Key: street_gambler_chibi
     Texture: {fileID: 2800000, guid: fdff0c0b9809f3d4ea4b52a352252e91, type: 3}
   - Key: street_hustler_chibi
@@ -411,6 +431,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: a27729b532cc79943ab07acf64a2d17e, type: 3}
   - Key: wafuwafu_sad
     Texture: {fileID: 2800000, guid: 2d547d02ed50ef643b8eb1c5810d6407, type: 3}
+  - Key: wafuwafu_tanuki
+    Texture: {fileID: 2800000, guid: 285b757ee456446eaa55e45ab8508af9, type: 3}
   - Key: yankee_angry
     Texture: {fileID: 2800000, guid: 0ee26be1d4ca626459880fbe87c7fbc5, type: 3}
   - Key: yankee_chibi

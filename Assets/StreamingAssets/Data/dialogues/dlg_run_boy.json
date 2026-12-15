@@ -19,9 +19,30 @@
     },
     {
       "id": "a4",
+      "flagsRequired": ["run_help"],
       "speaker": "rui",
       "expression": "smile",
       "text": "うん。この前は、ありがとう。"
+    },
+    {
+      "id": "a4b",
+      "flagsForbidden": ["run_help"],
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。あのとき、目、合ったよね。"
+    },
+    {
+      "id": "a4c",
+      "flagsForbidden": ["run_help"],
+      "speaker": "player",
+      "text": "ごめん。あのまま行っちゃって。"
+    },
+    {
+      "id": "a4d",
+      "flagsForbidden": ["run_help"],
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "じゃあ、今日は一緒に並んでよ。"
     },
     {
       "id": "a5",

@@ -81,6 +81,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 - `weekdays` は起きる曜日（`"mon"` 〜 `"sun"` の配列）。省くとどの曜日でも。1日目は月曜
 - `everyDays` は何日おきに起きるか。省くと（1なら）毎日。`3` なら `dayMin` の日から数えて3日に1回（`dayMin`、`dayMin`+3、…の日）だけ起きる。同じ場所のくり返しイベント（野良試合）の合間に、ときどき別の会話をはさむのに使う（駅前広場のしゃる）
 - `endsDay: true` は `"before"` のイベントだけに書ける。その日の行動を使い切り、行き先は選ばない（決勝など）
+- `followUpBattle` は朝または行き先での会話に続く対戦イベントのID。会話を最後まで進めてから `GameSession.StartFollowUpBattle(result)` を呼び、選択後の条件に合う場合だけ、その場で返された対戦を行う。対戦は一度きりで、追加の行動や夜の枠を使わない。以前の記録で対戦だけ残っている場合は従来の timing でも拾う。
 - `timeSlot`（昼夜）は昼夜の2行動制の名残。1日1行動の標準では書かない
 - `affectionMin` を使うときは `heroine` も必要
 - `unlockAffectionMeter` は好感度画面にその子を出す。書かなくても、**好感度が上がったときにメーターは開く**（2026-12-07）。開くのは攻略対象の5人（`GameRules.HeroineIds`）だけ。好感度が上がる前から画面に出したいときだけ書く。**今は使わない**（2026-12-13、本人「好感度が初めて上がったときに追加されればいい」。「好感度に〇〇が追加されました」のお知らせも出さない）
@@ -315,7 +316,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 ## セーブデータ
 
-`Application.persistentDataPath/Saves/save01.json`。固定データは入れず、ID と数値だけを持つ。
+`Application.persistentDataPath/Saves/` に `save01.json` と `save02.json` を置く。旧セーブは1枠目でそのまま読める。ゲームオーバーなどの記録は `record.json` と `record02.json`。固定データは入れず、ID と数値だけを持つ。
 形を変えるときは `SaveSerializer.CurrentVersion` を上げる（古いセーブの読み替えはそこに足す）。
 
 - `memos`：カレンダーのメモ。`{ "日": "文" }`（例 `{ "3": "ジムでパーを鍛える" }`）。何も書いていない日は入れない。1日 120字まで（2026-12-07）

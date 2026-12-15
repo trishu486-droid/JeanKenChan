@@ -42,14 +42,18 @@ namespace JeanKenChan.Game.Save
             Directory.CreateDirectory(_directory);
             var path = PathOf(slot);
             var temporary = path + ".tmp";
-            File.WriteAllText(temporary, SaveSerializer.ToJson(progress));
-
+            var json = SaveSerializer.ToJson(progress);
+            SaveSerializer.FromJson(json, progress.Calendar.Rules);
+            File.WriteAllText(temporary, json);
             if (File.Exists(path))
             {
-                File.Delete(path);
+                // 元の記録を先に削除しない。置換に失敗した場合も元の記録を残す。
+                File.Replace(temporary, path, path + ".bak");
             }
-
-            File.Move(temporary, path);
+            else
+            {
+                File.Move(temporary, path);
+            }
         }
 
         public GameProgress Load(int slot, GameRules rules = null)
