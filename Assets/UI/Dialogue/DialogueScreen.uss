@@ -148,6 +148,19 @@
     border-radius: 0;
 }
 
+/* 電話のあいだは、まん中のスマホの枠に重ならないよう、右に寄せる（デートの行き先を電話のまま選ぶ。handoff 69） */
+.dlg-choices--call {
+    left: 1250px;
+    right: 40px;
+}
+
+.dlg-choices--call .dlg-choice,
+.dlg-choices--call .dlg-choice:hover,
+.dlg-choices--call .dlg-choice:active,
+.dlg-choices--call .dlg-choice:hover:active {
+    width: 600px;
+}
+
 .dlg-choice.is-hover {
     translate: 14px 0;
 }

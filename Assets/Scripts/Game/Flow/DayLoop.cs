@@ -626,6 +626,7 @@ namespace JeanKenChan.Game.Flow
                 var dateLabel = calendar.DateLabel;
                 _screen.SetHud(WeekdayColors.HudLabel(calendar)); // 土日は曜日の字に色
                 // 日付の下の体力のゲージ（2026-12-09）。朝に今の値にそろえて、あとは「体力 -30」などの行を出すときに動かす
+                StopPageSes();
                 _screen.SetStamina(_session.Progress.Stamina, _session.Progress.StaminaMax);
                 PlayMusic(MusicIds.Morning(calendar));
 
@@ -754,21 +755,40 @@ namespace JeanKenChan.Game.Flow
                             yield break;
                         }
 
+                        // 電話はつないだまま、相手の「どこ行く？」のあとで行き先を選ぶ。
+                        // 選んだら相手のひと言（CallEndDialogue）を聞いて、それから切る（2026-12-16・本人「電話しながら決めて、決まったら切る」。handoff 69）
                         if (invite.CallDialogue != null)
                         {
-                            yield return LimeCall(invite.CallDialogue);
+                            yield return LimeCall(invite.CallDialogue, keepCallOpen: true);
                         }
 
                         if (invite.Spots.Count == 0)
                         {
                             // 選べる行き先が無い（データの書きまちがい）。行動は使わずに戻る
+                            yield return HangUpLimeCall();
                             continue;
                         }
 
-                        _screen.SetBackground(_roomBackgroundId);
                         var spots = invite.Spots;
-                        yield return Menu(SpeakerName(heroine) + "と、どこに行こう？",
-                            spots.Select(s => PlainName(_database.Place(s.Place).Name)).ToList());
+                        var spotNames = spots.Select(s => PlainName(_database.Place(s.Place).Name)).ToList();
+                        if (_screen.InCall)
+                        {
+                            yield return Menu(null, spotNames);
+                            if (invite.CallEndDialogue != null)
+                            {
+                                yield return ContinueLimeCall(invite.CallEndDialogue);
+                            }
+                            else
+                            {
+                                yield return HangUpLimeCall();
+                            }
+                        }
+                        else
+                        {
+                            _screen.SetBackground(_roomBackgroundId);
+                            yield return Menu(SpeakerName(heroine) + "と、どこに行こう？", spotNames);
+                        }
+
                         var place = _database.Place(spots[_lastChoice].Place);
                         _record.MarkUnsaved();
                         yield return PlayVisit(_session.GoOnDate(heroine, place.Id), place);
@@ -1463,11 +1483,44 @@ namespace JeanKenChan.Game.Flow
         /// LIME であきに電話する（かける電話）。会話画面がスマホの枠を出して「発信中…」で呼び出し、少しで相手が出る。
         /// 会話が終わったら電話が切れて、「通話終了」の枠がしまわれるまで待つ。
         /// </summary>
-        private IEnumerator LimeCall(DialogueDef dialogue)
+        /// <param name="keepCallOpen">
+        /// 会話が終わっても電話を切らない（デートの行き先を電話のまま選ぶ。handoff 69）。
+        /// そのあと <see cref="ContinueLimeCall"/> か <see cref="HangUpLimeCall"/> で切る。
+        /// </param>
+        private IEnumerator LimeCall(DialogueDef dialogue, bool keepCallOpen = false)
         {
             var finished = false;
-            _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), _roomBackgroundId, () => finished = true, outgoingCall: true);
+            _screen.Play(_database, _session.CreateDialoguePlayer(dialogue), _roomBackgroundId, () => finished = true, outgoingCall: true,
+                keepCallOpen: keepCallOpen);
+            while (!finished || (_screen.IsPhoneShowing && !_screen.InCall))
+            {
+                yield return null;
+            }
+
+            if (!_screen.InCall)
+            {
+                RestoreDayMusicAfterDialogue();
+            }
+        }
+
+        /// <summary>つないだままの電話で続きの会話を流して、電話を切る（「通話終了」の枠がしまわれるまで待つ）。</summary>
+        private IEnumerator ContinueLimeCall(DialogueDef dialogue)
+        {
+            var finished = false;
+            _screen.ContinueCall(_session.CreateDialoguePlayer(dialogue), () => finished = true);
             while (!finished || _screen.IsPhoneShowing)
+            {
+                yield return null;
+            }
+
+            RestoreDayMusicAfterDialogue();
+        }
+
+        /// <summary>つないだままの電話を切る（「通話終了」の枠がしまわれるまで待つ）。</summary>
+        private IEnumerator HangUpLimeCall()
+        {
+            _screen.HangUpCall();
+            while (_screen.IsPhoneShowing)
             {
                 yield return null;
             }
@@ -1513,13 +1566,10 @@ namespace JeanKenChan.Game.Flow
             for (var i = 0; i < lines.Count; i += LinesPerPage)
             {
                 var count = Mathf.Min(LinesPerPage, lines.Count - i);
-                if (_pageSeRoutine != null)
-                {
-                    StopCoroutine(_pageSeRoutine);
-                }
+                StopPageSes();
 
-                _pageSeRoutine = StartCoroutine(PlayInTurn(lines.PageSes(i, count)));
-                _screen.ChangeStamina(lines.PageStamina(i, count)); // 「体力 -30」の行が出たら、左上のゲージも動かす
+                // 行の音を順に鳴らし、「体力 -30」の行の音（ブブー）と同時に左上のゲージを動かす（handoff 69）
+                _pageSeRoutine = StartCoroutine(PlayInTurn(lines.PageSteps(i, count)));
                 var clicked = false;
                 _screen.ShowSystemMessage(string.Join("\n", Enumerable.Range(i, count).Select(lines.Colored)), () => clicked = true);
 
@@ -1540,21 +1590,58 @@ namespace JeanKenChan.Game.Flow
         }
 
         private const float PageSeInterval = 0.3f;
+
+        /// <summary>
+        /// 減ったときの音（ブブー。0.5 秒）の前後は、間を長くあける。上がったときの音（1.5 秒）と重なると
+        /// ブブーが聞こえなかった（2026-12-16・本人「ブブーがまだ聞こえないかも」。handoff 69）。
+        /// </summary>
+        private const float PageSeDownInterval = 0.6f;
+
         private Coroutine _pageSeRoutine;
 
-        private IEnumerator PlayInTurn(List<string> ses)
+        /// <summary>まだ動かしていない体力の分（次のページへ早く進んだら、すぐ動かす）。</summary>
+        private int _pageStaminaLeft;
+
+        private IEnumerator PlayInTurn(List<(string Se, int Stamina)> steps)
         {
-            for (var i = 0; i < ses.Count; i++)
+            _pageStaminaLeft = steps.Sum(s => s.Stamina);
+            for (var i = 0; i < steps.Count; i++)
             {
                 if (i > 0)
                 {
-                    yield return new WaitForSecondsRealtime(PageSeInterval);
+                    var down = steps[i - 1].Se == SeIds.ExpDown || steps[i].Se == SeIds.ExpDown;
+                    yield return new WaitForSecondsRealtime(down ? PageSeDownInterval : PageSeInterval);
                 }
 
-                SePlayer.Play(ses[i]);
+                if (steps[i].Se != null)
+                {
+                    SePlayer.Play(steps[i].Se);
+                }
+
+                if (steps[i].Stamina != 0)
+                {
+                    _pageStaminaLeft -= steps[i].Stamina;
+                    _screen.ChangeStamina(steps[i].Stamina);
+                }
             }
 
             _pageSeRoutine = null;
+        }
+
+        /// <summary>前のページの音を止める。まだ動かしていない体力の分は、ここでゲージに入れる。</summary>
+        private void StopPageSes()
+        {
+            if (_pageSeRoutine != null)
+            {
+                StopCoroutine(_pageSeRoutine);
+                _pageSeRoutine = null;
+            }
+
+            if (_pageStaminaLeft != 0)
+            {
+                _screen.ChangeStamina(_pageStaminaLeft);
+                _pageStaminaLeft = 0;
+            }
         }
 
         /// <summary>お知らせの文の行と、その行を出すときの効果音（無ければ null）。</summary>
@@ -1635,27 +1722,29 @@ namespace JeanKenChan.Game.Flow
                 return null;
             }
 
-            public int PageStamina(int start, int count)
+            /// <summary>
+            /// そのページの行の効果音と体力の変わり目を、行の順に（同じ音が続くときは1回にまとめ、体力は足す）。
+            /// 体力の行は、その行の音と同時にゲージを動かす。
+            /// </summary>
+            public List<(string Se, int Stamina)> PageSteps(int start, int count)
             {
-                var sum = 0;
-                for (var i = start; i < start + count; i++)
-                {
-                    sum += _stamina[i];
-                }
-
-                return sum;
-            }
-
-            /// <summary>そのページの行の効果音を、行の順に（同じ音が続くときは1回）。</summary>
-            public List<string> PageSes(int start, int count)
-            {
-                var list = new List<string>();
+                var list = new List<(string Se, int Stamina)>();
                 for (var i = start; i < start + count; i++)
                 {
                     var se = _ses[i];
-                    if (se != null && (list.Count == 0 || list[list.Count - 1] != se))
+                    var stamina = _stamina[i];
+                    if (se == null && stamina == 0)
                     {
-                        list.Add(se);
+                        continue;
+                    }
+
+                    if (list.Count > 0 && list[list.Count - 1].Se == se)
+                    {
+                        list[list.Count - 1] = (se, list[list.Count - 1].Stamina + stamina);
+                    }
+                    else
+                    {
+                        list.Add((se, stamina));
                     }
                 }
 

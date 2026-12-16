@@ -986,7 +986,7 @@ namespace JeanKenChan.Game.Daily
                 {
                     chips.Add(("デート", ButtonIcons.Heart, false));
                     chips.Add(("好感度 " + _session.Progress.AffectionOf(ContactId(contact)), Ink, false));
-                    desc = "電話でデートに誘う。行き先は、電話のあとで決める。1日の行動を使う。";
+                    desc = "電話でデートに誘う。行き先は、電話で話して決める。1日の行動を使う。";
                     button = "誘う";
                 }
             }

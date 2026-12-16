@@ -95,6 +95,15 @@ namespace JeanKenChan.Game.Dialogue
         private Action<int> _onMenuChosen;
         private int _menuCount;
 
+        /// <summary>
+        /// 選択肢の付いたノードの文を出して、クリックを待っている（2026-12-16・本人「相手の返答が来てクリックしてから、選択肢を出して欲しい」。
+        /// handoff 69）。クリックされたら選択肢を出す。
+        /// </summary>
+        private bool _choicesPending;
+
+        /// <summary>電話のまま会話が終わっても切らない（デートの行き先を電話のまま選ぶ。handoff 69）。</summary>
+        private bool _keepCallOpen;
+
         /// <summary>絵の一覧（背景や立ち絵があるかを調べるのに使う）。</summary>
         public ArtLibrary Art => _art;
 
@@ -104,7 +113,10 @@ namespace JeanKenChan.Game.Dialogue
         public string CurrentBackgroundId => _backgroundId;
 
         /// <summary>会話の選択肢かメニューで、選ばれるのを待っている。</summary>
-        public bool IsWaitingForChoice => _onMenuChosen != null || (_player != null && _player.IsWaitingForChoice);
+        public bool IsWaitingForChoice => _onMenuChosen != null || (_player != null && _player.IsWaitingForChoice && !_choicesPending);
+
+        /// <summary>電話がつながったまま（<see cref="Play"/> の keepCallOpen で、会話が終わっても切っていない）。</summary>
+        public bool InCall => _stage != null && _stage.InCall && IsPhoneShowing && _hangUpRoutine == null;
 
         /// <summary>
         /// ジャケッチの案内（ノードの "jakecchiGuide"）を開いて、とじるまで待つ処理。1日の進行（DayLoop）が入れる。
@@ -140,7 +152,12 @@ namespace JeanKenChan.Game.Dialogue
         /// <param name="outgoingCall">
         /// 主人公からかける電話（日常画面の「LIME」）。最初の "call" のノードを「発信中…」にして、少しで相手が出る。
         /// </param>
-        public void Play(GameDatabase database, DialoguePlayer player, string backgroundId, Action onFinished = null, bool outgoingCall = false)
+        /// <param name="keepCallOpen">
+        /// 通話中のまま会話が終わっても電話を切らず、最後の文も出したままにする（デートの行き先を電話のまま選ぶ。handoff 69）。
+        /// そのあと <see cref="ShowMenu"/>（prompt は null）・<see cref="ContinueCall"/>・<see cref="HangUpCall"/> で続ける。
+        /// </param>
+        public void Play(GameDatabase database, DialoguePlayer player, string backgroundId, Action onFinished = null, bool outgoingCall = false,
+            bool keepCallOpen = false)
         {
             _database = database ?? throw new ArgumentNullException(nameof(database));
 
@@ -154,10 +171,47 @@ namespace JeanKenChan.Game.Dialogue
             _player = player ?? throw new ArgumentNullException(nameof(player));
             _stage = new DialogueStage();
             _nextCallOutgoing = outgoingCall;
+            _keepCallOpen = keepCallOpen;
             HidePhone();
             _onDialogueFinished = onFinished;
             SetBackground(backgroundId);
             Render();
+        }
+
+        /// <summary>
+        /// つながったままの電話で、続きの会話を流す（デートの行き先を選んだあとの、相手のひと言。handoff 69）。
+        /// 会話が終わったら電話を切る。電話がつながっていなければ、ふつうの会話として流す。
+        /// </summary>
+        public void ContinueCall(DialoguePlayer player, Action onFinished = null)
+        {
+            if (!InCall)
+            {
+                Play(_database, player, _backgroundId, onFinished);
+                return;
+            }
+
+            var stage = _stage;
+            ResetState();
+            _player = player ?? throw new ArgumentNullException(nameof(player));
+            _stage = stage;
+            _keepCallOpen = false;
+            _onDialogueFinished = onFinished;
+            Render();
+        }
+
+        /// <summary>つながったままの電話を切る（切れた音と「通話終了」→ 枠をしまう。しまい終わるのは <see cref="IsPhoneShowing"/> で待つ）。</summary>
+        public void HangUpCall()
+        {
+            Bind();
+            ResetState();
+            SetVisible(_window, false);
+            SetVisible(_choices, false);
+            SetVisible(_nextIndicator, false);
+            if (_stage != null && _stage.InCall)
+            {
+                _stage.HangUp();
+                EndCall();
+            }
         }
 
         /// <summary>背景を変える。null なら背景なし（単色）。</summary>
@@ -261,6 +315,7 @@ namespace JeanKenChan.Game.Dialogue
         /// <summary>
         /// 文と選択肢を出して、選ばれたら onChosen に番号（0 始まり）を渡す。
         /// 会話の選択肢と同じ見た目。行き先選びなどに使う。
+        /// prompt が null なら、文のウィンドウは今のまま（電話の最後のセリフ「どこ行く？」を出したまま選ぶ。handoff 69）。
         /// </summary>
         public void ShowMenu(string prompt, IReadOnlyList<string> options, Action<int> onChosen)
         {
@@ -273,7 +328,11 @@ namespace JeanKenChan.Game.Dialogue
             ResetState();
             _onMenuChosen = onChosen ?? throw new ArgumentNullException(nameof(onChosen));
             _menuCount = options.Count;
-            ShowPlainWindow(prompt);
+            if (prompt != null)
+            {
+                ShowPlainWindow(prompt);
+            }
+
             SetVisible(_nextIndicator, false);
             FillChoices(options);
         }
@@ -312,13 +371,25 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
-            if (_player.IsFinished || _player.IsWaitingForChoice)
+            if (_player.IsFinished)
             {
                 return;
             }
 
             // LIME の呼び出し中：かかってきた電話は出てから次へ、かけた電話は相手が出るだけ
             if (HandleCallInput())
+            {
+                return;
+            }
+
+            // 選択肢の付いた文を読んでクリックされたら、選択肢を出す（handoff 69）
+            if (_choicesPending)
+            {
+                RevealChoices();
+                return;
+            }
+
+            if (_player.IsWaitingForChoice)
             {
                 return;
             }
@@ -441,6 +512,9 @@ namespace JeanKenChan.Game.Dialogue
             {
                 return;
             }
+
+            // 選択肢を出す前でも、数字（開発用の撮影の "c0" など）で選べる
+            _choicesPending = false;
 
             if (index < 0 || index >= _player.Current.Choices.Count)
             {
@@ -568,6 +642,7 @@ namespace JeanKenChan.Game.Dialogue
             _onNoticeClicked = null;
             _onMenuChosen = null;
             _menuCount = 0;
+            _choicesPending = false;
             HideGymParts();
             HideTimePassParts();
             HideCharmPicture();
@@ -596,14 +671,23 @@ namespace JeanKenChan.Game.Dialogue
                 // 会話が終わったら背景の音は止める（曲は止めない）
                 SePlayer.StopAmbience();
 
-                // 通話中のまま終わったら、そこで電話を切る
-                if (_stage != null && _stage.InCall)
+                // 通話中のまま終わったら、そこで電話を切る。
+                // 切らずにおくときは、最後のセリフも出したままにする（そのまま行き先を選ぶ。handoff 69）
+                if (_stage != null && _stage.InCall && _keepCallOpen)
                 {
-                    _stage.HangUp();
-                    EndCall();
+                    SetVisible(_nextIndicator, false);
+                }
+                else
+                {
+                    if (_stage != null && _stage.InCall)
+                    {
+                        _stage.HangUp();
+                        EndCall();
+                    }
+
+                    SetVisible(_window, false);
                 }
 
-                SetVisible(_window, false);
                 SetVisible(_choices, false);
                 var finished = _player;
                 var callback = _onDialogueFinished;
@@ -651,6 +735,8 @@ namespace JeanKenChan.Game.Dialogue
                 return;
             }
 
+            // 文のある選択肢は、文を読んでクリックしてから出す（handoff 69）。文が無ければすぐ出す
+            _choicesPending = node.HasChoices && !string.IsNullOrEmpty(node.Text);
             _stage.Show(node);
             PlaySounds(node);
             if (!string.IsNullOrEmpty(node.Music))
@@ -779,7 +865,7 @@ namespace JeanKenChan.Game.Dialogue
                 SetMessage(notice);
                 AddLog(null, notice);
                 SePlayer.Play(SeIds.Notice);
-                SetVisible(_nextIndicator, !node.HasChoices);
+                SetVisible(_nextIndicator, !node.HasChoices || _choicesPending);
                 return;
             }
 
@@ -795,12 +881,12 @@ namespace JeanKenChan.Game.Dialogue
             var text = PlayerNames.Fill(node.Text, PlayerName);
             SetMessage(text);
             AddLog(name, text);
-            SetVisible(_nextIndicator, !node.HasChoices);
+            SetVisible(_nextIndicator, !node.HasChoices || _choicesPending);
         }
 
         private void ShowChoices(DialogueNode node)
         {
-            if (!node.HasChoices)
+            if (!node.HasChoices || _choicesPending)
             {
                 _choices.Clear();
                 SetVisible(_choices, false);
@@ -816,9 +902,18 @@ namespace JeanKenChan.Game.Dialogue
             FillChoices(texts);
         }
 
+        /// <summary>選択肢の付いた文を読み終えたところ（クリックされた）で、選択肢を出す。</summary>
+        private void RevealChoices()
+        {
+            _choicesPending = false;
+            SetVisible(_nextIndicator, false);
+            ShowChoices(_player.Current);
+        }
+
         private void FillChoices(IReadOnlyList<string> texts)
         {
             _choices.Clear();
+            _choices.EnableInClassList("dlg-choices--call", IsPhoneShowing); // 電話のあいだはスマホの右に出す
             SetVisible(_choices, true);
             for (var i = 0; i < texts.Count; i++)
             {

@@ -12,8 +12,10 @@ namespace JeanKenChan.Game.Daily
     /// </summary>
     public sealed class StaminaGauge : VisualElement
     {
-        /// <summary>前の値から新しい値まで動く時間。</summary>
-        private const float AnimateSeconds = 0.7f;
+        /// <summary>
+        /// 前の値から新しい値まで動く時間（2026-12-16・本人「徐々に切り替わる感じ」。0.7 秒では、ぱっと変わって見えた。handoff 69）。
+        /// </summary>
+        private const float AnimateSeconds = 1.2f;
 
         private static readonly Color Green = new Color32(76, 214, 106, 255);
         private static readonly Color Yellow = new Color32(255, 210, 63, 255);
@@ -109,8 +111,8 @@ namespace JeanKenChan.Game.Daily
             }
             else
             {
-                // はじめ速く、終わりはゆっくり
-                var eased = 1f - (1f - t) * (1f - t) * (1f - t);
+                // ゆっくり動き出して、ゆっくり止まる（数字も1ずつ数えるように変わる）
+                var eased = t * t * (3f - 2f * t);
                 _shown = Mathf.Lerp(_from, _target, eased);
             }
 
