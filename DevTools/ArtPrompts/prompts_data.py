@@ -1530,11 +1530,13 @@ SCREEN_GROUPS = [
                note="1カット目の元の絵。顔も体も見せない（足だけ）ので、くずれにくい。ファイル名：Art/Source/movie/ribbon_found/k1.png"),
         screen("mv_ribbon_k2", "② 一枚絵：土手の上から、座っている姿を見つける（肩ごし）",
                "Keep the same place and the same night sky as the attached background picture: the same river, bridge "
-               "and city lights. The camera is just behind the hero's shoulder at the top of the embankment; we see "
-               "the back of his head and his shoulders on one side of the picture. Far down the grassy slope, near "
-               "the river under a street lamp, the young woman from the second attached image sits alone hugging her "
-               "knees, small in the picture, her back turned to us, her cyan hair ribbon catching the light. Lonely "
-               "and quiet.",
+               "and city lights. The camera is high, at the very top of the river embankment, looking down the long, "
+               "steep grassy slope toward the river, so the slope clearly goes down and away from us. In the near "
+               "foreground on one side of the picture are the back of the hero's head (jet-black hair) and his "
+               "shoulder. Far down the slope, near the bottom by the riverside path and under a street lamp, the "
+               "young woman from the second attached image sits alone on the slope with her back to us, facing the "
+               "river: her knees are pulled up and point down the slope toward the water, and her arms hug her "
+               "knees. She is small in the picture. Her cyan hair ribbon catches the lamp light. Lonely and quiet.",
                kind="cg", attach="背景の夜の河川敷（riverbank_night）＋ りぼんの立ち絵（ribbon_surprised）",
                note="2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png"),
         screen("mv_ribbon_k3", "③ 一枚絵：膝の上の、湿布をした手首（大写し）",
@@ -1547,7 +1549,8 @@ SCREEN_GROUPS = [
         screen("mv_ribbon_k4a", "④-1 一枚絵：川を見ている（後ろ斜め・始まり）",
                "Night on a grassy river embankment, the river and the city lights across it glowing in the background, "
                "one street lamp above. A medium shot from behind and slightly to the side of the young woman from the "
-               "attached image sitting on the slope hugging her knees, looking at the river. Her white headphones "
+               "attached image sitting on the slope hugging her knees, her knees pointing down the slope toward the "
+               "river, looking at the water. The camera is a little higher up the slope behind her. Her white headphones "
                "hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the "
                "side, sad and tired.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
