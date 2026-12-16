@@ -1,0 +1,33 @@
+{
+  "id": "dlg_nana_rematch_win",
+  "nodes": [
+    {
+      "id": "w1",
+      "speaker": "player",
+      "text": "よし。"
+    },
+    {
+      "id": "w2",
+      "speaker": "kids",
+      "text": "えー、ねーちゃん負けたー！　世界チャンピオンじゃないじゃん！"
+    },
+    {
+      "id": "w3",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "う、うるさーい！　こないだは勝ったもん！"
+    },
+    {
+      "id": "w4",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "お兄さんのばか！　おぼえてなさいよ！"
+    },
+    {
+      "id": "w5",
+      "speaker": "player",
+      "text": "なんだ、あいつは。",
+      "end": true
+    }
+  ]
+}

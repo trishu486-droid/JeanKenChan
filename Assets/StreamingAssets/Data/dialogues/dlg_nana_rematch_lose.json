@@ -1,0 +1,22 @@
+{
+  "id": "dlg_nana_rematch_lose",
+  "nodes": [
+    {
+      "id": "l1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "はい、あたしの勝ちー！"
+    },
+    {
+      "id": "l2",
+      "speaker": "kids",
+      "text": "お兄ちゃん、よわーい。"
+    },
+    {
+      "id": "l3",
+      "speaker": "player",
+      "text": "……くそ。次こそ。",
+      "end": true
+    }
+  ]
+}

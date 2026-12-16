@@ -3493,6 +3493,7 @@
       ],
       "flagsForbidden": [
         "met_nana",
+        "nana_lost",
         "nana_closed"
       ],
       "affectionMin": null
@@ -3503,6 +3504,56 @@
     "battle": "en_nana",
     "winDialogueId": "dlg_nana_meet_win",
     "loseDialogueId": "dlg_nana_meet_lose",
+    "effects": {
+      "stamina": -10
+    },
+    "onWin": {
+      "setFlags": [
+        "met_nana"
+      ],
+      "affection": {
+        "nana": 3
+      },
+      "train": [
+        {
+          "exp": 3
+        }
+      ]
+    },
+    "onLose": {
+      "setFlags": [
+        "nana_lost"
+      ],
+      "train": [
+        {
+          "exp": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_nana_rematch",
+    "type": "romance",
+    "heroine": "nana",
+    "place": "anime_shop",
+    "dayMin": 1,
+    "dayMax": 60,
+    "conditions": {
+      "flagsRequired": [
+        "nana_lost"
+      ],
+      "flagsForbidden": [
+        "met_nana",
+        "nana_closed"
+      ],
+      "affectionMin": null
+    },
+    "priority": 60,
+    "repeatable": true,
+    "dialogueId": "dlg_nana_rematch",
+    "battle": "en_nana",
+    "winDialogueId": "dlg_nana_rematch_win",
+    "loseDialogueId": "dlg_nana_rematch_lose",
     "effects": {
       "stamina": -10
     },
