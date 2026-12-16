@@ -1247,8 +1247,10 @@ SCREEN_GROUPS = [
                "haze over the asphalt, colorful shop signs with only abstract shapes. The shabby tanuki mascot costume "
                "from the attached image hands red balloons to a crowd of happy children. In front of it, a small girl "
                "(the girl from the attached image) has just won rock-paper-scissors against the mascot and throws both "
-               "arms up in triumph, while the mascot holds out its losing paw. A little apart, the hero stands with one "
-               "hand half raised, as if he wanted to join in, completely ignored. Bright, cheerful and a little funny.",
+               "arms up in triumph, while the mascot holds out its losing paw. A little apart, the hero has just asked "
+               "to play too, pointing at himself; the mascot keeps its body toward the children and only turns its "
+               "head away from him, coldly snubbing him, and does not offer him a balloon. Bright, cheerful and a "
+               "little funny.",
                kind="cg", attach="ワフワフさんの立ち絵（wafuwafu_normal）＋ 風船の女の子（girl_normal）",
                note="ev_wafu_meet（歩行者天国）。大人の相手はしない、と断られる場面。ファイル名：Backgrounds/cg_wafu_meet.png"),
         screen("cg_run_reveal", "ステージの上で、ウィッグが落ちる（るんの正体）",
@@ -1284,11 +1286,11 @@ SCREEN_GROUPS = [
                kind="cg", attach="ワフワフさんの「中の人」（wafuwafu_inner）",
                note="ev_wafu_visit。今は背景（detention_room）と立ち絵で出しているので、後回しでよい。ファイル名：Backgrounds/cg_interrogation.png"),
         screen("cg_antenna", "峠の草むらのアンテナ",
-               "Dusk at the far end of a mountain pass, tall summer grass glowing orange in the low sun, the city small "
-               "and hazy far below. The hero's hands part the grass to reveal a crooked homemade antenna built from "
+               "Night at the far end of a mountain pass, tall summer grass under a starry sky, the lights of the city "
+               "glittering far below. The hero's hands part the grass to reveal a crooked homemade antenna built from "
                "scavenged electronic parts: an amplifier wrapped round and round with wire, half-finished, a tiny red "
-               "light blinking at its base, and a single tuft of brown tanuki-costume fur caught on a screw. Quiet and "
-               "ominous.",
+               "light blinking at its base, and a single strand of brown tanuki-costume fur stuck at its base. Quiet "
+               "and ominous.",
                kind="cg",
                note="ev_touge_receiver。組みかけで半分止まっている（前の案の「59」の画面はやめた）。ファイル名：Backgrounds/cg_antenna.png"),
         screen("cg_koyama_touge", "峠の上の小山社長（決勝前夜）",
@@ -1297,17 +1299,22 @@ SCREEN_GROUPS = [
                "handsome young company president from the attached image, in his tailored navy three-piece suit with "
                "the star lapel pin. He turns toward the viewer with a calm, empty smile; his eyes and the smartwatch on "
                "his wrist glow an eerie blue. In the foreground, the hero, out of breath, seen from behind; his own "
-               "wrist device glows blue too.",
+               "wrist device glows blue too, the light leaking out around a small homemade cover shaped like a cute "
+               "robot face with three round eyes in a row.",
                kind="cg", attach="小山の「うつろ（koyama_blank）」",
                note="ev_touge_koyama。前の案の「くたびれた中年」はまちがい（32歳の若社長）。ファイル名：Backgrounds/cg_koyama_touge.png"),
         screen("cg_alien", "光の中から降りてきたもの（決勝前夜）",
-               "The summit of a mountain pass at night. A huge column of blue light pierces the sky, and the alien from "
-               "the attached image descends slowly inside it, its three glowing arms joined into a ring above it, "
+               "The summit of a mountain pass at night, the sky glowing in strange, unnatural colors. A huge column of "
+               "blue light pierces the sky, and the alien from "
+               "the first attached image descends slowly inside it, its three glowing arms joined into a ring above it, "
                "the ends shaped like rock, scissors and paper hands. Grass and dust blow outward, the city lights far "
-               "below. The hero stands alone facing it, small in the frame, seen from behind, fists clenched, his wrist "
-               "device shining.",
-               kind="cg", attach="宇宙人の立ち絵（alien_normal）",
-               note="ev_alien_invasion。小山社長に勝ったあと、峠で主人公ひとりが見る（前の案の「町の上・あきと一緒」はやめた）。"
+               "below. The hero stands facing it, small in the frame, seen from behind, fists clenched. On his wrist "
+               "device is a small homemade cover shaped like a cute robot face with three round eyes in a row (the "
+               "middle one a tiny camera lens), shining softly. Behind him, the young company president from the "
+               "second attached image sits dazed on the ground, as if just waking up.",
+               kind="cg", attach="宇宙人の立ち絵（alien_normal）＋ 小山（koyama_sad）",
+               note="ev_alien_invasion。小山社長に勝ったあと、峠で見る（前の案の「町の上・あきと一緒」はやめた）。小山は正気にもどったばかりで、うしろに座りこんでいる。"
+                    "主人公のジャケッチには、エドガーの「ロボの顔のカバー」（目が3つ）が付いている（「ロボの顔のおかげだよ」）。"
                     "3本の腕の輪は、星見電機のロゴと同じ形。ファイル名：Backgrounds/cg_alien.png"),
         screen("cg_champion_cup", "駅前カップに王者が飛び入り（4日目）",
                "Sunday morning in a station-front plaza in a big Japanese city, summer sun. A small, homemade tournament "
@@ -1320,7 +1327,7 @@ SCREEN_GROUPS = [
                note="ev_cup_champion。司会はしゃる。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png"),
         screen("cg_prince_entrance", "ジャン王子の入場（本戦1回戦）",
                "A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached "
-               "image walks down the runway holding a red rose in his teeth, blowing a kiss, while the audience screams, "
+               "image walks out of the smoke down the runway holding a red rose in his teeth, giving a dazzling wink, while the audience screams, "
                "waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no "
                "letters. Comical and over the top.",
                kind="cg", attach="ジャン王子の立ち絵（prince_normal）",
@@ -1333,8 +1340,8 @@ SCREEN_GROUPS = [
                kind="cg", attach="井上の「メガネなし（inoue_noglasses）」",
                note="ev_finals_inoue。メガネはもう外している（伊達だった）。ファイル名：Backgrounds/cg_inoue_finals.png"),
         screen("cg_inoue_confess", "優勝インタビューのあと、井上が呼ぶ",
-               "Right after the final, in the arena. Gold confetti still drifts through the spotlights over the empty "
-               "stage in the background. In the dim side passage near the stage, the young woman from the attached "
+               "Right after the final, in the arena. Gold confetti still drifts through the spotlights over the stage "
+               "in the background, where the victory interview has just ended, and the crowd is still cheering. In the dim side passage near the stage, the young woman from the attached "
                "image, without glasses, leans out from the shadow and looks back at the viewer, cheeks red, a small, "
                "embarrassed but happy smile, one hand slightly raised as if calling \"over here.\"",
                kind="cg", attach="井上の「メガネなし（inoue_noglasses）」と「照れ（inoue_shy）」",
