@@ -1,0 +1,35 @@
+{
+  "id": "dlg_nana_rematch",
+  "nodes": [
+    {
+      "id": "r1",
+      "speaker": "kids",
+      "text": "ねーちゃん、もう一回！",
+      "background": "anime_shop"
+    },
+    {
+      "id": "r2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あっ、こないだのお兄さん。"
+    },
+    {
+      "id": "r3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "なに、また世界の強さを見に来たの？"
+    },
+    {
+      "id": "r4",
+      "speaker": "player",
+      "text": "今日は勝つ。"
+    },
+    {
+      "id": "r5",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ふふーん。いいよ、何回でも相手してあげる！",
+      "end": true
+    }
+  ]
+}
