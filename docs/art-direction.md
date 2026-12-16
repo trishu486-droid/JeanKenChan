@@ -1903,17 +1903,17 @@ Keep the same place and the same night sky as the attached background picture: t
 
 2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png
 
-##### ③ 一枚絵：膝の上の、湿布をした手首（大写し）
+##### ③ 一枚絵：草の上の、湿布をした手首（大写し）
 
 貼るもの：りぼんの立ち絵（ribbon_surprised）
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-A close-up at night of the right hand of the young woman from the attached image resting on her knee as she sits on the grass of a river embankment. A white medical compress patch is taped on her wrist. Her black skirt and black knee sock with a cyan line, and the edge of her gray hoodie sleeve, are visible. The river and the city lights are a soft blur behind. Her face is not in the picture.
+A close-up at night of the right hand of the young woman from the attached image resting on the grass beside her as she sits on a river embankment. A white medical compress patch is taped on her wrist. The edge of her gray hoodie sleeve is visible. Only her hand, wrist and the grass are in the picture: no legs, no knees, no face. The river and the city lights are a soft blur behind.
 ```
 
-3カット目の元の絵。湿布は一度だけ、ここで見せる。ファイル名：Art/Source/movie/ribbon_found/k3.png
+3カット目の元の絵。足はくずれやすいので写さない。ファイル名：Art/Source/movie/ribbon_found/k3.png
 
 ##### ④-1 一枚絵：川を見ている（後ろ斜め・始まり）
 
@@ -1922,10 +1922,10 @@ A close-up at night of the right hand of the young woman from the attached image
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Night on a grassy river embankment, the river and the city lights across it glowing in the background, one street lamp above. A medium shot from behind and slightly to the side of the young woman from the attached image sitting on the slope hugging her knees, her knees pointing down the slope toward the river, looking at the water. The camera is a little higher up the slope behind her. Her white headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the side, sad and tired.
+Night on a grassy river embankment, the river and the city lights across it glowing in the background, one street lamp above. A shot from behind and slightly to the side of the young woman from the attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the side, sad and tired.
 ```
 
-4カット目の「始まりのコマ」。ファイル名：Art/Source/movie/ribbon_found/k4a.png
+4カット目の「始まりのコマ」。足（特に膝）はくずれやすいので、腰から上だけにしてある。ファイル名：Art/Source/movie/ribbon_found/k4a.png
 
 ##### ④-2 一枚絵：足音に気づいて振り返る（終わり）
 
@@ -1934,7 +1934,7 @@ Night on a grassy river embankment, the river and the city lights across it glow
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has turned her head and shoulders to look back over her shoulder straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair are blown across her cheek.
+Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair, framed from the waist up with no legs in the picture. Only change: she has turned her head and shoulders to look back over her shoulder straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair are blown across her cheek.
 ```
 
 4カット目の「終わりのコマ」。④-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/ribbon_found/k4b.png
@@ -1964,7 +1964,7 @@ The hero has just stopped at the top of the embankment, his shoulders rising and
 貼るもの：始まりのコマ：③（k3）
 
 ```
-Her fingers tap a quick little rhythm on her knee, as if playing a rhythm game, then stop, and the hand slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added characters. About 3 seconds.
+Her fingers tap a quick little rhythm on the grass, as if playing a rhythm game, then stop, and the hand slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added characters. About 3 seconds.
 ```
 
 指がくずれやすいので、何回か作っていちばんいいものを選ぶ。ファイル名：Art/Source/movie/ribbon_found/v3.mp4

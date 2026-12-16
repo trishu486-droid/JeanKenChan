@@ -1539,25 +1539,27 @@ SCREEN_GROUPS = [
                "knees. She is small in the picture. Her cyan hair ribbon catches the lamp light. Lonely and quiet.",
                kind="cg", attach="背景の夜の河川敷（riverbank_night）＋ りぼんの立ち絵（ribbon_surprised）",
                note="2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png"),
-        screen("mv_ribbon_k3", "③ 一枚絵：膝の上の、湿布をした手首（大写し）",
-               "A close-up at night of the right hand of the young woman from the attached image resting on her knee "
-               "as she sits on the grass of a river embankment. A white medical compress patch is taped on her wrist. "
-               "Her black skirt and black knee sock with a cyan line, and the edge of her gray hoodie sleeve, are "
-               "visible. The river and the city lights are a soft blur behind. Her face is not in the picture.",
+        screen("mv_ribbon_k3", "③ 一枚絵：草の上の、湿布をした手首（大写し）",
+               "A close-up at night of the right hand of the young woman from the attached image resting on the grass "
+               "beside her as she sits on a river embankment. A white medical compress patch is taped on her wrist. "
+               "The edge of her gray hoodie sleeve is visible. Only her hand, wrist and the grass are in the picture: "
+               "no legs, no knees, no face. The river and the city lights are a soft blur behind.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）",
-               note="3カット目の元の絵。湿布は一度だけ、ここで見せる。ファイル名：Art/Source/movie/ribbon_found/k3.png"),
+               note="3カット目の元の絵。足はくずれやすいので写さない。ファイル名：Art/Source/movie/ribbon_found/k3.png"),
         screen("mv_ribbon_k4a", "④-1 一枚絵：川を見ている（後ろ斜め・始まり）",
                "Night on a grassy river embankment, the river and the city lights across it glowing in the background, "
-               "one street lamp above. A medium shot from behind and slightly to the side of the young woman from the "
-               "attached image sitting on the slope hugging her knees, her knees pointing down the slope toward the "
-               "river, looking at the water. The camera is a little higher up the slope behind her. Her white headphones "
-               "hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the "
-               "side, sad and tired.",
+               "one street lamp above. A shot from behind and slightly to the side of the young woman from the "
+               "attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in "
+               "front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body "
+               "and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white "
+               "headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a "
+               "little from the side, sad and tired.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
-               note="4カット目の「始まりのコマ」。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
+               note="4カット目の「始まりのコマ」。足（特に膝）はくずれやすいので、腰から上だけにしてある。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
         screen("mv_ribbon_k4b", "④-2 一枚絵：足音に気づいて振り返る（終わり）",
                "Keep everything the same as the attached first picture: same place, same framing, same lighting, same "
-               "outfit and hair. Only change: she has turned her head and shoulders to look back over her shoulder "
+               "outfit and hair, framed from the waist up with no legs in the picture. Only change: she has turned her "
+               "head and shoulders to look back over her shoulder "
                "straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair "
                "are blown across her cheek.",
                kind="cg", attach="④-1 の絵 ＋ りぼんの立ち絵（ribbon_surprised）",
@@ -1577,7 +1579,7 @@ SCREEN_GROUPS = [
                kind="art", attach="始まりのコマ：②（k2）",
                note="ファイル名：Art/Source/movie/ribbon_found/v2.mp4"),
         screen("mv_ribbon_v3", "③ 動画：湿布の手首（約3秒）",
-               "Her fingers tap a quick little rhythm on her knee, as if playing a rhythm game, then stop, and the hand "
+               "Her fingers tap a quick little rhythm on the grass, as if playing a rhythm game, then stop, and the hand "
                "slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand "
                "and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added "
                "characters. About 3 seconds.",
