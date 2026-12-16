@@ -1347,14 +1347,14 @@ SCREEN_GROUPS = [
                "and her cyan hair ribbon.",
                kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
                note="ev_ribbon_number1（河原のデート）。ファイル名：Backgrounds/cg_ribbon_number1.png"),
-        screen("cg_rui_private_live", "観客ひとりの引退ライブ（るい）",
+        screen("cg_run_private_live", "観客ひとりの引退ライブ（るん）",
                "A small underground live house, completely empty, the floor dark. On the stage, under a single soft "
-               "white spotlight with dust floating in the beam, the young man from the attached image, short black "
-               "hair, no wig, no idol costume, in plain everyday clothes, sings into a microphone with his eyes closed. "
-               "In the middle of the empty floor, the hero stands alone, seen from behind, the only audience. Quiet, "
-               "intimate and beautiful.",
-               kind="cg", attach="るいの立ち絵（rui_normal）",
-               note="ev_run_private_live。服は「るい」の普段の服のまま。ファイル名：Backgrounds/cg_rui_private_live.png"),
+               "white spotlight with dust floating in the beam, the idol from the attached image, in her full pastel "
+               "blue and white idol stage costume and long light-blue twin tails, sings into a microphone with her "
+               "eyes closed. In the middle of the empty floor, the hero stands alone, seen from behind, the only "
+               "audience. Quiet, intimate and beautiful.",
+               kind="cg", attach="るんの立ち絵（run_normal）",
+               note="ev_run_private_live。最後は「るん」の衣装で歌う（2026-12-16 に変更）。ファイル名：Backgrounds/cg_run_private_live.png"),
         screen("cg_nana_couple", "一生のお願い（なーちゃん）",
                "A hospital room in the evening, orange light through the window. The windowsill is crowded with a small "
                "trophy, an acrylic character stand and a photo from a maid café day. The young woman from the attached "
@@ -1452,7 +1452,7 @@ SCREEN_GROUPS = [
                note="最後は一枚絵と同じコマで止まる。ここから会話の「黙っててごめん。」に続く。"
                     "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/inoue_finals/inoue_finals.mp4（ゲームに入れる形は、できてから PC 側と決める）"),
     ]),
-    ("動画：るいの引退ライブ（4カット・約15秒。井上と同じく、先に一枚絵を作ってから、動画のAIで1カットずつ動かす）", [
+    ("動画：るんの引退ライブ（4カット・約15秒。井上と同じく、先に一枚絵を作ってから、動画のAIで1カットずつ動かす）", [
         screen("mv_rui_k1", "① 一枚絵：暗い客席にひとり（引き）",
                "Keep the same place as the attached background picture: the same small underground live house, the "
                "same stage, speakers and railings. Now all the colored stage lights are off and the room is dark. "
@@ -1461,63 +1461,64 @@ SCREEN_GROUPS = [
                "alone, seen from behind as a dark silhouette, looking up at the stage. Nobody is on the stage yet. "
                "Quiet and tense.",
                kind="cg", attach="背景のライブハウス（live_house）",
-               note="1カット目の元の絵。背景の絵を貼って、同じ場所に見えるようにする。ファイル名：Art/Source/movie/rui_live/k1.png"),
+               note="1カット目の元の絵。背景の絵を貼って、同じ場所に見えるようにする。ファイル名：Art/Source/movie/run_live/k1.png"),
         screen("mv_rui_k2a", "②-1 一枚絵：マイクを握って、息を吸う（寄り・始まり）",
-               "A close-up from the front, slightly low, of the young man from the attached image on a small dark stage, "
-               "under a single soft white spotlight from above, the background almost black with a little haze. He is "
-               "not wearing his cap or face mask: short black hair, light-blue eyes, and the same tiny dot mole below "
-               "the eye as in the picture, in his gray hoodie. He grips the microphone on the stand with both hands, "
-               "eyes closed, shoulders raised a little, as if taking a deep breath before singing. His mouth is closed. "
-               "Nervous but determined.",
-               kind="cg", attach="るいの立ち絵（rui_normal）",
-               note="2カット目の「始まりのコマ」。帽子とマスクは外す（「僕のまま」で歌うので）。泣きぼくろが残っているか見る。ファイル名：Art/Source/movie/rui_live/k2a.png"),
+               "A close-up from the front, slightly low, of the idol from the attached image on a small dark stage, "
+               "under a single soft white spotlight from above, the background almost black with a little haze. Same "
+               "long light-blue twin tails, star hair clips, idol stage costume, and the same tiny dot mole below the "
+               "eye as in the picture. She grips the microphone on the stand with both hands, eyes closed, shoulders "
+               "raised a little, as if taking a deep breath before singing. No idol smile, no wink: her mouth is "
+               "closed. Nervous but determined.",
+               kind="cg", attach="るんの立ち絵（run_normal）",
+               note="2カット目の「始まりのコマ」。いつものアイドルの笑顔ではなく、緊張した素の顔。泣きぼくろが残っているか見る。ファイル名：Art/Source/movie/run_live/k2a.png"),
         screen("mv_rui_k2b", "②-2 一枚絵：肩の力が抜けて、歌い出す（寄り・終わり）",
                "Keep everything the same as the attached first picture: same place, same framing, same lighting, same "
-               "face, hair and hoodie. Only change: his shoulders have relaxed and dropped, his eyes are half open and "
-               "soft, and his lips are slightly parted as he begins to sing gently into the microphone. A calm, "
+               "face, hair and costume. Only change: her shoulders have relaxed and dropped, her eyes are half open "
+               "and soft, and her lips are slightly parted as she begins to sing gently into the microphone. A calm, "
                "peaceful face.",
-               kind="cg", attach="②-1 の絵 ＋ るいの立ち絵（rui_normal）",
-               note="2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼むと、そろいやすい。ファイル名：Art/Source/movie/rui_live/k2b.png"),
+               kind="cg", attach="②-1 の絵 ＋ るんの立ち絵（run_normal）",
+               note="2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼むと、そろいやすい。ファイル名：Art/Source/movie/run_live/k2b.png"),
         screen("mv_rui_k3", "③ 一枚絵：客席から舞台を広く（観客ひとりの引退ライブ）",
-               "上の「イベントCG」の cg_rui_private_live をそのまま使う（新しく作らない）。",
+               "上の「イベントCG」の cg_run_private_live をそのまま使う（新しく作らない）。",
                kind="art",
-               note="3カット目と4カット目の「始まりのコマ」。まだ無ければ、先にイベントCG の cg_rui_private_live を作る"),
+               note="3カット目と4カット目の「始まりのコマ」。まだ無ければ、先にイベントCG の cg_run_private_live を作る"),
         screen("mv_rui_k4", "④ 一枚絵：歌い終わって、照明が落ちる（終わり）",
                "Keep everything the same as the attached picture: same place, same framing, same people. Only change: "
                "the song is over. The white spotlight is off; the stage is lit only by a very faint, dim blue light. "
-               "The young man on the stage has lowered the microphone and bows his head slightly, catching his breath. "
+               "The idol on the stage has lowered the microphone and bows her head slightly, catching her breath. "
                "The hero still stands alone in the dark floor, seen from behind. Quiet afterglow.",
-               kind="cg", attach="③の絵（cg_rui_private_live）",
-               note="4カット目の「終わりのコマ」。ファイル名：Art/Source/movie/rui_live/k4.png"),
+               kind="cg", attach="③の絵（cg_run_private_live）",
+               note="4カット目の「終わりのコマ」。ファイル名：Art/Source/movie/run_live/k4.png"),
         screen("mv_rui_v1", "① 動画：暗い客席（約4秒）",
                "Slow, smooth camera move forward past the hero's shoulder toward the lit microphone stand on the empty "
                "stage. Dust floats and sparkles in the spotlight beam, the haze drifts slowly. The hero stays still. "
                "Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no people "
                "talking, no added characters. About 4 seconds.",
                kind="art", attach="始まりのコマ：①（k1）",
-               note="動画のAIで「画像から動画（始まりのコマ）」。音は付けない（歌と音はゲームで入れる）。ファイル名：Art/Source/movie/rui_live/v1.mp4"),
+               note="動画のAIで「画像から動画（始まりのコマ）」。音は付けない（歌と音はゲームで入れる）。ファイル名：Art/Source/movie/run_live/v1.mp4"),
         screen("mv_rui_v2", "② 動画：息を吸って、歌い出す（約4秒）",
-               "He takes one slow, deep breath with his eyes closed, holding the microphone with both hands; then his "
-               "shoulders slowly relax and drop, he opens his eyes halfway and begins to sing softly. Only small mouth "
-               "movements. The dust in the spotlight drifts. Keep his face, hair, mole and hoodie exactly as in the "
+               "She takes one slow, deep breath with her eyes closed, holding the microphone with both hands; then her "
+               "shoulders slowly relax and drop, she opens her eyes halfway and begins to sing softly. Only small mouth "
+               "movements, the twin tails sway a little. The dust in the spotlight drifts. Keep her face, hair, mole "
+               "and costume exactly as in the "
                "pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.",
                kind="art", attach="始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）",
-               note="いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。口が大きく動いたり、顔がくずれたら作り直す。ファイル名：Art/Source/movie/rui_live/v2.mp4"),
+               note="いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。口が大きく動いたり、顔がくずれたら作り直す。ファイル名：Art/Source/movie/run_live/v2.mp4"),
         screen("mv_rui_v3", "③ 動画：客席から舞台を広く（約4秒）",
-               "Almost a still shot from the back of the floor. The young man on the stage sings with his eyes closed, "
+               "Almost a still shot from the back of the floor. The idol on the stage sings with her eyes closed, "
                "swaying very slightly. The hero stands still, seen from behind. Only small movements: dust in the "
                "spotlight, the haze drifting, the stage light slowly turning a little warmer. Very slow camera push "
                "in. No text, no subtitles, no added characters. About 4 seconds.",
-               kind="art", attach="始まりのコマ：③（cg_rui_private_live）",
-               note="ファイル名：Art/Source/movie/rui_live/v3.mp4"),
+               kind="art", attach="始まりのコマ：③（cg_run_private_live）",
+               note="ファイル名：Art/Source/movie/run_live/v3.mp4"),
         screen("mv_rui_v4", "④ 動画：照明が落ちる（約3秒）",
-               "The camera stays still. The song ends: the young man slowly lowers the microphone and bows his head, "
+               "The camera stays still. The song ends: the idol slowly lowers the microphone and bows her head, "
                "and the white spotlight slowly fades out until only a faint blue light remains. The hero does not move. "
                "The last frame must be exactly the same as the end picture. No text, no subtitles, no talking. "
                "About 3 seconds.",
-               kind="art", attach="始まりのコマ：③（cg_rui_private_live）・終わりのコマ：④（k4）",
+               kind="art", attach="始まりのコマ：③（cg_run_private_live）・終わりのコマ：④（k4）",
                note="暗くなって終わる。ゲームでは暗いところから会話の「……どうだった？」に戻る（dlg_run_private_live の a6 の時間経過のところ）。"
-                    "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/rui_live/rui_live.mp4"),
+                    "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/run_live/run_live.mp4"),
     ]),
     ("動画：河川敷でりぼんを見つける（4カット・約14秒）", [
         screen("mv_ribbon_k1", "① 一枚絵：土手の階段を駆け上がる足（寄り）",

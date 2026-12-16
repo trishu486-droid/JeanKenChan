@@ -14,21 +14,32 @@
     },
     {
       "id": "a3",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "normal",
       "text": "来てくれた。"
     },
     {
+      "id": "a3b",
+      "speaker": "player",
+      "text": "その格好……。"
+    },
+    {
+      "id": "a3c",
+      "speaker": "run",
+      "expression": "blush",
+      "text": "うん。久しぶりに、着た。"
+    },
+    {
       "id": "a4",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "smile",
       "text": "オーナーさんに頼んで、今夜だけ貸し切りにしてもらったんだ。お客さんは、君ひとり。"
     },
     {
       "id": "a5",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "normal",
-      "text": "できなかった引退ライブ。るんじゃなくて、僕のまま、最後に一回だけ。"
+      "text": "できなかった引退ライブ。るんのこと、ちゃんと終わらせてあげたいんだ。"
     },
     {
       "id": "a6",
@@ -36,7 +47,7 @@
     },
     {
       "id": "a7",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "blush",
       "text": "……どうだった？"
     },
@@ -47,27 +58,27 @@
     },
     {
       "id": "a9",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "smile",
       "text": "ううん。ひとりでいいの。最初のファンは、君だったから。"
     },
     {
       "id": "a10",
       "flagsRequired": ["run_help"],
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "normal",
       "text": "グッズ売り場で、かばってくれたでしょ。顔も名前も知らない僕を。あのときから、ずっと。"
     },
     {
       "id": "a10b",
       "flagsForbidden": ["run_help"],
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "normal",
       "text": "物販の列でさ、君、僕の名前を聞いてくれたでしょ。あの日、るいって名乗れてよかった。"
     },
     {
       "id": "a11",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "blush",
       "text": "これからは、ただの僕だよ。それでも、いい？"
     },
@@ -78,7 +89,7 @@
     },
     {
       "id": "a13",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "smile",
       "text": "ふふ。じゃあ、そのチャーム、ちょっと貸して。アンコールの分、おまじない。"
     }
