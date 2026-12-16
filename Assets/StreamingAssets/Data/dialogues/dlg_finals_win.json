@@ -13,8 +13,265 @@
       "id": "w2",
       "speaker": "champion",
       "text": "ジャンブレは、運じゃない。お前の勝ちだ。",
-      "expression": "calm",
-      "end": true
+      "expression": "calm"
+    },
+    {
+      "id": "m1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん！　いた！",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m2",
+      "speaker": "player",
+      "text": "めあ。客席からここまで、走ってきたのか。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m3",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "関係者の入り口、わかんなくて。ぐるっと3周しちゃった。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m4",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お母さんもね、テレビで見てたって。さっき電話したら、まだ叫んでた。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m5",
+      "speaker": "player",
+      "text": "賞金、出たらすぐ持ってく。約束だからな。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m6",
+      "speaker": "mea",
+      "expression": "casual_pout",
+      "text": "それは、あと。今日は先に、わたしに言うことあるでしょ。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m7",
+      "speaker": "player",
+      "text": "……勝ったぞ。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "m8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。おかえり、お兄さん。",
+      "flagsRequired": [
+        "couple_mea"
+      ]
+    },
+    {
+      "id": "r1",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "おつかれ。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r2",
+      "speaker": "player",
+      "text": "るい。来てたのか。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r3",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。いちばん後ろの、いちばん端っこ。帽子かぶってたら、誰も気づかなかった。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r4",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "今日は、僕が君のファン。ずっとペンライト振ってた。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r5",
+      "speaker": "player",
+      "text": "じゃんけんの大会でか。目立っただろ。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r6",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "ちょっとだけ。となりのおじさんに、それ何色ですかって聞かれた。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r7",
+      "speaker": "player",
+      "text": "なんて答えたんだよ。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "r8",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "優勝の色。",
+      "flagsRequired": [
+        "couple_run"
+      ]
+    },
+    {
+      "id": "b1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "おにーさん。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b2",
+      "speaker": "player",
+      "text": "りぼん。見に来てたのか。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。じゃんけんの客席って、ゲーセンよりうるさいんだね。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b4",
+      "speaker": "player",
+      "text": "そっちの大会も、もうすぐだろ。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b5",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "うん。おにーさんは勝ったから、次は、わたしの番。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b6",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "見に来て。いちばん前で。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "b7",
+      "speaker": "player",
+      "text": "ああ。行く。",
+      "flagsRequired": [
+        "couple_ribbon"
+      ]
+    },
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "電話。……なーちゃんからだ。",
+      "call": "nana",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n2",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "見てたよ。いちばん大きい声で応援してたら、看護師さんに怒られちゃった。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "約束したろ。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n4",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "うん。これで、あたし、実質世界チャンピオンだね。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "その理屈、まだ生きてたのか。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "hospital_tearsmile",
+      "text": "生きてるよ。だって、もう嘘じゃないもん。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "……そうだな。本当になった。",
+      "flagsRequired": [
+        "couple_nana"
+      ]
     }
   ]
 }
