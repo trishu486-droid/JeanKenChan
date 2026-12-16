@@ -148,6 +148,21 @@ namespace JeanKenChan.Game.Minigame
                 case "auto":
                     _auto = true;
                     break;
+                case "final":
+                    // たぬきの1つ前の顔を2つ、まん中に重ねて落とす（最後の合体と景品を確かめる用）
+                    for (var i = 0; i < _sizes.Count; i++)
+                    {
+                        var bigger = _def.MergeOf(i);
+                        if (bigger >= 0 && _def.MergeOf(bigger) < 0)
+                        {
+                            var half = _sizes[i] / 2f;
+                            Spawn(i, new Vector2(BoxWidth / 2f, half.y + 2f));
+                            Spawn(i, new Vector2(BoxWidth / 2f + 20f, half.y * 3f + 10f)).Age = GraceSeconds;
+                            break;
+                        }
+                    }
+
+                    break;
             }
         }
 

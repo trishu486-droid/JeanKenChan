@@ -996,8 +996,12 @@ namespace JeanKenChan.Game.Flow
             // 会話の途中で背景が変わったら（プロローグの雨 → 夜のデンキ街など）、そのあとのお知らせとバトルもその背景で
             background = _screen.CurrentBackgroundId ?? background;
 
+            // 選んだ答えで、その場で対戦が続くとき（るいをかばう・めあを返さない）は、会話がそのまま対戦の会話につながるので、
+            // この会話で上がった分は対戦のあと、対戦のごほうびと一緒に出す（2026-12-16。handoff 69 の確認で、会話の途中に割りこんでいた）
+            var followUp = result.HasBattle ? null : _session.StartFollowUpBattle(result);
+
             // バトルが続くときは、イベントの体力の分はバトルのあと、経験値と一緒に出す（2026-12-09・本人）
-            var expLines = OutcomeLines(result.EventOutcome, includeStamina: !result.HasBattle);
+            var expLines = OutcomeLines(result.EventOutcome, includeStamina: !result.HasBattle && followUp == null);
             var unlockLines = UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome);
 
             // 会話の途中のミニゲームの景品（2026-12-11）
@@ -1009,6 +1013,20 @@ namespace JeanKenChan.Game.Flow
             }
 
             _minigameOutcomes.Clear();
+            if (followUp != null)
+            {
+                // 選択結果を見て、日常画面や夜の予定に戻る前にその場で対戦する。この会話の分は対戦のあとに出す
+                _carriedStamina = result.EventOutcome?.StaminaChange ?? 0;
+                _carriedLines = expLines;
+                _carriedUnlocks = unlockLines;
+                _pendingLevelUps.AddRange(levelUps);
+                yield return PlayEvent(followUp, background);
+
+                // 対戦が無かったとき（データの書きまちがい）は、ここで出す
+                yield return ShowCarriedResults(background);
+                yield break;
+            }
+
             if (expLines.Count + unlockLines.Count > 0)
             {
                 _screen.SetBackground(background);
@@ -1020,16 +1038,6 @@ namespace JeanKenChan.Game.Flow
             if (result.HasBattle)
             {
                 yield return PlayBattles(result, background);
-            }
-            else
-            {
-                // 選択結果を見て、日常画面や夜の予定に戻る前にその場で対戦する。
-                var followUp = _session.StartFollowUpBattle(result);
-                if (followUp != null)
-                {
-                    yield return PlayEvent(followUp, background);
-                    yield break;
-                }
             }
 
             // バトルのあとの会話の選択肢などで上がった分
@@ -1111,15 +1119,49 @@ namespace JeanKenChan.Game.Flow
             }
             var lines = new MessageLines();
             lines.Add(won ? "勝った！" : "負けた……");
-            lines.AddRange(OutcomeLines(finish.Outcome, extraStamina: result.EventOutcome?.StaminaChange ?? 0));
+            lines.AddRange(OutcomeLines(finish.Outcome, extraStamina: (result.EventOutcome?.StaminaChange ?? 0) + _carriedStamina));
+
+            // その場の対戦の前の会話で上がった分も、ここで一緒に出す
+            var unlocks = UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome);
+            if (_carriedLines != null)
+            {
+                lines.AddRange(_carriedLines);
+                unlocks.AddRange(_carriedUnlocks);
+                _carriedLines = null;
+                _carriedUnlocks = null;
+            }
+
+            _carriedStamina = 0;
             _screen.SetBackground(background);
-            yield return ShowResults(lines, finish.LevelUps(),
-                UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome));
+            yield return ShowResults(lines, finish.LevelUps(), unlocks);
 
             if (finish.Dialogue != null)
             {
                 yield return PlayDialogue(finish.Dialogue, background);
             }
+        }
+
+        /// <summary>その場の対戦の前の会話で上がった分（対戦のごほうびと一緒に出すまで持っておく）。</summary>
+        private MessageLines _carriedLines;
+        private MessageLines _carriedUnlocks;
+        private int _carriedStamina;
+
+        /// <summary>持っておいた分がまだ出ていなければ出す（その場の対戦が無かったとき）。</summary>
+        private IEnumerator ShowCarriedResults(string background)
+        {
+            if (_carriedLines == null)
+            {
+                yield break;
+            }
+
+            var lines = _carriedLines;
+            var unlocks = _carriedUnlocks;
+            lines.AddRange(StaminaLines(_carriedStamina));
+            _carriedLines = null;
+            _carriedUnlocks = null;
+            _carriedStamina = 0;
+            _screen.SetBackground(background);
+            yield return ShowResults(lines, null, unlocks);
         }
 
         /// <summary>バトルの相手の名前。"player"（主人公が相手）なら主人公の名前。</summary>

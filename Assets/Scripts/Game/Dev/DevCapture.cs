@@ -39,7 +39,8 @@ namespace JeanKenChan.Game.Dev
     ///   d:&lt;キー&gt;  … 日常の画面でキーを押したことにする（up / down / enter / right / left / esc。cal でカレンダーを開く。開いているあいだはカレンダーのキーになり、memo:&lt;文&gt; で選んでいる日のメモを書く）
     ///   ti:&lt;キー&gt; … タイトルの画面でキーを押したことにする（up / down / enter / right / left / esc）
     ///   name:&lt;文字&gt; … 名前入力の欄に文字を入れたことにする
-    ///   m:&lt;キー&gt;  … たぬきゲームでキーを押したことにする（left / right / drop。auto は自動で落としつづける）
+    ///   m:&lt;キー&gt;  … たぬきゲームでキーを押したことにする（left / right / drop。auto は自動で落としつづける。final はたぬきの1つ前の顔を2つ落として最後の合体を起こす）
+    ///   run[&lt;回数&gt;] … 選ぶところ・バトル・日常の画面・ジャケッチ・ミニゲーム・タイトルまでクリックしつづける。出た文は run.log に書く
     ///   charm:&lt;id&gt;[&lt;もとの id] … チャームを手に入れた（進化した）お知らせと、白い縁の枠の絵だけを出す
     /// タイトルは、-jkc-title を付けたときだけ出す（付けなければ、セーブがあればつづきから・無ければはじめから、で始まる）。
     ///   p&lt;曲ID&gt;  … 曲を流す（MusicPlayer.Play と同じ）
@@ -244,6 +245,36 @@ namespace JeanKenChan.Game.Dev
                 {
                     screen.DevCloseLog();
                 }
+                else if (screen != null && step.StartsWith("run", StringComparison.Ordinal))
+                {
+                    // 選ぶところ（選択肢・メニュー）・バトル・日常の画面・ジャケッチ・ミニゲーム・タイトルまで、クリックしつづける。
+                    // 出た文は全部 run.log に書く（ルートを通しで確かめる用）。run80 なら最大80回
+                    var limit = step.Length > 3 && int.TryParse(step.Substring(3), out var n) ? n : 300;
+                    var last = string.Empty;
+                    for (var k = 0; k < limit; k++)
+                    {
+                        var current = MessageText(screen);
+                        if (current != last && current.Length > 0)
+                        {
+                            File.AppendAllText(Path.Combine(Folder, "run.log"), i.ToString("00") + " " + current + "\n");
+                            last = current;
+                        }
+
+                        if (screen.IsWaitingForChoice || (loop != null && (loop.Daily != null && loop.Daily.IsOpen ||
+                                                                            loop.Battle != null && loop.Battle.IsActive ||
+                                                                            loop.Jakecchi != null && loop.Jakecchi.IsOpen ||
+                                                                            loop.Title != null && loop.Title.IsOpen)) ||
+                            Minigame.TanukiGame.Current != null)
+                        {
+                            break;
+                        }
+
+                        screen.Advance();
+                        yield return new WaitForSecondsRealtime(0.25f);
+                    }
+
+                    File.AppendAllText(Path.Combine(Folder, "run.log"), i.ToString("00") + " ---- 止まった：" + StopReason(screen, loop) + "\n");
+                }
                 else if (screen != null && step.StartsWith("c", StringComparison.Ordinal))
                 {
                     screen.Choose(int.Parse(step.Substring(1)));
@@ -301,10 +332,44 @@ namespace JeanKenChan.Game.Dev
 
         private void LogText(int index, string step, DialogueScreen screen)
         {
+            File.AppendAllText(Path.Combine(Folder, "text.log"), index.ToString("00") + " [" + step + "] " + MessageText(screen) + "\n");
+        }
+
+        private static string MessageText(DialogueScreen screen)
+        {
             var document = screen != null ? screen.GetComponent<UIDocument>() : null;
             var message = document != null ? document.rootVisualElement.Q<Label>("message") : null;
-            var text = message != null ? message.text.Replace("\n", " / ") : string.Empty;
-            File.AppendAllText(Path.Combine(Folder, "text.log"), index.ToString("00") + " [" + step + "] " + text + "\n");
+            return message != null ? message.text.Replace("\n", " / ") : string.Empty;
+        }
+
+        private static string StopReason(DialogueScreen screen, Flow.DayLoop loop)
+        {
+            if (screen.IsWaitingForChoice)
+            {
+                return "選ぶところ";
+            }
+
+            if (loop != null && loop.Battle != null && loop.Battle.IsActive)
+            {
+                return "バトル";
+            }
+
+            if (loop != null && loop.Daily != null && loop.Daily.IsOpen)
+            {
+                return "日常の画面 " + (loop.Session != null ? loop.Session.Calendar.DateLabel : string.Empty);
+            }
+
+            if (loop != null && loop.Jakecchi != null && loop.Jakecchi.IsOpen)
+            {
+                return "ジャケッチ";
+            }
+
+            if (loop != null && loop.Title != null && loop.Title.IsOpen)
+            {
+                return "タイトル";
+            }
+
+            return Minigame.TanukiGame.Current != null ? "ミニゲーム" : "回数の上限";
         }
 
         private readonly float[] _samples = new float[1024];
