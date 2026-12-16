@@ -142,6 +142,12 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands behind her head, swaying slightly as if listening to music. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 疲れ（手首を押さえる）（tired）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric with no stains or extra patterns, nothing worn under it at the neck; small blank staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets. Change only her facial expression to: exhausted, wincing in pain, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hunched slightly, holding her right wrist tightly with her left hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### めあ（春日 愛（かすが あい）・22）
 
 - 攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）
@@ -226,6 +232,12 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress with white frilly apron and heart pocket; nothing on her fingers. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: palms pressed together beside her cheek, head tilted sweetly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 作り笑い（forced）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress with white frilly apron and heart pocket; nothing on her fingers. Change only her facial expression to: a forced, hollow smile with sad eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands clasped stiffly together near her chest in a too-perfect customer-service pose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black twin tails with pink tips and ribbon bows, the same café uniform, and the heart hair clip. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### るん（月島 瑠偉・20）
 
 - 攻略対象・地下アイドルのセンター
@@ -256,6 +268,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 困り（troubled）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on her hip, the other index finger touching her cheek, head tilted. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both arms raised high in a cheerful idol cheer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - こらえた笑顔（holding）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands). Change only her facial expression to: a strained idol smile, as if holding back tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: a half-hearted idol pose, one hand gripping the hem of her skirt. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape). Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### 井上（井上 一花・20）
 
@@ -305,6 +323,12 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 - 困り（troubled）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of her neck, looking off to the side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding her notebook behind her back, head tilted. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（見透かす）（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a cool, detached look with a faint knowing smirk, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms crossed, one hand pushing up her glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### なーちゃん（七海 夏希・20）
 
@@ -379,6 +403,12 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 - 目を閉じた笑顔（eyesclosed）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms spread wide, standing happily. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 泣き笑い（tearsmile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist. Change only her facial expression to: crying, but smiling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, the other hand making a small peace sign. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### 主人公（（名前はプレイヤーが決める）・20）
 
 - 主人公・振られたばかりの大学生
@@ -409,6 +439,12 @@ Same character, same outfit and art style, seen from behind at a slight angle, s
 - ふっと笑う（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch. Change only his facial expression to: a small, cool half-smile; his eyes stay hidden by his bangs, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand in his pants pocket, the other hand raised in a casual wave. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ショック（shock）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch. Change only his facial expression to: shocked, mouth hanging open; his eyes stay hidden by his bangs, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: frozen stiffly with both hands half-raised, shoulders hunched, a big drop of sweat on his temple. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same jet-black hair with bangs covering his eyes and the same navy shirt over a white T-shirt. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### しゃる（朝倉 灯（ともる）・20）
 
 - 攻略対象外・主人公の挑戦を撮る配信者
@@ -432,6 +468,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a wide, energetic smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding his smartphone up as if filming, other hand waving big. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his smartphone, fumbling to catch it. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 寂しい笑顔（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a sad smile, looking down, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: looking down at his smartphone screen, the other hand gripping the edge of his apron. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same fluffy orange-brown hair with the two colorful hair clips, the orange overshirt over the white graphic T-shirt, and the spotless orange apron. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### フライ（早瀬 翔（仮）・24）
 
@@ -457,6 +499,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - ニヤリ（smirk）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves. Change only his facial expression to: a cocky grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pointing his thumb at himself proudly, car key dangling from his other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves. Change only his facial expression to: terrified, eyes wide, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stepping back with arms flailing, the car key flying from his hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷や汗（見なかったことに）（sweat）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves. Change only his facial expression to: a stiff, blank face, cold sweat, pretending nothing happened, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing stiffly with both hands raised slightly, looking away to the side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same swept-back red-brown hair and the black racing jacket with red stripes. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### ワフワフさん（犬飼 善三（中の人）・50）
 
@@ -484,6 +532,12 @@ The man who wears the costume, without it: a short, gentle-looking man in his 50
 ```
 
 
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same shabby, matted tanuki costume, the fixed round black eyes and the small red bow tie. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### ヤンキー（（名前なし）・19）
 
 - 対戦相手・チュートリアルの相手
@@ -506,6 +560,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 怒り（angry）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals. Change only his facial expression to: furious, teeth bared, the toothpick clenched in his teeth, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: leaning forward and pointing at the viewer, other fist clenched at his side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals. Change only his facial expression to: a cocky, confident grin with the toothpick tilted up, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms crossed, chin raised, leaning back with his weight on one leg. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pompadour, the toothpick, and the open purple jacket. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### RSPチャンピオン（（名前は未定）・28）
 
@@ -531,6 +591,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - わずかに笑う（calm）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: a thin, almost invisible smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms still crossed, chin slightly raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい目（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: cold, sharp eyes, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms uncrossed, one hand slowly raised in front of him as if about to throw a hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same slicked-back hair and the black-and-gold track jacket. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### 宇宙人（（裏ボス））
 
 - 裏ボス・ジャンケンの発祥者を名乗る
@@ -550,6 +616,12 @@ Character: an original, non-humanoid alien shaped like a floating octopus or jel
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same round glowing dome head with three eyes and the wavy tentacles with rock, scissors and paper hands. Energetic pose thrusting its open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### あき（秋山 誠・20）
 
@@ -577,6 +649,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 真剣（解説中）（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: serious and focused, as if explaining a strategy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the open notebook toward the viewer and pointing at a page with his pen. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 驚き（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: jumping back slightly, nearly dropping the notebook, pen flying. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - あせる（あきれる）（sweat）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes. Change only his facial expression to: an awkward, exasperated face with a drop of sweat on his temple, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding a pink paper fan (uchiwa) limply in one hand, other hand scratching the back of his head. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（グー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same messy light brown hair, the open khaki camp-collar shirt over a white T-shirt, the pen behind the ear and the sticky-note notebook. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### エドガー（（ジャンク屋の店主）・41）
 
@@ -652,6 +730,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - さみしい（sad）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist. Change only his facial expression to: a sad, apologetic smile, eyes downcast, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: head bowed slightly, hands folded in front of him. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - うつろ（洗脳）（blank）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist. Change only his facial expression to: an empty, expressionless face, his eyes glowing a faint, eerie blue, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing perfectly straight, arms hanging stiffly at his sides, the watch on his wrist glowing blue. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same tailored navy three-piece suit, the star lapel pin and the black smartwatch, with faintly glowing blue eyes. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### ジャン王子（王寺 煌（おうじ きらめき）・22）
 
 - 対戦相手・本戦1回戦（黄色い声援のアイドル王子。ネタ枠）
@@ -675,6 +759,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - キラキラ笑顔（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a dazzling, confident smile with sparkles, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: running a hand through his hair, rose in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ウインク（wink）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink scarf; white gloves; white boots; one red rose. Change only his facial expression to: a playful wink and a smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: blowing a kiss toward the viewer with one hand, the rose held in the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same platinum-blond hair, white jacket with gold trim and the red rose. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### 数見（数見 理（かずみ おさむ）・26）
 
@@ -700,6 +790,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 - 驚き（計算が外れた）（surprised）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: surprised, eyes wide behind his glasses, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his tablet, glasses slipping down his nose. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 真剣（serious）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet. Change only his facial expression to: serious and sharp, focused on the viewer, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: tablet lowered, pointing at the viewer with the stylus. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same lab coat, rectangular glasses and the tablet. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
 #### ご主人様（富豪）（鳳 麗司（おおとり れいじ）（仮）・28）
 
 - 攻略対象外・めあを住み込みのメイドにしている、貴族気取りの若い富豪。犬が大好き
@@ -723,6 +819,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 薄笑い（smile）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: a thin, polite smile that does not reach his eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand on his chest in a slight, theatrical bow, the loupe dangling from a gold chain in the other hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - 冷たい（cold）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders. Change only his facial expression to: cold, emotionless eyes looking down at the viewer, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: slowly pulling on one white glove, chin raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（パー）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, the coat over his shoulders, and the loupe. Energetic pose thrusting his open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### すず（すず（しゃるの犬・シュナウザー））
 
@@ -767,6 +869,12 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 
 - 怒り（angry）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: red-faced and indignant, shouting, glasses glinting, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: stamping one foot, thrusting the single glow stick at the viewer like a sword, still gripped in his right fist by its black handle, left hand clenched in a fist. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
 - ニヤリ（grin）：`Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers. Change only his facial expression to: a smug, know-it-all grin, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: left hand resting on his hip, right fist holding the single glow stick by its handle and resting it on his right shoulder, chin slightly raised; both hands stay away from his face and glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.`
+
+バトル用ちびキャラ（チョキ）:
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same bandana, round glasses, pastel-blue happi coat, and one light-blue glow stick gripped in his other fist by its black handle (only one, nothing between his fingers). Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
 
 #### 店員（（名前なし）・24）
 
@@ -1672,6 +1780,282 @@ Almost a still shot. She stands still and keeps staring at the camera, calm and 
 ```
 
 最後は一枚絵と同じコマで止まる。ここから会話の「黙っててごめん。」に続く。4本をつないだもの（音なし）：ファイル名 Art/Source/movie/inoue_finals/inoue_finals.mp4（ゲームに入れる形は、できてから PC 側と決める）
+
+#### 動画：るいの引退ライブ（4カット・約15秒。井上と同じく、先に一枚絵を作ってから、動画のAIで1カットずつ動かす）
+
+##### ① 一枚絵：暗い客席にひとり（引き）
+
+貼るもの：背景のライブハウス（live_house）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep the same place as the attached background picture: the same small underground live house, the same stage, speakers and railings. Now all the colored stage lights are off and the room is dark. Only one soft white spotlight falls on the empty microphone stand in the center of the stage, with dust floating in the beam and a little haze. In the middle of the dark, empty floor, the hero stands alone, seen from behind as a dark silhouette, looking up at the stage. Nobody is on the stage yet. Quiet and tense.
+```
+
+1カット目の元の絵。背景の絵を貼って、同じ場所に見えるようにする。ファイル名：Art/Source/movie/rui_live/k1.png
+
+##### ②-1 一枚絵：マイクを握って、息を吸う（寄り・始まり）
+
+貼るもの：るいの立ち絵（rui_normal）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A close-up from the front, slightly low, of the young man from the attached image on a small dark stage, under a single soft white spotlight from above, the background almost black with a little haze. He is not wearing his cap or face mask: short black hair, light-blue eyes, and the same tiny dot mole below the eye as in the picture, in his gray hoodie. He grips the microphone on the stand with both hands, eyes closed, shoulders raised a little, as if taking a deep breath before singing. His mouth is closed. Nervous but determined.
+```
+
+2カット目の「始まりのコマ」。帽子とマスクは外す（「僕のまま」で歌うので）。泣きぼくろが残っているか見る。ファイル名：Art/Source/movie/rui_live/k2a.png
+
+##### ②-2 一枚絵：肩の力が抜けて、歌い出す（寄り・終わり）
+
+貼るもの：②-1 の絵 ＋ るいの立ち絵（rui_normal）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached first picture: same place, same framing, same lighting, same face, hair and hoodie. Only change: his shoulders have relaxed and dropped, his eyes are half open and soft, and his lips are slightly parted as he begins to sing gently into the microphone. A calm, peaceful face.
+```
+
+2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼むと、そろいやすい。ファイル名：Art/Source/movie/rui_live/k2b.png
+
+##### ③ 一枚絵：客席から舞台を広く（観客ひとりの引退ライブ）
+
+```
+上の「イベントCG」の cg_rui_private_live をそのまま使う（新しく作らない）。
+```
+
+3カット目と4カット目の「始まりのコマ」。まだ無ければ、先にイベントCG の cg_rui_private_live を作る
+
+##### ④ 一枚絵：歌い終わって、照明が落ちる（終わり）
+
+貼るもの：③の絵（cg_rui_private_live）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached picture: same place, same framing, same people. Only change: the song is over. The white spotlight is off; the stage is lit only by a very faint, dim blue light. The young man on the stage has lowered the microphone and bows his head slightly, catching his breath. The hero still stands alone in the dark floor, seen from behind. Quiet afterglow.
+```
+
+4カット目の「終わりのコマ」。ファイル名：Art/Source/movie/rui_live/k4.png
+
+##### ① 動画：暗い客席（約4秒）
+
+貼るもの：始まりのコマ：①（k1）
+
+```
+Slow, smooth camera move forward past the hero's shoulder toward the lit microphone stand on the empty stage. Dust floats and sparkles in the spotlight beam, the haze drifts slowly. The hero stays still. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no people talking, no added characters. About 4 seconds.
+```
+
+動画のAIで「画像から動画（始まりのコマ）」。音は付けない（歌と音はゲームで入れる）。ファイル名：Art/Source/movie/rui_live/v1.mp4
+
+##### ② 動画：息を吸って、歌い出す（約4秒）
+
+貼るもの：始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）
+
+```
+He takes one slow, deep breath with his eyes closed, holding the microphone with both hands; then his shoulders slowly relax and drop, he opens his eyes halfway and begins to sing softly. Only small mouth movements. The dust in the spotlight drifts. Keep his face, hair, mole and hoodie exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。口が大きく動いたり、顔がくずれたら作り直す。ファイル名：Art/Source/movie/rui_live/v2.mp4
+
+##### ③ 動画：客席から舞台を広く（約4秒）
+
+貼るもの：始まりのコマ：③（cg_rui_private_live）
+
+```
+Almost a still shot from the back of the floor. The young man on the stage sings with his eyes closed, swaying very slightly. The hero stands still, seen from behind. Only small movements: dust in the spotlight, the haze drifting, the stage light slowly turning a little warmer. Very slow camera push in. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+ファイル名：Art/Source/movie/rui_live/v3.mp4
+
+##### ④ 動画：照明が落ちる（約3秒）
+
+貼るもの：始まりのコマ：③（cg_rui_private_live）・終わりのコマ：④（k4）
+
+```
+The camera stays still. The song ends: the young man slowly lowers the microphone and bows his head, and the white spotlight slowly fades out until only a faint blue light remains. The hero does not move. The last frame must be exactly the same as the end picture. No text, no subtitles, no talking. About 3 seconds.
+```
+
+暗くなって終わる。ゲームでは暗いところから会話の「……どうだった？」に戻る（dlg_run_private_live の a6 の時間経過のところ）。4本をつないだもの（音なし）：ファイル名 Art/Source/movie/rui_live/rui_live.mp4
+
+#### 動画：河川敷でりぼんを見つける（4カット・約14秒）
+
+##### ① 一枚絵：土手の階段を駆け上がる足（寄り）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Night, a concrete staircase going up a grassy river embankment in a Japanese city, lit by one street lamp. A low-angle close shot of the hero's lower legs only: black pants and sneakers, one foot landing hard on a step in the middle of running up, the grass at the side bent by the wind. Nothing above his knees is visible. Blue night light and warm lamp light, urgent and breathless.
+```
+
+1カット目の元の絵。顔も体も見せない（足だけ）ので、くずれにくい。ファイル名：Art/Source/movie/ribbon_found/k1.png
+
+##### ② 一枚絵：土手の上から、座っている姿を見つける（肩ごし）
+
+貼るもの：背景の夜の河川敷（riverbank_night）＋ りぼんの立ち絵（ribbon_surprised）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep the same place and the same night sky as the attached background picture: the same river, bridge and city lights. The camera is just behind the hero's shoulder at the top of the embankment; we see the back of his head and his shoulders on one side of the picture. Far down the grassy slope, near the river under a street lamp, the young woman from the second attached image sits alone hugging her knees, small in the picture, her back turned to us, her cyan hair ribbon catching the light. Lonely and quiet.
+```
+
+2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png
+
+##### ③ 一枚絵：膝の上の、湿布をした手首（大写し）
+
+貼るもの：りぼんの立ち絵（ribbon_surprised）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A close-up at night of the right hand of the young woman from the attached image resting on her knee as she sits on the grass of a river embankment. A white medical compress patch is taped on her wrist. Her black skirt and black knee sock with a cyan line, and the edge of her gray hoodie sleeve, are visible. The river and the city lights are a soft blur behind. Her face is not in the picture.
+```
+
+3カット目の元の絵。湿布は一度だけ、ここで見せる。ファイル名：Art/Source/movie/ribbon_found/k3.png
+
+##### ④-1 一枚絵：川を見ている（後ろ斜め・始まり）
+
+貼るもの：りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Night on a grassy river embankment, the river and the city lights across it glowing in the background, one street lamp above. A medium shot from behind and slightly to the side of the young woman from the attached image sitting on the slope hugging her knees, looking at the river. Her white headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the side, sad and tired.
+```
+
+4カット目の「始まりのコマ」。ファイル名：Art/Source/movie/ribbon_found/k4a.png
+
+##### ④-2 一枚絵：足音に気づいて振り返る（終わり）
+
+貼るもの：④-1 の絵 ＋ りぼんの立ち絵（ribbon_surprised）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has turned her head and shoulders to look back over her shoulder straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair are blown across her cheek.
+```
+
+4カット目の「終わりのコマ」。④-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/ribbon_found/k4b.png
+
+##### ① 動画：駆け上がる足（約3秒）
+
+貼るもの：始まりのコマ：①（k1）
+
+```
+Fast, handheld-feeling camera that follows low behind the running feet as they run up three or four concrete steps of the embankment. The grass at the side sways, the street lamp light flickers past. Only the legs and sneakers are visible the whole time. Keep the anime art style of the picture. No text, no subtitles, no added characters. About 3 seconds.
+```
+
+足音と荒い息は、ゲームで音を入れる。ファイル名：Art/Source/movie/ribbon_found/v1.mp4
+
+##### ② 動画：立ち止まって、見つける（約4秒）
+
+貼るもの：始まりのコマ：②（k2）
+
+```
+The hero has just stopped at the top of the embankment, his shoulders rising and falling as he catches his breath. Then the camera slowly pushes in past his shoulder toward the small sitting figure far down by the river. The grass moves in the night wind, the city lights twinkle and reflect on the water. She does not move. No text, no subtitles, no talking, no added characters. About 4 seconds.
+```
+
+ファイル名：Art/Source/movie/ribbon_found/v2.mp4
+
+##### ③ 動画：湿布の手首（約3秒）
+
+貼るもの：始まりのコマ：③（k3）
+
+```
+Her fingers tap a quick little rhythm on her knee, as if playing a rhythm game, then stop, and the hand slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added characters. About 3 seconds.
+```
+
+指がくずれやすいので、何回か作っていちばんいいものを選ぶ。ファイル名：Art/Source/movie/ribbon_found/v3.mp4
+
+##### ④ 動画：振り返る（約4秒）
+
+貼るもの：始まりのコマ：④-1（k4a）・終わりのコマ：④-2（k4b）
+
+```
+She sits still looking at the river for a moment, the wind moving her hair ribbon. Then, as if she hears footsteps behind her, she slowly turns her head and shoulders to look back over her shoulder straight at the camera, eyes widening in surprise. Her mouth stays almost closed: she does not speak. Keep her face, hair and outfit exactly as in the pictures. The last frame must be exactly the same as the end picture. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+振り返った顔で止まり、会話の「なんで、ここ。」（dlg_ribbon_found の r2）に続く。4本をつないだもの（音なし）：ファイル名 Art/Source/movie/ribbon_found/ribbon_found.mp4
+
+#### 動画：なーちゃんの病室の前（3カット・約14秒。倒れる場面は入れない）
+
+##### ① 一枚絵：病室の前の廊下（ドア）
+
+貼るもの：背景の病室（hospital_room）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep the same hospital as the attached picture: the same bright, clean, modern style and colors. A quiet corridor outside a private room on a bright summer afternoon. A light-colored sliding door, closed, with a small blank white name plate beside it (no letters or numbers on it). Sunlight comes in from a big window at the end of the corridor and makes long stripes of light on the shiny floor. A handrail along the wall. No people. Calm, but too quiet.
+```
+
+1カット目の元の絵。病室の絵を貼ると、同じ病院らしくなる。名札は文字なし（文字はくずれるので）。ファイル名：Art/Source/movie/nana_hospital/k1.png
+
+##### ②-1 一枚絵：ノックしかけた手が止まる（寄り・始まり）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A close-up from the side of the hero's right hand raised to knock on the light-colored sliding door of a hospital room, knuckles stopped just before touching it. The cuff of his dark navy shirt is visible. Soft afternoon light from the side. Only his hand and wrist are in the picture, no face.
+```
+
+2カット目の「始まりのコマ」。手だけ。ファイル名：Art/Source/movie/nana_hospital/k2a.png
+
+##### ②-2 一枚絵：指がゆっくり下がる（寄り・終わり）
+
+貼るもの：②-1 の絵
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached first picture: same door, same framing, same light, same sleeve. Only change: his hand has dropped lower, near the bottom of the picture, the fingers loosened and slightly open, no longer about to knock.
+```
+
+2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/nana_hospital/k2b.png
+
+##### ③ 一枚絵：ドアの前から動けない（引き）
+
+貼るもの：①の絵（k1）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep the same corridor as the attached picture. A wider shot from a little down the corridor: the hero stands still in front of the closed sliding door, seen from the side, head bowed, his eyes hidden by his bangs, one hand hanging at his side. He stands in the shadow between the stripes of sunlight. The corridor is empty and very quiet.
+```
+
+3カット目の元の絵。ファイル名：Art/Source/movie/nana_hospital/k3.png
+
+##### ① 動画：病室の前（約4秒）
+
+貼るもの：始まりのコマ：①（k1）
+
+```
+Slow, smooth camera move forward along the corridor toward the closed door and its blank name plate, tilting up slightly to the plate. Dust floats in the sunlight, the light on the floor shifts a little as a cloud passes outside. Nobody appears. Keep the anime art style of the picture. No text, no subtitles, no people, no added characters. About 4 seconds.
+```
+
+ファイル名：Art/Source/movie/nana_hospital/v1.mp4
+
+##### ② 動画：手が止まって、下がる（約5秒）
+
+貼るもの：始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）
+
+```
+The raised hand stays frozen just before the door for a moment, trembling very slightly. Then the fingers slowly loosen and the hand slowly lowers down and away from the door. Nothing else moves. Keep the hand, five fingers and the sleeve exactly as in the pictures. Slow and heavy. No text, no subtitles, no added characters. About 5 seconds.
+```
+
+いちばん大事なカット。医師の声（h7「半年。次の夏までは、難しいでしょう」）はこのカットにかぶせて、ゲームで出す。指がくずれたら作り直す。ファイル名：Art/Source/movie/nana_hospital/v2.mp4
+
+##### ③ 動画：動けない（約5秒）
+
+貼るもの：始まりのコマ：③（k3）
+
+```
+Almost a still shot. The hero stands frozen in front of the door, head bowed. Only small movements: his hand at his side slowly closes into a fist, a cloud shadow slowly passes over the stripes of sunlight on the floor, a curtain at the far window moves slightly. The door stays closed. No text, no subtitles, no talking, no added characters. About 5 seconds.
+```
+
+ここで会話に戻り、（半年？）→ 医師が出てくる（dlg_nana_hospital の h8〜）。3本をつないだもの（音なし）：ファイル名 Art/Source/movie/nana_hospital/nana_hospital.mp4
 
 #### ストア用（あとで）
 

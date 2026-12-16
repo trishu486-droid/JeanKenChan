@@ -1452,6 +1452,195 @@ SCREEN_GROUPS = [
                note="最後は一枚絵と同じコマで止まる。ここから会話の「黙っててごめん。」に続く。"
                     "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/inoue_finals/inoue_finals.mp4（ゲームに入れる形は、できてから PC 側と決める）"),
     ]),
+    ("動画：るいの引退ライブ（4カット・約15秒。井上と同じく、先に一枚絵を作ってから、動画のAIで1カットずつ動かす）", [
+        screen("mv_rui_k1", "① 一枚絵：暗い客席にひとり（引き）",
+               "Keep the same place as the attached background picture: the same small underground live house, the "
+               "same stage, speakers and railings. Now all the colored stage lights are off and the room is dark. "
+               "Only one soft white spotlight falls on the empty microphone stand in the center of the stage, with "
+               "dust floating in the beam and a little haze. In the middle of the dark, empty floor, the hero stands "
+               "alone, seen from behind as a dark silhouette, looking up at the stage. Nobody is on the stage yet. "
+               "Quiet and tense.",
+               kind="cg", attach="背景のライブハウス（live_house）",
+               note="1カット目の元の絵。背景の絵を貼って、同じ場所に見えるようにする。ファイル名：Art/Source/movie/rui_live/k1.png"),
+        screen("mv_rui_k2a", "②-1 一枚絵：マイクを握って、息を吸う（寄り・始まり）",
+               "A close-up from the front, slightly low, of the young man from the attached image on a small dark stage, "
+               "under a single soft white spotlight from above, the background almost black with a little haze. He is "
+               "not wearing his cap or face mask: short black hair, light-blue eyes, and the same tiny dot mole below "
+               "the eye as in the picture, in his gray hoodie. He grips the microphone on the stand with both hands, "
+               "eyes closed, shoulders raised a little, as if taking a deep breath before singing. His mouth is closed. "
+               "Nervous but determined.",
+               kind="cg", attach="るいの立ち絵（rui_normal）",
+               note="2カット目の「始まりのコマ」。帽子とマスクは外す（「僕のまま」で歌うので）。泣きぼくろが残っているか見る。ファイル名：Art/Source/movie/rui_live/k2a.png"),
+        screen("mv_rui_k2b", "②-2 一枚絵：肩の力が抜けて、歌い出す（寄り・終わり）",
+               "Keep everything the same as the attached first picture: same place, same framing, same lighting, same "
+               "face, hair and hoodie. Only change: his shoulders have relaxed and dropped, his eyes are half open and "
+               "soft, and his lips are slightly parted as he begins to sing gently into the microphone. A calm, "
+               "peaceful face.",
+               kind="cg", attach="②-1 の絵 ＋ るいの立ち絵（rui_normal）",
+               note="2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼むと、そろいやすい。ファイル名：Art/Source/movie/rui_live/k2b.png"),
+        screen("mv_rui_k3", "③ 一枚絵：客席から舞台を広く（観客ひとりの引退ライブ）",
+               "上の「イベントCG」の cg_rui_private_live をそのまま使う（新しく作らない）。",
+               kind="art",
+               note="3カット目と4カット目の「始まりのコマ」。まだ無ければ、先にイベントCG の cg_rui_private_live を作る"),
+        screen("mv_rui_k4", "④ 一枚絵：歌い終わって、照明が落ちる（終わり）",
+               "Keep everything the same as the attached picture: same place, same framing, same people. Only change: "
+               "the song is over. The white spotlight is off; the stage is lit only by a very faint, dim blue light. "
+               "The young man on the stage has lowered the microphone and bows his head slightly, catching his breath. "
+               "The hero still stands alone in the dark floor, seen from behind. Quiet afterglow.",
+               kind="cg", attach="③の絵（cg_rui_private_live）",
+               note="4カット目の「終わりのコマ」。ファイル名：Art/Source/movie/rui_live/k4.png"),
+        screen("mv_rui_v1", "① 動画：暗い客席（約4秒）",
+               "Slow, smooth camera move forward past the hero's shoulder toward the lit microphone stand on the empty "
+               "stage. Dust floats and sparkles in the spotlight beam, the haze drifts slowly. The hero stays still. "
+               "Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no people "
+               "talking, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：①（k1）",
+               note="動画のAIで「画像から動画（始まりのコマ）」。音は付けない（歌と音はゲームで入れる）。ファイル名：Art/Source/movie/rui_live/v1.mp4"),
+        screen("mv_rui_v2", "② 動画：息を吸って、歌い出す（約4秒）",
+               "He takes one slow, deep breath with his eyes closed, holding the microphone with both hands; then his "
+               "shoulders slowly relax and drop, he opens his eyes halfway and begins to sing softly. Only small mouth "
+               "movements. The dust in the spotlight drifts. Keep his face, hair, mole and hoodie exactly as in the "
+               "pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）",
+               note="いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。口が大きく動いたり、顔がくずれたら作り直す。ファイル名：Art/Source/movie/rui_live/v2.mp4"),
+        screen("mv_rui_v3", "③ 動画：客席から舞台を広く（約4秒）",
+               "Almost a still shot from the back of the floor. The young man on the stage sings with his eyes closed, "
+               "swaying very slightly. The hero stands still, seen from behind. Only small movements: dust in the "
+               "spotlight, the haze drifting, the stage light slowly turning a little warmer. Very slow camera push "
+               "in. No text, no subtitles, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：③（cg_rui_private_live）",
+               note="ファイル名：Art/Source/movie/rui_live/v3.mp4"),
+        screen("mv_rui_v4", "④ 動画：照明が落ちる（約3秒）",
+               "The camera stays still. The song ends: the young man slowly lowers the microphone and bows his head, "
+               "and the white spotlight slowly fades out until only a faint blue light remains. The hero does not move. "
+               "The last frame must be exactly the same as the end picture. No text, no subtitles, no talking. "
+               "About 3 seconds.",
+               kind="art", attach="始まりのコマ：③（cg_rui_private_live）・終わりのコマ：④（k4）",
+               note="暗くなって終わる。ゲームでは暗いところから会話の「……どうだった？」に戻る（dlg_run_private_live の a6 の時間経過のところ）。"
+                    "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/rui_live/rui_live.mp4"),
+    ]),
+    ("動画：河川敷でりぼんを見つける（4カット・約14秒）", [
+        screen("mv_ribbon_k1", "① 一枚絵：土手の階段を駆け上がる足（寄り）",
+               "Night, a concrete staircase going up a grassy river embankment in a Japanese city, lit by one street "
+               "lamp. A low-angle close shot of the hero's lower legs only: black pants and sneakers, one foot "
+               "landing hard on a step in the middle of running up, the grass at the side bent by the wind. Nothing "
+               "above his knees is visible. Blue night light and warm lamp light, urgent and breathless.",
+               kind="cg",
+               note="1カット目の元の絵。顔も体も見せない（足だけ）ので、くずれにくい。ファイル名：Art/Source/movie/ribbon_found/k1.png"),
+        screen("mv_ribbon_k2", "② 一枚絵：土手の上から、座っている姿を見つける（肩ごし）",
+               "Keep the same place and the same night sky as the attached background picture: the same river, bridge "
+               "and city lights. The camera is just behind the hero's shoulder at the top of the embankment; we see "
+               "the back of his head and his shoulders on one side of the picture. Far down the grassy slope, near "
+               "the river under a street lamp, the young woman from the second attached image sits alone hugging her "
+               "knees, small in the picture, her back turned to us, her cyan hair ribbon catching the light. Lonely "
+               "and quiet.",
+               kind="cg", attach="背景の夜の河川敷（riverbank_night）＋ りぼんの立ち絵（ribbon_surprised）",
+               note="2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png"),
+        screen("mv_ribbon_k3", "③ 一枚絵：膝の上の、湿布をした手首（大写し）",
+               "A close-up at night of the right hand of the young woman from the attached image resting on her knee "
+               "as she sits on the grass of a river embankment. A white medical compress patch is taped on her wrist. "
+               "Her black skirt and black knee sock with a cyan line, and the edge of her gray hoodie sleeve, are "
+               "visible. The river and the city lights are a soft blur behind. Her face is not in the picture.",
+               kind="cg", attach="りぼんの立ち絵（ribbon_surprised）",
+               note="3カット目の元の絵。湿布は一度だけ、ここで見せる。ファイル名：Art/Source/movie/ribbon_found/k3.png"),
+        screen("mv_ribbon_k4a", "④-1 一枚絵：川を見ている（後ろ斜め・始まり）",
+               "Night on a grassy river embankment, the river and the city lights across it glowing in the background, "
+               "one street lamp above. A medium shot from behind and slightly to the side of the young woman from the "
+               "attached image sitting on the slope hugging her knees, looking at the river. Her white headphones "
+               "hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the "
+               "side, sad and tired.",
+               kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
+               note="4カット目の「始まりのコマ」。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
+        screen("mv_ribbon_k4b", "④-2 一枚絵：足音に気づいて振り返る（終わり）",
+               "Keep everything the same as the attached first picture: same place, same framing, same lighting, same "
+               "outfit and hair. Only change: she has turned her head and shoulders to look back over her shoulder "
+               "straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair "
+               "are blown across her cheek.",
+               kind="cg", attach="④-1 の絵 ＋ りぼんの立ち絵（ribbon_surprised）",
+               note="4カット目の「終わりのコマ」。④-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/ribbon_found/k4b.png"),
+        screen("mv_ribbon_v1", "① 動画：駆け上がる足（約3秒）",
+               "Fast, handheld-feeling camera that follows low behind the running feet as they run up three or four "
+               "concrete steps of the embankment. The grass at the side sways, the street lamp light flickers past. "
+               "Only the legs and sneakers are visible the whole time. Keep the anime art style of the picture. No "
+               "text, no subtitles, no added characters. About 3 seconds.",
+               kind="art", attach="始まりのコマ：①（k1）",
+               note="足音と荒い息は、ゲームで音を入れる。ファイル名：Art/Source/movie/ribbon_found/v1.mp4"),
+        screen("mv_ribbon_v2", "② 動画：立ち止まって、見つける（約4秒）",
+               "The hero has just stopped at the top of the embankment, his shoulders rising and falling as he "
+               "catches his breath. Then the camera slowly pushes in past his shoulder toward the small sitting figure "
+               "far down by the river. The grass moves in the night wind, the city lights twinkle and reflect on the "
+               "water. She does not move. No text, no subtitles, no talking, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：②（k2）",
+               note="ファイル名：Art/Source/movie/ribbon_found/v2.mp4"),
+        screen("mv_ribbon_v3", "③ 動画：湿布の手首（約3秒）",
+               "Her fingers tap a quick little rhythm on her knee, as if playing a rhythm game, then stop, and the hand "
+               "slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand "
+               "and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added "
+               "characters. About 3 seconds.",
+               kind="art", attach="始まりのコマ：③（k3）",
+               note="指がくずれやすいので、何回か作っていちばんいいものを選ぶ。ファイル名：Art/Source/movie/ribbon_found/v3.mp4"),
+        screen("mv_ribbon_v4", "④ 動画：振り返る（約4秒）",
+               "She sits still looking at the river for a moment, the wind moving her hair ribbon. Then, as if she "
+               "hears footsteps behind her, she slowly turns her head and shoulders to look back over her shoulder "
+               "straight at the camera, eyes widening in surprise. Her mouth stays almost closed: she does not speak. "
+               "Keep her face, hair and outfit exactly as in the pictures. The last frame must be exactly the same as "
+               "the end picture. No text, no subtitles, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：④-1（k4a）・終わりのコマ：④-2（k4b）",
+               note="振り返った顔で止まり、会話の「なんで、ここ。」（dlg_ribbon_found の r2）に続く。"
+                    "4本をつないだもの（音なし）：ファイル名 Art/Source/movie/ribbon_found/ribbon_found.mp4"),
+    ]),
+    ("動画：なーちゃんの病室の前（3カット・約14秒。倒れる場面は入れない）", [
+        screen("mv_nana_k1", "① 一枚絵：病室の前の廊下（ドア）",
+               "Keep the same hospital as the attached picture: the same bright, clean, modern style and colors. A quiet "
+               "corridor outside a private room on a bright summer afternoon. A light-colored sliding door, closed, "
+               "with a small blank white name plate beside it (no letters or numbers on it). Sunlight comes in from a "
+               "big window at the end of the corridor and makes long stripes of light on the shiny floor. A handrail "
+               "along the wall. No people. Calm, but too quiet.",
+               kind="cg", attach="背景の病室（hospital_room）",
+               note="1カット目の元の絵。病室の絵を貼ると、同じ病院らしくなる。名札は文字なし（文字はくずれるので）。ファイル名：Art/Source/movie/nana_hospital/k1.png"),
+        screen("mv_nana_k2a", "②-1 一枚絵：ノックしかけた手が止まる（寄り・始まり）",
+               "A close-up from the side of the hero's right hand raised to knock on the light-colored sliding door of "
+               "a hospital room, knuckles stopped just before touching it. The cuff of his dark navy shirt is visible. "
+               "Soft afternoon light from the side. Only his hand and wrist are in the picture, no face.",
+               kind="cg",
+               note="2カット目の「始まりのコマ」。手だけ。ファイル名：Art/Source/movie/nana_hospital/k2a.png"),
+        screen("mv_nana_k2b", "②-2 一枚絵：指がゆっくり下がる（寄り・終わり）",
+               "Keep everything the same as the attached first picture: same door, same framing, same light, same "
+               "sleeve. Only change: his hand has dropped lower, near the bottom of the picture, the fingers loosened "
+               "and slightly open, no longer about to knock.",
+               kind="cg", attach="②-1 の絵",
+               note="2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/nana_hospital/k2b.png"),
+        screen("mv_nana_k3", "③ 一枚絵：ドアの前から動けない（引き）",
+               "Keep the same corridor as the attached picture. A wider shot from a little down the corridor: the hero "
+               "stands still in front of the closed sliding door, seen from the side, head bowed, his eyes hidden by "
+               "his bangs, one hand hanging at his side. He stands in the shadow between the stripes of sunlight. "
+               "The corridor is empty and very quiet.",
+               kind="cg", attach="①の絵（k1）",
+               note="3カット目の元の絵。ファイル名：Art/Source/movie/nana_hospital/k3.png"),
+        screen("mv_nana_v1", "① 動画：病室の前（約4秒）",
+               "Slow, smooth camera move forward along the corridor toward the closed door and its blank name plate, "
+               "tilting up slightly to the plate. Dust floats in the sunlight, the light on the floor shifts a little "
+               "as a cloud passes outside. Nobody appears. Keep the anime art style of the picture. No text, no "
+               "subtitles, no people, no added characters. About 4 seconds.",
+               kind="art", attach="始まりのコマ：①（k1）",
+               note="ファイル名：Art/Source/movie/nana_hospital/v1.mp4"),
+        screen("mv_nana_v2", "② 動画：手が止まって、下がる（約5秒）",
+               "The raised hand stays frozen just before the door for a moment, trembling very slightly. Then the "
+               "fingers slowly loosen and the hand slowly lowers down and away from the door. Nothing else moves. "
+               "Keep the hand, five fingers and the sleeve exactly as in the pictures. Slow and heavy. No text, no "
+               "subtitles, no added characters. About 5 seconds.",
+               kind="art", attach="始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）",
+               note="いちばん大事なカット。医師の声（h7「半年。次の夏までは、難しいでしょう」）はこのカットにかぶせて、ゲームで出す。"
+                    "指がくずれたら作り直す。ファイル名：Art/Source/movie/nana_hospital/v2.mp4"),
+        screen("mv_nana_v3", "③ 動画：動けない（約5秒）",
+               "Almost a still shot. The hero stands frozen in front of the door, head bowed. Only small movements: "
+               "his hand at his side slowly closes into a fist, a cloud shadow slowly passes over the stripes of "
+               "sunlight on the floor, a curtain at the far window moves slightly. The door stays closed. No text, no "
+               "subtitles, no talking, no added characters. About 5 seconds.",
+               kind="art", attach="始まりのコマ：③（k3）",
+               note="ここで会話に戻り、（半年？）→ 医師が出てくる（dlg_nana_hospital の h8〜）。"
+                    "3本をつないだもの（音なし）：ファイル名 Art/Source/movie/nana_hospital/nana_hospital.mp4"),
+    ]),
     ("ストア用（あとで）", [
         screen("store_wide", "横長のバナー",
                "Wide store banner, about twice as wide as it is tall: bright summer key art with the characters from the "
