@@ -140,7 +140,6 @@ namespace JeanKenChan.Game.Flow
         {
             var nodes = new List<DialogueNode>
             {
-                Line(null, "……気づくと、白い部屋にいた。長机の向こうに、見覚えのある顔が並んでいる。"),
                 Line(Shal, "はいどうも〜！　しゃるずキッチンあらため、ゲームオーバー反省会のお時間でーす！"),
                 Line(Aki, enemyName + "に負けて、トーナメント敗退。……まあ、そういうこともある。"),
                 Line(Yankee, "なんで俺まで呼ばれてんだよ。"),
