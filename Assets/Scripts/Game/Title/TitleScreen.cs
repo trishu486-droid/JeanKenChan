@@ -837,7 +837,7 @@ namespace JeanKenChan.Game.Title
                     var info = _slots[i];
                     var blocked = info?.Unreadable == true;
                     var sub = blocked ? "読み込み失敗" : info == null ? "空き" : info.PlayerName;
-                    var desc = blocked ? "記録を保護しています。" : info == null ? "ここから始める。" : info.DateLabel + "　" + info.Summary;
+                    var desc = blocked ? "記録を保護しています。" : info == null ? "ここから始める。" : info.DateLabel;
                     row.Add(MakeTile(Page.Story, i, "セーブ " + (i + 1), sub, desc, _storyCursor == i,
                         false, blocked, "tt-tile--story", info == null ? "newgame" : "continue"));
                 }
@@ -860,7 +860,7 @@ namespace JeanKenChan.Game.Title
             }
 
             row.Add(MakeTile(Page.Story, 0, "つづきから", continueSub, continueDesc, _storyCursor == 0, false, _save == null, "tt-tile--story", "continue"));
-            row.Add(MakeTile(Page.Story, 1, "はじめから", "8/1 から", "名前を決めて、1日目から遊ぶ。", _storyCursor == 1, false, false, "tt-tile--story", "newgame"));
+            row.Add(MakeTile(Page.Story, 1, "はじめから", "8/1 から", "名前を決めて始める。", _storyCursor == 1, false, false, "tt-tile--story", "newgame"));
             sheet.Add(row);
             _modal.Add(sheet);
         }

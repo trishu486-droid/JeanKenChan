@@ -112,8 +112,8 @@ namespace JeanKenChan.Tests
             NextDay(session, 16);
             var invite = session.InviteDate("nana");
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_nana_date_call"));
-            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "anime_shop", "riverbank", "street_square" }),
-                "メイドカフェは入院を知ってから");
+            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank", "street_square" }),
+                "デンキ街の中の店（アニメショップ・メイドカフェ）は、デートではデンキ街にまとめる（2026-12-15 本人）");
         }
 
         [TestCase("ev_nana_goods", "anime_shop")]
@@ -188,15 +188,14 @@ namespace JeanKenChan.Tests
             Assert.That(session.FinishBattle(cup, false).Dialogue.Id, Is.EqualTo("dlg_nana_cup_lose"));
 
             // 前段：アニメショップで、すぴかとメイドの理由を聞く（聞くまでメイドの日は来ない）
+            // デートの行き先はデンキ街にまとめた（2026-12-15）ので、チャームと理由の話はデンキ街のデートで続けて起きる
             NextDay(session, 34);
-            Assert.That(DateAt(session, "maid_cafe").RouteEvent, Is.Null, "火曜はめあがいない");
-            NextDay(session, 35);
-            Assert.That(DateAt(session, "maid_cafe").RouteEvent, Is.Null, "理由を聞くまではメイドの日は来ない");
-            NextDay(session, 36);
-            Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_charm"), "チャームが先");
+            Assert.That(DateAt(session, "denkigai").Event.Id, Is.EqualTo("ev_nana_charm"), "チャームが先");
             Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_isshou"), Is.True, "チャーム「一生のお願い」");
-            NextDay(session, 37);
-            Assert.That(DateAt(session, "anime_shop").Event.Id, Is.EqualTo("ev_nana_why"));
+            NextDay(session, 35);
+            Assert.That(DateAt(session, "denkigai").Event.Id, Is.EqualTo("ev_nana_why"));
+            NextDay(session, 36);
+            Assert.That(DateAt(session, "denkigai").RouteEvent, Is.Null, "メイドの日はめあが出る水曜だけ（36日目は木曜）");
 
             NextDay(session, 38);
             var again = session.ChooseArea("street_square").Result;
@@ -206,20 +205,20 @@ namespace JeanKenChan.Tests
 
             // やりきる1：メイドになる（めあが出る水曜だけ。めあのサイン入りチェキ）
             NextDay(session, 42);
-            var work = DateAt(session, "maid_cafe");
+            var work = DateAt(session, "denkigai");
             Assert.That(work.Event.Id, Is.EqualTo("ev_nana_maid_work"));
             Assert.That(session.Progress.Flags.Contains("nana_item_cheki"), Is.True);
 
             // やりきる2：限定アクスタを持つオタクとジャンブレ（負けたら次のデートでもう一度）
             NextDay(session, 43);
-            var otaku = DateAt(session, "anime_shop");
+            var otaku = DateAt(session, "denkigai");
             Assert.That(otaku.Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
             Assert.That(session.FinishBattle(otaku, false).Dialogue.Id, Is.EqualTo("dlg_nana_trade_otaku_lose"));
             Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.False);
             Assert.That(session.EndDay().Event, Is.Null, "まだ全部やりきっていない");
 
             NextDay(session, 44);
-            var otaku2 = DateAt(session, "anime_shop");
+            var otaku2 = DateAt(session, "denkigai");
             Assert.That(otaku2.Event.Id, Is.EqualTo("ev_nana_trade_otaku"));
             Assert.That(session.FinishBattle(otaku2, true).Dialogue.Id, Is.EqualTo("dlg_nana_trade_otaku_win"));
             Assert.That(session.Progress.Flags.Contains("nana_goods_done"), Is.True);

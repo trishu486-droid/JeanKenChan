@@ -117,6 +117,9 @@ namespace JeanKenChan.Core
         /// <summary>誘う電話の会話（かける電話として流す）。無ければ null。</summary>
         public DialogueDef CallDialogue { get; internal set; }
 
+        /// <summary>行き先を選んだあと、電話を切る前に流す会話（相手のひと言）。無ければ null。</summary>
+        public DialogueDef CallEndDialogue { get; internal set; }
+
         /// <summary>選べる行き先（選択肢）。</summary>
         public IReadOnlyList<DateSpot> Spots { get; internal set; } = Array.Empty<DateSpot>();
 
@@ -588,6 +591,11 @@ namespace JeanKenChan.Core
             if (date.CallDialogueId != null)
             {
                 invite.CallDialogue = Database.Dialogue(date.CallDialogueId);
+            }
+
+            if (date.CallEndDialogueId != null)
+            {
+                invite.CallEndDialogue = Database.Dialogue(date.CallEndDialogueId);
             }
 
             invite.Spots = AvailableDateSpots(date);

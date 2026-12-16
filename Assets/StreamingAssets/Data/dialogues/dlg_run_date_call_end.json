@@ -1,0 +1,11 @@
+{
+  "id": "dlg_run_date_call_end",
+  "nodes": [
+    {
+      "id": "e1",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "うん。じゃあ、あとでね。"
+    }
+  ]
+}

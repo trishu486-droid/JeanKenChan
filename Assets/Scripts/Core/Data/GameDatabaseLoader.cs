@@ -320,6 +320,11 @@ namespace JeanKenChan.Core.Data
                     errors.Add(name + ": 電話の会話 " + date.CallDialogueId + " がありません。");
                 }
 
+                if (date.CallEndDialogueId != null && !database.Dialogues.ContainsKey(date.CallEndDialogueId))
+                {
+                    errors.Add(name + ": 電話を切る前の会話 " + date.CallEndDialogueId + " がありません。");
+                }
+
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var spot in date.Spots)
                 {

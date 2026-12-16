@@ -138,7 +138,7 @@ namespace JeanKenChan.Tests
             Assert.That(session.StartFollowUpBattle(master.Event), Is.Null);
             Assert.That(session.Progress.Flags.Contains("couple_mea"), Is.True);
             Assert.That(session.Phase, Is.EqualTo(DayPhase.Action));
-            session.Visit("gym_bench");
+            session.Rest();
             session.EndDay();
             Assert.That(session.BeginDay().Event?.Event?.Id, Is.Not.EqualTo("ev_mea_duel"));
             Assert.That(session.Progress.OwnedAbilityIds.Contains("ab_heavylove"), Is.False, "ヘビーラブは4週目からのデートでもらう");

@@ -3,6 +3,7 @@
 
 === run_01 推し語り
 forb: run_revealed
+place: denkigai
 ---
 @denkigai
 rui smile: この前の配信、見た？　るんの。
@@ -22,6 +23,7 @@ rui normal: なんでもない。いいとこ、見てるね。
 
 === run_02 缶バッジのガチャ
 forb: run_revealed
+place: denkigai
 ---
 @anime_shop
 player: お、ぷりずむ☆りっぷの缶バッジのガチャだ。
@@ -41,6 +43,7 @@ rui smile: うん。僕が持ってるより、君が持ってたほうが、る
 
 === run_03 コスメの店
 forb: run_revealed
+place: denkigai
 ---
 @denkigai
 rui normal: ちょっと、寄っていい？
@@ -61,6 +64,7 @@ rui smile: うん。喜ぶと思う。
 
 === run_04 カラオケ
 forb: run_revealed
+place: denkigai
 ---
 @karaoke
 player: よし、るんの新曲、入れたぞ。
@@ -78,6 +82,7 @@ player: この後に歌うのか、俺。
 rui smile: うん。聞きたい。
 
 === run_06 クレーンゲーム
+place: denkigai
 ---
 @game_center
 rui normal: ……。
@@ -98,6 +103,7 @@ rui blush: じゃあ、君の名前にする。
 player: やめろ。
 
 === run_14 プリクラ
+place: denkigai
 ---
 @purikura
 player: プリクラ、撮るか。
@@ -117,6 +123,7 @@ player: ほんとだ。笑ってる。
 rui blush: これ、いちばん好き。
 
 === run_17 手作りのお弁当
+place: denkigai
 ---
 @denkigai
 rui normal: お昼、作ってきた。
@@ -133,6 +140,7 @@ rui smile: よかった。
 rui normal: 人に作ったの、はじめて。
 
 === run_18 高架下のジャンブレ
+place: denkigai
 ---
 @denkigai_alley
 rui normal: ジャンブレ、やろうか。
@@ -150,6 +158,7 @@ rui smile: うん。だから、次も勝てる。
 
 === run_23 特典会で声をかける
 forb: run_revealed
+place: denkigai
 ---
 @denkigai
 rui sad: ごめん。今日、急に用事が入っちゃって。
@@ -178,6 +187,7 @@ dialogue: dlg_run_date_denkigai
 === run_07 見つかりそう
 req: run_good
 stamina: -5
+place: denkigai
 ---
 @denkigai
 rui normal: このお店、ずっと来てみたかったんだ。
@@ -208,6 +218,7 @@ dialogue: dlg_rui_talk
 
 === run_31 とっさに隠れる
 req: run_good
+place: denkigai
 ---
 @denkigai
 rui normal: 次、あっちの店——
@@ -229,6 +240,7 @@ player: （心臓の音、聞こえてなかったよな）
 
 === run_33 すっぴん
 req: run_good
+place: denkigai
 ---
 @denkigai
 player: 急に降ってきたな。
@@ -250,6 +262,7 @@ rui smile: ……でも、ちょっとうれしい。
 
 === run_36 止まったエレベーター
 req: run_good
+place: denkigai
 ---
 @elevator
 rui normal: このビルの5階に、古いレコード屋があるんだって。
@@ -275,6 +288,7 @@ rui blush: もうちょっと、止まっててもよかったかも。
 
 === run_37 ひとくち
 req: run_good
+place: denkigai
 ---
 @denkigai
 rui smile: タピオカ、新しい味。ひとくち、飲んでみて。
@@ -294,6 +308,7 @@ rui blush: 顔で言ってる。
 
 === run_38 おそろいの帽子
 req: run_good
+place: denkigai
 ---
 @denkigai
 rui normal: 帽子、新しいのがほしいんだ。目立たないやつ。
@@ -315,6 +330,7 @@ player: 外さないのかよ。
 
 === run_41 ネオンの下
 req: run_good
+place: denkigai
 ---
 @denkigai_night
 rui normal: 夜のデンキ街、好き。

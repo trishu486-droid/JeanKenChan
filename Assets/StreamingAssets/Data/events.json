@@ -85,7 +85,8 @@
       ],
       "grantAbilities": [
         "ab_okawari"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -345,7 +346,8 @@
     "effects": {
       "setFlags": [
         "aki_check_told"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -373,7 +375,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -436,7 +439,8 @@
     "effects": {
       "setFlags": [
         "aki_past"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -459,7 +463,8 @@
     "effects": {
       "setFlags": [
         "aki_old"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -807,7 +812,8 @@
     "effects": {
       "setFlags": [
         "koyama_article"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -830,7 +836,8 @@
     "effects": {
       "setFlags": [
         "theft_news"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -851,7 +858,8 @@
     "effects": {
       "setFlags": [
         "theft_news"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -878,7 +886,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -901,7 +910,8 @@
         {
           "exp": 3
         }
-      ]
+      ],
+      "stamina": -10
     },
     "repeatable": true
   },
@@ -929,7 +939,8 @@
         {
           "exp": 3
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -956,7 +967,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -983,7 +995,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1010,7 +1023,8 @@
         {
           "exp": 3
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1028,7 +1042,9 @@
     },
     "priority": 200,
     "dialogueId": "dlg_edgar_stranger",
-    "effects": {},
+    "effects": {
+      "stamina": -5
+    },
     "repeatable": true
   },
   {
@@ -1050,7 +1066,8 @@
     "effects": {
       "setFlags": [
         "thief_kigurumi"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1071,7 +1088,8 @@
     "effects": {
       "setFlags": [
         "edgar_asked"
-      ]
+      ],
+      "stamina": -5
     },
     "dayMin": 36
   },
@@ -1093,7 +1111,8 @@
     "effects": {
       "setFlags": [
         "edgar_waited"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1115,7 +1134,8 @@
       "setFlags": [
         "jakecchi_suspect",
         "jakecchi_cover"
-      ]
+      ],
+      "stamina": -10
     },
     "dayMin": 43
   },
@@ -1142,7 +1162,8 @@
       ],
       "grantAbilities": [
         "ab_chousei"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1192,7 +1213,8 @@
     "effects": {
       "setFlags": [
         "fly_star_told"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1271,7 +1293,8 @@
     "effects": {
       "setFlags": [
         "koyama_interview"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1292,7 +1315,8 @@
     "effects": {
       "setFlags": [
         "koyama_interview"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1365,7 +1389,8 @@
     "effects": {
       "setFlags": [
         "wafu_side1"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1388,7 +1413,8 @@
     "effects": {
       "setFlags": [
         "wafu_side2"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1411,7 +1437,8 @@
     "effects": {
       "setFlags": [
         "wafu_side3"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1434,7 +1461,8 @@
     "effects": {
       "setFlags": [
         "wafu_side4"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1460,7 +1488,8 @@
       ],
       "grantAbilities": [
         "ab_tanuki"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1796,7 +1825,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1826,7 +1856,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -1869,7 +1900,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1899,7 +1931,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -1929,7 +1962,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -1958,7 +1992,8 @@
           "hand": "pa",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -2001,7 +2036,7 @@
     "type": "romance",
     "timing": "date",
     "heroine": "ribbon",
-    "place": "game_center",
+    "place": "denkigai",
     "dayMin": 22,
     "dayMax": 60,
     "conditions": {
@@ -2070,6 +2105,10 @@
         "ribbon_wrist"
       ],
       "flagsForbidden": [
+        "couple_mea",
+        "couple_run",
+        "couple_nana",
+        "couple_inoue",
         "ribbon_promise",
         "ribbon_bad",
         "ribbon_search_call"
@@ -2081,7 +2120,8 @@
     "effects": {
       "setFlags": [
         "ribbon_search_call"
-      ]
+      ],
+      "stamina": -20
     }
   },
   {
@@ -2096,6 +2136,10 @@
         "ribbon_search_call"
       ],
       "flagsForbidden": [
+        "couple_mea",
+        "couple_run",
+        "couple_nana",
+        "couple_inoue",
         "ribbon_promise",
         "ribbon_bad"
       ],
@@ -2158,7 +2202,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2187,7 +2232,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -2217,7 +2263,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2247,7 +2294,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2311,7 +2359,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -2341,7 +2390,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -2368,7 +2418,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 10
     },
     "repeatable": true
   },
@@ -2429,7 +2480,8 @@
         {
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2456,6 +2508,31 @@
         {
           "exp": 2
         }
+      ],
+      "stamina": -10
+    }
+  },
+  {
+    "id": "ev_run_chorus",
+    "type": "romance",
+    "heroine": "run",
+    "place": "live_house",
+    "dayMin": 6,
+    "dayMax": 14,
+    "conditions": {
+      "flagsRequired": [
+        "met_run"
+      ],
+      "flagsForbidden": [
+        "run_chorus"
+      ],
+      "affectionMin": null
+    },
+    "priority": 5,
+    "dialogueId": "dlg_run_chorus",
+    "effects": {
+      "setFlags": [
+        "run_chorus"
       ]
     }
   },
@@ -2568,7 +2645,8 @@
           "hand": "choki",
           "exp": 4
         }
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -2592,7 +2670,8 @@
     "effects": {
       "setFlags": [
         "run_revealed"
-      ]
+      ],
+      "stamina": -20
     }
   },
   {
@@ -2618,7 +2697,8 @@
     "effects": {
       "affection": {
         "run": 6
-      }
+      },
+      "stamina": -10
     }
   },
   {
@@ -2642,7 +2722,8 @@
     "effects": {
       "setFlags": [
         "run_outside_met"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -3034,8 +3115,19 @@
       ],
       "affection": {
         "inoue": 3
-      }
+      },
+      "stamina": 10
     }
+  },
+  {
+    "id": "ev_aki_family_restaurant",
+    "type": "story",
+    "place": "family_restaurant",
+    "dayMin": 9,
+    "dayMax": 14,
+    "priority": -1,
+    "conditions": {"flagsRequired": [], "flagsForbidden": [], "affectionMin": null},
+    "dialogueId": "dlg_aki_family_restaurant"
   },
   {
     "id": "ev_inoue_bill",
@@ -3062,7 +3154,8 @@
       ],
       "affection": {
         "inoue": 5
-      }
+      },
+      "stamina": 10
     }
   },
   {
@@ -3087,7 +3180,8 @@
     "effects": {
       "setFlags": [
         "inoue_story_done"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -3105,6 +3199,10 @@
         "inoue_finals"
       ],
       "flagsForbidden": [
+        "couple_ribbon",
+        "couple_mea",
+        "couple_run",
+        "couple_nana",
         "finals_done",
         "inoue_bad"
       ],
@@ -3352,7 +3450,8 @@
     "effects": {
       "setFlags": [
         "fly_side4"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -3450,7 +3549,8 @@
     "effects": {
       "setFlags": [
         "nana_goods_heard"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -3475,7 +3575,8 @@
     "effects": {
       "setFlags": [
         "nana_maid_heard"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -3500,7 +3601,8 @@
     "effects": {
       "setFlags": [
         "nana_alone_done"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -3531,7 +3633,7 @@
     "type": "romance",
     "timing": "date",
     "heroine": "nana",
-    "place": "anime_shop",
+    "place": "denkigai",
     "dayMin": 22,
     "dayMax": 60,
     "conditions": {
@@ -3569,7 +3671,7 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "date",
-    "place": "anime_shop",
+    "place": "denkigai",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -3604,7 +3706,7 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "date",
-    "place": "maid_cafe",
+    "place": "denkigai",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -3644,7 +3746,7 @@
     "type": "romance",
     "heroine": "nana",
     "timing": "date",
-    "place": "anime_shop",
+    "place": "denkigai",
     "dayMin": 1,
     "dayMax": 60,
     "conditions": {
@@ -3928,6 +4030,10 @@
         "nana_cup_won"
       ],
       "flagsForbidden": [
+        "couple_ribbon",
+        "couple_mea",
+        "couple_run",
+        "couple_inoue",
         "couple_nana",
         "nana_bad"
       ],
@@ -3950,7 +4056,8 @@
       ],
       "evolveAbilities": {
         "ab_isshou": "ab_champion"
-      }
+      },
+      "stamina": 10
     }
   },
   {
@@ -3977,7 +4084,8 @@
         {
           "exp": 2
         }
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -4091,7 +4199,9 @@
     "priority": 1,
     "repeatable": true,
     "dialogueId": "dlg_mea_offday",
-    "effects": {}
+    "effects": {
+      "stamina": -5
+    }
   },
   {
     "id": "ev_mea_absent",
@@ -4112,7 +4222,9 @@
     "priority": 6,
     "repeatable": true,
     "dialogueId": "dlg_mea_absent",
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_mea_charm",
@@ -4219,7 +4331,8 @@
           "hand": "gu",
           "exp": 6
         }
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -4272,7 +4385,8 @@
     "effects": {
       "setFlags": [
         "mea_mansion_seen"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -4298,7 +4412,8 @@
     "effects": {
       "setFlags": [
         "mea_grounded"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -4320,7 +4435,9 @@
     "priority": 90,
     "repeatable": true,
     "dialogueId": "dlg_mea_noanswer",
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_mea_suzu",
@@ -4344,7 +4461,8 @@
       "setFlags": [
         "mea_suzu",
         "met_shal"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
@@ -4387,6 +4505,10 @@
         "mea_rescued"
       ],
       "flagsForbidden": [
+        "couple_ribbon",
+        "couple_run",
+        "couple_nana",
+        "couple_inoue",
         "mea_master_done"
       ],
       "affectionMin": null
@@ -4397,7 +4519,8 @@
     "effects": {
       "setFlags": [
         "mea_master_done"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -4412,6 +4535,10 @@
         "mea_master_done"
       ],
       "flagsForbidden": [
+        "couple_ribbon",
+        "couple_run",
+        "couple_nana",
+        "couple_inoue",
         "mea_bad",
         "mea_duel_done"
       ],
@@ -4495,7 +4622,9 @@
     "priority": 90,
     "repeatable": true,
     "dialogueId": "dlg_inoue_noanswer",
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_inoue_shal",
@@ -4519,7 +4648,8 @@
       "setFlags": [
         "inoue_video",
         "met_shal"
-      ]
+      ],
+      "stamina": 5
     }
   },
   {
@@ -4543,7 +4673,8 @@
     "effects": {
       "setFlags": [
         "inoue_past_seen"
-      ]
+      ],
+      "stamina": -10
     }
   },
   {
@@ -4567,7 +4698,8 @@
     "effects": {
       "setFlags": [
         "inoue_faced"
-      ]
+      ],
+      "stamina": 10
     }
   },
   {
@@ -4589,7 +4721,9 @@
     "priority": 4,
     "repeatable": true,
     "dialogueId": "dlg_inoue_empty",
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_inoue_gone",
@@ -4608,7 +4742,9 @@
     "priority": 4,
     "repeatable": true,
     "dialogueId": "dlg_inoue_empty",
-    "effects": {}
+    "effects": {
+      "stamina": -10
+    }
   },
   {
     "id": "ev_rui_charm",
@@ -4655,6 +4791,10 @@
         "run_good"
       ],
       "flagsForbidden": [
+        "couple_ribbon",
+        "couple_mea",
+        "couple_nana",
+        "couple_inoue",
         "run_end",
         "run_bad"
       ],
@@ -4677,7 +4817,8 @@
       ],
       "evolveAbilities": {
         "ab_centerpiece": "ab_encore"
-      }
+      },
+      "stamina": 10
     }
   },
   {
@@ -4715,7 +4856,8 @@
       ],
       "evolveAbilities": {
         "ab_onpu": "ab_fullcombo"
-      }
+      },
+      "stamina": 10
     }
   },
   {
@@ -4752,7 +4894,8 @@
       ],
       "evolveAbilities": {
         "ab_heavylove": "ab_heavyheavy"
-      }
+      },
+      "stamina": 10
     }
   },
   {
@@ -4760,6 +4903,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "street_square",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -4777,6 +4921,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "mea_read1"
@@ -4796,6 +4941,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -4813,6 +4959,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "mea_mother"
@@ -4827,6 +4974,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -4839,6 +4987,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "street_square",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -4851,6 +5000,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "mea_mother"
@@ -4879,6 +5029,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "couple_mea"
@@ -4893,6 +5044,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "couple_mea"
@@ -4907,6 +5059,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "couple_mea"
@@ -4921,6 +5074,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "place": "street_square",
     "conditions": {
       "flagsRequired": [
         "couple_mea"
@@ -4978,6 +5132,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -4992,6 +5147,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5006,6 +5162,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5020,6 +5177,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5034,6 +5192,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5046,6 +5205,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5058,6 +5218,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5070,6 +5231,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5082,6 +5244,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5110,6 +5273,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5156,6 +5320,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5170,6 +5335,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5184,6 +5350,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5198,6 +5365,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5212,6 +5380,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5226,6 +5395,7 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "run_good"
@@ -5240,6 +5410,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5252,6 +5423,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5264,6 +5436,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5276,6 +5449,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5288,6 +5462,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5300,6 +5475,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5312,6 +5488,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5324,6 +5501,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5349,6 +5527,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5363,6 +5542,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5377,6 +5557,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5391,6 +5572,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5405,6 +5587,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5419,6 +5602,7 @@
     "type": "dateSub",
     "heroine": "ribbon",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
@@ -5433,6 +5617,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "priority": 2,
     "conditions": {
       "flagsRequired": [],
@@ -5451,6 +5636,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "inoue_sweets"
@@ -5470,6 +5656,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_note1"
@@ -5489,6 +5676,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "inoue_note2"
@@ -5508,6 +5696,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_note3"
@@ -5522,6 +5711,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5534,6 +5724,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5546,6 +5737,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5558,6 +5750,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5582,6 +5775,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5594,6 +5788,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
@@ -5608,6 +5803,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
@@ -5622,6 +5818,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
@@ -5650,6 +5847,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
@@ -5664,6 +5862,7 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
@@ -5692,6 +5891,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5706,6 +5906,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5720,6 +5921,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5734,6 +5936,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5746,6 +5949,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "street_square",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5758,6 +5962,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
@@ -5770,7 +5975,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
-    "place": "anime_shop",
+    "place": "denkigai",
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [
@@ -5815,6 +6020,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "street_square",
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
@@ -5829,6 +6035,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
@@ -5885,6 +6092,7 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "place": "riverbank",
     "conditions": {
       "flagsRequired": [
         "nana_hospital"

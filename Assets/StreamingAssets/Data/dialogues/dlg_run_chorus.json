@@ -1,0 +1,16 @@
+{
+  "id": "dlg_run_chorus",
+  "nodes": [
+    {
+      "id": "a1",
+      "speaker": "player",
+      "text": "あの曲、みんな同じところで声出してたな。俺だけ半拍遅れた。"
+    },
+    {
+      "id": "a2",
+      "speaker": "player",
+      "text": "帰ったら練習するか。……何を目指してるんだ、俺。",
+      "end": true
+    }
+  ]
+}

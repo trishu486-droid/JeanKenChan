@@ -3,14 +3,24 @@
   "nodes": [
     {
       "id": "e1",
+      "flagsForbidden": ["inoue_rival"],
       "speaker": "newscaster",
       "text": "夏休み最後のチャンピオン、星見町から誕生です。",
       "background": "denkigai"
     },
     {
       "id": "e2",
+      "flagsForbidden": ["inoue_rival"],
       "speaker": "crowd",
       "text": "あれ、新しいチャンピオンだって。"
+    },
+    {
+      "id": "e2_rival",
+      "flagsRequired": ["inoue_rival"],
+      "speaker": "shal",
+      "expression": "smile",
+      "background": "denkigai",
+      "text": "決勝で井上選手と戦った選手に来てもらいました。今日は何か、お知らせがあるんですよね？"
     },
     {
       "id": "e3",
@@ -25,9 +35,17 @@
     },
     {
       "id": "e5",
+      "flagsForbidden": ["inoue_rival"],
       "speaker": "shal",
       "expression": "smile",
       "text": "『チャンピオン、最後にひとことお願いします〜！』"
+    },
+    {
+      "id": "e5_rival",
+      "flagsRequired": ["inoue_rival"],
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "次の大会にも出るんですか？"
     },
     {
       "id": "e6",

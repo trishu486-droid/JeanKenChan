@@ -1,0 +1,11 @@
+{
+  "id": "dlg_aki_family_restaurant",
+  "nodes": [
+    {"id":"a1","speaker":"aki","text":"ポテト頼んでいい？　腹減ってんだよ。"},
+    {"id":"a2","speaker":"player","text":"いいけど、ちゃんと半分残せよ。"},
+    {"id":"a3","timePass":true},
+    {"id":"a4","speaker":"player","text":"残ってるの、一本だけなんだけど。"},
+    {"id":"a5","speaker":"aki","text":"それ、一番長いやつ。選んどいたぞ。"},
+    {"id":"a6","speaker":"player","text":"もう一皿頼む。今度は先に取り分けるからな。"}
+  ]
+}

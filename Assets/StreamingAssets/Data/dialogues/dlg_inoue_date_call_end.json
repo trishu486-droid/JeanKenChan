@@ -1,0 +1,11 @@
+{
+  "id": "dlg_inoue_date_call_end",
+  "nodes": [
+    {
+      "id": "e1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "わかった。遅れないでよ。"
+    }
+  ]
+}

@@ -221,8 +221,26 @@ namespace JeanKenChan.Tests
             var invite = session.InviteDate("ribbon");
             Assert.That(invite.NeedsSpotChoice, Is.True);
             Assert.That(invite.CallDialogue.Id, Is.EqualTo("dlg_ribbon_date_call"));
-            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "game_center", "riverbank" }));
+            Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "denkigai", "riverbank" }), "ゲーセンはデンキ街にまとめる");
             Assert.That(session.AvailablePlaces().Exists(p => p.Id == "riverbank"), Is.False, "河原はデートでしか行けない");
+        }
+
+        [Test]
+        public void デートの電話は行き先を決めたら相手のひと言を聞いて切る()
+        {
+            var database = Load();
+            foreach (var date in database.Dates.Values)
+            {
+                Assert.That(date.CallEndDialogueId, Is.Not.Null, date.Heroine + "：電話を切る前のひと言が無い");
+                var end = database.Dialogue(date.CallEndDialogueId);
+                Assert.That(end.Nodes.Count, Is.GreaterThan(0));
+                Assert.That(end.Nodes[0].Speaker, Is.Not.EqualTo("player"), date.Heroine + "：最後は相手が話して切る");
+                foreach (var spot in date.Spots)
+                {
+                    Assert.That(new[] { "game_center", "anime_shop", "maid_cafe", "family_restaurant" }, Does.Not.Contain(spot.Place),
+                        date.Heroine + "：デンキ街の中の店は、デートの行き先ではデンキ街にまとめる");
+                }
+            }
         }
 
         [TestCase(0, "もう音ゲーなんかやめろ")]
@@ -878,6 +896,57 @@ namespace JeanKenChan.Tests
             Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_confess"), "勝ったあとに告白");
 
             Assert.That(session.EndDay().HasNextDay, Is.False);
+        }
+
+        [Test]
+        public void 井上との決勝で負けるとライバルの結末を迎える()
+        {
+            var session = InoueAtStory();
+            session.Progress.Flags.Add("semi_won");
+            session.Progress.Flags.Add("inoue_finals");
+            session.Progress.SetCalendar(new GameCalendar(null, 60));
+
+            var start = session.BeginDay();
+            Assert.That(start.Event.Event.Id, Is.EqualTo("ev_finals_inoue"));
+            Assert.That(start.Event.Event.GameOverOnLose, Is.False);
+
+            var finish = session.FinishBattle(start.Event, false);
+            Assert.That(finish.Dialogue.Id, Is.EqualTo("dlg_inoue_rival"));
+            Assert.That(session.Progress.Flags, Does.Contain("inoue_end"));
+            Assert.That(session.Progress.Flags, Does.Contain("inoue_rival"));
+            Assert.That(session.Progress.Flags, Does.Not.Contain("couple_inoue"));
+            Assert.That(session.EndDay().HasNextDay, Is.False);
+        }
+
+        [TestCase("ev_ribbon_found", "ribbon")]
+        [TestCase("ev_mea_duel", "mea")]
+        [TestCase("ev_run_private_live", "run")]
+        [TestCase("ev_nana_couple", "nana")]
+        [TestCase("ev_finals_inoue", "inoue")]
+        public void 交際成立イベントはほかの四人との交際中に発生しない(string eventId, string heroine)
+        {
+            var forbidden = Load().Events[eventId].Conditions.FlagsForbidden;
+            foreach (var partner in new[] { "ribbon", "mea", "run", "nana", "inoue" }.Where(id => id != heroine))
+            {
+                Assert.That(forbidden, Does.Contain("couple_" + partner), eventId);
+            }
+        }
+
+        [TestCase("couple_ribbon")]
+        [TestCase("couple_mea")]
+        [TestCase("couple_run")]
+        [TestCase("couple_nana")]
+        public void 交際中は井上の決勝条件を満たしていても井上戦にならない(string partnerFlag)
+        {
+            var session = InoueAtStory();
+            session.Progress.Flags.Add("semi_won");
+            session.Progress.Flags.Add("inoue_finals");
+            session.Progress.Flags.Add(partnerFlag);
+            session.Progress.SetCalendar(new GameCalendar(null, 60));
+
+            Assert.That(session.BeginDay().Event.Event.Id, Is.EqualTo("ev_finals"));
+            Assert.That(session.Progress.Flags, Does.Contain(partnerFlag));
+            Assert.That(session.Progress.Flags, Does.Not.Contain("couple_inoue"));
         }
 
         [Test]
