@@ -3,7 +3,7 @@
     python3 DevTools/ArtPrompts/movie_jobs.py
 
 prompts_data.py のプロンプトから、DevTools/ArtPrompts/movie_jobs.json と movie_jobs.md を作る。
-Codex（PC）には「DevTools/ArtPrompts/movie_jobs.md を読んで、その通りに作って」と頼む。
+1枚ごとの枠を Dots などの AI に貼る（参考の絵は GitHub のパスで書く）。
 貼る絵（refs）はリポジトリの中のパスで書くので、1枚ずつ貼らなくてよい。
 """
 import json
@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CH = "Assets/Art/Characters/"
 BG = "Assets/Art/Backgrounds/"
 PLAYER = CH + "player/player_normal.png"
+REPO = "trishu486-droid/JeanKenChan"
+BRANCH = "claude/project-thread-6ydaxc"
 
 # 一枚絵ごとの「貼る絵」と「できた絵の置き場所」。refs の中の k〜 は、先に作った一枚絵
 MOVIES = {
@@ -66,25 +68,29 @@ def main():
         json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        "# 映像の一枚絵の仕事表（Codex 用）",
+        "# 映像の一枚絵の仕事表",
         "",
         "このファイルは `python3 DevTools/ArtPrompts/movie_jobs.py` が作る。手で直さない。",
         "",
-        "## Codex へのお願い",
-        "",
-        "- 下の表を上から順に、画像生成（$imagegen）で1枚ずつ作る。`refs` のファイルを参考の絵として渡し、`prompt` をそのまま使う",
-        "- `refs` にある `Art/Source/movie/...` の絵は、同じ表の前の行で作った絵。先に作ってから使う",
-        "- できた絵は `out` に PNG で保存する（16:9 の横長）。前にあった絵は上書きせず、`_old` を付けて残す",
-        "- 人物の顔・髪・服が `refs` の立ち絵と違ったり、手や足がくずれていたら、作り直す",
-        "- 主人公（player_normal）は黒髪で、前髪で目が見えない。目は描かない",
-        "- 絵ができたら、動画はまだ作らずに止まって、本人に見せる",
-        "- `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない",
+        "1枚ごとのコードの枠を、そのまま Dots などの AI に貼る。参考の絵は GitHub のパスで書いてあるので、絵を貼らなくてよい。",
+        "`Art/Source/movie/...` の参考の絵は、前の行で作った絵。リポジトリに無いときは、その絵だけ貼る。",
         "",
     ]
     for j in jobs:
+        refs = []
+        for n, r in enumerate(j["refs"], 1):
+            if r.startswith("Art/Source/"):
+                refs.append(str(n) + ". " + r + " (the picture you made in the earlier step; if it is not in the repository, I will attach it)")
+            else:
+                refs.append(str(n) + ". " + r)
+        head = ("Make one image. Reference images are in the GitHub repository " + REPO + ", branch " + BRANCH
+                + ". The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. "
+                + "Use these files as the attached images, in this order (\"the attached image\" means number 1, "
+                + "\"the second attached image\" means number 2, and so on):\n" + "\n".join(refs)
+                + "\nGive me the finished image as a 16:9 PNG named " + j["out"].rsplit("/", 1)[1]
+                + ". Do not change anything in the repository.")
         lines += ["## " + j["movie"] + " / " + j["id"] + "：" + j["title"], "",
-                  "- refs: " + "、".join("`" + r + "`" for r in j["refs"]),
-                  "- out: `" + j["out"] + "`", "", "```", j["prompt"], "```", ""]
+                  "保存先：`" + j["out"] + "`", "", "```", head, "", j["prompt"], "```", ""]
     (ROOT / "DevTools/ArtPrompts/movie_jobs.md").write_text("\n".join(lines), encoding="utf-8")
     print("wrote movie_jobs.json / movie_jobs.md (", len(jobs), "枚 )")
 
