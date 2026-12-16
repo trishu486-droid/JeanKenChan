@@ -77,10 +77,19 @@ namespace JeanKenChan.Tests
             Assert.That(session.FinishBattle(lost, false).Dialogue.Id, Is.EqualTo("dlg_nana_meet_lose"));
             Assert.That(session.Progress.Flags.Contains("met_nana"), Is.False, "負けたら話は進まない");
 
+            Assert.That(session.Progress.Flags.Contains("nana_lost"), Is.True);
+
             NextDay(session, 6);
+            var again = session.Visit("anime_shop");
+            Assert.That(again.Event.Id, Is.EqualTo("ev_nana_rematch"), "2回目からは初対面の会話ではなく再戦の会話");
+            Assert.That(again.BattleEnemyId, Is.EqualTo("en_nana"));
+            Assert.That(session.FinishBattle(again, false).Dialogue.Id, Is.EqualTo("dlg_nana_rematch_lose"));
+            Assert.That(session.Progress.Flags.Contains("met_nana"), Is.False);
+
+            NextDay(session, 7);
             var won = session.Visit("anime_shop");
-            Assert.That(won.Event.Id, Is.EqualTo("ev_nana_meet"), "また挑まれる");
-            Assert.That(session.FinishBattle(won, true).Dialogue.Id, Is.EqualTo("dlg_nana_meet_win"));
+            Assert.That(won.Event.Id, Is.EqualTo("ev_nana_rematch"), "勝つまで何回でも挑まれる");
+            Assert.That(session.FinishBattle(won, true).Dialogue.Id, Is.EqualTo("dlg_nana_rematch_win"));
             Assert.That(session.Progress.Flags.Contains("met_nana"), Is.True);
         }
 
