@@ -70,6 +70,36 @@
       "text": "うん。お客さんを笑顔にして、困ってる人がいたら、変身して助けに行くの。"
     },
     {
+      "id": "y12a",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "いちばん好きな回はね、余命3年の女の子が出てくるの。"
+    },
+    {
+      "id": "y12b",
+      "speaker": "player",
+      "text": "……3年。"
+    },
+    {
+      "id": "y12c",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "すぴかが、一回しか使えない魔法で、その子を助けるんだ。自分のために取っておいた魔法なのに。"
+    },
+    {
+      "id": "y12d",
+      "speaker": "player",
+      "flagsRequired": ["nana_charm"],
+      "text": "一回しか使えないって。あのチャームの。"
+    },
+    {
+      "id": "y12e",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "flagsRequired": ["nana_charm"],
+      "text": "うん。一生のお願い。だから、あれはあたしの宝物だったの。"
+    },
+    {
       "id": "y13",
       "speaker": "nana",
       "expression": "smile",
