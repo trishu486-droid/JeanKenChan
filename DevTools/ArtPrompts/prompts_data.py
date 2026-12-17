@@ -384,7 +384,7 @@ CHARACTERS = [
         pos="its",
         pose="floating in the air with its tentacles spread out in a wide circle, facing the viewer.",
         body=("an original, non-humanoid alien shaped like a floating octopus or jellyfish. A big, round, smooth dome "
-              "head that glows a soft blue-white from inside, with exactly one large black glossy eye in the center (a single eye only, not two or three) and no "
+              "head that glows a soft blue-white from inside, with exactly two large black glossy eyes side by side (two eyes only, not one or three) and no "
               "mouth. Below the head, many long, wavy, semi-transparent tentacles that fade to violet at the tips. "
               "Three of the tentacles end in small, smooth hands: one is clenched as rock, one makes a scissors V sign, "
               "and one is an open paper palm. A thin metallic ring floats around its head like a halo. Strange and a "
@@ -392,7 +392,7 @@ CHARACTERS = [
               "any existing alien character."),
         expressions=[("負けて崩れる", "its glow flickering and fading, tentacles drooping limply")],
         extras=[],
-        chibi=("the same round glowing dome head with its single big eye and the wavy tentacles with rock, scissors and paper hands", "pa"),
+        chibi=("the same round glowing dome head with its two big eyes and the wavy tentacles with rock, scissors and paper hands", "pa"),
         note="人型だと気持ち悪く見えるので、タコ・クラゲのような姿にしている。人の体が出たら「No human body.」と送る。",
     ),
     dict(
