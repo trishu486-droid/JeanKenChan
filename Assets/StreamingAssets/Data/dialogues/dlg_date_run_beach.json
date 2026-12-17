@@ -29,7 +29,7 @@
       "id": "n5",
       "speaker": "rui",
       "expression": "normal",
-      "text": "うん。ちょっと待っててね。"
+      "text": "うん。ちょっと待っててね。……びっくりしないでよ？"
     },
     {
       "id": "n6",
@@ -37,35 +37,40 @@
     },
     {
       "id": "n7",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_normal",
       "text": "お待たせ。"
     },
     {
       "id": "n8",
       "speaker": "player",
-      "text": "パーカーみたいなの、着たまま泳ぐのか。"
+      "text": "……るん？"
     },
     {
       "id": "n9",
-      "speaker": "rui",
-      "expression": "swim_normal",
-      "text": "ラッシュガード。男の水着だけだと、なんか落ち着かなくて。でも女の子のは、もう着ないって決めたから。"
+      "speaker": "run",
+      "expression": "swim_smile",
+      "text": "当たり。今日だけ、特別。"
     },
     {
       "id": "n10",
-      "speaker": "rui",
-      "expression": "swim_smile",
-      "text": "だから、これ。どっちでもない、僕の水着。"
+      "speaker": "player",
+      "text": "その格好で来るとは思わなかった。"
     },
     {
       "id": "n11",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_normal",
-      "text": "変、かな？"
+      "text": "{player}くん、るんのファンだったでしょ。見せたら、喜んでくれるかなって。"
     },
     {
       "id": "n12",
+      "speaker": "run",
+      "expression": "swim_normal",
+      "text": "前は、るんじゃないと好きになってもらえないと思ってた。今はちがうから、平気なんだ。……変、かな？"
+    },
+    {
+      "id": "n13",
       "speaker": "player",
       "text": "……",
       "choices": [
@@ -95,133 +100,133 @@
     },
     {
       "id": "a",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_blush",
-      "text": "かわいい、でいいの？ 今の僕でも？"
-    },
-    {
-      "id": "n14",
-      "speaker": "player",
-      "text": "今のお前に言ってる。"
+      "text": "ずるいなあ。るいのときも、るんのときも、同じ顔で言うんだもん。"
     },
     {
       "id": "n15",
-      "speaker": "rui",
+      "speaker": "player",
+      "text": "どっちも、お前だろ。"
+    },
+    {
+      "id": "n16",
+      "speaker": "run",
       "expression": "swim_blush",
-      "text": "そっか。うん、ありがとう。",
+      "text": "うん。ありがとう。",
       "next": "m"
     },
     {
       "id": "b",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_surprised",
-      "text": "えっ、どこが？ ほとんど隠れてるのに。"
-    },
-    {
-      "id": "n17",
-      "speaker": "player",
-      "text": "隠れてるのが、逆に。"
+      "text": "えっ。ど、どこが？"
     },
     {
       "id": "n18",
-      "speaker": "rui",
+      "speaker": "player",
+      "text": "どこって、全体的に。"
+    },
+    {
+      "id": "n19",
+      "speaker": "run",
       "expression": "swim_blush",
       "text": "{player}くん、そういうこと言う人だったんだね。",
       "next": "m"
     },
     {
       "id": "c",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_smile",
       "text": "ふふ、ごまかした。"
     },
     {
-      "id": "n20",
+      "id": "n21",
       "speaker": "player",
       "text": "ごまかしてない。"
     },
     {
-      "id": "n21",
-      "speaker": "rui",
+      "id": "n22",
+      "speaker": "run",
       "expression": "swim_smile",
-      "text": "いいよ。変って言われなかったから、それで十分。",
+      "text": "いいよ。見たいなら、あとでゆっくり見せてあげる。",
       "next": "m"
     },
     {
       "id": "m",
-      "speaker": "rui",
+      "speaker": "run",
       "expression": "swim_normal",
       "text": "ねえ、あっちのブイまで競争しよ？"
     },
     {
-      "id": "n23",
-      "speaker": "player",
-      "text": "負けないぞ。"
-    },
-    {
       "id": "n24",
-      "timePass": true
+      "speaker": "player",
+      "text": "その格好で泳げるのか。"
     },
     {
       "id": "n25",
-      "speaker": "rui",
-      "expression": "swim_smile",
-      "text": "僕の勝ち。"
+      "timePass": true
     },
     {
       "id": "n26",
+      "speaker": "run",
+      "expression": "swim_smile",
+      "text": "るんの勝ち。"
+    },
+    {
+      "id": "n27",
       "speaker": "player",
       "text": "速すぎだろ。"
     },
     {
-      "id": "n27",
-      "speaker": "rui",
+      "id": "n28",
+      "speaker": "run",
       "expression": "swim_smile",
       "text": "ステージで、ずっと走ってたからね。体力だけは自信あるんだ。"
     },
     {
-      "id": "n28",
+      "id": "n29",
       "speaker": "player",
       "text": "体力の問題か、あれ。"
     },
     {
-      "id": "n29",
+      "id": "n30",
       "timePass": true
     },
     {
-      "id": "n30",
+      "id": "n31",
       "speaker": "rui",
       "expression": "normal",
       "text": "日焼け、しちゃったな。",
       "background": "riverbank_night"
     },
     {
-      "id": "n31",
+      "id": "n32",
       "speaker": "player",
       "text": "もう、気にしなくていいんだろ。"
     },
     {
-      "id": "n32",
+      "id": "n33",
       "speaker": "rui",
       "expression": "smile",
       "text": "うん。もう、気にしなくていいんだ。"
     },
     {
-      "id": "n33",
+      "id": "n34",
       "speaker": "rui",
       "expression": "normal",
-      "text": "今日、楽しかった。るんじゃない僕で、こんなに楽しかったの、はじめてかも。"
-    },
-    {
-      "id": "n34",
-      "speaker": "player",
-      "text": "これからは、ずっとそうだろ。"
+      "text": "今日、楽しかった。るんでも、僕でも。"
     },
     {
       "id": "n35",
+      "speaker": "player",
+      "text": "また、るんで来るのか。"
+    },
+    {
+      "id": "n36",
       "speaker": "rui",
       "expression": "blush",
-      "text": "うん。そうだね。"
+      "text": "{player}くんが見たいなら、ね。"
     }
   ]
 }
