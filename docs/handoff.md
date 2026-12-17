@@ -922,13 +922,21 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 立ち絵は作り直し中（characters_v2）。表情をまとめて作るときに、バトルで使う表情（`normal`・`grin`・`angry`・`serious`・`sweat`・`smile`・`sad` など。`Core/Battle/BattleBarks.cs` の `DefaultFaces`）をそろえると、ひとことの顔が豊かになる。絵が無い表情は自動で次の候補（最後は `normal`）になるので、絵が来るまでも動く
 - 確かめてほしいこと：ヤンキー（プロローグ）・野良試合の連戦・宇宙人（カタカナ）・ワフワフさん（`blank` の顔）でバトルして、顔とひとことが出ること、出すぎ・少なすぎでないこと。感想は本人に見てもらう
 
-### 73. デートの行き先に「海」（2026-12-17。クラウド側。データと Core はできた。絵はまだ）
+### 73. デートの行き先に「海」（2026-12-17。クラウド側。データと Core はできた。絵も入れた → 74）
 - 本人が決めたこと：好感度60以上で、デートの行き先に「海」が出る。行けるのは1人につき1回だけ
 - **データ**（入れた）：places.json に `beach`（海。`dateOnly`）。dates.json の5人に `{ "place": "beach", "affectionMin": 60, "forbiddenFlags": ["beach_<子>"] }`（るいは `run_good` も要る）。イベントは `ev_date_<子>_beach`（なーちゃんは入院の前 `ev_date_nana_beach` と後 `ev_date_nana_beach2`）。台本は `DevTools/DateSubs/<子>.txt` の最後
 - **Core**（入れた。テスト `DateTests.海は好感度60から選べて_一度行くともう出ない`）：`DateSpot` に `AffectionMin` と `ForbiddenFlags`。`IsAvailable(progress, heroineId)` で好感度を見る
 - **PC 側でしてほしいこと**：新しい会話6本（`dlg_date_*_beach*.json`）の .meta を作る。行き先の選択肢に「海」が出るときのアイコンや絵があれば足す
-- **絵はまだ**：背景 `beach`・`beach_evening` はプロンプトだけ（今は河原 `riverbank`・`riverbank_night` で代わりに出している。`DevTools/DateSubs/bg_needed.md`）。水着の立ち絵 `<子>_swim_normal`・`swim_smile`・`swim_blush`・`swim_surprised` は char_jobs の仕事表に足した。絵が来るまでは、`normal` の立ち絵が出る（めあはメイド服になる）
+- **絵**：74 で入れた（背景 `beach`・`beach_evening`、水着の立ち絵 `<子>_swim_normal`・`swim_smile`・`swim_blush`・`swim_surprised`）。会話の背景も河原から海に替えた
 - 確かめてほしいこと：好感度59では海が出ず、60で出ること。海に行った次の日から、その子の行き先に海が出ないこと
+
+### 74. 夏の服の立ち絵と海の背景を取り込んだ（2026-12-17。クラウド側。絵だけ）
+- 本人が確定した絵（`art/approved-summer-outfits` の 3c01399）を、ゲームの決まった場所に入れた。どれも今までは無かった絵で、代わりに `normal` や河原が出ていたところ
+- **立ち絵**（1024×1536、背景は透明）：`Characters/<子>/<子>_swim_normal`・`_swim_smile`・`_swim_blush`・`_swim_surprised`（mea・run・ribbon・inoue・nana の5人で20枚）と、`Characters/nana/nana_maid_normal`・`_maid_smile`・`_maid_tearsmile`・`_maid_troubled`（4枚）
+- **背景**（1672×941）：`Backgrounds/beach.png`・`beach_evening.png`。海のデートの会話6本（`dlg_date_*_beach*.json`）の背景を `riverbank`→`beach`、`riverbank_night`→`beach_evening` に替えた
+- 元の絵は `Art/Source/characters_v2/<子>/` と `Art/Source/backgrounds/` にある（Unity には読み込ませない）
+- **PC 側でしてほしいこと**：26枚の .meta を、ほかの立ち絵・背景と同じ設定で作る（ArtLibrary は自動で作り直されるはず）。新しい絵は今までの立ち絵（約1700×2500）より小さいので、会話の画面で大きさと立つ位置がほかの子とそろっているか見てほしい
+- 確かめてほしいこと：海のデートで水着の立ち絵と海の背景が出ること。なーちゃんのメイドカフェのバイト（`dlg_nana_maid_work`）でメイド服が出ること。白いパーカーや薄い色の髪のふちに、白っぽいもやが目立たないか（暗い背景の上で少し見える）
 
 ## 物語で決まったこと（要約）
 

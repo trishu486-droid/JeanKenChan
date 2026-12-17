@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "inoue": {
+   "swim_normal": "Art/Source/characters_v2/inoue/inoue_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/inoue/inoue_swim_smile.png",
+   "swim_blush": "Art/Source/characters_v2/inoue/inoue_swim_blush.png",
+   "swim_surprised": "Art/Source/characters_v2/inoue/inoue_swim_surprised.png"
+  },
+  "mea": {
+   "swim_normal": "Art/Source/characters_v2/mea/mea_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/mea/mea_swim_smile.png",
+   "swim_blush": "Art/Source/characters_v2/mea/mea_swim_blush.png",
+   "swim_surprised": "Art/Source/characters_v2/mea/mea_swim_surprised.png"
+  },
+  "nana": {
+   "swim_normal": "Art/Source/characters_v2/nana/nana_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/nana/nana_swim_smile.png",
+   "swim_blush": "Art/Source/characters_v2/nana/nana_swim_blush.png",
+   "swim_surprised": "Art/Source/characters_v2/nana/nana_swim_surprised.png",
+   "maid_normal": "Art/Source/characters_v2/nana/nana_maid_normal.png",
+   "maid_smile": "Art/Source/characters_v2/nana/nana_maid_smile.png",
+   "maid_tearsmile": "Art/Source/characters_v2/nana/nana_maid_tearsmile.png",
+   "maid_troubled": "Art/Source/characters_v2/nana/nana_maid_troubled.png"
+  },
+  "ribbon": {
+   "swim_normal": "Art/Source/characters_v2/ribbon/ribbon_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/ribbon/ribbon_swim_smile.png",
+   "swim_blush": "Art/Source/characters_v2/ribbon/ribbon_swim_blush.png",
+   "swim_surprised": "Art/Source/characters_v2/ribbon/ribbon_swim_surprised.png"
+  },
+  "run": {
+   "swim_normal": "Art/Source/characters_v2/run/run_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/run/run_swim_smile.png",
+   "swim_blush": "Art/Source/characters_v2/run/run_swim_blush.png",
+   "swim_surprised": "Art/Source/characters_v2/run/run_swim_surprised.png"
+  }
+ },
+ "backgrounds": {
+  "beach": "Art/Source/backgrounds/beach.png",
+  "beach_evening": "Art/Source/backgrounds/beach_evening.png"
+ },
+ "tightBackground": [
+  "inoue",
+  "mea",
+  "nana",
+  "ribbon",
+  "run"
+ ]
+}

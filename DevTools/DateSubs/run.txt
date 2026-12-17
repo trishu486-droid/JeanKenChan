@@ -361,7 +361,7 @@ aff: 6
 exp: 9
 stamina: 5
 ---
-@riverbank [beach]
+@beach
 rui normal: わあ、海だ。{player}くん、見て。光ってる。
 player: そんなにはしゃぐの、めずらしいな。
 rui smile: だって、るんのときは日焼け禁止だったんだもん。海なんて、何年ぶりかな。
@@ -402,7 +402,7 @@ player: 速すぎだろ。
 run swim_smile: ステージで、ずっと走ってたからね。体力だけは自信あるんだ。
 player: 体力の問題か、あれ。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 rui normal: 日焼け、しちゃったな。
 player: もう、気にしなくていいんだろ。
 rui smile: うん。もう、気にしなくていいんだ。

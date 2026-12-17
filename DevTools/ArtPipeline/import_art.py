@@ -9,8 +9,10 @@ manifest.json の形:
      "ui": {"lime_phone": "path/to/phone.jpg"},   # UI の部品。まわりの背景だけ透明にして（中の白は残す）、絵のまわりで切る
      "variants": {"ribbon": {"smile": "path/to/smile.jpg", "staff_normal": "...", "chibi": "..."}},
      "arts": {"rapid_blow": "path/to/rapid_blow.jpg"},   # アーツの絵。背景ごと 1024 の正方形にして、ふちを丸くぼかす
-     "keepEnclosed": []}   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
+     "keepEnclosed": [],   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
+     "tightBackground": []}   # 白い服・薄い色の髪が背景といっしょに消えてしまうキャラ（背景とみなす色の差を TIGHT_NEAR にする）
 
+- 元の画像が Art/Source/ の中にあるとき（characters_v2 など）は、そのまま使ってコピーしない
 - 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
 - キャラは灰色の背景を透明にして Assets/Art/Characters/<id>/<id>_normal.png に置く（画像の大きさはそのまま）
 - 背景は PNG にして Assets/Art/Backgrounds/<id>.png に置く
@@ -37,6 +39,9 @@ FAR = 70
 # 背景の色にほぼ同じ（差が4以下）で、ある程度大きいかたまりだけ。これより緩めると灰色の服（りぼんのパーカー）まで消える。
 # 灰色の服が欠けるキャラは、manifest の keepEnclosed に入れるとすき間を消さない
 ENCLOSED_NEAR = 4
+# tightBackground のキャラで、外からつながる背景とみなす色の差（白いパーカーや水色の髪に穴があかないように）
+TIGHT_NEAR = 8
+TIGHT_GROW = 30
 ENCLOSED_MIN_AREA = 800
 # アーツの絵の大きさ（正方形）と、まわりに残す透明な余白
 ARTS_SIZE = 1024
@@ -55,17 +60,22 @@ EDGE = 4
 EDGE_KEEP = 0.8
 
 
-def cutout(src, remove_enclosed=True):
+def cutout(src, remove_enclosed=True, flood_near=NEAR):
+    """flood_near：外からつながる背景とみなす色の差。白っぽい服や薄い髪が背景に近いときは小さくする（ふちのぼかしは NEAR のまま）。"""
     img = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
     h, w, _ = img.shape
     border = np.concatenate([img[0], img[-1], img[:, 0], img[:, -1]])
     bg = np.median(border, axis=0)
     dist = np.abs(img - bg).max(axis=2)
 
-    near = dist < NEAR
+    near = dist < flood_near
     labels, _ = ndimage.label(near)
     edge_labels = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     background = np.isin(labels, edge_labels[edge_labels > 0])
+    if flood_near < NEAR:
+        # 狭くしたぶん、キャラのまわりのぼんやりした明るいもや（AI の絵に多い）が残る。
+        # ふちから TIGHT_GROW ピクセルまでだけ、NEAR まで背景を広げる（服の奥までは入らない）
+        background = ndimage.binary_dilation(background, iterations=TIGHT_GROW, mask=dist < NEAR)
 
     # 閉じたすき間：とても背景に近い色の、ある程度大きなかたまり
     very_near = dist < ENCLOSED_NEAR
@@ -99,33 +109,40 @@ def cutout(src, remove_enclosed=True):
     return Image.fromarray(out, "RGBA")
 
 
+def keep_source(src, keep):
+    """元の画像を Art/Source/ に残す。すでに Art/Source/ の中にあるならそのまま。"""
+    if (ROOT / "Art" / "Source") in src.resolve().parents:
+        return
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, keep)
+
+
+def char_cutout(manifest, cid, src):
+    return cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", []),
+                  flood_near=TIGHT_NEAR if cid in manifest.get("tightBackground", []) else NEAR)
+
+
 def main(manifest_path):
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     for cid, src in manifest.get("characters", {}).items():
         src = Path(src)
-        keep = ROOT / "Art" / "Source" / "characters" / (cid + src.suffix.lower())
-        keep.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, keep)
+        keep_source(src, ROOT / "Art" / "Source" / "characters" / (cid + src.suffix.lower()))
         dest = ROOT / "Assets" / "Art" / "Characters" / cid / (cid + "_normal.png")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", [])).save(dest, optimize=True)
+        char_cutout(manifest, cid, src).save(dest, optimize=True)
         print("character", cid, "->", dest.relative_to(ROOT))
     # 表情差分・服違い・ちびキャラ： {"ribbon": {"smile": "path", "staff_normal": "path", "chibi": "path"}}
     for cid, variants in manifest.get("variants", {}).items():
         for name, src in variants.items():
             src = Path(src)
-            keep = ROOT / "Art" / "Source" / "characters" / (cid + "_" + name + src.suffix.lower())
-            keep.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, keep)
+            keep_source(src, ROOT / "Art" / "Source" / "characters" / (cid + "_" + name + src.suffix.lower()))
             dest = ROOT / "Assets" / "Art" / "Characters" / cid / (cid + "_" + name + ".png")
             dest.parent.mkdir(parents=True, exist_ok=True)
-            cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", [])).save(dest, optimize=True)
+            char_cutout(manifest, cid, src).save(dest, optimize=True)
             print("variant", cid, name, "->", dest.relative_to(ROOT))
     for bid, src in manifest.get("backgrounds", {}).items():
         src = Path(src)
-        keep = ROOT / "Art" / "Source" / "backgrounds" / (bid + src.suffix.lower())
-        keep.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, keep)
+        keep_source(src, ROOT / "Art" / "Source" / "backgrounds" / (bid + src.suffix.lower()))
         dest = ROOT / "Assets" / "Art" / "Backgrounds" / (bid + ".png")
         Image.open(src).convert("RGB").save(dest, optimize=True)
         print("background", bid, "->", dest.relative_to(ROOT))

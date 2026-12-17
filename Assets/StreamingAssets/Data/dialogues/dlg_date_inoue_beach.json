@@ -6,7 +6,7 @@
       "speaker": "inoue",
       "expression": "normal",
       "text": "……多い。",
-      "background": "riverbank",
+      "background": "beach",
       "music": "date"
     },
     {
@@ -227,7 +227,7 @@
       "speaker": "inoue",
       "expression": "normal",
       "text": "空いてきた。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n38",

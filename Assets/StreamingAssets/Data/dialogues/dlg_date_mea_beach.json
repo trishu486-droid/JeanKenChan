@@ -6,7 +6,7 @@
       "speaker": "mea",
       "expression": "casual_surprised",
       "text": "わ、ほんとに海だ。",
-      "background": "riverbank",
+      "background": "beach",
       "music": "date"
     },
     {
@@ -225,7 +225,7 @@
       "speaker": "mea",
       "expression": "casual_normal",
       "text": "日、沈んじゃうね。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n37",

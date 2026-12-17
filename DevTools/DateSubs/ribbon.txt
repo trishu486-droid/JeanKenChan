@@ -308,7 +308,7 @@ aff: 6
 exp: 9
 stamina: 5
 ---
-@riverbank [beach]
+@beach
 ribbon normal: 暑い。
 player: 海なんだから、暑いのは当たり前だろ。
 ribbon normal: 音、すごい。
@@ -356,7 +356,7 @@ player: 数えてたのか。
 ribbon swim_smile: 次、来る。……ほら。
 player: うわ、ほんとだ。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 ribbon normal: 足、砂だらけ。
 player: ゲーセンの床、砂だらけにするなよ。
 ribbon normal: しない。たぶん。

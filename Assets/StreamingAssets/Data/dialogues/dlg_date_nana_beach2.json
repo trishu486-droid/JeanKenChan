@@ -42,7 +42,7 @@
       "speaker": "nana",
       "expression": "smile",
       "text": "着いたー。",
-      "background": "riverbank",
+      "background": "beach",
       "transition": "dash"
     },
     {
@@ -203,7 +203,7 @@
       "speaker": "nana",
       "expression": "normal",
       "text": "帰ったら、看護師さんに砂だらけって怒られるかな。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n32",

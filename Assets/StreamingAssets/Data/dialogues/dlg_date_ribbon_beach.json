@@ -6,7 +6,7 @@
       "speaker": "ribbon",
       "expression": "normal",
       "text": "暑い。",
-      "background": "riverbank",
+      "background": "beach",
       "music": "date"
     },
     {
@@ -236,7 +236,7 @@
       "speaker": "ribbon",
       "expression": "normal",
       "text": "足、砂だらけ。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n39",

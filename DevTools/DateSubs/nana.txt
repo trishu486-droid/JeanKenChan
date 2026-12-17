@@ -272,7 +272,7 @@ aff: 6
 exp: 9
 stamina: 5
 ---
-@riverbank [beach]
+@beach
 nana smile: 海だー！
 player: 着いたとたんに走るな。
 nana smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。
@@ -308,7 +308,7 @@ nana swim_smile: へーき。ちょっと、はしゃぎすぎただけ。
 player: 少し休もう。かき氷は、俺がおごる。
 nana swim_smile: やった。リストの18番、クリア。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 nana normal: ねえ、{player}くん。
 player: ん。
 nana normal: 来年の夏も、ここ来たいな。
@@ -333,7 +333,7 @@ nana hospital_smile: 海。
 player: 海？ 大丈夫なのか。
 nana hospital_normal: 先生には、「足だけなら」って言われた。
 nana hospital_smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。ちゃんとは、無理だけど。
-@riverbank [beach] dash
+@beach dash
 nana smile: 着いたー。
 nana smile: 水着、中に着てきたんだ。泳がないけど。
 player: 着てきたのか。
@@ -368,7 +368,7 @@ nana swim_normal: ねえ。泳いだことにしていい？ 18番。
 player: いいよ。海に入ったんだから、同じだ。
 nana swim_smile: やった。クリア。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 nana normal: 帰ったら、看護師さんに砂だらけって怒られるかな。
 player: 俺も一緒に怒られる。
 nana smile: うん。一緒に怒られて。

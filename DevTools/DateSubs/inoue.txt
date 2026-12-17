@@ -369,7 +369,7 @@ aff: 6
 exp: 9
 stamina: 5
 ---
-@riverbank [beach]
+@beach
 inoue normal: ……多い。
 player: 夏休みの海だからな。
 inoue normal: 駅前と変わらない。なんで来たの、私たち。
@@ -416,7 +416,7 @@ inoue swim_smile: でも、海で食べたから、プラス3点。
 player: それ、ありなのか。
 inoue swim_smile: 私のノートだから、ありなの。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 inoue normal: 空いてきた。
 player: 読みどおりの時間になったな。
 inoue normal: 遅すぎ。もう帰る時間。

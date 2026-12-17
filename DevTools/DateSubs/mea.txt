@@ -315,7 +315,7 @@ aff: 6
 exp: 9
 stamina: 5
 ---
-@riverbank [beach]
+@beach
 mea casual_surprised: わ、ほんとに海だ。
 player: 電車で1時間ちょっとだからな。
 mea casual_smile: めあね、海に来るの、はじめてなの。
@@ -361,7 +361,7 @@ mea swim_normal: 波って、顔がないから読めないね。次がどっち
 player: めあにも読めないものがあるんだな。
 mea swim_smile: うん。なんか、うれしい。
 ~
-@riverbank_night [beach_evening]
+@beach_evening
 mea casual_normal: 日、沈んじゃうね。
 player: 帰りの電車、そろそろだな。
 mea casual_smile: 砂のお城、波に持ってかれちゃった。

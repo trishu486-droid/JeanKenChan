@@ -6,7 +6,7 @@
       "speaker": "rui",
       "expression": "normal",
       "text": "わあ、海だ。{player}くん、見て。光ってる。",
-      "background": "riverbank",
+      "background": "beach",
       "music": "date"
     },
     {
@@ -198,7 +198,7 @@
       "speaker": "rui",
       "expression": "normal",
       "text": "日焼け、しちゃったな。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n32",

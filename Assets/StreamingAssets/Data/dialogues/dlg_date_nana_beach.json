@@ -6,7 +6,7 @@
       "speaker": "nana",
       "expression": "smile",
       "text": "海だー！",
-      "background": "riverbank",
+      "background": "beach",
       "music": "date"
     },
     {
@@ -171,7 +171,7 @@
       "speaker": "nana",
       "expression": "normal",
       "text": "ねえ、{player}くん。",
-      "background": "riverbank_night"
+      "background": "beach_evening"
     },
     {
       "id": "n27",
