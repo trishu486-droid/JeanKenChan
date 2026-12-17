@@ -372,6 +372,7 @@ def build_html():
 
 
 TEMPLATE = """<title>ジャンブレ！ プロンプト集</title>
+<meta name="claude:search" content="ゲームの立ち絵・背景・イベント絵などを画像生成AIで作るためのプロンプトをまとめたページ。キャラや場所ごとに英語のプロンプトをコピーして使い、できた絵の進み具合も見られる。絵のプロンプト集、アートの指示書。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -914,13 +914,21 @@ if (!end.HasNextDay) { 夏休みおわり }
   - バトルの始めに `Begin()`、ターンの結果が出るたびに `AfterTurn(turnResult)`。null なら何も出さない。null でなければ `BarkShow`（`Text`・`CharacterId`・`FaceCandidates`・`Situation`・`IsKeyMoment`）
   - 同じ場面で同じひとことは続けて出ない。ピンチ（相手の HP が3分の1以下）は1回だけ。決着は `win`（相手の勝ち）か `lose`（相手の負け・両者ダウン）
 - **画面でしてほしいこと**（`Game/Battle`）：
-  1. **出し方**：相手の側（右）から、顔の枠がすっと入ってきて、横に吹き出しでひとこと。1秒くらいで消える。バトルは止めない（入力も待たない）。`IsKeyMoment` のとき（はじめ・必殺・ピンチ・決着）は、枠を少し大きく、長め（2秒くらい）に。字は `Kinsoku.Apply` を通す
+  1. **出し方**（2026-12-17・本人「最初のチュートリアルのあきの顔が出てるあたりでいいかも」）：**チュートリアルの案内の吹き出し（`bt-guide-bubble`。まん中、左に顔のブロック、右に名前とひとこと）と同じ場所・同じ形**で出す。顔は相手、名前は相手の名前。案内とちがって画面は暗くしない。すっと出て、1秒くらいで消える。バトルは止めない（入力も待たない）。`IsKeyMoment` のとき（はじめ・必殺・ピンチ・決着）は、少し大きく、長め（2秒くらい）に。字は `Kinsoku.Apply` を通す。顔のブロックの色は、案内（あきの緑）と分けて相手らしい色にしてよい
   2. **出すタイミング**：`start` は「〇〇とジャンブレ！」のあと。`hit`・`hurt`・`draw`・`pinch` は、そのターンのダメージの数字が出たあと。`special` は、相手のスペシャルの切り込み（カットイン）の直後、当たる前。`win`・`lose` は K.O. のあと、決着の字の前（K.O. で倒れたところに出す）
   3. **顔の絵**：`CharacterId` の立ち絵から顔を切り抜く（`CharacterFaces.cs` と同じ切り方）。表情は `FaceCandidates` を前から見て、絵がある最初のものを使う。立ち絵が1枚も無いとき（町の野良の8人 `street_*` は今ちびだけ）は、ちびの絵を枠に出す
   4. **出さないとき**：主人公が相手のとき（`playAs` で相手が `"player"`）と、チュートリアルの案内（`battleGuide`）が出ているターン（案内とぶつかるので）。逃げたときも出さない
   5. 大会の連戦は、試合ごとに `BarkPlanner` を作り直す（はじめのひとことが試合ごとに出る）
 - 立ち絵は作り直し中（characters_v2）。表情をまとめて作るときに、バトルで使う表情（`normal`・`grin`・`angry`・`serious`・`sweat`・`smile`・`sad` など。`Core/Battle/BattleBarks.cs` の `DefaultFaces`）をそろえると、ひとことの顔が豊かになる。絵が無い表情は自動で次の候補（最後は `normal`）になるので、絵が来るまでも動く
 - 確かめてほしいこと：ヤンキー（プロローグ）・野良試合の連戦・宇宙人（カタカナ）・ワフワフさん（`blank` の顔）でバトルして、顔とひとことが出ること、出すぎ・少なすぎでないこと。感想は本人に見てもらう
+
+### 73. デートの行き先に「海」（2026-12-17。クラウド側。データと Core はできた。絵はまだ）
+- 本人が決めたこと：好感度60以上で、デートの行き先に「海」が出る。行けるのは1人につき1回だけ
+- **データ**（入れた）：places.json に `beach`（海。`dateOnly`）。dates.json の5人に `{ "place": "beach", "affectionMin": 60, "forbiddenFlags": ["beach_<子>"] }`（るいは `run_good` も要る）。イベントは `ev_date_<子>_beach`（なーちゃんは入院の前 `ev_date_nana_beach` と後 `ev_date_nana_beach2`）。台本は `DevTools/DateSubs/<子>.txt` の最後
+- **Core**（入れた。テスト `DateTests.海は好感度60から選べて_一度行くともう出ない`）：`DateSpot` に `AffectionMin` と `ForbiddenFlags`。`IsAvailable(progress, heroineId)` で好感度を見る
+- **PC 側でしてほしいこと**：新しい会話6本（`dlg_date_*_beach*.json`）の .meta を作る。行き先の選択肢に「海」が出るときのアイコンや絵があれば足す
+- **絵はまだ**：背景 `beach`・`beach_evening` はプロンプトだけ（今は河原 `riverbank`・`riverbank_night` で代わりに出している。`DevTools/DateSubs/bg_needed.md`）。水着の立ち絵 `<子>_swim_normal`・`swim_smile`・`swim_blush`・`swim_surprised` は char_jobs の仕事表に足した。絵が来るまでは、`normal` の立ち絵が出る（めあはメイド服になる）
+- 確かめてほしいこと：好感度59では海が出ず、60で出ること。海に行った次の日から、その子の行き先に海が出ないこと
 
 ## 物語で決まったこと（要約）
 

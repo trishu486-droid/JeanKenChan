@@ -18,6 +18,8 @@
     set: flag4              （見たら立つフラグ）
     stamina: -5             （体力。ふつうのデートの分に足す）
     dialogue: dlg_xxx       （今ある会話をそのまま使うとき。本文は書かない）
+    type: romance           （小さいイベントではなく、その行き先で必ず起きるイベントにする。海など。place も書く）
+    aff: 6                  （type: romance のときの好感度。経験値は exp: 9 で、グー・チョキ・パーに3等分）
     ---
     @street_square                背景（次のノードから）。「@今の背景 [描く背景]」「@背景 dash」も書ける
     +call=mea                     次のノードに付ける項目（call など）
@@ -135,7 +137,7 @@ def build_dialogue(sub, heroine, bg_needed):
 def main():
     events_path = DATA / "events.json"
     events = json.loads(events_path.read_text(encoding="utf-8"))
-    events = [e for e in events if e.get("type") != "dateSub"]
+    events = [e for e in events if not e["id"].startswith("ev_date_")]
     titles_path = ROOT / "DevTools/EventBook/titles.json"
     titles = json.loads(titles_path.read_text(encoding="utf-8"))
     titles = {k: v for k, v in titles.items() if not k.startswith("ev_date_")}
@@ -146,7 +148,9 @@ def main():
     for heroine in HEROINES:
         for sub in parse(HERE / (heroine + ".txt"), heroine):
             meta = sub["meta"]
-            ev = {"id": "ev_date_" + sub["key"], "type": "dateSub", "heroine": heroine, "timing": "date"}
+            ev = {"id": "ev_date_" + sub["key"], "type": meta.get("type", "dateSub"), "heroine": heroine, "timing": "date"}
+            assert ev["type"] in ("dateSub", "romance"), sub["key"]
+            assert ev["type"] == "dateSub" or "place" in meta, sub["key"] + "：type: romance には place が要る"
             if "place" in meta:
                 ev["place"] = meta["place"]
             if "pri" in meta:
@@ -171,6 +175,11 @@ def main():
                 effects["setFlags"] = meta["set"].split()
             if "stamina" in meta:
                 effects["stamina"] = int(meta["stamina"])
+            if "aff" in meta:
+                effects["affection"] = {heroine: int(meta["aff"])}
+            if "exp" in meta:
+                n = int(meta["exp"])
+                effects["train"] = [{"hand": h, "exp": n // 3 + (1 if i < n % 3 else 0)} for i, h in enumerate(["gu", "choki", "pa"])]
             if effects:
                 ev["effects"] = effects
             events.append(ev)

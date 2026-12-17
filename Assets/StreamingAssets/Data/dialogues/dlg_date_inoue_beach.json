@@ -1,0 +1,267 @@
+{
+  "id": "dlg_date_inoue_beach",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……多い。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "夏休みの海だからな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "駅前と変わらない。なんで来たの、私たち。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "誘ったら「行く」って言っただろ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "夕方なら空くと思ったの。読み違えた。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "井上でも読み違えるんだな。"
+    },
+    {
+      "id": "n7",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "人のクセは読めても、人の数は読めない。着替えてくる。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "なに。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "いや、メガネはそのままなんだなって。"
+    },
+    {
+      "id": "n11",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "外したら見えないでしょ。泳がないし。"
+    },
+    {
+      "id": "n12",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "で。何か言うことは。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……",
+      "choices": [
+        {
+          "text": "似合ってる。かわいいと思う",
+          "next": "a",
+          "effects": {
+            "affection": {
+              "inoue": 3
+            }
+          }
+        },
+        {
+          "text": "なんか、えっちだな",
+          "next": "b"
+        },
+        {
+          "text": "やっぱり人、けっこういるな",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "speaker": "inoue",
+      "expression": "swim_surprised",
+      "text": "……。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "井上？"
+    },
+    {
+      "id": "n16",
+      "speaker": "inoue",
+      "expression": "swim_blush",
+      "text": "今のは、読めなかった。"
+    },
+    {
+      "id": "n17",
+      "speaker": "inoue",
+      "expression": "swim_blush",
+      "text": "もうちょっと、言いよどむと思ってたから。",
+      "next": "m"
+    },
+    {
+      "id": "b",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "正直なのはいい。言い方は0点。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "採点するなよ。"
+    },
+    {
+      "id": "n20",
+      "speaker": "inoue",
+      "expression": "swim_smile",
+      "text": "甘いものノートの余白に、書いとく。",
+      "next": "m"
+    },
+    {
+      "id": "c",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "さっきから、私の顔の30センチ横ばっかり見てるね。"
+    },
+    {
+      "id": "n22",
+      "speaker": "player",
+      "text": "見てない。"
+    },
+    {
+      "id": "n23",
+      "speaker": "inoue",
+      "expression": "swim_smile",
+      "text": "見られるより、そっちのほうが落ち着かない。",
+      "next": "m"
+    },
+    {
+      "id": "m",
+      "speaker": "player",
+      "text": "……泳ぐか。"
+    },
+    {
+      "id": "n25",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "私は泳がない。日焼け止め、塗り直すから。背中、届かない。"
+    },
+    {
+      "id": "n26",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n27",
+      "speaker": "inoue",
+      "expression": "swim_blush",
+      "text": "変な意味じゃない。合理的な判断。"
+    },
+    {
+      "id": "n28",
+      "timePass": true
+    },
+    {
+      "id": "n29",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "かき氷。採点する。"
+    },
+    {
+      "id": "n30",
+      "speaker": "player",
+      "text": "海の家のかき氷に、点つけるのか。"
+    },
+    {
+      "id": "n31",
+      "speaker": "inoue",
+      "expression": "swim_normal",
+      "text": "シロップが薄い。氷が粗い。2点。"
+    },
+    {
+      "id": "n32",
+      "speaker": "player",
+      "text": "きびしいな。"
+    },
+    {
+      "id": "n33",
+      "speaker": "inoue",
+      "expression": "swim_smile",
+      "text": "でも、海で食べたから、プラス3点。"
+    },
+    {
+      "id": "n34",
+      "speaker": "player",
+      "text": "それ、ありなのか。"
+    },
+    {
+      "id": "n35",
+      "speaker": "inoue",
+      "expression": "swim_smile",
+      "text": "私のノートだから、ありなの。"
+    },
+    {
+      "id": "n36",
+      "timePass": true
+    },
+    {
+      "id": "n37",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "空いてきた。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "n38",
+      "speaker": "player",
+      "text": "読みどおりの時間になったな。"
+    },
+    {
+      "id": "n39",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "遅すぎ。もう帰る時間。"
+    },
+    {
+      "id": "n40",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "でも、空いた海は、悪くない。"
+    },
+    {
+      "id": "n41",
+      "speaker": "player",
+      "text": "また来るか。"
+    },
+    {
+      "id": "n42",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "夕方なら。"
+    },
+    {
+      "id": "n43",
+      "speaker": "inoue",
+      "expression": "shy",
+      "text": "あと、日焼け止めの係。また頼むかも。"
+    }
+  ]
+}

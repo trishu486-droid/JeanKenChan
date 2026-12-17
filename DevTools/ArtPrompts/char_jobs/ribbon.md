@@ -48,7 +48,7 @@ OK。DevTools/ArtPrompts/char_jobs/ribbon.md で、out の絵がまだ無い番�
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（16枚）
+## 表（20枚）
 
 ### 1. ribbon_normal：通常の立ち絵（案Eの絵から、体型だけ少し直す）
 
@@ -191,7 +191,47 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.
 ```
 
-### 15. ribbon_chibi：バトル用ちびキャラ（パー）
+### 15. ribbon_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_swim_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, hair color, hair accessories, body proportions, art style, and full-body framing at the same size. She is an adult woman in her twenties. Change only her outfit to a cute, tasteful swimsuit for a day at the beach (stylish and attractive, not overly revealing, like a summer outfit in a commercial dating sim): a pastel sky-blue and white bikini with thin cyan trim and a small soft, muted violet ribbon at one hip, worn under an oversized white zip-up hoodie that is open at the front and slipping off one shoulder, with long loose sleeves covering her hands up to the knuckles and a small cyan music-note print on one sleeve; simple white beach sandals. Keep exactly one pair of big white headphones with cyan accents resting around her neck and the thin violet ribbon bow in her hair. Nothing on her wrists. Change the pose to standing a little shyly, one hand holding the edge of the open hoodie closed at her waist, the other hanging loosely, a calm, slightly sleepy look. No logos, no text, not based on any real brand. Plain solid light gray background.
+```
+
+### 16. ribbon_swim_smile：水着：笑顔（swim_smile）
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_swim_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_swim_smile.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length snow-white hair with straight bangs and a bright cyan inner color; cyan eyes; thin soft, muted violet ribbon bow in her hair; exactly one pair of big white headphones with cyan accents around her neck; pastel sky-blue and white bikini with cyan trim and a small violet ribbon at the hip; oversized open white zip-up hoodie with long sleeves and a cyan music-note print; white beach sandals; nothing on her wrists. Change only her facial expression to: a small, rare, genuine smile, eyes soft, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding an inflatable white swim ring with cyan stripes under one arm, the other hand giving a small wave. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 17. ribbon_swim_blush：水着：照れ（swim_blush）
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_swim_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_swim_blush.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length snow-white hair with straight bangs and a bright cyan inner color; cyan eyes; thin soft, muted violet ribbon bow in her hair; exactly one pair of big white headphones with cyan accents around her neck; pastel sky-blue and white bikini with cyan trim and a small violet ribbon at the hip; oversized open white zip-up hoodie with long sleeves and a cyan music-note print; white beach sandals; nothing on her wrists. Change only her facial expression to: blushing and looking away, embarrassed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pulling the open hoodie closed in front of her body with both sleeves, turning her face away. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 18. ribbon_swim_surprised：水着：驚き（swim_surprised）
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_swim_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_swim_surprised.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length snow-white hair with straight bangs and a bright cyan inner color; cyan eyes; thin soft, muted violet ribbon bow in her hair; exactly one pair of big white headphones with cyan accents around her neck; pastel sky-blue and white bikini with cyan trim and a small violet ribbon at the hip; oversized open white zip-up hoodie with long sleeves and a cyan music-note print; white beach sandals; nothing on her wrists. Change only her facial expression to: surprised, eyes wide open, lips slightly parted, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: leaning back a little, both sleeve-covered hands raised in front of her chest. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 19. ribbon_chibi：バトル用ちびキャラ（パー）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
@@ -202,7 +242,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same snow-white hair with a cyan inner color and soft, muted violet hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 16. ribbon_tanuki：たぬきゲームの顔
+### 20. ribbon_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_tanuki.png`

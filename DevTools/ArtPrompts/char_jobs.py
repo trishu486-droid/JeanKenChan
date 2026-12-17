@@ -47,11 +47,29 @@ EXTRA = {
 }
 
 
+RUI_SWIM_KEEP = ("short black hair above the collar; light-blue eyes with star-shaped highlights; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it; small silver star earrings; charcoal long-sleeved zip-up rash guard with mint-green zipper and side lines; black knee-length board shorts with mint-green drawstrings; white slides; clearly male, not a girl")
+
 # るい（るんの素顔）は prompts_data にキャラとして無いので、ここで決まりを書く（docs/decisions.md「るい（るんの素顔）の見た目」）
 RUI = dict(
     id="rui", name="るい", full="月島 瑠偉（るんの素顔）", age=20, role="るんの素顔。オフの日のアイドルの変装",
     color=("チャコールと水色", "#3A3F47"), point="るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク。差し色はるんと同じ銀（星のピアス）",
-    pos="his", expressions=[], extras=[], chibi=None,
+    pos="his", expressions=[], chibi=None,
+    # 2026-12-17：海のデート（外で会って正しく答えたあと）。男の水着だけは落ち着かない、女の子のはもう着ない →「どっちでもない、僕の水着」
+    extras=[("水着：海のデート。通常の立ち絵を貼って（swim_normal）",
+             "Edit the attached image. Keep the same person exactly: same gentle but clearly male face, light-blue eyes "
+             "with star-shaped highlights, the one tiny round mole below the eye, short black hair, small silver star "
+             "earrings, body proportions, art style, and full-body framing at the same size. He is a 20-year-old man with a "
+             "slender build. Remove the cap and the mask. Change only his outfit to beachwear: a charcoal long-sleeved "
+             "zip-up rash guard zipped up to the chest, with a mint-green zipper and thin mint-green lines down the sides, "
+             "black knee-length board shorts with mint-green drawstrings, and white slides. Change the pose to standing a "
+             "little shyly, one hand holding the opposite elbow, a soft, slightly nervous smile. No logos, no text. Plain "
+             "solid light gray background."),
+            ("水着：笑顔（swim_smile）", P.expression("his", "a bright, relaxed, happy smile || "
+             "one hand raised in a small wave, the other hand at his side || " + RUI_SWIM_KEEP)),
+            ("水着：照れ（swim_blush）", P.expression("his", "blushing and looking away, embarrassed but happy || "
+             "rubbing the back of his neck with one hand || " + RUI_SWIM_KEEP)),
+            ("水着：驚き（swim_surprised）", P.expression("his", "surprised, eyes wide open || "
+             "both hands raised in front of his chest, leaning back slightly || " + RUI_SWIM_KEEP))],
     pose="standing casually, one hand in the pocket of his hoodie, the other hand lightly touching the brim of his cap.",
     body=("the off-duty, real self of the idol in the third attached image: a gentle-faced but clearly male 20-year-old "
           "with short black hair above the collar, the same light-blue eyes with star-shaped highlights and exactly one "

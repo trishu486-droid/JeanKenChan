@@ -1,0 +1,281 @@
+{
+  "id": "dlg_date_mea_beach",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_surprised",
+      "text": "わ、ほんとに海だ。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "電車で1時間ちょっとだからな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "めあね、海に来るの、はじめてなの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "一度も？"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "子どものころは、お母さんが働いてたし。そのあとは、ずっとおうちとお店。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "だから今日は、全部やるの。泳いで、砂でお城作って、かき氷食べて。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "欲ばりだな。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "着替えてくるね。のぞいちゃだめだよ？"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "のぞかないって。"
+    },
+    {
+      "id": "n10",
+      "timePass": true
+    },
+    {
+      "id": "n11",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "お待たせ。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "お、おう。"
+    },
+    {
+      "id": "n13",
+      "speaker": "mea",
+      "expression": "swim_normal",
+      "text": "なに、その顔。ほら、感想は？"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "……",
+      "choices": [
+        {
+          "text": "似合ってる。かわいいよ",
+          "next": "a",
+          "effects": {
+            "affection": {
+              "mea": 3
+            }
+          }
+        },
+        {
+          "text": "なんか、えっちだな",
+          "next": "b",
+          "effects": {
+            "affection": {
+              "mea": 2
+            }
+          }
+        },
+        {
+          "text": "それより、人けっこういるな",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "speaker": "mea",
+      "expression": "swim_blush",
+      "text": "……ふつうに言われると、困るんだけど。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "感想って言ったの、そっちだろ。"
+    },
+    {
+      "id": "n17",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "うん。じゃあ、もう1回言って。",
+      "next": "m"
+    },
+    {
+      "id": "b",
+      "speaker": "mea",
+      "expression": "swim_surprised",
+      "text": "えっ。"
+    },
+    {
+      "id": "n19",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "お兄さん、顔に全部出てるよ。目、さっきから泳いでるし。"
+    },
+    {
+      "id": "n20",
+      "speaker": "player",
+      "text": "海だからな。"
+    },
+    {
+      "id": "n21",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "なにそれ。ごまかすの、へたすぎ。",
+      "next": "m"
+    },
+    {
+      "id": "c",
+      "speaker": "mea",
+      "expression": "swim_normal",
+      "text": "人の数じゃなくて、めあを見てよ。"
+    },
+    {
+      "id": "n23",
+      "speaker": "player",
+      "text": "見たら、なんか言わなきゃいけないだろ。"
+    },
+    {
+      "id": "n24",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "言えばいいのに。顔には、もう書いてあるよ。",
+      "next": "m"
+    },
+    {
+      "id": "m",
+      "speaker": "player",
+      "text": "……泳ぐぞ。"
+    },
+    {
+      "id": "n26",
+      "speaker": "player",
+      "text": "それ、上のは脱がないのか。"
+    },
+    {
+      "id": "n27",
+      "speaker": "mea",
+      "expression": "swim_normal",
+      "text": "日焼けしたくないの。お店、白いほうがウケるから。"
+    },
+    {
+      "id": "n28",
+      "speaker": "player",
+      "text": "（……それだけ、か？）"
+    },
+    {
+      "id": "n29",
+      "timePass": true
+    },
+    {
+      "id": "n30",
+      "speaker": "mea",
+      "expression": "swim_surprised",
+      "text": "しょっぱい。"
+    },
+    {
+      "id": "n31",
+      "speaker": "player",
+      "text": "そりゃ、海だからな。"
+    },
+    {
+      "id": "n32",
+      "speaker": "mea",
+      "expression": "swim_normal",
+      "text": "波って、顔がないから読めないね。次がどっちから来るか、全然わかんない。"
+    },
+    {
+      "id": "n33",
+      "speaker": "player",
+      "text": "めあにも読めないものがあるんだな。"
+    },
+    {
+      "id": "n34",
+      "speaker": "mea",
+      "expression": "swim_smile",
+      "text": "うん。なんか、うれしい。"
+    },
+    {
+      "id": "n35",
+      "timePass": true
+    },
+    {
+      "id": "n36",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "日、沈んじゃうね。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "n37",
+      "speaker": "player",
+      "text": "帰りの電車、そろそろだな。"
+    },
+    {
+      "id": "n38",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "砂のお城、波に持ってかれちゃった。"
+    },
+    {
+      "id": "n39",
+      "speaker": "player",
+      "text": "3回作って、3回ともな。"
+    },
+    {
+      "id": "n40",
+      "speaker": "mea",
+      "expression": "casual_eyesclosed",
+      "text": "でも、全部やったよ。泳いだし、お城作ったし、かき氷も食べた。"
+    },
+    {
+      "id": "n41",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "ねえ、お兄さん。"
+    },
+    {
+      "id": "n42",
+      "speaker": "player",
+      "text": "ん？"
+    },
+    {
+      "id": "n43",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "また、連れてきてくれる？"
+    },
+    {
+      "id": "n44",
+      "speaker": "player",
+      "text": "ああ。今度は、波の来ないとこにお城を作ろう。"
+    },
+    {
+      "id": "n45",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。約束ね。"
+    }
+  ]
+}

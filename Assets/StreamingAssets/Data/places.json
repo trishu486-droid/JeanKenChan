@@ -36,6 +36,12 @@
     "dateOnly": true
   },
   {
+    "id": "beach",
+    "name": "海",
+    "gain": {},
+    "dateOnly": true
+  },
+  {
     "id": "gym_bench",
     "staminaCost": 30,
     "name": "ベンチプレス",

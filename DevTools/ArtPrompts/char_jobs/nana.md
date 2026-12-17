@@ -48,7 +48,7 @@ OK。DevTools/ArtPrompts/char_jobs/nana.md で、out の絵がまだ無い番号
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（19枚）
+## 表（23枚）
 
 ### 1. nana_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -179,7 +179,47 @@ Edit the attached image. Keep the same character exactly: same face, amber eyes,
 Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown side ponytail with the big cherry-red scrunchie, body proportions, art style, and full-body framing at the same size. Remove the sunflower hair clip. Change only her outfit to a handmade cosplay costume of an original magical-girl heroine whose motif is a single bright star: a short white dress with a pale-lavender layered skirt, puffed short sleeves, a big star-shaped yellow felt brooch at the chest, small hand-sewn yellow felt stars along the hem (a little uneven, clearly homemade), a short lavender cape tied at the neck with a ribbon, white knee socks and white canvas sneakers, and a small star hair clip next to the scrunchie. A few visible safety pins and slightly uneven seams show she made it herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.
 ```
 
-### 13. nana_hospital_smile：入院着：笑顔（hospital_smile）
+### 13. nana_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
+
+- refs: `Art/Source/characters_v2/nana/nana_normal.png`
+- out: `Art/Source/characters_v2/nana/nana_swim_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, hair color, hair accessories, body proportions, art style, and full-body framing at the same size. She is an adult woman in her twenties. Change only her outfit to a cute, tasteful swimsuit for a day at the beach (stylish and attractive, not overly revealing, like a summer outfit in a commercial dating sim): a sunny-yellow and white gingham bikini with small ruffles along the edges (matching her usual blouse) and cherry-red string ties at the hips; a thin gold anklet; white beach sandals. Keep the light brown side ponytail with the big cherry-red scrunchie, the single small sunflower hair clip, and the thin white plastic hospital ID wristband on her left wrist. A delicate, fair complexion. Change the pose to jumping lightly toward the viewer with one arm raised high and the other making a peace sign (scissors), a big grin showing her small fang. No logos, no text, not based on any real brand. Plain solid light gray background.
+```
+
+### 14. nana_swim_smile：水着：笑顔（swim_smile）
+
+- refs: `Art/Source/characters_v2/nana/nana_swim_normal.png`
+- out: `Art/Source/characters_v2/nana/nana_swim_smile.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; sunny-yellow and white gingham ruffled bikini with cherry-red string ties; thin gold anklet; white beach sandals; thin white hospital wristband on her left wrist. Change only her facial expression to: a bright, happy grin showing her small fang, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: thrusting a big peace sign (scissors) toward the viewer, leaning forward. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 15. nana_swim_blush：水着：照れ（swim_blush）
+
+- refs: `Art/Source/characters_v2/nana/nana_swim_normal.png`
+- out: `Art/Source/characters_v2/nana/nana_swim_blush.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; sunny-yellow and white gingham ruffled bikini with cherry-red string ties; thin gold anklet; white beach sandals; thin white hospital wristband on her left wrist. Change only her facial expression to: blushing, laughing it off, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of her head with one hand, the other hand on her hip. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 16. nana_swim_surprised：水着：驚き（swim_surprised）
+
+- refs: `Art/Source/characters_v2/nana/nana_swim_normal.png`
+- out: `Art/Source/characters_v2/nana/nana_swim_surprised.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; sunny-yellow and white gingham ruffled bikini with cherry-red string ties; thin gold anklet; white beach sandals; thin white hospital wristband on her left wrist. Change only her facial expression to: surprised, eyes wide open, mouth open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both arms raised in surprise, standing on her toes, as if cold water just touched her feet. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 17. nana_hospital_smile：入院着：笑顔（hospital_smile）
 
 - refs: `Art/Source/characters_v2/nana/nana_hospital_normal.png`
 - out: `Art/Source/characters_v2/nana/nana_hospital_smile.png`
@@ -189,7 +229,7 @@ Edit the attached image. Keep the same character exactly: same face, amber eyes,
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and no sunflower clip; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: a bright, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: making a small peace sign (scissors) beside her face. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 14. nana_hospital_serious：入院着：真剣（hospital_serious）
+### 18. nana_hospital_serious：入院着：真剣（hospital_serious）
 
 - refs: `Art/Source/characters_v2/nana/nana_hospital_normal.png`
 - out: `Art/Source/characters_v2/nana/nana_hospital_serious.png`
@@ -199,7 +239,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and no sunflower clip; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: serious and determined, a focused gaze, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding out her fist toward the viewer as a challenge, ready to play rock-paper-scissors. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 15. nana_hospital_tearsmile：入院着：泣き笑い（hospital_tearsmile）
+### 19. nana_hospital_tearsmile：入院着：泣き笑い（hospital_tearsmile）
 
 - refs: `Art/Source/characters_v2/nana/nana_hospital_normal.png`
 - out: `Art/Source/characters_v2/nana/nana_hospital_tearsmile.png`
@@ -209,7 +249,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and no sunflower clip; small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist. Change only her facial expression to: crying, but smiling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, the other hand making a small peace sign. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 16. nana_spika_normal：すぴかの衣装：ふつう（spika_normal）
+### 20. nana_spika_normal：すぴかの衣装：ふつう（spika_normal）
 
 - refs: `Art/Source/characters_v2/nana/nana_spika_smile.png`
 - out: `Art/Source/characters_v2/nana/nana_spika_normal.png`
@@ -219,7 +259,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a small star hair clip, no sunflower clip; small fang; the handmade star costume: short white dress, pale-lavender layered skirt, yellow felt star brooch, uneven felt stars on the hem, short lavender cape, white knee socks, white canvas sneakers; thin white hospital wristband on her left wrist. Change only her facial expression to: a nervous little smile, waiting for an opinion, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: standing with both hands holding the edge of her cape in front of her, peeking up at the viewer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 17. nana_spika_blush：すぴかの衣装：照れ（spika_blush）
+### 21. nana_spika_blush：すぴかの衣装：照れ（spika_blush）
 
 - refs: `Art/Source/characters_v2/nana/nana_spika_smile.png`
 - out: `Art/Source/characters_v2/nana/nana_spika_blush.png`
@@ -229,7 +269,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a small star hair clip, no sunflower clip; small fang; the handmade star costume: short white dress, pale-lavender layered skirt, yellow felt star brooch, uneven felt stars on the hem, short lavender cape, white knee socks, white canvas sneakers; thin white hospital wristband on her left wrist. Change only her facial expression to: blushing deeply, happy and embarrassed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of her head, laughing it off, the cape hanging down. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 18. nana_chibi：バトル用ちびキャラ（チョキ）
+### 22. nana_chibi：バトル用ちびキャラ（チョキ）
 
 - refs: `Art/Source/characters_v2/nana/nana_normal.png`
 - out: `Art/Source/characters_v2/nana/nana_chibi.png`
@@ -240,7 +280,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same light brown side ponytail with the cherry-red scrunchie and one sunflower clip, the same yellow gingham short-sleeved blouse and white shorts, and the white wristband on her left wrist. Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 19. nana_tanuki：たぬきゲームの顔
+### 23. nana_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/nana/nana_chibi.png`
 - out: `Art/Source/characters_v2/nana/nana_tanuki.png`

@@ -48,7 +48,7 @@ OK。DevTools/ArtPrompts/char_jobs/inoue.md で、out の絵がまだ無い番�
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（17枚）
+## 表（21枚）
 
 ### 1. inoue_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -209,7 +209,47 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: flustered and surprised, eyes wide, as if she realized she said something wrong.
 ```
 
-### 16. inoue_chibi：バトル用ちびキャラ（グー）
+### 16. inoue_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_swim_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, hair color, hair accessories, body proportions, art style, and full-body framing at the same size. She is an adult woman in her twenties. Change only her outfit to a cute, tasteful swimsuit for a day at the beach (stylish and attractive, not overly revealing, like a summer outfit in a commercial dating sim): a simple, elegant navy halter-neck one-piece swimsuit with a thin deep forest-green line along the neckline, worn under a thin white button-up beach shirt that is open at the front with the sleeves rolled up to the elbows; navy flip-flops. Keep her large round black-rimmed glasses and the thin deep forest-green hairpin. In one hand she holds a small white tube of sunscreen (no text on it). Change the pose to standing coolly with her weight on one leg, the free hand pushing up her glasses, a dry, slightly unimpressed look. No logos, no text, not based on any real brand. Plain solid light gray background.
+```
+
+### 17. inoue_swim_smile：水着：笑顔（swim_smile）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_swim_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_swim_smile.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy halter-neck one-piece swimsuit with a thin deep forest-green line; thin white beach shirt worn open with rolled sleeves; navy flip-flops; a small white tube of sunscreen with no text. Change only her facial expression to: a small, quiet, satisfied smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding the sunscreen tube against her chest with both hands. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 18. inoue_swim_blush：水着：照れ（swim_blush）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_swim_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_swim_blush.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy halter-neck one-piece swimsuit with a thin deep forest-green line; thin white beach shirt worn open with rolled sleeves; navy flip-flops; a small white tube of sunscreen with no text. Change only her facial expression to: blushing, looking away, trying to stay composed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pushing up her glasses with one finger to hide her face, the other arm crossed under it. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 19. inoue_swim_surprised：水着：驚き（swim_surprised）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_swim_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_swim_surprised.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy halter-neck one-piece swimsuit with a thin deep forest-green line; thin white beach shirt worn open with rolled sleeves; navy flip-flops; a small white tube of sunscreen with no text. Change only her facial expression to: eyes wide behind her glasses, caught off guard, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand raised to her chest, leaning back slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 20. inoue_chibi：バトル用ちびキャラ（グー）
 
 - refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
 - out: `Art/Source/characters_v2/inoue/inoue_chibi.png`
@@ -220,7 +260,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan and deep forest-green ribbon tie, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 17. inoue_tanuki：たぬきゲームの顔
+### 21. inoue_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/inoue/inoue_chibi.png`
 - out: `Art/Source/characters_v2/inoue/inoue_tanuki.png`
