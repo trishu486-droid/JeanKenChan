@@ -60,7 +60,7 @@ nana smile: {player}くん、ペンライト売ってる。
 player: 買うのか。今日はライブないぞ。
 nana smile: 練習するの。いつか本番で、ちゃんと振れるように。
 player: 何色にするんだ。
-nana normal: るんの色。ピンク。
+nana normal: るんの色。ミントグリーン。
 nana smile: 見て。光った。
 
 === nana_15 ガチャのダブり

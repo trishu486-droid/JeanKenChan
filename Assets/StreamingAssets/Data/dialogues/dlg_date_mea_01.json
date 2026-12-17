@@ -78,6 +78,11 @@
       "speaker": "mea",
       "expression": "casual_smile",
       "text": "今日の宿題ね。明日、駅で10人見てきて。"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "宿題まであるのかよ。……分かった、やってみる。"
     }
   ]
 }

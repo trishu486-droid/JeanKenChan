@@ -29,7 +29,18 @@
       "id": "r5",
       "speaker": "mea",
       "text": "一人じゃ、つまんないよ。",
-      "expression": "casual_smile",
+      "expression": "casual_smile"
+    },
+    {
+      "id": "r6",
+      "speaker": "player",
+      "text": "じゃあ、次も俺と一緒だな。"
+    },
+    {
+      "id": "r7",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "……え。あ、うん。そうする。",
       "end": true
     }
   ]

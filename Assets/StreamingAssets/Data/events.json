@@ -4476,6 +4476,31 @@
     }
   },
   {
+    "id": "ev_mea_ask_aki",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "before",
+    "dayMin": 37,
+    "dayMax": 50,
+    "conditions": {
+      "flagsRequired": [
+        "mea_grounded"
+      ],
+      "flagsForbidden": [
+        "mea_aki_asked",
+        "mea_rescued"
+      ],
+      "affectionMin": null
+    },
+    "priority": 650,
+    "dialogueId": "dlg_mea_ask_aki",
+    "effects": {
+      "setFlags": [
+        "mea_aki_asked"
+      ]
+    }
+  },
+  {
     "id": "ev_mea_noanswer",
     "type": "romance",
     "heroine": "mea",
@@ -4507,7 +4532,7 @@
     "dayMax": 60,
     "conditions": {
       "flagsRequired": [
-        "mea_grounded"
+        "mea_aki_asked"
       ],
       "flagsForbidden": [
         "mea_suzu"
