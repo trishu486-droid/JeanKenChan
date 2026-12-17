@@ -121,6 +121,8 @@ namespace JeanKenChan.Tests
             NextDay(session, 38);
             Assert.That(InviteEvent(session.ReadyToAct()), Is.EqualTo("ev_mea_noanswer"), "外出禁止のあいだは電話に出ない");
 
+            NextDay(session, 39);
+            Assert.That(session.ReadyToAct().ChooseArea("street_square").Result.Event.Id, Is.EqualTo("ev_mea_ask_aki"), "駅前広場で、あきに相談する");
             NextDay(session, 40);
             Assert.That(session.ReadyToAct().ChooseArea("street_square").Result.Event.Id, Is.EqualTo("ev_mea_suzu"));
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_mea_rescue"), "その夜に屋敷へ");

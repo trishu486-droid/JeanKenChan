@@ -4,20 +4,14 @@
     {
       "id": "k1",
       "speaker": "player",
-      "background": "room",
-      "text": "昨日のめあの電話、まだ耳に残ってる。……あの音、なんだったんだ。"
+      "background": "street_square",
+      "text": "いたいた。あき！"
     },
     {
-      "id": "g8",
-      "speaker": "player",
-      "text": "あきに、相談してみるか。",
-      "call": "aki"
-    },
-    {
-      "id": "g9",
+      "id": "k2",
       "speaker": "aki",
-      "text": "おう、どうした。",
-      "expression": "normal"
+      "expression": "normal",
+      "text": "おう。どうした、そんな顔して。"
     },
     {
       "id": "g10",

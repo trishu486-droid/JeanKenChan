@@ -4479,9 +4479,9 @@
     "id": "ev_mea_ask_aki",
     "type": "romance",
     "heroine": "mea",
-    "timing": "before",
-    "dayMin": 37,
-    "dayMax": 50,
+    "place": "street_square",
+    "dayMin": 36,
+    "dayMax": 60,
     "conditions": {
       "flagsRequired": [
         "mea_grounded"
@@ -4492,12 +4492,13 @@
       ],
       "affectionMin": null
     },
-    "priority": 650,
+    "priority": 140,
     "dialogueId": "dlg_mea_ask_aki",
     "effects": {
       "setFlags": [
         "mea_aki_asked"
-      ]
+      ],
+      "stamina": -5
     }
   },
   {
