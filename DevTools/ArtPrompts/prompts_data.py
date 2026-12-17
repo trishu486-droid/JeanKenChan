@@ -1,13 +1,19 @@
 """絵の生成プロンプトの原本。ここを直して build.py を実行すると、仕様書とページの両方に反映される。"""
 
-STYLE = ("Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). "
-         "Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright "
-         "sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair "
-         "and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads "
-         "tall. Not chibi, not semi-realistic.")
+# 2026-12-17：本人「イメージ自体を変えないとね」「今っぽい絵の方がいい」。2015年以降の主流のギャルゲーの絵柄に寄せた
+# （線が細い・色の線・パステル寄り・目のハイライトが多い・髪の透け感）。実在の作品やキャラの名前は入れない
+STYLE = ("Modern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims "
+         "(bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy "
+         "black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy "
+         "eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn "
+         "in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. "
+         "Soft cel shading blended with a light airbrushed glow and a subtle rim light. Slender, youthful adult proportions, about 6 heads "
+         "tall. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned "
+         "anime look.")
 
 # 性別ごとに足す一文（STYLE のあとに入る）
-HER_STYLE = "Cute and feminine: long eyelashes, a small nose and mouth, a soft blush on the cheeks."
+HER_STYLE = ("Cute and feminine: long, fine eyelashes, a tiny nose and small mouth, a soft pink blush on the cheeks, "
+             "and a gentle, lively expression.")
 HIS_STYLE = ("Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural "
              "eyebrows, no makeup, no blush.")
 

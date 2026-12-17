@@ -18,7 +18,8 @@
 - **1枚目（通常の立ち絵）ができたら、いったん止まって本人に見せる。** 本人がよいと言ってから残りを作る
 - できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）
 - 今の絵（`old`）は見本として見るだけ。上書きしない
-- 顔・髪・服・色が通常の立ち絵とずれたり、手や足がくずれたら作り直す
+- 絵柄は今の絵とわざと変える（今っぽいギャルゲーの絵。線が細く、色がやわらかく、目のハイライトが多い）。今の絵は髪型・服・色の見本
+- 2枚目からは、顔・髪・服・色が新しい通常の立ち絵とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
 ## 表（17枚）
@@ -31,9 +32,9 @@
 - メモ：いちばん大事な1枚。できたら、ほかを作る前に止まって本人に見せる
 
 ```
-Redraw the character in the attached image as a brand-new, high-quality illustration. Keep the same character design exactly (face, hairstyle, eye color, outfit, accessories and colors), but draw it fresh with cleaner lines, better anatomy and more appealing shading. Do not trace or copy the old picture's flaws.
+Use the attached image only as a reference for this character's design: hairstyle, outfit, accessories and colors. Redraw her completely from scratch in the new art style described below. Do not keep the old picture's art style, line weight, shading or face; this must look like a different, more modern artist drew it.
 
-Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Cute and feminine: long eyelashes, a small nose and mouth, a soft blush on the cheeks.
+Modern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims (bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. Soft cel shading blended with a light airbrushed glow and a subtle rim light. Slender, youthful adult proportions, about 6 heads tall. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned anime look. Cute and feminine: long, fine eyelashes, a tiny nose and small mouth, a soft pink blush on the cheeks, and a gentle, lively expression.
 
 Full-body standing illustration of an original visual novel character, facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding a notebook against her chest.
 

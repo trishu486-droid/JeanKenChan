@@ -50,10 +50,11 @@ def jobs_for(cid):
 
     # 1. 通常の立ち絵：今の絵は見た目の見本。絵柄はプロンプトの STYLE で新しく描く
     base = P.character_prompt(c["pose"], c["body"], base=True, pos=c["pos"])
-    redraw = ("Redraw the character in the attached image as a brand-new, high-quality illustration. Keep the same "
-              "character design exactly (face, hairstyle, eye color, outfit, accessories and colors), but draw it "
-              "fresh with cleaner lines, better anatomy and more appealing shading. Do not trace or copy the old "
-              "picture's flaws.\n\n")
+    # 2026-12-17：絵柄そのものを今っぽいギャルゲー絵に変える。今の絵は見た目（髪型・服・色）の見本だけにする
+    redraw = ("Use the attached image only as a reference for this character's design: hairstyle, outfit, accessories "
+              "and colors. Redraw her completely from scratch in the new art style described below. Do not keep the "
+              "old picture's art style, line weight, shading or face; this must look like a different, more modern "
+              "artist drew it.\n\n")
     add("normal", "通常の立ち絵（ほかの絵は全部これを元にする）", [src + cid + "_normal.png"], redraw + base,
         "いちばん大事な1枚。できたら、ほかを作る前に止まって本人に見せる")
     new_normal = out + cid + "_normal.png"
@@ -113,7 +114,7 @@ def main():
         "- **1枚目（通常の立ち絵）ができたら、いったん止まって本人に見せる。** 本人がよいと言ってから残りを作る",
         "- できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）",
         "- 今の絵（`old`）は見本として見るだけ。上書きしない",
-        "- 顔・髪・服・色が通常の立ち絵とずれたり、手や足がくずれたら作り直す",
+        "- 絵柄は今の絵とわざと変える（今っぽいギャルゲーの絵。線が細く、色がやわらかく、目のハイライトが多い）。今の絵は髪型・服・色の見本\n- 2枚目からは、顔・髪・服・色が新しい通常の立ち絵とずれたり、手や足がくずれたら作り直す",
         "- ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない",
         "",
         "## 表（" + str(len(jobs)) + "枚）",
