@@ -4479,7 +4479,6 @@
     "id": "ev_mea_ask_aki",
     "type": "romance",
     "heroine": "mea",
-    "place": "street_square",
     "dayMin": 36,
     "dayMax": 60,
     "conditions": {

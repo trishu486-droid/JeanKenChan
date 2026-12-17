@@ -4,14 +4,14 @@
     {
       "id": "k1",
       "speaker": "player",
-      "background": "street_square",
-      "text": "いたいた。あき！"
+      "text": "あきに、かけてみるか。",
+      "call": "aki"
     },
     {
       "id": "k2",
       "speaker": "aki",
       "expression": "normal",
-      "text": "おう。どうした、そんな顔して。"
+      "text": "おう、どうした。"
     },
     {
       "id": "g10",
