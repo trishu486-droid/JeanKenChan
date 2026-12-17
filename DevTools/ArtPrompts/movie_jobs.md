@@ -5,7 +5,7 @@
 1枚ごとのコードの枠を、そのまま Dots などの AI に貼る。参考の絵は GitHub のパスで書いてあるので、絵を貼らなくてよい。
 `Art/Source/movie/...` の参考の絵は、前の行で作った絵。リポジトリに無いときは、その絵だけ貼る。
 
-## run_live / k1：① 一枚絵：暗い客席にひとり（引き）
+## run_live / k1：① 一枚絵：暗い客席、ペンライトを1本持って（引き）
 
 保存先：`Art/Source/movie/run_live/k1.png`
 
@@ -17,7 +17,7 @@ Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep the same place as the attached background picture: the same small underground live house, the same stage, speakers and railings. Now all the colored stage lights are off and the room is dark. Only one soft white spotlight falls on the empty microphone stand in the center of the stage, with dust floating in the beam and a little haze. In the middle of the dark, empty floor, the hero stands alone, seen from behind as a dark silhouette, looking up at the stage. Nobody is on the stage yet. Quiet and tense.
+Keep the same place as the attached background picture, but make it feel small and cozy: a tiny underground live house for about fifty people, the stage close to the audience floor. All the stage lights are off and the room is dark, only one soft white spotlight falls on the empty microphone stand in the center of the stage, with dust floating in the beam. The hero from the second attached image stands alone in the center of the floor, only a few steps from the stage, seen from behind and slightly to the side, holding one unlit penlight (glow stick) in his hand. Nobody is on the stage yet. Quiet and expectant, not scary: the room should feel like a beloved little venue, not an abandoned warehouse.
 ```
 
 ## run_live / k2a：②-1 一枚絵：マイクを握って、息を吸う（寄り・始まり）
@@ -34,7 +34,7 @@ A breathtaking key frame from a high-budget theatrical anime film, used as an ev
 A close-up from the front, slightly low, of the idol from the attached image on a small dark stage, under a single soft white spotlight from above, the background almost black with a little haze. Same long light-blue twin tails, star hair clips, idol stage costume, and the same tiny dot mole below the eye as in the picture. She grips the microphone on the stand with both hands, eyes closed, shoulders raised a little, as if taking a deep breath before singing. No idol smile, no wink: her mouth is closed. Nervous but determined.
 ```
 
-## run_live / k2b：②-2 一枚絵：肩の力が抜けて、歌い出す（寄り・終わり）
+## run_live / k2b：②-2 一枚絵：歌い出すと、照明が点く（寄り・終わり）
 
 保存先：`Art/Source/movie/run_live/k2b.png`
 
@@ -46,7 +46,7 @@ Give me the finished image as a 16:9 PNG named k2b.png. Do not change anything i
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep everything the same as the attached first picture: same place, same framing, same lighting, same face, hair and costume. Only change: her shoulders have relaxed and dropped, her eyes are half open and soft, and her lips are slightly parted as she begins to sing gently into the microphone. A calm, peaceful face.
+Keep everything the same as the attached first picture: same framing, same face, hair and costume. Changes: her shoulders have relaxed, her eyes are half open and soft, and her lips are parted as she sings. Behind her, the stage lights have come on in soft pastel light blue and pink, glowing through the haze, with small sparkles of light. Warm and beautiful.
 ```
 
 ## run_live / k3：観客ひとりの引退ライブ（るん）
@@ -56,16 +56,15 @@ Keep everything the same as the attached first picture: same place, same framing
 ```
 Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/run/run_normal.png
-2. Art/Source/movie/run_live/k1.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
-3. Assets/Art/Characters/player/player_normal.png
+2. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in the repository.
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-A small underground live house, completely empty, the floor dark. On the stage, under a single soft white spotlight with dust floating in the beam, the idol from the attached image, in her full pastel blue and white idol stage costume and long light-blue twin tails, sings into a microphone with her eyes closed. In the middle of the empty floor, the hero stands alone, seen from behind, the only audience. Quiet, intimate and beautiful.
+A small, cozy underground live house for about fifty people, empty except for two people. On the low stage, the idol from the first attached image, in her full pastel blue and white idol stage costume and long light-blue twin tails, sings into a microphone with her eyes closed, swaying gently. Soft pastel light-blue and pink stage lights glow through the haze with small sparkles of light. In the center of the floor, only a few steps from the stage, the hero from the second attached image stands alone, seen from behind, raising one glowing light-blue penlight. Warm, intimate and beautiful: the only fan at her last concert.
 ```
 
-## run_live / k4：④ 一枚絵：歌い終わって、照明が落ちる（終わり）
+## run_live / k4：④ 一枚絵：歌い終わって、主人公にだけ笑う（終わり）
 
 保存先：`Art/Source/movie/run_live/k4.png`
 
@@ -76,7 +75,7 @@ Give me the finished image as a 16:9 PNG named k4.png. Do not change anything in
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep everything the same as the attached picture: same place, same framing, same people. Only change: the song is over. The white spotlight is off; the stage is lit only by a very faint, dim blue light. The idol on the stage has lowered the microphone and bows her head slightly, catching her breath. The hero still stands alone in the dark floor, seen from behind. Quiet afterglow.
+Keep everything the same as the attached picture: same place, same framing, same people, the same pastel light-blue and pink stage lights, a little softer now. Only change: the song is over. The idol on the stage has lowered the microphone, opened her eyes and looks straight at the hero with a small, shy, happy smile, slightly teary, bowing her head just a little. The hero lowers his glowing penlight.
 ```
 
 ## ribbon_found / k1：① 一枚絵：土手の階段を駆け上がる足（寄り）

@@ -24,7 +24,7 @@ MOVIES = {
         "mv_rui_k1": [BG + "live_house.png", PLAYER],
         "mv_rui_k2a": [CH + "run/run_normal.png"],
         "mv_rui_k2b": ["k2a", CH + "run/run_normal.png"],
-        "cg_run_private_live": [CH + "run/run_normal.png", "k1", PLAYER],
+        "cg_run_private_live": [CH + "run/run_normal.png", PLAYER],
         "mv_rui_k4": ["k3"],
     },
     "ribbon_found": {
