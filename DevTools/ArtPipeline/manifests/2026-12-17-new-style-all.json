@@ -275,8 +275,8 @@
  ],
  "keepEnclosed": [
   "tanuki",
-  "ribbon_chibi",
-  "run_chibi"
+  "chibi",
+  "alien"
  ],
  "enclosedMinArea": {
   "ribbon": 6000,

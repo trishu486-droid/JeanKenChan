@@ -42,7 +42,7 @@ FAR = 70
 ENCLOSED_NEAR = 4
 # tightBackground のキャラで、外からつながる背景とみなす色の差（白いパーカーや水色の髪に穴があかないように）
 TIGHT_NEAR = 8
-TIGHT_GROW = 30
+TIGHT_GROW = 0
 # trimVariants で残す透明な余白
 TRIM_MARGIN = 8
 ENCLOSED_MIN_AREA = 800
@@ -75,9 +75,11 @@ def cutout(src, remove_enclosed=True, flood_near=NEAR, enclosed_min_area=ENCLOSE
     labels, _ = ndimage.label(near)
     edge_labels = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     background = np.isin(labels, edge_labels[edge_labels > 0])
-    if flood_near < NEAR:
+    if flood_near < NEAR and TIGHT_GROW:
         # 狭くしたぶん、キャラのまわりのぼんやりした明るいもや（AI の絵に多い）が残る。
-        # ふちから TIGHT_GROW ピクセルまでだけ、NEAR まで背景を広げる（服の奥までは入らない）
+        # ふちから TIGHT_GROW ピクセルまでだけ、NEAR まで背景を広げる。
+        # 2026-12-17：30 にしたら、りぼんの水色パーカーの袖・白いかばんのふちまで消えた（本人が PC で確認）。
+        # 欠けるよりもやが少し残るほうがよいので 0（広げない）にした
         background = ndimage.binary_dilation(background, iterations=TIGHT_GROW, mask=dist < NEAR)
 
     # 閉じたすき間：とても背景に近い色の、ある程度大きなかたまり
