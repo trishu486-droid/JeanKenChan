@@ -5,7 +5,7 @@
       "id": "n1",
       "speaker": "nana",
       "expression": "smile",
-      "text": "お兄さん、見て。すぴかのガチャ。",
+      "text": "{player}くん、見て。すぴかのガチャ。",
       "background": "anime_shop"
     },
     {
@@ -51,7 +51,7 @@
       "id": "n9",
       "speaker": "nana",
       "expression": "smile",
-      "text": "これ、お兄さんにあげる。"
+      "text": "これ、{player}くんにあげる。"
     },
     {
       "id": "n10",

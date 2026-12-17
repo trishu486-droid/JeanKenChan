@@ -131,7 +131,13 @@
       "id": "g7",
       "speaker": "inoue",
       "expression": "serious",
-      "text": "この手、まだ覚えてるかな。",
+      "text": "この手、まだ覚えてるかな。"
+    },
+    {
+      "id": "g8",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "……ありがと、{player}。",
       "end": true
     }
   ]

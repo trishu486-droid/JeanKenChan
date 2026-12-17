@@ -27,13 +27,13 @@
       "id": "a11",
       "speaker": "ribbon",
       "expression": "angry",
-      "text": "じゃあ、あなたは。"
+      "text": "じゃあ、おにーさんは。"
     },
     {
       "id": "a12",
       "speaker": "ribbon",
       "expression": "angry",
-      "text": "あなたは、なんでそこまでジャンブレやってるの。"
+      "text": "おにーさんは、なんでそこまでジャンブレやってるの。"
     },
     {
       "id": "a13",
@@ -309,7 +309,18 @@
       "id": "r20",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "おにーさんは、ジャンブレで。お互い、絶対に優勝ね。"
+      "text": "{player}は、ジャンブレで。お互い、絶対に優勝ね。"
+    },
+    {
+      "id": "r20b",
+      "speaker": "player",
+      "text": "……今、名前。"
+    },
+    {
+      "id": "r20c",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "約束だから。"
     },
     {
       "id": "r21",

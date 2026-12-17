@@ -5,7 +5,7 @@
       "id": "n1",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "お兄さん、ちょっと目つぶってて。",
+      "text": "{player}くん、ちょっと目つぶってて。",
       "background": "hospital_room",
       "music": "date"
     },
@@ -78,7 +78,7 @@
       "id": "n14",
       "speaker": "nana",
       "expression": "spika_blush",
-      "text": "子どもたちより先に、お兄さんに見せたの。それは、ほんと。"
+      "text": "子どもたちより先に、{player}くんに見せたの。それは、ほんと。"
     }
   ]
 }

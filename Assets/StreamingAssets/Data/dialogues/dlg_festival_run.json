@@ -5,7 +5,7 @@
       "id": "a1",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……人、多いね。",
+      "text": "人、多いね。はぐれないでよ？",
       "background": "festival"
     },
     {
@@ -17,7 +17,7 @@
       "id": "a3",
       "speaker": "rui",
       "expression": "normal",
-      "text": "平気。慣れてる。"
+      "text": "平気だよ。こういうの、慣れてるから。"
     },
     {
       "id": "a4",
@@ -38,7 +38,7 @@
       "id": "a7",
       "speaker": "rui",
       "expression": "smile",
-      "text": "焼きそば、半分こ。"
+      "text": "焼きそば、半分こしよっか。"
     },
     {
       "id": "a7b",
@@ -48,7 +48,7 @@
     {
       "id": "a7c",
       "speaker": "rui",
-      "text": "気のせい。",
+      "text": "気のせいだよ。ほら、冷めちゃう。",
       "expression": "smile"
     },
     {
@@ -109,7 +109,7 @@
       "id": "a10",
       "speaker": "rui",
       "expression": "surprised",
-      "text": "……なんでもない。ほら、花火。"
+      "text": "ううん、なんでもない。あ、ほら。花火、始まるよ。"
     }
   ]
 }

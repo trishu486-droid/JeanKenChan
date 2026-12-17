@@ -50,7 +50,7 @@
       "id": "n9",
       "speaker": "rui",
       "expression": "normal",
-      "text": "……せまいね。"
+      "text": "せまいね。ちょっと、落ち着かないかも。"
     },
     {
       "id": "n10",
@@ -61,7 +61,7 @@
       "id": "n11",
       "speaker": "rui",
       "expression": "normal",
-      "text": "ごめん。"
+      "text": "ごめんね。"
     },
     {
       "id": "n12",
@@ -89,7 +89,7 @@
       "id": "n16",
       "speaker": "rui",
       "expression": "smile",
-      "text": "……君だけの、ステージ。"
+      "text": "……{player}くんだけの、ステージ。"
     },
     {
       "id": "n17",

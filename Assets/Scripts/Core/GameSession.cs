@@ -616,7 +616,7 @@ namespace JeanKenChan.Core
             }
 
             var spot = date.Spot(placeId);
-            if (spot == null || !spot.IsAvailable(Progress))
+            if (spot == null || !spot.IsAvailable(Progress, heroineId))
             {
                 throw new InvalidOperationException(placeId + " は " + heroineId + " とのデートで今は選べません。");
             }
@@ -766,7 +766,7 @@ namespace JeanKenChan.Core
             var spots = new List<DateSpot>();
             foreach (var spot in date.Spots)
             {
-                if (spot.IsAvailable(Progress))
+                if (spot.IsAvailable(Progress, date.Heroine))
                 {
                     spots.Add(spot);
                 }

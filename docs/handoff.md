@@ -922,6 +922,14 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 立ち絵は作り直し中（characters_v2）。表情をまとめて作るときに、バトルで使う表情（`normal`・`grin`・`angry`・`serious`・`sweat`・`smile`・`sad` など。`Core/Battle/BattleBarks.cs` の `DefaultFaces`）をそろえると、ひとことの顔が豊かになる。絵が無い表情は自動で次の候補（最後は `normal`）になるので、絵が来るまでも動く
 - 確かめてほしいこと：ヤンキー（プロローグ）・野良試合の連戦・宇宙人（カタカナ）・ワフワフさん（`blank` の顔）でバトルして、顔とひとことが出ること、出すぎ・少なすぎでないこと。感想は本人に見てもらう
 
+### 73. デートの行き先に「海」（2026-12-17。クラウド側。データと Core はできた。絵はまだ）
+- 本人が決めたこと：好感度60以上で、デートの行き先に「海」が出る。行けるのは1人につき1回だけ
+- **データ**（入れた）：places.json に `beach`（海。`dateOnly`）。dates.json の5人に `{ "place": "beach", "affectionMin": 60, "forbiddenFlags": ["beach_<子>"] }`（るいは `run_good` も要る）。イベントは `ev_date_<子>_beach`（なーちゃんは入院の前 `ev_date_nana_beach` と後 `ev_date_nana_beach2`）。台本は `DevTools/DateSubs/<子>.txt` の最後
+- **Core**（入れた。テスト `DateTests.海は好感度60から選べて_一度行くともう出ない`）：`DateSpot` に `AffectionMin` と `ForbiddenFlags`。`IsAvailable(progress, heroineId)` で好感度を見る
+- **PC 側でしてほしいこと**：新しい会話6本（`dlg_date_*_beach*.json`）の .meta を作る。行き先の選択肢に「海」が出るときのアイコンや絵があれば足す
+- **絵はまだ**：背景 `beach`・`beach_evening` はプロンプトだけ（今は河原 `riverbank`・`riverbank_night` で代わりに出している。`DevTools/DateSubs/bg_needed.md`）。水着の立ち絵 `<子>_swim_normal`・`swim_smile`・`swim_blush`・`swim_surprised` は char_jobs の仕事表に足した。絵が来るまでは、`normal` の立ち絵が出る（めあはメイド服になる）
+- 確かめてほしいこと：好感度59では海が出ず、60で出ること。海に行った次の日から、その子の行き先に海が出ないこと
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

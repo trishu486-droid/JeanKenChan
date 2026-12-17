@@ -787,6 +787,8 @@ namespace JeanKenChan.Core.Data
                     Exp = JsonFields.OptionalInt(spotJson, "exp", itemPath, DefaultDateExp),
                     Stamina = JsonFields.OptionalInt(spotJson, "stamina", itemPath, DefaultDateStamina),
                     RequiredFlags = JsonFields.StringList(spotJson, "requiredFlags", itemPath),
+                    ForbiddenFlags = JsonFields.StringList(spotJson, "forbiddenFlags", itemPath),
+                    AffectionMin = JsonFields.OptionalInt(spotJson, "affectionMin", itemPath, 0),
                     DayMin = JsonFields.OptionalInt(spotJson, "dayMin", itemPath, 1),
                     DayMax = JsonFields.OptionalInt(spotJson, "dayMax", itemPath, int.MaxValue),
                 };

@@ -1,0 +1,220 @@
+{
+  "id": "dlg_date_nana_beach2",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "{player}くん、見て。外出許可。夕方までだけど。",
+      "background": "hospital_room",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "どこ行きたい？"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "海。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "海？ 大丈夫なのか。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "hospital_normal",
+      "text": "先生には、「足だけなら」って言われた。"
+    },
+    {
+      "id": "n6",
+      "speaker": "nana",
+      "expression": "hospital_smile",
+      "text": "やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。ちゃんとは、無理だけど。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "着いたー。",
+      "background": "riverbank",
+      "transition": "dash"
+    },
+    {
+      "id": "n8",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "水着、中に着てきたんだ。泳がないけど。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "着てきたのか。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "だって、海だもん。ちょっと待ってて。"
+    },
+    {
+      "id": "n11",
+      "timePass": true
+    },
+    {
+      "id": "n12",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "どう？"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……",
+      "choices": [
+        {
+          "text": "似合ってる。かわいい",
+          "next": "a",
+          "effects": {
+            "affection": {
+              "nana": 3
+            }
+          }
+        },
+        {
+          "text": "……ちょっと、えっちだな",
+          "next": "b",
+          "effects": {
+            "affection": {
+              "nana": 2
+            }
+          }
+        },
+        {
+          "text": "人、けっこういるな",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "speaker": "nana",
+      "expression": "swim_blush",
+      "text": "入院してから、かわいいって言われたの、はじめて。"
+    },
+    {
+      "id": "n15",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "先生にも看護師さんにも、言われなかったもん。",
+      "next": "m"
+    },
+    {
+      "id": "b",
+      "speaker": "nana",
+      "expression": "swim_surprised",
+      "text": "えっ。病人に、それ言う？"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "病人に見えないから言ってる。"
+    },
+    {
+      "id": "n18",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "……今の、ちょっとうれしいかも。",
+      "next": "m"
+    },
+    {
+      "id": "c",
+      "speaker": "nana",
+      "expression": "swim_normal",
+      "text": "人の数、数えに来たの？"
+    },
+    {
+      "id": "n20",
+      "speaker": "player",
+      "text": "いや……。"
+    },
+    {
+      "id": "n21",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "いいよ。顔、赤いから許す。",
+      "next": "m"
+    },
+    {
+      "id": "m",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "足だけ、つけてくる。"
+    },
+    {
+      "id": "n23",
+      "timePass": true
+    },
+    {
+      "id": "n24",
+      "speaker": "nana",
+      "expression": "swim_surprised",
+      "text": "冷たっ。"
+    },
+    {
+      "id": "n25",
+      "speaker": "player",
+      "text": "大丈夫か。"
+    },
+    {
+      "id": "n26",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "大丈夫。冷たいのが、ちゃんと分かる。"
+    },
+    {
+      "id": "n27",
+      "speaker": "nana",
+      "expression": "swim_normal",
+      "text": "ねえ。泳いだことにしていい？ 18番。"
+    },
+    {
+      "id": "n28",
+      "speaker": "player",
+      "text": "いいよ。海に入ったんだから、同じだ。"
+    },
+    {
+      "id": "n29",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "やった。クリア。"
+    },
+    {
+      "id": "n30",
+      "timePass": true
+    },
+    {
+      "id": "n31",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "帰ったら、看護師さんに砂だらけって怒られるかな。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "n32",
+      "speaker": "player",
+      "text": "俺も一緒に怒られる。"
+    },
+    {
+      "id": "n33",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。一緒に怒られて。"
+    }
+  ]
+}

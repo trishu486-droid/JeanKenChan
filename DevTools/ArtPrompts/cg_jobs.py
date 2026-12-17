@@ -42,6 +42,12 @@ CG = {
 }
 # cg_run_private_live（引退ライブ）は、映像の仕事表（movie_jobs.md の run_live / k3）で作る
 
+# 背景（2026-12-17 海のデートで足した分）。CG のあとに同じ表で作る。refs は先に作る背景の out でもよい
+BG = {
+    "beach": [],
+    "beach_evening": ["Art/Source/backgrounds/beach.png"],
+}
+
 
 def all_screens():
     for _, items in pd.SCREEN_GROUPS:
@@ -59,11 +65,22 @@ def main():
                 raise SystemExit("見つからない: " + p)
         jobs.append({"id": key, "title": s["title"], "refs": refs,
                      "out": "Art/Source/backgrounds/" + key + ".png", "prompt": pd.screen_prompt(s)})
+    outs = {j["out"] for j in jobs}
+    bgs = {k: (label, text) for label, k, text, note in pd.BACKGROUNDS}
+    for key, refs in BG.items():
+        label, text = bgs[key]
+        for p in refs:
+            if p not in outs and not (ROOT / p).exists():
+                raise SystemExit("見つからない: " + p)
+        full = text if text.startswith("Turn this") else pd.BG_STYLE + " " + text
+        out = "Art/Source/backgrounds/" + key + ".png"
+        outs.add(out)
+        jobs.append({"id": key, "title": "背景：" + label, "refs": refs, "out": out, "prompt": full})
     (ROOT / "DevTools/ArtPrompts/cg_jobs.json").write_text(
         json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        "# イベントCGの仕事表（ChatGPT の Dots 用）",
+        "# イベントCGと背景の仕事表（ChatGPT の Dots 用）",
         "",
         "このファイルは `python3 DevTools/ArtPrompts/cg_jobs.py` が作る。手で直さない。",
         "",
@@ -79,6 +96,7 @@ def main():
         "- 全部できたら止まって、本人に見せる。できた絵は本人がダウンロードできるようにする。ゲームへの取り込みはしない",
         "- `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない",
         "- 引退ライブ（cg_run_private_live）は、映像の仕事表（`movie_jobs.md` の run_live / k3）で作る",
+        "- 最後の「背景：」の絵は人物なし。`refs` に前の背景の out があるときは、その絵ができてから貼って作る（同じ浜に見えるように）",
         "",
     ]
     for j in jobs:

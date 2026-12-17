@@ -1,4 +1,4 @@
-# イベントCGの仕事表（ChatGPT の Dots 用）
+# イベントCGと背景の仕事表（ChatGPT の Dots 用）
 
 このファイルは `python3 DevTools/ArtPrompts/cg_jobs.py` が作る。手で直さない。
 
@@ -14,6 +14,7 @@
 - 全部できたら止まって、本人に見せる。できた絵は本人がダウンロードできるようにする。ゲームへの取り込みはしない
 - `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない
 - 引退ライブ（cg_run_private_live）は、映像の仕事表（`movie_jobs.md` の run_live / k3）で作る
+- 最後の「背景：」の絵は人物なし。`refs` に前の背景の out があるときは、その絵ができてから貼って作る（同じ浜に見えるように）
 
 ## cg_wafu_meet：風船を配るたぬき（出会い）
 
@@ -189,4 +190,22 @@ Night at a grand Western-style mansion on a hill. In the foreground, the hero ha
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
 The last day of summer vacation, late afternoon in the crowded pedestrian-only main street of an Akihabara-like electric town, golden light and long shadows. The shabby tanuki mascot costume from the attached image is back, surrounded by laughing children; the little girl from the attached image jumps beside it. The mascot holds out a single red balloon to the hero, who reaches up to take the string, seen from a three-quarter back angle. Bright, warm and a little bittersweet, like the last shot of a summer movie.
+```
+
+## beach：背景：海水浴場（昼・海のデート）
+
+- refs: なし
+- out: `Art/Source/backgrounds/beach.png`
+
+```
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A lively public swimming beach in Japan on a bright, hot summer afternoon, about an hour by train from a big city. A wide stretch of pale sand in the foreground, gentle turquoise waves with white foam, and a deep blue sea under a clear sky with tall white summer clouds. Colorful beach umbrellas and a few small groups of beachgoers far away in the middle distance (tiny, simple figures, no faces), a red-and-white lifeguard tower, a yellow buoy line on the water, and on one side a small wooden beach hut snack stand with a shaved-ice banner that has no readable text. Green hills and a small lighthouse along the far shore. Cheerful, bright and summery. Leave the center of the foreground open for characters. No readable text, no logos. 16:9 landscape.
+```
+
+## beach_evening：背景：夕方の海（海のデート）
+
+- refs: `Art/Source/backgrounds/beach.png`
+- out: `Art/Source/backgrounds/beach_evening.png`
+
+```
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The same public swimming beach in Japan at sunset on a summer evening, after most people have gone home. The sun sinking into the sea and painting the sky orange, pink and soft violet, long golden reflections on the calm waves, the wet sand shining near the water's edge, a few closed beach umbrellas, a red-and-white lifeguard tower seen as a silhouette, and the small lighthouse on the far shore with its light just turning on. Quiet, warm and a little wistful. Leave the center of the foreground open for characters. No people. No readable text, no logos. 16:9 landscape.
 ```

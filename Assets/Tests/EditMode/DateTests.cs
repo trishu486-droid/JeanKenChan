@@ -20,7 +20,8 @@ namespace JeanKenChan.Tests
                   { ""id"": ""game_center"", ""name"": ""ゲーセン"", ""parent"": ""denkigai"", ""gain"": { ""exp"": 4 }, ""trainsHand"": ""pa"" },
                   { ""id"": ""suburb"", ""name"": ""郊外"", ""dayMin"": 99 },
                   { ""id"": ""riverbank"", ""name"": ""河原"", ""parent"": ""suburb"" },
-                  { ""id"": ""aquarium"", ""name"": ""水族館"", ""dateOnly"": true }
+                  { ""id"": ""aquarium"", ""name"": ""水族館"", ""dateOnly"": true },
+                  { ""id"": ""beach"", ""name"": ""海"", ""dateOnly"": true }
                 ]")
                 .Add("dates.json", @"[
                   { ""heroine"": ""ribbon"", ""requiredFlags"": [""lime_ribbon""], ""forbiddenFlags"": [""ribbon_bad""],
@@ -28,14 +29,17 @@ namespace JeanKenChan.Tests
                     ""spots"": [
                       { ""place"": ""game_center"", ""dialogueId"": ""dlg_gc"", ""affection"": 3, ""exp"": 6 },
                       { ""place"": ""riverbank"" },
-                      { ""place"": ""aquarium"", ""dayMin"": 10 }
+                      { ""place"": ""aquarium"", ""dayMin"": 10 },
+                      { ""place"": ""beach"", ""affectionMin"": 60, ""forbiddenFlags"": [""beach_done""] }
                     ] }
                 ]")
                 .Add("events.json", @"[
                   { ""id"": ""ev_busy"", ""heroine"": ""ribbon"", ""timing"": ""date"", ""dialogueId"": ""dlg_busy"",
                     ""conditions"": { ""flagsRequired"": [""wrist""] } },
                   { ""id"": ""ev_river"", ""heroine"": ""ribbon"", ""timing"": ""date"", ""place"": ""riverbank"",
-                    ""dialogueId"": ""dlg_river"", ""effects"": { ""setFlags"": [""river_done""] } }
+                    ""dialogueId"": ""dlg_river"", ""effects"": { ""setFlags"": [""river_done""] } },
+                  { ""id"": ""ev_beach"", ""heroine"": ""ribbon"", ""timing"": ""date"", ""place"": ""beach"",
+                    ""dialogueId"": ""dlg_river"", ""effects"": { ""setFlags"": [""beach_done""] } }
                   " + extraEvents + @"
                 ]")
                 .Add("dialogues/dlg_call.json", @"{ ""id"": ""dlg_call"", ""nodes"": [ { ""id"": ""n1"", ""call"": ""ribbon"", ""text"": ""りぼんに電話した。"" } ] }")
@@ -77,6 +81,25 @@ namespace JeanKenChan.Tests
             Assert.That(invite.Spots.Select(s => s.Place), Is.EqualTo(new[] { "game_center", "riverbank" }),
                 "河原は普段は行けない（郊外は99日目から）が、デートなら選べる。水族館は10日目から");
             Assert.That(session.Phase, Is.EqualTo(DayPhase.Action), "行き先を選ぶまで行動は終わらない");
+        }
+
+        [Test]
+        public void 海は好感度60から選べて_一度行くともう出ない()
+        {
+            var session = Session();
+            session.Progress.Flags.Add("lime_ribbon");
+            session.Progress.AddAffection("ribbon", 59);
+            Assert.That(session.InviteDate("ribbon").Spots.Select(s => s.Place), Has.No.Member("beach"), "59 ではまだ");
+            Assert.That(() => session.GoOnDate("ribbon", "beach"), Throws.InvalidOperationException);
+
+            session.Progress.AddAffection("ribbon", 1);
+            Assert.That(session.InviteDate("ribbon").Spots.Select(s => s.Place), Has.Member("beach"), "60 で出る");
+
+            var result = session.GoOnDate("ribbon", "beach");
+            Assert.That(result.Event.Id, Is.EqualTo("ev_beach"));
+            session.EndDay();
+            session.BeginDay();
+            Assert.That(session.InviteDate("ribbon").Spots.Select(s => s.Place), Has.No.Member("beach"), "行くのは1回だけ");
         }
 
         [Test]

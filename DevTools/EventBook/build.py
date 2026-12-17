@@ -716,6 +716,7 @@ def main():
 
 
 TEMPLATE = """<title>ジャンブレ！イベント台本</title>
+<meta name="claude:search" content="恋愛アドベンチャーゲームのイベント台本を、キャラごとのタブで読めるページ。ゲーム画面のような会話の窓でセリフを流し読みし、行ごと・イベントごとにメモを書いたり確認のチェックを付けたりできる。シナリオの台本ビューア。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">

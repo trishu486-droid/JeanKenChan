@@ -44,7 +44,7 @@
       "id": "g1",
       "speaker": "rui",
       "expression": "blush",
-      "text": "うん。君と一緒なら、もっといい。",
+      "text": "うん。{player}くんと一緒なら、もっといい。",
       "end": true
     },
     {

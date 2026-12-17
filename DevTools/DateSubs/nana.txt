@@ -1,4 +1,4 @@
-// なーちゃん（デートの小さいイベント）。元気で、ちょっと嘘をつく。主人公は「お兄さん」
+// なーちゃん（デートの小さいイベント）。元気で、ちょっと嘘をつく。主人公は「{player}くん」（LIME を交換するまでは「お兄さん」）
 // 入院を確かめに行ったあと（nana_hospital）は外出許可の日。病院の中は入院着（hospital_*）の表情
 
 === nana_02 すぴか語り
@@ -39,7 +39,7 @@ player: 最後、続編の予告やってたな。来年の夏だって。
 nana normal: ……うん。
 player: 続編も見ようぜ。来年も、初日に。
 nana sad: …………。
-nana smile: お兄さん、ポップコーン、まだ残ってるよ。
+nana smile: {player}くん、ポップコーン、まだ残ってるよ。
 player: 話、そらしたな。
 nana smile: そらしてないもん。
 
@@ -56,7 +56,7 @@ nana normal: 人がいっぱいのところ、あんまり行けなかったか�
 @live_house
 nana smile: ここがライブハウス？　ちっちゃい。
 player: そのぶん、ステージが近いんだよ。
-nana smile: お兄さん、ペンライト売ってる。
+nana smile: {player}くん、ペンライト売ってる。
 player: 買うのか。今日はライブないぞ。
 nana smile: 練習するの。いつか本番で、ちゃんと振れるように。
 player: 何色にするんだ。
@@ -83,7 +83,7 @@ nana smile: うん。……嘘つかないほうが、楽しいね。
 place: street_square
 ---
 @street_square
-nana smile: しゃるみたいに撮ってみたい。お兄さん、横に来て。
+nana smile: しゃるみたいに撮ってみたい。{player}くん、横に来て。
 player: 自撮りか。
 nana smile: はい、どうも〜。なーちゃんチャンネルです。
 player: ……俺、写ってるか？
@@ -113,7 +113,7 @@ nana smile: すぴかの、後ろ姿。
 player: 全部すぴかじゃないか。
 nana smile: だって、そう見えるんだもん。
 ~yawn
-nana normal: ねえ。お兄さんには、あの雲、何に見える？
+nana normal: ねえ。{player}くんには、あの雲、何に見える？
 player: ……アイス。
 nana smile: おなかすいてるだけでしょ。
 player: ばれたか。
@@ -149,7 +149,7 @@ nana surprised: 熱っ。
 player: 言っただろ。
 nana smile: 熱っ。熱っ。……おいしい。
 player: 熱いって言いながら、全部食べたな。
-nana smile: お兄さんのも、1個ちょうだい。
+nana smile: {player}くんのも、1個ちょうだい。
 player: 半分こって言ったのは誰だ。
 nana smile: あたし。
 player: ……ほら。
@@ -164,7 +164,7 @@ nana normal: 手紙、書こうと思って。
 player: 誰に？
 nana normal: 来年の夏の、あたしに。
 player: ……そっか。
-nana normal: お兄さんも書いて。来年の夏、一緒に開けるの。
+nana normal: {player}くんも書いて。来年の夏、一緒に開けるの。
 player: 来年の夏の俺に、か。何を書けばいいんだ。
 nana smile: なんでもいいよ。チャンピオンになってますか、とか。
 ~
@@ -181,7 +181,7 @@ nana tearsmile: でしょ。
 req: nana_hospital
 ---
 @hospital_room
-nana hospital_smile: お兄さん。来てくれたんだ。
+nana hospital_smile: {player}くん。来てくれたんだ。
 player: 外出許可、出なかったって聞いたから。
 nana hospital_normal: 熱があったから。もう下がったのに。
 nana hospital_smile: ねえ。中庭、行こ。夜の中庭。
@@ -197,7 +197,7 @@ nana hospital_normal: こっち。植え込みの陰。
 player: ……近いな。
 nana hospital_normal: しゃべっちゃだめ。
 player: ……。
-nana hospital_smile: お兄さんの心臓の音、聞こえる。
+nana hospital_smile: {player}くんの心臓の音、聞こえる。
 player: なーちゃんのも聞こえるぞ。
 nana hospital_smile: ……行ったみたい。
 nana hospital_smile: ねえ。もうちょっと、ここにいよ。
@@ -219,13 +219,13 @@ nana normal: 今の、嘘寝だから。
 player: よだれ、ついてるぞ。
 nana angry: ついてない。
 player: ついてない。今のは嘘。
-nana smile: ……お兄さん、嘘つくの下手だね。
+nana smile: ……{player}くん、嘘つくの下手だね。
 
 === nana_37 すぴかの衣装
 req: nana_hospital
 ---
 @hospital_room
-nana hospital_smile: お兄さん、ちょっと目つぶってて。
+nana hospital_smile: {player}くん、ちょっと目つぶってて。
 player: なんだよ。
 nana hospital_normal: いいから。
 ~
@@ -238,7 +238,7 @@ nana spika_normal: 感想は？
 player: すぴかに見える。
 nana spika_normal: それだけ？
 player: ……かわいい。
-nana spika_blush: 子どもたちより先に、お兄さんに見せたの。それは、ほんと。
+nana spika_blush: 子どもたちより先に、{player}くんに見せたの。それは、ほんと。
 
 === nana_38 明日の指切り
 req: nana_hospital
@@ -260,3 +260,115 @@ player: 破産するぞ。
 nana smile: だから、守ってね。
 player: なーちゃんも守れよ。
 nana normal: うん。明日も、ちゃんといる。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）。入院の前と後で2本 ----
+=== nana_beach 海：リストの18番
+type: romance
+place: beach
+pri: 50
+forb: beach_nana nana_hospital
+set: beach_nana
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+nana smile: 海だー！
+player: 着いたとたんに走るな。
+nana smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。
+player: ちゃんと、ってなんだ。
+nana normal: 足だけつけて帰るんじゃなくて、ちゃんと。着替えてくるね、{player}くん。
+~
+nana swim_smile: じゃーん。どう？
+player: ……
+  * 似合ってる。かわいい -> a +3
+  * ……ちょっと、えっちだな -> b +2
+  * 人、けっこういるな -> c
+:a
+nana swim_blush: えへへ。もうちょっと、渋るかと思った。
++next=m
+nana swim_smile: 今のは、嘘じゃないよね？
+:b
+nana swim_surprised: えっ、ちょっ、正直すぎない？
+player: 感想を聞いたのはそっちだろ。
++next=m
+nana swim_smile: まあ、悪い気はしないけど。
+:c
+nana swim_normal: そこ？ 人の数？
+player: いや、ほら、はぐれないようにだな。
++next=m
+nana swim_smile: じゃあ、はぐれないように手でもつなぐ？
+:m
+player: ……泳ぐぞ。
+nana swim_smile: 競争ね。あのブイまで。負けたほうが、かき氷おごり。
+~
+nana swim_normal: はあ……はあ……。
+player: 大丈夫か。
+nana swim_smile: へーき。ちょっと、はしゃぎすぎただけ。
+player: 少し休もう。かき氷は、俺がおごる。
+nana swim_smile: やった。リストの18番、クリア。
+~
+@riverbank_night [beach_evening]
+nana normal: ねえ、{player}くん。
+player: ん。
+nana normal: 来年の夏も、ここ来たいな。
+player: 来ればいいだろ。
+nana smile: うん。そうだね。来年も、ね。
+
+=== nana_beach2 海：足だけ
+type: romance
+place: beach
+pri: 50
+req: nana_hospital
+forb: beach_nana
+set: beach_nana
+aff: 6
+exp: 9
+stamina: 5
+---
+@hospital_room
+nana hospital_smile: {player}くん、見て。外出許可。夕方までだけど。
+player: どこ行きたい？
+nana hospital_smile: 海。
+player: 海？ 大丈夫なのか。
+nana hospital_normal: 先生には、「足だけなら」って言われた。
+nana hospital_smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。ちゃんとは、無理だけど。
+@riverbank [beach] dash
+nana smile: 着いたー。
+nana smile: 水着、中に着てきたんだ。泳がないけど。
+player: 着てきたのか。
+nana smile: だって、海だもん。ちょっと待ってて。
+~
+nana swim_smile: どう？
+player: ……
+  * 似合ってる。かわいい -> a +3
+  * ……ちょっと、えっちだな -> b +2
+  * 人、けっこういるな -> c
+:a
+nana swim_blush: 入院してから、かわいいって言われたの、はじめて。
++next=m
+nana swim_smile: 先生にも看護師さんにも、言われなかったもん。
+:b
+nana swim_surprised: えっ。病人に、それ言う？
+player: 病人に見えないから言ってる。
++next=m
+nana swim_smile: ……今の、ちょっとうれしいかも。
+:c
+nana swim_normal: 人の数、数えに来たの？
+player: いや……。
++next=m
+nana swim_smile: いいよ。顔、赤いから許す。
+:m
+nana swim_smile: 足だけ、つけてくる。
+~
+nana swim_surprised: 冷たっ。
+player: 大丈夫か。
+nana swim_smile: 大丈夫。冷たいのが、ちゃんと分かる。
+nana swim_normal: ねえ。泳いだことにしていい？ 18番。
+player: いいよ。海に入ったんだから、同じだ。
+nana swim_smile: やった。クリア。
+~
+@riverbank_night [beach_evening]
+nana normal: 帰ったら、看護師さんに砂だらけって怒られるかな。
+player: 俺も一緒に怒られる。
+nana smile: うん。一緒に怒られて。

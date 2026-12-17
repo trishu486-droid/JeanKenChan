@@ -23,7 +23,7 @@
       "id": "c5",
       "speaker": "nana",
       "expression": "surprised",
-      "text": "えっ、お兄さんも出るの!?"
+      "text": "えっ、{player}くんも出るの!?"
     },
     {
       "id": "c6",

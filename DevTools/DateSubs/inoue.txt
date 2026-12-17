@@ -1,4 +1,4 @@
-// 井上（デートの小さいイベント）。ドライで短く話す。主人公は「あなた」。人の多い所は苦手
+// 井上（デートの小さいイベント）。ドライで短く話す。一人称は「私」。主人公は「あなた」、向き合ったあと（inoue_resolved）は呼び捨ての「{player}」。人の多い所は苦手
 // 山場のあとの話は、ファミレスで向き合ったあと（inoue_resolved）。大会に出ることは、デートでは言わない
 
 === inoue_22 スプーンが立つプリン
@@ -70,10 +70,10 @@ inoue normal: 何点。
 player: 9点。
 inoue normal: 1点は、どこ。
 player: カラメル、ちょっと苦い。
-inoue normal: ……正直。
+inoue normal: ……正直すぎ。
 inoue smile: 次は、10点取る。
 player: 俺が点数をつける係になってないか。
-inoue normal: なってる。
+inoue normal: なってる。今さら気づいたの？
 
 === inoue_17 新メニュー全部
 req: inoue_note3
@@ -141,7 +141,7 @@ place: denkigai
 ---
 @denkigai
 player: 急に降ってきたな。
-inoue normal: コンビニの軒下。
+inoue normal: コンビニの軒下。走るよ。
 player: しばらくやまなそうだ。
 inoue normal: うん。
 ~
@@ -185,7 +185,7 @@ player: いや。いいよ。
 player: （となりで、ずっと本を読んでる）
 inoue normal: ……。
 ~
-inoue normal: 閉館。
+inoue normal: 閉館だって。起きてる？
 player: けっきょく、3時間なにも話さなかったな。
 inoue normal: うん。
 player: 楽しかったのか、これ。
@@ -218,7 +218,7 @@ place: denkigai
 ---
 @family_restaurant_night
 player: 雷、すごいな。
-inoue normal: 近い。
+inoue normal: 近いね。光ってから、1秒もなかった。
 player: あ、消えた。
 inoue surprised: 停電。
 clerk: お客様、申し訳ありません。すぐ戻ると思いますので、そのままお待ちください。
@@ -270,7 +270,7 @@ inoue smile: ねえ。家まで、送って。
 player: いいけど。
 inoue smile: 今日の先生のネクタイ、ずっと曲がってた。言ってあげればよかった。
 player: よく見てるな。
-inoue smile: それと、あなた、乾杯のときグラスを左手で持ってた。右手はテーブルの下で、グーにしてた。
+inoue smile: それと、{player}、乾杯のときグラスを左手で持ってた。右手はテーブルの下で、グーにしてた。
 player: 緊張してたんだよ。
 inoue smile: 知ってる。……今日、よくしゃべるでしょ、私。
 player: うん。
@@ -290,7 +290,7 @@ player: ひとりで？
 inoue normal: ひとりで。人がいないほうが、集中できた。
 player: 今も、人の少ないところが好きなのか。
 inoue normal: うん。人の少ない夜は、好き。
-inoue smile: ……あなたがいるのも、悪くない。
+inoue smile: ……{player}がいるのも、悪くない。
 player: それ、ほめてるのか。
 inoue normal: ほめてる。めずらしく。
 
@@ -306,7 +306,7 @@ player: これとかは。紺の。
 inoue normal: いい。……2つ、買う。
 player: 2つも使うのか。
 inoue normal: ゼミの部屋用。
-inoue shy: ……ひとつは、あなたの。
+inoue shy: ……ひとつは、{player}の。
 player: 俺の？
 inoue normal: いつも紙コップ、つぶしてるでしょ。考えてるとき。
 player: そうだっけ。
@@ -320,11 +320,11 @@ place: denkigai
 player: うわ、すごい雨だ。
 inoue normal: うち、すぐそこ。走って。
 @inoue_entrance dash
-inoue normal: タオル。
+inoue normal: はい、タオル。
 player: 助かる。びしょびしょだ。
 inoue normal: 私も。
 player: ……。
-inoue normal: なに。
+inoue normal: なに。じろじろ見て。
 player: いや。メガネ、曇ってる。
 inoue noglasses: ……見えない。
 player: 外したら、もっと見えないだろ。
@@ -357,3 +357,70 @@ player: 扇風機にクセはない。
 inoue smile: ……じゃあ、近くに来れば。風、来るよ。
 player: 近くに、って。
 inoue shy: 資料、こっちに持ってきて。そういう意味。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）----
+=== inoue_beach 海：夕方なら空いてる
+type: romance
+place: beach
+pri: 50
+forb: beach_inoue
+set: beach_inoue
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+inoue normal: ……多い。
+player: 夏休みの海だからな。
+inoue normal: 駅前と変わらない。なんで来たの、私たち。
+player: 誘ったら「行く」って言っただろ。
+inoue normal: 夕方なら空くと思ったの。読み違えた。
+player: 井上でも読み違えるんだな。
+inoue normal: 人のクセは読めても、人の数は読めない。着替えてくる。
+~
+inoue swim_normal: なに。
+player: いや、メガネはそのままなんだなって。
+inoue swim_normal: 外したら見えないでしょ。泳がないし。
+inoue swim_normal: で。何か言うことは。
+player: ……
+  * 似合ってる。かわいいと思う -> a +3
+  * なんか、えっちだな -> b
+  * やっぱり人、けっこういるな -> c
+:a
+inoue swim_surprised: ……。
+player: 井上？
+inoue swim_blush: 今のは、読めなかった。
++next=m
+inoue swim_blush: もうちょっと、言いよどむと思ってたから。
+:b
+inoue swim_normal: 正直なのはいい。言い方は0点。
+player: 採点するなよ。
++next=m
+inoue swim_smile: 甘いものノートの余白に、書いとく。
+:c
+inoue swim_normal: さっきから、私の顔の30センチ横ばっかり見てるね。
+player: 見てない。
++next=m
+inoue swim_smile: 見られるより、そっちのほうが落ち着かない。
+:m
+player: ……泳ぐか。
+inoue swim_normal: 私は泳がない。日焼け止め、塗り直すから。背中、届かない。
+player: え。
+inoue swim_blush: 変な意味じゃない。合理的な判断。
+~
+inoue swim_normal: かき氷。採点する。
+player: 海の家のかき氷に、点つけるのか。
+inoue swim_normal: シロップが薄い。氷が粗い。2点。
+player: きびしいな。
+inoue swim_smile: でも、海で食べたから、プラス3点。
+player: それ、ありなのか。
+inoue swim_smile: 私のノートだから、ありなの。
+~
+@riverbank_night [beach_evening]
+inoue normal: 空いてきた。
+player: 読みどおりの時間になったな。
+inoue normal: 遅すぎ。もう帰る時間。
+inoue smile: でも、空いた海は、悪くない。
+player: また来るか。
+inoue normal: 夕方なら。
+inoue shy: あと、日焼け止めの係。また頼むかも。

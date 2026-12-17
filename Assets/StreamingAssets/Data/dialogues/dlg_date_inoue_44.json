@@ -50,7 +50,7 @@
       "id": "n9",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "……あなたがいるのも、悪くない。"
+      "text": "……{player}がいるのも、悪くない。"
     },
     {
       "id": "n10",

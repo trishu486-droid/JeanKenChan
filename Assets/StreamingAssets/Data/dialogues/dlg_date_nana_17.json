@@ -72,7 +72,7 @@
       "id": "n13",
       "speaker": "nana",
       "expression": "normal",
-      "text": "ねえ。お兄さんには、あの雲、何に見える？"
+      "text": "ねえ。{player}くんには、あの雲、何に見える？"
     },
     {
       "id": "n14",

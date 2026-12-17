@@ -167,7 +167,7 @@
       "id": "g5",
       "speaker": "rui",
       "expression": "smile",
-      "text": "だから、これからは。また、デンキ街で会ってくれる？",
+      "text": "だから、これからは。……{player}くん。また、デンキ街で会ってくれる？",
       "end": true
     }
   ]

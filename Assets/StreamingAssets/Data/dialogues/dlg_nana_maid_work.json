@@ -12,7 +12,7 @@
     {
       "id": "w1b",
       "speaker": "nana",
-      "text": "お、おかえりなさいませ、ご主人様。……って、お兄さん!?",
+      "text": "お、おかえりなさいませ、ご主人様。……って、{player}くん!?",
       "expression": "maid_troubled"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "w1d",
       "speaker": "nana",
-      "text": "うー。よりによって、最初のお客さんがお兄さんとか。",
+      "text": "うー。よりによって、最初のお客さんが{player}くんとか。",
       "expression": "maid_troubled"
     },
     {
@@ -86,7 +86,7 @@
     {
       "id": "w8b",
       "speaker": "nana",
-      "text": "お兄さん、見て。本物のメイドさんの、サイン。",
+      "text": "{player}くん、見て。本物のメイドさんの、サイン。",
       "expression": "maid_tearsmile"
     },
     {
