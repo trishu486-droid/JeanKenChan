@@ -177,20 +177,20 @@ CHARACTERS = [
     ),
     dict(
         id="run", name="るん", full="月島 瑠偉", age=20, role="攻略対象・地下アイドルのセンター",
-        color=("パステルの水色", "#7EC8EE"), point="左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）",
+        color=("パステルのミントグリーン", "#8EDCC0"), point="左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）",
         pos="her",
         pose=("facing the viewer in a cute idol pose, winking, with one hand making a peace sign near her face and the "
               "other hand on her hip."),
         body=("an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous "
-              "build. Long, fluffy pastel light-blue twin tails with white star-shaped hair clips and see-through blue "
-              "ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. "
-              "Exactly one tiny, perfectly round dark-brown dot-shaped mole on her upper cheek, just below the outer corner of the eye on the left side of the picture as the viewer sees it: a simple small dot, not a tear, not a teardrop, not a drop shape. No other moles or marks anywhere on her face (none near the mouth). A completely flat chest, no visible bust. A stylish pastel blue and white idol stage costume: a frilled "
+              "build. Long, fluffy soft pastel mint-green twin tails (clearly green-tinted mint, not blue) with white star-shaped hair clips and "
+              "see-through mint ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. "
+              "Exactly one tiny, perfectly round dark-brown dot-shaped mole on her upper cheek, just below the outer corner of the eye on the left side of the picture as the viewer sees it: a simple small dot, not a tear, not a teardrop, not a drop shape. No other moles or marks anywhere on her face (none near the mouth). A completely flat chest, no visible bust. A stylish soft pastel mint-green and white idol stage costume: a frilled "
               "top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white "
-              "lace gloves, and white knee-high boots with blue ribbons. A small microphone-shaped charm on her belt."),
+              "lace gloves, and white knee-high boots with mint ribbons. A small microphone-shaped charm on her belt."),
         expressions=[("驚き", "surprised, eyes wide open"),
                      ("こらえた笑顔（正体がばれそうな場面）", "a strained smile, as if holding back tears")],
         extras=[],
-        chibi=("the same pastel light-blue twin tails, the same idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape)", "choki"),
+        chibi=("the same soft pastel mint-green twin tails, the same mint and white idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape)", "choki"),
         note="るいでは、泣きぼくろと目が残っているかがいちばん大事。ぱっと見では気づかず、見比べると分かるくらいが理想。",
     ),
     dict(
@@ -539,17 +539,17 @@ CHARACTERS = [
     ),
     dict(
         id="otaku", name="厄介オタ", full="（名前なし）", age=27, role="対戦相手・るんのライブの厄介なファン",
-        color=("パステルブルー", "#7FB7E6"), point="水色のペンライト1本（指のあいだにはさまず、拳で握って持つ）",
+        color=("ミントグリーン（るんの色）", "#8EDCC0"), point="ミント色のペンライト1本（指のあいだにはさまず、拳で握って持つ）",
         pos="his",
         pose="standing with his feet apart, his right fist raised to shoulder height holding the single glow stick upright, his left hand on his hip, grinning smugly at the viewer.",
         body=("a pushy, self-important idol superfan in his late 20s, comical rather than creepy. Messy hair under a "
-              "pastel-blue bandana, round glasses, a smug grin. A pastel-blue happi coat with only star patterns (no "
+              "mint-green bandana, round glasses, a smug grin. A mint-green happi coat with only star patterns (no "
               "letters) over a T-shirt covered in round pin badges that show only stars and hearts, cargo pants, and a "
-              "bulging backpack with rolled-up posters sticking out. He holds exactly one light-blue glow stick: a simple straight glowing light-blue tube with a short plain black handle, gripped by the handle in his closed right fist like a torch, all four fingers wrapped around the handle and the thumb on top, the glowing tube pointing straight up. Only one glow stick in the whole picture, nothing held between his fingers, no other glow sticks in his backpack or pockets. An "
+              "bulging backpack with rolled-up posters sticking out. He holds exactly one mint-green glow stick: a simple straight glowing mint-green tube with a short plain black handle, gripped by the handle in his closed right fist like a torch, all four fingers wrapped around the handle and the thumb on top, the glowing tube pointing straight up. Only one glow stick in the whole picture, nothing held between his fingers, no other glow sticks in his backpack or pockets. An "
               "original design, not making fun of any real person or group."),
         expressions=[],
         extras=[],
-        chibi=("the same bandana, round glasses, pastel-blue happi coat, and one light-blue glow stick gripped in his other fist by its black handle (only one, nothing between his fingers)", "choki"),
+        chibi=("the same bandana, round glasses, mint-green happi coat, and one mint-green glow stick gripped in his other fist by its black handle (only one, nothing between his fingers)", "choki"),
         note="るんのルートで、グッズ売り場の帰りに絡んでくる相手（バトルあり）。",
     ),
     dict(
@@ -1036,7 +1036,7 @@ def mob(key, title, desc, hand, tier, first=False, note=None):
 KEY_CAST = (
     "Attached are the standing illustrations of five characters, in this order: the white-haired girl with headphones and cyan "
     "inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
-    "light-blue twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the "
+    "soft pastel mint-green twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the "
     "light-brown side ponytail (Nana). Draw these exact five characters: the same faces, hair, eye colors, outfits "
     "and accessories, in the same anime art style as the attached images. Do not add or remove any accessories.")
 
@@ -1269,7 +1269,7 @@ SCREEN_GROUPS = [
         screen("cg_run_reveal", "ステージの上で、ウィッグが落ちる（るんの正体）",
                "A small, packed underground live house. A scuffle breaks out in the front row, and the idol from the "
                "attached image leans far out from the edge of the stage, one hand stretched toward the crowd to stop "
-               "the fight. In that instant her pastel light-blue twin-tail wig slips off and hangs in mid-air, "
+               "the fight. In that instant her soft pastel mint-green twin-tail wig slips off and hangs in mid-air, "
                "revealing short black hair underneath: the young man from the second attached image, wide-eyed. "
                "Frozen moment: the crowd's glow sticks stop in the air, every face turned to the stage, pastel blue and "
                "pink stage lights cutting through the haze, a few loose strands of the wig glittering in the light.",
@@ -1859,8 +1859,8 @@ KEEP_DETAILS = {
                "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
-    "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
-            "pastel blue idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
+    "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
+            "mint and white idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
     "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
@@ -1882,7 +1882,7 @@ KEEP_DETAILS = {
     "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
     "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch",
     "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
-    "otaku": "messy hair under a pastel-blue bandana; round glasses; pastel-blue happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one light-blue glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers",
+    "otaku": "messy hair under a mint-green bandana; round glasses; mint-green happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one mint-green glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers",
     "master": "glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders",
     "shal": "orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone",
 }
@@ -2177,7 +2177,7 @@ TANUKI_FACES = [
      "out a little past the sides of the face.",
      "a deadpan, unimpressed stare with flat half-closed eyes"),
     ("run", "るん", "るんのちびキャラ（run_chibi）",
-     "the pastel light-blue twin tails hang down at both sides as thick bundles; keep the tiny round mole just below "
+     "the soft pastel mint-green twin tails hang down at both sides as thick bundles; keep the tiny round mole just below "
      "the eye on the left side of the picture.",
      "an idol's sparkly smile that is clearly strained, one eye twitching"),
     ("nana", "なーちゃん", "なーちゃんのちびキャラ（nana_chibi）",

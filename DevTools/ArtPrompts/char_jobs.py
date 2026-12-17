@@ -58,7 +58,7 @@ RUI = dict(
           "tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture "
           "as the viewer sees it (a simple dot, not a tear shape). Dressed like an idol hiding on a day off: a black "
           "baseball cap worn low, a black face mask pulled down to his chin, small silver star earrings, an oversized "
-          "charcoal hoodie with light-blue drawstrings, loose black pants and white sneakers with light-blue soles. "
+          "charcoal hoodie with mint-green drawstrings, loose black pants and white sneakers with mint-green soles. "
           "No long hair, no leggings, not a girl."),
 )
 
