@@ -656,7 +656,73 @@ namespace JeanKenChan.Core.Data
                 DeckWeaponIds = JsonFields.StringList(json, "deck", itemPath),
                 Strategy = JsonFields.OptionalString(json, "strategy", itemPath, "simple"),
                 AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
+                Barks = Barks(json, itemPath),
+                BarkCharacterId = JsonFields.OptionalString(json, "barkCharacter", itemPath),
             };
+        }
+
+        /// <summary>
+        /// 対戦相手の "barks": { "start": ["…", { "text": "…", "face": "angry" }], "hit": [...] } と
+        /// "barkFaces": { "all": "blank", "hurt": "angry" }。
+        /// </summary>
+        private static EnemyBarks Barks(JsonValue json, string path)
+        {
+            var barksJson = JsonFields.ObjectMember(json, "barks", path);
+            var faces = JsonFields.StringMap(json, "barkFaces", path);
+            foreach (var key in faces.Keys)
+            {
+                if (key != BattleBarks.AllFaces && !BattleBarks.TryParse(key, out _))
+                {
+                    throw new DataLoadException("\"barkFaces\" の場面 " + key + " はありません（" + BattleBarks.AllFaces + " / " +
+                        string.Join(" / ", BattleBarks.SituationNames) + "）。", path);
+                }
+            }
+
+            if (barksJson == null)
+            {
+                return faces.Count == 0 ? EnemyBarks.Empty : new EnemyBarks { Faces = faces };
+            }
+
+            var lines = new Dictionary<BarkSituation, IReadOnlyList<BarkLine>>();
+            foreach (var pair in barksJson.Members)
+            {
+                if (!BattleBarks.TryParse(pair.Key, out var situation))
+                {
+                    throw new DataLoadException("\"barks\" の場面 " + pair.Key + " はありません（" +
+                        string.Join(" / ", BattleBarks.SituationNames) + "）。", path);
+                }
+
+                var linePath = path + " barks." + pair.Key;
+                if (pair.Value.Kind != JsonKind.Array)
+                {
+                    throw new DataLoadException("ひとことは配列で書いてください。", linePath);
+                }
+
+                var list = new List<BarkLine>();
+                foreach (var item in pair.Value.Items)
+                {
+                    var line = item.Kind == JsonKind.String
+                        ? new BarkLine { Text = item.AsString }
+                        : new BarkLine
+                        {
+                            Text = JsonFields.RequiredString(item, "text", linePath),
+                            Face = JsonFields.OptionalString(item, "face", linePath),
+                        };
+                    if (string.IsNullOrWhiteSpace(line.Text))
+                    {
+                        throw new DataLoadException("空のひとことがあります。", linePath);
+                    }
+
+                    list.Add(line);
+                }
+
+                if (list.Count > 0)
+                {
+                    lines[situation] = list;
+                }
+            }
+
+            return new EnemyBarks { Lines = lines, Faces = faces };
         }
 
         public static PlaceDef Place(JsonValue json, string path)

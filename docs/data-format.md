@@ -244,6 +244,26 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 }
 ```
 
+### バトル中のひとこと（`barks`。2026-12-17）
+
+じゃんけんの結果が出たときなどに、相手の顔とひとことが画面に出る。勝ち・負け・あいこは2回に1回くらい、はじめ・必殺・ピンチ・決着は必ず出る（本人決定）。
+
+```json
+"barkCharacter": "yankee",
+"barkFaces": { "hurt": "angry", "all": "blank" },
+"barks": {
+  "start": ["来いよ。"],
+  "hit": ["へっ、軽いな。", "どうした。"],
+  "special": [{ "text": "これで寝てろ！", "face": "grin" }]
+}
+```
+
+- `barks` の場面：`start`（はじめ）・`hit`（相手が当てた）・`hurt`（相手が当てられた）・`draw`（あいこ）・`special`（相手のスペシャルが当たった）・`pinch`（相手の HP が3分の1以下になった。1回だけ。書かなければ `hurt`）・`win`（相手が勝った＝主人公の負け）・`lose`（相手が負けた。両者ダウンも）。書いていない場面は何も出ない
+- 1つの場面に2〜3個書いておくと、その中から選ぶ（続けて同じのは出ない）。文字列か、`{ "text", "face" }`（その行だけの表情）
+- 表情は、行の `face` → `barkFaces` の場面 → `barkFaces` の `all` → 場面の決まり（`Core/Battle/BattleBarks.cs`。たとえば `hurt` は angry → surprised → sweat → troubled）→ `normal` の順に、絵があるものを使う
+- `barkCharacter` は顔の絵のキャラ。書かなければ id から `en_` を取ったもの（`en_street_kid` → `street_kid`）。`en_yankee_rival` のように同じ人の別の相手は書く
+- 短く（ひと息で言える長さ）。仕組みの言葉（HP、アーツ、経験値など）は使わない
+
 `deck` には `weapons.json` にある ID を書く。3つの手それぞれにメインウェポンを入れる。
 
 ## dialogues/*.json

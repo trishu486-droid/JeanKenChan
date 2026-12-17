@@ -29,6 +29,12 @@ namespace JeanKenChan.Core.Battle
         /// <summary>装備している特殊能力のID。無ければ null。</summary>
         public string AbilityId { get; set; }
 
+        /// <summary>バトル中のひとこと（"barks"・"barkFaces"）。無ければ空。</summary>
+        public EnemyBarks Barks { get; set; } = EnemyBarks.Empty;
+
+        /// <summary>ひとことの顔の絵のキャラID（"barkCharacter"）。無ければ null（IDから「en_」を取ったもの）。</summary>
+        public string BarkCharacterId { get; set; }
+
         public FighterStats ToStats()
         {
             var stats = new FighterStats { MaxHp = MaxHp, Critical = Critical };
