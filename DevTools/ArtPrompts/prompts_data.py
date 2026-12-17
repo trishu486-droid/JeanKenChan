@@ -268,7 +268,19 @@ CHARACTERS = [
                  "hair clip next to the scrunchie. A few visible safety pins and slightly uneven seams show she made it "
                  "herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no "
                  "school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the "
-                 "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.")],
+                 "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background."),
+                ("メイド服：ぱすてるで一日だけ働く場面（dlg_nana_maid_work）。通常の立ち絵を貼って（maid_normal）",
+                 "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
+                 "side ponytail with the big cherry-red scrunchie and the single small sunflower clip, body proportions "
+                 "(slender, long slim legs, the fuller but natural bust), art style, and full-body framing at the same size. "
+                 "Change only her outfit to an original maid-café uniform in cherry red and white (clearly different from "
+                 "a black-and-pink uniform): a cherry-red short-sleeved dress with puffed sleeves and a flared knee-length "
+                 "skirt with a white petticoat peeking out, a laced-up red corset-style bodice that shapes her waist, a "
+                 "sweetheart neckline with white frilled trim that shows a little cleavage (tasteful, not deeply open), a "
+                 "frilly white apron, a white frilled maid headband, white knee socks and red Mary Jane shoes. Keep the "
+                 "thin white plastic hospital wristband on her left wrist. No logo, no text. Change the pose to a cheerful "
+                 "maid greeting: a slight bow with both hands held together in front of her apron, smiling at the viewer. "
+                 "Plain solid light gray background.")],
         chibi=("the same light brown side ponytail with the cherry-red scrunchie and one sunflower clip, the same yellow gingham short-sleeved blouse and white shorts, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
@@ -2156,6 +2168,20 @@ SPIKA_EXPRESSIONS = [
     ("照れ", "blush", "blushing deeply, happy and embarrassed",
      "rubbing the back of her head, laughing it off, the cape hanging down"),
 ]
+# メイド服の表情（2026-12-17 本人。dlg_nana_maid_work で使う顔。メイド服の立ち絵を作った会話の続きで）
+# めあ（黒とピンク）と色を変えて、さくらんぼ色と白。なーちゃんだけ胸元を少し強調したデザイン（本人）
+MAID_KEEP = ("amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and one small "
+             "sunflower clip; small fang; the cherry-red and white maid-café uniform: puffed short sleeves, laced-up red "
+             "corset-style bodice, sweetheart neckline with white frilled trim showing a little cleavage (not deeply open), "
+             "frilly white apron, white frilled maid headband, flared knee-length skirt, white knee socks, red Mary Jane "
+             "shoes; thin white hospital wristband on her left wrist")
+MAID_EXPRESSIONS = [
+    ("笑顔", "smile", "a bright, happy smile", "making a small heart shape with both hands in front of her chest"),
+    ("困り顔", "troubled", "flustered and embarrassed, an awkward smile, cheeks red",
+     "hugging a round silver serving tray to her chest with both arms"),
+    ("泣き笑い", "tearsmile", "crying, but smiling",
+     "wiping tears with the back of one hand, holding a small signed card to her chest with the other"),
+]
 for _c in CHARACTERS:
     if _c["id"] in OUTFIT_EXPRESSIONS:
         _name, _prefix, _keep, _rows = OUTFIT_EXPRESSIONS[_c["id"]]
@@ -2165,7 +2191,9 @@ for _c in CHARACTERS:
     if _c["id"] == "nana":
         _c["extras"] = list(_c["extras"]) + [
             ("すぴかの衣装：" + _label + "（spika_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + SPIKA_KEEP))
-            for _label, _key, _face, _pose in SPIKA_EXPRESSIONS]
+            for _label, _key, _face, _pose in SPIKA_EXPRESSIONS] + [
+            ("メイド服：" + _label + "（maid_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + MAID_KEEP))
+            for _label, _key, _face, _pose in MAID_EXPRESSIONS]
 
 
 # =====================================================================

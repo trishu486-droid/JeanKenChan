@@ -133,6 +133,17 @@
     "note": ""
   },
   {
+    "id": "nana_maid_normal",
+    "title": "メイド服：ぱすてるで一日だけ働く場面（dlg_nana_maid_work）。通常の立ち絵を貼って（maid_normal）",
+    "refs": [
+      "Art/Source/characters_v2/nana/nana_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/nana/nana_maid_normal.png",
+    "old": "Assets/Art/Characters/nana/nana_maid_normal.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown side ponytail with the big cherry-red scrunchie and the single small sunflower clip, body proportions (slender, long slim legs, the fuller but natural bust), art style, and full-body framing at the same size. Change only her outfit to an original maid-café uniform in cherry red and white (clearly different from a black-and-pink uniform): a cherry-red short-sleeved dress with puffed sleeves and a flared knee-length skirt with a white petticoat peeking out, a laced-up red corset-style bodice that shapes her waist, a sweetheart neckline with white frilled trim that shows a little cleavage (tasteful, not deeply open), a frilly white apron, a white frilled maid headband, white knee socks and red Mary Jane shoes. Keep the thin white plastic hospital wristband on her left wrist. No logo, no text. Change the pose to a cheerful maid greeting: a slight bow with both hands held together in front of her apron, smiling at the viewer. Plain solid light gray background.",
+    "note": ""
+  },
+  {
     "id": "nana_hospital_smile",
     "title": "入院着：笑顔（hospital_smile）",
     "refs": [
@@ -185,6 +196,39 @@
     "out": "Art/Source/characters_v2/nana/nana_spika_blush.png",
     "old": "Assets/Art/Characters/nana/nana_spika_blush.png",
     "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a small star hair clip, no sunflower clip; small fang; the handmade star costume: short white dress, pale-lavender layered skirt, yellow felt star brooch, uneven felt stars on the hem, short lavender cape, white knee socks, white canvas sneakers; thin white hospital wristband on her left wrist. Change only her facial expression to: blushing deeply, happy and embarrassed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of her head, laughing it off, the cape hanging down. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "nana_maid_smile",
+    "title": "メイド服：笑顔（maid_smile）",
+    "refs": [
+      "Art/Source/characters_v2/nana/nana_maid_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/nana/nana_maid_smile.png",
+    "old": "Assets/Art/Characters/nana/nana_maid_smile.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and one small sunflower clip; small fang; the cherry-red and white maid-café uniform: puffed short sleeves, laced-up red corset-style bodice, sweetheart neckline with white frilled trim showing a little cleavage (not deeply open), frilly white apron, white frilled maid headband, flared knee-length skirt, white knee socks, red Mary Jane shoes; thin white hospital wristband on her left wrist. Change only her facial expression to: a bright, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: making a small heart shape with both hands in front of her chest. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "nana_maid_troubled",
+    "title": "メイド服：困り顔（maid_troubled）",
+    "refs": [
+      "Art/Source/characters_v2/nana/nana_maid_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/nana/nana_maid_troubled.png",
+    "old": "Assets/Art/Characters/nana/nana_maid_troubled.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and one small sunflower clip; small fang; the cherry-red and white maid-café uniform: puffed short sleeves, laced-up red corset-style bodice, sweetheart neckline with white frilled trim showing a little cleavage (not deeply open), frilly white apron, white frilled maid headband, flared knee-length skirt, white knee socks, red Mary Jane shoes; thin white hospital wristband on her left wrist. Change only her facial expression to: flustered and embarrassed, an awkward smile, cheeks red, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hugging a round silver serving tray to her chest with both arms. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "nana_maid_tearsmile",
+    "title": "メイド服：泣き笑い（maid_tearsmile）",
+    "refs": [
+      "Art/Source/characters_v2/nana/nana_maid_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/nana/nana_maid_tearsmile.png",
+    "old": "Assets/Art/Characters/nana/nana_maid_tearsmile.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and one small sunflower clip; small fang; the cherry-red and white maid-café uniform: puffed short sleeves, laced-up red corset-style bodice, sweetheart neckline with white frilled trim showing a little cleavage (not deeply open), frilly white apron, white frilled maid headband, flared knee-length skirt, white knee socks, red Mary Jane shoes; thin white hospital wristband on her left wrist. Change only her facial expression to: crying, but smiling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: wiping tears with the back of one hand, holding a small signed card to her chest with the other. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
     "note": ""
   },
   {
