@@ -1,0 +1,281 @@
+{
+  "id": "dlg_date_ribbon_beach",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "暑い。",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "海なんだから、暑いのは当たり前だろ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "音、すごい。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "波の音か？"
+    },
+    {
+      "id": "n5",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "うん。毎回ちがう。でも、ずれてない。……いい曲。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "海を曲って言うやつ、はじめて見た。"
+    },
+    {
+      "id": "n7",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "着替えてくる。"
+    },
+    {
+      "id": "n8",
+      "timePass": true
+    },
+    {
+      "id": "n9",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "おまたせ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "……",
+      "choices": [
+        {
+          "text": "似合ってる。かわいい",
+          "next": "a",
+          "effects": {
+            "affection": {
+              "ribbon": 3
+            }
+          }
+        },
+        {
+          "text": "ちょっと、えっちじゃないか",
+          "next": "b",
+          "effects": {
+            "affection": {
+              "ribbon": 1
+            }
+          }
+        },
+        {
+          "text": "人、けっこういるな",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "speaker": "ribbon",
+      "expression": "swim_blush",
+      "text": "……そう。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "そうって。"
+    },
+    {
+      "id": "n13",
+      "speaker": "ribbon",
+      "expression": "swim_blush",
+      "text": "店長に、むりやり買わされた。……買ってよかった。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "店長、いい仕事したな。",
+      "next": "m"
+    },
+    {
+      "id": "b",
+      "speaker": "ribbon",
+      "expression": "swim_surprised",
+      "text": "どこ見てるの。"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "いや、見てない。"
+    },
+    {
+      "id": "n17",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "見てた。目、2回往復した。"
+    },
+    {
+      "id": "n18",
+      "speaker": "player",
+      "text": "数えるなよ。",
+      "next": "m"
+    },
+    {
+      "id": "c",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "うん。多い。"
+    },
+    {
+      "id": "n20",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "水着の話は。"
+    },
+    {
+      "id": "n21",
+      "speaker": "player",
+      "text": "……あとで言う。"
+    },
+    {
+      "id": "n22",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "待ってる。",
+      "next": "m"
+    },
+    {
+      "id": "m",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "先、入っていいよ。"
+    },
+    {
+      "id": "n24",
+      "speaker": "player",
+      "text": "りぼんは？"
+    },
+    {
+      "id": "n25",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "泳げない。"
+    },
+    {
+      "id": "n26",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n27",
+      "speaker": "ribbon",
+      "expression": "swim_blush",
+      "text": "音ゲーは、浮かなくていいから。"
+    },
+    {
+      "id": "n28",
+      "speaker": "player",
+      "text": "浮き輪、借りてくるか。"
+    },
+    {
+      "id": "n29",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "……うん。"
+    },
+    {
+      "id": "n30",
+      "timePass": true
+    },
+    {
+      "id": "n31",
+      "speaker": "ribbon",
+      "expression": "swim_smile",
+      "text": "浮いてる。"
+    },
+    {
+      "id": "n32",
+      "speaker": "player",
+      "text": "浮き輪だからな。"
+    },
+    {
+      "id": "n33",
+      "speaker": "ribbon",
+      "expression": "swim_normal",
+      "text": "波、3拍ごとに大きいのが来る。"
+    },
+    {
+      "id": "n34",
+      "speaker": "player",
+      "text": "数えてたのか。"
+    },
+    {
+      "id": "n35",
+      "speaker": "ribbon",
+      "expression": "swim_smile",
+      "text": "次、来る。……ほら。"
+    },
+    {
+      "id": "n36",
+      "speaker": "player",
+      "text": "うわ、ほんとだ。"
+    },
+    {
+      "id": "n37",
+      "timePass": true
+    },
+    {
+      "id": "n38",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "足、砂だらけ。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "n39",
+      "speaker": "player",
+      "text": "ゲーセンの床、砂だらけにするなよ。"
+    },
+    {
+      "id": "n40",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "しない。たぶん。"
+    },
+    {
+      "id": "n41",
+      "speaker": "ribbon",
+      "expression": "eyesclosed",
+      "text": "今日の波の音、覚えた。"
+    },
+    {
+      "id": "n42",
+      "speaker": "player",
+      "text": "曲みたいにか。"
+    },
+    {
+      "id": "n43",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "うん。また、聞きに来たい。"
+    },
+    {
+      "id": "n44",
+      "speaker": "player",
+      "text": "浮き輪、持って？"
+    },
+    {
+      "id": "n45",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "浮き輪、持って。"
+    }
+  ]
+}

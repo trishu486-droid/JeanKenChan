@@ -302,3 +302,72 @@ mea_mother smile: ふふ。そうね。
 === mea_23 今のデート：河原
 place: riverbank
 dialogue: dlg_mea_date_river
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）----
+=== mea_beach 海：はじめての海
+type: romance
+place: beach
+pri: 50
+forb: beach_mea
+set: beach_mea
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+mea casual_surprised: わ、ほんとに海だ。
+player: 電車で1時間ちょっとだからな。
+mea casual_smile: めあね、海に来るの、はじめてなの。
+player: 一度も？
+mea casual_normal: 子どものころは、お母さんが働いてたし。そのあとは、ずっとおうちとお店。
+mea casual_smile: だから今日は、全部やるの。泳いで、砂でお城作って、かき氷食べて。
+player: 欲ばりだな。
+mea casual_smile: 着替えてくるね。のぞいちゃだめだよ？
+player: のぞかないって。
+~
+mea swim_smile: お待たせ。
+player: お、おう。
+mea swim_normal: なに、その顔。ほら、感想は？
+player: ……
+  * 似合ってる。かわいいよ -> a +3
+  * なんか、えっちだな -> b +2
+  * それより、人けっこういるな -> c
+:a
+mea swim_blush: ……ふつうに言われると、困るんだけど。
+player: 感想って言ったの、そっちだろ。
++next=m
+mea swim_smile: うん。じゃあ、もう1回言って。
+:b
+mea swim_surprised: えっ。
+mea swim_smile: お兄さん、顔に全部出てるよ。目、さっきから泳いでるし。
+player: 海だからな。
++next=m
+mea swim_smile: なにそれ。ごまかすの、へたすぎ。
+:c
+mea swim_normal: 人の数じゃなくて、めあを見てよ。
+player: 見たら、なんか言わなきゃいけないだろ。
++next=m
+mea swim_smile: 言えばいいのに。顔には、もう書いてあるよ。
+:m
+player: ……泳ぐぞ。
+player: それ、上のは脱がないのか。
+mea swim_normal: 日焼けしたくないの。お店、白いほうがウケるから。
+player: （……それだけ、か？）
+~
+mea swim_surprised: しょっぱい。
+player: そりゃ、海だからな。
+mea swim_normal: 波って、顔がないから読めないね。次がどっちから来るか、全然わかんない。
+player: めあにも読めないものがあるんだな。
+mea swim_smile: うん。なんか、うれしい。
+~
+@riverbank_night [beach_evening]
+mea casual_normal: 日、沈んじゃうね。
+player: 帰りの電車、そろそろだな。
+mea casual_smile: 砂のお城、波に持ってかれちゃった。
+player: 3回作って、3回ともな。
+mea casual_eyesclosed: でも、全部やったよ。泳いだし、お城作ったし、かき氷も食べた。
+mea casual_normal: ねえ、お兄さん。
+player: ん？
+mea casual_blush: また、連れてきてくれる？
+player: ああ。今度は、波の来ないとこにお城を作ろう。
+mea casual_smile: うん。約束ね。

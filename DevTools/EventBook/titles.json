@@ -177,6 +177,7 @@
  "ev_date_mea_39": "ドライヤー",
  "ev_date_mea_40": "お母さんに紹介",
  "ev_date_mea_23": "今のデート：河原",
+ "ev_date_mea_beach": "海：はじめての海",
  "ev_date_run_01": "推し語り",
  "ev_date_run_02": "缶バッジのガチャ",
  "ev_date_run_03": "コスメの店",
@@ -196,6 +197,7 @@
  "ev_date_run_37": "ひとくち",
  "ev_date_run_38": "おそろいの帽子",
  "ev_date_run_41": "ネオンの下",
+ "ev_date_run_beach": "海：僕の水着",
  "ev_date_ribbon_09": "対戦ゲーム",
  "ev_date_ribbon_10": "映画で寝る",
  "ev_date_ribbon_12": "自販機の当たり",
@@ -211,6 +213,7 @@
  "ev_date_ribbon_38": "ランキングに2人",
  "ev_date_ribbon_39": "ふたりで一台",
  "ev_date_ribbon_42": "本当の名前",
+ "ev_date_ribbon_beach": "海：浮き輪",
  "ev_date_inoue_22": "スプーンが立つプリン",
  "ev_date_inoue_01": "甘いものノート①：かき氷",
  "ev_date_inoue_02": "甘いものノート②：パフェ",
@@ -229,6 +232,7 @@
  "ev_date_inoue_46": "おそろいのマグ",
  "ev_date_inoue_47": "タオルを借りる",
  "ev_date_inoue_53": "ゼミ室の扇風機",
+ "ev_date_inoue_beach": "海：夕方なら空いてる",
  "ev_date_nana_02": "すぴか語り",
  "ev_date_nana_07": "アニメ映画",
  "ev_date_nana_10": "ペンライト",
@@ -243,5 +247,7 @@
  "ev_date_nana_31": "夜の中庭",
  "ev_date_nana_33": "帰りのバス",
  "ev_date_nana_37": "すぴかの衣装",
- "ev_date_nana_38": "明日の指切り"
+ "ev_date_nana_38": "明日の指切り",
+ "ev_date_nana_beach": "海：リストの18番",
+ "ev_date_nana_beach2": "海：足だけ"
 }

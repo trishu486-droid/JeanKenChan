@@ -348,3 +348,63 @@ player: ……。
 rui blush: 離さないの？
 player: そっちこそ。
 rui blush: ……今は、こういう意味で好き。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」。るいは外で会って正しく答えたあと）----
+=== run_beach 海：僕の水着
+type: romance
+place: beach
+pri: 50
+req: run_good
+forb: beach_run
+set: beach_run
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+rui normal: わあ、海だ。{player}くん、見て。光ってる。
+player: そんなにはしゃぐの、めずらしいな。
+rui smile: だって、るんのときは日焼け禁止だったんだもん。海なんて、何年ぶりかな。
+player: 着替えは？
+rui normal: うん。ちょっと待っててね。
+~
+rui swim_normal: お待たせ。
+player: パーカーみたいなの、着たまま泳ぐのか。
+rui swim_normal: ラッシュガード。男の水着だけだと、なんか落ち着かなくて。でも女の子のは、もう着ないって決めたから。
+rui swim_smile: だから、これ。どっちでもない、僕の水着。
+rui swim_normal: 変、かな？
+player: ……
+  * 似合ってる。かわいいよ -> a +3
+  * ちょっと、えっちだな -> b +1
+  * それより、人けっこういるな -> c
+:a
+rui swim_blush: かわいい、でいいの？ 今の僕でも？
+player: 今のお前に言ってる。
++next=m
+rui swim_blush: そっか。うん、ありがとう。
+:b
+rui swim_surprised: えっ、どこが？ ほとんど隠れてるのに。
+player: 隠れてるのが、逆に。
++next=m
+rui swim_blush: {player}くん、そういうこと言う人だったんだね。
+:c
+rui swim_smile: ふふ、ごまかした。
+player: ごまかしてない。
++next=m
+rui swim_smile: いいよ。変って言われなかったから、それで十分。
+:m
+rui swim_normal: ねえ、あっちのブイまで競争しよ？
+player: 負けないぞ。
+~
+rui swim_smile: 僕の勝ち。
+player: 速すぎだろ。
+rui swim_smile: ステージで、ずっと走ってたからね。体力だけは自信あるんだ。
+player: 体力の問題か、あれ。
+~
+@riverbank_night [beach_evening]
+rui normal: 日焼け、しちゃったな。
+player: もう、気にしなくていいんだろ。
+rui smile: うん。もう、気にしなくていいんだ。
+rui normal: 今日、楽しかった。るんじゃない僕で、こんなに楽しかったの、はじめてかも。
+player: これからは、ずっとそうだろ。
+rui blush: うん。そうだね。

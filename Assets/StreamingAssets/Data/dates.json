@@ -20,6 +20,15 @@
         "place": "riverbank",
         "affection": 4,
         "exp": 8
+      },
+      {
+        "place": "beach",
+        "affectionMin": 60,
+        "forbiddenFlags": [
+          "beach_ribbon"
+        ],
+        "affection": 4,
+        "exp": 8
       }
     ]
   },
@@ -36,6 +45,18 @@
     "spots": [
       {
         "place": "denkigai",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "beach",
+        "requiredFlags": [
+          "run_good"
+        ],
+        "affectionMin": 60,
+        "forbiddenFlags": [
+          "beach_run"
+        ],
         "affection": 4,
         "exp": 8
       }
@@ -67,6 +88,15 @@
         "place": "street_square",
         "affection": 4,
         "exp": 8
+      },
+      {
+        "place": "beach",
+        "affectionMin": 60,
+        "forbiddenFlags": [
+          "beach_nana"
+        ],
+        "affection": 4,
+        "exp": 8
       }
     ]
   },
@@ -95,6 +125,15 @@
         "place": "street_square",
         "affection": 4,
         "exp": 8
+      },
+      {
+        "place": "beach",
+        "affectionMin": 60,
+        "forbiddenFlags": [
+          "beach_mea"
+        ],
+        "affection": 4,
+        "exp": 8
       }
     ]
   },
@@ -116,6 +155,15 @@
       },
       {
         "place": "riverbank",
+        "affection": 4,
+        "exp": 8
+      },
+      {
+        "place": "beach",
+        "affectionMin": 60,
+        "forbiddenFlags": [
+          "beach_inoue"
+        ],
         "affection": 4,
         "exp": 8
       }

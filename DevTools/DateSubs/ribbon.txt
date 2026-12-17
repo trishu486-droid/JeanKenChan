@@ -296,3 +296,72 @@ ribbon blush: 聞こえなかった。
 player: ……結。
 ribbon blush: ……うん。
 ribbon smile: 店の外でだけ、ね。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）----
+=== ribbon_beach 海：浮き輪
+type: romance
+place: beach
+pri: 50
+forb: beach_ribbon
+set: beach_ribbon
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+ribbon normal: 暑い。
+player: 海なんだから、暑いのは当たり前だろ。
+ribbon normal: 音、すごい。
+player: 波の音か？
+ribbon eyesclosed: うん。毎回ちがう。でも、ずれてない。……いい曲。
+player: 海を曲って言うやつ、はじめて見た。
+ribbon normal: 着替えてくる。
+~
+ribbon swim_normal: おまたせ。
+player: ……
+  * 似合ってる。かわいい -> a +3
+  * ちょっと、えっちじゃないか -> b +1
+  * 人、けっこういるな -> c
+:a
+ribbon swim_blush: ……そう。
+player: そうって。
+ribbon swim_blush: 店長に、むりやり買わされた。……買ってよかった。
++next=m
+player: 店長、いい仕事したな。
+:b
+ribbon swim_surprised: どこ見てるの。
+player: いや、見てない。
+ribbon swim_normal: 見てた。目、2回往復した。
++next=m
+player: 数えるなよ。
+:c
+ribbon swim_normal: うん。多い。
+ribbon swim_normal: 水着の話は。
+player: ……あとで言う。
++next=m
+ribbon swim_normal: 待ってる。
+:m
+ribbon swim_normal: 先、入っていいよ。
+player: りぼんは？
+ribbon swim_normal: 泳げない。
+player: え。
+ribbon swim_blush: 音ゲーは、浮かなくていいから。
+player: 浮き輪、借りてくるか。
+ribbon swim_normal: ……うん。
+~
+ribbon swim_smile: 浮いてる。
+player: 浮き輪だからな。
+ribbon swim_normal: 波、3拍ごとに大きいのが来る。
+player: 数えてたのか。
+ribbon swim_smile: 次、来る。……ほら。
+player: うわ、ほんとだ。
+~
+@riverbank_night [beach_evening]
+ribbon normal: 足、砂だらけ。
+player: ゲーセンの床、砂だらけにするなよ。
+ribbon normal: しない。たぶん。
+ribbon eyesclosed: 今日の波の音、覚えた。
+player: 曲みたいにか。
+ribbon normal: うん。また、聞きに来たい。
+player: 浮き輪、持って？
+ribbon smile: 浮き輪、持って。

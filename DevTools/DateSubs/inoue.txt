@@ -357,3 +357,70 @@ player: 扇風機にクセはない。
 inoue smile: ……じゃあ、近くに来れば。風、来るよ。
 player: 近くに、って。
 inoue shy: 資料、こっちに持ってきて。そういう意味。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）----
+=== inoue_beach 海：夕方なら空いてる
+type: romance
+place: beach
+pri: 50
+forb: beach_inoue
+set: beach_inoue
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+inoue normal: ……多い。
+player: 夏休みの海だからな。
+inoue normal: 駅前と変わらない。なんで来たの、私たち。
+player: 誘ったら「行く」って言っただろ。
+inoue normal: 夕方なら空くと思ったの。読み違えた。
+player: 井上でも読み違えるんだな。
+inoue normal: 人のクセは読めても、人の数は読めない。着替えてくる。
+~
+inoue swim_normal: なに。
+player: いや、メガネはそのままなんだなって。
+inoue swim_normal: 外したら見えないでしょ。泳がないし。
+inoue swim_normal: で。何か言うことは。
+player: ……
+  * 似合ってる。かわいいと思う -> a +3
+  * なんか、えっちだな -> b
+  * やっぱり人、けっこういるな -> c
+:a
+inoue swim_surprised: ……。
+player: 井上？
+inoue swim_blush: 今のは、読めなかった。
++next=m
+inoue swim_blush: もうちょっと、言いよどむと思ってたから。
+:b
+inoue swim_normal: 正直なのはいい。言い方は0点。
+player: 採点するなよ。
++next=m
+inoue swim_smile: 甘いものノートの余白に、書いとく。
+:c
+inoue swim_normal: さっきから、私の顔の30センチ横ばっかり見てるね。
+player: 見てない。
++next=m
+inoue swim_smile: 見られるより、そっちのほうが落ち着かない。
+:m
+player: ……泳ぐか。
+inoue swim_normal: 私は泳がない。日焼け止め、塗り直すから。背中、届かない。
+player: え。
+inoue swim_blush: 変な意味じゃない。合理的な判断。
+~
+inoue swim_normal: かき氷。採点する。
+player: 海の家のかき氷に、点つけるのか。
+inoue swim_normal: シロップが薄い。氷が粗い。2点。
+player: きびしいな。
+inoue swim_smile: でも、海で食べたから、プラス3点。
+player: それ、ありなのか。
+inoue swim_smile: 私のノートだから、ありなの。
+~
+@riverbank_night [beach_evening]
+inoue normal: 空いてきた。
+player: 読みどおりの時間になったな。
+inoue normal: 遅すぎ。もう帰る時間。
+inoue smile: でも、空いた海は、悪くない。
+player: また来るか。
+inoue normal: 夕方なら。
+inoue shy: あと、日焼け止めの係。また頼むかも。

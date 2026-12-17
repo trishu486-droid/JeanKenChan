@@ -48,7 +48,7 @@ OK。DevTools/ArtPrompts/char_jobs/mea.md で、out の絵がまだ無い番号�
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（21枚）
+## 表（25枚）
 
 ### 1. mea_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -169,7 +169,47 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, soft pink twin tails (the whole hair is pink from root to tip, no black hair at all), gold heart hair clip, body proportions, art style, and full-body framing at the same size. Change only her outfit to plain, modest everyday clothes that look a little old and carefully looked after: a loose white blouse with long sleeves buttoned at the wrists even though it is summer, a long dusty-pink flared skirt, simple black flat shoes, and a small, worn black shoulder bag. Tie her twin tails with plain black hair ties instead of the ribbon bows. Change the pose to standing quietly with both hands holding the strap of her shoulder bag in front of her, a small, reserved smile. No bruises or marks anywhere. Plain solid light gray background.
 ```
 
-### 12. mea_casual_smile：私服：笑顔（casual_smile）
+### 12. mea_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
+
+- refs: `Art/Source/characters_v2/mea/mea_normal.png`
+- out: `Art/Source/characters_v2/mea/mea_swim_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, hair color, hair accessories, body proportions, art style, and full-body framing at the same size. She is an adult woman in her twenties. Change only her outfit to a cute, tasteful swimsuit for a day at the beach (stylish and attractive, not overly revealing, like a summer outfit in a commercial dating sim): a soft pink bikini with black lace trim and small black ribbon bows at the hips (a sweet 'jirai-kei' style), worn under a sheer, see-through pale pink long-sleeved cover-up blouse that is open at the front and buttoned only at the wrists; white strappy beach sandals. Keep her soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with black-and-pink ribbon bows, and the small gold heart hair clip. No bruises or marks anywhere. Change the pose to leaning forward toward the viewer with her hands clasped behind her back, head tilted, a sweet, teasing smile. No logos, no text, not based on any real brand. Plain solid light gray background.
+```
+
+### 13. mea_swim_smile：水着：笑顔（swim_smile）
+
+- refs: `Art/Source/characters_v2/mea/mea_swim_normal.png`
+- out: `Art/Source/characters_v2/mea/mea_swim_smile.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) with black-and-pink ribbon bows; gold heart hair clip; soft pink bikini with black lace trim; sheer pale pink long-sleeved cover-up open at the front and buttoned at the wrists; white sandals; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a big, bright, happy smile with her mouth open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: making a heart shape with both hands in front of her chest, leaning in. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 14. mea_swim_blush：水着：照れ（swim_blush）
+
+- refs: `Art/Source/characters_v2/mea/mea_swim_normal.png`
+- out: `Art/Source/characters_v2/mea/mea_swim_blush.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) with black-and-pink ribbon bows; gold heart hair clip; soft pink bikini with black lace trim; sheer pale pink long-sleeved cover-up open at the front and buttoned at the wrists; white sandals; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: blushing deeply and looking away, embarrassed but happy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands covering her mouth, twisting her body shyly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 15. mea_swim_surprised：水着：驚き（swim_surprised）
+
+- refs: `Art/Source/characters_v2/mea/mea_swim_normal.png`
+- out: `Art/Source/characters_v2/mea/mea_swim_surprised.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) with black-and-pink ribbon bows; gold heart hair clip; soft pink bikini with black lace trim; sheer pale pink long-sleeved cover-up open at the front and buttoned at the wrists; white sandals; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: surprised, eyes wide open, mouth slightly open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands over her mouth, leaning back. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 16. mea_casual_smile：私服：笑顔（casual_smile）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_smile.png`
@@ -179,7 +219,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a big, bright, happy smile with her mouth open and eyes curved in joy, clearly much happier than the attached image, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: leaning forward toward the viewer and waving with one hand raised near her face, the other hand on the strap of her shoulder bag; this pose must look clearly different from the attached image. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 13. mea_casual_sad：私服：悲しみ（casual_sad）
+### 17. mea_casual_sad：私服：悲しみ（casual_sad）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_sad.png`
@@ -189,7 +229,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: sad, eyes downcast, on the verge of tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hugging herself, her right hand gently holding the long sleeve of her left arm. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 14. mea_casual_forced：私服：作り笑い（casual_forced）
+### 18. mea_casual_forced：私服：作り笑い（casual_forced）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_forced.png`
@@ -199,7 +239,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a forced, hollow smile with sad eyes, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hands clasped stiffly together in front of her, shoulders tense. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 15. mea_casual_blush：私服：照れ（casual_blush）
+### 19. mea_casual_blush：私服：照れ（casual_blush）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_blush.png`
@@ -209,7 +249,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: blushing deeply and looking away, embarrassed but happy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands covering her mouth, twisting her body shyly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 16. mea_casual_surprised：私服：驚き（casual_surprised）
+### 20. mea_casual_surprised：私服：驚き（casual_surprised）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_surprised.png`
@@ -219,7 +259,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: surprised, eyes wide open, mouth slightly open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands raised in front of her chest, leaning back a little. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 17. mea_casual_troubled：私服：困り（casual_troubled）
+### 21. mea_casual_troubled：私服：困り（casual_troubled）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_troubled.png`
@@ -229,7 +269,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pressing the tips of her index fingers together in front of her chest. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 18. mea_casual_eyesclosed：私服：目を閉じた笑顔（casual_eyesclosed）
+### 22. mea_casual_eyesclosed：私服：目を閉じた笑顔（casual_eyesclosed）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_eyesclosed.png`
@@ -239,7 +279,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: palms pressed together beside her cheek, head tilted sweetly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 19. mea_casual_pout：私服：むくれ（casual_pout）
+### 23. mea_casual_pout：私服：むくれ（casual_pout）
 
 - refs: `Art/Source/characters_v2/mea/mea_casual_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_casual_pout.png`
@@ -249,7 +289,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers. Change only her facial expression to: pouting with puffed cheeks, a little sulky but cute, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands balled into small fists at her sides, leaning forward slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 20. mea_chibi：バトル用ちびキャラ（グー）
+### 24. mea_chibi：バトル用ちびキャラ（グー）
 
 - refs: `Art/Source/characters_v2/mea/mea_normal.png`
 - out: `Art/Source/characters_v2/mea/mea_chibi.png`
@@ -260,7 +300,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and ribbon bows, the same café uniform, and the gold heart hair clip. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 21. mea_tanuki：たぬきゲームの顔
+### 25. mea_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/mea/mea_chibi.png`
 - out: `Art/Source/characters_v2/mea/mea_tanuki.png`

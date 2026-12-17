@@ -70,6 +70,12 @@ namespace JeanKenChan.Tests
                     }
 
                     var where = id + " " + node.Id;
+                    // 海の水着（swim_。2026-12-17）は、絵ができるまで無くてよい
+                    if (id == "dlg_date_mea_beach" && node.Expression.StartsWith("swim_", System.StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
                     Assert.That(node.Expression, Does.StartWith("casual_"), where);
                     Assert.That(File.Exists(Path.Combine(characters, "mea_" + node.Expression + ".png")), Is.True, where);
                     count++;

@@ -1867,7 +1867,11 @@
     "dayMin": 10,
     "dayMax": 14,
     "priority": -1,
-    "conditions": {"flagsRequired": [], "flagsForbidden": [], "affectionMin": null},
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
     "dialogueId": "dlg_aki_arcade"
   },
   {
@@ -3126,7 +3130,11 @@
     "dayMin": 9,
     "dayMax": 14,
     "priority": -1,
-    "conditions": {"flagsRequired": [], "flagsForbidden": [], "affectionMin": null},
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": null
+    },
     "dialogueId": "dlg_aki_family_restaurant"
   },
   {
@@ -5179,6 +5187,45 @@
     "dialogueId": "dlg_mea_date_river"
   },
   {
+    "id": "ev_date_mea_beach",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "beach_mea"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_mea_beach",
+    "effects": {
+      "setFlags": [
+        "beach_mea"
+      ],
+      "stamina": 5,
+      "affection": {
+        "mea": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_date_run_01",
     "type": "dateSub",
     "heroine": "run",
@@ -5457,6 +5504,47 @@
     "dialogueId": "dlg_date_run_41"
   },
   {
+    "id": "ev_date_run_beach",
+    "type": "romance",
+    "heroine": "run",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [
+        "run_good"
+      ],
+      "flagsForbidden": [
+        "beach_run"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_run_beach",
+    "effects": {
+      "setFlags": [
+        "beach_run"
+      ],
+      "stamina": 5,
+      "affection": {
+        "run": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_date_ribbon_09",
     "type": "dateSub",
     "heroine": "ribbon",
@@ -5662,6 +5750,45 @@
       "affectionMin": null
     },
     "dialogueId": "dlg_date_ribbon_42"
+  },
+  {
+    "id": "ev_date_ribbon_beach",
+    "type": "romance",
+    "heroine": "ribbon",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "beach_ribbon"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_ribbon_beach",
+    "effects": {
+      "setFlags": [
+        "beach_ribbon"
+      ],
+      "stamina": 5,
+      "affection": {
+        "ribbon": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
   },
   {
     "id": "ev_date_inoue_22",
@@ -5938,6 +6065,45 @@
     "dialogueId": "dlg_date_inoue_53"
   },
   {
+    "id": "ev_date_inoue_beach",
+    "type": "romance",
+    "heroine": "inoue",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "beach_inoue"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_inoue_beach",
+    "effects": {
+      "setFlags": [
+        "beach_inoue"
+      ],
+      "stamina": 5,
+      "affection": {
+        "inoue": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_date_nana_02",
     "type": "dateSub",
     "heroine": "nana",
@@ -6152,5 +6318,86 @@
       "affectionMin": null
     },
     "dialogueId": "dlg_date_nana_38"
+  },
+  {
+    "id": "ev_date_nana_beach",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [
+        "beach_nana",
+        "nana_hospital"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_beach",
+    "effects": {
+      "setFlags": [
+        "beach_nana"
+      ],
+      "stamina": 5,
+      "affection": {
+        "nana": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_date_nana_beach2",
+    "type": "romance",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "beach",
+    "priority": 50,
+    "conditions": {
+      "flagsRequired": [
+        "nana_hospital"
+      ],
+      "flagsForbidden": [
+        "beach_nana"
+      ],
+      "affectionMin": null
+    },
+    "dialogueId": "dlg_date_nana_beach2",
+    "effects": {
+      "setFlags": [
+        "beach_nana"
+      ],
+      "stamina": 5,
+      "affection": {
+        "nana": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
   }
 ]

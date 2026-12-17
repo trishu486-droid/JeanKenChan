@@ -211,6 +211,8 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `spots` | 行き先の選択肢。並んだ順に出る。**デンキ街の中の店（ゲーセン・アニメショップ・メイドカフェ・ファミレス）は書かず、`denkigai` にまとめる**（2026-12-15。ゲーセンを選んで映画館の話になるのが変だったため） |
 | `spots[].place` | places.json のID。**普段行けない場所（`dateOnly`・まだ解放されていない場所）も書ける**。場所の解放条件は見ない |
 | `spots[].requiredFlags` / `dayMin` / `dayMax` | この行き先を選べる条件 |
+| `spots[].forbiddenFlags` | 1つでも立っていたら選べない（2026-12-17。海のように1回だけの行き先は、行ったら立つフラグを書く） |
+| `spots[].affectionMin` | 選ぶのに要る、その子の好感度（2026-12-17。海は60） |
 | `spots[].dialogueId` | 汎用のデート（イベントが起きなかったとき）の会話。省くとゲームが決まった一言を出す |
 | `spots[].affection` / `exp` | 汎用のデートの好感度と経験値の合計（省くと 2 と 6）。経験値はグー・チョキ・パーに毎回ランダムに分かれる |
 

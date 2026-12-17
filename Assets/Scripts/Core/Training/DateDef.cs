@@ -31,14 +31,26 @@ namespace JeanKenChan.Core.Training
         /// <summary>この行き先を選ぶのに必要なフラグ（すべて）。</summary>
         public IReadOnlyList<string> RequiredFlags { get; set; } = Array.Empty<string>();
 
+        /// <summary>1つでも立っていたら選べない（2026-12-17。海のように1回だけ行ける行き先は、行ったら立つフラグを書く）。</summary>
+        public IReadOnlyList<string> ForbiddenFlags { get; set; } = Array.Empty<string>();
+
+        /// <summary>この行き先を選ぶのに要る、相手の子の好感度（2026-12-17。海は60）。0 なら見ない。</summary>
+        public int AffectionMin { get; set; }
+
         public int DayMin { get; set; } = 1;
 
         public int DayMax { get; set; } = int.MaxValue;
 
-        public bool IsAvailable(GameProgress progress)
+        /// <summary>今この行き先を選べるか。<paramref name="heroineId"/> は好感度を見る相手の子。</summary>
+        public bool IsAvailable(GameProgress progress, string heroineId = null)
         {
             var day = progress.Calendar.Day;
-            return day >= DayMin && day <= DayMax && DateFlags.HasAll(progress, RequiredFlags);
+            if (day < DayMin || day > DayMax || !DateFlags.HasAll(progress, RequiredFlags) || DateFlags.HasAny(progress, ForbiddenFlags))
+            {
+                return false;
+            }
+
+            return AffectionMin <= 0 || progress.AffectionOf(heroineId) >= AffectionMin;
         }
     }
 
@@ -90,18 +102,7 @@ namespace JeanKenChan.Core.Training
                 return false;
             }
 
-            if (ForbiddenFlags != null)
-            {
-                foreach (var flag in ForbiddenFlags)
-                {
-                    if (progress.Flags.Contains(flag))
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
+            return !DateFlags.HasAny(progress, ForbiddenFlags);
         }
 
         public DateSpot Spot(string placeId)
@@ -136,6 +137,24 @@ namespace JeanKenChan.Core.Training
             }
 
             return true;
+        }
+
+        public static bool HasAny(GameProgress progress, IReadOnlyList<string> flags)
+        {
+            if (flags == null)
+            {
+                return false;
+            }
+
+            foreach (var flag in flags)
+            {
+                if (progress.Flags.Contains(flag))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

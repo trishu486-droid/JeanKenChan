@@ -260,3 +260,115 @@ player: 破産するぞ。
 nana smile: だから、守ってね。
 player: なーちゃんも守れよ。
 nana normal: うん。明日も、ちゃんといる。
+
+// ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）。入院の前と後で2本 ----
+=== nana_beach 海：リストの18番
+type: romance
+place: beach
+pri: 50
+forb: beach_nana nana_hospital
+set: beach_nana
+aff: 6
+exp: 9
+stamina: 5
+---
+@riverbank [beach]
+nana smile: 海だー！
+player: 着いたとたんに走るな。
+nana smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。
+player: ちゃんと、ってなんだ。
+nana normal: 足だけつけて帰るんじゃなくて、ちゃんと。着替えてくるね、{player}くん。
+~
+nana swim_smile: じゃーん。どう？
+player: ……
+  * 似合ってる。かわいい -> a +3
+  * ……ちょっと、えっちだな -> b +2
+  * 人、けっこういるな -> c
+:a
+nana swim_blush: えへへ。もうちょっと、渋るかと思った。
++next=m
+nana swim_smile: 今のは、嘘じゃないよね？
+:b
+nana swim_surprised: えっ、ちょっ、正直すぎない？
+player: 感想を聞いたのはそっちだろ。
++next=m
+nana swim_smile: まあ、悪い気はしないけど。
+:c
+nana swim_normal: そこ？ 人の数？
+player: いや、ほら、はぐれないようにだな。
++next=m
+nana swim_smile: じゃあ、はぐれないように手でもつなぐ？
+:m
+player: ……泳ぐぞ。
+nana swim_smile: 競争ね。あのブイまで。負けたほうが、かき氷おごり。
+~
+nana swim_normal: はあ……はあ……。
+player: 大丈夫か。
+nana swim_smile: へーき。ちょっと、はしゃぎすぎただけ。
+player: 少し休もう。かき氷は、俺がおごる。
+nana swim_smile: やった。リストの18番、クリア。
+~
+@riverbank_night [beach_evening]
+nana normal: ねえ、{player}くん。
+player: ん。
+nana normal: 来年の夏も、ここ来たいな。
+player: 来ればいいだろ。
+nana smile: うん。そうだね。来年も、ね。
+
+=== nana_beach2 海：足だけ
+type: romance
+place: beach
+pri: 50
+req: nana_hospital
+forb: beach_nana
+set: beach_nana
+aff: 6
+exp: 9
+stamina: 5
+---
+@hospital_room
+nana hospital_smile: {player}くん、見て。外出許可。夕方までだけど。
+player: どこ行きたい？
+nana hospital_smile: 海。
+player: 海？ 大丈夫なのか。
+nana hospital_normal: 先生には、「足だけなら」って言われた。
+nana hospital_smile: やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。ちゃんとは、無理だけど。
+@riverbank [beach] dash
+nana smile: 着いたー。
+nana smile: 水着、中に着てきたんだ。泳がないけど。
+player: 着てきたのか。
+nana smile: だって、海だもん。ちょっと待ってて。
+~
+nana swim_smile: どう？
+player: ……
+  * 似合ってる。かわいい -> a +3
+  * ……ちょっと、えっちだな -> b +2
+  * 人、けっこういるな -> c
+:a
+nana swim_blush: 入院してから、かわいいって言われたの、はじめて。
++next=m
+nana swim_smile: 先生にも看護師さんにも、言われなかったもん。
+:b
+nana swim_surprised: えっ。病人に、それ言う？
+player: 病人に見えないから言ってる。
++next=m
+nana swim_smile: ……今の、ちょっとうれしいかも。
+:c
+nana swim_normal: 人の数、数えに来たの？
+player: いや……。
++next=m
+nana swim_smile: いいよ。顔、赤いから許す。
+:m
+nana swim_smile: 足だけ、つけてくる。
+~
+nana swim_surprised: 冷たっ。
+player: 大丈夫か。
+nana swim_smile: 大丈夫。冷たいのが、ちゃんと分かる。
+nana swim_normal: ねえ。泳いだことにしていい？ 18番。
+player: いいよ。海に入ったんだから、同じだ。
+nana swim_smile: やった。クリア。
+~
+@riverbank_night [beach_evening]
+nana normal: 帰ったら、看護師さんに砂だらけって怒られるかな。
+player: 俺も一緒に怒られる。
+nana smile: うん。一緒に怒られて。

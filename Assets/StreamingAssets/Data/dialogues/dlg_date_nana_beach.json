@@ -1,0 +1,199 @@
+{
+  "id": "dlg_date_nana_beach",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "海だー！",
+      "background": "riverbank",
+      "music": "date"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "着いたとたんに走るな。"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "やりたいことリスト、その18。「夏の海で、ちゃんと泳ぐ」。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "ちゃんと、ってなんだ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "足だけつけて帰るんじゃなくて、ちゃんと。着替えてくるね、{player}くん。"
+    },
+    {
+      "id": "n6",
+      "timePass": true
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "じゃーん。どう？"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "……",
+      "choices": [
+        {
+          "text": "似合ってる。かわいい",
+          "next": "a",
+          "effects": {
+            "affection": {
+              "nana": 3
+            }
+          }
+        },
+        {
+          "text": "……ちょっと、えっちだな",
+          "next": "b",
+          "effects": {
+            "affection": {
+              "nana": 2
+            }
+          }
+        },
+        {
+          "text": "人、けっこういるな",
+          "next": "c"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "speaker": "nana",
+      "expression": "swim_blush",
+      "text": "えへへ。もうちょっと、渋るかと思った。"
+    },
+    {
+      "id": "n10",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "今のは、嘘じゃないよね？",
+      "next": "m"
+    },
+    {
+      "id": "b",
+      "speaker": "nana",
+      "expression": "swim_surprised",
+      "text": "えっ、ちょっ、正直すぎない？"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "感想を聞いたのはそっちだろ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "まあ、悪い気はしないけど。",
+      "next": "m"
+    },
+    {
+      "id": "c",
+      "speaker": "nana",
+      "expression": "swim_normal",
+      "text": "そこ？ 人の数？"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "いや、ほら、はぐれないようにだな。"
+    },
+    {
+      "id": "n16",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "じゃあ、はぐれないように手でもつなぐ？",
+      "next": "m"
+    },
+    {
+      "id": "m",
+      "speaker": "player",
+      "text": "……泳ぐぞ。"
+    },
+    {
+      "id": "n18",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "競争ね。あのブイまで。負けたほうが、かき氷おごり。"
+    },
+    {
+      "id": "n19",
+      "timePass": true
+    },
+    {
+      "id": "n20",
+      "speaker": "nana",
+      "expression": "swim_normal",
+      "text": "はあ……はあ……。"
+    },
+    {
+      "id": "n21",
+      "speaker": "player",
+      "text": "大丈夫か。"
+    },
+    {
+      "id": "n22",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "へーき。ちょっと、はしゃぎすぎただけ。"
+    },
+    {
+      "id": "n23",
+      "speaker": "player",
+      "text": "少し休もう。かき氷は、俺がおごる。"
+    },
+    {
+      "id": "n24",
+      "speaker": "nana",
+      "expression": "swim_smile",
+      "text": "やった。リストの18番、クリア。"
+    },
+    {
+      "id": "n25",
+      "timePass": true
+    },
+    {
+      "id": "n26",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "ねえ、{player}くん。",
+      "background": "riverbank_night"
+    },
+    {
+      "id": "n27",
+      "speaker": "player",
+      "text": "ん。"
+    },
+    {
+      "id": "n28",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "来年の夏も、ここ来たいな。"
+    },
+    {
+      "id": "n29",
+      "speaker": "player",
+      "text": "来ればいいだろ。"
+    },
+    {
+      "id": "n30",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "うん。そうだね。来年も、ね。"
+    }
+  ]
+}

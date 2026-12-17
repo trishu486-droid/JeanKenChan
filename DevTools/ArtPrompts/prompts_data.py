@@ -863,6 +863,24 @@ BACKGROUNDS = [
      "sunset light coming through and passing city buildings outside. Almost empty and quiet. No people, no driver "
      "visible. No readable text on signs or the display, no logos. 16:9 landscape.",
      "なーちゃんの「帰りのバス」。ファイル名：Backgrounds/bus.png"),
+    # 2026-12-17：海のデート（好感度60で1回だけ行ける行き先）。町から電車で1時間ほどの、架空の海水浴場
+    ("海水浴場（昼・海のデート）", "beach",
+     "A lively public swimming beach in Japan on a bright, hot summer afternoon, about an hour by train from a big "
+     "city. A wide stretch of pale sand in the foreground, gentle turquoise waves with white foam, and a deep blue sea "
+     "under a clear sky with tall white summer clouds. Colorful beach umbrellas and a few small groups of beachgoers "
+     "far away in the middle distance (tiny, simple figures, no faces), a red-and-white lifeguard tower, a yellow "
+     "buoy line on the water, and on one side a small wooden beach hut snack stand with a shaved-ice banner that has "
+     "no readable text. Green hills and a small lighthouse along the far shore. Cheerful, bright and summery. Leave "
+     "the center of the foreground open for characters. No readable text, no logos. 16:9 landscape.",
+     "5人の「海」のデート（ev_date_*_beach）。人は遠くに小さく。ファイル名：Backgrounds/beach.png"),
+    ("夕方の海（海のデート）", "beach_evening",
+     "The same public swimming beach in Japan at sunset on a summer evening, after most people have gone home. The "
+     "sun sinking into the sea and painting the sky orange, pink and soft violet, long golden reflections on the calm "
+     "waves, the wet sand shining near the water's edge, a few closed beach umbrellas, a red-and-white lifeguard tower "
+     "seen as a silhouette, and the small lighthouse on the far shore with its light just turning on. Quiet, warm and "
+     "a little wistful. Leave the center of the foreground open for characters. No people. No readable text, no "
+     "logos. 16:9 landscape.",
+     "海のデートの帰りぎわ。昼の海の絵（beach.png）を貼ると、同じ浜らしくなる。ファイル名：Backgrounds/beach_evening.png"),
 ]
 
 FINISHING = [
@@ -2144,6 +2162,94 @@ OUTFIT_EXPRESSIONS = {
               ("泣き笑い", "tearsmile", "crying, but smiling",
                "wiping tears with the back of one hand, the other hand making a small peace sign")]),
 }
+
+# 水着（2026-12-17。本人「好感度60で行ける海のデートに、彼女候補5人の水着を」）。
+# 1枚目は通常の立ち絵を貼って水着に着替えさせ、2枚目からは水着の絵を貼って表情を変える（char_jobs.py が swim_normal を元にする）。
+# 見せすぎない、Steam に出せるかわいい水着。どの子もイメージカラーと差し色をそのまま使う。
+SWIM_LEAD = ("Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, hair "
+             "color, hair accessories, body proportions, art style, and full-body framing at the same size. She is an "
+             "adult woman in her twenties. Change only her outfit to a cute, tasteful swimsuit for a day at the beach "
+             "(stylish and attractive, not overly revealing, like a summer outfit in a commercial dating sim): ")
+SWIM_TAIL = " No logos, no text, not based on any real brand. Plain solid light gray background."
+SWIM = {
+    "ribbon": (
+        SWIM_LEAD + "a pastel sky-blue and white bikini with thin cyan trim and a small soft, muted violet ribbon at one "
+        "hip, worn under an oversized white zip-up hoodie that is open at the front and slipping off one shoulder, with "
+        "long loose sleeves covering her hands up to the knuckles and a small cyan music-note print on one sleeve; simple "
+        "white beach sandals. Keep exactly one pair of big white headphones with cyan accents resting around her neck and "
+        "the thin violet ribbon bow in her hair. Nothing on her wrists. Change the pose to standing a little shyly, one "
+        "hand holding the edge of the open hoodie closed at her waist, the other hanging loosely, a calm, slightly sleepy "
+        "look." + SWIM_TAIL,
+        "adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length "
+        "snow-white hair with straight bangs and a bright cyan inner color; cyan eyes; thin soft, muted violet ribbon bow in "
+        "her hair; exactly one pair of big white headphones with cyan accents around her neck; pastel sky-blue and white "
+        "bikini with cyan trim and a small violet ribbon at the hip; oversized open white zip-up hoodie with long sleeves and a "
+        "cyan music-note print; white beach sandals; nothing on her wrists"),
+    "mea": (
+        SWIM_LEAD + "a soft pink bikini with black lace trim and small black ribbon bows at the hips (a sweet 'jirai-kei' "
+        "style), worn under a sheer, see-through pale pink long-sleeved cover-up blouse that is open at the front and "
+        "buttoned only at the wrists; white strappy beach sandals. Keep her soft pink twin tails (the whole hair is pink "
+        "from root to tip, no black hair at all) tied with black-and-pink ribbon bows, and the small gold heart hair clip. "
+        "No bruises or marks anywhere. Change the pose to leaning forward toward the viewer with her hands clasped "
+        "behind her back, head tilted, a sweet, teasing smile." + SWIM_TAIL,
+        "adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink "
+        "bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) with black-and-pink ribbon "
+        "bows; gold heart hair clip; soft pink bikini with black lace trim; sheer pale pink long-sleeved cover-up open at the "
+        "front and buttoned at the wrists; white sandals; no bruises or marks anywhere; nothing on her fingers"),
+    "inoue": (
+        SWIM_LEAD + "a simple, elegant navy halter-neck one-piece swimsuit with a thin deep forest-green line along the "
+        "neckline, worn under a thin white button-up beach shirt that is open at the front with the sleeves rolled up to "
+        "the elbows; navy flip-flops. Keep her large round black-rimmed glasses and the thin deep forest-green hairpin. In "
+        "one hand she holds a small white tube of sunscreen (no text on it). Change the pose to standing coolly with her "
+        "weight on one leg, the free hand pushing up her glasses, a dry, slightly unimpressed look." + SWIM_TAIL,
+        "adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black "
+        "chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy halter-neck "
+        "one-piece swimsuit with a thin deep forest-green line; thin white beach shirt worn open with rolled sleeves; navy "
+        "flip-flops; a small white tube of sunscreen with no text"),
+    "nana": (
+        SWIM_LEAD + "a sunny-yellow and white gingham bikini with small ruffles along the edges (matching her usual "
+        "blouse) and cherry-red string ties at the hips; a thin gold anklet; white beach sandals. Keep the light brown "
+        "side ponytail with the big cherry-red scrunchie, the single small sunflower hair clip, and the thin white plastic "
+        "hospital ID wristband on her left wrist. A delicate, fair complexion. Change the pose to jumping lightly toward "
+        "the viewer with one arm raised high and the other making a peace sign (scissors), a big grin showing her small "
+        "fang." + SWIM_TAIL,
+        "adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; "
+        "messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; "
+        "sunny-yellow and white gingham ruffled bikini with cherry-red string ties; thin gold anklet; white beach sandals; "
+        "thin white hospital wristband on her left wrist"),
+}
+SWIM_FACES = {
+    "ribbon": [("笑顔", "smile", "a small, rare, genuine smile, eyes soft",
+                "holding an inflatable white swim ring with cyan stripes under one arm, the other hand giving a small wave"),
+               ("照れ", "blush", "blushing and looking away, embarrassed",
+                "pulling the open hoodie closed in front of her body with both sleeves, turning her face away"),
+               ("驚き", "surprised", "surprised, eyes wide open, lips slightly parted",
+                "leaning back a little, both sleeve-covered hands raised in front of her chest")],
+    "mea": [("笑顔", "smile", "a big, bright, happy smile with her mouth open",
+             "making a heart shape with both hands in front of her chest, leaning in"),
+            ("照れ", "blush", "blushing deeply and looking away, embarrassed but happy",
+             "both hands covering her mouth, twisting her body shyly"),
+            ("驚き", "surprised", "surprised, eyes wide open, mouth slightly open",
+             "both hands over her mouth, leaning back")],
+    "inoue": [("笑顔", "smile", "a small, quiet, satisfied smile",
+               "holding the sunscreen tube against her chest with both hands"),
+              ("照れ", "blush", "blushing, looking away, trying to stay composed",
+               "pushing up her glasses with one finger to hide her face, the other arm crossed under it"),
+              ("驚き", "surprised", "eyes wide behind her glasses, caught off guard",
+               "one hand raised to her chest, leaning back slightly")],
+    "nana": [("笑顔", "smile", "a bright, happy grin showing her small fang",
+              "thrusting a big peace sign (scissors) toward the viewer, leaning forward"),
+             ("照れ", "blush", "blushing, laughing it off",
+              "rubbing the back of her head with one hand, the other hand on her hip"),
+             ("驚き", "surprised", "surprised, eyes wide open, mouth open",
+              "both arms raised in surprise, standing on her toes, as if cold water just touched her feet")],
+}
+for _c in CHARACTERS:
+    if _c["id"] in SWIM:
+        _prompt, _keep = SWIM[_c["id"]]
+        _c["extras"] = list(_c["extras"]) + [("水着：海のデート。通常の立ち絵を貼って（swim_normal）", _prompt)] + [
+            ("水着：" + _label + "（swim_" + _key + "）", expression(_c["pos"], _face + " || " + _pose + " || " + _keep))
+            for _label, _key, _face, _pose in SWIM_FACES[_c["id"]]]
 
 # すぴかの衣装の表情（2026-12-13。なーちゃんの「すぴかの衣装」。衣装の立ち絵を作った会話の続きで）
 SPIKA_KEEP = ("amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a small star hair "
