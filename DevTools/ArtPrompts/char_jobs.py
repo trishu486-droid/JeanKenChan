@@ -90,7 +90,8 @@ def jobs_for(cid):
         lead = ("The first attached image is the art-style reference: match its art style exactly (the same thin, "
                 "colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a "
                 "light glow, the same amount of fine detail in the clothes, and the same plain light gray background "
-                "and full-body framing). Do not copy that girl's face, hair or outfit. ")
+                "and full-body framing). Do not copy that girl's face, hair, outfit or body shape: "
+                "the body shape and bust size must follow the written description below, not the reference image. ")
         if has_old:
             lead += ("The second attached image shows this character's design: keep the same hairstyle, outfit, "
                      "accessories and colors as in it, but redraw " + who + " completely from scratch in the new art "
