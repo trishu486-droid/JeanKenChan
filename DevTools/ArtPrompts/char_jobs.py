@@ -81,8 +81,8 @@ def jobs_for(cid):
         # 案Eの絵が基準。2026-12-17 本人「りぼんはもうちょっとだけ胸を大きくしたい」ので、体型だけ直す
         add("normal", "通常の立ち絵（案Eの絵から、体型だけ少し直す）", [ANCHOR_FROM],
             "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors "
-            "and art style. She is an adult woman in her twenties. Change only her figure slightly: give her a full, "
-            "medium-large natural bust in proportion to her body (a little fuller than now), with the hoodie fitting "
+            "and art style. She is an adult woman in her twenties. Change only her figure slightly: give her a moderately "
+            "full, natural bust in proportion to her body (only slightly fuller than now), with the hoodie fitting "
             "naturally over it. Keep her slender waist and long slim legs. Plain solid light gray background.",
             "案Eの絵を貼って、体型だけ直す。ほかの子の絵柄の基準にもなる1枚")
     else:

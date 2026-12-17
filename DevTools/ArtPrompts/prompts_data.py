@@ -97,7 +97,7 @@ CHARACTERS = [
         pos="her", base=True,
         pose=("facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in "
               "a small, lazy wave near her face."),
-        body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a full, medium-large natural bust in proportion to her body (a little fuller than average). "
+        body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. "
               "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white "
               "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin soft, muted violet ribbon "
               "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
@@ -156,7 +156,7 @@ CHARACTERS = [
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
         body=("a cute 22-year-old woman who works at a maid café, cheerful and sweet, with a bright smile and eyes that "
-              "quietly read people. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a full, medium-large natural bust in proportion to her body (a little fuller than average). Glossy long, soft pink hair (pink all over, from root to tip, no black), tied in low twin tails with "
+              "quietly read people. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. Glossy long, soft pink hair (pink all over, from root to tip, no black), tied in low twin tails with "
               "black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
@@ -1855,12 +1855,12 @@ EXPRESSION_SETS = {
 
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
-    "ribbon": ("adult woman in her twenties; slender figure with long slim legs; full, medium-large natural bust; glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
+    "ribbon": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
                "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; oversized "
                "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
                "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
                "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
-    "mea": ("adult woman in her twenties; slender figure with long slim legs; full, medium-large natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; gold heart hair clip; black dress with tiny gold buttons "
+    "mea": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; gold heart hair clip; black dress with tiny gold buttons "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
             "mint and white idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
