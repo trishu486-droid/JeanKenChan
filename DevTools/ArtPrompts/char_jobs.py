@@ -232,7 +232,8 @@ def status():
         n = sum(1 for j in jobs if (ROOT / j["out"]).exists())
         nxt = next((i for i, j in enumerate(jobs, 1) if not (ROOT / j["out"]).exists()), None)
         total += len(jobs); done += n
-        print(f"{cid:12s} {n:3d}/{len(jobs):3d}  " + ("おわり" if nxt is None else "次は " + str(nxt) + "番"))
+        first = "1番あり" if (ROOT / jobs[0]["out"]).exists() else "1番まだ"
+        print(f"{cid:12s} {first}  {n:3d}/{len(jobs):3d}  " + ("おわり" if nxt is None else "次は " + str(nxt) + "番"))
     print(f"ぜんぶで {done}/{total}")
 
 
@@ -254,7 +255,20 @@ def main():
         "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。",
         "",
         "- 絵柄の基準：りぼんの案E（`" + ANCHOR_FROM + "` を `" + ANCHOR + "` にコピーして使う）",
-        "- 上から順に1人ずつ。1人の中は1枚ずつ、本人が見て OK なら次へ（やり方は各キャラの表の頭）",
+        "- **進める順番（2026-12-17 本人「まとめてでいいよ」）**：まず全員の1番（通常の立ち絵）だけを、下の表の順に作る。全員そろったら、表情や服違い（2番から）をキャラごとにまとめて作る",
+        "- どちらも1枚ずつ。本人が見て OK なら次へ",
+        "",
+        "**1番（通常の立ち絵）を順に作るときに送る文**",
+        "",
+        "```",
+        "ブランチ " + BRANCH + " を pull して、git lfs pull もして。",
+        "DevTools/ArtPrompts/char_jobs/README.md の表を上から見て、1番の out の絵がまだ無いキャラの1番を1枚だけ作って止まって見せて。作り方はそのキャラの表の「Codex へのお願い」の通りに。",
+        "```",
+        "",
+        "OK なら同じ文をもう一度貼る。やり直しは「やり直し。さっきの絵を、同じ prompt と refs でもう一度作って。気になる所：「ここに書く」」",
+        "",
+        "**全員そろったあと（表情や服違い）**：各キャラの表の頭の「OK のときに送る文」を使う",
+        "",
         "- どこまでできたかは、PC で `python3 DevTools/ArtPrompts/char_jobs.py --status`（out の絵があるかを見る）",
         "- Codex に「今どこまで？」と聞くときは「python3 DevTools/ArtPrompts/char_jobs.py --status を流して教えて」",
         "- 1人ぶん終わったら、次のキャラの表の「最初に送る文」を貼る",
