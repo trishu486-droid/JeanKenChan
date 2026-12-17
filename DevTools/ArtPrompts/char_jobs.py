@@ -78,9 +78,13 @@ def jobs_for(cid):
     # 1. 通常の立ち絵
     new_normal = out + fid + "_normal.png"
     if cid == "ribbon":
-        jobs.append({"id": "ribbon_normal", "title": "通常の立ち絵（もうできている。案Eの絵をこの名前にコピーするだけ）",
-                     "refs": [ANCHOR_FROM], "out": new_normal, "old": src + "ribbon_normal.png", "copy": True,
-                     "prompt": "", "note": "画像は作らない。`" + ANCHOR_FROM + "` を `" + new_normal + "` にコピーする"})
+        # 案Eの絵が基準。2026-12-17 本人「りぼんはもうちょっとだけ胸を大きくしたい」ので、体型だけ直す
+        add("normal", "通常の立ち絵（案Eの絵から、体型だけ少し直す）", [ANCHOR_FROM],
+            "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors "
+            "and art style. She is an adult woman in her twenties. Change only her figure slightly: give her a full, "
+            "medium-large natural bust in proportion to her body (a little fuller than now), with the hoodie fitting "
+            "naturally over it. Keep her slender waist and long slim legs. Plain solid light gray background.",
+            "案Eの絵を貼って、体型だけ直す。ほかの子の絵柄の基準にもなる1枚")
     else:
         base = P.character_prompt(c["pose"], c["body"], base=True, pos=c["pos"],
                                   nonhuman=c.get("nonhuman", False), child=c.get("child", False))
@@ -255,7 +259,7 @@ def main():
         "",
         "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。",
         "",
-        "- 絵柄の基準：りぼんの案E（`" + ANCHOR_FROM + "` を `" + ANCHOR + "` にコピーして使う）",
+        "- 絵柄の基準：りぼんの通常の立ち絵（`" + ANCHOR + "`。案E `" + ANCHOR_FROM + "` から体型だけ直した1枚。まだ無ければ ribbon.md の1番を先に作る）",
         "- **進める順番（2026-12-17 本人「まとめてでいいよ」）**：まず全員の1番（通常の立ち絵）だけを、下の表の順に作る。全員そろったら、表情や服違い（2番から）をキャラごとにまとめて作る",
         "- どちらも1枚ずつ。本人が見て OK なら次へ",
         "",

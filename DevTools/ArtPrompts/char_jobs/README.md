@@ -2,7 +2,7 @@
 
 このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。
 
-- 絵柄の基準：りぼんの案E（`Art/Source/characters_v2/ribbon/ribbon_accent5_normal.png` を `Art/Source/characters_v2/ribbon/ribbon_normal.png` にコピーして使う）
+- 絵柄の基準：りぼんの通常の立ち絵（`Art/Source/characters_v2/ribbon/ribbon_normal.png`。案E `Art/Source/characters_v2/ribbon/ribbon_accent5_normal.png` から体型だけ直した1枚。まだ無ければ ribbon.md の1番を先に作る）
 - **進める順番（2026-12-17 本人「まとめてでいいよ」）**：まず全員の1番（通常の立ち絵）だけを、下の表の順に作る。全員そろったら、表情や服違い（2番から）をキャラごとにまとめて作る
 - どちらも1枚ずつ。本人が見て OK なら次へ
 

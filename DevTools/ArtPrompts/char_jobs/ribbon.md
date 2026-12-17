@@ -50,12 +50,16 @@ OK。DevTools/ArtPrompts/char_jobs/ribbon.md で、out の絵がまだ無い番�
 
 ## 表（16枚）
 
-### 1. ribbon_normal：通常の立ち絵（もうできている。案Eの絵をこの名前にコピーするだけ）
+### 1. ribbon_normal：通常の立ち絵（案Eの絵から、体型だけ少し直す）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_accent5_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - old（今の絵・見本）: `Assets/Art/Characters/ribbon/ribbon_normal.png`
-- メモ：画像は作らない。`Art/Source/characters_v2/ribbon/ribbon_accent5_normal.png` を `Art/Source/characters_v2/ribbon/ribbon_normal.png` にコピーする
+- メモ：案Eの絵を貼って、体型だけ直す。ほかの子の絵柄の基準にもなる1枚
+
+```
+Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. She is an adult woman in her twenties. Change only her figure slightly: give her a full, medium-large natural bust in proportion to her body (a little fuller than now), with the hoodie fitting naturally over it. Keep her slender waist and long slim legs. Plain solid light gray background.
+```
 
 ### 2. ribbon_smile：笑顔（smile）
 
