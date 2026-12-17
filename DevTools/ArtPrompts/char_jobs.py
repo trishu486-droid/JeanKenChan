@@ -50,14 +50,14 @@ EXTRA = {
 # るい（るんの素顔）は prompts_data にキャラとして無いので、ここで決まりを書く（docs/decisions.md「るい（るんの素顔）の見た目」）
 RUI = dict(
     id="rui", name="るい", full="月島 瑠偉（るんの素顔）", age=20, role="るんの素顔。オフの日のアイドルの変装",
-    color=("チャコールと水色", "#3A3F47"), point="るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク",
+    color=("チャコールと水色", "#3A3F47"), point="るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク。差し色はるんと同じコーラルオレンジ（小さいピアス）",
     pos="his", expressions=[], extras=[], chibi=None,
     pose="standing casually, one hand in the pocket of his hoodie, the other hand lightly touching the brim of his cap.",
     body=("the off-duty, real self of the idol in the third attached image: a gentle-faced but clearly male 20-year-old "
           "with short black hair above the collar, the same light-blue eyes with star-shaped highlights and exactly one "
           "tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture "
           "as the viewer sees it (a simple dot, not a tear shape). Dressed like an idol hiding on a day off: a black "
-          "baseball cap worn low, a black face mask pulled down to his chin, small silver star earrings, an oversized "
+          "baseball cap worn low, a black face mask pulled down to his chin, small coral-orange stud earrings (the same accent color as the idol), an oversized "
           "charcoal hoodie with mint-green drawstrings, loose black pants and white sneakers with mint-green soles. "
           "No long hair, no leggings, not a girl."),
 )
