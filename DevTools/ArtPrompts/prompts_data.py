@@ -102,12 +102,18 @@ CHARACTERS = [
               "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon "
               "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
               "and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, "
-              "resting around her neck. Stylish Japanese street fashion built around a hoodie: a slightly oversized, "
-              "cropped light gray hoodie with a small cyan graphic print on one sleeve, cyan drawstrings and a cyan "
-              "hood lining, layered over a fitted black top; a black pleated mini skirt with a thin cyan trim and a "
-              "slim black belt with a small chain; black knee socks with a cyan line at the top; chunky platform "
-              "sneakers in gray and cyan; a small black crossbody bag. A small blank staff name tag clipped to the "
-              "hoodie. Nothing on her wrists."),
+              "resting around her neck. A soft, cute gamer-girl outfit with as much fine detail as her face and hair: "
+              # 2026-12-17：白髪＋灰色のパーカーでぼやけ、黒いスカート・ごつい靴が重く見えた（本人「服と絵が合ってない」）。
+              # 水色のパーカー＋紺のスカートにして、かざりと描きこみを増やした
+              "an oversized, slightly cropped hoodie in a soft pastel sky-blue (a gentle light cyan, clearly blue, never gray), "
+              "with long, loose sleeves that cover her hands up to the knuckles (fingers still visible), white drawstrings "
+              "with small cyan tips, a white hood lining, a thin white line along the hem and cuffs, and a small white "
+              "music-note print on one sleeve, with soft folds and shading in the fabric; a fitted white top peeking out "
+              "at the hem; a navy pleated mini skirt with two thin white lines near the hem and a slim white belt; white "
+              "knee socks with a thin cyan line at the top; light, low-cut white sneakers with cyan accents (not chunky, "
+              "not platform); a small white crossbody bag with a cyan strap. A small blank staff name tag clipped to the "
+              "hoodie. Nothing on her wrists. Light, airy colors overall, so the white hair stands out against the blue "
+              "hoodie."),
         expressions=[("はにかみ", "a small, shy smile"), ("怒り", "annoyed and angry, with furrowed eyebrows"),
                      ("照れ", "blushing and looking away, embarrassed"), ("驚き", "surprised, eyes wide open")],
         extras=[("店員の服：通常の立ち絵を貼って（staff_normal）",
@@ -138,7 +144,7 @@ CHARACTERS = [
                 ("中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）",
                  "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
                  "style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.")],
-        chibi=("the same snow-white hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck", "pa"),
+        chibi=("the same snow-white hair with a cyan inner color and cyan hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
@@ -1846,10 +1852,10 @@ EXPRESSION_SETS = {
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
     "ribbon": ("glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
-               "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray "
-               "cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
-               "with no stains or extra patterns, nothing worn under it at the neck; small blank "
-               "staff name tag; thin cyan ribbon bow in her hair; black pleated skirt with cyan trim and no pockets"),
+               "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; oversized "
+               "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
+               "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
+               "staff name tag; thin cyan ribbon bow in her hair; navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
