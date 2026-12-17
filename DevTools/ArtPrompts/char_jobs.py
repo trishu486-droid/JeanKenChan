@@ -43,6 +43,15 @@ EXTRA = {
          "not blue). Make the bow slightly bigger so it stands out next to her face, with its two short tails hanging "
          "down. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones and the "
          "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
+        # 案Cは紫が強すぎ、白いシャツでおへそが隠れた（本人「ちょっと主張しすぎるか、あとおへそ見えなくなってる」）
+        ("accent4_normal", "差し色の案D：リボンを少しおさえた紫＋おへそが見える丈", "normal",
+         "Edit the attached image. Keep the same face, hair, pose, framing, colors and art style. Change only two "
+         "things. 1) The thin ribbon tied in a small bow on one side of her hair becomes a soft, muted violet purple: "
+         "clearly purple, but gentle and a little dusty, between pale lavender and vivid violet, keeping the bow its "
+         "original small size. 2) Remove the white shirt or top under the hoodie completely: the cropped sky-blue "
+         "hoodie now ends just above her navel, showing a little of her bare midriff between the hoodie hem and the "
+         "skirt belt. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones, "
+         "the sky-blue hoodie and the navy skirt, stays exactly as it is. Plain solid light gray background."),
     ],
     "inoue": [
         ("noglasses", "メガネなし（山場のあと・決勝）", "normal",

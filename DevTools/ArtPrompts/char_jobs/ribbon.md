@@ -22,7 +22,7 @@
 - 2枚目からは、顔・髪・服・色が新しい通常の立ち絵とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（19枚）
+## 表（20枚）
 
 ### 1. ribbon_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -38,7 +38,7 @@ Modern Japanese visual novel character art, in the polished, high-end style of 2
 
 Full-body standing illustration of an original visual novel character, facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in a small, lazy wave near her face.
 
-Character: a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, resting around her neck. A soft, cute gamer-girl outfit with as much fine detail as her face and hair: an oversized, slightly cropped hoodie in a soft pastel sky-blue (a gentle light cyan, clearly blue, never gray), with long, loose sleeves that cover her hands up to the knuckles (fingers still visible), white drawstrings with small cyan tips, a white hood lining, a thin white line along the hem and cuffs, and a small white music-note print on one sleeve, with soft folds and shading in the fabric; a fitted white top peeking out at the hem; a navy pleated mini skirt with two thin white lines near the hem and a slim white belt; white knee socks with a thin cyan line at the top; light, low-cut white sneakers with cyan accents (not chunky, not platform); a small white crossbody bag with a cyan strap. A small blank staff name tag clipped to the hoodie. Nothing on her wrists. Light, airy colors overall, so the white hair stands out against the blue hoodie.
+Character: a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, resting around her neck. A soft, cute gamer-girl outfit with as much fine detail as her face and hair: an oversized, slightly cropped hoodie in a soft pastel sky-blue (a gentle light cyan, clearly blue, never gray), with long, loose sleeves that cover her hands up to the knuckles (fingers still visible), white drawstrings with small cyan tips, a white hood lining, a thin white line along the hem and cuffs, and a small white music-note print on one sleeve, with soft folds and shading in the fabric; the cropped hem ends just above her navel, showing a little of her bare midriff, with no shirt or top under it; a navy pleated mini skirt with two thin white lines near the hem and a slim white belt; white knee socks with a thin cyan line at the top; light, low-cut white sneakers with cyan accents (not chunky, not platform); a small white crossbody bag with a cyan strap. A small blank staff name tag clipped to the hoodie. Nothing on her wrists. Light, airy colors overall, so the white hair stands out against the blue hoodie.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
@@ -163,7 +163,17 @@ Edit the attached image. Keep everything exactly the same: same face, hair, outf
 Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only the color of the thin ribbon tied in a small bow on one side of her hair: make it a clear, medium violet purple (richer and more saturated than lavender, clearly purple at a glance, not pink, not blue). Make the bow slightly bigger so it stands out next to her face, with its two short tails hanging down. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.
 ```
 
-### 14. ribbon_staff_normal：店員の服：通常の立ち絵を貼って（staff_normal）
+### 14. ribbon_accent4_normal：差し色の案D：リボンを少しおさえた紫＋おへそが見える丈
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_accent4_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same face, hair, pose, framing, colors and art style. Change only two things. 1) The thin ribbon tied in a small bow on one side of her hair becomes a soft, muted violet purple: clearly purple, but gentle and a little dusty, between pale lavender and vivid violet, keeping the bow its original small size. 2) Remove the white shirt or top under the hoodie completely: the cropped sky-blue hoodie now ends just above her navel, showing a little of her bare midriff between the hoodie hem and the skirt belt. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones, the sky-blue hoodie and the navy skirt, stays exactly as it is. Plain solid light gray background.
+```
+
+### 15. ribbon_staff_normal：店員の服：通常の立ち絵を貼って（staff_normal）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_staff_normal.png`
@@ -173,7 +183,7 @@ Edit the attached image. Keep everything exactly the same: same face, hair, outf
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
 ```
 
-### 15. ribbon_young_normal：中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）
+### 16. ribbon_young_normal：中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
@@ -183,7 +193,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain snow-white, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray scarf. Instead of the big headphones, she wears small, cheap white wired earbuds in both ears: the two thin white cords run straight down from her ears, join just under her chin, and disappear neatly inside the front of the scarf. No loops, no cords hanging over the scarf, blazer or bag, and no earbuds dangling on her chest. Change the pose to standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid light gray background.
 ```
 
-### 16. ribbon_young_smile：中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）
+### 17. ribbon_young_smile：中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_smile.png`
@@ -193,7 +203,7 @@ Edit the attached image. Keep the same character recognizable: same face shape, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a gentle, happy smile, looking a little embarrassed.
 ```
 
-### 17. ribbon_young_surprised：中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）
+### 18. ribbon_young_surprised：中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_surprised.png`
@@ -203,7 +213,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.
 ```
 
-### 18. ribbon_chibi：バトル用ちびキャラ（パー）
+### 19. ribbon_chibi：バトル用ちびキャラ（パー）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
@@ -214,7 +224,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same snow-white hair with a cyan inner color and cyan hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 19. ribbon_tanuki：たぬきゲームの顔
+### 20. ribbon_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_tanuki.png`
