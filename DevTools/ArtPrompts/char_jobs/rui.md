@@ -32,7 +32,7 @@ OK。DevTools/ArtPrompts/char_jobs/rui.md で、out の絵がまだ無い番号�
 
 - 月島 瑠偉（るんの素顔）（20）。るんの素顔。オフの日のアイドルの変装
 - イメージカラー：チャコールと水色（#3A3F47）
-- ワンポイント：るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク。差し色はるんと同じコーラルオレンジ（小さいピアス）
+- ワンポイント：るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク。差し色はるんと同じ銀（星のピアス）
 - 中身は全部架空。実在のキャラ・ブランドに似せない。絵の中に字・ロゴを入れない
 
 ## Codex へのお願い
@@ -63,7 +63,7 @@ The third attached image is the same person as an idol, for the face, eye color 
 
 Full-body standing illustration of an original visual novel character, standing casually, one hand in the pocket of his hoodie, the other hand lightly touching the brim of his cap.
 
-Character: the off-duty, real self of the idol in the third attached image: a gentle-faced but clearly male 20-year-old with short black hair above the collar, the same light-blue eyes with star-shaped highlights and exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear shape). Dressed like an idol hiding on a day off: a black baseball cap worn low, a black face mask pulled down to his chin, small coral-orange stud earrings (the same accent color as the idol), an oversized charcoal hoodie with mint-green drawstrings, loose black pants and white sneakers with mint-green soles. No long hair, no leggings, not a girl.
+Character: the off-duty, real self of the idol in the third attached image: a gentle-faced but clearly male 20-year-old with short black hair above the collar, the same light-blue eyes with star-shaped highlights and exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear shape). Dressed like an idol hiding on a day off: a black baseball cap worn low, a black face mask pulled down to his chin, small silver star earrings (the same silver accent as the idol), an oversized charcoal hoodie with mint-green drawstrings, loose black pants and white sneakers with mint-green soles. No long hair, no leggings, not a girl.
 
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
