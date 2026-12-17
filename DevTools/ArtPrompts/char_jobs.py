@@ -52,6 +52,13 @@ EXTRA = {
          "hoodie now ends just above her navel, showing a little of her bare midriff between the hoodie hem and the "
          "skirt belt. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones, "
          "the sky-blue hoodie and the navy skirt, stays exactly as it is. Plain solid light gray background."),
+        # 案Dはおへそが見えすぎた（本人「少し肌が見えるくらいかな」）。案Dの絵を元に、丈だけ少しのばす
+        ("accent5_normal", "差し色の案E：案Dの丈を少しのばす（少し肌が見えるくらい）", "accent4_normal",
+         "Edit the attached image. Keep everything exactly the same: same face, hair, purple hair ribbon, outfit, "
+         "pose, framing, colors and art style. Change only the length of the sky-blue hoodie: make its hem a little "
+         "longer so it ends just above the skirt's white belt, leaving only a thin strip of bare skin (about two "
+         "fingers wide) between the hoodie and the skirt. Her navel is no longer visible. Do not add any shirt or top "
+         "under the hoodie. Plain solid light gray background."),
     ],
     "inoue": [
         ("noglasses", "メガネなし（山場のあと・決勝）", "normal",
