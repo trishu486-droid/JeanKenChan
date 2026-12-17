@@ -1,0 +1,47 @@
+[
+  {
+    "id": "champion_normal",
+    "title": "通常の立ち絵（ほかの絵は全部これを元にする）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png",
+      "Assets/Art/Characters/champion/champion_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/champion/champion_normal.png",
+    "old": "Assets/Art/Characters/champion/champion_normal.png",
+    "prompt": "The first attached image is the art-style reference: match its art style exactly (the same thin, colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a light glow, the same amount of fine detail in the clothes, and the same plain light gray background and full-body framing). Do not copy that girl's face, hair or outfit. The second attached image shows this character's design: keep the same hairstyle, outfit, accessories and colors as in it, but redraw him completely from scratch in the new art style; do not keep the old picture's art style, line weight, shading or face. Give the clothes as much fine detail as the face and hair (soft folds, small trims, lines or accents), with light, airy colors.\n\nModern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims (bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. Soft cel shading blended with a light airbrushed glow and a subtle rim light. Slender, youthful adult proportions, about 6 heads tall. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned anime look. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.\n\nFull-body standing illustration of an original visual novel character, standing still with arms crossed, looking down at the viewer with calm, cold confidence.\n\nCharacter: a handsome 28-year-old reigning rock-paper-scissors champion with an intimidating, quiet presence, like a rival character in a sports anime. Slicked-back dark hair with a few loose strands, sharp narrow golden eyes, a thin scar on his chin. A black track jacket with gold lines, zipped halfway, black pants, and old athletic tape wrapped around his right wrist.\n\nNo text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.",
+    "note": "いちばん大事な1枚。ここで絵柄と見た目を本人に決めてもらう"
+  },
+  {
+    "id": "champion_calm",
+    "title": "わずかに笑う（calm）",
+    "refs": [
+      "Art/Source/characters_v2/champion/champion_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/champion/champion_calm.png",
+    "old": "Assets/Art/Characters/champion/champion_calm.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: a thin, almost invisible smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms still crossed, chin slightly raised. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "champion_cold",
+    "title": "冷たい目（cold）",
+    "refs": [
+      "Art/Source/characters_v2/champion/champion_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/champion/champion_cold.png",
+    "old": "Assets/Art/Characters/champion/champion_cold.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped halfway; old athletic tape on the right wrist. Change only his facial expression to: cold, sharp eyes, no smile at all, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms uncrossed, one hand slowly raised in front of him as if about to throw a hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "champion_chibi",
+    "title": "バトル用ちびキャラ（チョキ）",
+    "refs": [
+      "Art/Source/characters_v2/champion/champion_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/champion/champion_chibi.png",
+    "old": "Assets/Art/Characters/champion/champion_chibi.png",
+    "prompt": "Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same slicked-back hair and the black-and-gold track jacket. Energetic pose thrusting a V sign with his index and middle fingers forward, as if throwing \"scissors\" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.",
+    "note": "白い背景"
+  }
+]

@@ -93,13 +93,13 @@ def character_prompt(pose, body, base=False, pos="her", nonhuman=False, child=Fa
 CHARACTERS = [
     dict(
         id="ribbon", name="りぼん", full="蝶野 結", age=20, role="攻略対象・ゲーセン店員の音ゲーマー",
-        color=("シアン", "#12A9C4"), point="髪に結んだシアンのリボンと、大きなヘッドホン（手首のサポーターは、痛めたことが分かってから）",
+        color=("シアン（差し色はやさしい紫）", "#12A9C4"), point="髪に結んだ、やさしい紫のリボン（白髪と水色の中の差し色）と、大きなヘッドホン（手首のサポーターは、痛めたことが分かってから）",
         pos="her", base=True,
         pose=("facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in "
               "a small, lazy wave near her face."),
         body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. "
               "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white "
-              "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon "
+              "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin soft, muted violet ribbon "
               "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
               "and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, "
               "resting around her neck. A soft, cute gamer-girl outfit with as much fine detail as her face and hair: "
@@ -119,7 +119,7 @@ CHARACTERS = [
                      ("照れ", "blushing and looking away, embarrassed"), ("驚き", "surprised, eyes wide open")],
         extras=[("店員の服：通常の立ち絵を貼って（staff_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, "
-                 "cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at "
+                 "cyan inner hair color, soft, muted violet hair ribbon, body proportions, pose, art style, and full-body framing at "
                  "the same size. Change only her outfit to the staff uniform of an original game arcade: a white "
                  "short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a "
                  "small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, "
@@ -130,7 +130,7 @@ CHARACTERS = [
                  "Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art "
                  "style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a "
                  "little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain "
-                 "snow-white, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one "
+                 "snow-white, chin-length, with no cyan inner color yet, and only the thin soft, muted violet ribbon tied in a small bow on one "
                  "side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a "
                  "simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray "
                  "scarf. Instead of the big headphones, she wears small, cheap white wired earbuds in both ears: the two thin "
@@ -145,7 +145,7 @@ CHARACTERS = [
                 ("中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）",
                  "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
                  "style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.")],
-        chibi=("the same snow-white hair with a cyan inner color and cyan hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck", "pa"),
+        chibi=("the same snow-white hair with a cyan inner color and soft, muted violet hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
@@ -1364,7 +1364,7 @@ SCREEN_GROUPS = [
                "off. The hero and the young woman from the attached image sit side by side on the slope. She is "
                "carefully tying a second tiny music-note charm onto the small charm on the hero's wrist device, her "
                "head bowed, a gentle smile, her own wrist free of bandages. Warm backlight, the wind moving the grass "
-               "and her cyan hair ribbon.",
+               "and her soft, muted violet hair ribbon.",
                kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
                note="ev_ribbon_number1（河原のデート）。ファイル名：Backgrounds/cg_ribbon_number1.png"),
         screen("cg_rui_private_live", "観客ひとりの引退ライブ（るい）",
@@ -1856,7 +1856,7 @@ KEEP_DETAILS = {
                "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; oversized "
                "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
                "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
-               "staff name tag; thin cyan ribbon bow in her hair; navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
+               "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
     "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long pastel light-blue twin tails with star clips; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
@@ -2164,7 +2164,7 @@ TANUKI_FACES = [
      "the messy black hair with long bangs makes a few chunky tufts sticking out on top and at the sides.",
      "a goofy, wide-open grin; his eyes stay completely hidden by his bangs"),
     ("ribbon", "りぼん", "りぼんのちびキャラ（ribbon_chibi）",
-     "the cyan hair ribbon on one side of the head sticks out as a big bow with its two tails hanging down, the "
+     "the soft, muted violet hair ribbon on one side of the head sticks out as a big bow with its two tails hanging down, the "
      "cyan hair clip sits just above it, and the cyan inner color at the ends of the white bob flares out a little "
      "at the bottom. (Her headphones are around her neck, so leave them out.)",
      "puffed-out cheeks, sulky, eyes looking away"),

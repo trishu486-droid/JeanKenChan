@@ -1,0 +1,47 @@
+[
+  {
+    "id": "yankee_normal",
+    "title": "通常の立ち絵（ほかの絵は全部これを元にする）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png",
+      "Assets/Art/Characters/yankee/yankee_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/yankee/yankee_normal.png",
+    "old": "Assets/Art/Characters/yankee/yankee_normal.png",
+    "prompt": "The first attached image is the art-style reference: match its art style exactly (the same thin, colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a light glow, the same amount of fine detail in the clothes, and the same plain light gray background and full-body framing). Do not copy that girl's face, hair or outfit. The second attached image shows this character's design: keep the same hairstyle, outfit, accessories and colors as in it, but redraw him completely from scratch in the new art style; do not keep the old picture's art style, line weight, shading or face. Give the clothes as much fine detail as the face and hair (soft folds, small trims, lines or accents), with light, airy colors.\n\nModern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims (bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. Soft cel shading blended with a light airbrushed glow and a subtle rim light. Slender, youthful adult proportions, about 6 heads tall. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned anime look. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.\n\nFull-body standing illustration of an original visual novel character, standing with a swagger, leaning forward and glaring at the viewer, one fist raised.\n\nCharacter: a 19-year-old delinquent from the neighborhood, more comical and lovable than scary. A tall, glossy pompadour hairstyle, thin eyebrows, sharp but youthful eyes, and a toothpick in his mouth. A long, embroidered dark purple school-style jacket with dragon and flower embroidery (pictures only, no kanji or letters) worn open over a white undershirt, baggy pants, and sandals. An original design, not resembling any famous anime or manga character.\n\nNo text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.",
+    "note": "いちばん大事な1枚。ここで絵柄と見た目を本人に決めてもらう"
+  },
+  {
+    "id": "yankee_angry",
+    "title": "怒り（angry）",
+    "refs": [
+      "Art/Source/characters_v2/yankee/yankee_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/yankee/yankee_angry.png",
+    "old": "Assets/Art/Characters/yankee/yankee_angry.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals. Change only his facial expression to: furious, teeth bared, the toothpick clenched in his teeth, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: leaning forward and pointing at the viewer, other fist clenched at his side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "yankee_grin",
+    "title": "ニヤリ（grin）",
+    "refs": [
+      "Art/Source/characters_v2/yankee/yankee_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/yankee/yankee_grin.png",
+    "old": "Assets/Art/Characters/yankee/yankee_grin.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals. Change only his facial expression to: a cocky, confident grin with the toothpick tilted up, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms crossed, chin raised, leaning back with his weight on one leg. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "yankee_chibi",
+    "title": "バトル用ちびキャラ（グー）",
+    "refs": [
+      "Art/Source/characters_v2/yankee/yankee_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/yankee/yankee_chibi.png",
+    "old": "Assets/Art/Characters/yankee/yankee_chibi.png",
+    "prompt": "Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pompadour, the toothpick, and the open purple jacket. Energetic pose thrusting his clenched fist forward, as if throwing \"rock\" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.",
+    "note": "白い背景"
+  }
+]

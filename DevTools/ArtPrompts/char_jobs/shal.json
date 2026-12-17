@@ -1,0 +1,69 @@
+[
+  {
+    "id": "shal_normal",
+    "title": "通常の立ち絵（ほかの絵は全部これを元にする）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png",
+      "Assets/Art/Characters/shal/shal_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_normal.png",
+    "old": "Assets/Art/Characters/shal/shal_normal.png",
+    "prompt": "The first attached image is the art-style reference: match its art style exactly (the same thin, colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a light glow, the same amount of fine detail in the clothes, and the same plain light gray background and full-body framing). Do not copy that girl's face, hair or outfit. The second attached image shows this character's design: keep the same hairstyle, outfit, accessories and colors as in it, but redraw him completely from scratch in the new art style; do not keep the old picture's art style, line weight, shading or face. Give the clothes as much fine detail as the face and hair (soft folds, small trims, lines or accents), with light, airy colors.\n\nModern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims (bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. Soft cel shading blended with a light airbrushed glow and a subtle rim light. Slender, youthful adult proportions, about 6 heads tall. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned anime look. Good-looking in the way male characters in Japanese dating sims are: a clean, friendly face, natural eyebrows, no makeup, no blush.\n\nFull-body standing illustration of an original visual novel character, facing the viewer, cheerfully waving with one hand and holding a smartphone in the other as if filming himself.\n\nCharacter: a cheerful, puppy-like 20-year-old man who runs a tiny video channel and is always upbeat. Fluffy orange-brown hair with his bangs pinned back by two colorful hair clips, bright round orange eyes, and a wide, energetic smile. Playful streamer-style street fashion: an oversized white graphic T-shirt, a loose orange overshirt with rolled-up sleeves, baggy denim pants, and colorful high-top sneakers. A spotless orange cooking apron on top that looks like it has never been used, and a small clip-on microphone on the collar.\n\nNo text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.",
+    "note": "いちばん大事な1枚。ここで絵柄と見た目を本人に決めてもらう"
+  },
+  {
+    "id": "shal_smile",
+    "title": "笑顔（smile）",
+    "refs": [
+      "Art/Source/characters_v2/shal/shal_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_smile.png",
+    "old": "Assets/Art/Characters/shal/shal_smile.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a wide, energetic smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding his smartphone up as if filming, other hand waving big. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "shal_surprised",
+    "title": "驚き（surprised）",
+    "refs": [
+      "Art/Source/characters_v2/shal/shal_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_surprised.png",
+    "old": "Assets/Art/Characters/shal/shal_surprised.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: nearly dropping his smartphone, fumbling to catch it. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "shal_sad",
+    "title": "寂しい笑顔（sad）",
+    "refs": [
+      "Art/Source/characters_v2/shal/shal_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_sad.png",
+    "old": "Assets/Art/Characters/shal/shal_sad.png",
+    "prompt": "Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: orange-brown hair with two colorful hair clips; orange eyes; orange overshirt; spotless orange apron; clip-on microphone. Change only his facial expression to: a sad smile, looking down, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: looking down at his smartphone screen, the other hand gripping the edge of his apron. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "shal_chibi",
+    "title": "バトル用ちびキャラ（パー）",
+    "refs": [
+      "Art/Source/characters_v2/shal/shal_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_chibi.png",
+    "old": "Assets/Art/Characters/shal/shal_chibi.png",
+    "prompt": "Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same fluffy orange-brown hair with the two colorful hair clips, the orange overshirt over the white graphic T-shirt, and the spotless orange apron. Energetic pose thrusting his open palm forward, as if throwing \"paper\" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.",
+    "note": "白い背景"
+  },
+  {
+    "id": "shal_tanuki",
+    "title": "たぬきゲームの顔",
+    "refs": [
+      "Art/Source/characters_v2/shal/shal_chibi.png"
+    ],
+    "out": "Art/Source/characters_v2/shal/shal_tanuki.png",
+    "old": "Assets/Art/Characters/shal/shal_tanuki.png",
+    "prompt": "Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. Keep the face and head a normal, natural shape. Do not stretch or squash it. The outline should come from the character's own hairstyle and accessories, so it is not a plain circle: the fluffy orange-brown hair makes a bumpy outline of round puffs, and the two colorful hair clips stick out a little. Let these parts stick out clearly past the round shape of the head so the outline is bumpy and uneven. Expression: excited, eyes wide and sparkling, mouth open as if shouting \"look at this!\". Keep the sticking-out parts chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.",
+    "note": "白い背景。顔だけ"
+  }
+]

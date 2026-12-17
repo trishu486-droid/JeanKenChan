@@ -1,14 +1,15 @@
 """キャラの立ち絵を作り直すための仕事表（Codex 用）を作る。
 
-    python3 DevTools/ArtPrompts/char_jobs.py inoue
+    python3 DevTools/ArtPrompts/char_jobs.py            # 全員の表と、一覧（char_jobs/README.md）を作る
+    python3 DevTools/ArtPrompts/char_jobs.py --status   # PC で：どこまでできたかを出す（out の絵があるか見る）
 
 prompts_data.py のキャラの決まり（見た目・表情・ポーズ・崩れやすいところ）から、
 DevTools/ArtPrompts/char_jobs/<id>.json と <id>.md を作る。
-Codex（PC）には「DevTools/ArtPrompts/char_jobs/<id>.md を読んで、その通りに作って」と頼む。
 
-- 今の立ち絵（Assets/Art/Characters/<id>/）は見本として読むだけ。上書きしない
+- 2026-12-17：りぼん（白髪・水色パーカー・紫のリボン）で絵柄が決まった。ほかの子は、その絵を絵柄の基準として貼る
+- 今の立ち絵（Assets/Art/Characters/<id>/）は、見た目（髪型・服・色）の見本として読むだけ。上書きしない
 - できた絵は Art/Source/characters_v2/<id>/ に置く。本人が気に入ったら、import_art.py で取り込む
-- 2026-12-17：まず井上だけで試す。絵柄が決まったら、ほかの子にも広げる
+- Codex には1枚ずつ作らせて、本人が見て「OK」なら次の番号へ進む
 """
 import json
 import sys
@@ -17,49 +18,18 @@ from pathlib import Path
 import prompts_data as P
 
 ROOT = Path(__file__).resolve().parents[2]
+BRANCH = "claude/project-thread-o6zmas"
+# 絵柄の基準（りぼんの案E。本人が決めた絵）
+ANCHOR = "Art/Source/characters_v2/ribbon/ribbon_normal.png"
+ANCHOR_FROM = "Art/Source/characters_v2/ribbon/ribbon_accent5_normal.png"
+# 進める順番（ヒロイン → 主人公と友だち → 脇役 → 人でないもの）
+ORDER = ["ribbon", "inoue", "mea", "nana", "run", "rui", "hero", "aki", "shal", "koyama", "champion", "prince",
+         "kazumi", "fly", "master", "edgar", "yankee", "otaku", "clerk", "bonbori", "balloongirl",
+         "wafuwafu", "suzu", "alien"]
 
 # 表には出ているが、prompts_data にプロンプトが無い絵（データでは使っている）
 EXTRA = {
-    # 2026-12-17：水色と白だけで少し冷たいので、差し色を1つ足した案（本人「差し色足した案もあげておいて」）。
-    # ほかのヒロインの色（めあ＝ピンク、るん＝パステル水色、井上＝紺、なーちゃん＝黄色）とかぶらない、うすい紫にした
-    "ribbon": [
-        ("accent_normal", "差し色の案A：ヘアピンだけうすい紫（今の水色版は残す）", "normal",
-         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
-         "art style. Change only one small detail: the small hair clip above her ribbon becomes a soft lavender color "
-         "(a gentle pastel purple) and takes the shape of a small music note. Everything else, including the cyan hair "
-         "ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray "
-         "background."),
-        ("accent2_normal", "差し色の案B：ヘアピンと袖の音符をうすい紫", "normal",
-         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
-         "art style. Change only two small details to a soft lavender color (a gentle pastel purple): the small hair "
-         "clip above her ribbon becomes a lavender music-note-shaped clip, and the small music-note print on her hoodie "
-         "sleeve becomes lavender. Everything else, including the cyan hair ribbon, the cyan inner hair color and the "
-         "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
-        # 案Bは紫がうすく小さくて目立たなかった（2026-12-17）。顔の近くで形も大きい、髪のリボンを濃いめの紫にする
-        ("accent3_normal", "差し色の案C：髪のリボンを濃いめの紫（いちばん目立つ）", "normal",
-         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
-         "art style. Change only the color of the thin ribbon tied in a small bow on one side of her hair: make it a "
-         "clear, medium violet purple (richer and more saturated than lavender, clearly purple at a glance, not pink, "
-         "not blue). Make the bow slightly bigger so it stands out next to her face, with its two short tails hanging "
-         "down. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones and the "
-         "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
-        # 案Cは紫が強すぎ、白いシャツでおへそが隠れた（本人「ちょっと主張しすぎるか、あとおへそ見えなくなってる」）
-        ("accent4_normal", "差し色の案D：リボンを少しおさえた紫＋おへそが見える丈", "normal",
-         "Edit the attached image. Keep the same face, hair, pose, framing, colors and art style. Change only two "
-         "things. 1) The thin ribbon tied in a small bow on one side of her hair becomes a soft, muted violet purple: "
-         "clearly purple, but gentle and a little dusty, between pale lavender and vivid violet, keeping the bow its "
-         "original small size. 2) Remove the white shirt or top under the hoodie completely: the cropped sky-blue "
-         "hoodie now ends just above her navel, showing a little of her bare midriff between the hoodie hem and the "
-         "skirt belt. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones, "
-         "the sky-blue hoodie and the navy skirt, stays exactly as it is. Plain solid light gray background."),
-        # 案Dはおへそが見えすぎた（本人「少し肌が見えるくらいかな」）。案Dの絵を元に、丈だけ少しのばす
-        ("accent5_normal", "差し色の案E：案Dの丈を少しのばす（少し肌が見えるくらい）", "accent4_normal",
-         "Edit the attached image. Keep everything exactly the same: same face, hair, purple hair ribbon, outfit, "
-         "pose, framing, colors and art style. Change only the length of the sky-blue hoodie: make its hem a little "
-         "longer so it ends just above the skirt's white belt, leaving only a thin strip of bare skin (about two "
-         "fingers wide) between the hoodie and the skirt. Her navel is no longer visible. Do not add any shirt or top "
-         "under the hoodie. Plain solid light gray background."),
-    ],
+    # りぼんの差し色は、案A〜E（うすい紫のヘアピン → 濃い紫のリボン → おへそ → 丈）をためして、案Eに決めた（2026-12-17）
     "inoue": [
         ("noglasses", "メガネなし（山場のあと・決勝）", "normal",
          "Edit the attached image. Keep the same character exactly: same face, hair, outfit, pose, framing, colors and "
@@ -77,27 +47,61 @@ EXTRA = {
 }
 
 
+# るい（るんの素顔）は prompts_data にキャラとして無いので、ここで決まりを書く（docs/decisions.md「るい（るんの素顔）の見た目」）
+RUI = dict(
+    id="rui", name="るい", full="月島 瑠偉（るんの素顔）", age=20, role="るんの素顔。オフの日のアイドルの変装",
+    color=("チャコールと水色", "#3A3F47"), point="るんと同じ星のハイライトの水色の目と泣きぼくろ。黒い野球帽とマスク",
+    pos="his", expressions=[], extras=[], chibi=None,
+    pose="standing casually, one hand in the pocket of his hoodie, the other hand lightly touching the brim of his cap.",
+    body=("the off-duty, real self of the idol in the third attached image: a gentle-faced but clearly male 20-year-old "
+          "with short black hair above the collar, the same light-blue eyes with star-shaped highlights and exactly one "
+          "tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture "
+          "as the viewer sees it (a simple dot, not a tear shape). Dressed like an idol hiding on a day off: a black "
+          "baseball cap worn low, a black face mask pulled down to his chin, small silver star earrings, an oversized "
+          "charcoal hoodie with light-blue drawstrings, loose black pants and white sneakers with light-blue soles. "
+          "No long hair, no leggings, not a girl."),
+)
+
+
 def jobs_for(cid):
-    c = next(x for x in P.CHARACTERS if x["id"] == cid)
-    src = "Assets/Art/Characters/" + cid + "/"
-    out = "Art/Source/characters_v2/" + cid + "/"
+    c = RUI if cid == "rui" else next(x for x in P.CHARACTERS if x["id"] == cid)
+    fid = P.EXPRESSION_ID.get(cid, cid)  # ファイルの名前（主人公は player、風船の女の子は girl）
+    src = "Assets/Art/Characters/" + fid + "/"
+    out = "Art/Source/characters_v2/" + fid + "/"
     jobs = []
 
     def add(key, title, refs, prompt, note=""):
-        name = cid + "_" + key
+        name = fid + "_" + key
         jobs.append({"id": name, "title": title, "refs": refs, "out": out + name + ".png",
                      "old": src + name + ".png", "prompt": prompt, "note": note})
 
-    # 1. 通常の立ち絵：今の絵は見た目の見本。絵柄はプロンプトの STYLE で新しく描く
-    base = P.character_prompt(c["pose"], c["body"], base=True, pos=c["pos"])
-    # 2026-12-17：絵柄そのものを今っぽいギャルゲー絵に変える。今の絵は見た目（髪型・服・色）の見本だけにする
-    redraw = ("Use the attached image only as a reference for this character's design: hairstyle, outfit, accessories "
-              "and colors. Redraw her completely from scratch in the new art style described below. Do not keep the "
-              "old picture's art style, line weight, shading or face; this must look like a different, more modern "
-              "artist drew it.\n\n")
-    add("normal", "通常の立ち絵（ほかの絵は全部これを元にする）", [src + cid + "_normal.png"], redraw + base,
-        "いちばん大事な1枚。できたら、ほかを作る前に止まって本人に見せる")
-    new_normal = out + cid + "_normal.png"
+    # 1. 通常の立ち絵
+    new_normal = out + fid + "_normal.png"
+    if cid == "ribbon":
+        jobs.append({"id": "ribbon_normal", "title": "通常の立ち絵（もうできている。案Eの絵をこの名前にコピーするだけ）",
+                     "refs": [ANCHOR_FROM], "out": new_normal, "old": src + "ribbon_normal.png", "copy": True,
+                     "prompt": "", "note": "画像は作らない。`" + ANCHOR_FROM + "` を `" + new_normal + "` にコピーする"})
+    else:
+        base = P.character_prompt(c["pose"], c["body"], base=True, pos=c["pos"],
+                                  nonhuman=c.get("nonhuman", False), child=c.get("child", False))
+        old = src + fid + "_normal.png"
+        has_old = (ROOT / old).exists()
+        who = {"her": "her", "his": "him"}.get(c["pos"], "it")
+        lead = ("The first attached image is the art-style reference: match its art style exactly (the same thin, "
+                "colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a "
+                "light glow, the same amount of fine detail in the clothes, and the same plain light gray background "
+                "and full-body framing). Do not copy that girl's face, hair or outfit. ")
+        if has_old:
+            lead += ("The second attached image shows this character's design: keep the same hairstyle, outfit, "
+                     "accessories and colors as in it, but redraw " + who + " completely from scratch in the new art "
+                     "style; do not keep the old picture's art style, line weight, shading or face. ")
+        lead += ("Give the clothes as much fine detail as the face and hair (soft folds, small trims, lines or "
+                 "accents), with light, airy colors.\n\n")
+        if cid == "rui":
+            lead += "The third attached image is the same person as an idol, for the face, eye color and mole. "
+        add("normal", "通常の立ち絵（ほかの絵は全部これを元にする）", [ANCHOR] + ([old] if has_old else [])
+            + (["Art/Source/characters_v2/run/run_normal.png"] if cid == "rui" else []),
+            lead + base, "いちばん大事な1枚。ここで絵柄と見た目を本人に決めてもらう")
 
     # 2. 表情差分
     for label, text in c["expressions"]:
@@ -106,14 +110,32 @@ def jobs_for(cid):
     for key, title, ref, prompt in EXTRA.get(cid, []):
         add(key, title, [out + cid + "_" + ref + ".png"], prompt)
 
-    # 3. そのほか（10歳のころ など）。「上の〜を作った会話で」のものは、1つ前の絵を貼る
-    prev = None
+    # 3. そのほか（服違い・10歳のころ など）。
+    #    「X_normal」や「通常の立ち絵を貼って」の絵がその服の元。同じ頭（X_）の絵は、その元の絵を貼る
+    heads = {}
     for label, text in c["extras"]:
         key = label[label.rindex("（") + 1:-1]
-        ref = new_normal if prev is None or "通常の立ち絵" in label else prev
+        head = key.split("_")[0] if "_" in key else None
+        if head and head in heads:
+            ref = heads[head]
+        else:
+            ref = new_normal
+            if head:
+                heads[head] = out + fid + "_" + key + ".png"
         add(key, label, [ref], text)
-        if "会話で" not in label:
-            prev = out + cid + "_" + key + ".png"  # 「上の〜を作った会話で」の絵は、その元の絵を貼る
+
+    # 3b. 今の絵にはあるが、プロンプトが無い表情（ワフワフさんの表情など）。今の絵を見本にして、同じ表情とポーズにする
+    have = {j["id"] for j in jobs} | {fid + "_chibi", fid + "_tanuki"}
+    for f in sorted((ROOT / src).glob(fid + "_*.png")):
+        if f.stem in have or f.stem.endswith(("1", "2", "3")):
+            continue  # 数字で終わるのはジムの特訓などのコマ（この表では作らない）
+        old = src + f.name
+        add(f.stem[len(fid) + 1:], "今の絵と同じ表情・ポーズ（" + f.stem[len(fid) + 1:] + "）", [new_normal, old],
+            "Edit the first attached image. Keep the same character exactly as in the first image: same face, hair, "
+            "outfit, colors, art style, body proportions and full-body framing. Change only the facial expression, "
+            "the body pose and the hand gestures to match the second attached image as closely as possible. Do not "
+            "copy the second image's art style. Do not add any new objects, text, logos or effects. Plain solid light "
+            "gray background.", "プロンプトが無い絵なので、今の絵を見本にしている")
 
     # 4. バトル用のちびと、たぬきゲームの顔
     if c.get("chibi"):
@@ -126,35 +148,64 @@ def jobs_for(cid):
     return c, jobs
 
 
-def main():
-    cid = sys.argv[1] if len(sys.argv) > 1 else "inoue"
+HOWTO = [
+    "## 進め方（1枚ずつ、本人が見て OK なら次へ）",
+    "",
+    "1. 下の「最初に送る文」を Codex に貼る。Codex は1番を作って止まる",
+    "2. 本人が見て、よければ「OK、次」を貼る。Codex は out の絵がまだ無い番号のうち、いちばん小さいものを1枚作って止まる",
+    "3. だめなら「やり直し」を貼って、気になる所を一言そえる",
+    "4. 全部の番号の out がそろったら、このキャラは終わり。一覧（README.md）の次のキャラへ",
+    "",
+]
+
+
+def paste_texts(cid, fid):
+    md = "DevTools/ArtPrompts/char_jobs/" + cid + ".md"
+    return [
+        "**最初に送る文**", "", "```",
+        "ブランチ " + BRANCH + " を pull して、git lfs pull もして。",
+        md + " を読んで、「Codex へのお願い」の通りに、1番だけ作って止まって見せて。",
+        "```", "",
+        "**OK のときに送る文**", "", "```",
+        "OK。" + md + " で、out の絵がまだ無い番号のうち、いちばん小さいものを1枚だけ作って止まって見せて。",
+        "```", "",
+        "**やり直しのときに送る文**（「」の中を書きかえる）", "", "```",
+        "やり直し。さっきの番号を、同じ prompt と refs でもう一度作って。気になる所：「ここに書く」",
+        "```", "",
+    ]
+
+
+def write_one(cid):
     c, jobs = jobs_for(cid)
+    fid = P.EXPRESSION_ID.get(cid, cid)
     d = ROOT / "DevTools/ArtPrompts/char_jobs"
     d.mkdir(exist_ok=True)
     (d / (cid + ".json")).write_text(json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    keep = P.KEEP_DETAILS.get(cid, "")
+    keep = P.KEEP_DETAILS.get(P.EXPRESSION_ID.get(cid, cid), "") or P.KEEP_DETAILS.get(cid, "")
     lines = [
         "# " + c["name"] + "の立ち絵の作り直し（Codex 用の仕事表）",
         "",
-        "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py " + cid + "` が作る。手で直さない。",
+        "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。全体の一覧は [README.md](README.md)。",
         "",
+    ] + HOWTO + paste_texts(cid, fid) + [
         "## キャラの決まり",
         "",
-        "- " + c["full"] + "（" + str(c["age"]) + "）。" + c["role"],
+        "- " + c["full"] + (("（" + str(c["age"]) + "）") if c.get("age") else "") + "。" + c["role"],
         "- イメージカラー：" + c["color"][0] + "（" + c["color"][1] + "）",
         "- ワンポイント：" + c["point"],
-        "- 崩れやすいので必ず守るところ：" + keep,
+    ] + (["- 崩れやすいので必ず守るところ：" + keep] if keep else []) + [
         "- 中身は全部架空。実在のキャラ・ブランドに似せない。絵の中に字・ロゴを入れない",
         "",
         "## Codex へのお願い",
         "",
         "- 絵のファイル（.png）は Git LFS に入っている。中身のない小さいファイルに見えるときは `git lfs pull` してから使う",
-        "- 下の表を上から順に、画像生成で1枚ずつ作る。`refs` の絵を参考に渡し、`prompt` を英語のまま使う",
-        "- `refs` の `Art/Source/characters_v2/...` は、この表の前の行で作った絵。先に作ってから使う",
-        "- **1枚目（通常の立ち絵）ができたら、いったん止まって本人に見せる。** 本人がよいと言ってから残りを作る",
-        "- できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）",
+        "- **1回に1枚だけ作って、止まって本人に見せる。** 本人が OK と言うまで次の番号に進まない",
+        "- `refs` の絵を、書いてある順に参考として渡し、`prompt` を英語のまま使う（言いかえない）",
+        "- 絵柄の基準は `" + ANCHOR + "`（りぼん）。線の細さ・色・目・髪・服の描きこみをこの絵にそろえる",
+        "- `refs` の `Art/Source/characters_v2/...` は、この表の前の番号で作った絵",
+        "- できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）。同じ名前の絵があるときは、前の絵に `_old` を付けて残す",
         "- 今の絵（`old`）は見本として見るだけ。上書きしない",
-        "- 絵柄は今の絵とわざと変える（今っぽいギャルゲーの絵。線が細く、色がやわらかく、目のハイライトが多い）。今の絵は髪型・服・色の見本\n- 2枚目からは、顔・髪・服・色が新しい通常の立ち絵とずれたり、手や足がくずれたら作り直す",
+        "- 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す",
         "- ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない",
         "",
         "## 表（" + str(len(jobs)) + "枚）",
@@ -167,9 +218,53 @@ def main():
                   "- old（今の絵・見本）: " + ("`" + j["old"] + "`" if (ROOT / j["old"]).exists() else "なし（新しく作る）")]
         if j["note"]:
             lines.append("- メモ：" + j["note"])
-        lines += ["", "```", j["prompt"], "```", ""]
+        lines.append("")
+        if j["prompt"]:
+            lines += ["```", j["prompt"], "```", ""]
     (d / (cid + ".md")).write_text("\n".join(lines), encoding="utf-8")
-    print("wrote char_jobs/" + cid + ".md (", len(jobs), "枚 )")
+    return c, jobs
+
+
+def status():
+    total = done = 0
+    for cid in ORDER:
+        _, jobs = jobs_for(cid)
+        n = sum(1 for j in jobs if (ROOT / j["out"]).exists())
+        nxt = next((i for i, j in enumerate(jobs, 1) if not (ROOT / j["out"]).exists()), None)
+        total += len(jobs); done += n
+        print(f"{cid:12s} {n:3d}/{len(jobs):3d}  " + ("おわり" if nxt is None else "次は " + str(nxt) + "番"))
+    print(f"ぜんぶで {done}/{total}")
+
+
+def main():
+    if "--status" in sys.argv:
+        status()
+        return
+    missing = [c["id"] for c in P.CHARACTERS if c["id"] not in ORDER] + [x for x in ORDER if x != "rui" and x not in {c["id"] for c in P.CHARACTERS}]
+    assert not missing, missing
+    rows = []
+    total = 0
+    for n, cid in enumerate(ORDER, 1):
+        c, jobs = write_one(cid)
+        total += len(jobs)
+        rows.append("| " + str(n) + " | [" + c["name"] + "](" + cid + ".md) | " + str(len(jobs)) + " | " + c["color"][0] + " |")
+    readme = [
+        "# 立ち絵の作り直し：一覧と順番",
+        "",
+        "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。",
+        "",
+        "- 絵柄の基準：りぼんの案E（`" + ANCHOR_FROM + "` を `" + ANCHOR + "` にコピーして使う）",
+        "- 上から順に1人ずつ。1人の中は1枚ずつ、本人が見て OK なら次へ（やり方は各キャラの表の頭）",
+        "- どこまでできたかは、PC で `python3 DevTools/ArtPrompts/char_jobs.py --status`（out の絵があるかを見る）",
+        "- Codex に「今どこまで？」と聞くときは「python3 DevTools/ArtPrompts/char_jobs.py --status を流して教えて」",
+        "- 1人ぶん終わったら、次のキャラの表の「最初に送る文」を貼る",
+        "- 町の人（野良の相手）や元カノ・刑事などは、まだこの表に入れていない",
+        "",
+        "| 順 | キャラ | 枚数 | イメージカラー |",
+        "|---|---|---|---|",
+    ] + rows + ["", "ぜんぶで " + str(total) + " 枚", ""]
+    (ROOT / "DevTools/ArtPrompts/char_jobs/README.md").write_text("\n".join(readme), encoding="utf-8")
+    print("wrote char_jobs/*.md (", len(ORDER), "人,", total, "枚 )")
 
 
 if __name__ == "__main__":

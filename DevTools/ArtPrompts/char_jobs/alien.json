@@ -1,0 +1,25 @@
+[
+  {
+    "id": "alien_normal",
+    "title": "通常の立ち絵（ほかの絵は全部これを元にする）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png",
+      "Assets/Art/Characters/alien/alien_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/alien/alien_normal.png",
+    "old": "Assets/Art/Characters/alien/alien_normal.png",
+    "prompt": "The first attached image is the art-style reference: match its art style exactly (the same thin, colored lineart, soft pastel palette, glossy layered eyes, fine hair strands, soft shading with a light glow, the same amount of fine detail in the clothes, and the same plain light gray background and full-body framing). Do not copy that girl's face, hair or outfit. The second attached image shows this character's design: keep the same hairstyle, outfit, accessories and colors as in it, but redraw it completely from scratch in the new art style; do not keep the old picture's art style, line weight, shading or face. Give the clothes as much fine detail as the face and hair (soft folds, small trims, lines or accents), with light, airy colors.\n\nModern Japanese visual novel character art, in the polished, high-end style of 2020s commercial PC dating sims (bishoujo games). Very thin, delicate lineart with colored lines that match the colors next to them, not heavy black outlines. A soft, airy, slightly pastel palette with gentle gradients; luminous, clear skin. Large, glossy eyes with layered, gradient-colored irises and several bright sparkling highlights and reflections. Hair drawn in many fine strands with soft gradient shading, a glossy ring of highlight, and slightly see-through tips. Soft cel shading blended with a light airbrushed glow and a subtle rim light. A small face and long, slim limbs. Not chibi, not semi-realistic, no thick outlines, no flat old-fashioned anime look. This is not a human character; do not give it a human body.\n\nFull-body illustration of an original visual novel character, floating in the air with its tentacles spread out in a wide circle, facing the viewer.\n\nCharacter: an original, non-humanoid alien shaped like a floating octopus or jellyfish. A big, round, smooth dome head that glows a soft blue-white from inside, with three large black glossy eyes in a row and no mouth. Below the head, many long, wavy, semi-transparent tentacles that fade to violet at the tips. Three of the tentacles end in small, smooth hands: one is clenched as rock, one makes a scissors V sign, and one is an open paper palm. A thin metallic ring floats around its head like a halo. Strange and a little eerie, but also a bit cute and comical, not gross. No human body, no human limbs. Not based on any existing alien character.\n\nNo text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.",
+    "note": "いちばん大事な1枚。ここで絵柄と見た目を本人に決めてもらう"
+  },
+  {
+    "id": "alien_chibi",
+    "title": "バトル用ちびキャラ（パー）",
+    "refs": [
+      "Art/Source/characters_v2/alien/alien_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/alien/alien_chibi.png",
+    "old": "Assets/Art/Characters/alien/alien_chibi.png",
+    "prompt": "Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same round glowing dome head with three eyes and the wavy tentacles with rock, scissors and paper hands. Energetic pose thrusting its open palm forward, as if throwing \"paper\" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.",
+    "note": "白い背景"
+  }
+]
