@@ -208,3 +208,93 @@ A breathtaking key frame from a high-budget theatrical anime film, used as an ev
 
 Keep the same corridor as the attached picture. A wider shot from a little down the corridor: the hero stands still in front of the closed sliding door, seen from the side, head bowed, his eyes hidden by his bangs, one hand hanging at his side. He stands in the shadow between the stripes of sunlight. The corridor is empty and very quiet.
 ```
+
+# 動画（一枚絵が全部できてから。音は付けない）
+
+## run_live / v1：① 動画：暗い客席、ペンライトが点く（約4秒）
+
+使う一枚絵：始まりのコマ：①（k1）
+
+```
+Slow camera move forward over the hero's shoulder toward the lit microphone stand on the small stage. Dust floats in the spotlight beam. Near the end, the hero switches on his penlight, and it starts to glow soft light blue in the dark. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
+```
+
+## run_live / v2：② 動画：息を吸って、歌い出す（約4秒）
+
+使う一枚絵：始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）
+
+```
+She takes one slow, deep breath with her eyes closed, holding the microphone with both hands; then her shoulders relax, she opens her eyes halfway and begins to sing softly. As she starts singing, pastel light-blue and pink stage lights fade on behind her and glow through the haze. Only small mouth movements, the twin tails sway a little. Keep her face, hair, mole and costume exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+## run_live / v3：③ 動画：観客ひとりのライブ（約5秒）
+
+使う一枚絵：始まりのコマ：③（cg_run_private_live）
+
+```
+The idol sings on the small stage, swaying gently to the music, her twin tails and skirt moving, the pastel light-blue and pink lights slowly sweeping and sparkling in the haze. In the foreground the hero slowly waves his glowing light-blue penlight from side to side to the rhythm. Very slow camera push in toward the stage. Warm and lively, not lonely. No text, no subtitles, no added characters. About 5 seconds.
+```
+
+## run_live / v4：④ 動画：歌い終わって、笑う（約3秒）
+
+使う一枚絵：始まりのコマ：③（cg_run_private_live）・終わりのコマ：④（k4）
+
+```
+The song ends. She slowly lowers the microphone, opens her eyes, looks at the hero and gives him a small, shy, happy smile and a little bow. The stage lights soften but stay on. The hero lowers his penlight. The last frame must be exactly the same as the end picture. No text, no subtitles, no talking. About 3 seconds.
+```
+
+## ribbon_found / v1：① 動画：駆け上がる足（約3秒）
+
+使う一枚絵：始まりのコマ：①（k1）
+
+```
+Fast, handheld-feeling camera that follows low behind the running feet as they run up three or four concrete steps of the embankment. The grass at the side sways, the street lamp light flickers past. Only the legs and sneakers are visible the whole time. Keep the anime art style of the picture. No text, no subtitles, no added characters. About 3 seconds.
+```
+
+## ribbon_found / v2：② 動画：立ち止まって、見つける（約4秒）
+
+使う一枚絵：始まりのコマ：②（k2）
+
+```
+The hero has just stopped at the top of the embankment, his shoulders rising and falling as he catches his breath. Then the camera slowly pushes in past his shoulder toward the small sitting figure far down by the river. The grass moves in the night wind, the city lights twinkle and reflect on the water. She does not move. No text, no subtitles, no talking, no added characters. About 4 seconds.
+```
+
+## ribbon_found / v3：③ 動画：湿布の手首（約3秒）
+
+使う一枚絵：始まりのコマ：③（k3）
+
+```
+Her fingers tap a quick little rhythm on the grass, as if playing a rhythm game, then stop, and the hand slowly closes into a loose fist. The grass and the blurred city lights move slightly. Keep the hand and the compress patch exactly as in the picture, five fingers. No text, no subtitles, no added characters. About 3 seconds.
+```
+
+## ribbon_found / v4：④ 動画：振り返る（約4秒）
+
+使う一枚絵：始まりのコマ：④-1（k4a）・終わりのコマ：④-2（k4b）
+
+```
+She sits still looking at the river for a moment, the wind moving her hair ribbon. Then, as if she hears footsteps behind her, she slowly turns her head and shoulders to look back over her shoulder straight at the camera, eyes widening in surprise. Her mouth stays almost closed: she does not speak. Keep her face, hair and outfit exactly as in the pictures. The last frame must be exactly the same as the end picture. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+## nana_hospital / v1：① 動画：病室の前（約4秒）
+
+使う一枚絵：始まりのコマ：①（k1）
+
+```
+Slow, smooth camera move forward along the corridor toward the closed door and its blank name plate, tilting up slightly to the plate. Dust floats in the sunlight, the light on the floor shifts a little as a cloud passes outside. Nobody appears. Keep the anime art style of the picture. No text, no subtitles, no people, no added characters. About 4 seconds.
+```
+
+## nana_hospital / v2：② 動画：手が止まって、下がる（約5秒）
+
+使う一枚絵：始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）
+
+```
+The raised hand stays frozen just before the door for a moment, trembling very slightly. Then the fingers slowly loosen and the hand slowly lowers down and away from the door. Nothing else moves. Keep the hand, five fingers and the sleeve exactly as in the pictures. Slow and heavy. No text, no subtitles, no added characters. About 5 seconds.
+```
+
+## nana_hospital / v3：③ 動画：動けない（約5秒）
+
+使う一枚絵：始まりのコマ：③（k3）
+
+```
+Almost a still shot. The hero stands frozen in front of the door, head bowed. Only small movements: his hand at his side slowly closes into a fist, a cloud shadow slowly passes over the stripes of sunlight on the floor, a curtain at the far window moves slightly. The door stays closed. No text, no subtitles, no talking, no added characters. About 5 seconds.
+```

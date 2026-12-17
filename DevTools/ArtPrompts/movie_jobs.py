@@ -91,6 +91,14 @@ def main():
                 + ". Do not change anything in the repository.")
         lines += ["## " + j["movie"] + " / " + j["id"] + "：" + j["title"], "",
                   "保存先：`" + j["out"] + "`", "", "```", head, "", j["prompt"], "```", ""]
+    # 動画のプロンプト（一枚絵ができてから使う）
+    lines += ["# 動画（一枚絵が全部できてから。音は付けない）", ""]
+    for movie in MOVIES:
+        vids = [sc for k, sc in screens.items() if sc["kind"] == "art" and "_v" in k
+                and k.startswith("mv_" + {"run_live": "rui", "ribbon_found": "ribbon", "nana_hospital": "nana"}[movie] + "_v")]
+        for sc in vids:
+            lines += ["## " + movie + " / " + sc["key"].rsplit("_", 1)[1] + "：" + sc["title"], "",
+                      "使う一枚絵：" + (sc["attach"] or ""), "", "```", sc["body"], "```", ""]
     (ROOT / "DevTools/ArtPrompts/movie_jobs.md").write_text("\n".join(lines), encoding="utf-8")
     print("wrote movie_jobs.json / movie_jobs.md (", len(jobs), "枚 )")
 
