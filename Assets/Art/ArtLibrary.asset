@@ -111,6 +111,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 92bc64fabc159c84a87feb551ba10064, type: 3}
   - Key: inoue_surprised
     Texture: {fileID: 2800000, guid: 1fcfe7d1815501245b39318c3853d523, type: 3}
+  - Key: inoue_swim_blush
+    Texture: {fileID: 2800000, guid: 9d25dfa56f241b64997581a33b46ffdd, type: 3}
+  - Key: inoue_swim_normal
+    Texture: {fileID: 2800000, guid: 00fd27f0d5a3181478544883efd683b8, type: 3}
+  - Key: inoue_swim_smile
+    Texture: {fileID: 2800000, guid: 881ff5c110ef0794991b00ee98594b06, type: 3}
+  - Key: inoue_swim_surprised
+    Texture: {fileID: 2800000, guid: 69c66285a7627334b864c5c149063aac, type: 3}
   - Key: inoue_tanuki
     Texture: {fileID: 2800000, guid: a2805f6b9aef4f379180155121fd832f, type: 3}
   - Key: inoue_troubled
@@ -187,6 +195,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: c5463fe8f95da6444ba1c114313fd7e3, type: 3}
   - Key: mea_surprised
     Texture: {fileID: 2800000, guid: d3bf79d12f9c5fa4e911906040c9d407, type: 3}
+  - Key: mea_swim_blush
+    Texture: {fileID: 2800000, guid: 60f853932ca0c36489a0f6f192dbeb4b, type: 3}
+  - Key: mea_swim_normal
+    Texture: {fileID: 2800000, guid: 00f58d61b5deaa5449dfdf697cc22d09, type: 3}
+  - Key: mea_swim_smile
+    Texture: {fileID: 2800000, guid: 35f421e716b58da44b4d7815b873f1f0, type: 3}
+  - Key: mea_swim_surprised
+    Texture: {fileID: 2800000, guid: b3ec566ebc711174984c363087c5848b, type: 3}
   - Key: mea_tanuki
     Texture: {fileID: 2800000, guid: 3873f26ac7c341849df6631af4e31ea9, type: 3}
   - Key: mea_troubled
@@ -207,6 +223,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: f29339baa8f8a7c4891de837b44b59d5, type: 3}
   - Key: nana_hospital_tearsmile
     Texture: {fileID: 2800000, guid: e328c61fd32fe4e42a4c4bc4533bb0e2, type: 3}
+  - Key: nana_maid_normal
+    Texture: {fileID: 2800000, guid: 2ed9f1f153bf7ec4285d6d31feaf14b0, type: 3}
+  - Key: nana_maid_smile
+    Texture: {fileID: 2800000, guid: f5ce427aeca0d484d8823c10df4be0c1, type: 3}
+  - Key: nana_maid_tearsmile
+    Texture: {fileID: 2800000, guid: b98765511d83ae24d8895c4a923d1448, type: 3}
+  - Key: nana_maid_troubled
+    Texture: {fileID: 2800000, guid: 0ec75e74a148bb74bbdf90798f3a2fd0, type: 3}
   - Key: nana_normal
     Texture: {fileID: 2800000, guid: 68d753e77caca984b88c2dea3076fe89, type: 3}
   - Key: nana_sad
@@ -223,6 +247,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 3f0e7bf9840fd8d4394d935e060bfa2e, type: 3}
   - Key: nana_surprised
     Texture: {fileID: 2800000, guid: f4ee607bb57df8944aba853ddda71fd4, type: 3}
+  - Key: nana_swim_blush
+    Texture: {fileID: 2800000, guid: e9a359a5178558e46b235e028597ab83, type: 3}
+  - Key: nana_swim_normal
+    Texture: {fileID: 2800000, guid: fc5c9fbe2a1ce3f42a0f4661b2e18253, type: 3}
+  - Key: nana_swim_smile
+    Texture: {fileID: 2800000, guid: 7f420a5d1bf172e409f2fdf0eabcad3d, type: 3}
+  - Key: nana_swim_surprised
+    Texture: {fileID: 2800000, guid: 719f6abebcffd4041ba5dceb1629bae0, type: 3}
   - Key: nana_tanuki
     Texture: {fileID: 2800000, guid: 0cfab1bc0f3944b99b3e5745295b6709, type: 3}
   - Key: nana_tearsmile
@@ -237,6 +269,8 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: add4cf07b89f1df4cb9b8ab258a05fc5, type: 3}
   - Key: otaku_normal
     Texture: {fileID: 2800000, guid: 3731ca1dd1b215f4896d571be16feadd, type: 3}
+  - Key: player_back
+    Texture: {fileID: 2800000, guid: a0723496a0a08094d864d0c009a70914, type: 3}
   - Key: player_bench1
     Texture: {fileID: 2800000, guid: 5643209b7109fdd48af171f7241735c0, type: 3}
   - Key: player_bench2
@@ -307,6 +341,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: e8fc0adc6d02af14bbe95b029f7ff0d7, type: 3}
   - Key: ribbon_surprised
     Texture: {fileID: 2800000, guid: eb7b9bd49bce05b41bfe269784874aa1, type: 3}
+  - Key: ribbon_swim_blush
+    Texture: {fileID: 2800000, guid: d89168c818972234ca5c9d065099b2c0, type: 3}
+  - Key: ribbon_swim_normal
+    Texture: {fileID: 2800000, guid: dceb1ebfbe08eca4197232146798daee, type: 3}
+  - Key: ribbon_swim_smile
+    Texture: {fileID: 2800000, guid: eedf90e35b0e2604cbb5d4d6f8fe9f3a, type: 3}
+  - Key: ribbon_swim_surprised
+    Texture: {fileID: 2800000, guid: 19a4ffaee1a2db24284515abe67c506c, type: 3}
   - Key: ribbon_tanuki
     Texture: {fileID: 2800000, guid: 4bf6493aab3844ea8bb888a06414654d, type: 3}
   - Key: ribbon_tired
@@ -349,6 +391,14 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 2467a523e5774e348bb5668750334990, type: 3}
   - Key: run_surprised
     Texture: {fileID: 2800000, guid: 98f58c35c421d024994bfc7055ae7637, type: 3}
+  - Key: run_swim_blush
+    Texture: {fileID: 2800000, guid: da6041ccaceb2754e8d5bbac8c4e5bd3, type: 3}
+  - Key: run_swim_normal
+    Texture: {fileID: 2800000, guid: c13c4309ab38b7849a3b87bd02fc05dd, type: 3}
+  - Key: run_swim_smile
+    Texture: {fileID: 2800000, guid: 1140fc9b725350648b0c9860cd3102ef, type: 3}
+  - Key: run_swim_surprised
+    Texture: {fileID: 2800000, guid: 82d593714444e94478f62d8300c6ea21, type: 3}
   - Key: run_tanuki
     Texture: {fileID: 2800000, guid: e53f2ccd8854433db2ae48e08821f2a9, type: 3}
   - Key: run_troubled
@@ -450,6 +500,10 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: c1913458fd8636e43bd16f9ff7141880, type: 3}
   - Key: arena
     Texture: {fileID: 2800000, guid: 34e5bf4cfe8f34f4096dd49e73b3bc50, type: 3}
+  - Key: beach
+    Texture: {fileID: 2800000, guid: 625f38ad9ac798b4dbaf75afaedb9dfb, type: 3}
+  - Key: beach_evening
+    Texture: {fileID: 2800000, guid: 1b6647f0ead1a264b870ba237eaee6d0, type: 3}
   - Key: bus
     Texture: {fileID: 2800000, guid: 554daca93aa66004f947bc8b8ed9ec09, type: 3}
   - Key: cafe_charlotte
