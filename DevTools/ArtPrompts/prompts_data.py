@@ -151,7 +151,7 @@ CHARACTERS = [
     ),
     dict(
         id="mea", name="めあ", full="春日 愛（かすが あい）", age=22, role="攻略対象・メイドカフェのキャスト（富豪の屋敷の住み込みメイド）",
-        color=("ピンク", "#E85A9B"), point="ハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
+        color=("ピンク（差し色は金）", "#E85A9B"), point="金のハートの髪留め（アザは立ち絵にもイベントCGにも描かない。会話の文で伝える）",
         pos="her",
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
@@ -160,29 +160,29 @@ CHARACTERS = [
               "black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
-              "ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart "
-              "hair clip. Nothing on her fingers: no rings and no bandages."),
+              "ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small shiny gold heart "
+              "hair clip and a row of tiny gold buttons down the front of the dress (her one gold accent). Nothing on her fingers: no rings and no bandages."),
         expressions=[("驚き", "surprised, eyes wide open"), ("泣きそう", "sad, on the verge of tears"),
                      ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
         extras=[("私服：デート・屋敷の外・独り立ちのあと。通常の立ち絵を貼って（casual_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, "
-                 "soft pink twin tails (the whole hair is pink from root to tip, no black hair at all), heart hair clip, body proportions, art style, and full-body framing at "
+                 "soft pink twin tails (the whole hair is pink from root to tip, no black hair at all), gold heart hair clip, body proportions, art style, and full-body framing at "
                  "the same size. Change only her outfit to plain, modest everyday clothes that look a little old and "
                  "carefully looked after: a loose white blouse with long sleeves buttoned at the wrists even though it is "
                  "summer, a long dusty-pink flared skirt, simple black flat shoes, and a small, worn black shoulder bag. Tie "
                  "her twin tails with plain black hair ties instead of the ribbon bows. Change the pose to standing quietly "
                  "with both hands holding the strap of her shoulder bag in front of her, a small, reserved smile. No "
                  "bruises or marks anywhere. Plain solid light gray background.")],
-        chibi=("the same soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and ribbon bows, the same café uniform, and the heart hair clip", "gu"),
+        chibi=("the same soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and ribbon bows, the same café uniform, and the gold heart hair clip", "gu"),
     ),
     dict(
         id="run", name="るん", full="月島 瑠偉", age=20, role="攻略対象・地下アイドルのセンター",
-        color=("パステルのミントグリーン", "#8EDCC0"), point="左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）",
+        color=("パステルのミントグリーン（差し色は銀の星）", "#8EDCC0"), point="左目の下の泣きぼくろ（素顔の「るい」と共通。正体の伏線）",
         pos="her",
         pose=("facing the viewer in a cute idol pose, winking, with one hand making a peace sign near her face and the "
               "other hand on her hip."),
         body=("an adorable 20-year-old underground idol, the center of her group, with a slender, slightly androgynous "
-              "build. Long, fluffy soft pastel mint-green twin tails (clearly green-tinted mint, not blue) with white star-shaped hair clips and "
+              "build. Long, fluffy soft pastel mint-green twin tails (clearly green-tinted mint, not blue) with shiny silver star-shaped hair clips and "
               "see-through mint ribbons. Large sparkling light-blue eyes with star-shaped highlights and a perfect, practiced idol smile. "
               "Exactly one tiny, perfectly round dark-brown dot-shaped mole on her upper cheek, just below the outer corner of the eye on the left side of the picture as the viewer sees it: a simple small dot, not a tear, not a teardrop, not a drop shape. No other moles or marks anywhere on her face (none near the mouth). A completely flat chest, no visible bust. A stylish soft pastel mint-green and white idol stage costume: a frilled "
               "top with a big ribbon at the chest, puffed sleeves, a layered tulle skirt with small star motifs, white "
@@ -195,16 +195,16 @@ CHARACTERS = [
     ),
     dict(
         id="inoue", name="井上", full="井上 一花", age=20, role="攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）",
-        color=("紺", "#24345E"), point="大きめの黒縁の伊達メガネ（変装）。山場の解決で外す",
+        color=("紺（差し色は深い緑）", "#24345E"), point="大きめの黒縁の伊達メガネ（変装）。山場の解決で外す",
         pos="her",
         pose=("facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding "
               "a notebook against her chest."),
         body=("a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, "
-              "but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy "
-              "hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing "
+              "but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin deep forest-green "
+              "hairpin (her one green accent). Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing "
               "look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: "
               "a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin "
-              "navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather "
+              "deep forest-green ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather "
               "shoulder bag."),
         expressions=[("見透かした笑み", "a faint, knowing smirk"),
                      ("気づかれて身構える", "startled and tense, as if she has been recognized")],
@@ -212,7 +212,7 @@ CHARACTERS = [
                  "Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art "
                  "style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much "
                  "shorter, a round, childlike face with soft cheeks, and small, young proportions. The same glossy straight "
-                 "black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. "
+                 "black hair, but in a short bob with neat bangs and a small deep forest-green hairpin, and no glasses. "
                  "Change her outfit completely (nothing from the adult outfit remains: no cardigan, no tights, no loafers). "
                  "Ordinary, casual summer clothes a 10-year-old girl would wear on a day out: a navy and white horizontal-striped "
                  "short-sleeved T-shirt, a light-blue denim skirt just above the knees, white ankle socks, and navy canvas "
@@ -226,30 +226,29 @@ CHARACTERS = [
                  "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
                  "style. Only change her facial expression to: flustered and surprised, eyes wide, as if she realized she "
                  "said something wrong.")],
-        chibi=("the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses", "gu"),
+        chibi=("the same black bob, the same navy cardigan and deep forest-green ribbon tie, and the black-rimmed glasses", "gu"),
         note="10歳のころの服は、ふつうの夏の私服（ゼッケンなし）。10歳のころの絵は、家で昔の動画を見る回想（dlg_inoue_past）にだけ出る。回想の背景は白黒（flashback_arena。今の arena を白黒にして、まわりを暗くした）。",
     ),
     dict(
         id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・ジャンブレ好きの嘘つき",
-        color=("向日葵の黄色", "#F2B705"), point="左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）",
+        color=("向日葵の黄色（差し色はさくらんぼの赤）", "#F2B705"), point="左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）",
         pos="her",
         pose=("facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if "
               "challenging them to rock-paper-scissors."),
         body=("a cheerful, adorable 20-year-old woman who loves rock-paper-scissors more than anything and is always "
-              "grinning. Fluffy light brown hair in a messy side ponytail tied with a big yellow scrunchie, with a few "
-              "sunflower hair clips. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a "
+              "grinning. Fluffy light brown hair in a messy side ponytail tied with a big cherry-red scrunchie, with a single "
+              "small sunflower hair clip. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a "
               "small fang. A cute, stylish summer-festival look (no rock-paper-scissors prints anywhere): a sunny-yellow "
               "and white gingham off-the-shoulder blouse with a short ruffled hem and puffed sleeves, white high-waisted "
-              "denim shorts with a slim yellow belt, chunky white platform sandals, a small woven straw shoulder bag with "
-              "a sunflower charm, and a thin gold anklet. A thin white plastic ID wristband, like the ones used in hospitals, "
+              "denim shorts with a slim yellow belt, chunky white platform sandals, a small plain woven straw shoulder bag, and a thin gold anklet. A thin white plastic ID wristband, like the ones used in hospitals, "
               "on her left wrist. A delicate, fair complexion."),
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
                      ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
                      ("泣き笑い", "crying, but smiling")],
         extras=[("入院着：病室の場面。通常の立ち絵を貼って（hospital_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
-                 "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
-                 "same size. Remove the sunflower hair clips. Change only her outfit to a hospital patient's clothes: a "
+                 "side ponytail with the big cherry-red scrunchie, body proportions, art style, and full-body framing at the "
+                 "same size. Remove the sunflower hair clip. Change only her outfit to a hospital patient's clothes: a "
                  "loose light-blue pajama-style hospital gown top and matching pants with a faint check pattern, a "
                  "pale-yellow knitted cardigan draped over her shoulders, and simple white hospital slippers. Keep the thin "
                  "white plastic hospital wristband on her left wrist. Change the pose to standing with her hands behind her "
@@ -257,8 +256,8 @@ CHARACTERS = [
                  "but still bright and cute, not sickly. Plain solid light gray background."),
                 ("すぴかの衣装：手作りの衣装を主人公にだけ見せる場面。通常の立ち絵を貼って（spika_smile）",
                  "Edit the attached image. Keep the same character exactly: same face, amber eyes, small fang, light brown "
-                 "side ponytail with the big yellow scrunchie, body proportions, art style, and full-body framing at the "
-                 "same size. Remove the sunflower hair clips. Change only her outfit to a handmade cosplay costume of an "
+                 "side ponytail with the big cherry-red scrunchie, body proportions, art style, and full-body framing at the "
+                 "same size. Remove the sunflower hair clip. Change only her outfit to a handmade cosplay costume of an "
                  "original magical-girl heroine whose motif is a single bright star: a short white dress with a "
                  "pale-lavender layered skirt, puffed short sleeves, a big star-shaped yellow felt brooch at the chest, "
                  "small hand-sewn yellow felt stars along the hem (a little uneven, clearly homemade), a short lavender "
@@ -267,7 +266,7 @@ CHARACTERS = [
                  "herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no "
                  "school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the "
                  "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.")],
-        chibi=("the same light brown side ponytail with sunflower clips, the same yellow gingham off-the-shoulder blouse and white shorts, and the white wristband on her left wrist", "choki"),
+        chibi=("the same light brown side ponytail with the cherry-red scrunchie and one sunflower clip, the same yellow gingham off-the-shoulder blouse and white shorts, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
     dict(
@@ -1858,13 +1857,13 @@ KEEP_DETAILS = {
                "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
                "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
                "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
-    "mea": ("pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; heart hair clip; black dress "
+    "mea": ("pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; gold heart hair clip; black dress with tiny gold buttons "
             "with white frilly apron and heart pocket; nothing on her fingers"),
-    "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
+    "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
             "mint and white idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
-    "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
-              "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
-    "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
+    "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy "
+              "cardigan over a white blouse with a deep forest-green ribbon tie; dark pleated midi skirt"),
+    "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; yellow "
              "and white gingham off-the-shoulder blouse with a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
@@ -1909,7 +1908,7 @@ REDO_EXPRESSIONS = set()
 OUTFIT_EXPRESSIONS = {
     "mea": ("私服", "casual",
             "pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); "
-            "heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; "
+            "gold heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; "
             "black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers",
             # 2026-12-13：1枚目はふつうと同じポーズで、口だけ笑った絵になった（本人「あんま変わってない」）。
             # 口を開けた明るい笑顔と、手を振るポーズにして、ふつうと見分けがつくようにした
@@ -1933,7 +1932,7 @@ OUTFIT_EXPRESSIONS = {
              ("むくれ", "pout", "pouting with puffed cheeks, a little sulky but cute",
               "both hands balled into small fists at her sides, leaning forward slightly")]),
     "nana": ("入院着", "hospital",
-             "amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and no sunflower clips; "
+             "amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and no sunflower clip; "
              "small fang; light-blue pajama-style hospital gown top and pants with a faint check pattern; pale-yellow "
              "knitted cardigan over her shoulders; white hospital slippers; thin white hospital wristband on her left wrist",
              [("笑顔", "smile", "a bright, happy smile", "making a small peace sign (scissors) beside her face"),
@@ -1944,8 +1943,8 @@ OUTFIT_EXPRESSIONS = {
 }
 
 # すぴかの衣装の表情（2026-12-13。なーちゃんの「すぴかの衣装」。衣装の立ち絵を作った会話の続きで）
-SPIKA_KEEP = ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and a small star hair "
-              "clip, no sunflower clips; small fang; the handmade star costume: short white dress, pale-lavender layered "
+SPIKA_KEEP = ("amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a small star hair "
+              "clip, no sunflower clip; small fang; the handmade star costume: short white dress, pale-lavender layered "
               "skirt, yellow felt star brooch, uneven felt stars on the hem, short lavender cape, white knee socks, white "
               "canvas sneakers; thin white hospital wristband on her left wrist")
 SPIKA_EXPRESSIONS = [
@@ -2171,7 +2170,7 @@ TANUKI_FACES = [
      "puffed-out cheeks, sulky, eyes looking away"),
     ("mea", "めあ", "めあのちびキャラ（mea_chibi）",
      "the soft pink twin tails stick out to both sides as thick bundles with the ribbon bows on them; keep "
-     "the heart hair clip.",
+     "the gold heart hair clip.",
      "a cheeky wink with the tongue sticking out"),
     ("inoue", "井上", "井上のちびキャラ（inoue_chibi）",
      "the black bob makes a squarish outline with straight-cut ends at the sides, and the black-rimmed glasses stick "
@@ -2182,8 +2181,8 @@ TANUKI_FACES = [
      "the eye on the left side of the picture.",
      "an idol's sparkly smile that is clearly strained, one eye twitching"),
     ("nana", "なーちゃん", "なーちゃんのちびキャラ（nana_chibi）",
-     "the light brown side ponytail sticks out on one side as a big fluffy bundle tied with the big yellow scrunchie, "
-     "and the sunflower hair clips make small round bumps on the outline.",
+     "the light brown side ponytail sticks out on one side as a big fluffy bundle tied with the big cherry-red scrunchie, "
+     "and the single sunflower hair clip makes a small round bump on the outline.",
      "a huge open-mouthed laugh, eyes squeezed shut"),
     ("aki", "あき", "あきのちびキャラ（aki_chibi）",
      "the messy light brown hair makes uneven chunky tufts, and the pen behind his ear sticks out as a short thick nub.",
