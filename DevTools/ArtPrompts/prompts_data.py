@@ -97,7 +97,7 @@ CHARACTERS = [
         pos="her", base=True,
         pose=("facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in "
               "a small, lazy wave near her face."),
-        body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. She is clearly an adult woman in her twenties, with a womanly figure and a noticeably full, medium-to-large bust (clearly fuller than a slim, flat-chested girl). "
+        body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. "
               "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white "
               "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin soft, muted violet ribbon "
               "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
@@ -156,7 +156,7 @@ CHARACTERS = [
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
         body=("a cute 22-year-old woman who works at a maid café, cheerful and sweet, with a bright smile and eyes that "
-              "quietly read people. She is clearly an adult woman in her twenties, with a womanly figure and a noticeably full, medium-to-large bust (clearly fuller than a slim, flat-chested girl). Glossy long, soft pink hair (pink all over, from root to tip, no black), tied in low twin tails with "
+              "quietly read people. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. Glossy long, soft pink hair (pink all over, from root to tip, no black), tied in low twin tails with "
               "black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
@@ -200,7 +200,7 @@ CHARACTERS = [
         pose=("facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding "
               "a notebook against her chest."),
         body=("a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, "
-              "but is quietly cute. She is clearly an adult woman in her twenties, with a womanly figure and a noticeably full, medium-to-large bust (clearly fuller than a slim, flat-chested girl). Glossy straight black hair in a neat chin-length bob with soft bangs and a thin deep forest-green "
+              "but is quietly cute. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin deep forest-green "
               "hairpin (her one green accent). Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing "
               "look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: "
               "a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin "
@@ -233,13 +233,14 @@ CHARACTERS = [
         id="nana", name="なーちゃん", full="七海 夏希", age=20, role="攻略対象・ジャンブレ好きの嘘つき",
         color=("向日葵の黄色（差し色はさくらんぼの赤）", "#F2B705"), point="左手首の病院のリストバンド（本人は「フェスの」と嘘をつく）",
         pos="her",
-        pose=("facing the viewer, leaning forward energetically and holding out her fist toward the viewer as if "
-              "challenging them to rock-paper-scissors."),
+        pose=("standing straight and natural, facing the viewer, feet close together, one hand raised in a small "
+              "fist near her shoulder as if ready for rock-paper-scissors, the other hand on the strap of her bag."),
         body=("a cheerful, adorable 20-year-old woman who loves rock-paper-scissors more than anything and is always "
-              "grinning. She is clearly an adult woman in her twenties, with a curvy, womanly figure and a very large, full bust, clearly the biggest of all the heroines. Fluffy light brown hair in a messy side ponytail tied with a big cherry-red scrunchie, with a single "
+              "grinning. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs like the other heroines, and a fuller bust than the others, still natural and in proportion to her body. Fluffy light brown hair in a messy side ponytail tied with a big cherry-red scrunchie, with a single "
               "small sunflower hair clip. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a "
               "small fang. A cute, stylish summer-festival look (no rock-paper-scissors prints anywhere): a sunny-yellow "
-              "and white gingham off-the-shoulder blouse with a short ruffled hem and puffed sleeves, white high-waisted "
+              "and white gingham short-sleeved blouse with a modest, high round neckline (no cleavage, shoulders covered), a "
+              "short ruffled hem and small puffed sleeves, white high-waisted "
               "denim shorts with a slim yellow belt, chunky white platform sandals, a small plain woven straw shoulder bag, and a thin gold anklet. A thin white plastic ID wristband, like the ones used in hospitals, "
               "on her left wrist. A delicate, fair complexion."),
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
@@ -266,7 +267,7 @@ CHARACTERS = [
                  "herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no "
                  "school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the "
                  "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.")],
-        chibi=("the same light brown side ponytail with the cherry-red scrunchie and one sunflower clip, the same yellow gingham off-the-shoulder blouse and white shorts, and the white wristband on her left wrist", "choki"),
+        chibi=("the same light brown side ponytail with the cherry-red scrunchie and one sunflower clip, the same yellow gingham short-sleeved blouse and white shorts, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
     dict(
@@ -1852,19 +1853,19 @@ EXPRESSION_SETS = {
 
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
-    "ribbon": ("adult woman in her twenties; noticeably full, medium-to-large bust; glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
+    "ribbon": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
                "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; oversized "
                "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
                "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
                "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
-    "mea": ("adult woman in her twenties; noticeably full, medium-to-large bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; gold heart hair clip; black dress with tiny gold buttons "
+    "mea": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; gold heart hair clip; black dress with tiny gold buttons "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
             "mint and white idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
-    "inoue": ("adult woman in her twenties; noticeably full, medium-to-large bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy "
+    "inoue": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a deep forest-green ribbon tie; dark pleated midi skirt"),
-    "nana": ("adult woman in her twenties; very large, full bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; yellow "
-             "and white gingham off-the-shoulder blouse with a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
+    "nana": ("adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; yellow "
+             "and white gingham short-sleeved blouse with a modest high round neckline and a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
     "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
