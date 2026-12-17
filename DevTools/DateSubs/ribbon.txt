@@ -124,18 +124,18 @@ ribbon normal: うん。……もう1回、投げて。
 place: denkigai
 ---
 @denkigai
-player: りぼんって、いつも灰色のパーカーだよな。
+player: りぼんって、いつも水色のパーカーだよな。
 ribbon normal: うん。
 player: 何着も持ってるのか。
 ribbon normal: 同じの、5枚。
-player: 5枚。なんで灰色なんだ。
-ribbon normal: 目立たないから。
+player: 5枚。なんで水色なんだ。
+ribbon normal: 初めてフルコンボした曲の、ジャケットの色。
 player: たまには、ちがう色も着てみたら？
 ribbon normal: ……何色。
 player: え、俺が選ぶのか。
 ~
-player: この水色とか。
-ribbon troubled: 明るすぎる。
+player: この白とか。
+ribbon troubled: 髪と、まざる。
 player: じゃあ、こっちの紺。
 ribbon normal: ……。
 ribbon normal: これ、買う。
@@ -230,7 +230,7 @@ ribbon normal: 片方ずつだと、あなたが右で、私が左。いつも�
 ribbon normal: 2つあれば、同じ曲を、2人とも両耳で聞ける。
 player: どっちがいい。
 ribbon smile: あなたが黒。私が白。
-player: 逆じゃないか。りぼん、いつも灰色だし。
+player: 白でいいのか。りぼん、いつも水色だし。
 ribbon normal: 新しいのは、紺のパーカーに合わせるから。
 
 === ribbon_38 ランキングに2人
