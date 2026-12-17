@@ -98,8 +98,8 @@ CHARACTERS = [
         pose=("facing the viewer with her head tilted slightly, one hand resting on the strap of her crossbody bag and the other raised in "
               "a small, lazy wave near her face."),
         body=("a cute 20-year-old woman who works part-time at an arcade and is secretly a top rhythm-game player. "
-              "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length black "
-              "hair with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon "
+              "A cool, slightly aloof girl who is adorable when she lets her guard down. Glossy shoulder-length pure white "
+              "hair (snow-white, not gray, not silver-blue) with a bright cyan inner color and soft side bangs, a small cyan hair clip, and a thin cyan ribbon "
               "tied in a small bow on one side of her hair. Big, cat-like cyan eyes with a relaxed, slightly sleepy look "
               "and a faint, teasing smile. Big, chunky over-ear gaming headphones, white with glowing cyan accents, "
               "resting around her neck. Stylish Japanese street fashion built around a hoodie: a slightly oversized, "
@@ -123,7 +123,7 @@ CHARACTERS = [
                  "Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art "
                  "style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a "
                  "little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain "
-                 "black, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one "
+                 "snow-white, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one "
                  "side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a "
                  "simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray "
                  "scarf. Instead of the big headphones, she wears small, cheap white wired earbuds in both ears: the two thin "
@@ -138,7 +138,7 @@ CHARACTERS = [
                 ("中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）",
                  "Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art "
                  "style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.")],
-        chibi=("the same black hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck", "pa"),
+        chibi=("the same snow-white hair with a cyan inner color and cyan hair ribbon, the same hoodie outfit, and the big headphones around her neck", "pa"),
         note=("これが全員の絵柄の見本になる。気に入る1枚が出るまで作り直し、必ず保存しておく。"
               "怖い・地味に出たら、同じ会話で下の「かわいく直す」を送る。"),
     ),
@@ -1027,7 +1027,7 @@ def mob(key, title, desc, hand, tier, first=False, note=None):
                   note=("ファイル名：Characters/" + key + "/" + key + "_chibi.png" + ("。" + note if note else "")))
 
 KEY_CAST = (
-    "Attached are the standing illustrations of five characters, in this order: the girl with headphones and cyan "
+    "Attached are the standing illustrations of five characters, in this order: the white-haired girl with headphones and cyan "
     "inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
     "light-blue twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the "
     "light-brown side ponytail (Nana). Draw these exact five characters: the same faces, hair, eye colors, outfits "
@@ -1845,7 +1845,7 @@ EXPRESSION_SETS = {
 
 # 表情・ポーズを変えても崩れやすい、そのキャラの決まった見た目（差分のプロンプトに毎回入れる）
 KEEP_DETAILS = {
-    "ribbon": ("glossy shoulder-length black hair with straight bangs that cover her forehead (no center parting, "
+    "ribbon": ("glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, "
                "forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; light gray "
                "cropped hoodie with no front pocket, cyan drawstrings, cyan hood lining and a small cyan print on one sleeve, plain clean fabric "
                "with no stains or extra patterns, nothing worn under it at the neck; small blank "
@@ -2158,7 +2158,7 @@ TANUKI_FACES = [
      "a goofy, wide-open grin; his eyes stay completely hidden by his bangs"),
     ("ribbon", "りぼん", "りぼんのちびキャラ（ribbon_chibi）",
      "the cyan hair ribbon on one side of the head sticks out as a big bow with its two tails hanging down, the "
-     "cyan hair clip sits just above it, and the cyan inner color at the ends of the black bob flares out a little "
+     "cyan hair clip sits just above it, and the cyan inner color at the ends of the white bob flares out a little "
      "at the bottom. (Her headphones are around her neck, so leave them out.)",
      "puffed-out cheeks, sulky, eyes looking away"),
     ("mea", "めあ", "めあのちびキャラ（mea_chibi）",
