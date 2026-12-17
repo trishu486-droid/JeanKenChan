@@ -62,7 +62,7 @@ inoue normal: これ。
 player: タッパー？
 inoue normal: プリン。作ってきた。
 player: 井上が作ったのか。
-inoue normal: 作るほうが、点をつけやすいと思って。何が足りないか、分かるから。
+inoue normal: 作るほうが、点をつけやすいと思って。何が足りないか、分かるから。……それだけ。
 player: ……固い。スプーン、立つぞ。
 inoue smile: あの店のを、まねしてみた。
 player: うまい。
@@ -210,7 +210,7 @@ inoue normal: 息、止めてるから。
 player: そこまでするか。
 inoue smile: 負けるのは、きらい。
 player: もう1本。
-inoue normal: いいよ。何本でも。
+inoue normal: いいよ。何本でも。……負けっぱなしで帰られても、つまらないし。
 
 === inoue_32 ファミレスの停電
 req: inoue_resolved
@@ -308,7 +308,7 @@ player: 2つも使うのか。
 inoue normal: ゼミの部屋用。
 inoue shy: ……ひとつは、{player}の。
 player: 俺の？
-inoue normal: いつも紙コップ、つぶしてるでしょ。考えてるとき。
+inoue normal: いつも紙コップ、つぶしてるでしょ。考えてるとき。見てて落ち着かないだけ。
 player: そうだっけ。
 inoue smile: マグなら、つぶせない。
 

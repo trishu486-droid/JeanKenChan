@@ -47,7 +47,7 @@ OK。DevTools/ArtPrompts/char_jobs/rui.md で、out の絵がまだ無い番号�
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（9枚）
+## 表（5枚）
 
 ### 1. rui_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -68,47 +68,7 @@ Character: the off-duty, real self of the idol in the third attached image: a ge
 No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
 ```
 
-### 2. rui_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
-
-- refs: `Art/Source/characters_v2/rui/rui_normal.png`
-- out: `Art/Source/characters_v2/rui/rui_swim_normal.png`
-- old（今の絵・見本）: なし（新しく作る）
-
-```
-Edit the attached image. Keep the same person exactly: same gentle but clearly male face, light-blue eyes with star-shaped highlights, the one tiny round mole below the eye, short black hair, small silver star earrings, body proportions, art style, and full-body framing at the same size. He is a 20-year-old man with a slender build. Remove the cap and the mask. Change only his outfit to beachwear: a charcoal long-sleeved zip-up rash guard zipped up to the chest, with a mint-green zipper and thin mint-green lines down the sides, black knee-length board shorts with mint-green drawstrings, and white slides. Change the pose to standing a little shyly, one hand holding the opposite elbow, a soft, slightly nervous smile. No logos, no text. Plain solid light gray background.
-```
-
-### 3. rui_swim_smile：水着：笑顔（swim_smile）
-
-- refs: `Art/Source/characters_v2/rui/rui_swim_normal.png`
-- out: `Art/Source/characters_v2/rui/rui_swim_smile.png`
-- old（今の絵・見本）: なし（新しく作る）
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: short black hair above the collar; light-blue eyes with star-shaped highlights; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it; small silver star earrings; charcoal long-sleeved zip-up rash guard with mint-green zipper and side lines; black knee-length board shorts with mint-green drawstrings; white slides; clearly male, not a girl. Change only his facial expression to: a bright, relaxed, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand raised in a small wave, the other hand at his side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-### 4. rui_swim_blush：水着：照れ（swim_blush）
-
-- refs: `Art/Source/characters_v2/rui/rui_swim_normal.png`
-- out: `Art/Source/characters_v2/rui/rui_swim_blush.png`
-- old（今の絵・見本）: なし（新しく作る）
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: short black hair above the collar; light-blue eyes with star-shaped highlights; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it; small silver star earrings; charcoal long-sleeved zip-up rash guard with mint-green zipper and side lines; black knee-length board shorts with mint-green drawstrings; white slides; clearly male, not a girl. Change only his facial expression to: blushing and looking away, embarrassed but happy, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of his neck with one hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-### 5. rui_swim_surprised：水着：驚き（swim_surprised）
-
-- refs: `Art/Source/characters_v2/rui/rui_swim_normal.png`
-- out: `Art/Source/characters_v2/rui/rui_swim_surprised.png`
-- old（今の絵・見本）: なし（新しく作る）
-
-```
-Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: short black hair above the collar; light-blue eyes with star-shaped highlights; exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it; small silver star earrings; charcoal long-sleeved zip-up rash guard with mint-green zipper and side lines; black knee-length board shorts with mint-green drawstrings; white slides; clearly male, not a girl. Change only his facial expression to: surprised, eyes wide open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands raised in front of his chest, leaning back slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
-```
-
-### 6. rui_blush：今の絵と同じ表情・ポーズ（blush）
+### 2. rui_blush：今の絵と同じ表情・ポーズ（blush）
 
 - refs: `Art/Source/characters_v2/rui/rui_normal.png`、`Assets/Art/Characters/rui/rui_blush.png`
 - out: `Art/Source/characters_v2/rui/rui_blush.png`
@@ -119,7 +79,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the first attached image. Keep the same character exactly as in the first image: same face, hair, outfit, colors, art style, body proportions and full-body framing. Change only the facial expression, the body pose and the hand gestures to match the second attached image as closely as possible. Do not copy the second image's art style. Do not add any new objects, text, logos or effects. Plain solid light gray background.
 ```
 
-### 7. rui_sad：今の絵と同じ表情・ポーズ（sad）
+### 3. rui_sad：今の絵と同じ表情・ポーズ（sad）
 
 - refs: `Art/Source/characters_v2/rui/rui_normal.png`、`Assets/Art/Characters/rui/rui_sad.png`
 - out: `Art/Source/characters_v2/rui/rui_sad.png`
@@ -130,7 +90,7 @@ Edit the first attached image. Keep the same character exactly as in the first i
 Edit the first attached image. Keep the same character exactly as in the first image: same face, hair, outfit, colors, art style, body proportions and full-body framing. Change only the facial expression, the body pose and the hand gestures to match the second attached image as closely as possible. Do not copy the second image's art style. Do not add any new objects, text, logos or effects. Plain solid light gray background.
 ```
 
-### 8. rui_smile：今の絵と同じ表情・ポーズ（smile）
+### 4. rui_smile：今の絵と同じ表情・ポーズ（smile）
 
 - refs: `Art/Source/characters_v2/rui/rui_normal.png`、`Assets/Art/Characters/rui/rui_smile.png`
 - out: `Art/Source/characters_v2/rui/rui_smile.png`
@@ -141,7 +101,7 @@ Edit the first attached image. Keep the same character exactly as in the first i
 Edit the first attached image. Keep the same character exactly as in the first image: same face, hair, outfit, colors, art style, body proportions and full-body framing. Change only the facial expression, the body pose and the hand gestures to match the second attached image as closely as possible. Do not copy the second image's art style. Do not add any new objects, text, logos or effects. Plain solid light gray background.
 ```
 
-### 9. rui_surprised：今の絵と同じ表情・ポーズ（surprised）
+### 5. rui_surprised：今の絵と同じ表情・ポーズ（surprised）
 
 - refs: `Art/Source/characters_v2/rui/rui_normal.png`、`Assets/Art/Characters/rui/rui_surprised.png`
 - out: `Art/Source/characters_v2/rui/rui_surprised.png`

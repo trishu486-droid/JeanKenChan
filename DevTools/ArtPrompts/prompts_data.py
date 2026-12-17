@@ -2236,7 +2236,31 @@ SWIM_BODY = {
     "inoue": "with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body",
     "nana": "with a slender, womanly figure and long slim legs like the other heroines, and a fuller bust than the others, still natural and in proportion to her body",
 }
+# るんの水着（2026-12-17・本人「るいとして来て、着替えたらるんになる」）。るんは男の子なので、胸は平らなまま、フリルで隠れる形にする
+SWIM["run"] = (
+    "Edit the attached image. Keep the same character exactly: same face, light-blue eyes, the one tiny round mole "
+    "below the eye, the same bangs, the long soft pastel mint-green twin tails with silver star clips, body proportions "
+    "(slender, slightly androgynous, a completely flat chest), art style, and full-body framing at the same size. "
+    "Change only the outfit to a cute idol-style swimsuit for a day at the beach (stylish, not revealing, like a summer "
+    "outfit in a commercial dating sim): a pastel mint-green and white two-piece swimsuit whose top is a wide layered "
+    "ruffle off-shoulder top that fully covers the chest, high-waisted mint swim bottoms with a short white frilled "
+    "swim skirt, a thin silver star anklet, and white beach sandals. Remove the gloves and boots. Change the pose to an "
+    "idol pose on the beach: one hand making a peace sign near her face, the other on her hip, a bright, practiced "
+    "idol smile with a playful wink." + SWIM_TAIL,
+    "light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with shiny silver star clips "
+    "(mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left "
+    "side of the picture as the viewer sees it (a simple dot), no other moles; slender, slightly androgynous build with a "
+    "completely flat chest; pastel mint-green and white ruffle off-shoulder swim top that fully covers the chest; high-waisted "
+    "mint swim bottoms with a short white frilled swim skirt; thin silver star anklet; white beach sandals; no gloves, no boots, "
+    "no microphone")
+SWIM_BODY["run"] = "with a slender, slightly androgynous build and a completely flat chest (he is a young man dressed as the idol)"
 SWIM_FACES = {
+    "run": [("笑顔", "smile", "a big, bright idol smile, eyes sparkling",
+             "both hands making a heart shape in front of her chest, leaning toward the viewer"),
+            ("照れ", "blush", "blushing, a shy, genuine smile instead of the idol smile",
+             "holding one twin tail with both hands in front of her mouth, looking away"),
+            ("驚き", "surprised", "surprised, eyes wide open, lips slightly parted",
+             "both hands raised in front of her chest, leaning back slightly")],
     "ribbon": [("笑顔", "smile", "a small, rare, genuine smile, eyes soft",
                 "holding an inflatable white swim ring with cyan stripes under one arm, the other hand giving a small wave"),
                ("照れ", "blush", "blushing and looking away, embarrassed",

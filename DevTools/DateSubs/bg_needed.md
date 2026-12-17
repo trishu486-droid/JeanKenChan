@@ -4,5 +4,5 @@
 
 | 描く背景 | 使うイベント | 今の代わり |
 |---|---|---|
-| `beach`（6本） | mea_beach 海：はじめての海<br>run_beach 海：僕の水着<br>ribbon_beach 海：浮き輪<br>inoue_beach 海：夕方なら空いてる<br>nana_beach 海：リストの18番<br>nana_beach2 海：足だけ | riverbank |
-| `beach_evening`（6本） | mea_beach 海：はじめての海<br>run_beach 海：僕の水着<br>ribbon_beach 海：浮き輪<br>inoue_beach 海：夕方なら空いてる<br>nana_beach 海：リストの18番<br>nana_beach2 海：足だけ | riverbank_night |
+| `beach`（6本） | mea_beach 海：はじめての海<br>run_beach 海：今日だけ、るんで<br>ribbon_beach 海：浮き輪<br>inoue_beach 海：夕方なら空いてる<br>nana_beach 海：リストの18番<br>nana_beach2 海：足だけ | riverbank |
+| `beach_evening`（6本） | mea_beach 海：はじめての海<br>run_beach 海：今日だけ、るんで<br>ribbon_beach 海：浮き輪<br>inoue_beach 海：夕方なら空いてる<br>nana_beach 海：リストの18番<br>nana_beach2 海：足だけ | riverbank_night |

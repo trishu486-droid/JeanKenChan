@@ -48,7 +48,7 @@ OK。DevTools/ArtPrompts/char_jobs/run.md で、out の絵がまだ無い番号�
 - 2番からは、顔・髪・服・色が新しい通常の立ち絵（1番）とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（12枚）
+## 表（16枚）
 
 ### 1. run_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -159,7 +159,47 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with shiny silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; mint and white idol costume with white lace gloves on both hands and white boots; no microphone anywhere (none in her hands, none on the belt, no headset). Change only her facial expression to: a strained idol smile, as if holding back tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: a half-hearted idol pose, one hand gripping the hem of her skirt. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 11. run_chibi：バトル用ちびキャラ（チョキ）
+### 11. run_swim_normal：水着：海のデート。通常の立ち絵を貼って（swim_normal）
+
+- refs: `Art/Source/characters_v2/run/run_normal.png`
+- out: `Art/Source/characters_v2/run/run_swim_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face, light-blue eyes, the one tiny round mole below the eye, the same bangs, the long soft pastel mint-green twin tails with silver star clips, body proportions (slender, slightly androgynous, a completely flat chest), art style, and full-body framing at the same size. Change only the outfit to a cute idol-style swimsuit for a day at the beach (stylish, not revealing, like a summer outfit in a commercial dating sim): a pastel mint-green and white two-piece swimsuit whose top is a wide layered ruffle off-shoulder top that fully covers the chest, high-waisted mint swim bottoms with a short white frilled swim skirt, a thin silver star anklet, and white beach sandals. Remove the gloves and boots. Change the pose to an idol pose on the beach: one hand making a peace sign near her face, the other on her hip, a bright, practiced idol smile with a playful wink. No logos, no text, not based on any real brand. Plain solid light gray background.
+```
+
+### 12. run_swim_smile：水着：笑顔（swim_smile）
+
+- refs: `Art/Source/characters_v2/run/run_swim_normal.png`
+- out: `Art/Source/characters_v2/run/run_swim_smile.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: with a slender, slightly androgynous build and a completely flat chest (he is a young man dressed as the idol); light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with shiny silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot), no other moles; slender, slightly androgynous build with a completely flat chest; pastel mint-green and white ruffle off-shoulder swim top that fully covers the chest; high-waisted mint swim bottoms with a short white frilled swim skirt; thin silver star anklet; white beach sandals; no gloves, no boots, no microphone. Change only her facial expression to: a big, bright idol smile, eyes sparkling, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands making a heart shape in front of her chest, leaning toward the viewer. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 13. run_swim_blush：水着：照れ（swim_blush）
+
+- refs: `Art/Source/characters_v2/run/run_swim_normal.png`
+- out: `Art/Source/characters_v2/run/run_swim_blush.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: with a slender, slightly androgynous build and a completely flat chest (he is a young man dressed as the idol); light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with shiny silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot), no other moles; slender, slightly androgynous build with a completely flat chest; pastel mint-green and white ruffle off-shoulder swim top that fully covers the chest; high-waisted mint swim bottoms with a short white frilled swim skirt; thin silver star anklet; white beach sandals; no gloves, no boots, no microphone. Change only her facial expression to: blushing, a shy, genuine smile instead of the idol smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding one twin tail with both hands in front of her mouth, looking away. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 14. run_swim_surprised：水着：驚き（swim_surprised）
+
+- refs: `Art/Source/characters_v2/run/run_swim_normal.png`
+- out: `Art/Source/characters_v2/run/run_swim_surprised.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: with a slender, slightly androgynous build and a completely flat chest (he is a young man dressed as the idol); light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with shiny silver star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot), no other moles; slender, slightly androgynous build with a completely flat chest; pastel mint-green and white ruffle off-shoulder swim top that fully covers the chest; high-waisted mint swim bottoms with a short white frilled swim skirt; thin silver star anklet; white beach sandals; no gloves, no boots, no microphone. Change only her facial expression to: surprised, eyes wide open, lips slightly parted, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: both hands raised in front of her chest, leaning back slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 15. run_chibi：バトル用ちびキャラ（チョキ）
 
 - refs: `Art/Source/characters_v2/run/run_normal.png`
 - out: `Art/Source/characters_v2/run/run_chibi.png`
@@ -170,7 +210,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same soft pastel mint-green twin tails, the same mint and white idol costume, and a tiny round dark dot-shaped mole just below the eye on the left side of the picture as the viewer sees it (a simple small dot, not a tear and not a drop shape). Energetic pose thrusting a V sign with her index and middle fingers forward, as if throwing "scissors" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 12. run_tanuki：たぬきゲームの顔
+### 16. run_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/run/run_chibi.png`
 - out: `Art/Source/characters_v2/run/run_tanuki.png`
