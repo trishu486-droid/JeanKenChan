@@ -1,0 +1,150 @@
+[
+  {
+    "movie": "run_live",
+    "id": "k1",
+    "title": "① 一枚絵：暗い客席、ペンライトを1本持って（引き）",
+    "refs": [
+      "Assets/Art/Backgrounds/live_house.png",
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/run_live/k1.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep the same place as the attached background picture, but make it feel small and cozy: a tiny underground live house for about fifty people, the stage close to the audience floor. All the stage lights are off and the room is dark, only one soft white spotlight falls on the empty microphone stand in the center of the stage, with dust floating in the beam. The hero from the second attached image stands alone in the center of the floor, only a few steps from the stage, seen from behind and slightly to the side, holding one unlit penlight (glow stick) in his hand. Nobody is on the stage yet. Quiet and expectant, not scary: the room should feel like a beloved little venue, not an abandoned warehouse."
+  },
+  {
+    "movie": "run_live",
+    "id": "k2a",
+    "title": "②-1 一枚絵：マイクを握って、息を吸う（寄り・始まり）",
+    "refs": [
+      "Assets/Art/Characters/run/run_normal.png"
+    ],
+    "out": "Art/Source/movie/run_live/k2a.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA close-up from the front, slightly low, of the idol from the attached image on a small dark stage, under a single soft white spotlight from above, the background almost black with a little haze. Same long mint-green twin tails, star hair clips, idol stage costume, and the same tiny dot mole below the eye as in the picture. She grips the microphone on the stand with both hands, eyes closed, shoulders raised a little, as if taking a deep breath before singing. No idol smile, no wink: her mouth is closed. Nervous but determined."
+  },
+  {
+    "movie": "run_live",
+    "id": "k2b",
+    "title": "②-2 一枚絵：歌い出すと、照明が点く（寄り・終わり）",
+    "refs": [
+      "Art/Source/movie/run_live/k2a.png",
+      "Assets/Art/Characters/run/run_normal.png"
+    ],
+    "out": "Art/Source/movie/run_live/k2b.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached first picture: same framing, same face, hair and costume. Changes: her shoulders have relaxed, her eyes are half open and soft, and her lips are parted as she sings. Behind her, the stage lights have come on in soft pastel mint green and pink, glowing through the haze, with small sparkles of light. Warm and beautiful."
+  },
+  {
+    "movie": "run_live",
+    "id": "k3",
+    "title": "観客ひとりの引退ライブ（るん）",
+    "refs": [
+      "Assets/Art/Characters/run/run_normal.png",
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/run_live/k3.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA small, cozy underground live house for about fifty people, empty except for two people. On the low stage, the idol from the first attached image, in her full mint-green and white idol stage costume and long mint-green twin tails, sings into a microphone with her eyes closed, swaying gently. Soft pastel mint-green and pink stage lights glow through the haze with small sparkles of light. In the center of the floor, only a few steps from the stage, the hero from the second attached image stands alone, seen from behind, raising one glowing mint-green penlight. Warm, intimate and beautiful: the only fan at her last concert."
+  },
+  {
+    "movie": "run_live",
+    "id": "k4",
+    "title": "④ 一枚絵：歌い終わって、主人公にだけ笑う（終わり）",
+    "refs": [
+      "Art/Source/movie/run_live/k3.png"
+    ],
+    "out": "Art/Source/movie/run_live/k4.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached picture: same place, same framing, same people, the same pastel mint-green and pink stage lights, a little softer now. Only change: the song is over. The idol on the stage has lowered the microphone, opened her eyes and looks straight at the hero with a small, shy, happy smile, slightly teary, bowing her head just a little. The hero lowers his glowing penlight."
+  },
+  {
+    "movie": "ribbon_found",
+    "id": "k1",
+    "title": "① 一枚絵：土手の階段を駆け上がる足（寄り）",
+    "refs": [
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/ribbon_found/k1.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nNight, a concrete staircase going up a grassy river embankment in a Japanese city, lit by one street lamp. A low-angle close shot of the hero's lower legs only: black pants and sneakers, one foot landing hard on a step in the middle of running up, the grass at the side bent by the wind. Nothing above his knees is visible. Blue night light and warm lamp light, urgent and breathless."
+  },
+  {
+    "movie": "ribbon_found",
+    "id": "k2",
+    "title": "② 一枚絵：土手の上から、座っている姿を見つける（肩ごし）",
+    "refs": [
+      "Assets/Art/Backgrounds/riverbank_night.png",
+      "Assets/Art/Characters/ribbon/ribbon_surprised.png",
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/ribbon_found/k2.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep the same place and the same night sky as the attached background picture: the same river, bridge and city lights. The camera is high, at the very top of the river embankment, looking down the long, steep grassy slope toward the river, so the slope clearly goes down and away from us. In the near foreground on one side of the picture are the back of the hero's head (jet-black hair) and his shoulder. Far down the slope, near the bottom by the riverside path and under a street lamp, the young woman from the second attached image sits alone on the slope with her back to us, facing the river: her knees are pulled up and point down the slope toward the water, and her arms hug her knees. She is small in the picture. Her cyan hair ribbon catches the lamp light. Lonely and quiet."
+  },
+  {
+    "movie": "ribbon_found",
+    "id": "k3",
+    "title": "③ 一枚絵：草の上の、湿布をした手首（大写し）",
+    "refs": [
+      "Assets/Art/Characters/ribbon/ribbon_surprised.png"
+    ],
+    "out": "Art/Source/movie/ribbon_found/k3.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA close-up at night of the right hand of the young woman from the attached image resting on the grass beside her as she sits on a river embankment. A white medical compress patch is taped on her wrist. The edge of her gray hoodie sleeve is visible. Only her hand, wrist and the grass are in the picture: no legs, no knees, no face. The river and the city lights are a soft blur behind."
+  },
+  {
+    "movie": "ribbon_found",
+    "id": "k4a",
+    "title": "④-1 一枚絵：川を見ている（後ろ斜め・始まり）",
+    "refs": [
+      "Assets/Art/Characters/ribbon/ribbon_surprised.png",
+      "Assets/Art/Backgrounds/riverbank_night.png"
+    ],
+    "out": "Art/Source/movie/ribbon_found/k4a.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nNight on a grassy river embankment, the river and the city lights across it glowing in the background, one street lamp above. A shot from behind and slightly to the side of the young woman from the attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a little from the side, sad and tired."
+  },
+  {
+    "movie": "ribbon_found",
+    "id": "k4b",
+    "title": "④-2 一枚絵：足音に気づいて振り返る（終わり）",
+    "refs": [
+      "Art/Source/movie/ribbon_found/k4a.png",
+      "Assets/Art/Characters/ribbon/ribbon_surprised.png"
+    ],
+    "out": "Art/Source/movie/ribbon_found/k4b.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair, framed from the waist up with no legs in the picture. Only change: she has turned her head and shoulders to look back over her shoulder straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair are blown across her cheek."
+  },
+  {
+    "movie": "nana_hospital",
+    "id": "k1",
+    "title": "① 一枚絵：病室の前の廊下（ドア）",
+    "refs": [
+      "Assets/Art/Backgrounds/hospital_room.png"
+    ],
+    "out": "Art/Source/movie/nana_hospital/k1.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep the same hospital as the attached picture: the same bright, clean, modern style and colors. A quiet corridor outside a private room on a bright summer afternoon. A light-colored sliding door, closed, with a small blank white name plate beside it (no letters or numbers on it). Sunlight comes in from a big window at the end of the corridor and makes long stripes of light on the shiny floor. A handrail along the wall. No people. Calm, but too quiet."
+  },
+  {
+    "movie": "nana_hospital",
+    "id": "k2a",
+    "title": "②-1 一枚絵：ノックしかけた手が止まる（寄り・始まり）",
+    "refs": [
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/nana_hospital/k2a.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA close-up from the side of the hero's right hand raised to knock on the light-colored sliding door of a hospital room, knuckles stopped just before touching it. The cuff of his dark navy shirt is visible. Soft afternoon light from the side. Only his hand and wrist are in the picture, no face."
+  },
+  {
+    "movie": "nana_hospital",
+    "id": "k2b",
+    "title": "②-2 一枚絵：指がゆっくり下がる（寄り・終わり）",
+    "refs": [
+      "Art/Source/movie/nana_hospital/k2a.png"
+    ],
+    "out": "Art/Source/movie/nana_hospital/k2b.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached first picture: same door, same framing, same light, same sleeve. Only change: his hand has dropped lower, near the bottom of the picture, the fingers loosened and slightly open, no longer about to knock."
+  },
+  {
+    "movie": "nana_hospital",
+    "id": "k3",
+    "title": "③ 一枚絵：ドアの前から動けない（引き）",
+    "refs": [
+      "Art/Source/movie/nana_hospital/k1.png",
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/nana_hospital/k3.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep the same corridor as the attached picture. A wider shot from a little down the corridor: the hero stands still in front of the closed sliding door, seen from the side, head bowed, his eyes hidden by his bangs, one hand hanging at his side. He stands in the shadow between the stripes of sunlight. The corridor is empty and very quiet."
+  }
+]
