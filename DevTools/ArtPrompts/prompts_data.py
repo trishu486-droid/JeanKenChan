@@ -156,8 +156,8 @@ CHARACTERS = [
         pose=("facing the viewer with her head tilted, leaning in slightly with her hands clasped together near her "
               "chest, as if greeting a customer."),
         body=("a cute 22-year-old woman who works at a maid café, cheerful and sweet, with a bright smile and eyes that "
-              "quietly read people. Glossy long black hair with soft pink tips, tied in low twin tails with black-and-pink "
-              "ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
+              "quietly read people. Glossy long, soft pink hair (pink all over, from root to tip, no black), tied in low twin tails with "
+              "black-and-pink ribbon bows, and fluffy bangs. Big, sparkling pink eyes with long lashes and soft pink eye makeup, and a "
               "sweet smile. A stylish pastel pink and black café uniform in a 'jirai-kei' fashion style: a black dress "
               "with puffed sleeves and a lace collar, a frilly white apron with a small heart-shaped pocket, a pink "
               "ribbon at the collar, black frilled knee socks, and chunky black platform Mary Jane shoes. A small heart "
@@ -166,14 +166,14 @@ CHARACTERS = [
                      ("作り笑い（重い場面）", "a forced, hollow smile with sad eyes")],
         extras=[("私服：デート・屋敷の外・独り立ちのあと。通常の立ち絵を貼って（casual_normal）",
                  "Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, "
-                 "black twin tails with pink tips, heart hair clip, body proportions, art style, and full-body framing at "
+                 "soft pink twin tails (the whole hair is pink from root to tip, no black hair at all), heart hair clip, body proportions, art style, and full-body framing at "
                  "the same size. Change only her outfit to plain, modest everyday clothes that look a little old and "
                  "carefully looked after: a loose white blouse with long sleeves buttoned at the wrists even though it is "
                  "summer, a long dusty-pink flared skirt, simple black flat shoes, and a small, worn black shoulder bag. Tie "
                  "her twin tails with plain black hair ties instead of the ribbon bows. Change the pose to standing quietly "
                  "with both hands holding the strap of her shoulder bag in front of her, a small, reserved smile. No "
                  "bruises or marks anywhere. Plain solid light gray background.")],
-        chibi=("the same black twin tails with pink tips and ribbon bows, the same café uniform, and the heart hair clip", "gu"),
+        chibi=("the same soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and ribbon bows, the same café uniform, and the heart hair clip", "gu"),
     ),
     dict(
         id="run", name="るん", full="月島 瑠偉", age=20, role="攻略対象・地下アイドルのセンター",
@@ -1035,7 +1035,7 @@ def mob(key, title, desc, hand, tier, first=False, note=None):
 
 KEY_CAST = (
     "Attached are the standing illustrations of five characters, in this order: the white-haired girl with headphones and cyan "
-    "inner hair color (Ribbon), the girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
+    "inner hair color (Ribbon), the pink-haired girl in the black maid-style cafe dress with twin tails (Mea), the idol girl with "
     "soft pastel mint-green twin tails (Run), the girl with the black bob and round glasses (Inoue), and the girl with the "
     "light-brown side ponytail (Nana). Draw these exact five characters: the same faces, hair, eye colors, outfits "
     "and accessories, in the same anime art style as the attached images. Do not add or remove any accessories.")
@@ -1857,7 +1857,7 @@ KEEP_DETAILS = {
                "pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, "
                "white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank "
                "staff name tag; thin soft, muted violet ribbon bow in her hair (gentle, slightly dusty purple, small); navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers"),
-    "mea": ("pink eyes; fluffy bangs; black twin tails with pink tips and black-and-pink ribbon bows; heart hair clip; black dress "
+    "mea": ("pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) and black-and-pink ribbon bows; heart hair clip; black dress "
             "with white frilly apron and heart pocket; nothing on her fingers"),
     "run": ("light-blue eyes; the same bangs as the original; long soft pastel mint-green twin tails with star clips (mint, not blue); exactly one tiny round dark-brown dot-shaped mole just below the outer corner of the eye on the left side of the picture as the viewer sees it (a simple dot, not a tear or drop shape), no other moles on her face; completely flat chest; "
             "mint and white idol costume with white lace gloves on both hands and white boots; star-studded belt with a small microphone-shaped charm hanging from it (never a microphone in her hands)"),
@@ -1907,7 +1907,7 @@ REDO_EXPRESSIONS = set()
 # 服違いの表情差分（服違いの立ち絵を作った会話の続きで、その絵を貼って1つずつ）
 OUTFIT_EXPRESSIONS = {
     "mea": ("私服", "casual",
-            "pink eyes; fluffy bangs; black twin tails with pink tips tied with plain black hair ties (no ribbon bows); "
+            "pink eyes; fluffy pink bangs; soft pink twin tails (the whole hair is pink from root to tip, no black hair at all) tied with plain black hair ties (no ribbon bows); "
             "heart hair clip; loose long-sleeved white blouse buttoned at the wrists; long dusty-pink flared skirt; "
             "black flat shoes; small worn black shoulder bag; no bruises or marks anywhere; nothing on her fingers",
             # 2026-12-13：1枚目はふつうと同じポーズで、口だけ笑った絵になった（本人「あんま変わってない」）。
@@ -2169,7 +2169,7 @@ TANUKI_FACES = [
      "at the bottom. (Her headphones are around her neck, so leave them out.)",
      "puffed-out cheeks, sulky, eyes looking away"),
     ("mea", "めあ", "めあのちびキャラ（mea_chibi）",
-     "the black twin tails with pink tips stick out to both sides as thick bundles with the ribbon bows on them; keep "
+     "the soft pink twin tails stick out to both sides as thick bundles with the ribbon bows on them; keep "
      "the heart hair clip.",
      "a cheeky wink with the tongue sticking out"),
     ("inoue", "井上", "井上のちびキャラ（inoue_chibi）",
