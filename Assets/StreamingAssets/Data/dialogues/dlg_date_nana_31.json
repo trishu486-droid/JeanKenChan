@@ -5,7 +5,7 @@
       "id": "n1",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "お兄さん。来てくれたんだ。",
+      "text": "{player}くん。来てくれたんだ。",
       "background": "hospital_room",
       "music": "date"
     },
@@ -90,7 +90,7 @@
       "id": "n16",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "お兄さんの心臓の音、聞こえる。"
+      "text": "{player}くんの心臓の音、聞こえる。"
     },
     {
       "id": "n17",

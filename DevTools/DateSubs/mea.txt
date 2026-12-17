@@ -1,4 +1,4 @@
-// めあ（デートの小さいイベント）。めあの表情は私服の casual_*（normal・smile・sad・forced・blush・surprised・troubled・eyesclosed・pout）
+// めあ（デートの小さいイベント）。自分は「めあ」（本音のときだけ「わたし」）、主人公は「お兄さん」。めあの表情は私服の casual_*（normal・smile・sad・forced・blush・surprised・troubled・eyesclosed・pout）
 // お兄さんと呼ぶ。明るく、人の顔を読む
 
 === mea_01 読みの練習①：人間観察

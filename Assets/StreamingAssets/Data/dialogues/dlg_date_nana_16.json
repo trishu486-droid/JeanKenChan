@@ -5,7 +5,7 @@
       "id": "n1",
       "speaker": "nana",
       "expression": "smile",
-      "text": "しゃるみたいに撮ってみたい。お兄さん、横に来て。",
+      "text": "しゃるみたいに撮ってみたい。{player}くん、横に来て。",
       "background": "street_square",
       "music": "date_lively"
     },

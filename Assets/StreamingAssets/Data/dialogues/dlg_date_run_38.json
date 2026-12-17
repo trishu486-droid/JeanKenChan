@@ -29,7 +29,7 @@
       "id": "n5",
       "speaker": "rui",
       "expression": "smile",
-      "text": "君も、同じの。"
+      "text": "{player}くんも、同じの。"
     },
     {
       "id": "n6",

@@ -23,7 +23,7 @@
       "id": "p3",
       "speaker": "nana",
       "expression": "hospital_normal",
-      "text": "ねえ、お兄さん。最後に、ひとつだけ。"
+      "text": "ねえ、{player}くん。最後に、ひとつだけ。"
     },
     {
       "id": "p4",
@@ -69,7 +69,7 @@
       "id": "c3",
       "speaker": "nana",
       "expression": "hospital_normal",
-      "text": "ほんと。あたし、駅前のカップの決勝で、お兄さんに勝ったでしょ。"
+      "text": "ほんと。あたし、駅前のカップの決勝で、{player}くんに勝ったでしょ。"
     },
     {
       "id": "c4",
@@ -80,7 +80,7 @@
       "id": "c5",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "で、お兄さんが RSP トーナメントで優勝したら。チャンピオンに勝ったことのあるあたしは、実質、世界チャンピオンでしょ。"
+      "text": "で、{player}くんが RSP トーナメントで優勝したら。チャンピオンに勝ったことのあるあたしは、実質、世界チャンピオンでしょ。"
     },
     {
       "id": "c6",
@@ -91,7 +91,7 @@
       "id": "c7",
       "speaker": "nana",
       "expression": "hospital_serious",
-      "text": "最後の嘘、お兄さんに本当にしてほしいの。"
+      "text": "最後の嘘、{player}くんに本当にしてほしいの。"
     },
     {
       "id": "c8",

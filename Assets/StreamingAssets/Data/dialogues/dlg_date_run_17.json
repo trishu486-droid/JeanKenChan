@@ -5,7 +5,7 @@
       "id": "n1",
       "speaker": "rui",
       "expression": "normal",
-      "text": "お昼、作ってきた。",
+      "text": "お昼、作ってきたんだ。一緒に食べよ？",
       "background": "denkigai",
       "music": "date_lively"
     },
@@ -40,7 +40,7 @@
       "id": "n7",
       "speaker": "rui",
       "expression": "normal",
-      "text": "キャラ弁じゃないよ。ふつう。"
+      "text": "キャラ弁じゃないってば。ふつうだよ。"
     },
     {
       "id": "n8",
@@ -51,7 +51,7 @@
       "id": "n9",
       "speaker": "rui",
       "expression": "smile",
-      "text": "食べて。"
+      "text": "いいから、食べてみて。"
     },
     {
       "id": "n10",

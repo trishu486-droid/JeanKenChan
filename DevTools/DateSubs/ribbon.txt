@@ -1,4 +1,4 @@
-// りぼん（デートの小さいイベント）。無口で短く話す。主人公は「あなた」
+// りぼん（デートの小さいイベント）。無口で短く話す。一人称は「わたし」。主人公は「おにーさん」、約束（ribbon_promise）のあとは呼び捨ての「{player}」
 // 山場のあとの話は、河川敷で約束したあと（ribbon_promise）
 
 === ribbon_09 対戦ゲーム
@@ -57,7 +57,7 @@ ribbon normal: 分かんない。……はい。もう1本。
 player: くれるのか。
 ribbon normal: 2本は、飲めない。
 player: ありがとう。
-ribbon smile: 当たるの、あなたといるときだけ、だけど。
+ribbon smile: 当たるの、おにーさんといるときだけ、だけど。
 player: さっき、よくあるって。
 ribbon normal: 言った。忘れて。
 
@@ -190,7 +190,7 @@ ribbon normal: 片方。スマホに、曲は入ってる。
 ~
 ribbon normal: この曲、前は、片方ずつ聞いてた。
 player: 昔の友だちと？
-ribbon normal: うん。……今は、あなたと聞いてる。
+ribbon normal: うん。……今は、{player}と聞いてる。
 player: ……そっか。
 ribbon eyesclosed: 見回り、遅れてもいい。
 
@@ -226,10 +226,10 @@ ribbon normal: これ。白と、黒。
 player: 2つ？
 ribbon normal: 片方ずつじゃなくて、ちゃんと2つ。
 player: 片方ずつでも聞けるだろ。
-ribbon normal: 片方ずつだと、あなたが右で、私が左。いつも同じ。
+ribbon normal: 片方ずつだと、{player}が右で、わたしが左。いつも同じ。
 ribbon normal: 2つあれば、同じ曲を、2人とも両耳で聞ける。
 player: どっちがいい。
-ribbon smile: あなたが黒。私が白。
+ribbon smile: {player}が黒。わたしが白。
 player: 白でいいのか。りぼん、いつも水色だし。
 ribbon normal: 新しいのは、紺のパーカーに合わせるから。
 
@@ -245,7 +245,7 @@ ribbon staff_normal: 1曲だけ。簡単なの。
 player: お、スコア出た。2位だ。
 ribbon normal: 名前、入れて。
 player: 1位は……RIBBONBONBORI。
-ribbon normal: うん。私も、さっきやった。
+ribbon normal: うん。わたしも、さっきやった。
 player: 1位と2位、並んだな。
 ribbon normal: うん。
 ribbon smile: ……並んだ。
@@ -262,7 +262,7 @@ place: denkigai
 player: 手首、もうやっていいのか。
 ribbon normal: 右だけなら、いいって。
 player: 左は？
-ribbon normal: だから、左は、あなた。
+ribbon normal: だから、左は、{player}。
 player: 2人で1台か。
 ~crash
 player: 腕、当たる。

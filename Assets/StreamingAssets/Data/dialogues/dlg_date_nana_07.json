@@ -61,7 +61,7 @@
       "id": "n11",
       "speaker": "nana",
       "expression": "smile",
-      "text": "お兄さん、ポップコーン、まだ残ってるよ。"
+      "text": "{player}くん、ポップコーン、まだ残ってるよ。"
     },
     {
       "id": "n12",

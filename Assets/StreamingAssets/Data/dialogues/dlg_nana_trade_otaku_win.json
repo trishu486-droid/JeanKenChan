@@ -35,7 +35,7 @@
       "id": "w6",
       "speaker": "nana",
       "expression": "tearsmile",
-      "text": "お兄さん、見てた？　あたし、自分で取ったよ。"
+      "text": "{player}くん、見てた？　あたし、自分で取ったよ。"
     },
     {
       "id": "w7",

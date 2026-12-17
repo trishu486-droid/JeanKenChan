@@ -61,7 +61,7 @@
       "id": "n11",
       "speaker": "nana",
       "expression": "smile",
-      "text": "お兄さんのも、1個ちょうだい。"
+      "text": "{player}くんのも、1個ちょうだい。"
     },
     {
       "id": "n12",

@@ -1,4 +1,4 @@
-// るい（デートの小さいイベント）。デートの相手は男の子の「るい」（speaker は rui）。主人公は「君」
+// るい（デートの小さいイベント）。デートの相手は男の子の「るい」（speaker は rui）。一人称は「僕」。主人公は「君」、外で会ったあと（run_good）は「{player}くん」
 // 正体が明かされる前（run_revealed が無い）と、外で会ったあと（run_good）で出るものを分ける
 
 === run_01 推し語り
@@ -12,7 +12,7 @@ rui normal: サビの前、ちょっとだけ息が上がってたでしょ。
 player: そうか？　完璧に見えたけどな。
 rui normal: あの日は、喉の調子が悪かったはず。2曲目、高いところを下げて歌ってた。
 player: そこまで見てるのか。
-rui smile: ファンだから。
+rui smile: ファンだからね。
 player: 俺もファンだけど、全然気づかなかった。
 rui normal: 君は、どこが好きなの。るんの。
 player: うーん。笑うとき、ちょっと目を細めるとこ。あれ、作ってない感じがして。
@@ -107,7 +107,7 @@ place: denkigai
 ---
 @purikura
 player: プリクラ、撮るか。
-rui normal: いいよ。
+rui normal: いいよ。フレーム、どれにする？
 player: なんか、慣れてるな。
 rui normal: そう？
 ~
@@ -126,15 +126,15 @@ rui blush: これ、いちばん好き。
 place: denkigai
 ---
 @denkigai
-rui normal: お昼、作ってきた。
+rui normal: お昼、作ってきたんだ。一緒に食べよ？
 player: え、弁当？
 rui normal: 1人分も2人分も、手間は一緒だから。
 player: ……かわいすぎないか、これ。
 rui surprised: そう？　ふつうだよ。
 player: タコのウインナーに目がついてる。卵焼き、ハートになってるし。
-rui normal: キャラ弁じゃないよ。ふつう。
+rui normal: キャラ弁じゃないってば。ふつうだよ。
 player: これがふつうなら、俺の弁当は何なんだ。
-rui smile: 食べて。
+rui smile: いいから、食べてみて。
 player: ……うまい。
 rui smile: よかった。
 rui normal: 人に作ったの、はじめて。
@@ -145,7 +145,7 @@ place: denkigai
 @denkigai_alley
 rui normal: ジャンブレ、やろうか。
 player: るいって、ジャンブレやるのか。
-rui normal: ちょっとだけ。
+rui normal: ちょっとだけね。
 ~crash
 player: 3連敗。ちょっとだけって言ったよな。
 rui smile: ちょっとだけ、だよ。
@@ -250,7 +250,7 @@ rui normal: うわ、前髪びしょびしょ。
 player: タオル、ないや。
 rui normal: いいよ。すぐ乾く。
 player: ……。
-rui normal: なに。
+rui normal: なに？　じっと見て。
 player: いや。化粧、落ちてるなと思って。
 rui surprised: え。……あ、ほんとだ。
 rui sad: 変？
@@ -273,14 +273,14 @@ rui surprised: え。
 player: 非常ボタン、押すぞ。
 clerk: はい、管理室です。すみません、点検の者が向かいますので、15分ほどお待ちください。
 player: 15分か。
-rui normal: ……せまいね。
+rui normal: せまいね。ちょっと、落ち着かないかも。
 player: 動くなよ、肩が当たる。
-rui normal: ごめん。
+rui normal: ごめんね。
 rui normal: ……ラ、ラ、ラ。
 player: 歌ってる？
 rui normal: 歌ってないと、落ち着かない。
 player: いいよ。続けて。
-rui smile: ……君だけの、ステージ。
+rui smile: ……{player}くんだけの、ステージ。
 ~
 clerk: お待たせしました。動きます。
 player: ……動いた。
@@ -315,7 +315,7 @@ rui normal: 帽子、新しいのがほしいんだ。目立たないやつ。
 player: 黒のキャップとか。
 rui smile: これ、どう。
 player: いいんじゃないか。
-rui smile: 君も、同じの。
+rui smile: {player}くんも、同じの。
 player: なんで俺も。
 rui normal: 2人とも同じなら、2人とも目立たない。
 player: そういう理屈か。
@@ -333,7 +333,7 @@ req: run_good
 place: denkigai
 ---
 @denkigai_night
-rui normal: 夜のデンキ街、好き。
+rui normal: 夜のデンキ街って、好きなんだ。
 player: 明るいもんな。
 rui normal: 看板の光で、みんなの顔がちょっとずつちがう色になるでしょ。誰が誰だか、あんまり分からない。
 player: 隠れやすいってことか。
