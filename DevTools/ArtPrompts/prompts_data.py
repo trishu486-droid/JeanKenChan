@@ -239,7 +239,8 @@ CHARACTERS = [
               "grinning. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs like the other heroines, and a fuller bust than the others, still natural and in proportion to her body. Fluffy light brown hair in a messy side ponytail tied with a big cherry-red scrunchie, with a single "
               "small sunflower hair clip. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a "
               "small fang. A cute, stylish summer-festival look (no rock-paper-scissors prints anywhere): a sunny-yellow "
-              "and white gingham short-sleeved blouse with a modest, high round neckline (no cleavage, shoulders covered), a "
+              "and white gingham short-sleeved blouse with a slightly open, shallow scoop neckline that shows her collarbones (a casual summer "
+              "look, not low-cut, shoulders covered), a "
               "short ruffled hem and small puffed sleeves, white high-waisted "
               "denim shorts with a slim yellow belt, chunky white platform sandals, a small plain woven straw shoulder bag, and a thin gold anklet. A thin white plastic ID wristband, like the ones used in hospitals, "
               "on her left wrist. A delicate, fair complexion."),
@@ -1865,7 +1866,7 @@ KEEP_DETAILS = {
     "inoue": ("adult woman in her twenties; slender figure with long slim legs; moderately full, natural bust; deep-blue eyes; black chin-length bob with soft bangs and a deep forest-green hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a deep forest-green ribbon tie; dark pleated midi skirt"),
     "nana": ("adult woman in her twenties; slender figure with long slim legs; a fuller but natural, proportionate bust; amber eyes; messy side bangs; light brown side ponytail with a big cherry-red scrunchie and a single sunflower clip; small fang; yellow "
-             "and white gingham short-sleeved blouse with a modest high round neckline and a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
+             "and white gingham short-sleeved blouse with a shallow scoop neckline showing the collarbones (not low-cut) and a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
     "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
