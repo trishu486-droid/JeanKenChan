@@ -283,7 +283,8 @@ CHARACTERS = [
               "that completely cover his eyes, so his eyes are never visible; a clean, sharp jawline and a calm, "
               "neutral mouth with the faintest hint of a smile. Tall and slim. Simple but stylish summer fashion: an "
               "open dark navy short-sleeve shirt over a plain white T-shirt, a thin silver chain necklace, black "
-              "slim-fit pants, and clean white low-top sneakers. A black wristwatch."),
+              "slim-fit pants, and clean white low-top sneakers. "
+              "A chunky, square sports smartwatch on his left wrist, the official watch of the rock-paper-scissors tournament: a deep teal (dark blue-green) body and strap, a screen glowing soft light blue, and two small amber buttons on the side (no text, no logo on it)."),
         expressions=[("ふっと笑う", "a small, cool half-smile; his eyes stay hidden by his bangs"),
                      ("驚き", "slightly surprised, lips parted; his eyes stay hidden by his bangs"),
                      ("本気（決勝）", "jaw set and lips pressed together in determination; his eyes stay hidden by his bangs"),
@@ -1140,7 +1141,7 @@ SCREEN_GROUPS = [
                "same side view, but with the arms and legs swapped. In this frame the LEFT leg is forward and the RIGHT "
                "leg pushes off behind, the RIGHT arm swings forward and the LEFT arm swings back. The pose must clearly "
                "differ from the attached frame; everything else stays identical: outfit, hair (long bangs still hide the "
-               "eyes), wristwatch, colors and line style. Only one image. No speed lines, no dust, no shadow on the floor. "
+               "eyes), smartwatch, colors and line style. Only one image. No speed lines, no dust, no shadow on the floor. "
                "Plain white background. No text.",
                attach="走るちびの1コマ目（player_run1）", kind="art",
                note="1コマ目（player_run1）は取り込み済み。最初に頼んだときは2枚とも同じ形で出てきたので、1コマ目だけ使っている。2026-12-06 に2コマ目だけ頼み直したが、また同じ形だったので使っていない（急がない）。"
@@ -1883,7 +1884,7 @@ KEEP_DETAILS = {
     "prince": ("wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink "
                "scarf; white gloves; white boots; one red rose"),
     "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
-    "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; black wristwatch",
+    "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; chunky square deep-teal smartwatch on his left wrist with a glowing light-blue screen and two small amber buttons",
     "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
     "otaku": "messy hair under a mint-green bandana; round glasses; mint-green happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one mint-green glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers",
     "master": "glossy swept-back black hair with a few loose strands and a short low ponytail; pale-gray eyes; black three-piece suit with a dark wine-red waistcoat; gold pocket-watch chain; black cravat with a wine-red jewel pin; white gloves; long black coat over his shoulders",
