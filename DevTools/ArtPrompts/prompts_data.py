@@ -238,9 +238,10 @@ CHARACTERS = [
         body=("a cheerful, adorable 20-year-old woman who loves rock-paper-scissors more than anything and is always "
               "grinning. Fluffy light brown hair in a messy side ponytail tied with a big yellow scrunchie, with a few "
               "sunflower hair clips. Big, lively amber eyes with sparkling highlights and a mischievous grin showing a "
-              "small fang. Cute summer street fashion: a bright yellow oversized T-shirt with a small rock-paper-scissors "
-              "hand print, tied at the waist, a denim overall skirt with one strap hanging loose, white socks with "
-              "yellow lines, and colorful sneakers. A thin white plastic ID wristband, like the ones used in hospitals, "
+              "small fang. A cute, stylish summer-festival look (no rock-paper-scissors prints anywhere): a sunny-yellow "
+              "and white gingham off-the-shoulder blouse with a short ruffled hem and puffed sleeves, white high-waisted "
+              "denim shorts with a slim yellow belt, chunky white platform sandals, a small woven straw shoulder bag with "
+              "a sunflower charm, and a thin gold anklet. A thin white plastic ID wristband, like the ones used in hospitals, "
               "on her left wrist. A delicate, fair complexion."),
         expressions=[("嘘がばれてむくれる", "pouting, caught in a lie"),
                      ("嘘のない顔", "a quiet, sincere expression without her usual grin"),
@@ -266,7 +267,7 @@ CHARACTERS = [
                  "herself. Keep the thin white plastic hospital wristband on her left wrist. No sailor collar, no "
                  "school-uniform look, no tiara, no wand, no wings. Change the pose to twirling on one foot with the "
                  "skirt and cape swirling, both arms open, smiling brightly. Plain solid light gray background.")],
-        chibi=("the same light brown side ponytail with sunflower clips, the same yellow T-shirt and overall skirt, and the white wristband on her left wrist", "choki"),
+        chibi=("the same light brown side ponytail with sunflower clips, the same yellow gingham off-the-shoulder blouse and white shorts, and the white wristband on her left wrist", "choki"),
         note="色白なのは病気のさりげない伏線。顔色が悪く見えすぎると最初から重くなるので、明るさ優先で出方を見て調整する。",
     ),
     dict(
@@ -1864,7 +1865,7 @@ KEEP_DETAILS = {
     "inoue": ("deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy "
               "cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt"),
     "nana": ("amber eyes; messy side bangs; light brown side ponytail with a big yellow scrunchie and sunflower clips; small fang; yellow "
-             "T-shirt with a rock-paper-scissors print; denim overall skirt; white hospital wristband on her left wrist"),
+             "and white gingham off-the-shoulder blouse with a ruffled hem; white denim shorts with a yellow belt; white platform sandals; white hospital wristband on her left wrist"),
     "aki": "light brown messy hair; amber eyes; pen behind one ear; open khaki shirt over a white T-shirt; notebook with sticky notes",
     "fly": "swept-back red-brown hair; red eyes; small silver earring; black racing jacket with red stripes; fingerless gloves",
     "edgar": ("neon-green mohawk with shaved sides; thick sideburns and stubble; light-green eyes; orange-lensed welding goggles on his "
