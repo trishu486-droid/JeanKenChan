@@ -10,7 +10,8 @@ manifest.json の形:
      "variants": {"ribbon": {"smile": "path/to/smile.jpg", "staff_normal": "...", "chibi": "..."}},
      "arts": {"rapid_blow": "path/to/rapid_blow.jpg"},   # アーツの絵。背景ごと 1024 の正方形にして、ふちを丸くぼかす
      "keepEnclosed": [],   # すき間の背景を消さないキャラ（灰色の服が欠けてしまうとき）
-     "tightBackground": []}   # 白い服・薄い色の髪が背景といっしょに消えてしまうキャラ（背景とみなす色の差を TIGHT_NEAR にする）
+     "tightBackground": [],   # 白い服・薄い色の髪が背景といっしょに消えてしまうキャラ（背景とみなす色の差を TIGHT_NEAR にする）
+     "trimVariants": []}   # 透明な余白を切りつめる差分の名前（たぬきの顔 "tanuki" など。TRIM_MARGIN だけ残す）
 
 - 元の画像が Art/Source/ の中にあるとき（characters_v2 など）は、そのまま使ってコピーしない
 - 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
@@ -42,6 +43,8 @@ ENCLOSED_NEAR = 4
 # tightBackground のキャラで、外からつながる背景とみなす色の差（白いパーカーや水色の髪に穴があかないように）
 TIGHT_NEAR = 8
 TIGHT_GROW = 30
+# trimVariants で残す透明な余白
+TRIM_MARGIN = 8
 ENCLOSED_MIN_AREA = 800
 # アーツの絵の大きさ（正方形）と、まわりに残す透明な余白
 ARTS_SIZE = 1024
@@ -60,7 +63,7 @@ EDGE = 4
 EDGE_KEEP = 0.8
 
 
-def cutout(src, remove_enclosed=True, flood_near=NEAR):
+def cutout(src, remove_enclosed=True, flood_near=NEAR, enclosed_min_area=ENCLOSED_MIN_AREA):
     """flood_near：外からつながる背景とみなす色の差。白っぽい服や薄い髪が背景に近いときは小さくする（ふちのぼかしは NEAR のまま）。"""
     img = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
     h, w, _ = img.shape
@@ -83,7 +86,7 @@ def cutout(src, remove_enclosed=True, flood_near=NEAR):
     if remove_enclosed and count:
         sizes = ndimage.sum(np.ones_like(dist), gap_labels, index=np.arange(1, count + 1))
         for index, size in enumerate(sizes, start=1):
-            if size >= ENCLOSED_MIN_AREA:
+            if size >= enclosed_min_area:
                 background |= gap_labels == index
 
     alpha = np.ones((h, w), np.float32)
@@ -117,9 +120,13 @@ def keep_source(src, keep):
     shutil.copyfile(src, keep)
 
 
-def char_cutout(manifest, cid, src):
-    return cutout(src, remove_enclosed=cid not in manifest.get("keepEnclosed", []),
-                  flood_near=TIGHT_NEAR if cid in manifest.get("tightBackground", []) else NEAR)
+def char_cutout(manifest, cid, src, name="normal"):
+    """keepEnclosed にはキャラ（ribbon）・差分の名前（tanuki）・その2つ（ribbon_chibi）のどれでも書ける。
+    enclosedMinArea でキャラごとに、消すすき間の大きさの下限を変えられる（白い髪やフリルに穴があくとき大きくする）。"""
+    keys = {cid, name, cid + "_" + name}
+    return cutout(src, remove_enclosed=not keys & set(manifest.get("keepEnclosed", [])),
+                  flood_near=TIGHT_NEAR if cid in manifest.get("tightBackground", []) else NEAR,
+                  enclosed_min_area=manifest.get("enclosedMinArea", {}).get(cid, ENCLOSED_MIN_AREA))
 
 
 def main(manifest_path):
@@ -138,7 +145,12 @@ def main(manifest_path):
             keep_source(src, ROOT / "Art" / "Source" / "characters" / (cid + "_" + name + src.suffix.lower()))
             dest = ROOT / "Assets" / "Art" / "Characters" / cid / (cid + "_" + name + ".png")
             dest.parent.mkdir(parents=True, exist_ok=True)
-            char_cutout(manifest, cid, src).save(dest, optimize=True)
+            img = char_cutout(manifest, cid, src, name)
+            if name in manifest.get("trimVariants", []):
+                box = img.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+                img = img.crop((max(0, box[0] - TRIM_MARGIN), max(0, box[1] - TRIM_MARGIN),
+                                min(img.width, box[2] + TRIM_MARGIN), min(img.height, box[3] + TRIM_MARGIN)))
+            img.save(dest, optimize=True)
             print("variant", cid, name, "->", dest.relative_to(ROOT))
     for bid, src in manifest.get("backgrounds", {}).items():
         src = Path(src)

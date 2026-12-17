@@ -1,0 +1,285 @@
+{
+ "_note": "本人が確定した新しい絵柄の絵（art/approved-summer-outfits 02a5f7b）。今までの立ち絵・ちび・たぬきの顔を全部差し替える。player_back は新しい名前（後ろ姿）。白い髪・ミントの髪とフリルに穴があかないよう、たぬきの顔とりぼん・るんのちびはすき間を消さず、りぼん・るんは大きなすき間（脚のあいだ）だけ消す",
+ "variants": {
+  "aki": {
+   "chibi": "Art/Source/characters_v2/aki/aki_chibi.png",
+   "grin": "Art/Source/characters_v2/aki/aki_grin.png",
+   "normal": "Art/Source/characters_v2/aki/aki_normal.png",
+   "serious": "Art/Source/characters_v2/aki/aki_serious.png",
+   "smile": "Art/Source/characters_v2/aki/aki_smile.png",
+   "surprised": "Art/Source/characters_v2/aki/aki_surprised.png",
+   "sweat": "Art/Source/characters_v2/aki/aki_sweat.png",
+   "tanuki": "Art/Source/characters_v2/aki/aki_tanuki.png"
+  },
+  "alien": {
+   "chibi": "Art/Source/characters_v2/alien/alien_chibi.png",
+   "normal": "Art/Source/characters_v2/alien/alien_normal.png"
+  },
+  "bonbori": {
+   "normal": "Art/Source/characters_v2/bonbori/bonbori_normal.png",
+   "smile": "Art/Source/characters_v2/bonbori/bonbori_smile.png"
+  },
+  "champion": {
+   "calm": "Art/Source/characters_v2/champion/champion_calm.png",
+   "chibi": "Art/Source/characters_v2/champion/champion_chibi.png",
+   "cold": "Art/Source/characters_v2/champion/champion_cold.png",
+   "normal": "Art/Source/characters_v2/champion/champion_normal.png"
+  },
+  "clerk": {
+   "normal": "Art/Source/characters_v2/clerk/clerk_normal.png"
+  },
+  "edgar": {
+   "happy": "Art/Source/characters_v2/edgar/edgar_happy.png",
+   "normal": "Art/Source/characters_v2/edgar/edgar_normal.png",
+   "sad": "Art/Source/characters_v2/edgar/edgar_sad.png",
+   "serious": "Art/Source/characters_v2/edgar/edgar_serious.png",
+   "tanuki": "Art/Source/characters_v2/edgar/edgar_tanuki.png"
+  },
+  "fly": {
+   "chibi": "Art/Source/characters_v2/fly/fly_chibi.png",
+   "grin": "Art/Source/characters_v2/fly/fly_grin.png",
+   "normal": "Art/Source/characters_v2/fly/fly_normal.png",
+   "smile": "Art/Source/characters_v2/fly/fly_smile.png",
+   "smirk": "Art/Source/characters_v2/fly/fly_smirk.png",
+   "surprised": "Art/Source/characters_v2/fly/fly_surprised.png",
+   "sweat": "Art/Source/characters_v2/fly/fly_sweat.png",
+   "tanuki": "Art/Source/characters_v2/fly/fly_tanuki.png",
+   "tired": "Art/Source/characters_v2/fly/fly_tired.png"
+  },
+  "girl": {
+   "happy": "Art/Source/characters_v2/girl/girl_happy.png",
+   "normal": "Art/Source/characters_v2/girl/girl_normal.png",
+   "sad": "Art/Source/characters_v2/girl/girl_sad.png"
+  },
+  "inoue": {
+   "angry": "Art/Source/characters_v2/inoue/inoue_angry.png",
+   "blush": "Art/Source/characters_v2/inoue/inoue_blush.png",
+   "chibi": "Art/Source/characters_v2/inoue/inoue_chibi.png",
+   "cold": "Art/Source/characters_v2/inoue/inoue_cold.png",
+   "eyesclosed": "Art/Source/characters_v2/inoue/inoue_eyesclosed.png",
+   "noglasses": "Art/Source/characters_v2/inoue/inoue_noglasses.png",
+   "normal": "Art/Source/characters_v2/inoue/inoue_normal.png",
+   "sad": "Art/Source/characters_v2/inoue/inoue_sad.png",
+   "serious": "Art/Source/characters_v2/inoue/inoue_serious.png",
+   "shy": "Art/Source/characters_v2/inoue/inoue_shy.png",
+   "smile": "Art/Source/characters_v2/inoue/inoue_smile.png",
+   "surprised": "Art/Source/characters_v2/inoue/inoue_surprised.png",
+   "swim_blush": "Art/Source/characters_v2/inoue/inoue_swim_blush.png",
+   "swim_normal": "Art/Source/characters_v2/inoue/inoue_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/inoue/inoue_swim_smile.png",
+   "swim_surprised": "Art/Source/characters_v2/inoue/inoue_swim_surprised.png",
+   "tanuki": "Art/Source/characters_v2/inoue/inoue_tanuki.png",
+   "troubled": "Art/Source/characters_v2/inoue/inoue_troubled.png",
+   "young_normal": "Art/Source/characters_v2/inoue/inoue_young_normal.png",
+   "young_smile": "Art/Source/characters_v2/inoue/inoue_young_smile.png",
+   "young_surprised": "Art/Source/characters_v2/inoue/inoue_young_surprised.png"
+  },
+  "kazumi": {
+   "chibi": "Art/Source/characters_v2/kazumi/kazumi_chibi.png",
+   "normal": "Art/Source/characters_v2/kazumi/kazumi_normal.png",
+   "serious": "Art/Source/characters_v2/kazumi/kazumi_serious.png",
+   "smile": "Art/Source/characters_v2/kazumi/kazumi_smile.png",
+   "surprised": "Art/Source/characters_v2/kazumi/kazumi_surprised.png"
+  },
+  "koyama": {
+   "blank": "Art/Source/characters_v2/koyama/koyama_blank.png",
+   "chibi": "Art/Source/characters_v2/koyama/koyama_chibi.png",
+   "normal": "Art/Source/characters_v2/koyama/koyama_normal.png",
+   "sad": "Art/Source/characters_v2/koyama/koyama_sad.png",
+   "smile": "Art/Source/characters_v2/koyama/koyama_smile.png"
+  },
+  "master": {
+   "chibi": "Art/Source/characters_v2/master/master_chibi.png",
+   "cold": "Art/Source/characters_v2/master/master_cold.png",
+   "normal": "Art/Source/characters_v2/master/master_normal.png",
+   "smile": "Art/Source/characters_v2/master/master_smile.png"
+  },
+  "mea": {
+   "angry": "Art/Source/characters_v2/mea/mea_angry.png",
+   "blush": "Art/Source/characters_v2/mea/mea_blush.png",
+   "casual_blush": "Art/Source/characters_v2/mea/mea_casual_blush.png",
+   "casual_eyesclosed": "Art/Source/characters_v2/mea/mea_casual_eyesclosed.png",
+   "casual_forced": "Art/Source/characters_v2/mea/mea_casual_forced.png",
+   "casual_normal": "Art/Source/characters_v2/mea/mea_casual_normal.png",
+   "casual_pout": "Art/Source/characters_v2/mea/mea_casual_pout.png",
+   "casual_sad": "Art/Source/characters_v2/mea/mea_casual_sad.png",
+   "casual_smile": "Art/Source/characters_v2/mea/mea_casual_smile.png",
+   "casual_surprised": "Art/Source/characters_v2/mea/mea_casual_surprised.png",
+   "casual_troubled": "Art/Source/characters_v2/mea/mea_casual_troubled.png",
+   "chibi": "Art/Source/characters_v2/mea/mea_chibi.png",
+   "eyesclosed": "Art/Source/characters_v2/mea/mea_eyesclosed.png",
+   "forced": "Art/Source/characters_v2/mea/mea_forced.png",
+   "normal": "Art/Source/characters_v2/mea/mea_normal.png",
+   "sad": "Art/Source/characters_v2/mea/mea_sad.png",
+   "serious": "Art/Source/characters_v2/mea/mea_serious.png",
+   "smile": "Art/Source/characters_v2/mea/mea_smile.png",
+   "surprised": "Art/Source/characters_v2/mea/mea_surprised.png",
+   "swim_blush": "Art/Source/characters_v2/mea/mea_swim_blush.png",
+   "swim_normal": "Art/Source/characters_v2/mea/mea_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/mea/mea_swim_smile.png",
+   "swim_surprised": "Art/Source/characters_v2/mea/mea_swim_surprised.png",
+   "tanuki": "Art/Source/characters_v2/mea/mea_tanuki.png",
+   "troubled": "Art/Source/characters_v2/mea/mea_troubled.png"
+  },
+  "nana": {
+   "angry": "Art/Source/characters_v2/nana/nana_angry.png",
+   "blush": "Art/Source/characters_v2/nana/nana_blush.png",
+   "chibi": "Art/Source/characters_v2/nana/nana_chibi.png",
+   "eyesclosed": "Art/Source/characters_v2/nana/nana_eyesclosed.png",
+   "hospital_normal": "Art/Source/characters_v2/nana/nana_hospital_normal.png",
+   "hospital_serious": "Art/Source/characters_v2/nana/nana_hospital_serious.png",
+   "hospital_smile": "Art/Source/characters_v2/nana/nana_hospital_smile.png",
+   "hospital_tearsmile": "Art/Source/characters_v2/nana/nana_hospital_tearsmile.png",
+   "maid_normal": "Art/Source/characters_v2/nana/nana_maid_normal.png",
+   "maid_smile": "Art/Source/characters_v2/nana/nana_maid_smile.png",
+   "maid_tearsmile": "Art/Source/characters_v2/nana/nana_maid_tearsmile.png",
+   "maid_troubled": "Art/Source/characters_v2/nana/nana_maid_troubled.png",
+   "normal": "Art/Source/characters_v2/nana/nana_normal.png",
+   "sad": "Art/Source/characters_v2/nana/nana_sad.png",
+   "serious": "Art/Source/characters_v2/nana/nana_serious.png",
+   "smile": "Art/Source/characters_v2/nana/nana_smile.png",
+   "spika_blush": "Art/Source/characters_v2/nana/nana_spika_blush.png",
+   "spika_normal": "Art/Source/characters_v2/nana/nana_spika_normal.png",
+   "spika_smile": "Art/Source/characters_v2/nana/nana_spika_smile.png",
+   "surprised": "Art/Source/characters_v2/nana/nana_surprised.png",
+   "swim_blush": "Art/Source/characters_v2/nana/nana_swim_blush.png",
+   "swim_normal": "Art/Source/characters_v2/nana/nana_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/nana/nana_swim_smile.png",
+   "swim_surprised": "Art/Source/characters_v2/nana/nana_swim_surprised.png",
+   "tanuki": "Art/Source/characters_v2/nana/nana_tanuki.png",
+   "tearsmile": "Art/Source/characters_v2/nana/nana_tearsmile.png",
+   "troubled": "Art/Source/characters_v2/nana/nana_troubled.png"
+  },
+  "otaku": {
+   "angry": "Art/Source/characters_v2/otaku/otaku_angry.png",
+   "chibi": "Art/Source/characters_v2/otaku/otaku_chibi.png",
+   "grin": "Art/Source/characters_v2/otaku/otaku_grin.png",
+   "normal": "Art/Source/characters_v2/otaku/otaku_normal.png"
+  },
+  "player": {
+   "back": "Art/Source/characters_v2/player/player_back.png",
+   "chibi": "Art/Source/characters_v2/player/player_chibi.png",
+   "normal": "Art/Source/characters_v2/player/player_normal.png",
+   "shock": "Art/Source/characters_v2/player/player_shock.png",
+   "smile": "Art/Source/characters_v2/player/player_smile.png"
+  },
+  "prince": {
+   "chibi": "Art/Source/characters_v2/prince/prince_chibi.png",
+   "normal": "Art/Source/characters_v2/prince/prince_normal.png",
+   "smile": "Art/Source/characters_v2/prince/prince_smile.png",
+   "wink": "Art/Source/characters_v2/prince/prince_wink.png"
+  },
+  "ribbon": {
+   "angry": "Art/Source/characters_v2/ribbon/ribbon_angry.png",
+   "blush": "Art/Source/characters_v2/ribbon/ribbon_blush.png",
+   "chibi": "Art/Source/characters_v2/ribbon/ribbon_chibi.png",
+   "eyesclosed": "Art/Source/characters_v2/ribbon/ribbon_eyesclosed.png",
+   "normal": "Art/Source/characters_v2/ribbon/ribbon_normal.png",
+   "sad": "Art/Source/characters_v2/ribbon/ribbon_sad.png",
+   "serious": "Art/Source/characters_v2/ribbon/ribbon_serious.png",
+   "smile": "Art/Source/characters_v2/ribbon/ribbon_smile.png",
+   "staff_normal": "Art/Source/characters_v2/ribbon/ribbon_staff_normal.png",
+   "surprised": "Art/Source/characters_v2/ribbon/ribbon_surprised.png",
+   "swim_blush": "Art/Source/characters_v2/ribbon/ribbon_swim_blush.png",
+   "swim_normal": "Art/Source/characters_v2/ribbon/ribbon_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/ribbon/ribbon_swim_smile.png",
+   "swim_surprised": "Art/Source/characters_v2/ribbon/ribbon_swim_surprised.png",
+   "tanuki": "Art/Source/characters_v2/ribbon/ribbon_tanuki.png",
+   "tired": "Art/Source/characters_v2/ribbon/ribbon_tired.png",
+   "troubled": "Art/Source/characters_v2/ribbon/ribbon_troubled.png",
+   "young_normal": "Art/Source/characters_v2/ribbon/ribbon_young_normal.png",
+   "young_smile": "Art/Source/characters_v2/ribbon/ribbon_young_smile.png",
+   "young_surprised": "Art/Source/characters_v2/ribbon/ribbon_young_surprised.png"
+  },
+  "rui": {
+   "blush": "Art/Source/characters_v2/rui/rui_blush.png",
+   "normal": "Art/Source/characters_v2/rui/rui_normal.png",
+   "sad": "Art/Source/characters_v2/rui/rui_sad.png",
+   "smile": "Art/Source/characters_v2/rui/rui_smile.png",
+   "surprised": "Art/Source/characters_v2/rui/rui_surprised.png"
+  },
+  "run": {
+   "angry": "Art/Source/characters_v2/run/run_angry.png",
+   "blush": "Art/Source/characters_v2/run/run_blush.png",
+   "chibi": "Art/Source/characters_v2/run/run_chibi.png",
+   "eyesclosed": "Art/Source/characters_v2/run/run_eyesclosed.png",
+   "holding": "Art/Source/characters_v2/run/run_holding.png",
+   "normal": "Art/Source/characters_v2/run/run_normal.png",
+   "sad": "Art/Source/characters_v2/run/run_sad.png",
+   "serious": "Art/Source/characters_v2/run/run_serious.png",
+   "smile": "Art/Source/characters_v2/run/run_smile.png",
+   "surprised": "Art/Source/characters_v2/run/run_surprised.png",
+   "swim_blush": "Art/Source/characters_v2/run/run_swim_blush.png",
+   "swim_normal": "Art/Source/characters_v2/run/run_swim_normal.png",
+   "swim_smile": "Art/Source/characters_v2/run/run_swim_smile.png",
+   "swim_surprised": "Art/Source/characters_v2/run/run_swim_surprised.png",
+   "tanuki": "Art/Source/characters_v2/run/run_tanuki.png",
+   "troubled": "Art/Source/characters_v2/run/run_troubled.png"
+  },
+  "shal": {
+   "chibi": "Art/Source/characters_v2/shal/shal_chibi.png",
+   "normal": "Art/Source/characters_v2/shal/shal_normal.png",
+   "sad": "Art/Source/characters_v2/shal/shal_sad.png",
+   "smile": "Art/Source/characters_v2/shal/shal_smile.png",
+   "surprised": "Art/Source/characters_v2/shal/shal_surprised.png",
+   "tanuki": "Art/Source/characters_v2/shal/shal_tanuki.png"
+  },
+  "suzu": {
+   "normal": "Art/Source/characters_v2/suzu/suzu_normal.png"
+  },
+  "wafuwafu": {
+   "blank": "Art/Source/characters_v2/wafuwafu/wafuwafu_blank.png",
+   "chibi": "Art/Source/characters_v2/wafuwafu/wafuwafu_chibi.png",
+   "cold": "Art/Source/characters_v2/wafuwafu/wafuwafu_cold.png",
+   "happy": "Art/Source/characters_v2/wafuwafu/wafuwafu_happy.png",
+   "inner": "Art/Source/characters_v2/wafuwafu/wafuwafu_inner.png",
+   "normal": "Art/Source/characters_v2/wafuwafu/wafuwafu_normal.png",
+   "sad": "Art/Source/characters_v2/wafuwafu/wafuwafu_sad.png",
+   "tanuki": "Art/Source/characters_v2/wafuwafu/wafuwafu_tanuki.png"
+  },
+  "yankee": {
+   "angry": "Art/Source/characters_v2/yankee/yankee_angry.png",
+   "chibi": "Art/Source/characters_v2/yankee/yankee_chibi.png",
+   "grin": "Art/Source/characters_v2/yankee/yankee_grin.png",
+   "normal": "Art/Source/characters_v2/yankee/yankee_normal.png"
+  }
+ },
+ "tightBackground": [
+  "aki",
+  "alien",
+  "bonbori",
+  "champion",
+  "clerk",
+  "edgar",
+  "fly",
+  "girl",
+  "inoue",
+  "kazumi",
+  "koyama",
+  "master",
+  "mea",
+  "nana",
+  "otaku",
+  "player",
+  "prince",
+  "ribbon",
+  "rui",
+  "run",
+  "shal",
+  "suzu",
+  "wafuwafu",
+  "yankee"
+ ],
+ "trimVariants": [
+  "tanuki"
+ ],
+ "keepEnclosed": [
+  "tanuki",
+  "ribbon_chibi",
+  "run_chibi"
+ ],
+ "enclosedMinArea": {
+  "ribbon": 6000,
+  "run": 6000
+ }
+}
