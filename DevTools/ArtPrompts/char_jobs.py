@@ -1,0 +1,135 @@
+"""キャラの立ち絵を作り直すための仕事表（Codex 用）を作る。
+
+    python3 DevTools/ArtPrompts/char_jobs.py inoue
+
+prompts_data.py のキャラの決まり（見た目・表情・ポーズ・崩れやすいところ）から、
+DevTools/ArtPrompts/char_jobs/<id>.json と <id>.md を作る。
+Codex（PC）には「DevTools/ArtPrompts/char_jobs/<id>.md を読んで、その通りに作って」と頼む。
+
+- 今の立ち絵（Assets/Art/Characters/<id>/）は見本として読むだけ。上書きしない
+- できた絵は Art/Source/characters_v2/<id>/ に置く。本人が気に入ったら、import_art.py で取り込む
+- 2026-12-17：まず井上だけで試す。絵柄が決まったら、ほかの子にも広げる
+"""
+import json
+import sys
+from pathlib import Path
+
+import prompts_data as P
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# 表には出ているが、prompts_data にプロンプトが無い絵（データでは使っている）
+EXTRA = {
+    "inoue": [
+        ("noglasses", "メガネなし（山場のあと・決勝）", "normal",
+         "Edit the attached image. Keep the same character exactly: same face, hair, outfit, pose, framing, colors and "
+         "art style. Only change: she is no longer wearing her glasses at all (remove them completely, no marks left "
+         "on her face), so her calm, sharp deep-blue eyes are fully visible. Her free hand that was pushing up the "
+         "glasses now rests lightly at her collar. A quiet, open, slightly softer look. Keep these details unchanged: "
+         + "deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; navy cardigan over a white blouse "
+         "with a navy ribbon tie; dark pleated midi skirt; sheer black tights; brown loafers; exactly one small leather "
+         "shoulder bag. Plain solid light gray background."),
+        ("shy", "照れ（小さく照れる。メガネあり）", "normal",
+         P.expression("her", "a small, shy smile, cheeks lightly flushed, glancing away"
+                      " || one hand lightly touching the hair at her ear, the other holding her notebook at her side"
+                      " || " + P.KEEP_DETAILS["inoue"])),
+    ],
+}
+
+
+def jobs_for(cid):
+    c = next(x for x in P.CHARACTERS if x["id"] == cid)
+    src = "Assets/Art/Characters/" + cid + "/"
+    out = "Art/Source/characters_v2/" + cid + "/"
+    jobs = []
+
+    def add(key, title, refs, prompt, note=""):
+        name = cid + "_" + key
+        jobs.append({"id": name, "title": title, "refs": refs, "out": out + name + ".png",
+                     "old": src + name + ".png", "prompt": prompt, "note": note})
+
+    # 1. 通常の立ち絵：今の絵は見た目の見本。絵柄はプロンプトの STYLE で新しく描く
+    base = P.character_prompt(c["pose"], c["body"], base=True, pos=c["pos"])
+    redraw = ("Redraw the character in the attached image as a brand-new, high-quality illustration. Keep the same "
+              "character design exactly (face, hairstyle, eye color, outfit, accessories and colors), but draw it "
+              "fresh with cleaner lines, better anatomy and more appealing shading. Do not trace or copy the old "
+              "picture's flaws.\n\n")
+    add("normal", "通常の立ち絵（ほかの絵は全部これを元にする）", [src + cid + "_normal.png"], redraw + base,
+        "いちばん大事な1枚。できたら、ほかを作る前に止まって本人に見せる")
+    new_normal = out + cid + "_normal.png"
+
+    # 2. 表情差分
+    for label, text in c["expressions"]:
+        key = label[label.rindex("（") + 1:-1]
+        add(key, label, [new_normal], P.expression(c["pos"], text))
+    for key, title, ref, prompt in EXTRA.get(cid, []):
+        add(key, title, [out + cid + "_" + ref + ".png"], prompt)
+
+    # 3. そのほか（10歳のころ など）。「上の〜を作った会話で」のものは、1つ前の絵を貼る
+    prev = None
+    for label, text in c["extras"]:
+        key = label[label.rindex("（") + 1:-1]
+        ref = new_normal if prev is None or "通常の立ち絵" in label else prev
+        add(key, label, [ref], text)
+        if "会話で" not in label:
+            prev = out + cid + "_" + key + ".png"  # 「上の〜を作った会話で」の絵は、その元の絵を貼る
+
+    # 4. バトル用のちびと、たぬきゲームの顔
+    if c.get("chibi"):
+        keep, hand = c["chibi"]
+        add("chibi", "バトル用ちびキャラ（" + P.HAND_LABEL[hand] + "）", [new_normal], P.chibi(c["pos"], keep, hand),
+            "白い背景")
+    t = [s for _, g in P.SCREEN_GROUPS for s in g if s["key"] == "tanuki_" + cid]
+    if t:
+        add("tanuki", "たぬきゲームの顔", [out + cid + "_chibi.png"], P.screen_prompt(t[0]), "白い背景。顔だけ")
+    return c, jobs
+
+
+def main():
+    cid = sys.argv[1] if len(sys.argv) > 1 else "inoue"
+    c, jobs = jobs_for(cid)
+    d = ROOT / "DevTools/ArtPrompts/char_jobs"
+    d.mkdir(exist_ok=True)
+    (d / (cid + ".json")).write_text(json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    keep = P.KEEP_DETAILS.get(cid, "")
+    lines = [
+        "# " + c["name"] + "の立ち絵の作り直し（Codex 用の仕事表）",
+        "",
+        "このファイルは `python3 DevTools/ArtPrompts/char_jobs.py " + cid + "` が作る。手で直さない。",
+        "",
+        "## キャラの決まり",
+        "",
+        "- " + c["full"] + "（" + str(c["age"]) + "）。" + c["role"],
+        "- イメージカラー：" + c["color"][0] + "（" + c["color"][1] + "）",
+        "- ワンポイント：" + c["point"],
+        "- 崩れやすいので必ず守るところ：" + keep,
+        "- 中身は全部架空。実在のキャラ・ブランドに似せない。絵の中に字・ロゴを入れない",
+        "",
+        "## Codex へのお願い",
+        "",
+        "- 絵のファイル（.png）は Git LFS に入っている。中身のない小さいファイルに見えるときは `git lfs pull` してから使う",
+        "- 下の表を上から順に、画像生成で1枚ずつ作る。`refs` の絵を参考に渡し、`prompt` を英語のまま使う",
+        "- `refs` の `Art/Source/characters_v2/...` は、この表の前の行で作った絵。先に作ってから使う",
+        "- **1枚目（通常の立ち絵）ができたら、いったん止まって本人に見せる。** 本人がよいと言ってから残りを作る",
+        "- できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）",
+        "- 今の絵（`old`）は見本として見るだけ。上書きしない",
+        "- 顔・髪・服・色が通常の立ち絵とずれたり、手や足がくずれたら作り直す",
+        "- ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない",
+        "",
+        "## 表（" + str(len(jobs)) + "枚）",
+        "",
+    ]
+    for i, j in enumerate(jobs, 1):
+        lines += ["### " + str(i) + ". " + j["id"] + "：" + j["title"], "",
+                  "- refs: " + "、".join("`" + r + "`" for r in j["refs"]),
+                  "- out: `" + j["out"] + "`",
+                  "- old（今の絵・見本）: " + ("`" + j["old"] + "`" if (ROOT / j["old"]).exists() else "なし（新しく作る）")]
+        if j["note"]:
+            lines.append("- メモ：" + j["note"])
+        lines += ["", "```", j["prompt"], "```", ""]
+    (d / (cid + ".md")).write_text("\n".join(lines), encoding="utf-8")
+    print("wrote char_jobs/" + cid + ".md (", len(jobs), "枚 )")
+
+
+if __name__ == "__main__":
+    main()

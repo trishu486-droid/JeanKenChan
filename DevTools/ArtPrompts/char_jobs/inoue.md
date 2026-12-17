@@ -1,0 +1,205 @@
+# 井上の立ち絵の作り直し（Codex 用の仕事表）
+
+このファイルは `python3 DevTools/ArtPrompts/char_jobs.py inoue` が作る。手で直さない。
+
+## キャラの決まり
+
+- 井上 一花（20）。攻略対象・同じ大学のゼミ仲間（元ジャンブレ Jr. チャンピオン）
+- イメージカラー：紺（#24345E）
+- ワンポイント：大きめの黒縁の伊達メガネ（変装）。山場の解決で外す
+- 崩れやすいので必ず守るところ：deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt
+- 中身は全部架空。実在のキャラ・ブランドに似せない。絵の中に字・ロゴを入れない
+
+## Codex へのお願い
+
+- 絵のファイル（.png）は Git LFS に入っている。中身のない小さいファイルに見えるときは `git lfs pull` してから使う
+- 下の表を上から順に、画像生成で1枚ずつ作る。`refs` の絵を参考に渡し、`prompt` を英語のまま使う
+- `refs` の `Art/Source/characters_v2/...` は、この表の前の行で作った絵。先に作ってから使う
+- **1枚目（通常の立ち絵）ができたら、いったん止まって本人に見せる。** 本人がよいと言ってから残りを作る
+- できた絵は `out` に PNG で保存する（縦長 2:3、背景は無地の明るい灰色。ちびとたぬきの顔は白）
+- 今の絵（`old`）は見本として見るだけ。上書きしない
+- 顔・髪・服・色が通常の立ち絵とずれたり、手や足がくずれたら作り直す
+- ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
+
+## 表（17枚）
+
+### 1. inoue_normal：通常の立ち絵（ほかの絵は全部これを元にする）
+
+- refs: `Assets/Art/Characters/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_normal.png`
+- メモ：いちばん大事な1枚。できたら、ほかを作る前に止まって本人に見せる
+
+```
+Redraw the character in the attached image as a brand-new, high-quality illustration. Keep the same character design exactly (face, hairstyle, eye color, outfit, accessories and colors), but draw it fresh with cleaner lines, better anatomy and more appealing shading. Do not trace or copy the old picture's flaws.
+
+Japanese anime-style character illustration in the style of a modern Japanese dating sim (bishoujo game). Attractive, appealing character design. Large, expressive eyes with detailed, colorful irises and bright sparkling highlights. Clean, fine lineart. Cel shading with soft shadows and subtle highlights on the hair and eyes; no painterly texture. Bright, saturated colors. Slender, youthful adult proportions, about 6 heads tall. Not chibi, not semi-realistic. Cute and feminine: long eyelashes, a small nose and mouth, a soft blush on the cheeks.
+
+Full-body standing illustration of an original visual novel character, facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding a notebook against her chest.
+
+Character: a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, but is quietly cute. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin navy hairpin. Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing look. Large round black-rimmed glasses with clear lenses, worn as a disguise. Neat, stylish campus fashion: a slightly oversized navy knit cardigan worn off the shoulders over a white collared blouse with a thin navy ribbon tie, a dark pleated midi skirt, sheer black tights, and brown loafers. A small leather shoulder bag.
+
+No text, letters, or kanji anywhere, including on clothing and accessories. No real brand logos (for example, no swoosh or stripes logos on shoes). Plain solid light gray background, no scenery. Portrait orientation, 2:3.
+```
+
+### 2. inoue_smile：笑顔（smile）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_smile.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_smile.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a bright, happy smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding her notebook against her chest, a small, quiet smile. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 3. inoue_blush：照れ（blush）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_blush.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_blush.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: blushing and looking away, embarrassed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hiding the lower half of her face behind her notebook. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 4. inoue_angry：怒り（angry）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_angry.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_angry.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: clearly angry, glaring with sharp eyes, eyebrows drawn together, mouth pressed into a tight frown, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: snapping her notebook shut, arms crossed. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 5. inoue_sad：悲しみ（sad）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_sad.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_sad.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: sad, eyes downcast, on the verge of tears, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: gripping the strap of her shoulder bag tightly with both hands, looking down. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 6. inoue_surprised：驚き（surprised）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_surprised.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_surprised.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: surprised, eyes wide open, mouth slightly open, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: eyes wide behind her glasses, one hand raised to her chest, leaning back slightly. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 7. inoue_serious：真剣（serious）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_serious.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_serious.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: serious and determined, a focused gaze, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: pushing up her glasses with one finger, a sharp glint on the lenses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 8. inoue_troubled：困り（troubled）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_troubled.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_troubled.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: troubled, eyebrows raised in worry, a wry, awkward smile, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: rubbing the back of her neck, looking off to the side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 9. inoue_eyesclosed：目を閉じた笑顔（eyesclosed）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_eyesclosed.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_eyesclosed.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a happy smile with eyes closed, cheeks slightly flushed, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: holding her notebook behind her back, head tilted. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 10. inoue_cold：冷たい（見透かす）（cold）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_cold.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_cold.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a cool, detached look with a faint knowing smirk, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: arms crossed, one hand pushing up her glasses. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 11. inoue_noglasses：メガネなし（山場のあと・決勝）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_noglasses.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_noglasses.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face, hair, outfit, pose, framing, colors and art style. Only change: she is no longer wearing her glasses at all (remove them completely, no marks left on her face), so her calm, sharp deep-blue eyes are fully visible. Her free hand that was pushing up the glasses now rests lightly at her collar. A quiet, open, slightly softer look. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt; sheer black tights; brown loafers; exactly one small leather shoulder bag. Plain solid light gray background.
+```
+
+### 12. inoue_shy：照れ（小さく照れる。メガネあり）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_shy.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_shy.png`
+
+```
+Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: deep-blue eyes; black chin-length bob with soft bangs and a navy hairpin; large round black-rimmed glasses; navy cardigan over a white blouse with a navy ribbon tie; dark pleated midi skirt. Change only her facial expression to: a small, shy smile, cheeks lightly flushed, glancing away, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: one hand lightly touching the hair at her ear, the other holding her notebook at her side. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
+```
+
+### 13. inoue_young_normal：10歳のころ（10年前の回想）：通常の立ち絵を貼って（young_normal）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_young_normal.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_young_normal.png`
+
+```
+Edit the attached image. Keep the same character recognizable: same face shape, calm deep-blue eyes, and art style, at the same full-body framing and size. Make her look like a 10-year-old elementary school girl: much shorter, a round, childlike face with soft cheeks, and small, young proportions. The same glossy straight black hair, but in a short bob with neat bangs and a small navy hairpin, and no glasses. Change her outfit completely (nothing from the adult outfit remains: no cardigan, no tights, no loafers). Ordinary, casual summer clothes a 10-year-old girl would wear on a day out: a navy and white horizontal-striped short-sleeved T-shirt, a light-blue denim skirt just above the knees, white ankle socks, and navy canvas sneakers. A small round star-shaped charm hanging from her wrist strap. No number bib, no name tag, no badge, nothing pinned on her clothes. A serious, focused face, looking straight ahead, standing straight with her hands at her sides. No logos, no readable text. Plain solid light gray background.
+```
+
+### 14. inoue_young_smile：10歳のころの笑顔：上の10歳のころの絵を作った会話で（young_smile）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_young_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_young_smile.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_young_smile.png`
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a bright, innocent, happy smile.
+```
+
+### 15. inoue_young_surprised：10歳のころのあわてた顔：上の10歳のころの絵を作った会話で（young_surprised）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_young_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_young_surprised.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_young_surprised.png`
+
+```
+Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: flustered and surprised, eyes wide, as if she realized she said something wrong.
+```
+
+### 16. inoue_chibi：バトル用ちびキャラ（グー）
+
+- refs: `Art/Source/characters_v2/inoue/inoue_normal.png`
+- out: `Art/Source/characters_v2/inoue/inoue_chibi.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_chibi.png`
+- メモ：白い背景
+
+```
+Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same black bob, the same navy cardigan and ribbon tie, and the black-rimmed glasses. Energetic pose thrusting her clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
+```
+
+### 17. inoue_tanuki：たぬきゲームの顔
+
+- refs: `Art/Source/characters_v2/inoue/inoue_chibi.png`
+- out: `Art/Source/characters_v2/inoue/inoue_tanuki.png`
+- old（今の絵・見本）: `Assets/Art/Characters/inoue/inoue_tanuki.png`
+- メモ：白い背景。顔だけ
+
+```
+Using the attached character, draw only this character's head (face and hair only, no neck, no body) as a game piece for a physics drop-and-merge puzzle game. Same art style as the attached image: clean dark lineart, flat cel shading, the same colors. Keep the face and head a normal, natural shape. Do not stretch or squash it. The outline should come from the character's own hairstyle and accessories, so it is not a plain circle: the black bob makes a squarish outline with straight-cut ends at the sides, and the black-rimmed glasses stick out a little past the sides of the face. Let these parts stick out clearly past the round shape of the head so the outline is bumpy and uneven. Expression: a deadpan, unimpressed stare with flat half-closed eyes. Keep the sticking-out parts chunky and rounded: no thin spikes, no loose strands of hair, no parts floating apart, and no holes or gaps the background shows through, so the outline can be used as a solid collision shape. No circle, badge or frame behind the head, no shadow, no effects, no text. Plain white background, the head centered with plenty of empty space around it.
+```
