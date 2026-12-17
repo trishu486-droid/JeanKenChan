@@ -31,7 +31,7 @@ Give me the finished image as a 16:9 PNG named k2a.png. Do not change anything i
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-A close-up from the front, slightly low, of the idol from the attached image on a small dark stage, under a single soft white spotlight from above, the background almost black with a little haze. Same long light-blue twin tails, star hair clips, idol stage costume, and the same tiny dot mole below the eye as in the picture. She grips the microphone on the stand with both hands, eyes closed, shoulders raised a little, as if taking a deep breath before singing. No idol smile, no wink: her mouth is closed. Nervous but determined.
+A close-up from the front, slightly low, of the idol from the attached image on a small dark stage, under a single soft white spotlight from above, the background almost black with a little haze. Same long mint-green twin tails, star hair clips, idol stage costume, and the same tiny dot mole below the eye as in the picture. She grips the microphone on the stand with both hands, eyes closed, shoulders raised a little, as if taking a deep breath before singing. No idol smile, no wink: her mouth is closed. Nervous but determined.
 ```
 
 ## run_live / k2b：②-2 一枚絵：歌い出すと、照明が点く（寄り・終わり）
@@ -46,7 +46,7 @@ Give me the finished image as a 16:9 PNG named k2b.png. Do not change anything i
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep everything the same as the attached first picture: same framing, same face, hair and costume. Changes: her shoulders have relaxed, her eyes are half open and soft, and her lips are parted as she sings. Behind her, the stage lights have come on in soft pastel light blue and pink, glowing through the haze, with small sparkles of light. Warm and beautiful.
+Keep everything the same as the attached first picture: same framing, same face, hair and costume. Changes: her shoulders have relaxed, her eyes are half open and soft, and her lips are parted as she sings. Behind her, the stage lights have come on in soft pastel mint green and pink, glowing through the haze, with small sparkles of light. Warm and beautiful.
 ```
 
 ## run_live / k3：観客ひとりの引退ライブ（るん）
@@ -61,7 +61,7 @@ Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-A small, cozy underground live house for about fifty people, empty except for two people. On the low stage, the idol from the first attached image, in her full pastel blue and white idol stage costume and long light-blue twin tails, sings into a microphone with her eyes closed, swaying gently. Soft pastel light-blue and pink stage lights glow through the haze with small sparkles of light. In the center of the floor, only a few steps from the stage, the hero from the second attached image stands alone, seen from behind, raising one glowing light-blue penlight. Warm, intimate and beautiful: the only fan at her last concert.
+A small, cozy underground live house for about fifty people, empty except for two people. On the low stage, the idol from the first attached image, in her full mint-green and white idol stage costume and long mint-green twin tails, sings into a microphone with her eyes closed, swaying gently. Soft pastel mint-green and pink stage lights glow through the haze with small sparkles of light. In the center of the floor, only a few steps from the stage, the hero from the second attached image stands alone, seen from behind, raising one glowing mint-green penlight. Warm, intimate and beautiful: the only fan at her last concert.
 ```
 
 ## run_live / k4：④ 一枚絵：歌い終わって、主人公にだけ笑う（終わり）
@@ -75,7 +75,7 @@ Give me the finished image as a 16:9 PNG named k4.png. Do not change anything in
 
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
 
-Keep everything the same as the attached picture: same place, same framing, same people, the same pastel light-blue and pink stage lights, a little softer now. Only change: the song is over. The idol on the stage has lowered the microphone, opened her eyes and looks straight at the hero with a small, shy, happy smile, slightly teary, bowing her head just a little. The hero lowers his glowing penlight.
+Keep everything the same as the attached picture: same place, same framing, same people, the same pastel mint-green and pink stage lights, a little softer now. Only change: the song is over. The idol on the stage has lowered the microphone, opened her eyes and looks straight at the hero with a small, shy, happy smile, slightly teary, bowing her head just a little. The hero lowers his glowing penlight.
 ```
 
 ## ribbon_found / k1：① 一枚絵：土手の階段を駆け上がる足（寄り）
@@ -216,7 +216,7 @@ Keep the same corridor as the attached picture. A wider shot from a little down 
 使う一枚絵：始まりのコマ：①（k1）
 
 ```
-Slow camera move forward over the hero's shoulder toward the lit microphone stand on the small stage. Dust floats in the spotlight beam. Near the end, the hero switches on his penlight, and it starts to glow soft light blue in the dark. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
+Slow camera move forward over the hero's shoulder toward the lit microphone stand on the small stage. Dust floats in the spotlight beam. Near the end, the hero switches on his penlight, and it starts to glow soft mint green in the dark. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
 ```
 
 ## run_live / v2：② 動画：息を吸って、歌い出す（約4秒）
@@ -224,7 +224,7 @@ Slow camera move forward over the hero's shoulder toward the lit microphone stan
 使う一枚絵：始まりのコマ：②-1（k2a）・終わりのコマ：②-2（k2b）
 
 ```
-She takes one slow, deep breath with her eyes closed, holding the microphone with both hands; then her shoulders relax, she opens her eyes halfway and begins to sing softly. As she starts singing, pastel light-blue and pink stage lights fade on behind her and glow through the haze. Only small mouth movements, the twin tails sway a little. Keep her face, hair, mole and costume exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
+She takes one slow, deep breath with her eyes closed, holding the microphone with both hands; then her shoulders relax, she opens her eyes halfway and begins to sing softly. As she starts singing, pastel mint-green and pink stage lights fade on behind her and glow through the haze. Only small mouth movements, the twin tails sway a little. Keep her face, hair, mole and costume exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
 ```
 
 ## run_live / v3：③ 動画：観客ひとりのライブ（約5秒）
@@ -232,7 +232,7 @@ She takes one slow, deep breath with her eyes closed, holding the microphone wit
 使う一枚絵：始まりのコマ：③（cg_run_private_live）
 
 ```
-The idol sings on the small stage, swaying gently to the music, her twin tails and skirt moving, the pastel light-blue and pink lights slowly sweeping and sparkling in the haze. In the foreground the hero slowly waves his glowing light-blue penlight from side to side to the rhythm. Very slow camera push in toward the stage. Warm and lively, not lonely. No text, no subtitles, no added characters. About 5 seconds.
+The idol sings on the small stage, swaying gently to the music, her twin tails and skirt moving, the pastel mint-green and pink lights slowly sweeping and sparkling in the haze. In the foreground the hero slowly waves his glowing mint-green penlight from side to side to the rhythm. Very slow camera push in toward the stage. Warm and lively, not lonely. No text, no subtitles, no added characters. About 5 seconds.
 ```
 
 ## run_live / v4：④ 動画：歌い終わって、笑う（約3秒）
