@@ -22,7 +22,7 @@
 - 2枚目からは、顔・髪・服・色が新しい通常の立ち絵とずれたり、手や足がくずれたら作り直す
 - ゲームへの取り込み、`Assets/` の中の変更、git の commit と push はしない
 
-## 表（16枚）
+## 表（18枚）
 
 ### 1. ribbon_normal：通常の立ち絵（ほかの絵は全部これを元にする）
 
@@ -133,7 +133,27 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face shape, eye color, hair, outfit, accessories, colors, art style, body proportions, and full-body framing at the same size. The hairstyle and bangs must stay exactly as in the attached image. Keep these details unchanged: glossy shoulder-length snow-white hair (pure white, not gray) with straight bangs that cover her forehead (no center parting, forehead not showing) and a bright cyan inner color; cyan eyes; exactly one pair of big white headphones with cyan accents (never two), resting around her neck unless the pose below says otherwise; oversized pastel sky-blue cropped hoodie (clearly blue, not gray) with no front pocket, long sleeves covering her hands up to the knuckles, white drawstrings, white hood lining and a small white music-note print on one sleeve, clean fabric with no stains; small blank staff name tag; thin cyan ribbon bow in her hair; navy pleated mini skirt with two thin white lines and no pockets; white knee socks; light white sneakers. Change only her facial expression to: exhausted, wincing in pain, with a clean face and no extra lines or marks on it. Also change the body pose and hand gestures to match the emotion: hunched slightly, holding her right wrist tightly with her left hand. Both feet stay on the ground unless the pose says otherwise. Natural hands with five fingers each, both arms complete and connected, gloves and sleeves unchanged. The hands do not grab or hold the hair, and the character holds nothing that is not already in the attached image. Do not add any new objects, text, logos, symbols, motion lines, or effects. Plain solid light gray background.
 ```
 
-### 11. ribbon_staff_normal：店員の服：通常の立ち絵を貼って（staff_normal）
+### 11. ribbon_accent_normal：差し色の案A：ヘアピンだけうすい紫（今の水色版は残す）
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_accent_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only one small detail: the small hair clip above her ribbon becomes a soft lavender color (a gentle pastel purple) and takes the shape of a small music note. Everything else, including the cyan hair ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.
+```
+
+### 12. ribbon_accent2_normal：差し色の案B：ヘアピンと袖の音符をうすい紫
+
+- refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
+- out: `Art/Source/characters_v2/ribbon/ribbon_accent2_normal.png`
+- old（今の絵・見本）: なし（新しく作る）
+
+```
+Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only two small details to a soft lavender color (a gentle pastel purple): the small hair clip above her ribbon becomes a lavender music-note-shaped clip, and the small music-note print on her hoodie sleeve becomes lavender. Everything else, including the cyan hair ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.
+```
+
+### 13. ribbon_staff_normal：店員の服：通常の立ち絵を貼って（staff_normal）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_staff_normal.png`
@@ -143,7 +163,7 @@ Edit the attached image. Keep the same character exactly: same face shape, eye c
 Edit the attached image. Keep the same character exactly: same face, eye color, hairstyle and bangs, cyan inner hair color, cyan hair ribbon, body proportions, pose, art style, and full-body framing at the same size. Change only her outfit to the staff uniform of an original game arcade: a white short-sleeve collared shirt with the sleeves rolled up once, a black staff vest with thin cyan piping, a small blank staff name badge clipped to the vest, a cyan staff armband on one arm, black slim pants, and her usual chunky gray-and-cyan sneakers. Keep her big white headphones with cyan accents resting around her neck. A ring of small keys for the crane game machines hanging from her belt. No logos, no text, not based on any real arcade chain's uniform. Plain solid light gray background.
 ```
 
-### 12. ribbon_young_normal：中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）
+### 14. ribbon_young_normal：中学のころ（6年前の回想）：通常の立ち絵を貼って（young_normal）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
@@ -153,7 +173,7 @@ Edit the attached image. Keep the same character exactly: same face, eye color, 
 Edit the attached image. Keep the same character recognizable: same face shape, cat-like cyan eyes, and art style, at the same full-body framing and size. Make her look like a 14-year-old junior high school girl: a little shorter, a rounder and more childlike face, and slimmer, younger proportions. Her hair is plain snow-white, chin-length, with no cyan inner color yet, and only the thin cyan ribbon tied in a small bow on one side. An ordinary, modest original junior high school winter uniform: a navy blazer, a white shirt with a simple red ribbon tie, a navy knee-length pleated skirt, black tights, and brown loafers, with a plain gray scarf. Instead of the big headphones, she wears small, cheap white wired earbuds in both ears: the two thin white cords run straight down from her ears, join just under her chin, and disappear neatly inside the front of the scarf. No loops, no cords hanging over the scarf, blazer or bag, and no earbuds dangling on her chest. Change the pose to standing with both hands holding the strap of a school bag in front of her, a faint, shy smile. Plain solid light gray background.
 ```
 
-### 13. ribbon_young_smile：中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）
+### 15. ribbon_young_smile：中学のころの笑顔：上の中学のころの絵を作った会話で（young_smile）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_smile.png`
@@ -163,7 +183,7 @@ Edit the attached image. Keep the same character recognizable: same face shape, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: a gentle, happy smile, looking a little embarrassed.
 ```
 
-### 14. ribbon_young_surprised：中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）
+### 16. ribbon_young_surprised：中学のころの驚き：上の中学のころの絵を作った会話で（young_surprised）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_young_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_young_surprised.png`
@@ -173,7 +193,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Keep everything about this character exactly the same: same face, hair, outfit, pose, framing, and art style. Only change her facial expression to: surprised and frightened, eyes wide open, lips slightly parted.
 ```
 
-### 15. ribbon_chibi：バトル用ちびキャラ（パー）
+### 17. ribbon_chibi：バトル用ちびキャラ（パー）
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_normal.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
@@ -184,7 +204,7 @@ Keep everything about this character exactly the same: same face, hair, outfit, 
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same snow-white hair with a cyan inner color and cyan hair ribbon, the same pastel sky-blue hoodie and navy skirt, and the big headphones around her neck. Energetic pose thrusting her open palm forward, as if throwing "paper" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-### 16. ribbon_tanuki：たぬきゲームの顔
+### 18. ribbon_tanuki：たぬきゲームの顔
 
 - refs: `Art/Source/characters_v2/ribbon/ribbon_chibi.png`
 - out: `Art/Source/characters_v2/ribbon/ribbon_tanuki.png`

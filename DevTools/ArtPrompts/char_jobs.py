@@ -20,6 +20,22 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # 表には出ているが、prompts_data にプロンプトが無い絵（データでは使っている）
 EXTRA = {
+    # 2026-12-17：水色と白だけで少し冷たいので、差し色を1つ足した案（本人「差し色足した案もあげておいて」）。
+    # ほかのヒロインの色（めあ＝ピンク、るん＝パステル水色、井上＝紺、なーちゃん＝黄色）とかぶらない、うすい紫にした
+    "ribbon": [
+        ("accent_normal", "差し色の案A：ヘアピンだけうすい紫（今の水色版は残す）", "normal",
+         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
+         "art style. Change only one small detail: the small hair clip above her ribbon becomes a soft lavender color "
+         "(a gentle pastel purple) and takes the shape of a small music note. Everything else, including the cyan hair "
+         "ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray "
+         "background."),
+        ("accent2_normal", "差し色の案B：ヘアピンと袖の音符をうすい紫", "normal",
+         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
+         "art style. Change only two small details to a soft lavender color (a gentle pastel purple): the small hair "
+         "clip above her ribbon becomes a lavender music-note-shaped clip, and the small music-note print on her hoodie "
+         "sleeve becomes lavender. Everything else, including the cyan hair ribbon, the cyan inner hair color and the "
+         "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
+    ],
     "inoue": [
         ("noglasses", "メガネなし（山場のあと・決勝）", "normal",
          "Edit the attached image. Keep the same character exactly: same face, hair, outfit, pose, framing, colors and "

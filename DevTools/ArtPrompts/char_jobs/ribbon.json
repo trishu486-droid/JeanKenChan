@@ -110,6 +110,28 @@
     "note": ""
   },
   {
+    "id": "ribbon_accent_normal",
+    "title": "差し色の案A：ヘアピンだけうすい紫（今の水色版は残す）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/ribbon/ribbon_accent_normal.png",
+    "old": "Assets/Art/Characters/ribbon/ribbon_accent_normal.png",
+    "prompt": "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only one small detail: the small hair clip above her ribbon becomes a soft lavender color (a gentle pastel purple) and takes the shape of a small music note. Everything else, including the cyan hair ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.",
+    "note": ""
+  },
+  {
+    "id": "ribbon_accent2_normal",
+    "title": "差し色の案B：ヘアピンと袖の音符をうすい紫",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/ribbon/ribbon_accent2_normal.png",
+    "old": "Assets/Art/Characters/ribbon/ribbon_accent2_normal.png",
+    "prompt": "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only two small details to a soft lavender color (a gentle pastel purple): the small hair clip above her ribbon becomes a lavender music-note-shaped clip, and the small music-note print on her hoodie sleeve becomes lavender. Everything else, including the cyan hair ribbon, the cyan inner hair color and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.",
+    "note": ""
+  },
+  {
     "id": "ribbon_staff_normal",
     "title": "店員の服：通常の立ち絵を貼って（staff_normal）",
     "refs": [
