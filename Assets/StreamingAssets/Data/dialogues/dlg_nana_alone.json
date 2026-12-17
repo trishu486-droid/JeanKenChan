@@ -55,7 +55,7 @@
       "id": "a10",
       "speaker": "nana",
       "expression": "angry",
-      "text": "じゃあ、あなたが教えてよ。人気者になる方法。",
+      "text": "じゃあ、お兄さんが教えてよ。人気者になる方法。",
       "choices": [
         {
           "text": "嫌だね",
@@ -130,6 +130,23 @@
       "id": "a14",
       "speaker": "nana",
       "text": "あたしのことは、なーちゃんでいいよ。",
+      "expression": "smile"
+    },
+    {
+      "id": "a14b",
+      "speaker": "nana",
+      "text": "で、お兄さんは？　名前。",
+      "expression": "normal"
+    },
+    {
+      "id": "a14c",
+      "speaker": "player",
+      "text": "{player}。"
+    },
+    {
+      "id": "a14d",
+      "speaker": "nana",
+      "text": "ふーん。じゃあ、{player}くんね。",
       "expression": "smile"
     },
     {

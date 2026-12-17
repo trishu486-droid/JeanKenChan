@@ -39,13 +39,13 @@
       "id": "a7",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "音符、もう一個付ける。BONBORI の分じゃなくて、おにーさんの分。"
+      "text": "音符、もう一個付ける。BONBORI の分じゃなくて、{player}の分。"
     },
     {
       "id": "a8",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "わたしは音ゲーで、おにーさんはジャンブレで。2人とも、ナンバーワン。"
+      "text": "わたしは音ゲーで、{player}はジャンブレで。2人とも、ナンバーワン。"
     },
     {
       "id": "a9",

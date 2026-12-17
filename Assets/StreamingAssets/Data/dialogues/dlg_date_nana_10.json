@@ -47,7 +47,7 @@
       "id": "n8",
       "speaker": "nana",
       "expression": "smile",
-      "text": "お兄さん、ペンライト売ってる。"
+      "text": "{player}くん、ペンライト売ってる。"
     },
     {
       "id": "n9",

@@ -18,7 +18,7 @@
       "id": "n3",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "タオル。",
+      "text": "はい、タオル。",
       "background": "inoue_entrance",
       "transition": "dash"
     },
@@ -42,7 +42,7 @@
       "id": "n7",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "なに。"
+      "text": "なに。じろじろ見て。"
     },
     {
       "id": "n8",

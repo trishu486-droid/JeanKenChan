@@ -91,7 +91,7 @@
       "id": "f6",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "黙っててごめん。あなたが「優勝して見返してやる」なんて言うから。"
+      "text": "黙っててごめん。{player}が「優勝して見返してやる」なんて言うから。"
     },
     {
       "id": "f7",
@@ -114,7 +114,7 @@
       "id": "f8",
       "speaker": "inoue",
       "expression": "smile",
-      "text": "あなたが王者に勝つの、見てた。最後の相手は、私。"
+      "text": "{player}が王者に勝つの、見てた。最後の相手は、私。"
     },
     {
       "id": "f8a",
@@ -139,7 +139,7 @@
       "id": "f8d",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "でも、あなたの手に付いてるのを見てたら、また好きになれた。ジャンブレも。……あなたも。",
+      "text": "でも、{player}の手に付いてるのを見てたら、また好きになれた。ジャンブレも。……あなたも。",
       "charmEquipped": "ab_mikiri"
     },
     {

@@ -46,7 +46,7 @@
       "id": "n8",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "……ひとつは、あなたの。"
+      "text": "……ひとつは、{player}の。"
     },
     {
       "id": "n9",

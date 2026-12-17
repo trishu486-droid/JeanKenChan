@@ -29,7 +29,7 @@
       "id": "n5",
       "speaker": "nana",
       "expression": "normal",
-      "text": "お兄さんも書いて。来年の夏、一緒に開けるの。"
+      "text": "{player}くんも書いて。来年の夏、一緒に開けるの。"
     },
     {
       "id": "n6",

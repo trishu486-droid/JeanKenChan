@@ -230,7 +230,7 @@
     {
       "id": "h19",
       "speaker": "nana",
-      "text": "あはは。むちゃくちゃだよ、お兄さん。",
+      "text": "あはは。むちゃくちゃだよ、{player}くん。",
       "expression": "hospital_tearsmile"
     },
     {

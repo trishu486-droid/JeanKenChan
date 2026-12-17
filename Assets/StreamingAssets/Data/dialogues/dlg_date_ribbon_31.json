@@ -114,7 +114,7 @@
       "id": "n21",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "うん。……今は、あなたと聞いてる。"
+      "text": "うん。……今は、{player}と聞いてる。"
     },
     {
       "id": "n22",

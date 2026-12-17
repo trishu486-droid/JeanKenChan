@@ -88,7 +88,7 @@
       "id": "r1",
       "speaker": "rui",
       "expression": "normal",
-      "text": "おつかれ。",
+      "text": "おつかれさま。かっこよかったよ。",
       "flagsRequired": [
         "couple_run"
       ]
@@ -114,7 +114,7 @@
       "id": "r4",
       "speaker": "rui",
       "expression": "blush",
-      "text": "今日は、僕が君のファン。ずっとペンライト振ってた。",
+      "text": "今日は、僕が{player}くんのファン。ずっとペンライト振ってた。",
       "flagsRequired": [
         "couple_run"
       ]
@@ -157,7 +157,7 @@
       "id": "b1",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "おにーさん。",
+      "text": "{player}。",
       "flagsRequired": [
         "couple_ribbon"
       ]
@@ -191,7 +191,7 @@
       "id": "b5",
       "speaker": "ribbon",
       "expression": "serious",
-      "text": "うん。おにーさんは勝ったから、次は、わたしの番。",
+      "text": "うん。{player}は勝ったから、次は、わたしの番。",
       "flagsRequired": [
         "couple_ribbon"
       ]

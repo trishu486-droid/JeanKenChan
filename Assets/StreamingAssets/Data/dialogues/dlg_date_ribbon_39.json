@@ -23,7 +23,7 @@
       "id": "n4",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "だから、左は、あなた。"
+      "text": "だから、左は、{player}。"
     },
     {
       "id": "n5",
