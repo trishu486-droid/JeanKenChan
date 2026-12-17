@@ -198,7 +198,7 @@ CHARACTERS = [
         color=("紺（差し色は深い緑）", "#24345E"), point="大きめの黒縁の伊達メガネ（変装）。山場の解決で外す",
         pos="her",
         pose=("facing the viewer with a cool, composed posture, one hand pushing up her glasses and the other holding "
-              "a notebook against her chest."),
+              "a paperback book in a plain navy bookstore cover with a deep forest-green ribbon bookmark against her chest."),
         body=("a pretty 20-year-old university student with a cool, dry personality who keeps people at arm's length, "
               "but is quietly cute. She is clearly an adult woman in her twenties, with a slender, womanly figure, long slim legs and a moderately full, natural bust in proportion to her body. Glossy straight black hair in a neat chin-length bob with soft bangs and a thin deep forest-green "
               "hairpin (her one green accent). Calm, sharp deep-blue eyes with long lashes that seem to read everything, and a faint, knowing "
@@ -1047,7 +1047,7 @@ KEY_CAST = (
 KEY_POSES = (
     "Each girl has a pose that fits her personality: Ribbon, cool and a little smug, flashing a V sign with her "
     "headphones around her neck; Mea, cheerful and sweet, making a heart shape with both hands; Run, a sparkling idol, "
-    "winking and pointing at the viewer; Inoue, standing slightly apart at the edge of the group, holding her notebook "
+    "winking and pointing at the viewer; Inoue, standing slightly apart at the edge of the group, holding her paperback book "
     "to her chest with a small, reserved smile; Nana, bursting with energy, jumping with one fist raised high like "
     "\"rock\" in rock-paper-scissors.")
 
@@ -1724,14 +1724,14 @@ HEROINE_POSES = {
     },
     # 井上：クールなゼミ仲間。ノートとメガネ、肩かけバッグ
     "inoue": {
-        "smile": "holding her notebook against her chest, a small, quiet smile",
-        "blush": "hiding the lower half of her face behind her notebook",
-        "angry": "snapping her notebook shut, arms crossed",
+        "smile": "holding her paperback book against her chest, a small, quiet smile",
+        "blush": "hiding the lower half of her face behind her paperback book",
+        "angry": "snapping her paperback book shut, arms crossed",
         "sad": "gripping the strap of her shoulder bag tightly with both hands, looking down",
         "surprised": "eyes wide behind her glasses, one hand raised to her chest, leaning back slightly",
         "serious": "pushing up her glasses with one finger, a sharp glint on the lenses",
         "troubled": "rubbing the back of her neck, looking off to the side",
-        "eyesclosed": "holding her notebook behind her back, head tilted",
+        "eyesclosed": "holding her paperback book behind her back, head tilted",
     },
     # なーちゃん：元気でジャンブレ好きの嘘つき。手で「グー・チョキ・パー」
     "nana": {

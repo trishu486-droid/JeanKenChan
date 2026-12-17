@@ -41,7 +41,7 @@ EXTRA = {
          "shoulder bag. Plain solid light gray background."),
         ("shy", "照れ（小さく照れる。メガネあり）", "normal",
          P.expression("her", "a small, shy smile, cheeks lightly flushed, glancing away"
-                      " || one hand lightly touching the hair at her ear, the other holding her notebook at her side"
+                      " || one hand lightly touching the hair at her ear, the other holding her paperback book (navy cover, green ribbon bookmark) at her side"
                       " || " + P.KEEP_DETAILS["inoue"])),
     ],
 }
