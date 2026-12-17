@@ -455,13 +455,13 @@ CHARACTERS = [
     ),
     dict(
         id="koyama", name="小山", full="小山 昴（こやま すばる）", age=32, role="攻略対象外・星見電機の若社長（宇宙人に洗脳されている。59日目に戦う）",
-        color=("濃紺と銀", "#1F2A44"), point="仕立てのいい濃紺のスーツと、襟の小さな星のピンバッジ",
+        color=("濃紺と銀", "#1F2A44"), point="ゆるいウェーブの紺色の髪と、仕立てのいい濃紺のスーツ、襟の小さな星のピンバッジ",
         pos="his",
         pose=("standing confidently with one hand in his trouser pocket, the other hand lightly adjusting his cuff so that "
               "a sleek black smartwatch shows on his wrist, giving the viewer a calm, charming smile."),
         body=("a cool, handsome 32-year-old elite young company president, the founder of a fast-growing local smartwatch "
-              "maker, like the stylish young CEO in a TV drama. Neatly styled glossy black hair with a clean side part and "
-              "a few loose strands over the forehead, sharp but gentle deep-indigo eyes, a clean-shaven, refined face. No "
+              "maker, like the stylish young CEO in a TV drama. Glossy dark navy-blue hair (clearly deep navy, not black), "
+              "in soft loose waves with a neat center part, ear-length, sharp but gentle deep-indigo eyes, a clean-shaven, refined face. No "
               "glasses. A perfectly tailored dark navy three-piece suit with a crisp white shirt and a slim silver-gray tie, "
               "a tiny silver star-shaped pin on his lapel (he loves stargazing), polished black leather shoes, and a sleek "
               "black smartwatch on his left wrist. Smart, charismatic and a little mysterious, but not evil-looking. "
@@ -489,11 +489,11 @@ CHARACTERS = [
     ),
     dict(
         id="kazumi", name="数見", full="数見 理（かずみ おさむ）", age=26, role="対戦相手・準決勝（手を「数える」理系の大学院生）",
-        color=("白と青緑", "#2E8B8B"), point="白衣と、手にしたタブレット",
+        color=("白と青緑", "#2E8B8B"), point="もじゃもじゃの青緑のくせっ毛と、白衣、手にしたタブレット",
         pos="his",
         pose="standing straight, holding a tablet in one hand and pushing his glasses up with the middle finger of the other hand, looking at the viewer calmly.",
         body=("a calm, analytical 26-year-old science graduate student who wins rock-paper-scissors with statistics. "
-              "Neat short dark hair with a slightly messy cowlick, sharp but tired teal eyes, thin rectangular "
+              "Messy, very curly short hair in a dark teal (deep blue-green, clearly not black and not bright green), fluffy and untamed, sharp but tired teal eyes, thin rectangular "
               "glasses. A white lab coat worn open over a dark teal turtleneck, gray slacks, and plain sneakers. "
               "A tablet in one hand whose screen shows only abstract bar graphs and dots (no text or numbers). "
               "Quiet and intelligent, a little cold but not evil. An original design, not resembling any famous "
@@ -521,7 +521,7 @@ CHARACTERS = [
         chibi=("the same swept-back black hair with a short low ponytail, the black suit with the wine-red waistcoat, "
                "the coat over his shoulders, and the loupe", "pa"),
         note=("めあの話の「ご主人様」。貴族気取りの日本の若い富豪（20代後半）。人もコレクションとして扱うが、犬にだけは"
-              "別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・黒髪の七三）と並べて"
+              "別人のように優しい（2026-12-07 本人）。ジャン王子（白と金・金髪）や小山（紺のスーツ・紺のウェーブ髪）と並べて"
               "見分けがつくか確かめる。暴力の場面は描かない。ちびキャラは山場のジャンブレの勝負で使う"),
     ),
     dict(
@@ -1879,11 +1879,11 @@ KEEP_DETAILS = {
                     "white striped T-shirt; navy shorts; small cat-face crossbody pouch; white sneakers"),
     "champion": ("slicked-back dark hair; sharp narrow golden eyes; thin scar on the chin; black track jacket with gold lines zipped "
                  "halfway; old athletic tape on the right wrist"),
-    "koyama": ("glossy black hair with a clean side part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white "
+    "koyama": ("glossy dark navy-blue hair in soft loose waves with a center part; deep-indigo eyes; no glasses; tailored dark navy three-piece suit; white "
                "shirt; slim silver-gray tie; tiny silver star lapel pin; sleek black smartwatch on his left wrist"),
     "prince": ("wavy platinum-blond hair; violet eyes; white double-breasted jacket with gold buttons, epaulettes and trim; pale pink "
                "scarf; white gloves; white boots; one red rose"),
-    "kazumi": "neat short dark hair with a cowlick; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
+    "kazumi": "messy, very curly short dark-teal hair; teal eyes; thin rectangular glasses; open white lab coat over a dark teal turtleneck; a tablet",
     "player": "jet-black hair with long, heavy bangs that completely cover his eyes (never show his eyes); open dark navy short-sleeve shirt over a white T-shirt; thin silver chain; black pants; white sneakers; chunky square deep-teal smartwatch on his left wrist with a glowing light-blue screen and two small amber buttons",
     "yankee": "tall glossy pompadour; thin eyebrows; toothpick in his mouth; open embroidered dark purple jacket over a white undershirt; baggy pants; sandals",
     "otaku": "messy hair under a mint-green bandana; round glasses; mint-green happi coat with star patterns; T-shirt with star and heart pin badges; cargo pants; backpack with posters; exactly one mint-green glow stick with a short black handle, always gripped in a closed fist by the handle, never held between the fingers",
