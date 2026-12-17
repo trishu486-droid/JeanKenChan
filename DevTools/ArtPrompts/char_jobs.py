@@ -35,6 +35,14 @@ EXTRA = {
          "clip above her ribbon becomes a lavender music-note-shaped clip, and the small music-note print on her hoodie "
          "sleeve becomes lavender. Everything else, including the cyan hair ribbon, the cyan inner hair color and the "
          "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
+        # 案Bは紫がうすく小さくて目立たなかった（2026-12-17）。顔の近くで形も大きい、髪のリボンを濃いめの紫にする
+        ("accent3_normal", "差し色の案C：髪のリボンを濃いめの紫（いちばん目立つ）", "normal",
+         "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and "
+         "art style. Change only the color of the thin ribbon tied in a small bow on one side of her hair: make it a "
+         "clear, medium violet purple (richer and more saturated than lavender, clearly purple at a glance, not pink, "
+         "not blue). Make the bow slightly bigger so it stands out next to her face, with its two short tails hanging "
+         "down. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones and the "
+         "sky-blue hoodie, stays exactly as it is. Plain solid light gray background."),
     ],
     "inoue": [
         ("noglasses", "メガネなし（山場のあと・決勝）", "normal",

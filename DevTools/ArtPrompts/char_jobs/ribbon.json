@@ -132,6 +132,17 @@
     "note": ""
   },
   {
+    "id": "ribbon_accent3_normal",
+    "title": "差し色の案C：髪のリボンを濃いめの紫（いちばん目立つ）",
+    "refs": [
+      "Art/Source/characters_v2/ribbon/ribbon_normal.png"
+    ],
+    "out": "Art/Source/characters_v2/ribbon/ribbon_accent3_normal.png",
+    "old": "Assets/Art/Characters/ribbon/ribbon_accent3_normal.png",
+    "prompt": "Edit the attached image. Keep everything exactly the same: same face, hair, outfit, pose, framing, colors and art style. Change only the color of the thin ribbon tied in a small bow on one side of her hair: make it a clear, medium violet purple (richer and more saturated than lavender, clearly purple at a glance, not pink, not blue). Make the bow slightly bigger so it stands out next to her face, with its two short tails hanging down. Everything else, including the cyan hair clip, the cyan inner hair color, the white headphones and the sky-blue hoodie, stays exactly as it is. Plain solid light gray background.",
+    "note": ""
+  },
+  {
     "id": "ribbon_staff_normal",
     "title": "店員の服：通常の立ち絵を貼って（staff_normal）",
     "refs": [
