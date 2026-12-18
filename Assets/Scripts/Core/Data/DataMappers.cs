@@ -340,6 +340,7 @@ namespace JeanKenChan.Core.Data
                 Timing = ParseTiming(JsonFields.OptionalString(json, "timing", itemPath), itemPath),
                 EndsDay = JsonFields.OptionalBool(json, "endsDay", itemPath),
                 FollowUpBattleId = JsonFields.OptionalString(json, "followUpBattle", itemPath),
+                WinFollowUpBattleId = JsonFields.OptionalString(json, "winFollowUpBattle", itemPath),
                 Weekdays = ParseWeekdays(JsonFields.StringList(json, "weekdays", itemPath), itemPath),
                 DayMin = JsonFields.OptionalInt(json, "dayMin", itemPath, 1),
                 DayMax = JsonFields.OptionalInt(json, "dayMax", itemPath, int.MaxValue),

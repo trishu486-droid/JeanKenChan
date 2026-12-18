@@ -2,29 +2,29 @@
   "id": "dlg_touge_koyama",
   "nodes": [
     {
-      "id": "k1",
+      "id": "h1",
       "speaker": "player",
-      "text": "明日が決勝。光るなら、今夜しかない。",
-      "background": "touge"
+      "text": "土曜の夜。インタビューで、小山社長が「峠に行く」って言ってた日だ。",
+      "background": "room_night"
     },
     {
-      "id": "k2",
+      "id": "h2",
       "speaker": "player",
-      "text": "……光った。山のてっぺんだ。"
+      "text": "明日はもう決勝。確かめるなら、今夜しかない。"
     },
     {
-      "id": "k3",
+      "id": "h3",
       "speaker": "player",
-      "text": "登山道に、誰か入っていく。あのスーツ、小山社長か。"
+      "text": "星見電機の本社は、デンキ街の奥だったな。出てくるところから、つけてみるか。"
     },
     {
       "id": "c1",
       "speaker": "player",
-      "text": "1人で追うか。それとも、誰か呼ぶか。",
+      "text": "1人で行くか。それとも、誰か呼ぶか。",
       "choices": [
         {
           "text": "あきを呼ぶ",
-          "next": "pa1",
+          "next": "pa2",
           "flagsRequired": [
             "aki_match_done"
           ],
@@ -37,7 +37,7 @@
         },
         {
           "text": "しゃるを呼ぶ",
-          "next": "pb1",
+          "next": "pb2",
           "flagsRequired": [
             "shal_cafe_reopen"
           ],
@@ -50,7 +50,7 @@
         },
         {
           "text": "エドガーさんを呼ぶ",
-          "next": "pc1",
+          "next": "pc2",
           "flagsRequired": [
             "edgar_robo5"
           ],
@@ -63,7 +63,7 @@
         },
         {
           "text": "フライを呼ぶ",
-          "next": "pd1",
+          "next": "pd2",
           "flagsRequired": [
             "fly_side5"
           ],
@@ -76,7 +76,7 @@
         },
         {
           "text": "めあを呼ぶ",
-          "next": "pm1",
+          "next": "pm2",
           "flagsRequired": [
             "couple_mea"
           ],
@@ -89,7 +89,7 @@
         },
         {
           "text": "るいを呼ぶ",
-          "next": "pr1",
+          "next": "pr2",
           "flagsRequired": [
             "couple_run"
           ],
@@ -102,13 +102,39 @@
         },
         {
           "text": "りぼんを呼ぶ",
-          "next": "pn1",
+          "next": "pn2",
           "flagsRequired": [
             "couple_ribbon"
           ],
           "effects": {
             "setFlags": [
               "touge_with_ribbon",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "井上を呼ぶ",
+          "next": "pi2",
+          "flagsRequired": [
+            "inoue_finals"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_inoue",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "なーちゃんを呼ぶ",
+          "next": "pz2",
+          "flagsRequired": [
+            "couple_nana"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_nana",
               "touge_with_partner"
             ]
           }
@@ -128,15 +154,22 @@
       "text": "（巻きこむ話じゃない。1人で行こう）"
     },
     {
-      "id": "t1",
+      "id": "o2",
       "speaker": "player",
-      "text": "いた。登山道の上のほう、スーツの背中。"
+      "text": "本社の前。ビルの明かり、まだついてる。",
+      "background": "denkigai_night",
+      "transition": "dash"
+    },
+    {
+      "id": "t0",
+      "speaker": "player",
+      "text": "……出てきた。小山社長だ。"
     },
     {
       "id": "t1a",
       "speaker": "aki",
       "expression": "serious",
-      "text": "懐中電灯、消せ。気づかれる。",
+      "text": "あれか。顔、上げんなよ。目が合う。",
       "flagsRequired": [
         "touge_with_aki"
       ]
@@ -145,7 +178,7 @@
       "id": "t1b",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "……ほんとに、社長だ。",
+      "text": "……ほんとに、社長だ。テレビのときと同じスーツ。",
       "flagsRequired": [
         "touge_with_shal"
       ]
@@ -163,7 +196,7 @@
       "id": "t1d",
       "speaker": "fly",
       "expression": "normal",
-      "text": "この道なら、おれのほうが詳しい。こっちだ。",
+      "text": "人ごみにまぎれろ。尾行はな、近すぎても遠すぎてもダメなんだ。",
       "flagsRequired": [
         "touge_with_fly"
       ]
@@ -172,7 +205,7 @@
       "id": "t1m",
       "speaker": "mea",
       "expression": "casual_troubled",
-      "text": "暗いね。……お兄さん、袖、つかんでていい？",
+      "text": "お兄さん。……袖、つかんでていい？",
       "flagsRequired": [
         "touge_with_mea"
       ]
@@ -181,7 +214,7 @@
       "id": "t1r",
       "speaker": "rui",
       "expression": "normal",
-      "text": "静かに、だよね。ライブの前の、舞台そでみたい。",
+      "text": "顔、伏せててね。こういうの、ちょっと慣れてるんだ。",
       "flagsRequired": [
         "touge_with_rui"
       ]
@@ -190,15 +223,33 @@
       "id": "t1n",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "しっ。……足音、2つ。わたしたちと、あの人。",
+      "text": "しっ。……足、速い。あの人。",
       "flagsRequired": [
         "touge_with_ribbon"
       ]
     },
     {
-      "id": "t2",
+      "id": "t1i",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "あの人、テレビで見た顔。星見電機の社長でしょ。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "t1z",
+      "speaker": "nana",
+      "expression": "serious",
+      "text": "あのスーツの人？　……歩き方、なんか変だよ。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
+      "id": "t1x",
       "speaker": "player",
-      "text": "（ライトもつけないで歩いてる。この暗さで、道が見えてるのか）"
+      "text": "タクシーにも乗らない。歩いて、郊外のほうへ向かってる。"
     },
     {
       "id": "t3",
@@ -224,7 +275,7 @@
       "id": "t4b",
       "speaker": "shal",
       "expression": "sad",
-      "text": "まわり、誰もいませんよね。",
+      "text": "まわりに、誰もいませんよね。",
       "flagsRequired": [
         "touge_with_shal"
       ]
@@ -242,7 +293,7 @@
       "id": "t4d",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "望遠鏡のぞいてたときと、声がちがう。",
+      "text": "峠で望遠鏡のぞいてたときと、声がちがう。",
       "flagsRequired": [
         "touge_with_fly"
       ]
@@ -275,6 +326,24 @@
       ]
     },
     {
+      "id": "t4i",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "相づちが「はい」しかない。会話じゃなくて、言われたことを聞いてるだけ。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "t4z",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "病院の夜中の廊下で、ああいう声、聞いたことある。寝言みたいな。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "t5",
       "speaker": "koyama",
       "expression": "normal",
@@ -284,6 +353,18 @@
       "id": "t6",
       "speaker": "player",
       "text": "正午。決勝が始まる時間だ。"
+    },
+    {
+      "id": "t7",
+      "speaker": "player",
+      "text": "峠の登山道に入った。ライトもつけないで、この暗さを登っていく。",
+      "background": "touge",
+      "transition": "dash"
+    },
+    {
+      "id": "k2",
+      "speaker": "player",
+      "text": "……光った。山のてっぺんだ。"
     },
     {
       "id": "t6t",
@@ -298,7 +379,7 @@
       "id": "k5",
       "speaker": "koyama",
       "expression": "normal",
-      "text": "来ましたか。ふもとから、ずっとついてきていましたね。"
+      "text": "来ましたか。町から、ずっとついてきていましたね。"
     },
     {
       "id": "k6",
@@ -470,6 +551,51 @@
       ]
     },
     {
+      "id": "k13i",
+      "speaker": "inoue",
+      "expression": "angry",
+      "text": "決勝の正午。……会場の全員が、読まれる側になるってこと。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "k13i2",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "ええ。決勝の舞台に立つ、お2人も。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "k13i3",
+      "speaker": "inoue",
+      "expression": "troubled",
+      "text": "…………。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "k13z",
+      "speaker": "nana",
+      "expression": "angry",
+      "text": "明日、病室のみんなで決勝見るんだよ。あたし、テレビの前の場所取りまでしてるのに。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
+      "id": "k13z2",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "いい席ですね。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "k14",
       "speaker": "player",
       "text": "ふざけんな。そんなの、もうジャンブレじゃない。"
@@ -578,20 +704,36 @@
       ]
     },
     {
+      "id": "k19i",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "{player}。手加減、しないで。明日の分まで取っておく必要、ないから。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "k19z",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "{player}くん。実質世界チャンピオンが、見てるからね。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "k20",
       "speaker": "player",
       "text": "やるしかない。",
       "end": true
     },
     {
-      "id": "pa1",
-      "timePass": true
-    },
-    {
       "id": "pa2",
       "speaker": "aki",
       "expression": "sweat",
-      "text": "はあ、来たぞ。夜中に峠に呼び出すとか、正気か。"
+      "text": "来たぞ。土曜の夜に男を呼び出すとか、どういう用だよ。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pa3",
@@ -614,17 +756,15 @@
       "speaker": "aki",
       "expression": "grin",
       "text": "俺は覚えてる。で、どこだ。",
-      "next": "t1"
-    },
-    {
-      "id": "pb1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pb2",
       "speaker": "shal",
       "expression": "surprised",
-      "text": "お兄さん！　お店のシャッター下ろして、そのまま走ってきました。"
+      "text": "お兄さん！　お店のシャッター下ろして、そのまま走ってきました。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pb3",
@@ -653,17 +793,15 @@
       "speaker": "shal",
       "expression": "smile",
       "text": "配信は、しませんからね。今日は、ただのしゃるです。",
-      "next": "t1"
-    },
-    {
-      "id": "pc1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pc2",
       "speaker": "edgar",
       "expression": "normal",
-      "text": "お待たせネ。車、ふもとに置いてきたヨ。"
+      "text": "お待たせネ。お店、早じまいしてきたヨ。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pc3",
@@ -692,28 +830,26 @@
       "speaker": "edgar",
       "expression": "happy",
       "text": "ドライバーは、いつもポケットネ。",
-      "next": "t1"
-    },
-    {
-      "id": "pd1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pd2",
       "speaker": "fly",
       "expression": "normal",
-      "text": "よう。ちょうどふもとのコンビニにいた。お前から呼ぶなんて、珍しいな。"
+      "text": "よう。今夜は峠に行くつもりだったんだ。お前から呼ぶなんて、珍しいな。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pd3",
       "speaker": "player",
-      "text": "山のてっぺん、また光った。"
+      "text": "今夜、山が光るかもしれない。"
     },
     {
       "id": "pd4",
       "speaker": "fly",
       "expression": "sweat",
-      "text": "見えてた。……あの夜と、同じ色だ。"
+      "text": "……あのスーツの男が、関係あんのか。"
     },
     {
       "id": "pd5",
@@ -725,17 +861,15 @@
       "speaker": "fly",
       "expression": "smirk",
       "text": "誰が逃げたって？　まあ、いざとなったら、お前の逃げ足もあるしな。",
-      "next": "t1"
-    },
-    {
-      "id": "pm1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pm2",
       "speaker": "mea",
       "expression": "casual_surprised",
-      "text": "お兄さん！　タクシー、峠の下までしか来てくれなかった。"
+      "text": "お兄さん！　お店、早上がりさせてもらった。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pm3",
@@ -764,17 +898,15 @@
       "speaker": "mea",
       "expression": "casual_smile",
       "text": "うん。となりにいるって、言ったでしょ。",
-      "next": "t1"
-    },
-    {
-      "id": "pr1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pr2",
       "speaker": "rui",
       "expression": "normal",
-      "text": "お待たせ。帽子かぶってきたけど、夜の山なら、いらなかったかな。"
+      "text": "お待たせ。帽子、かぶってきた。夜でも、デンキ街は人が多いから。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pr3",
@@ -797,17 +929,15 @@
       "speaker": "rui",
       "expression": "normal",
       "text": "うん。じゃあ、歩きながら聞くね。",
-      "next": "t1"
-    },
-    {
-      "id": "pn1",
-      "timePass": true
+      "next": "t0"
     },
     {
       "id": "pn2",
       "speaker": "ribbon",
       "expression": "normal",
-      "text": "来た。"
+      "text": "来た。",
+      "background": "denkigai_night",
+      "transition": "dash"
     },
     {
       "id": "pn3",
@@ -830,7 +960,69 @@
       "speaker": "ribbon",
       "expression": "serious",
       "text": "聞く。歩きながら。",
-      "next": "t1"
+      "next": "t0"
+    },
+    {
+      "id": "pi2",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "夜の10時に呼び出し。課題の締め切りより急ぎの用？",
+      "background": "denkigai_night",
+      "transition": "dash"
+    },
+    {
+      "id": "pi3",
+      "speaker": "player",
+      "text": "悪い。どうしても確かめたいことがある。"
+    },
+    {
+      "id": "pi4",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "明日、決勝でしょ。寝てなくていいの。"
+    },
+    {
+      "id": "pi5",
+      "speaker": "player",
+      "text": "寝られる気がしない。"
+    },
+    {
+      "id": "pi6",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "……そ。じゃあ付き合う。見張りがいたほうが、早く帰るでしょ。それだけ。",
+      "next": "t0"
+    },
+    {
+      "id": "pz2",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "{player}くん！　外出許可、夜の10時まで取ってきた。",
+      "background": "denkigai_night",
+      "transition": "dash"
+    },
+    {
+      "id": "pz3",
+      "speaker": "player",
+      "text": "大丈夫なのか、夜に。"
+    },
+    {
+      "id": "pz4",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "看護師さんには、星を見に行くって言った。嘘じゃないでしょ。"
+    },
+    {
+      "id": "pz5",
+      "speaker": "player",
+      "text": "……まあ、山には行くけど。"
+    },
+    {
+      "id": "pz6",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "ほら、本当になった。",
+      "next": "t0"
     }
   ]
 }

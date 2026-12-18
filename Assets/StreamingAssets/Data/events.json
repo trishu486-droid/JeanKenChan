@@ -774,7 +774,8 @@
     "effects": {
       "setFlags": [
         "semi_done",
-        "inoue_finals"
+        "inoue_finals",
+        "touge_partner_ok"
       ],
       "stamina": -20
     },
@@ -1639,7 +1640,7 @@
   {
     "id": "ev_touge_koyama",
     "type": "story",
-    "place": "touge",
+    "timing": "after",
     "dayMin": 59,
     "dayMax": 59,
     "conditions": {
@@ -1670,7 +1671,8 @@
     },
     "effects": {
       "stamina": -10
-    }
+    },
+    "winFollowUpBattle": "ev_alien_invasion"
   },
   {
     "id": "ev_alien_invasion",
@@ -4107,7 +4109,8 @@
     "effects": {
       "setFlags": [
         "couple_nana",
-        "nana_champion"
+        "nana_champion",
+        "touge_partner_ok"
       ],
       "affection": {
         "nana": 10

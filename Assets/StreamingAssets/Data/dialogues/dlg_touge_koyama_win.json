@@ -98,6 +98,24 @@
       "flagsRequired": [
         "touge_with_ribbon"
       ]
+    },
+    {
+      "id": "w5i",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "何、あれ。……説明は、あとで全部して。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "w5z",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "宇宙人？　ほんとに？　……今度こそ、誰も信じてくれないやつだ。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
     }
   ]
 }
