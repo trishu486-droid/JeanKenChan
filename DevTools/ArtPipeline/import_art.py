@@ -15,6 +15,7 @@ manifest.json の形:
 
 - 元の画像が Art/Source/ の中にあるとき（characters_v2 など）は、そのまま使ってコピーしない
 - 元の画像は Art/Source/ に残す（作り直すときのため。Unity には読み込ませない）
+- 元の画像がはじめから透明な背景（四すみが透明な PNG）なら、切り抜かずにそのまま使う（2026-12-18 からの絵はこれ）
 - キャラは灰色の背景を透明にして Assets/Art/Characters/<id>/<id>_normal.png に置く（画像の大きさはそのまま）
 - 背景は PNG にして Assets/Art/Backgrounds/<id>.png に置く
 - 画面イメージ（見た目の参考）は Art/Concept/ に置く
@@ -122,7 +123,25 @@ def keep_source(src, keep):
     shutil.copyfile(src, keep)
 
 
+def already_transparent(src):
+    """はじめから背景が透明な PNG（四すみが透明）なら、そのアルファを使う（切り抜かない）。"""
+    img = Image.open(src)
+    if img.mode != "RGBA":
+        return None
+    a = np.asarray(img)[..., 3]
+    if max(a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]) > 0:
+        return None
+    # 不透明のところが 254 などで止まっている絵があるので、ほぼ不透明は 255 にする
+    a = np.where(a >= 250, 255, a).astype(np.uint8)
+    out = np.asarray(img).copy()
+    out[..., 3] = a
+    return Image.fromarray(out, "RGBA")
+
+
 def char_cutout(manifest, cid, src, name="normal"):
+    done = already_transparent(src)
+    if done is not None:
+        return done
     """keepEnclosed にはキャラ（ribbon）・差分の名前（tanuki）・その2つ（ribbon_chibi）のどれでも書ける。
     enclosedMinArea でキャラごとに、消すすき間の大きさの下限を変えられる（白い髪やフリルに穴があくとき大きくする）。"""
     keys = {cid, name, cid + "_" + name}
