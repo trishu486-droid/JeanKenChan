@@ -8,6 +8,11 @@
       "background": "denkigai_night"
     },
     {
+      "id": "i1b",
+      "speaker": "crowd",
+      "text": "あ、しゃるくんだ。また出てる。"
+    },
+    {
       "id": "i2",
       "speaker": "shal",
       "expression": "smile",
@@ -17,7 +22,19 @@
       "id": "i3",
       "speaker": "koyama",
       "expression": "smile",
-      "text": "ジャケッチは、皆さんの手をつなぐ時計です。決勝の日には、もっと良くなりますよ。"
+      "text": "どうも。ジャケッチは、皆さんの手をつなぐ時計です。決勝の日には、もっと良くなりますよ。"
+    },
+    {
+      "id": "i3b",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "『もっと良く、っていうのは？』"
+    },
+    {
+      "id": "i3c",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "それは、当日のお楽しみです。"
     },
     {
       "id": "i4",
@@ -32,9 +49,31 @@
       "text": "星を見ています。土曜の夜は、今でも峠に。"
     },
     {
+      "id": "i5b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "『峠！　夜の山って、ぼく、こわくて無理です〜』"
+    },
+    {
+      "id": "i5c",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "慣れれば、静かでいい所ですよ。誰にも邪魔されない。"
+    },
+    {
+      "id": "i5d",
+      "speaker": "crowd",
+      "text": "ねえ、あの社長、かっこよくない？"
+    },
+    {
       "id": "i6",
       "speaker": "player",
-      "text": "へえ。あんなイケてる社長なのに、地味な趣味だな。",
+      "text": "へえ。あんなイケてる社長なのに、地味な趣味だな。"
+    },
+    {
+      "id": "i7",
+      "speaker": "player",
+      "text": "決勝の日に、新しいモデルでも出すのかな。",
       "end": true
     }
   ]

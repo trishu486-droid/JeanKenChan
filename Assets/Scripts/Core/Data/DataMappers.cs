@@ -857,6 +857,8 @@ namespace JeanKenChan.Core.Data
                         Text = JsonFields.RequiredString(choiceJson, "text", itemPath),
                         Next = JsonFields.OptionalString(choiceJson, "next", itemPath),
                         Effects = Effects(JsonFields.ObjectMember(choiceJson, "effects", itemPath), itemPath),
+                        FlagsRequired = JsonFields.StringList(choiceJson, "flagsRequired", itemPath),
+                        FlagsForbidden = JsonFields.StringList(choiceJson, "flagsForbidden", itemPath),
                     });
                 }
 

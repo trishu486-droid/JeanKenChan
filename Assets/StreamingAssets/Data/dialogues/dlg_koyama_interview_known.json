@@ -25,6 +25,18 @@
       "text": "ジャケッチは、皆さんの手をつなぐ時計です。決勝の日には、もっと良くなりますよ。"
     },
     {
+      "id": "i5b",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "『もっと良く、っていうのは？』"
+    },
+    {
+      "id": "i5c",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "それは、当日のお楽しみです。"
+    },
+    {
       "id": "i6",
       "speaker": "shal",
       "expression": "normal",
@@ -35,6 +47,16 @@
       "speaker": "koyama",
       "expression": "normal",
       "text": "星を見ています。土曜の夜は、今でも峠に。あそこは、よく見えますから。"
+    },
+    {
+      "id": "i7b",
+      "speaker": "player",
+      "text": "光る物は見てない、って言ってたのに。"
+    },
+    {
+      "id": "i7c",
+      "speaker": "crowd",
+      "text": "ねえ、あの社長、かっこよくない？"
     },
     {
       "id": "i8",

@@ -9,6 +9,17 @@
       "text": "着いたぞ。市民体育館。ここが予選の会場だ。"
     },
     {
+      "id": "q1b",
+      "speaker": "player",
+      "text": "思ってたより、人が多いな。"
+    },
+    {
+      "id": "q1c",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "町じゅうから集まってるからな。半分は、記念に出てるだけのやつだ。"
+    },
+    {
       "id": "q2",
       "speaker": "aki",
       "expression": "serious",
@@ -37,16 +48,61 @@
       "text": "夏休みの前の晩に、絡んできたやつだろ。"
     },
     {
+      "id": "q6b",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "絡んできた、じゃねえ。お前がぶつかってきたんだよ。"
+    },
+    {
+      "id": "q6c",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "酔ってたからな、こいつ。"
+    },
+    {
+      "id": "q6d",
+      "speaker": "player",
+      "text": "お前も横で笑ってただろ。"
+    },
+    {
       "id": "q7",
       "speaker": "yankee",
       "expression": "angry",
       "text": "あの日から、毎日鍛えてきたんだよ。お前にだけは、二度と負けねえ。"
     },
     {
-      "id": "q8",
+      "id": "q7b",
       "speaker": "yankee",
       "expression": "grin",
-      "text": "予選の決勝まで、上がってこい。逃げんなよ。",
+      "text": "手のひら見ろ。マメだらけだろ。"
+    },
+    {
+      "id": "q7c",
+      "speaker": "player",
+      "text": "じゃんけんで、マメってできるのか。"
+    },
+    {
+      "id": "q7d",
+      "speaker": "yankee",
+      "expression": "angry",
+      "text": "できるんだよ！"
+    },
+    {
+      "id": "q8",
+      "speaker": "yankee",
+      "expression": "normal",
+      "text": "予選の決勝まで、上がってこい。逃げんなよ。"
+    },
+    {
+      "id": "q9",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "なんだかんだ、ずっとお前のこと気にしてたんだな。"
+    },
+    {
+      "id": "q10",
+      "speaker": "player",
+      "text": "うれしくないな、それ。",
       "end": true
     }
   ]

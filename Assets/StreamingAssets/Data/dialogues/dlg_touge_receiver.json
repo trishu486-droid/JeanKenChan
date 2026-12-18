@@ -25,7 +25,64 @@
     {
       "id": "c5",
       "speaker": "player",
-      "text": "組みかけで、半分止まってる。根元に、たぬきの毛が一本。",
+      "text": "組みかけで、半分止まってる。根元に、たぬきの毛が一本。"
+    },
+    {
+      "id": "c6",
+      "speaker": "player",
+      "text": "エドガーさんに、かけてみるか。",
+      "call": "edgar"
+    },
+    {
+      "id": "c7",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "もしもし。……峠？　何か見つけたノ？"
+    },
+    {
+      "id": "c8",
+      "speaker": "player",
+      "text": "草むらに、組みかけのアンテナがあります。増幅器、針金で巻いてあるやつ。"
+    },
+    {
+      "id": "c9",
+      "speaker": "edgar",
+      "expression": "sad",
+      "text": "それ、ワタシのネ。巻き方で分かるヨ。"
+    },
+    {
+      "id": "c10",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "触らないで。止まってるなら、まだ完成してない。"
+    },
+    {
+      "id": "c11",
+      "speaker": "player",
+      "text": "壊したほうがよくないですか。"
+    },
+    {
+      "id": "c12",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "壊したら、組んだ人が気づくネ。別の所で組みなおすだけヨ。"
+    },
+    {
+      "id": "c13",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "誰が来るか、見るほうがいい。……でも、1人で張りこむのはダメ。"
+    },
+    {
+      "id": "c14",
+      "speaker": "player",
+      "text": "分かりました。今日は帰ります。"
+    },
+    {
+      "id": "c15",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "うん。帰り道、足もと気をつけてネ。",
       "end": true
     }
   ]

@@ -168,7 +168,68 @@ namespace JeanKenChan.Core.Dialogue
                 node = NextOf(node, node.Next);
             }
 
-            return node;
+            return node == null ? null : WithVisibleChoices(node);
+        }
+
+        /// <summary>
+        /// 条件つきの選択肢（2026-12-18）のうち、今出せるものだけを残した写しを返す。
+        /// 条件つきの選択肢が無ければ、そのままのノードを返す。
+        /// </summary>
+        private DialogueNode WithVisibleChoices(DialogueNode node)
+        {
+            if (!node.HasChoices)
+            {
+                return node;
+            }
+
+            var any = false;
+            foreach (var choice in node.Choices)
+            {
+                any |= choice.HasConditions;
+            }
+
+            if (!any)
+            {
+                return node;
+            }
+
+            var visible = new List<DialogueChoice>();
+            foreach (var choice in node.Choices)
+            {
+                if (IsVisible(choice.FlagsRequired, choice.FlagsForbidden))
+                {
+                    visible.Add(choice);
+                }
+            }
+
+            return node.WithChoices(visible);
+        }
+
+        private bool IsVisible(IReadOnlyList<string> required, IReadOnlyList<string> forbidden)
+        {
+            if (required != null)
+            {
+                foreach (var flag in required)
+                {
+                    if (!_progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (forbidden != null)
+            {
+                foreach (var flag in forbidden)
+                {
+                    if (_progress.Flags.Contains(flag))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         private bool IsVisible(DialogueNode node)
@@ -201,6 +262,12 @@ namespace JeanKenChan.Core.Dialogue
             }
 
             if (node.CharmNotEquipped != null && _progress.EquippedAbilityId == node.CharmNotEquipped)
+            {
+                return false;
+            }
+
+            // 選択肢が条件で全部消えるノードは、出さずに飛ばす（2026-12-18）
+            if (node.HasChoices && WithVisibleChoices(node).Choices.Count == 0)
             {
                 return false;
             }

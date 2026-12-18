@@ -60,10 +60,157 @@
       ]
     },
     {
+      "id": "f1b",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "見ろよ、客席。駅前カップの町内会の人たちまで来てる。"
+    },
+    {
+      "id": "f1c",
+      "speaker": "player",
+      "text": "あの手書きの横断幕、持ってきてる。"
+    },
+    {
+      "id": "f1d",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "『がんばれ　駅前代表』だってよ。いつの間に代表になったんだ、お前。"
+    },
+    {
+      "id": "fe1",
+      "speaker": "player",
+      "text": "客席に、エドガーさん。ロボまで連れてきてる。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "ff1",
+      "speaker": "player",
+      "text": "いちばん後ろの立ち見に、フライ。……あいつ、寝てないな。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "fs1",
+      "speaker": "player",
+      "text": "実況席、しゃるだ。目の下、真っ黒じゃないか。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "fs2",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "寝てないのは、お兄さんもでしょ。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "x1",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "そういや、ジャケッチの一斉アップデート、急に中止になったってよ。会社のほうで、なんかあったらしい。",
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "x2",
+      "speaker": "player",
+      "text": "……へえ。",
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "x3",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "なんだよ、その顔。",
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "x4",
+      "speaker": "player",
+      "text": "寝不足なだけだ。",
+      "flagsRequired": [
+        "alien_defeated"
+      ],
+      "flagsForbidden": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "y1",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "昨日の夜のこと、まだ夢みたいだわ。",
+      "flagsRequired": [
+        "alien_defeated",
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "y2",
+      "speaker": "player",
+      "text": "誰にも言うなよ。",
+      "flagsRequired": [
+        "alien_defeated",
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "y3",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "言っても、誰も信じねえよ。",
+      "flagsRequired": [
+        "alien_defeated",
+        "touge_with_aki"
+      ]
+    },
+    {
       "id": "s2",
       "speaker": "aki",
       "expression": "smile",
       "text": "ま、ここまで来たんだ。楽しんでこい。"
+    },
+    {
+      "id": "s2b",
+      "speaker": "player",
+      "text": "あき。"
+    },
+    {
+      "id": "s2c",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "なんだよ。"
+    },
+    {
+      "id": "s2d",
+      "speaker": "player",
+      "text": "あの夜、大会に誘ってくれて、ありがとな。"
+    },
+    {
+      "id": "s2e",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "やめろ。そういうのは、勝ってから言え。"
     },
     {
       "id": "c1",
@@ -81,9 +228,21 @@
       "text": "ここまで来たか。だが、ジャンブレは運じゃない。"
     },
     {
+      "id": "f2b",
+      "speaker": "champion",
+      "expression": "cold",
+      "text": "この10年、俺の手を読めたやつはいない。"
+    },
+    {
       "id": "f3",
       "speaker": "player",
-      "text": "知ってる。この夏で、いやというほど。",
+      "text": "知ってる。この夏で、いやというほど。"
+    },
+    {
+      "id": "f3b",
+      "speaker": "champion",
+      "expression": "calm",
+      "text": "なら、いい。始めよう。",
       "end": true
     }
   ]

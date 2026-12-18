@@ -10,33 +10,310 @@
     {
       "id": "k2",
       "speaker": "player",
-      "text": "っ。光った。山のてっぺんだ。"
+      "text": "……光った。山のてっぺんだ。"
     },
     {
       "id": "k3",
       "speaker": "player",
-      "text": "誰か、上っていく。スーツ、小山社長？"
+      "text": "登山道に、誰か入っていく。あのスーツ、小山社長か。"
     },
     {
-      "id": "k3t",
+      "id": "c1",
+      "speaker": "player",
+      "text": "1人で追うか。それとも、誰か呼ぶか。",
+      "choices": [
+        {
+          "text": "あきを呼ぶ",
+          "next": "pa1",
+          "flagsRequired": [
+            "aki_match_done"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_aki",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "しゃるを呼ぶ",
+          "next": "pb1",
+          "flagsRequired": [
+            "shal_cafe_reopen"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_shal",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "エドガーさんを呼ぶ",
+          "next": "pc1",
+          "flagsRequired": [
+            "edgar_robo5"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_edgar",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "フライを呼ぶ",
+          "next": "pd1",
+          "flagsRequired": [
+            "fly_side5"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_fly",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "めあを呼ぶ",
+          "next": "pm1",
+          "flagsRequired": [
+            "couple_mea"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_mea",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "るいを呼ぶ",
+          "next": "pr1",
+          "flagsRequired": [
+            "couple_run"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_rui",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "りぼんを呼ぶ",
+          "next": "pn1",
+          "flagsRequired": [
+            "couple_ribbon"
+          ],
+          "effects": {
+            "setFlags": [
+              "touge_with_ribbon",
+              "touge_with_partner"
+            ]
+          }
+        },
+        {
+          "text": "1人で行く",
+          "next": "o1",
+          "flagsRequired": [
+            "touge_partner_ok"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "speaker": "player",
+      "text": "（巻きこむ話じゃない。1人で行こう）"
+    },
+    {
+      "id": "t1",
+      "speaker": "player",
+      "text": "いた。登山道の上のほう、スーツの背中。"
+    },
+    {
+      "id": "t1a",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "懐中電灯、消せ。気づかれる。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "t1b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "……ほんとに、社長だ。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "t1c",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "足音、立てないでネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "t1d",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "この道なら、おれのほうが詳しい。こっちだ。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "t1m",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "暗いね。……お兄さん、袖、つかんでていい？",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "t1r",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "静かに、だよね。ライブの前の、舞台そでみたい。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "t1n",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "しっ。……足音、2つ。わたしたちと、あの人。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "player",
+      "text": "（ライトもつけないで歩いてる。この暗さで、道が見えてるのか）"
+    },
+    {
+      "id": "t3",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "……はい。……はい。予定どおりです。"
+    },
+    {
+      "id": "t4",
+      "speaker": "player",
+      "text": "誰と話してるんだ。電話も持ってないのに。"
+    },
+    {
+      "id": "t4a",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "独り言にしちゃ、返事してるよな。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "t4b",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "まわり、誰もいませんよね。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "t4c",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "……腕。ジャケッチに話してるネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "t4d",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "望遠鏡のぞいてたときと、声がちがう。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "t4m",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "あの人、さっきから、誰もいない所に頭下げてる。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "t4r",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "あの声、知ってる。ステージで、自分じゃない誰かをやってるときの声だ。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "t4n",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "返事、リズムが変。ずっと同じ間で返してる。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "t5",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "明日の、正午。すべての腕で。……はい。"
+    },
+    {
+      "id": "t6",
+      "speaker": "player",
+      "text": "正午。決勝が始まる時間だ。"
+    },
+    {
+      "id": "t6t",
       "timePass": true
     },
     {
       "id": "k4",
       "speaker": "player",
-      "text": "はあ、はあ。あの受信機、組み上がってる。前は、半分止まってたのに。"
+      "text": "はあ、はあ。頂上だ。あの受信機、組み上がってる。前は、半分止まってたのに。"
     },
     {
       "id": "k5",
       "speaker": "koyama",
-      "text": "来ましたか。",
-      "expression": "normal"
+      "expression": "normal",
+      "text": "来ましたか。ふもとから、ずっとついてきていましたね。"
     },
     {
       "id": "k6",
       "speaker": "koyama",
       "text": "エドガーさんの店から消えた部品も、全部ここです。たぬきの彼は、よく働いてくれました。",
       "expression": "smile"
+    },
+    {
+      "id": "k6c",
+      "speaker": "edgar",
+      "expression": "sad",
+      "text": "……ワタシの増幅器。針金の巻き方、ワタシのネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
     },
     {
       "id": "k7",
@@ -56,6 +333,24 @@
       "expression": "normal"
     },
     {
+      "id": "k9d",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "あの夜、光る物は見てないって言ったよな。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "k9e",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "言いましたか。……覚えていません。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
       "id": "k10",
       "speaker": "koyama",
       "text": "一度も勝てなかった。何を出しても、出す前に読まれていた。あの夜から、私はずっと時計を作っています。",
@@ -73,10 +368,106 @@
       "expression": "smile"
     },
     {
+      "id": "k12b",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "そのカバー。ロボの顔、ですか。よくできている。"
+    },
+    {
       "id": "k13",
       "speaker": "koyama",
-      "text": "明日の決勝で、全部のジャケッチが一度に書きかわる。そうしたら、みんな、読まれる側になる。私と、同じに。",
-      "expression": "normal"
+      "expression": "normal",
+      "text": "明日の正午、決勝が始まると同時に、全部のジャケッチが一度に書きかわる。そうしたら、みんな、読まれる側になる。私と、同じに。"
+    },
+    {
+      "id": "k13a",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "待てよ。全部って、客席のやつらも、テレビで見てるやつらもか。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "k13a2",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "ええ。あなたの腕のも。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "k13b",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "決勝、ぼく、お店から配信するって言っちゃいました。みんなに見てほしくて。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "k13b2",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "好都合です。見ている人が多いほど、早く済む。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "k13m",
+      "speaker": "mea",
+      "expression": "casual_sad",
+      "text": "お母さん、病室のテレビで決勝見るって。楽しみにしてるのに。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "k13m2",
+      "speaker": "koyama",
+      "expression": "smile",
+      "text": "それは、よかった。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "k13r",
+      "speaker": "rui",
+      "expression": "sad",
+      "text": "客席の人、みんな？　ペンライト振ってくれる人たちも？",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "k13r2",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "ええ。皆さん、同じ色になります。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "k13n",
+      "speaker": "ribbon",
+      "expression": "angry",
+      "text": "……わたしの大会も。みんなの手、取られるの？",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "k13n2",
+      "speaker": "koyama",
+      "expression": "normal",
+      "text": "例外は、ありません。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
     },
     {
       "id": "k14",
@@ -84,9 +475,20 @@
       "text": "ふざけんな。そんなの、もうジャンブレじゃない。"
     },
     {
+      "id": "k14b",
+      "speaker": "player",
+      "text": "出す手は、自分で決めるもんだろ。"
+    },
+    {
       "id": "k15",
       "speaker": "player",
       "text": "小山さん。それ、本当にあんたの言葉か？"
+    },
+    {
+      "id": "k15b",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "星を、見ていたんです。ただ、それだけだったのに。"
     },
     {
       "id": "k16",
@@ -113,10 +515,322 @@
       "expression": "blank"
     },
     {
+      "id": "k19a",
+      "speaker": "aki",
+      "expression": "serious",
+      "text": "{player}。……お前の番だな。俺はここで見てる。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "k19b",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "お兄さん。ぼく、ここにいますから。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "k19c",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "カバー、ちゃんと付いてるネ。行っておいで。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "k19d",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "今日は逃げねえ。見ててやるから、勝て。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "k19m",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お兄さん。勝って、ちゃんと帰ってきてね。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "k19r",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "大丈夫。{player}くんの手は、{player}くんが決めるんだよね。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "k19n",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "{player}。……ジャンブレで。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
       "id": "k20",
       "speaker": "player",
       "text": "やるしかない。",
       "end": true
+    },
+    {
+      "id": "pa1",
+      "timePass": true
+    },
+    {
+      "id": "pa2",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "はあ、来たぞ。夜中に峠に呼び出すとか、正気か。"
+    },
+    {
+      "id": "pa3",
+      "speaker": "player",
+      "text": "悪い。1人じゃ、さすがに無理そうでさ。"
+    },
+    {
+      "id": "pa4",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "声で分かったよ。小学生のとき、肝試しで1人で行けなくて、俺を呼んだときと同じ声だった。"
+    },
+    {
+      "id": "pa5",
+      "speaker": "player",
+      "text": "覚えてねえよ。"
+    },
+    {
+      "id": "pa6",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "俺は覚えてる。で、どこだ。",
+      "next": "t1"
+    },
+    {
+      "id": "pb1",
+      "timePass": true
+    },
+    {
+      "id": "pb2",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "お兄さん！　お店のシャッター下ろして、そのまま走ってきました。"
+    },
+    {
+      "id": "pb3",
+      "speaker": "player",
+      "text": "悪いな、こんな時間に。"
+    },
+    {
+      "id": "pb4",
+      "speaker": "shal",
+      "expression": "normal",
+      "text": "いいんです。小山社長って、ぼくがインタビューした人ですよね。"
+    },
+    {
+      "id": "pb5",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "あのとき、カメラが止まってるあいだ、社長、ひと言もしゃべらなかったんです。ずっと腕時計を見てて。"
+    },
+    {
+      "id": "pb6",
+      "speaker": "player",
+      "text": "……そうか。"
+    },
+    {
+      "id": "pb7",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "配信は、しませんからね。今日は、ただのしゃるです。",
+      "next": "t1"
+    },
+    {
+      "id": "pc1",
+      "timePass": true
+    },
+    {
+      "id": "pc2",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "お待たせネ。車、ふもとに置いてきたヨ。"
+    },
+    {
+      "id": "pc3",
+      "speaker": "player",
+      "text": "すみません、こんな時間に。"
+    },
+    {
+      "id": "pc4",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "いいヨ。カバー渡したの、ワタシ。最後まで見るのも、ワタシの仕事ネ。"
+    },
+    {
+      "id": "pc5",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "それに、受ける物、見たいネ。部品見れば、誰が組んだか分かるヨ。"
+    },
+    {
+      "id": "pc6",
+      "speaker": "player",
+      "text": "工具、持ってきたんですか。"
+    },
+    {
+      "id": "pc7",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "ドライバーは、いつもポケットネ。",
+      "next": "t1"
+    },
+    {
+      "id": "pd1",
+      "timePass": true
+    },
+    {
+      "id": "pd2",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "よう。ちょうどふもとのコンビニにいた。お前から呼ぶなんて、珍しいな。"
+    },
+    {
+      "id": "pd3",
+      "speaker": "player",
+      "text": "山のてっぺん、また光った。"
+    },
+    {
+      "id": "pd4",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "見えてた。……あの夜と、同じ色だ。"
+    },
+    {
+      "id": "pd5",
+      "speaker": "player",
+      "text": "今度は逃げないからな。"
+    },
+    {
+      "id": "pd6",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "誰が逃げたって？　まあ、いざとなったら、お前の逃げ足もあるしな。",
+      "next": "t1"
+    },
+    {
+      "id": "pm1",
+      "timePass": true
+    },
+    {
+      "id": "pm2",
+      "speaker": "mea",
+      "expression": "casual_surprised",
+      "text": "お兄さん！　タクシー、峠の下までしか来てくれなかった。"
+    },
+    {
+      "id": "pm3",
+      "speaker": "player",
+      "text": "悪い、夜中に。"
+    },
+    {
+      "id": "pm4",
+      "speaker": "mea",
+      "expression": "casual_pout",
+      "text": "ほんとだよ。でも、電話の声、なんか変だったから。"
+    },
+    {
+      "id": "pm5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "困ってるときの声って、分かるの。お店で毎日聞いてるもん。"
+    },
+    {
+      "id": "pm6",
+      "speaker": "player",
+      "text": "……ついてきてくれるか。"
+    },
+    {
+      "id": "pm7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うん。となりにいるって、言ったでしょ。",
+      "next": "t1"
+    },
+    {
+      "id": "pr1",
+      "timePass": true
+    },
+    {
+      "id": "pr2",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "お待たせ。帽子かぶってきたけど、夜の山なら、いらなかったかな。"
+    },
+    {
+      "id": "pr3",
+      "speaker": "player",
+      "text": "悪いな、こんな時間に。"
+    },
+    {
+      "id": "pr4",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "ううん。{player}くんが呼んでくれるの、うれしいよ。理由は、聞かないほうがいい？"
+    },
+    {
+      "id": "pr5",
+      "speaker": "player",
+      "text": "歩きながら話す。"
+    },
+    {
+      "id": "pr6",
+      "speaker": "rui",
+      "expression": "normal",
+      "text": "うん。じゃあ、歩きながら聞くね。",
+      "next": "t1"
+    },
+    {
+      "id": "pn1",
+      "timePass": true
+    },
+    {
+      "id": "pn2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "来た。"
+    },
+    {
+      "id": "pn3",
+      "speaker": "player",
+      "text": "早いな。"
+    },
+    {
+      "id": "pn4",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "ゲーセン、閉店までいた。近い。"
+    },
+    {
+      "id": "pn5",
+      "speaker": "player",
+      "text": "何も聞かないのか。"
+    },
+    {
+      "id": "pn6",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "聞く。歩きながら。",
+      "next": "t1"
     }
   ]
 }

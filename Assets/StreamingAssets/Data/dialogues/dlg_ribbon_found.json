@@ -78,7 +78,8 @@
             },
             "setFlags": [
               "ribbon_promise",
-              "couple_ribbon"
+              "couple_ribbon",
+              "touge_partner_ok"
             ],
             "train": [
               {

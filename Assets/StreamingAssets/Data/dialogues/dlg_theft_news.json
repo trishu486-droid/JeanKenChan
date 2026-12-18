@@ -2,15 +2,41 @@
   "id": "dlg_theft_news",
   "nodes": [
     {
+      "id": "n1",
+      "speaker": "player",
+      "text": "ニュース。デンキ街の裏通りが映ってる。",
+      "background": "room_night"
+    },
+    {
       "id": "n2",
       "speaker": "newscaster",
       "text": "デンキ街の電器店で、アンテナや無線の部品が盗まれる事件が続いています。被害は5店に。",
       "background": "room_night"
     },
     {
+      "id": "n2b",
+      "speaker": "newscaster",
+      "text": "防犯カメラには、夜中に、大きな動物のような影が映っていたということです。"
+    },
+    {
+      "id": "n2c",
+      "speaker": "player",
+      "text": "動物？　アンテナを盗む動物って、何だよ。"
+    },
+    {
+      "id": "n2d",
+      "speaker": "clerk",
+      "text": "高い物はね、残ってるんですよ。持ってかれたのは、古い部品ばっかりで。"
+    },
+    {
+      "id": "n2e",
+      "speaker": "player",
+      "text": "古い部品だけ。売っても、たいした金にならなそうだけどな。"
+    },
+    {
       "id": "n3",
       "speaker": "player",
-      "text": "物騒だなぁ。",
+      "text": "……物騒だな。",
       "end": true
     }
   ]
