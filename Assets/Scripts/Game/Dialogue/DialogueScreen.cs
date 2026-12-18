@@ -252,6 +252,22 @@ namespace JeanKenChan.Game.Dialogue
             }
         }
 
+        /// <summary>
+        /// 体力のゲージを、本当の値に合わせる（行動の終わりなど）。行に出なかった分があっても、
+        /// 次の朝に急に増えたり減ったりしないように、ここでそろえておく。
+        /// </summary>
+        public void SyncStamina(int value)
+        {
+            Bind();
+            if (_stamina.HasValue && _stamina.Value != value)
+            {
+#if DEVELOPMENT_BUILD
+                Debug.Log("[体力ゲージ] ずれていた：ゲージ " + _stamina.Value + " / 本当 " + value);
+#endif
+                _stamina.AnimateTo(value);
+            }
+        }
+
         private void SetHudVisible(bool visible)
         {
             SetVisible(_hud, visible);

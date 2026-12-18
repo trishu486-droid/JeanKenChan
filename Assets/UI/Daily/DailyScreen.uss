@@ -134,7 +134,9 @@
     font-size: 24px;
     color: rgb(255, 255, 255);
     margin: 0 0 0 14px;
-    min-width: 96px;
+    /* 「100 / 100」でも幅が変わらないように */
+    width: 136px;
+    -unity-text-align: middle-right;
 }
 
 /* ---- 下：列（見出しは出さない。札の位置は見出しがあったころのまま） ---- */

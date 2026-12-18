@@ -627,6 +627,7 @@ namespace JeanKenChan.Game.Flow
                 _screen.SetHud(WeekdayColors.HudLabel(calendar)); // 土日は曜日の字に色
                 // 日付の下の体力のゲージ（2026-12-09）。朝に今の値にそろえて、あとは「体力 -30」などの行を出すときに動かす
                 StopPageSes();
+                _screen.SyncStamina(_session.Progress.Stamina); // 開発ビルドでは、ずれていたらログに出す
                 _screen.SetStamina(_session.Progress.Stamina, _session.Progress.StaminaMax);
                 PlayMusic(MusicIds.Morning(calendar));
 
@@ -665,6 +666,8 @@ namespace JeanKenChan.Game.Flow
                     yield break;
                 }
 
+                // 行動の終わりに、ゲージを本当の体力にそろえる（行に出なかった分で、ずれたままにしない）
+                _screen.SyncStamina(_session.Progress.Stamina);
                 PlayMusic(MusicIds.Night(calendar));
                 var fromDate = calendar.Month + "/" + calendar.DayOfMonth;
                 var fromWeekday = calendar.WeekdayLabel;
@@ -1001,7 +1004,10 @@ namespace JeanKenChan.Game.Flow
             var followUp = result.HasBattle ? null : _session.StartFollowUpBattle(result);
 
             // バトルが続くときは、イベントの体力の分はバトルのあと、経験値と一緒に出す（2026-12-09・本人）
-            var expLines = OutcomeLines(result.EventOutcome, includeStamina: !result.HasBattle && followUp == null);
+            // 出かけた先の体力の分（行き先でイベントが起きたとき。これを出さないとゲージだけずれて、次の朝に急に戻っていた）
+            var ownStamina = OwnStamina(result);
+            var staminaNow = !result.HasBattle && followUp == null;
+            var expLines = OutcomeLines(result.EventOutcome, includeStamina: staminaNow, extraStamina: staminaNow ? ownStamina : 0);
             var unlockLines = UnlockLines(result.UnlockedWeapons, result.UnlockedAbilities, result.EventOutcome);
 
             // 会話の途中のミニゲームの景品（2026-12-11）
@@ -1016,7 +1022,7 @@ namespace JeanKenChan.Game.Flow
             if (followUp != null)
             {
                 // 選択結果を見て、日常画面や夜の予定に戻る前にその場で対戦する。この会話の分は対戦のあとに出す
-                _carriedStamina = result.EventOutcome?.StaminaChange ?? 0;
+                _carriedStamina = (result.EventOutcome?.StaminaChange ?? 0) + ownStamina;
                 _carriedLines = expLines;
                 _carriedUnlocks = unlockLines;
                 _pendingLevelUps.AddRange(levelUps);
@@ -1119,7 +1125,7 @@ namespace JeanKenChan.Game.Flow
             }
             var lines = new MessageLines();
             lines.Add(won ? "勝った！" : "負けた……");
-            lines.AddRange(OutcomeLines(finish.Outcome, extraStamina: (result.EventOutcome?.StaminaChange ?? 0) + _carriedStamina));
+            lines.AddRange(OutcomeLines(finish.Outcome, extraStamina: (result.EventOutcome?.StaminaChange ?? 0) + OwnStamina(result) + _carriedStamina));
 
             // その場の対戦の前の会話で上がった分も、ここで一緒に出す
             var unlocks = UnlockLines(finish.UnlockedWeapons, finish.UnlockedAbilities, finish.Outcome);
