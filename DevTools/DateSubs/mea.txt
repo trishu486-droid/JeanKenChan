@@ -285,6 +285,7 @@ mea casual_smile: 再来週も。
 === mea_40 お母さんに紹介
 req: couple_mea
 forb: mea_discharge
+set: mea_mother_met
 ---
 @hospital_room
 mea_mother smile: あら、愛。そちらの方は？

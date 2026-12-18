@@ -13,13 +13,39 @@
       "background": "hospital_room",
       "transition": "dash",
       "expression": "smile",
-      "text": "あなたが、愛のお友だちね。"
+      "text": "あなたが、愛のお友だちね。",
+      "flagsForbidden": [
+        "mea_mother_met"
+      ]
     },
     {
       "id": "a3",
       "speaker": "mea",
       "expression": "blush",
-      "text": "お、お母さん。友だちっていうか、その……。"
+      "text": "お、お母さん。友だちっていうか、その……。",
+      "flagsForbidden": [
+        "mea_mother_met"
+      ]
+    },
+    {
+      "id": "a2b",
+      "speaker": "mea_mother",
+      "background": "hospital_room",
+      "transition": "dash",
+      "expression": "smile",
+      "flagsRequired": [
+        "mea_mother_met"
+      ],
+      "text": "あら、愛の彼氏さん。今日は、この子も逃げないのね。"
+    },
+    {
+      "id": "a3b",
+      "speaker": "mea",
+      "expression": "blush",
+      "flagsRequired": [
+        "mea_mother_met"
+      ],
+      "text": "も、もう逃げないよ。"
     },
     {
       "id": "a4",

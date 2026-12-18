@@ -5196,7 +5196,12 @@
       ],
       "affectionMin": null
     },
-    "dialogueId": "dlg_date_mea_40"
+    "dialogueId": "dlg_date_mea_40",
+    "effects": {
+      "setFlags": [
+        "mea_mother_met"
+      ]
+    }
   },
   {
     "id": "ev_date_mea_23",
