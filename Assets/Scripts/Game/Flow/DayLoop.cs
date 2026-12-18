@@ -1139,6 +1139,12 @@ namespace JeanKenChan.Game.Flow
             {
                 yield return PlayDialogue(finish.Dialogue, background);
             }
+
+            // 勝ったら続けて別の対戦が起きる（イベントの winFollowUpBattle。峠で小山に勝ったら宇宙人戦。handoff 77）
+            if (finish.FollowUp != null)
+            {
+                yield return PlayEvent(finish.FollowUp, background);
+            }
         }
 
         /// <summary>その場の対戦の前の会話で上がった分（対戦のごほうびと一緒に出すまで持っておく）。</summary>
