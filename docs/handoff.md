@@ -951,6 +951,17 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 名前は今までと同じなので、.meta はそのまま使える。大きさは、立ち絵とちびが 1024×1536、たぬきの顔は 1024×1024 を余白を切りつめた形
 - 見てほしいこと：ちびの大きさが前より縦長でそろったので、バトルのちびの大きさと位置。会話の立ち絵のふちにもやや欠けが無いこと
 
+### 77. 峠の夜を「夜の強制イベント」にして、だれを連れて行くか選ぶ（2026-12-18。クラウド側。データと Core はできた。**PC 側の直しが1つ要る**）
+- 本人が決めたこと：59日目の峠（`ev_touge_koyama`）は、条件（`ufo_seen`・`jakecchi_suspect`）がそろっていれば**夜の強制イベント**（`timing: "after"`）で必ず起きる。峠へ行く行動は要らなくなった。流れは、家（`room_night`）で「今夜確かめに行く。誰を連れて行こう」→ 選ぶ → デンキ街（`denkigai_night`）で合流して、小山を本社の前から尾行 → 峠（`touge`）の頂上 → 小山とバトル → 勝ったら宇宙人とバトル
+- 候補：サイドストーリーを最後まで見た友だち（あき `aki_match_done`・しゃる `shal_cafe_reopen`・エドガー `edgar_robo5`・フライ `fly_side5`）と、ヒロイン（めあ `couple_mea`・るい `couple_run`・りぼん `couple_ribbon`・なーちゃん `couple_nana`（外出許可を取って来る）・井上 `inoue_finals`（次の日の決勝の相手だと、主人公はまだ知らない））。1人まで。だれもいなければ選択肢は出ず、1人で行く
+- **Core**（入れた。テスト `DialoguePlayerTests.条件つきの選択肢は…`・`GameDataFilesTests.五十九日目の夜に峠で…`・`峠の夜は話を最後まで見た人だけを連れて行ける`）
+  - 選択肢に `flagsRequired`・`flagsForbidden`。`DialoguePlayer.Current` は、出せない選択肢を外した写しを返す。全部消えたらそのノードを飛ばす。画面は今までどおり `Current.Choices` を出して、その番号で `Choose` を呼べばよい
+  - イベントの `winFollowUpBattle`：バトルに勝ったら、続けて別の対戦イベントを起こす。`FinishBattle` の結果（`BattleFinish`）の **`FollowUp`** に、起こしたイベントの `VisitResult` が入る（勝ったときだけ。負けたら null）
+- **PC 側でしてほしいこと**：`DayLoop` で、バトルの勝ちの会話（`finish.Dialogue`）を見せたあと、**`finish.FollowUp` が null でなければ、それをふつうのイベントと同じように見せる**（会話 `dlg_alien_invasion` → 宇宙人戦 → `dlg_alien_defeated` か `dlg_touge_lost`）。これが無いと、小山に勝ったあと宇宙人戦が起きず、真エンドに行けない。宇宙人戦は夜の強制イベントの中で起きるので、`EndDay` のあと（もう日付は60日目になっている）に流れる点に注意
+- 選んだ人のフラグ `touge_with_<id>`（共通は `touge_with_partner`）で、尾行・小山・宇宙人・勝ったあと・決勝の前（`dlg_finals`・`dlg_finals_inoue`）にその人のセリフが入る
+- 確かめてほしいこと：候補がいるときに選択肢が出て、選んだ人のセリフだけが出ること。だれもいないときに選択肢が出ないこと。小山に勝ったら宇宙人戦に続くこと
+- あわせて、メインの会話（小山の記事・盗難のニュース・逮捕のニュース・インタビュー・峠の受信機・予選・準決勝・決勝の前・宇宙人）にやり取りを足した
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

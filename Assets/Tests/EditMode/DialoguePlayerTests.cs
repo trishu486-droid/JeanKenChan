@@ -143,5 +143,43 @@ namespace JeanKenChan.Tests
             Assert.That(() => player.Advance(), Throws.InvalidOperationException);
             Assert.That(() => player.Choose(5), Throws.InstanceOf<System.ArgumentOutOfRangeException>());
         }
+
+        [Test]
+        public void 条件つきの選択肢は条件を満たすものだけ出て全部消えたらノードを飛ばす()
+        {
+            var def = new DialogueDef("dlg_choice_flags", new List<DialogueNode>
+            {
+                new DialogueNode
+                {
+                    Id = "c",
+                    Text = "だれを呼ぶ？",
+                    Choices = new[]
+                    {
+                        new DialogueChoice { Text = "あき", Next = "a", FlagsRequired = new[] { "aki_done" } },
+                        new DialogueChoice { Text = "しゃる", Next = "s", FlagsRequired = new[] { "shal_done" } },
+                        new DialogueChoice { Text = "1人", Next = "o", FlagsRequired = new[] { "any_done" } },
+                    },
+                },
+                new DialogueNode { Id = "o", Text = "1人で行く" },
+                new DialogueNode { Id = "t", Text = "合流", IsEnd = true },
+                new DialogueNode { Id = "a", Text = "あき", Next = "t" },
+                new DialogueNode { Id = "s", Text = "しゃる", Next = "t" },
+            });
+
+            var alone = new DialoguePlayer(def, new GameProgress());
+            Assert.That(alone.Current.Id, Is.EqualTo("o"), "候補がいなければ選択肢ごと飛ばす");
+
+            var progress = new GameProgress();
+            progress.Flags.Add("shal_done");
+            progress.Flags.Add("any_done");
+            var player = new DialoguePlayer(def, progress);
+            Assert.That(player.Current.Choices.Count, Is.EqualTo(2));
+            Assert.That(player.Current.Choices[0].Text, Is.EqualTo("しゃる"));
+            player.Choose(0);
+            Assert.That(player.Current.Id, Is.EqualTo("s"));
+            player.Advance();
+            Assert.That(player.Current.Id, Is.EqualTo("t"));
+            Assert.That(def.Nodes[0].Choices.Count, Is.EqualTo(3), "元のデータは変えない");
+        }
     }
 }

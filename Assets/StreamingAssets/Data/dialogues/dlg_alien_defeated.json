@@ -14,6 +14,222 @@
       "text": "消えた。虫の声が、戻ってきた。"
     },
     {
+      "id": "d2a",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "……勝ったのか、今の。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "d2a2",
+      "speaker": "player",
+      "text": "たぶん。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "d2a3",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "たぶんってなんだよ。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "d2b",
+      "speaker": "shal",
+      "expression": "sad",
+      "text": "お兄さん……ぼく、腰が抜けちゃいました。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "d2b2",
+      "speaker": "player",
+      "text": "立てるか。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "d2b3",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "もうちょっとだけ、このままで。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "d2c",
+      "speaker": "edgar",
+      "expression": "normal",
+      "text": "空、ふつうの色に戻ったネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "d2c2",
+      "speaker": "player",
+      "text": "虫まで、また鳴いてる。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "d2d",
+      "speaker": "fly",
+      "expression": "grin",
+      "text": "逃げなかったな、お前。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "d2d2",
+      "speaker": "player",
+      "text": "お前もな。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "d2m",
+      "speaker": "mea",
+      "expression": "casual_surprised",
+      "text": "終わった？　ほんとに？",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "d2m2",
+      "speaker": "player",
+      "text": "ああ。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "d2m3",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "じゃあ、袖、もう離していいよね。……やっぱり、まだいい。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "d2r",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "終わった、のかな。……拍手、したほうがいい？",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "d2r2",
+      "speaker": "player",
+      "text": "しなくていい。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "d2r3",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "じゃあ、心の中でしとくね。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "d2n",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "フルコンボ。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "d2n2",
+      "speaker": "player",
+      "text": "なんだよ、それ。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "d2n3",
+      "speaker": "ribbon",
+      "expression": "smile",
+      "text": "今の、{player}の。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "d2i",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "勝った。……あなたの手、最後まで読まれてなかった。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "d2i2",
+      "speaker": "player",
+      "text": "見てたのか。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "d2i3",
+      "speaker": "inoue",
+      "expression": "smile",
+      "text": "見るのは、得意なの。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "d2z",
+      "speaker": "nana",
+      "expression": "tearsmile",
+      "text": "勝った。……ほら、やっぱり本物のチャンピオンだ。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
+      "id": "d2z2",
+      "speaker": "player",
+      "text": "まだ決勝の前だぞ。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
+      "id": "d2z3",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "細かいことは、気にしない。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "d3",
       "speaker": "koyama",
       "expression": "normal",
@@ -81,6 +297,96 @@
       ]
     },
     {
+      "id": "g6a",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "なんだよ、それ。じゃあ俺も、ちょっとは役に立ったってことか。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "g6b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "ぼく、後ろで立ってただけですよ。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "g6c",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "基板のすみの、もうひとつの部品。あれ、そういうことだったネ。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "g6d",
+      "speaker": "fly",
+      "expression": "smirk",
+      "text": "……照れくせえこと言うなよ、社長。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "g6m",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "誰かのため、だって。お兄さん、誰のためだったの？",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "g6r",
+      "speaker": "rui",
+      "expression": "blush",
+      "text": "一緒にいる人の分、か。じゃあ、僕もちょっとは役に立てたんだね。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "g6n",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "……わたし、いた。となりに。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "g6i",
+      "speaker": "inoue",
+      "expression": "blush",
+      "text": "誰かと一緒にいる人、ね。……私も、数に入ってた？",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "g6z",
+      "speaker": "nana",
+      "expression": "blush",
+      "text": "一緒にいる人の分。……あたしの分も、入ってたらいいな。",
+      "flagsRequired": [
+        "jakecchi_glow",
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "d7",
       "speaker": "koyama",
       "expression": "normal",
@@ -89,8 +395,88 @@
     {
       "id": "d8",
       "speaker": "player",
-      "text": "……じゃあ、帰って寝ます。明日、早いんで。",
-      "end": true
+      "text": "……じゃあ、帰って寝ます。明日、早いんで。"
+    },
+    {
+      "id": "d9a",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "送ってく。どうせ寝れねえだろ、お前。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "d9b",
+      "speaker": "shal",
+      "expression": "smile",
+      "text": "明日、お店で待ってますね。ナポリタン、ともるのほうで。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "d9c",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "下まで乗せてくヨ。ロボの席、空いてるネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "d9d",
+      "speaker": "fly",
+      "expression": "normal",
+      "text": "夜明けまで付き合え、とは言わねえよ。今日はな。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "d9m",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "帰ろ。明日、寝坊したら起こしに行くからね。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "d9r",
+      "speaker": "rui",
+      "expression": "smile",
+      "text": "送ってくね。明日は、いちばん後ろの、いちばん端っこから見てるから。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "d9n",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "送る。……{player}、明日、勝って。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "d9i",
+      "speaker": "inoue",
+      "expression": "normal",
+      "text": "ちゃんと寝て。明日、寝不足の顔で来たら、許さないから。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "d9z",
+      "speaker": "nana",
+      "expression": "normal",
+      "text": "10時、過ぎちゃった。看護師さんに怒られたときの言いわけ、一緒に考えてね。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
     }
   ]
 }

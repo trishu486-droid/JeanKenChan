@@ -94,6 +94,23 @@
       "text": "黙っててごめん。{player}が「優勝して見返してやる」なんて言うから。"
     },
     {
+      "id": "f6t",
+      "speaker": "inoue",
+      "expression": "troubled",
+      "text": "昨日の夜、山の上で言おうと思ってた。……言えなかったけど。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "f6t2",
+      "speaker": "player",
+      "text": "だから、あのとき黙ったのか。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
       "id": "f7",
       "speaker": "inoue",
       "expression": "serious",

@@ -2,15 +2,82 @@
   "id": "dlg_koyama_article",
   "nodes": [
     {
+      "id": "k1",
+      "speaker": "player",
+      "text": "『星見電機、ジャケッチの出荷100万台を突破』。ネットのニュースか。",
+      "background": "room_night"
+    },
+    {
       "id": "k2",
       "speaker": "player",
-      "text": "『星見電機、ジャケッチの出荷100万台を突破。32歳の社長・小山 昴氏は、大学生のころに創業。きっかけは「峠で星を見ていた夜のひらめき」』へえ。",
+      "text": "『32歳の社長・小山 昴氏は、大学生のころに創業。きっかけは「峠で星を見ていた夜のひらめき」』へえ。",
       "background": "room_night"
     },
     {
       "id": "k4",
       "speaker": "player",
-      "text": "星を見てて、時計を作ろうと思うもんかね。",
+      "text": "星を見てて、時計を作ろうと思うもんかね。"
+    },
+    {
+      "id": "k5",
+      "speaker": "player",
+      "text": "電話。あきだ。",
+      "call": "aki"
+    },
+    {
+      "id": "k6",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "今日のニュース見たか。ジャケッチ、100万台だってよ。"
+    },
+    {
+      "id": "k7",
+      "speaker": "player",
+      "text": "ちょうど今読んでた。社長、32だって。"
+    },
+    {
+      "id": "k8",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "若いよな。俺らと10コしか違わねえ。"
+    },
+    {
+      "id": "k9",
+      "speaker": "player",
+      "text": "峠で星を見てて、思いついたらしいぞ。"
+    },
+    {
+      "id": "k10",
+      "speaker": "aki",
+      "expression": "grin",
+      "text": "ロマンチストかよ。俺らの腕に巻いてるやつ、そういう人が作ってんのか。"
+    },
+    {
+      "id": "k11",
+      "speaker": "player",
+      "text": "星から時計って、どうつながるんだろうな。"
+    },
+    {
+      "id": "k12",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "星も時計も、ぐるぐる回るだろ。"
+    },
+    {
+      "id": "k13",
+      "speaker": "player",
+      "text": "雑だな。"
+    },
+    {
+      "id": "k14",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "うるせ。それより、寝る前に手首のストレッチしとけよ。"
+    },
+    {
+      "id": "k15",
+      "speaker": "player",
+      "text": "はいはい。",
       "end": true
     }
   ]

@@ -190,6 +190,12 @@ namespace JeanKenChan.Core
         /// <summary>バトルのあとに再生する会話（勝ち・負けで別）。無ければ null。</summary>
         public DialogueDef Dialogue { get; internal set; }
 
+        /// <summary>
+        /// 勝ったあとの会話に続けて起こす対戦（イベントの "winFollowUpBattle"。2026-12-18）。無ければ null。
+        /// 画面は <see cref="Dialogue"/> を見せたあと、これをふつうのイベントと同じように見せる（会話 → バトル → 勝ち負けの会話）。
+        /// </summary>
+        public VisitResult FollowUp { get; internal set; }
+
         /// <summary>勝ち負けのごほうびで上がった手（グー・チョキ・パーの順）。演出の札に使う。</summary>
         public List<HandLevelUp> LevelUps()
         {
@@ -489,7 +495,40 @@ namespace JeanKenChan.Core
                 finish.Dialogue = Database.Dialogue(afterId);
             }
 
+            if (playerWon && visit.Event.WinFollowUpBattleId != null &&
+                Database.Events.TryGetValue(visit.Event.WinFollowUpBattleId, out var next) &&
+                FlagsMatch(next.Conditions))
+            {
+                finish.FollowUp = RunEvent(next, visit.Place);
+            }
+
             return finish;
+        }
+
+        private bool FlagsMatch(EventConditions conditions)
+        {
+            if (conditions == null)
+            {
+                return true;
+            }
+
+            foreach (var flag in conditions.FlagsRequired ?? Array.Empty<string>())
+            {
+                if (!Progress.Flags.Contains(flag))
+                {
+                    return false;
+                }
+            }
+
+            foreach (var flag in conditions.FlagsForbidden ?? Array.Empty<string>())
+            {
+                if (Progress.Flags.Contains(flag))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>会話を再生する入れ物を作る。選択肢の効果は進行状況にそのまま反映される。</summary>

@@ -26,10 +26,96 @@
       "expression": "blank"
     },
     {
+      "id": "w3c",
+      "speaker": "koyama",
+      "expression": "sad",
+      "text": "星を、見ていたはずなのに。"
+    },
+    {
       "id": "w4",
       "speaker": "player",
-      "text": "空が、ありえない色に光ってる。降りてくるぞ。",
-      "end": true
+      "text": "空が、ありえない色に光ってる。降りてくるぞ。"
+    },
+    {
+      "id": "w5a",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "おい、なんだよあれ。後ろ下がれ……って、下がる場所ねえな。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "w5b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "お兄さん、あれ。……あれ、なんですか。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "w5c",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "小山さん、こっちネ。岩のかげ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "w5d",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "逃げねえって決めたからな。……決めたからな。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "w5m",
+      "speaker": "mea",
+      "expression": "casual_surprised",
+      "text": "なに、あれ。……お兄さん、離れないでね。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "w5r",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "照明、じゃないよね。……{player}くんのうしろ、いていいかな。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "w5n",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "……なに、あれ。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "w5i",
+      "speaker": "inoue",
+      "expression": "surprised",
+      "text": "何、あれ。……説明は、あとで全部して。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "w5z",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "宇宙人？　ほんとに？　……今度こそ、誰も信じてくれないやつだ。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
     }
   ]
 }

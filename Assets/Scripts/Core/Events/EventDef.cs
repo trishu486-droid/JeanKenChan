@@ -113,6 +113,13 @@ namespace JeanKenChan.Core.Events
         /// <summary>会話の選択後、条件が合えばその場で続けて起こす対戦イベント。</summary>
         public string FollowUpBattleId { get; set; }
 
+        /// <summary>
+        /// このイベントのバトルに勝ったら、勝ったあとの会話に続けて起こす対戦イベント（"winFollowUpBattle"。2026-12-18）。
+        /// 59日目の夜の峠で、小山に勝ったあとそのまま宇宙人と戦う、のように使う。
+        /// 続きのイベントは日付・時間帯・場所を見ず、フラグの条件だけで起こす。
+        /// </summary>
+        public string WinFollowUpBattleId { get; set; }
+
         /// <summary>発生する行動枠。null なら昼夜どちらでも。1日1行動では使わない（昼夜の2行動制の名残）。</summary>
         public TimeSlot? TimeSlot { get; set; }
 

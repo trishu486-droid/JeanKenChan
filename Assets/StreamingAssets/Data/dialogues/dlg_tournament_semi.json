@@ -16,6 +16,23 @@
       "text": "対するは、本戦まで一度も「あいこ」を出していない男！　理学部大学院、数見 理さんですー！　あいこ、出さないってどういうこと!?"
     },
     {
+      "id": "s3b",
+      "speaker": "aki",
+      "expression": "normal",
+      "text": "大学の研究室から通ってるらしい。じゃんけんの研究で。"
+    },
+    {
+      "id": "s3c",
+      "speaker": "player",
+      "text": "じゃんけんって、研究になるのか。"
+    },
+    {
+      "id": "s3d",
+      "speaker": "aki",
+      "expression": "sweat",
+      "text": "なるんだろ。知らねえけど。"
+    },
+    {
       "id": "s4",
       "speaker": "player",
       "text": "あの白衣。予選の出口にいた人だ。"
@@ -48,6 +65,17 @@
       "speaker": "kazumi",
       "expression": "normal",
       "text": "今日の私の勝率は、68%。計算上はね。"
+    },
+    {
+      "id": "s9b",
+      "speaker": "player",
+      "text": "残りの32%は？"
+    },
+    {
+      "id": "s9c",
+      "speaker": "kazumi",
+      "expression": "smile",
+      "text": "計算に入らないもの。誤差、とも言う。"
     },
     {
       "id": "s10",

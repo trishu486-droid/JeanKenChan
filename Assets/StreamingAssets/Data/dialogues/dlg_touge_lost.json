@@ -18,6 +18,14 @@
       "text": "峠に行ったような、何かと戦ったような。思い出せない。"
     },
     {
+      "id": "l3a",
+      "speaker": "player",
+      "text": "誰かと一緒だった気がする。……誰とだっけ。",
+      "flagsRequired": [
+        "touge_with_partner"
+      ]
+    },
+    {
       "id": "l4",
       "speaker": "player",
       "text": "ジャケッチが、ピって鳴った。",

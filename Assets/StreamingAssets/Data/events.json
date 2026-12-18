@@ -503,7 +503,8 @@
     },
     "effects": {
       "setFlags": [
-        "aki_match_done"
+        "aki_match_done",
+        "touge_partner_ok"
       ],
       "grantAbilities": [
         "ab_hatsute"
@@ -773,7 +774,8 @@
     "effects": {
       "setFlags": [
         "semi_done",
-        "inoue_finals"
+        "inoue_finals",
+        "touge_partner_ok"
       ],
       "stamina": -20
     },
@@ -1158,7 +1160,8 @@
     "dialogueId": "dlg_edgar_robo5",
     "effects": {
       "setFlags": [
-        "edgar_robo5"
+        "edgar_robo5",
+        "touge_partner_ok"
       ],
       "grantAbilities": [
         "ab_chousei"
@@ -1637,7 +1640,7 @@
   {
     "id": "ev_touge_koyama",
     "type": "story",
-    "place": "touge",
+    "timing": "after",
     "dayMin": 59,
     "dayMax": 59,
     "conditions": {
@@ -1668,7 +1671,8 @@
     },
     "effects": {
       "stamina": -10
-    }
+    },
+    "winFollowUpBattle": "ev_alien_invasion"
   },
   {
     "id": "ev_alien_invasion",
@@ -2323,7 +2327,8 @@
     "dialogueId": "dlg_shal_cook_reopen",
     "effects": {
       "setFlags": [
-        "shal_cafe_reopen"
+        "shal_cafe_reopen",
+        "touge_partner_ok"
       ],
       "train": [
         {
@@ -3480,7 +3485,8 @@
     "dialogueId": "dlg_fly_dawn",
     "effects": {
       "setFlags": [
-        "fly_side5"
+        "fly_side5",
+        "touge_partner_ok"
       ],
       "stamina": -10,
       "grantAbilities": [
@@ -4103,7 +4109,8 @@
     "effects": {
       "setFlags": [
         "couple_nana",
-        "nana_champion"
+        "nana_champion",
+        "touge_partner_ok"
       ],
       "affection": {
         "nana": 10
@@ -4643,7 +4650,8 @@
     "onWin": {
       "setFlags": [
         "couple_mea",
-        "mea_end"
+        "mea_end",
+        "touge_partner_ok"
       ],
       "affection": {
         "mea": 10
@@ -4889,7 +4897,8 @@
     "effects": {
       "setFlags": [
         "couple_run",
-        "run_end"
+        "run_end",
+        "touge_partner_ok"
       ],
       "affection": {
         "run": 10

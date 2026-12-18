@@ -8,10 +8,102 @@
       "background": "touge"
     },
     {
+      "id": "a1a",
+      "speaker": "aki",
+      "expression": "surprised",
+      "text": "嘘だろ。なんだよ、あれ。",
+      "flagsRequired": [
+        "touge_with_aki"
+      ]
+    },
+    {
+      "id": "a1b",
+      "speaker": "shal",
+      "expression": "surprised",
+      "text": "カメラ、置いてきてよかった。撮っても、誰も信じないです、これ。",
+      "flagsRequired": [
+        "touge_with_shal"
+      ]
+    },
+    {
+      "id": "a1c",
+      "speaker": "edgar",
+      "expression": "serious",
+      "text": "……あれが、信号の行き先ネ。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "a1d",
+      "speaker": "fly",
+      "expression": "sweat",
+      "text": "あの夜のやつだ。今度は、降りてきやがった。",
+      "flagsRequired": [
+        "touge_with_fly"
+      ]
+    },
+    {
+      "id": "a1m",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "夢じゃ、ないよね。お兄さん。",
+      "flagsRequired": [
+        "touge_with_mea"
+      ]
+    },
+    {
+      "id": "a1r",
+      "speaker": "rui",
+      "expression": "surprised",
+      "text": "あんなの、どんな舞台でも見たことない。",
+      "flagsRequired": [
+        "touge_with_rui"
+      ]
+    },
+    {
+      "id": "a1n",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "3本。……ロゴと、同じ。",
+      "flagsRequired": [
+        "touge_with_ribbon"
+      ]
+    },
+    {
+      "id": "a1i",
+      "speaker": "inoue",
+      "expression": "serious",
+      "text": "理屈で説明できないもの、初めて見た。",
+      "flagsRequired": [
+        "touge_with_inoue"
+      ]
+    },
+    {
+      "id": "a1z",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "ねえ。これ、あたしが今までについた嘘より、すごいんだけど。",
+      "flagsRequired": [
+        "touge_with_nana"
+      ]
+    },
+    {
       "id": "a2",
       "speaker": "alien",
       "expression": "normal",
       "text": "ワレラハ、ジャンケンノ、ハッショウシャデアル。"
+    },
+    {
+      "id": "a2b",
+      "speaker": "player",
+      "text": "発祥？　じゃんけんの？"
+    },
+    {
+      "id": "a2c",
+      "speaker": "alien",
+      "expression": "normal",
+      "text": "ワレラハ、テヲ、アツメテイル。コノ星ノ、スベテノ、テヲ。"
     },
     {
       "id": "a3",
@@ -22,7 +114,27 @@
     {
       "id": "a4",
       "speaker": "player",
-      "text": "ロボの顔のおかげだよ。",
+      "text": "ロボの顔のおかげだよ。"
+    },
+    {
+      "id": "a4b",
+      "speaker": "edgar",
+      "expression": "happy",
+      "text": "……ほらネ。ちゃんと効く。",
+      "flagsRequired": [
+        "touge_with_edgar"
+      ]
+    },
+    {
+      "id": "a5",
+      "speaker": "alien",
+      "expression": "normal",
+      "text": "ナラバ、ソノテハ、ワレラガ、ジカニ、ヨム。"
+    },
+    {
+      "id": "a6",
+      "speaker": "player",
+      "text": "来いよ。",
       "end": true
     }
   ]

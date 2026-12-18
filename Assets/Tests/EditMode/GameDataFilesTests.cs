@@ -451,6 +451,12 @@ namespace JeanKenChan.Tests
                         }
                     }
                 }
+
+                // 勝ったらそのまま続く対戦（59日目の夜の峠：小山 → 宇宙人）
+                if (finish.FollowUp != null)
+                {
+                    PlayAndWin(session, finish.FollowUp);
+                }
             }
         }
 
@@ -1241,18 +1247,23 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 五十九日目の峠で小山と宇宙人に勝つと真エンド()
+        public void 五十九日目の夜に峠で小山と宇宙人に勝つと真エンド()
         {
             var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
-            var koyama = session.ReadyToAct().Visit("touge");
-            Assert.That(koyama.Event.Id, Is.EqualTo("ev_touge_koyama"));
+            session.ReadyToAct().Visit(GymSpot);
+            var koyama = session.EndDay().Event;
+            Assert.That(koyama.Event.Id, Is.EqualTo("ev_touge_koyama"), "条件がそろっていれば、59日目の夜に必ず起きる");
             Assert.That(koyama.BattleEnemyId, Is.EqualTo("en_koyama"));
-            Assert.That(session.FinishBattle(koyama, true).Dialogue.Id, Is.EqualTo("dlg_touge_koyama_win"));
+            var beaten = session.FinishBattle(koyama, true);
+            Assert.That(beaten.Dialogue.Id, Is.EqualTo("dlg_touge_koyama_win"));
 
-            var alien = session.EndDay().Event;
+            var alien = beaten.FollowUp;
+            Assert.That(alien, Is.Not.Null, "小山に勝ったら、そのまま宇宙人と戦う");
             Assert.That(alien.Event.Id, Is.EqualTo("ev_alien_invasion"));
             Assert.That(alien.BattleEnemyId, Is.EqualTo("en_alien"));
-            Assert.That(session.FinishBattle(alien, true).Dialogue.Id, Is.EqualTo("dlg_alien_defeated"));
+            var defeated = session.FinishBattle(alien, true);
+            Assert.That(defeated.Dialogue.Id, Is.EqualTo("dlg_alien_defeated"));
+            Assert.That(defeated.FollowUp, Is.Null);
 
             var finals = session.BeginDay();
             Assert.That(finals.Event.Event.Id, Is.EqualTo("ev_finals"));
@@ -1261,13 +1272,14 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 五十九日目に負けると夢オチで通常エンド()
+        public void 五十九日目に小山に負けると夢オチで通常エンド()
         {
             var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect");
-            var koyama = session.ReadyToAct().Visit("touge");
-            Assert.That(session.FinishBattle(koyama, false).Dialogue.Id, Is.EqualTo("dlg_touge_lost"));
-            var night = session.EndDay();
-            Assert.That(night.Event == null || night.Event.Event.Id != "ev_alien_invasion", Is.True);
+            session.ReadyToAct().Visit(GymSpot);
+            var koyama = session.EndDay().Event;
+            var lost = session.FinishBattle(koyama, false);
+            Assert.That(lost.Dialogue.Id, Is.EqualTo("dlg_touge_lost"));
+            Assert.That(lost.FollowUp, Is.Null, "負けたら宇宙人戦は無い");
 
             var finals = session.BeginDay();
             session.FinishBattle(finals.Event, true);
@@ -1275,16 +1287,46 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 五十九日目に峠へ行かなければ気づかないエンド()
+        public void 峠の夜の条件がそろっていなければ気づかないエンド()
         {
-            var session = SessionWith(59, "met_fly", "ufo_seen", "jakecchi_suspect", "jakecchi_cover");
+            var session = SessionWith(59, "met_fly", "ufo_seen");
             session.ReadyToAct().Visit(GymSpot);
             var night = session.EndDay();
-            Assert.That(night.Event == null || night.Event.Event.Id != "ev_alien_invasion", Is.True);
+            Assert.That(night.Event == null || night.Event.Event.Id != "ev_touge_koyama", Is.True);
 
             var finals = session.BeginDay();
             session.FinishBattle(finals.Event, true);
             Assert.That(session.EndDay().Event.Event.Id, Is.EqualTo("ev_end_unaware"));
+        }
+
+        [Test]
+        public void 峠の夜は話を最後まで見た人だけを連れて行ける()
+        {
+            var database = Load();
+            var dialogue = database.Dialogues["dlg_touge_koyama"];
+            var choiceNode = dialogue.Nodes.Single(node => node.HasChoices);
+
+            var alone = new DialoguePlayer(dialogue, new GameProgress());
+            while (!alone.IsFinished && !alone.IsWaitingForChoice && alone.Current.Id != "o1")
+            {
+                alone.Advance();
+            }
+
+            Assert.That(alone.Current.Id, Is.EqualTo("o1"), "だれもいなければ選ばずに1人で行く");
+
+            var progress = new GameProgress();
+            progress.Flags.Add("fly_side5");
+            progress.Flags.Add("touge_partner_ok");
+            var player = new DialoguePlayer(dialogue, progress);
+            while (!player.IsWaitingForChoice)
+            {
+                player.Advance();
+            }
+
+            Assert.That(player.Current.Choices.Select(c => c.Text), Is.EqualTo(new[] { "フライを呼ぶ", "1人で行く" }));
+            player.Choose(0);
+            Assert.That(progress.Flags.Contains("touge_with_fly"), Is.True);
+            Assert.That(choiceNode.Choices.Count, Is.EqualTo(10));
         }
 
         [Test]
@@ -1296,11 +1338,6 @@ namespace JeanKenChan.Tests
             {
                 var f = session.Progress.Flags;
                 var day = session.Progress.Calendar.Day;
-                if (day == 59)
-                {
-                    return GoTo(session, "touge", null);
-                }
-
                 if (f.Contains("aki_check_told") && !f.Contains("edgar_checked") && !f.Contains("theft_news"))
                 {
                     return GoTo(session, "denkigai", "junk_shop");

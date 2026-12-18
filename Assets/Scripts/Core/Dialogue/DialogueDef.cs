@@ -14,6 +14,18 @@ namespace JeanKenChan.Core.Dialogue
 
         /// <summary>選んだときの効果（好感度の増減・フラグなど）。</summary>
         public EventEffects Effects { get; set; }
+
+        /// <summary>
+        /// このフラグが全部立っているときだけ、この選択肢を出す（"flagsRequired"。2026-12-18）。
+        /// 峠に誰を連れて行くか、のように、話を最後まで見た人だけを候補に出すときに使う。
+        /// </summary>
+        public IReadOnlyList<string> FlagsRequired { get; set; } = Array.Empty<string>();
+
+        /// <summary>このフラグが1つでも立っていたら、この選択肢を出さない（"flagsForbidden"）。</summary>
+        public IReadOnlyList<string> FlagsForbidden { get; set; } = Array.Empty<string>();
+
+        public bool HasConditions =>
+            (FlagsRequired != null && FlagsRequired.Count > 0) || (FlagsForbidden != null && FlagsForbidden.Count > 0);
     }
 
     /// <summary>会話の1単位。セリフ1つ、または選択肢の提示。</summary>
@@ -164,6 +176,14 @@ namespace JeanKenChan.Core.Dialogue
         public string CharmNotEquipped { get; set; }
 
         public bool HasChoices => Choices != null && Choices.Count > 0;
+
+        /// <summary>選択肢だけを入れかえた写し（条件で出せない選択肢を外すときに使う）。</summary>
+        internal DialogueNode WithChoices(IReadOnlyList<DialogueChoice> choices)
+        {
+            var copy = (DialogueNode)MemberwiseClone();
+            copy.Choices = choices;
+            return copy;
+        }
     }
 
     /// <summary>会話1本。dialogues/*.json の1ファイルに対応する。</summary>

@@ -112,6 +112,15 @@ namespace JeanKenChan.Core.Data
                     errors.Add("イベント " + def.Id + ": followUpBattle には会話直後の一度きりの対戦を指定してください。");
                 }
 
+                if (def.WinFollowUpBattleId != null &&
+                    (!def.HasBattle ||
+                     !database.Events.TryGetValue(def.WinFollowUpBattleId, out var winFollowUp) ||
+                     !winFollowUp.HasBattle || winFollowUp.EndsDay || winFollowUp.Repeatable ||
+                     winFollowUp.WinFollowUpBattleId != null || winFollowUp.FollowUpBattleId != null))
+                {
+                    errors.Add("イベント " + def.Id + ": winFollowUpBattle には、バトルのあるイベントから続ける、一度きりの対戦を指定してください。");
+                }
+
                 foreach (var dialogueId in new[] { def.DialogueId, def.WinDialogueId, def.LoseDialogueId }.Concat(def.DialoguePool))
                 {
                     if (dialogueId != null && !database.Dialogues.ContainsKey(dialogueId))
