@@ -805,6 +805,8 @@ namespace JeanKenChan.Game.Daily
                 if (spots.Count > 0 && _focus >= 1)
                 {
                     var column3 = MakeColumn("dl-col3");
+                    // 行き先が7つ以上だと、ふつうのカードでは下の端からはみ出す（デンキ街のファミレスが見えず、押せなかった）。1列目と同じ低いカードにする
+                    _smallSpots = spots.Count >= 7;
                     for (var i = 0; i < spots.Count; i++)
                     {
                         var spot = spots[i];
@@ -836,6 +838,9 @@ namespace JeanKenChan.Game.Daily
             BuildDetail();
         }
 
+        /// <summary>行き先の列を低いカードにするか（行き先が多いとき）。</summary>
+        private bool _smallSpots;
+
         /// <summary>列（見出しは出さない。札だけ並べる）。</summary>
         private VisualElement MakeColumn(string className)
         {
@@ -857,7 +862,8 @@ namespace JeanKenChan.Game.Daily
             var path = _focus > column && _cursor[column] == index;
             var card = new JkShape { Slant = Slant, Border = Ink, BorderWidth = 4 };
             card.AddToClassList("dl-card");
-            card.EnableInClassList("dl-card--small", column == 0);
+            var small = column == 0 || (column == 2 && _smallSpots);
+            card.EnableInClassList("dl-card--small", small);
             card.EnableInClassList("is-cursor", cursor);
             card.EnableInClassList("is-path", path);
             card.FillA = card.FillB = cursor ? Yellow : path ? Cream : Card;
@@ -871,7 +877,7 @@ namespace JeanKenChan.Game.Daily
             }
 
             // 1列目は項目が多いので低いカード（USS の .dl-card--small と合わせる）
-            var Height = column == 0 ? 62f : 74f;
+            var Height = small ? 62f : 74f;
             var shiftAtMiddle = (Height - 8) / 2f * Slant;
             float block;
             if (plain && icon != null)
