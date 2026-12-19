@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
@@ -11,9 +11,13 @@ using UnityEngine.UIElements;
 namespace JeanKenChan.Game.Battle
 {
     /// <summary>
-    /// 繝舌ヨ繝ｫ蜑阪・邏ｹ莉具ｼ・andoff 78・峨りｦ九◆逶ｮ縺ｯ縲瑚ｿ第悴譚･縺ｮ荳ｭ邯咎｢ｨ縲阪・繝・Δ・・attle_intro_demo.html・峨↓蜷医ｏ縺帙ｋ縲・    /// 謫堺ｽ懊☆繧句・ 竊・逶ｸ謇九・鬆・↓1莠ｺ縺壹▽・壽囓縺・い繝ｪ繝ｼ繝翫↓蜈峨・譬ｼ蟄舌・蠎・竊・縺｡縺ｳ縺御ｸ九°繧牙・縺ｮ邱壹〒繧ｹ繧ｭ繝｣繝ｳ縺輔ｌ縺ｦ蜃ｺ繧具ｼ郁ｶｳ繧ゅ→縺ｫ蜈峨・霈ｪ・俄・
-    /// 縲訓LAYER // ENTRY 01縲阪・譛ｭ縺ｨ蜷榊燕繝ｻ莠後▽蜷・竊・ROCK繝ｻSCISSORS繝ｻPAPER 縺ｮ譚ｿ・医Γ繧､繝ｳ縺ｨ繧ｵ繝悶・繧｢繝ｼ繝・ｼ俄・ 繧ｹ繝壹す繝｣繝ｫ繧貞､ｧ縺阪￥
-    /// ・育嶌謇九・縲鯉ｼ溘阪→ ACCESS DENIED・俄・ 荳九↓ SPECIAL繝ｻCHARM 縺ｮ譛ｭ縲よ怙蠕後↓蟾ｦ蜿ｳ縺ｫ2莠ｺ縲√∪繧謎ｸｭ縺ｫ髮ｷ縺瑚誠縺｡縺ｦ縲祁S縲阪・    /// 豎ｺ螳壹く繝ｼ繝ｻ繧ｯ繝ｪ繝・け縺ｧ縲∝・驛ｨ鬟帙・縺励※ VS 縺ｮ蠖｢縺ｸ縲・    /// 豎ｺ蜍昴・莠穂ｸ翫・縲後メ繝｣繝ｳ繝斐が繝ｳ縲搾ｼ井ｸ贋ｹ励○縺ｮ3縺､・峨・縲√ヰ繝医Ν縺悟ｧ九∪縺｣縺ｦ縺九ｉ <see cref="PlayOverload"/> 縺ｧ隕九○繧九・    /// </summary>
+    /// バトル前の紹介（handoff 78）。見た目は「近未来の中継風」のデモ（battle_intro_demo.html）に合わせる。
+    /// 操作する側 → 相手の順に1人ずつ：暗いアリーナに光の格子の床 → ちびが下から光の線でスキャンされて出る（足もとに光の輪）→
+    /// 「PLAYER // ENTRY 01」の札と名前・二つ名 → ROCK・SCISSORS・PAPER の板（メインとサブのアーツ）→ スペシャルを大きく
+    /// （相手は「？」と ACCESS DENIED）→ 下に SPECIAL・CHARM の札。最後に左右に2人、まん中に雷が落ちて「VS」。
+    /// 決定キー・クリックで、全部飛ばして VS の形へ。
+    /// 決勝の井上の「チャンピオン」（上乗せの3つ）は、バトルが始まってから <see cref="PlayOverload"/> で見せる。
+    /// </summary>
     internal sealed class BattleIntroView
     {
         public static readonly Color Cyan = new Color32(53, 224, 255, 255);
@@ -21,16 +25,16 @@ namespace JeanKenChan.Game.Battle
         public static readonly Color Gold = new Color32(255, 210, 63, 255);
         private static readonly Color Panel = new Color(0.024f, 0.063f, 0.11f, 0.86f);
         private static readonly Color[] HandColors = { new Color32(255, 93, 108, 255), new Color32(255, 210, 63, 255), new Color32(88, 166, 255, 255) };
-        private static readonly string[] HandNames = { "繧ｰ繝ｼ", "繝√Ι繧ｭ", "繝代・" };
+        private static readonly string[] HandNames = { "グー", "チョキ", "パー" };
         private static readonly string[] HandLatin = { "ROCK", "SCISSORS", "PAPER" };
-        private static readonly string[] HandShort = { "繧ｰ", "繝・, "繝・ };
+        private static readonly string[] HandShort = { "グ", "チ", "パ" };
         private static readonly Hand[] Hands = { Hand.Gu, Hand.Choki, Hand.Pa };
         private static readonly string[] HandKeys = { "gu", "choki", "pa" };
 
         private const float W = 1920f;
         private const float H = 1080f;
 
-        /// <summary>邏ｹ莉九☆繧・莠ｺ縺ｶ繧薙・/summary>
+        /// <summary>紹介する1人ぶん。</summary>
         public sealed class Side
         {
             public IntroCard Card;
@@ -59,13 +63,13 @@ namespace JeanKenChan.Game.Battle
 
         public bool IsPlaying => _root != null;
 
-        /// <summary>豎ｺ螳壹く繝ｼ繝ｻ繧ｯ繝ｪ繝・け縺ｧ鬟帙・縺吶・/summary>
+        /// <summary>決定キー・クリックで飛ばす。</summary>
         public void Skip()
         {
             _skip = true;
         }
 
-        /// <summary>豈弱ヵ繝ｬ繝ｼ繝・磯峭繝ｻ蝗槭ｋ霈ｪ縺ｪ縺ｩ縲∫ｵｵ繧呈緒縺阪↑縺翫☆繧ゅ・・峨・/summary>
+        /// <summary>毎フレーム（雷・回る輪など、絵を描きなおすもの）。</summary>
         public void Tick(float clock)
         {
             for (var i = 0; i < _tickers.Count; i++)
@@ -74,7 +78,7 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
-        // ================= 邏ｹ莉・=================
+        // ================= 紹介 =================
 
         public IEnumerator Play(Side own, Side rival, Texture background)
         {
@@ -115,7 +119,7 @@ namespace JeanKenChan.Game.Battle
             _root.Add(layer);
             Glitch();
 
-            // ---- 蝨ｰ・壽囓縺上＠縺溷ｴ謇縺ｮ邨ｵ繝ｻ濶ｲ繝ｻ蠎翫・譬ｼ蟄舌・縺ｾ繧上ｊ縺ｮ證励＆繝ｻ襍ｰ譟ｻ邱・----
+            // ---- 地：暗くした場所の絵・色・床の格子・まわりの暗さ・走査線 ----
             var bg = Layer(null);
             if (background != null)
             {
@@ -132,13 +136,14 @@ namespace JeanKenChan.Game.Battle
             layer.Add(floor);
             layer.Add(Painter((p, clock) => DrawVignette(p)));
 
-            // 雜ｳ繧ゅ→縺ｮ蜈峨・霈ｪ
+            // 足もとの光の輪
             var footX = left ? 500f : W - 500f;
             var rings = Painter((p, clock) => DrawFootRings(p, footX, 1010f, hc, clock));
             rings.style.opacity = 0f;
             layer.Add(rings);
 
-            // 縺｡縺ｳ・亥・縺ｮ邱壹〒縲∽ｸ九°繧峨せ繧ｭ繝｣繝ｳ縺輔ｌ縺ｦ蜃ｺ繧具ｼ・            var chibiBox = new VisualElement { pickingMode = PickingMode.Ignore };
+            // ちび（光の線で、下からスキャンされて出る）
+            var chibiBox = new VisualElement { pickingMode = PickingMode.Ignore };
             chibiBox.style.position = Position.Absolute;
             chibiBox.style.bottom = -40f;
             chibiBox.style.width = 900f;
@@ -160,7 +165,7 @@ namespace JeanKenChan.Game.Battle
             // LIVE
             layer.Add(Live(left));
 
-            // ---- 荳翫・譛ｭ・哘NTRY繝ｻ蜷榊燕繝ｻ莠後▽蜷・/ 繧｢繝ｼ繝・・譚ｿ / 谿九☆譛ｭ ----
+            // ---- 上の札：ENTRY・名前・二つ名 / アーツの板 / 残す札 ----
             var hud = new VisualElement { pickingMode = PickingMode.Ignore };
             hud.style.position = Position.Absolute;
             hud.style.top = 54f;
@@ -220,7 +225,7 @@ namespace JeanKenChan.Game.Battle
             }
             else if (!own)
             {
-                chips.Add(Chip("SPECIAL", "・滂ｼ滂ｼ・, null, Rose, false));
+                chips.Add(Chip("SPECIAL", "？？？", null, Rose, false));
             }
 
             if (!string.IsNullOrEmpty(side.Card.CharmName))
@@ -236,7 +241,7 @@ namespace JeanKenChan.Game.Battle
 
             layer.Add(Scanlines());
 
-            // ---- 蜍輔″ ----
+            // ---- 動き ----
             _fx.Tween(0.5f, t => rings.style.opacity = t, 0f, null, rings);
             yield return Wait(0.15f);
             _fx.Tween(0.55f, t =>
@@ -247,7 +252,8 @@ namespace JeanKenChan.Game.Battle
             _fx.Tween(0.6f, t => chibiBox.style.height = BattleEffects.OutCubic(t) * 1100f, 0f, null, chibiBox);
             _fx.Tween(0.9f, t =>
             {
-                // 縺｡繧峨▽縺阪↑縺後ｉ蜃ｺ繧具ｼ域焚蝗槭≧縺吶￥縺ｪ繧具ｼ・                var flicker = t < 0.3f ? ((int)(t * 30f) % 2 == 0 ? 1f : 0.35f) : 1f;
+                // ちらつきながら出る（数回うすくなる）
+                var flicker = t < 0.3f ? ((int)(t * 30f) % 2 == 0 ? 1f : 0.35f) : 1f;
                 chibi.style.opacity = flicker;
                 glow.style.opacity = Mathf.Lerp(1f, 0.55f, t);
             }, 0f, null, chibi);
@@ -298,7 +304,7 @@ namespace JeanKenChan.Game.Battle
             layer.RemoveFromHierarchy();
         }
 
-        /// <summary>繧ｹ繝壹す繝｣繝ｫ繧貞､ｧ縺阪￥・育嶌謇九・縲鯉ｼ溘阪→ ACCESS DENIED・峨・/summary>
+        /// <summary>スペシャルを大きく（相手は「？」と ACCESS DENIED）。</summary>
         private IEnumerator SpecialShow(WeaponDef special, Color hc, bool left)
         {
             var deny = special == null;
@@ -310,7 +316,7 @@ namespace JeanKenChan.Game.Battle
             dim.style.backgroundColor = new Color(0.008f, 0.024f, 0.047f, 0.88f);
             layer.Add(dim);
 
-            // 蜈峨・譟ｱ
+            // 光の柱
             var beam = Painter((p, clock) =>
             {
                 for (var i = 0; i < 6; i++)
@@ -329,14 +335,14 @@ namespace JeanKenChan.Game.Battle
             beam.style.opacity = 0f;
             layer.Add(beam);
 
-            // 逶ｮ逶帙ｊ縺ｮ霈ｪ繝ｻ蝗槭ｋ霈ｪ
+            // 目盛りの輪・回る輪
             var cx = W / 2f;
             var cy = H * 0.42f;
             var ringScale = 0.3f;
             var rings = Painter((p, clock) => DrawSpecialRings(p, cx, cy, color, clock, ringScale));
             layer.Add(rings);
 
-            // 荳ｸ縺・ｵｵ
+            // 丸い絵
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.style.position = Position.Absolute;
             disc.style.width = 500f;
@@ -373,15 +379,16 @@ namespace JeanKenChan.Game.Battle
 
             layer.Add(disc);
 
-            // 蟄・            var cap = new VisualElement { pickingMode = PickingMode.Ignore };
+            // 字
+            var cap = new VisualElement { pickingMode = PickingMode.Ignore };
             cap.style.position = Position.Absolute;
             cap.style.left = 0f;
             cap.style.right = 0f;
             cap.style.bottom = 40f;
             cap.style.alignItems = Align.Center;
             var c1 = Text("SPECIAL ARTS", 28f, color, "f-head", 14f);
-            var c2 = GlitchText(deny ? "・滂ｼ滂ｼ・ : special.Name, 88f, deny ? new Color(1f, 0.6f, 0.69f) : Color.white);
-            var c3 = Text(deny ? "繝・・繧ｿ縺後≠繧翫∪縺帙ｓ" : HandName(special.Hand) + "縲・懊螽∝鴨 " + special.Power, 24f, new Color(1f, 1f, 1f, 0.8f), "f-bold");
+            var c2 = GlitchText(deny ? "？？？" : special.Name, 88f, deny ? new Color(1f, 0.6f, 0.69f) : Color.white);
+            var c3 = Text(deny ? "データがありません" : HandName(special.Hand) + "　｜　威力 " + special.Power, 24f, new Color(1f, 1f, 1f, 0.8f), "f-bold");
             c1.style.opacity = 0f;
             c2.style.opacity = 0f;
             c3.style.opacity = 0f;
@@ -434,7 +441,7 @@ namespace JeanKenChan.Game.Battle
             yield return Wait(0.25f);
         }
 
-        /// <summary>VS・壼ｷｦ蜿ｳ縺ｫ2莠ｺ縲√∪繧謎ｸｭ縺ｫ髮ｷ縺瑚誠縺｡縺ｦ逕ｻ髱｢縺檎區縺丞・繧九ゅ◎縺ｮ縺ゅ→繧・VS 縺ｮ縺ｾ繧上ｊ縺ｧ髮ｻ豌励′繝舌メ繝舌メ縺礼ｶ壹￠繧九・/summary>
+        /// <summary>VS：左右に2人、まん中に雷が落ちて画面が白く光る。そのあとも VS のまわりで電気がバチバチし続ける。</summary>
         private IEnumerator PlayVs(Side own, Side rival)
         {
             var layer = Layer(null);
@@ -476,7 +483,8 @@ namespace JeanKenChan.Game.Battle
             }, 0.55f, null, vs);
             _tickers.Add(clock =>
             {
-                // VS 縺ｮ譁・ｭ励・蟆上＆縺上・繧九∴繧・                if (vs.resolvedStyle.opacity >= 0.99f)
+                // VS の文字は小さくふるえる
+                if (vs.resolvedStyle.opacity >= 0.99f)
                 {
                     vs.style.translate = new Translate((float)(_random.NextDouble() - 0.5) * 10f, (float)(_random.NextDouble() - 0.5) * 6f);
                 }
@@ -527,7 +535,7 @@ namespace JeanKenChan.Game.Battle
                 GlitchIn(plate);
             }
 
-            // 鬟帙・縺励◆縺ｨ縺阪ｂ縲〃S 縺ｮ蠖｢縺ｯ蟆代＠隕九○縺ｦ縺九ｉ繝舌ヨ繝ｫ縺ｸ
+            // 飛ばしたときも、VS の形は少し見せてからバトルへ
             var hold = _skip ? 1.0f : 1.9f;
             for (var t = 0f; t < hold; t += 0.05f)
             {
@@ -538,10 +546,11 @@ namespace JeanKenChan.Game.Battle
             yield return Wait(0.25f);
         }
 
-        // ================= 豎ｺ蜍昴・莠穂ｸ奇ｼ壹メ繝｣繝ｳ繝斐が繝ｳ・井ｸ贋ｹ励○縺ｮ3縺､・・=================
+        // ================= 決勝の井上：チャンピオン（上乗せの3つ） =================
 
         /// <summary>
-        /// 逕ｻ髱｢縺梧囓縺上↑縺｣縺ｦ驥代・蜈峨・遲九′蝗槭ｊ縲∬ｵ､縺・薫VERLOAD縲阪ゆｸ贋ｹ励○縺ｮ繝√Ε繝ｼ繝縺後∝ｷｦ繝ｻ縺ｾ繧謎ｸｭ繝ｻ蜿ｳ縺ｫ1縺､縺壹▽蝗槭ｊ縺ｪ縺後ｉ鬟帙・蜃ｺ縺吶・縺､逶ｮ縺ｧ逋ｽ縺丞・繧九・        /// </summary>
+        /// 画面が暗くなって金の光の筋が回り、赤い「OVERLOAD」。上乗せのチャームが、左・まん中・右に1つずつ回りながら飛び出す。3つ目で白く光る。
+        /// </summary>
         public IEnumerator PlayOverload(IReadOnlyList<AbilityDef> bonus)
         {
             _tickers.Clear();
@@ -657,7 +666,7 @@ namespace JeanKenChan.Game.Battle
             return box;
         }
 
-        // ================= 驛ｨ蜩・=================
+        // ================= 部品 =================
 
         private IEnumerator Wait(float seconds)
         {
@@ -689,7 +698,7 @@ namespace JeanKenChan.Game.Battle
             return _particles;
         }
 
-        /// <summary>逕ｻ髱｢縺ｫ縲∵ｰｴ濶ｲ縺ｨ襍､縺ｮ讓ｪ縺ｮ蟶ｯ縺後後じ繝・阪→襍ｰ繧九・/summary>
+        /// <summary>画面に、水色と赤の横の帯が「ザッ」と走る。</summary>
         private void Glitch()
         {
             if (_root == null)
@@ -711,7 +720,7 @@ namespace JeanKenChan.Game.Battle
             }, 0f, glitch.RemoveFromHierarchy, glitch);
         }
 
-        /// <summary>繝弱う繧ｺ縺ｧ荵ｱ繧後↑縺後ｉ蜃ｺ繧具ｼ医★繧後※縺｡繧峨▽縺・※縲∵ｭ｢縺ｾ繧具ｼ峨・/summary>
+        /// <summary>ノイズで乱れながら出る（ずれてちらついて、止まる）。</summary>
         private void GlitchIn(VisualElement element)
         {
             if (element == null)
@@ -809,7 +818,7 @@ namespace JeanKenChan.Game.Battle
                 }
                 else
                 {
-                    var letter = Text(weapon != null ? HandShort[handIndex] : "窶・, 20f, new Color(1f, 1f, 1f, 0.45f), "f-head");
+                    var letter = Text(weapon != null ? HandShort[handIndex] : "―", 20f, new Color(1f, 1f, 1f, 0.45f), "f-head");
                     letter.style.flexGrow = 1f;
                     letter.style.unityTextAlign = TextAnchor.MiddleCenter;
                     icon.Add(letter);
@@ -821,7 +830,7 @@ namespace JeanKenChan.Game.Battle
                 texts.style.flexShrink = 1f;
                 texts.style.overflow = Overflow.Hidden;
                 texts.Add(Text(slot == WeaponSlot.Main ? "MAIN" : "SUB", 13f, new Color(1f, 1f, 1f, 0.55f), "f-head", 2f));
-                var name = Text(weapon != null ? weapon.Name : "縺ｪ縺・, 22f, weapon != null ? Color.white : new Color(1f, 1f, 1f, 0.4f), "f-head");
+                var name = Text(weapon != null ? weapon.Name : "なし", 22f, weapon != null ? Color.white : new Color(1f, 1f, 1f, 0.4f), "f-head");
                 name.style.whiteSpace = WhiteSpace.NoWrap;
                 name.style.textOverflow = TextOverflow.Ellipsis;
                 name.style.overflow = Overflow.Hidden;
@@ -896,7 +905,7 @@ namespace JeanKenChan.Game.Battle
             dot.style.backgroundColor = (Color)new Color32(255, 45, 68, 255);
             dot.style.marginRight = 8f;
             live.Add(dot);
-            var label = Text("LIVE縲RSP TOURNAMENT", 18f, Color.white, "f-head", 2f);
+            var label = Text("LIVE　RSP TOURNAMENT", 18f, Color.white, "f-head", 2f);
             label.style.backgroundColor = new Color(0f, 0f, 0f, 0.6f);
             label.style.paddingLeft = 12f;
             label.style.paddingRight = 12f;
@@ -994,11 +1003,12 @@ namespace JeanKenChan.Game.Battle
             }, false);
         }
 
-        // ---- 謠上￥ ----
+        // ---- 描く ----
 
         private void DrawFloor(Painter2D p, Color hc, float clock)
         {
-            // 驕霑代・縺､縺・◆蜈峨・譬ｼ蟄舌・蠎奇ｼ育判髱｢縺ｮ荳句濠蛻・ｼ峨よｨｪ縺ｮ邱壹・謇句燕縺ｫ豬√ｌ繧・            var horizon = H * 0.56f;
+            // 遠近のついた光の格子の床（画面の下半分）。横の線は手前に流れる
+            var horizon = H * 0.56f;
             p.strokeColor = new Color(hc.r, hc.g, hc.b, 0.3f);
             p.lineWidth = 2f;
             p.BeginPath();
@@ -1019,7 +1029,8 @@ namespace JeanKenChan.Game.Battle
 
             p.Stroke();
 
-            // 蜈峨・邵ｦ邱・            p.strokeColor = new Color(hc.r, hc.g, hc.b, 0.12f);
+            // 光の縦線
+            p.strokeColor = new Color(hc.r, hc.g, hc.b, 0.12f);
             p.lineWidth = 3f;
             p.BeginPath();
             for (var x = 120f; x < W; x += 300f)
@@ -1054,7 +1065,8 @@ namespace JeanKenChan.Game.Battle
             var ry = 90f;
             p.strokeColor = hc;
             p.lineWidth = 4f;
-            // 螟悶・轤ｹ邱壹・霈ｪ・医ｆ縺｣縺上ｊ蝗槭ｋ・・            for (var i = 0; i < 36; i++)
+            // 外の点線の輪（ゆっくり回る）
+            for (var i = 0; i < 36; i++)
             {
                 var a = clock * 0.7f + i * Mathf.PI * 2f / 36f;
                 p.BeginPath();
@@ -1063,7 +1075,8 @@ namespace JeanKenChan.Game.Battle
                 p.Stroke();
             }
 
-            // 荳ｭ縺ｮ霈ｪ・磯・↓蝗槭ｋ縲∝・繧檎岼縺､縺搾ｼ・            p.lineWidth = 2f;
+            // 中の輪（逆に回る、切れ目つき）
+            p.lineWidth = 2f;
             for (var k = 0; k < 2; k++)
             {
                 var a0 = -clock * 1.6f + k * Mathf.PI;
@@ -1110,7 +1123,7 @@ namespace JeanKenChan.Game.Battle
 
         private static void DrawSpecialRings(Painter2D p, float cx, float cy, Color color, float clock, float scale)
         {
-            // 逶ｮ逶帙ｊ縺ｮ霈ｪ
+            // 目盛りの輪
             var tickR = 460f * scale;
             p.strokeColor = new Color(color.r, color.g, color.b, 0.8f);
             p.lineWidth = 2f;
@@ -1124,7 +1137,8 @@ namespace JeanKenChan.Game.Battle
 
             p.Stroke();
 
-            // 轤ｹ邱壹・霈ｪ繝ｻ蛻・ｌ逶ｮ縺ｮ縺ゅｋ霈ｪ・医◎繧後◇繧後・蜷代″縺ｫ蝗槭ｋ・・            var r1 = 345f * scale;
+            // 点線の輪・切れ目のある輪（それぞれの向きに回る）
+            var r1 = 345f * scale;
             p.strokeColor = color;
             p.lineWidth = 4f;
             for (var i = 0; i < 40; i++)
@@ -1262,7 +1276,7 @@ namespace JeanKenChan.Game.Battle
             return min + (float)_random.NextDouble() * (max - min);
         }
 
-        // ---- 蟆上＆縺・％蜈ｷ ----
+        // ---- 小さい道具 ----
 
         private VisualElement Painter(Action<Painter2D, float> draw, bool animate = true)
         {
@@ -1270,7 +1284,8 @@ namespace JeanKenChan.Game.Battle
             element.generateVisualContent += context => draw(context.painter2D, _fx.Clock);
             if (animate)
             {
-                // 髮ｷ縺ｯ蟆代＠繧ｫ繧ｯ繧ｫ繧ｯ謠上″縺ｪ縺翫☆・医ョ繝｢縺ｨ蜷後§縺・55ms 縺斐→・・                var last = -1f;
+                // 雷は少しカクカク描きなおす（デモと同じく 55ms ごと）
+                var last = -1f;
                 _tickers.Add(clock =>
                 {
                     if (clock - last >= 0.055f)
@@ -1346,7 +1361,7 @@ namespace JeanKenChan.Game.Battle
             return label;
         }
 
-        /// <summary>濶ｲ縺壹ｌ縺励※蜈峨ｋ螟ｧ縺阪↑蟄暦ｼ郁ｵ､縺ｨ豌ｴ濶ｲ繧貞ｷｦ蜿ｳ縺ｫ縺壹ｉ縺励※驥阪・繧具ｼ峨・/summary>
+        /// <summary>色ずれして光る大きな字（赤と水色を左右にずらして重ねる）。</summary>
         private static VisualElement GlitchText(string text, float size, Color? color = null)
         {
             var box = new VisualElement { pickingMode = PickingMode.Ignore };
