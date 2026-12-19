@@ -188,6 +188,10 @@ namespace JeanKenChan.Game.Dev
                 {
                     loop.Session.Progress.Stats.CostCapacity = int.Parse(step.Substring(4));
                 }
+                else if (step == "nointro")
+                {
+                    Battle.BattleScreen.SkipIntro = true; // バトル前の紹介を出さない
+                }
                 else if (step == "auto" && loop != null && loop.Session != null)
                 {
                     loop.Session.Progress.AutoDeck = true;
