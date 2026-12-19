@@ -1160,6 +1160,18 @@ Hand-painted anime film background art with natural lighting and rich detail. It
 Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.
 ```
 
+#### 峠のてっぺん（夜・灯台）
+
+```
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The open summit of a mountain above a Japanese coastal city on a clear summer night. A small grassy clearing at the very top with a short gravel path and a low wooden fence along the edge. At one side of the clearing stands an old, retired white lighthouse, a short round tower with a dark glass lamp room on top; its lamp is off. Beyond the fence, far below, the glittering lights of a big city spread out to a dark sea and a thin curve of the coast. A huge, wide night sky full of stars fills the upper half of the picture, open and empty, with room for something to come down from the sky. Cool blue moonlight on the grass and the tower. The camera stands on the clearing at eye level; the ground is level and the tower stands straight. No people. No readable text, no logos. 16:9 landscape.
+```
+
+#### 峠のてっぺん（昼・灯台）
+
+```
+Hand-painted anime film background art with natural lighting and rich detail. It must clearly look like a painted anime background, not a photograph and not a 3D render. The story is set in Hoshimi, a fictional, busy district of a big Japanese city like Tokyo: dense buildings, elevated train tracks, convenience stores, and crowded streets. Never a rural or countryside town. It is present-day Japan in the 2020s (the Reiwa era): modern, clean buildings and interiors, LED lighting, digital signage. Not retro, not Showa-era; only places described as old should look old. The same open summit of a mountain above a Japanese coastal city on a bright summer afternoon, seen from the same place and angle. A small grassy clearing at the very top with a short gravel path and a low wooden fence along the edge. At one side of the clearing stands an old, retired white lighthouse, a short round tower with a glass lamp room on top. Beyond the fence, far below, the city spreads out to a blue sea and the curve of the coast. A wide deep-blue sky with tall summer clouds fills the upper half of the picture. Tall summer grass moving in the wind. The camera stands on the clearing at eye level; the ground is level and the tower stands straight. No people. No readable text, no logos. 16:9 landscape.
+```
+
 #### ファミレス（昼・井上）
 
 ```
