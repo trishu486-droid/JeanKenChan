@@ -1037,38 +1037,41 @@ ROOM = ("the room of a 20-year-old male university student in a modern 2020s one
 
 # 彼女のCGのカメラ（2026-12-19 本人「画角に気をつけてほしい」）。どこから・どの高さで・どこまで映すか
 CAMERA = {
-    "cg_ribbon_neighbor": "from behind the two players at shoulder height, a little to the left; both cabinets in the same straight row and the same perspective; framed from their heads down to the button panels.",
+    "cg_ribbon_neighbor": "first-person, at sitting eye level, turned to the side; her cabinet straight in front of us in the same perspective as ours; framed from her head down to the button panel.",
     "cg_ribbon_festival": "at eye level from the customer side of the counter, a little to her front-left; the counter runs straight across the picture; framed from the waist up for both people; no prize shelf in view.",
-    "cg_ribbon_beach": "at water level from the side, a few steps away; the inner tube is a flat ring lying on the water; both shown from the chest up.",
+    "cg_ribbon_beach": "first-person, from a little above, looking down at her in the float; the inner tube is a flat ring lying on the water.",
     "cg_ribbon_movie": "from the front at seat height, facing the two of them, as if from the screen; the row of seats runs straight across the picture; framed from their heads to their laps.",
-    "cg_ribbon_number1": "at their eye level from the side, close up; both faces in profile, filling the middle of the picture; the river and the bridge softly blurred behind.",
+    "cg_ribbon_number1": "first-person, at her eye level, very close; her face in the middle; the river and bridge softly blurred behind.",
     "cg_mea_cheki": "straight on at chest height, like the instant camera itself; both people from the waist up, centered; a plain café wall behind them.",
-    "cg_mea_suzu": "low, at the height of a crouching person, a few steps in front of her; the dog and her face large in the picture; the other two smaller behind and to the side.",
-    "cg_mea_festival": "low, at crouching height, from across the goldfish tub; the tub's rim runs straight across the bottom; both faces clear.",
-    "cg_mea_beach": "at eye level from the sand, a few steps behind the hero; she is in the middle, full body, looking back at the camera.",
+    "cg_mea_suzu": "first-person, standing, looking down a little; she and the dog large in the middle, the young man behind them.",
+    "cg_mea_festival": "first-person, at crouching height, across the goldfish tub; the tub's rim runs straight across the bottom.",
+    "cg_mea_beach": "first-person, standing on the sand at eye level; she is in the middle, full body, looking back at us.",
     "cg_mea_discharge": "at eye level from the side, medium shot; the two of them in front, the mother a step behind between them; the hospital entrance straight behind.",
     "cg_inoue_festival": "at eye level from slightly in front of them as they walk toward the camera; the stone wall on one side, the bright stalls on the other side.",
-    "cg_inoue_beach": "low, at the height of the towel, from the side and a little in front of her; she lies along the bottom half of the picture, the umbrella above her, the hero standing at the side; the bright sea and the crowded beach behind.",
-    "cg_inoue_towel": "from inside the hallway at eye level, looking toward the open door; she is near the camera, the hero in the doorway; the door frame straight.",
-    "cg_inoue_aan": "at sitting eye level from the side, close up; both faces and the spoon between them in the middle of the picture.",
-    "cg_nana_maid": "from across the table at sitting eye level, facing her; the table runs straight across the bottom; the plate in front of her, the other maid just behind her.",
-    "cg_nana_festival": "at eye level, a few steps in front of her; her raised arm and bracelet in the upper middle; the stall of bracelets straight behind.",
-    "cg_nana_beach": "low, near the water, from the side; the waves come in from the side of the picture; she is in the middle, full body.",
-    "cg_nana_courtyard": "low, at crouching height, from the side, close up; the hedge in the foreground at the bottom, the path and the flashlight beam behind them.",
+    "cg_inoue_beach": "first-person, standing and looking down at her on the towel; the umbrella's edge at the top; the bright sea and the crowded beach behind.",
+    "cg_inoue_towel": "first-person, from the doorway at eye level, looking into the hallway; the door frame straight at the edges.",
+    "cg_inoue_aan": "first-person, sitting at her side, close; her face and the spoon in the middle of the picture.",
+    "cg_nana_maid": "first-person, sitting at the table; the table runs straight across the bottom with the plate in front of us; she stands across it.",
+    "cg_nana_festival": "first-person, at eye level, a step away; her raised arm and the bracelet in the upper middle; the stall straight behind her.",
+    "cg_nana_beach": "first-person, standing on the sand, at eye level; she is in the middle, full body, the waves coming in from the side.",
+    "cg_nana_courtyard": "first-person, at crouching height, very close; the hedge at one edge, the path and the flashlight beam behind her.",
     "cg_rui_goods": "at eye level from the side of the merchandise table, medium shot; the table runs straight along the back; the three people from the waist up.",
-    "cg_rui_festival": "at eye level from in front of him, medium shot; the yakisoba tray held out toward the camera and the hero.",
-    "cg_run_beach": "at eye level from behind the hero's shoulder; she stands in the middle, full body, facing the camera.",
-    "cg_rui_outside": "at eye level from behind the hero's shoulder; the street and the elevated tracks go straight back into the distance; he is in the middle.",
-    "cg_nana_couple": "at sitting eye level from the side of the bed, medium shot; the bed runs straight across the picture; her face and her hands on his sleeve in the middle.",
-    "cg_inoue_confess": "at eye level from the hero's side of the passage, medium shot; she leans out from the left edge of the shadow; the bright stage far behind her.",
-    "cg_aki_match": "at eye level from the side, medium shot of both from the waist up; their hands meet in the middle of the picture.",
-    "cg_shal_stream": "at eye level from the customer side of the counter, a little to the side; the counter runs straight across the picture; he is in the middle, the hero at the near edge.",
-    "cg_fly_dawn": "at eye level from the side, medium shot; the car and the road edge run straight across; the sunrise sky fills the upper half.",
-    "cg_kazumi_semi": "at eye level from behind the hero's shoulder; the stage floor is level and straight; the researcher in the middle.",
+    "cg_rui_festival": "first-person, at eye level, a step away; the yakisoba tray held out toward us at the bottom middle.",
+    "cg_run_beach": "first-person, standing at eye level, a few steps away; she is in the middle, full body.",
+    "cg_rui_outside": "first-person, at eye level, close; the street and the elevated tracks go straight back behind him.",
+    "cg_nana_couple": "first-person, standing beside the bed, looking down a little; the bed runs straight across the picture; her face and her hands on our sleeve in the middle.",
+    "cg_inoue_confess": "first-person, at eye level from the passage; she leans out from the shadow in the middle; the bright stage far behind her.",
+    "cg_aki_match": "first-person, at eye level, a few steps away; his whole upper body in the middle; our fist at the bottom.",
+    "cg_shal_stream": "first-person, sitting at the counter; the counter runs straight across the bottom; he is in the middle behind it.",
+    "cg_fly_dawn": "first-person, at eye level, a step away; the car and the road edge run straight across; the sunrise sky fills the upper half.",
+    "cg_kazumi_semi": "first-person, standing on the stage at eye level; the stage floor is level and straight; he is in the middle.",
     "cg_champion_finals": "at eye level from behind the hero's shoulder; the champion in the middle of the level stage; the front row of the stands at one side, clearly behind the hero.",
     "mv_alien_k1a": "at eye level from behind the hero, wide shot; the summit clearing is level; the president small in front of him.",
     "cg_rui_cap": "at eye level from the front, medium shot of both from the waist up; the passers-by small in the background.",
 }
+
+# 主人公の目線で描く絵（2026-12-19 本人が仕分けを OK）。主人公は描かない（手や腕だけ出ることはある）
+POV_KEYS = {"cg_ribbon_neighbor", "cg_ribbon_beach", "cg_ribbon_number1", "cg_nana_courtyard", "cg_nana_festival", "cg_nana_beach", "cg_nana_maid", "cg_nana_couple", "cg_mea_beach", "cg_mea_festival", "cg_mea_suzu", "cg_inoue_beach", "cg_inoue_towel", "cg_inoue_aan", "cg_inoue_confess", "cg_rui_festival", "cg_run_beach", "cg_rui_outside", "cg_aki_match", "cg_shal_stream", "cg_fly_dawn", "cg_kazumi_semi", "mv_inoue_k2a", "mv_inoue_k2b", "mv_inoue_k3a", "mv_inoue_k3b", "mv_inoue_k4a", "cg_inoue_finals", "mv_rui_k4", "mv_ribbon_k4b", "mv_nana_k2a", "mv_nana_k2b", "mv_alien_k3a", "mv_alien_k3b"}
 
 def screen(key, title, body, note=None, attach=None, kind="ui", ref=True, redo=False):
     # redo=True：ファイルはもうあるが、作り直すのでページに出しておく
@@ -1078,7 +1081,10 @@ def screen(key, title, body, note=None, attach=None, kind="ui", ref=True, redo=F
 def screen_prompt(s):
     if s["kind"] == "cg":
         cam = CAMERA.get(s["key"])
-        return CG_STYLE + "\n\n" + s["body"] + ("\n\nCamera: " + cam if cam else "")
+        pov = ("\n\nPoint of view: first-person, through the hero's own eyes. \"We\" and \"us\" mean the hero. Do not draw "
+               "the hero himself; at most his own hand or forearm (short dark navy sleeve) may appear at the edge of the "
+               "picture. The other person looks at or acts toward the viewer.") if s["key"] in POV_KEYS else ""
+        return CG_STYLE + "\n\n" + s["body"] + pov + ("\n\nCamera: " + cam if cam else "")
     if s["kind"] == "art":
         return s["body"]
     parts = []
@@ -1431,19 +1437,21 @@ SCREEN_GROUPS = [
                kind="cg", attach="井上の「メガネなし（inoue_noglasses）」",
                note="ev_finals_inoue。メガネはもう外している（伊達だった）。ファイル名：Backgrounds/cg_inoue_finals.png"),
         screen("cg_inoue_confess", "優勝インタビューのあと、井上が呼ぶ",
-               "Right after the final, in the arena. Gold confetti still drifts through the spotlights over the stage "
-               "in the background, where the victory interview has just ended, and the crowd is still cheering. In the dim side passage near the stage, the young woman from the attached "
-               "image, without glasses, leans out from the shadow and looks back at the viewer, cheeks red, a small, "
+               "Right after the final, in the arena. Gold confetti still drifts through the spotlights over the "
+               "stage far behind, where the victory interview has just ended, and the crowd is still cheering. In "
+               "the dim side passage near the stage, the young woman from the attached image, without glasses, leans"
+               " out from the shadow a few steps in front of us and looks straight at us, cheeks red, a small, "
                "embarrassed but happy smile, one hand slightly raised as if calling \"over here.\"",
                kind="cg", attach="井上の「メガネなし（inoue_noglasses）」と「照れ（inoue_shy）」",
                note="dlg_inoue_confess（優勝インタビューで井上のことを話したあと「ねえ。こっち」）。ファイル名：Backgrounds/cg_inoue_confess.png"),
         screen("cg_ribbon_number1", "2人ともナンバーワン（りぼん）",
-               "A riverbank at sunset in late summer, the grassy slope and the river glowing gold, a railway bridge far "
-               "off. The hero and the young woman from the attached image sit side by side on the slope, turned toward "
-               "each other, very close: their faces are only a hand's width apart and they look straight into each "
-               "other's eyes. She has a gentle, shy smile, cheeks red; her own wrist is free of bandages. No name tag "
-               "on her hoodie. Warm backlight between them, the wind moving the grass and the small, muted violet "
-               "ribbon bow in her snow-white hair. Quiet, tender and full of promise.",
+               "A riverbank at sunset in late summer, the grassy slope and the river glowing gold, a railway bridge "
+               "far off behind her. We are sitting on the slope right next to the young woman from the attached "
+               "image, and she has turned to us: her face is very close, only a hand's width away, filling the "
+               "middle of the picture, and she looks straight into our eyes with a gentle, shy smile, cheeks red. "
+               "Her wrist is free of bandages. No name tag on her hoodie. Warm backlight around her, the wind moving"
+               " the grass and the small, muted violet ribbon bow in her snow-white hair. Quiet, tender and full of "
+               "promise.",
                kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
                note="ev_ribbon_number1（河原のデート）。2026-12-19 本人：チャームを付けるところは意識しなくてよい。同じような画角で、すごく近くで見つめ合う。ファイル名：Backgrounds/cg_ribbon_number1.png"),
         screen("cg_run_private_live", "観客ひとりの引退ライブ（るん）",
@@ -1457,11 +1465,11 @@ SCREEN_GROUPS = [
                kind="cg", attach="るんの立ち絵（run_normal）＋ 主人公（player_normal）",
                note="ev_run_private_live。最後は「るん」の衣装で歌う（2026-12-16 に変更）。ファイル名：Backgrounds/cg_run_private_live.png"),
         screen("cg_nana_couple", "一生のお願い（なーちゃん）",
-               "A hospital room in the evening, orange light through the window. The windowsill is crowded with a small "
-               "trophy, an acrylic character stand and a photo from a maid café day. The young woman from the attached "
-               "image, in hospital clothes, sits on the bed and holds the hero's sleeve with both hands, looking up at "
-               "him with a shy, serious, slightly teary smile, cheeks red. The hero stands beside the bed, seen from "
-               "the side, his eyes hidden by his bangs.",
+               "A hospital room in the evening, orange light through the window. The windowsill behind her is "
+               "crowded with a small trophy, an acrylic character stand and a photo from a maid café day. We stand "
+               "beside the bed. The young woman from the attached image, in hospital clothes, sits on the bed and "
+               "holds the sleeve of our arm with both hands (our short dark navy sleeve and forearm at the edge of "
+               "the picture), looking up at us with a shy, serious, slightly teary smile, cheeks red.",
                kind="cg", attach="なーちゃんの入院服の立ち絵（nana_hospital_tearsmile）",
                note="ev_nana_couple。「一生のお願い。あたしの、彼氏になって」。アクスタの絵柄は、実在のキャラにしない。ファイル名：Backgrounds/cg_nana_couple.png"),
         screen("cg_mea_rescue", "屋敷の窓から連れ出す（めあ）",
@@ -1487,16 +1495,14 @@ SCREEN_GROUPS = [
     # 盛り上がるところ（河川敷・病室の前・屋敷・決勝の井上・引退ライブ）は映像にする。
     ("イベントCG：彼女ごとの5枚（2026-12-19 本人が選んだ。cg_ribbon_number1・cg_nana_couple・cg_inoue_confess は上のものを使う）", [
         screen("cg_ribbon_neighbor", "隣の台の店員さん（りぼん・序盤）",
-               "The rhythm-game corner of a busy arcade in an electric-town district in the evening, colorful neon and "
-               "screens showing only abstract shapes and falling notes. Two identical rhythm-game cabinets stand side by "
-               "side in a straight row, facing the same way, and the camera looks at both from behind and a little to "
-               "the side at the same angle, so both players and both screens are seen the same way. At the left cabinet, "
-               "the hero sits with his hands resting on the edge of the panel, turning only his head toward his "
-               "neighbor in surprise. At the right cabinet, the young woman from the attached image, on her day off, "
-               "plays with lightning-fast hands; her fingertips are really pressing down the glowing round buttons. "
-               "Her headphones are on her ears, the small, muted violet ribbon bow is in her snow-white hair, eyes "
-               "calm and half-closed, the faintest smile. No name tag on her hoodie. Cool and a little magical: the "
-               "moment he learns that she is the top-ranked player.",
+               "The rhythm-game corner of a busy arcade in an electric-town district in the evening, colorful neon "
+               "and screens showing only abstract shapes and falling notes. We are sitting at our own rhythm-game "
+               "cabinet and have turned to look at the identical cabinet right next to us. At that cabinet, the "
+               "young woman from the attached image, on her day off, plays with lightning-fast hands; her fingertips"
+               " are really pressing down the glowing round buttons. We see her side profile: headphones on her "
+               "ears, the small, muted violet ribbon bow in her snow-white hair, eyes calm and half-closed, the "
+               "faintest smile. No name tag on her hoodie. At the near edge of the picture, the side of our own "
+               "cabinet. Cool and a little magical: the moment we learn that she is the top-ranked player.",
                kind="cg", attach="りぼんの立ち絵（ribbon_normal）",
                note="ev_ribbon_neighbor。ランキング1位が本人だとわかる場面。2026-12-19 本人：台の向きと紫のリボン、ボタンを押していない手を直す。ファイル名：Backgrounds/cg_ribbon_neighbor.png"),
         screen("cg_ribbon_festival", "夏祭り、パーカーで射的（りぼん）",
@@ -1510,14 +1516,13 @@ SCREEN_GROUPS = [
                kind="cg", attach="りぼんの立ち絵（ribbon_normal）",
                note="ev_festival_ribbon。「的、止まってるから。譜面より簡単」。2026-12-19 本人：コルク銃にして、景品の棚は映さない。ファイル名：Backgrounds/cg_ribbon_festival.png"),
         screen("cg_ribbon_beach", "海、浮き輪（りぼん）",
-               "A bright summer beach with clear turquoise water and white sand, the shore and beach umbrellas a little "
-               "behind. The young woman from the attached image, in the same swimsuit (she has left the white hoodie "
-               "and the headphones on the sand for the water), floats in a big pastel inner tube: she is inside the "
-               "ring, her body goes down through the hole of the tube into the water, and her arms rest on the top of "
-               "the tube in front of her. She looks up at the hero with a small, satisfied, sleepy smile. The hero "
-               "stands waist-deep in the water beside her in plain dark navy swim trunks, bare-chested (no shirt, no "
-               "T-shirt), holding the tube so she does not drift. Sparkling water and light reflections, calm and "
-               "sweet.",
+               "A bright summer beach with clear turquoise water and white sand, the shore and beach umbrellas "
+               "behind. We are standing waist-deep in the water, looking down a little: right in front of us, the "
+               "young woman from the attached image, in the same swimsuit (she has left the white hoodie and the "
+               "headphones on the sand), floats in a big pastel inner tube; she is inside the ring, her body goes "
+               "down through the hole of the tube into the water, and her arms rest on top of the tube. She looks up"
+               " at us with a small, satisfied, sleepy smile. Our own hand holds the edge of the tube at the bottom "
+               "of the picture. Sparkling water and light reflections, calm and sweet.",
                kind="cg", attach="りぼんの水着の立ち絵（ribbon_swim_normal）",
                note="ev_date_ribbon_beach（海のデート）。泳げないので浮き輪。「浮いてる」。2026-12-19 本人：主人公は水着、りぼんは浮き輪の輪の中に入る。ファイル名：Backgrounds/cg_ribbon_beach.png"),
         screen("cg_ribbon_movie", "映画で寝る（りぼん）",
@@ -1540,28 +1545,28 @@ SCREEN_GROUPS = [
                kind="cg", attach="めあの立ち絵（mea_smile）",
                note="ev_mea_cheki（じゃんけんで負けたあとのチェキ）。ファイル名：Backgrounds/cg_mea_cheki.png"),
         screen("cg_mea_suzu", "しゃるとすず（めあ・序盤）",
-               "A sunny station-front plaza on a summer afternoon, trees and a small fountain behind. The young woman "
-               "from the first attached image, in her casual clothes, crouches down and happily ruffles the face of "
-               "the scruffy gray miniature schnauzer from the second attached image, which sits with a deadpan, "
-               "old-man expression. Behind them, the young man from the third attached image films them with a "
-               "smartphone on a selfie stick, looking flustered. The hero stands at the side, smiling. Bright, funny "
-               "and gentle.",
+               "A sunny station-front plaza on a summer afternoon, trees and a small fountain behind. In front of "
+               "us, the young woman from the first attached image, in her casual clothes, crouches down and happily "
+               "ruffles the face of the scruffy gray miniature schnauzer from the second attached image, which sits "
+               "with a deadpan, old-man expression. Behind them, the young man from the third attached image films "
+               "them with a smartphone on a selfie stick, looking flustered. We are watching them. Bright, funny and"
+               " gentle.",
                kind="cg", attach="めあの私服（mea_casual_smile）＋ すず（suzu_normal）＋ しゃる（shal_smile）",
                note="ev_mea_dog（「かわいい〜！」。ご主人様は犬好きだと知る）。ファイル名：Backgrounds/cg_mea_suzu.png"),
         screen("cg_mea_festival", "夏祭り、金魚すくい（めあ）",
-               "A summer festival at night: rows of food stalls under red and white paper lanterns, a crowd blurred in "
-               "the background. At a goldfish-scooping stall, the young woman from the attached image, in her casual "
-               "clothes (not a yukata), crouches by the shallow blue tub and proudly holds up a small clear plastic bag "
-               "with three red goldfish toward the hero, beaming. The hero crouches beside her, holding a torn paper "
-               "scoop. Lantern light reflects in the water. Warm, happy and a little teasing.",
+               "A summer festival at night: food stalls under red and white paper lanterns, a crowd blurred in the "
+               "background. We are crouching at a goldfish-scooping stall. Across the shallow blue tub, the young "
+               "woman from the attached image, in her casual clothes (not a yukata), proudly holds up a small clear "
+               "plastic bag with three red goldfish toward us, beaming. Our own hand holds a torn paper scoop at the"
+               " bottom of the picture. Lantern light reflects in the water. Warm, happy and a little teasing.",
                kind="cg", attach="めあの私服（mea_casual_smile）",
                note="ev_festival_mea。「見て、三匹。お兄さんは？」「……ゼロ。」。ファイル名：Backgrounds/cg_mea_festival.png"),
         screen("cg_mea_beach", "海、はじめての海（めあ）",
                "A bright summer beach with clear turquoise water and white sand. The young woman from the attached "
-               "image, in the same swimsuit and sheer long-sleeved cover-up, stands at the water's edge with one foot "
-               "in a small wave, the first time she has ever been in the sea, and looks back at the hero over her "
-               "shoulder with a sweet, teasing smile, cheeks pink. A half-built sandcastle on the sand nearby. No "
-               "bruises or marks anywhere. Bright and happy.",
+               "image, in the same swimsuit and sheer long-sleeved cover-up, stands at the water's edge a few steps "
+               "in front of us with one foot in a small wave, the first time she has ever been in the sea, and looks"
+               " back at us over her shoulder with a sweet, teasing smile, cheeks pink. A half-built sandcastle on "
+               "the sand nearby. No bruises or marks anywhere. Bright and happy.",
                kind="cg", attach="めあの水着の立ち絵（mea_swim_smile）",
                note="ev_date_mea_beach（海のデート）。上着は脱がない。アザは描かない。ファイル名：Backgrounds/cg_mea_beach.png"),
         screen("cg_mea_discharge", "お母さんの退院（めあ）",
@@ -1583,64 +1588,62 @@ SCREEN_GROUPS = [
                note="ev_festival_inoue。「人混み、苦手そうなのに」「だから、端っこ歩くの」。ファイル名：Backgrounds/cg_inoue_festival.png"),
         screen("cg_inoue_beach", "海、平日の昼なら空いてる（井上）",
                "A crowded summer beach at midday under a bright blue sky, clear turquoise water and white sand, "
-               "colorful beach umbrellas and people all around. In the shade of a big beach umbrella, the young woman "
-               "from the attached image, in the same swimsuit, lies face down on a beach towel, propped up a little "
-               "on her elbows, her open white beach shirt laid beside her. Glasses on, cheeks faintly red, she holds "
-               "the small tube of sunscreen up toward the hero without quite looking at him, trying to look cool and "
-               "rational. The hero stands beside the towel, frozen. Bright summer light and the umbrella's cool "
-               "shade. No text on the tube.",
+               "colorful beach umbrellas and people all around. We are standing in the shade of a big beach "
+               "umbrella, looking down. On the beach towel at our feet, the young woman from the attached image, in "
+               "the same swimsuit, lies face down, propped up a little on her elbows, her open white beach shirt "
+               "laid beside her. Glasses on, cheeks faintly red, she holds the small tube of sunscreen up toward us "
+               "without quite looking at us, trying to look cool and rational. Bright summer light and the "
+               "umbrella's cool shade. No text on the tube.",
                kind="cg", attach="井上の水着の立ち絵（inoue_swim_normal）",
                note="ev_date_inoue_beach。「日焼け止め、塗り直すから。背中、届かない」「変な意味じゃない。合理的な判断」。2026-12-19 本人：昼にした。うしろを向く形はうまくいかなかったので、寝転がる形にした。ファイル名：Backgrounds/cg_inoue_beach.png"),
         screen("cg_inoue_towel", "タオルを借りる（井上）",
-               "The small entrance hall (genkan) of an apartment on a rainy summer evening, the front door still open "
-               "behind to heavy rain and a gray street. The young woman from the attached image, soaked from the rain, "
-               "stands just inside and holds out a fluffy white towel to the hero while her own hair drips. Her "
-               "black-rimmed glasses are completely fogged up white, so her eyes cannot be seen, and her cheeks are "
-               "red. The hero, also soaked, stands at the doorway and takes the towel. Warm hallway light against the "
-               "cool rain: an awkward, close moment.",
+               "The small entrance hall (genkan) of an apartment on a rainy summer evening. We are standing in the "
+               "open doorway, soaked, the rain behind us. Just inside, the young woman from the attached image, also"
+               " soaked, her hair dripping, holds out a fluffy white towel to us with both hands. Her black-rimmed "
+               "glasses are completely fogged up white, so her eyes cannot be seen, and her cheeks are red. Warm "
+               "hallway light behind her: an awkward, close moment.",
                kind="cg", attach="井上の「照れ（inoue_blush）」",
                note="ev_date_inoue_47（デートの小さいイベント）。「メガネ、曇ってる」「……上がってく？」。ファイル名：Backgrounds/cg_inoue_towel.png"),
         screen("cg_inoue_aan", "あーん（井上）",
-               "A grassy riverbank on a sunny summer afternoon, the river sparkling and a bridge far off. The young "
-               "woman from the attached image sits next to the hero on the grass with a plastic container of homemade "
-               "pudding on her lap. She holds out a spoonful of pudding to his mouth, staring at the spoon with a "
-               "serious, focused face, glasses on, while her cheeks are slightly red. The hero, seen from the side, "
-               "leans in, startled. Soft, cute and awkward.",
+               "A grassy riverbank on a sunny summer afternoon, the river sparkling and a bridge far off. We are "
+               "sitting on the grass right next to the young woman from the attached image, who has turned to us "
+               "with a plastic container of homemade pudding on her lap. She holds out a spoonful of pudding toward "
+               "our mouth, close to us, staring at the spoon with a serious, focused face, glasses on, cheeks "
+               "slightly red. Soft, cute and awkward.",
                kind="cg", attach="井上の「照れ（inoue_blush）」",
                note="ev_date_inoue_35（デートの小さいイベント）。「口、開けて」「……今の、なし」。ファイル名：Backgrounds/cg_inoue_aan.png"),
         screen("cg_nana_maid", "一日だけのメイド（なーちゃん）",
-               "Inside a cute pastel maid café with cream walls, pink accents and warm lights. The young woman from "
-               "the first attached image, in her maid outfit, stands at a table and makes a heart shape with both "
-               "hands over a plate of omelette rice with a ketchup heart on top, her face bright red but giving it "
-               "everything, eyes squeezed shut. Behind her, the experienced maid from the second attached image claps "
-               "and cheers her on with a wink. In the foreground the hero sits at the table, seen from behind and to "
-               "the side. Bright, sweet and comical.",
+               "Inside a cute pastel maid café with cream walls, pink accents and warm lights. We are the customer "
+               "sitting at the table. Across the table, the young woman from the first attached image, in her maid "
+               "outfit, makes a heart shape with both hands toward us over a plate of omelette rice with a ketchup "
+               "heart in front of us, face bright red but giving it everything, eyes squeezed shut. Behind her, the "
+               "experienced maid from the second attached image claps and cheers her on with a wink. Bright, sweet "
+               "and comical.",
                kind="cg", attach="なーちゃんのメイド服（nana_maid_smile）＋ めあ（mea_smile）",
                note="ev_nana_maid_work。萌え萌えきゅん。ファイル名：Backgrounds/cg_nana_maid.png"),
         screen("cg_nana_festival", "夏祭り、光る腕輪（なーちゃん）",
-               "A summer festival at night: rows of food stalls under red and white paper lanterns, a crowd blurred in "
-               "the background. The young woman from the attached image, with a bag of cotton candy and a water-balloon "
-               "yo-yo hanging from her wrist, holds up her arm to show off a cheap glowing bracelet (thin rings of "
-               "light in pink, green and blue) with a proud grin and her small fang. Right behind her, a stall sells "
-               "dozens of the very same glowing bracelets. The hero beside her looks half fed up, half smiling. "
-               "Lantern light and glow colors, lively and cute.",
+               "A summer festival at night: rows of food stalls under red and white paper lanterns, a crowd blurred "
+               "in the background. The young woman from the attached image stands right in front of us, with a bag "
+               "of cotton candy and a water-balloon yo-yo hanging from her wrist, and proudly holds her arm up "
+               "toward us to show off a cheap glowing bracelet (thin rings of light in pink, green and blue), "
+               "grinning with her small fang. Right behind her, a stall sells dozens of the very same glowing "
+               "bracelets. Lantern light and glow colors, lively and cute.",
                kind="cg", attach="なーちゃんの立ち絵（nana_smile）",
                note="ev_festival_nana。「世界に三個しかないやつ」。ファイル名：Backgrounds/cg_nana_festival.png"),
         screen("cg_nana_beach", "海、波打ちぎわ（なーちゃん）",
-               "A summer beach in the late afternoon, the light turning golden over the sea. At the water's edge, the "
-               "young woman from the attached image, in the same swimsuit, stands ankle-deep as a small wave washes "
-               "over her feet; she laughs at how cold it is, holding her hair back with one hand and reaching back "
-               "toward the hero with the other. The hero stands on the wet sand a step behind her. The thin hospital "
-               "wristband on her left wrist catches the light. Sparkling, happy, and a little fragile.",
+               "A summer beach in the late afternoon, the light turning golden over the sea. We stand on the wet "
+               "sand. A step in front of us, the young woman from the attached image, in the same swimsuit, stands "
+               "ankle-deep as a small wave washes over her feet; she has turned back to us, laughing at how cold it "
+               "is, holding her hair back with one hand and reaching her other hand out toward us. The thin hospital"
+               " wristband on her left wrist catches the light. Sparkling, happy, and a little fragile.",
                kind="cg", attach="なーちゃんの水着の立ち絵（nana_swim_smile）",
                note="ev_date_nana_beach・ev_date_nana_beach2（入院の前と後の2本で同じ絵を使う）。「冷たっ」。ファイル名：Backgrounds/cg_nana_beach.png"),
         screen("cg_nana_courtyard", "夜の中庭（なーちゃん）",
-               "A hospital courtyard at night: a small garden with trimmed hedges, a bench and a path lit by a few low "
-               "lamps, the hospital building's windows mostly dark, a clear sky full of stars. The young woman from "
-               "the attached image, in her hospital pajamas and cardigan, crouches with the hero behind a hedge, "
-               "hiding from a nurse whose flashlight beam sweeps along the path in the background. They are pressed "
-               "very close together; she holds a finger to her lips and looks up at him with a mischievous, blushing "
-               "smile. The hero, seen from the side, freezes. Cool blue night light and warm lamp glow, tense and "
+               "A hospital courtyard at night: trimmed hedges, a path lit by a few low lamps, the hospital windows "
+               "mostly dark, a clear sky full of stars. We are crouching behind a hedge, very close to the young "
+               "woman from the attached image, in her hospital pajamas and cardigan; her face is right in front of "
+               "us. She holds a finger to her lips and looks at us with a mischievous, blushing smile. Behind her, a"
+               " nurse's flashlight beam sweeps along the path. Cool blue night light and warm lamp glow, tense and "
                "sweet.",
                kind="cg", attach="なーちゃんの入院着（nana_hospital_smile）",
                note="ev_date_nana_31（デートの小さいイベント）。「{player}くんの心臓の音、聞こえる」。ファイル名：Backgrounds/cg_nana_courtyard.png"),
@@ -1654,29 +1657,28 @@ SCREEN_GROUPS = [
                kind="cg", attach="るいの立ち絵（rui_surprised）＋ 厄介オタ（otaku_angry）",
                note="ev_run_goods（助ける）。帽子とマスクで、まだ誰かわからない。ファイル名：Backgrounds/cg_rui_goods.png"),
         screen("cg_rui_festival", "夏祭り、キツネのお面（るい）",
-               "A summer festival at night: rows of food stalls under red and white paper lanterns, a crowd blurred in "
-               "the background, the first fireworks just blooming in the sky. The young man from the attached image, "
-               "without his cap tonight, wears a plain white festival fox mask pushed up on the side of his head and "
-               "his black face mask pulled down to his chin. He holds out a plastic tray of yakisoba to share, split "
-               "unevenly so the hero gets the bigger half, and smiles softly at him. Lantern light on his face, gentle "
-               "and warm.",
+               "A summer festival at night: food stalls under red and white paper lanterns, a crowd blurred in the "
+               "background, the first fireworks just blooming in the sky. The young man from the attached image "
+               "stands right in front of us, without his cap tonight, a plain white festival fox mask pushed up on "
+               "the side of his head and his black face mask pulled down to his chin. He holds out a plastic tray of"
+               " yakisoba toward us to share, split so that we get the bigger half, and smiles softly at us. Lantern"
+               " light on his face, gentle and warm.",
                kind="cg", attach="るいの立ち絵（rui_smile）",
                note="ev_festival_run。「焼きそば、半分こしよっか」。ファイル名：Backgrounds/cg_rui_festival.png"),
         screen("cg_run_beach", "海、今日だけ、るんで（るん）",
-               "A bright summer beach with clear turquoise water and white sand. The idol from the attached image, in "
-               "the same swimsuit with long mint-green twin tails, stands at the water's edge turned toward the hero, "
-               "hands clasped behind her back, with a shy, happy, slightly nervous smile, as if asking \"is this "
-               "okay?\" The hero, seen from behind in the foreground, is caught completely off guard. Sparkling "
-               "water, a clear blue sky, bright and a little bashful.",
+               "A bright summer beach with clear turquoise water and white sand. A few steps in front of us, the "
+               "idol from the attached image, in the same swimsuit with long mint-green twin tails, stands at the "
+               "water's edge facing us, hands clasped behind her back, with a shy, happy, slightly nervous smile, as"
+               " if asking us \"is this okay?\" Sparkling water, a clear blue sky, bright and a little bashful.",
                kind="cg", attach="るんの水着の立ち絵（run_swim_smile）",
                note="ev_date_run_beach（るいで来て、着替えたらるん）。ファイル名：Backgrounds/cg_run_beach.png"),
         screen("cg_rui_outside", "高架下で、ほんとの名前（るい）",
-               "Dusk under an elevated railway in the electric-town district: concrete pillars, the underside of the "
-               "tracks, a train with lit windows passing overhead, an orange sky at the end of the street and neon "
-               "just starting to glow. The young man from the attached image stands facing the hero. He has just taken "
-               "off his black cap and holds it against his chest, his black face mask pulled down to his chin, eyes "
-               "wet with tears but smiling softly; his short black hair moves in the wind of the passing train. The "
-               "hero stands in the foreground, seen from behind. Quiet and honest, a turning point.",
+               "Dusk under an elevated railway in the electric-town district: concrete pillars, the underside of the"
+               " tracks, a train with lit windows passing overhead, an orange sky at the end of the street and neon "
+               "just starting to glow. The young man from the attached image stands facing us, close. He has just "
+               "taken off his black cap and holds it against his chest, his black face mask pulled down to his chin,"
+               " eyes wet with tears but smiling softly at us; his short black hair moves in the wind of the passing"
+               " train. Quiet and honest, a turning point.",
                kind="cg", attach="るいの立ち絵（rui_sad）",
                note="ev_run_outside（正解のあと）。「ばかだな。泣かせないでよ」。ファイル名：Backgrounds/cg_rui_outside.png"),
         screen("cg_rui_cap", "おそろいの帽子（るい）",
@@ -1694,35 +1696,37 @@ SCREEN_GROUPS = [
     ("イベントCG：男友だちと大会（2026-12-19。準々決勝は上の cg_prince_entrance を使う）", [
         screen("cg_aki_match", "あきと、一回だけ本気で（あき）",
                "A sunny station-front plaza on a summer afternoon, trees and a small fountain behind, a few people "
-               "watching from a distance. The hero's best friend from the attached image and the hero face each other "
-               "a few steps apart, both in the middle of throwing their first hand of rock-paper-scissors with full "
-               "seriousness; the friend's face is tense and determined for once. His notebook full of sticky notes "
-               "lies closed on a bench behind him. A frozen, decisive moment, warm and a little nostalgic.",
+               "watching from a distance. The hero's best friend from the attached image faces us a few steps away, "
+               "in the middle of throwing his first hand of rock-paper-scissors at us with full seriousness; his "
+               "face is tense and determined for once. At the bottom of the picture, our own fist comes forward to "
+               "meet his. His notebook full of sticky notes lies closed on a bench behind him. A frozen, decisive "
+               "moment, warm and a little nostalgic.",
                kind="cg", attach="あきの立ち絵（aki_serious）",
                note="ev_aki_match。「ノートは置いてきた。今日は読まない」。ファイル名：Backgrounds/cg_aki_match.png"),
         screen("cg_shal_stream", "はじめての料理配信（しゃる）",
-               "The inside of a tiny, cozy old neighborhood coffee shop in present-day Japan, in the afternoon, soft "
-               "sunlight through the window. Behind the short wooden counter, the young man from the attached image, "
-               "in his apron, stands at the small kitchen with a smartphone on a little tripod pointed at him and a "
-               "plate of freshly made spaghetti napolitan in front of him. He has just read a comment on the phone "
-               "screen and smiles with wet eyes. Across the counter, the hero holds an old, worn recipe notebook open "
-               "to a blank page. The phone screen shows only blurred light, no letters. Warm, quiet and moving.",
+               "The inside of a tiny, cozy old neighborhood coffee shop in present-day Japan, in the afternoon, soft"
+               " sunlight through the window. We sit at the short wooden counter. Across it, the young man from the "
+               "attached image, in his apron, stands at the small kitchen with a smartphone on a little tripod "
+               "pointed at him and a plate of freshly made spaghetti napolitan in front of him. He has just read a "
+               "comment on the phone screen and smiles at us with wet eyes. On the counter in front of us lies an "
+               "old, worn recipe notebook open to a blank page. The phone screen shows only blurred light, no "
+               "letters. Warm, quiet and moving.",
                kind="cg", attach="しゃるの立ち絵（shal_smile）",
                note="ev_shal_cook4。「常連さんだ。母の」「白紙のページに、なんて書くんだ」。ファイル名：Backgrounds/cg_shal_stream.png"),
         screen("cg_fly_dawn", "峠の夜明けにお守り（フライ）",
-               "The top of a mountain pass at dawn, the eastern sky turning white and gold, the last stars fading, the "
-               "city far below still asleep in blue haze. The young man from the attached image leans against the "
-               "side of his car parked at the edge of the road and holds out a small cloth charm (omamori) to the "
-               "hero without looking at him, a slightly embarrassed half smile. The hero, tired from staying up all "
-               "night, reaches out to take it. Fresh, quiet morning air.",
+               "The top of a mountain pass at dawn, the eastern sky turning white and gold, the last stars fading, "
+               "the city far below still asleep in blue haze. The young man from the attached image leans against "
+               "the side of his car at the edge of the road and holds out a small cloth charm (omamori) toward us "
+               "without quite looking at us, a slightly embarrassed half smile. Our own hand reaches in from the "
+               "bottom of the picture to take it. Fresh, quiet morning air.",
                kind="cg", attach="フライの立ち絵（fly_smile）",
                note="ev_fly_dawn。「夜明けまで付き合ったやつにやることにしてる」「お前が一人目だ」。お守りに字は入れない。ファイル名：Backgrounds/cg_fly_dawn.png"),
         screen("cg_kazumi_semi", "準決勝、数見と向き合う",
                "A huge tournament arena for the semifinal, bright spotlights on a square stage, the crowd a blur of "
-               "light around it. On the stage, the young researcher from the attached image, in his white lab coat, "
-               "faces the hero across the stage and holds up his tablet; its screen glows with only abstract bar "
-               "charts and dots, no letters or numbers. He looks calm and certain, as if he has already calculated "
-               "the result. The hero stands facing him in the foreground, seen from behind. Cool, tense, analytical.",
+               "light around it. We stand on the stage. Across from us, the young researcher from the attached "
+               "image, in his white lab coat, holds his tablet up toward us; its screen glows with only abstract bar"
+               " charts and dots, no letters or numbers. He looks calm and certain, as if he has already calculated "
+               "the result. Cool, tense, analytical.",
                kind="cg", attach="数見の立ち絵（kazumi_normal）",
                note="ev_tournament_semi。「手を読むんじゃない。数えるんだ」。タブレットに字や数字は入れない。ファイル名：Backgrounds/cg_kazumi_semi.png"),
         screen("cg_champion_finals", "決勝、王者と向き合う（客席に仲間）",
@@ -1862,13 +1866,15 @@ SCREEN_GROUPS = [
                "上の「イベントCG」の cg_run_private_live をそのまま使う（新しく作らない）。",
                kind="art",
                note="3カット目と4カット目の「始まりのコマ」。照明が点いて、主人公がペンライトを振っている絵"),
-        screen("mv_rui_k4", "④ 一枚絵：歌い終わって、主人公にだけ笑う（終わり）",
-               "Keep everything the same as the attached picture: same place, same framing, same people, the same "
-               "pastel mint-green and pink stage lights, a little softer now. Only change: the song is over. The idol "
-               "on the stage has lowered the microphone, opened her eyes and looks straight at the hero with a small, "
-               "shy, happy smile, slightly teary, bowing her head just a little. The hero lowers his glowing penlight.",
-               kind="cg", attach="③の絵（cg_run_private_live）",
-               note="4カット目の「終わりのコマ」。真っ暗にしないで、笑って終わる。ファイル名：Art/Source/movie/run_live/k4.png"),
+        screen("mv_rui_k4", "④ 一枚絵：歌い終わって、こっちにだけ笑う（主人公の目線・終わり）",
+               "A small, cozy underground live house, seen from the audience floor only a few steps from the low "
+               "stage. On the stage, the idol from the attached image, in her mint-green and white idol stage costume, "
+               "has just finished the song: she has lowered the microphone, opened her eyes and looks straight at us "
+               "with a small, shy, happy smile, slightly teary, bowing her head just a little. Soft pastel mint-green "
+               "and pink stage lights glow through the haze behind her. At the bottom edge of the picture, our own hand "
+               "holds a glowing mint-green penlight, lowered.",
+               kind="cg", attach="るんの立ち絵（run_normal）",
+               note="4カット目の「終わり」。主人公の目線にした（2026-12-19）。③からはカットか短いフェードでつなぐ。ファイル名：Art/Source/movie/run_live/k4.png"),
         screen("mv_rui_v1", "① 動画：暗い客席、ペンライトが点く（約4秒）",
                "Slow camera move forward over the hero's shoulder toward the lit microphone stand on the small stage. "
                "Dust floats in the spotlight beam. Near the end, the hero switches on his penlight, and it starts to "
