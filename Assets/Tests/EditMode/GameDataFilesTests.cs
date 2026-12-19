@@ -1495,6 +1495,30 @@ namespace JeanKenChan.Tests
             }
         }
 
+        [Test]
+        public void 会話で流す映像は_StreamingAssetsのMoviesにそろっている()
+        {
+            var database = Load();
+            var streamingAssets = Path.GetDirectoryName(FindDataDirectory());
+            var count = 0;
+            foreach (var dialogue in database.DialogueList)
+            {
+                foreach (var node in dialogue.Nodes)
+                {
+                    if (!node.HasMovie)
+                    {
+                        continue;
+                    }
+
+                    count++;
+                    var path = Path.Combine(streamingAssets, DialogueNode.MoviePath(node.Movie));
+                    Assert.That(File.Exists(path), Is.True, dialogue.Id + " ノード " + node.Id + " の映像 " + path);
+                }
+            }
+
+            Assert.That(count, Is.GreaterThan(0));
+        }
+
         private static string FestivalWith(params (string heroine, int affection, string[] flags)[] girls)
         {
             var database = Load();
