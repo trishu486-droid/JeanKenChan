@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using JeanKenChan.Core.Battle;
 using JeanKenChan.Core.Data;
+using JeanKenChan.Core.Dialogue;
 using JeanKenChan.Core.Events;
 using JeanKenChan.Core.Janken;
 using JeanKenChan.Core.Progress;
@@ -178,6 +179,10 @@ namespace JeanKenChan.Game.Battle
         private Label _barkText;
         private int _barkSerial;
 
+        // バトル前の紹介（handoff 78）
+        private BattleIntroView _intro;
+        private bool _bonusShown;
+
         /// <summary>戦っている最中か（決着後、「つづける」を押すまでを含む）。</summary>
         public bool IsActive => _state != null;
 
@@ -241,6 +246,8 @@ namespace JeanKenChan.Game.Battle
             SetImage(_enemyPortrait, _enemyFace);
             SetVisible(_playerPortrait, true);
 
+            _intro?.Abort();
+
             // 前の試合の演出が残っていれば片付ける
             StopAllCoroutines();
             _busy = false;
@@ -268,12 +275,69 @@ namespace JeanKenChan.Game.Battle
 
             // 相手のひとこと。主人公が相手のとき（なーちゃんのカップ）は出さない。大会は試合ごとに作り直す
             HideBark();
+            _bonusShown = false;
             _barkPlanner = opponentIsPlayer ? null : new BarkPlanner(database.Enemy(enemyId), new XorShiftRandom(Environment.TickCount));
+
+            // バトル前の紹介（handoff 78）→ チャンピオンの上乗せ（決勝の井上）→ はじめのひとこと
+            var playerCard = playAsEnemyId != null
+                ? BattleIntro.ForEnemy(player, database.Enemy(playAsEnemyId), true)
+                : BattleIntro.ForPlayer(player, player.Name, PlayerCharacter(database));
+            var enemyCard = opponentIsPlayer
+                ? BattleIntro.ForPlayer(enemy, enemy.Name, PlayerCharacter(database), false)
+                : BattleIntro.ForEnemy(enemy, database.Enemy(enemyId));
+            StartCoroutine(Opening(
+                new BattleIntroView.Side { Card = playerCard, Fighter = player, Chibi = _playerFace },
+                new BattleIntroView.Side { Card = enemyCard, Fighter = enemy, Chibi = _enemyFace },
+                _art != null ? _art.Background(backgroundId) : null));
+        }
+
+        private static CharacterDef PlayerCharacter(GameDatabase database)
+        {
+            return database.Characters.TryGetValue("player", out var character) ? character : null;
+        }
+
+        /// <summary>バトルの始め：紹介（飛ばせる）→ 上乗せのチャーム（あれば）→ 操作できるようにして、はじめのひとこと。</summary>
+        private IEnumerator Opening(BattleIntroView.Side own, BattleIntroView.Side rival, Texture background)
+        {
+            _busy = true;
+            _controls.AddToClassList(ControlsAwayClass);
+            if (!SkipIntro)
+            {
+                yield return _intro.Play(own, rival, background);
+            }
+
+            // 決勝の井上の「チャンピオン」：いつものチャームのカットイン → 上乗せの3つ（handoff 78）
+            foreach (var bonusSide in new[] { false, true })
+            {
+                var fighter = bonusSide ? _state.Player : _state.Enemy;
+                if (fighter.BonusCharms == null || fighter.BonusCharms.Count == 0)
+                {
+                    continue;
+                }
+
+                yield return Wait(0.3f);
+                yield return AbilityCutIn(bonusSide);
+                yield return _intro.PlayOverload(fighter.BonusCharms);
+                AddBonusChips(bonusSide, fighter);
+            }
+
+            _busy = false;
+            _controls.RemoveFromClassList(ControlsAwayClass);
+            Refresh();
             if (_barkPlanner != null && CurrentGuide == null)
             {
-                StartCoroutine(BarkAfter(0.5f, _barkPlanner.Begin()));
+                StartCoroutine(BarkAfter(0.3f, _barkPlanner.Begin()));
             }
         }
+
+        private void AddBonusChips(bool player, Fighter fighter)
+        {
+            _bonusShown = true;
+            Refresh();
+        }
+
+        /// <summary>開発用：紹介を出さない（自動撮影で、ほかの場面をすぐ見るため）。</summary>
+        public static bool SkipIntro { get; set; }
 
         /// <summary>手と技を選んで、技の詳細まで進める（0 始まり。開発用の自動撮影でも使う）。</summary>
         public void Select(int handIndex, int slotIndex)
@@ -355,6 +419,8 @@ namespace JeanKenChan.Game.Battle
                 EnemyHpAfter = result.EnemyHp,
                 Status = result.Status,
                 Bark = bark,
+                PlayerCharms = result.PlayerActivatedCharms,
+                EnemyCharms = result.EnemyActivatedCharms,
             }));
         }
 
@@ -568,6 +634,21 @@ namespace JeanKenChan.Game.Battle
             }
 
             _effects?.Tick(Time.unscaledDeltaTime * _effectSpeed);
+
+            // バトル前の紹介は、決定キー・クリックで飛ばす（handoff 78）
+            if (_intro != null && _intro.IsPlaying)
+            {
+                _intro.Tick(_effects.Clock);
+                var pointer = Mouse.current;
+                if ((keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
+                                          keyboard.spaceKey.wasPressedThisFrame)) ||
+                    (pointer != null && pointer.leftButton.wasPressedThisFrame))
+                {
+                    _intro.Skip();
+                }
+
+                _effectSpeed = 1f;
+            }
 
             if (keyboard == null || _state == null || _busy)
             {
@@ -888,12 +969,12 @@ namespace JeanKenChan.Game.Battle
 
                 if (show.PlayerAbility)
                 {
-                    yield return AbilityCutIn(true);
+                    yield return AbilityCutIn(true, show.PlayerCharms);
                 }
 
                 if (show.EnemyAbility)
                 {
-                    yield return AbilityCutIn(false);
+                    yield return AbilityCutIn(false, show.EnemyCharms);
                 }
             }
             else
@@ -929,12 +1010,12 @@ namespace JeanKenChan.Game.Battle
 
                 if (playerAttacks ? show.PlayerAbility : show.EnemyAbility)
                 {
-                    yield return AbilityCutIn(playerAttacks);
+                    yield return AbilityCutIn(playerAttacks, playerAttacks ? show.PlayerCharms : show.EnemyCharms);
                 }
 
                 if (playerAttacks ? show.EnemyAbility : show.PlayerAbility)
                 {
-                    yield return AbilityCutIn(!playerAttacks);
+                    yield return AbilityCutIn(!playerAttacks, playerAttacks ? show.EnemyCharms : show.PlayerCharms);
                 }
 
                 yield return Hit(show, playerAttacks);
@@ -1103,17 +1184,24 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
-        private IEnumerator AbilityCutIn(bool player)
+        /// <summary>
+        /// チャームのカットイン。charms があれば、そのターンに光ったチャームを1つずつ（決勝の井上は、上乗せのチャームの名前が出る）。
+        /// 無ければ、セットしたチャーム。
+        /// </summary>
+        private IEnumerator AbilityCutIn(bool player, IReadOnlyList<AbilityDef> charms = null)
         {
             var fighter = player ? _state.Player : _state.Enemy;
-            var ability = fighter.Deck.Ability;
-            _effects.CutIn(
-                player,
-                player ? _playerFace : _enemyFace,
-                fighter.Name + "のチャーム",
-                ability != null ? ability.Name : "チャーム",
-                ability != null ? Kinsoku.Apply(ability.Description) : null);
-            yield return Wait(BattleEffects.CutInSeconds);
+            var list = charms != null && charms.Count > 0 ? charms : new[] { fighter.Deck.Ability };
+            foreach (var ability in list)
+            {
+                _effects.CutIn(
+                    player,
+                    player ? _playerFace : _enemyFace,
+                    fighter.Name + "のチャーム",
+                    ability != null ? ability.Name : "チャーム",
+                    ability != null ? Kinsoku.Apply(ability.Description) : null);
+                yield return Wait(BattleEffects.CutInSeconds);
+            }
         }
 
         /// <summary>K.O. → 倒れる → 勝ち負けの表示（勝ったら紙吹雪、負けたら暗くする）。</summary>
@@ -1211,6 +1299,10 @@ namespace JeanKenChan.Game.Battle
 
             /// <summary>このターンの相手のひとこと（無ければ null）。</summary>
             public BarkShow Bark;
+
+            /// <summary>このターンに光ったチャーム（カットインに名前を出す）。</summary>
+            public IReadOnlyList<AbilityDef> PlayerCharms;
+            public IReadOnlyList<AbilityDef> EnemyCharms;
         }
 
         // ---- 重ねて出す画面 ----
@@ -1307,6 +1399,7 @@ namespace JeanKenChan.Game.Battle
 
             BuildGuide();
             BuildBark();
+            _intro = new BattleIntroView(_root, _effects, _art, Wait);
 
             _result = root.Q("result");
             _resultText = root.Q<Label>("result-text");
@@ -1948,6 +2041,22 @@ namespace JeanKenChan.Game.Battle
                     Title = "チャーム「" + fighter.Ability.Name + "」",
                     Body = fighter.Ability.Description,
                 });
+            }
+
+            // チャンピオンの上乗せの3つ（見せたあとから出す。handoff 78）
+            if (_bonusShown && fighter.BonusCharms != null)
+            {
+                foreach (var bonus in fighter.BonusCharms)
+                {
+                    chips.Add(new ChipInfo
+                    {
+                        Kind = "ability",
+                        Icon = "＋",
+                        Text = bonus.Name,
+                        Title = "上乗せのチャーム「" + bonus.Name + "」",
+                        Body = bonus.Description,
+                    });
+                }
             }
 
             chips.AddRange(EffectsOf(fighter));
