@@ -128,7 +128,8 @@
       "id": "n18",
       "speaker": "nana",
       "expression": "swim_smile",
-      "text": "競争ね。あのブイまで。負けたほうが、かき氷おごり。"
+      "text": "競争ね。あのブイまで。負けたほうが、かき氷おごり。",
+      "background": "cg_nana_beach"
     },
     {
       "id": "n19",
@@ -138,7 +139,8 @@
       "id": "n20",
       "speaker": "nana",
       "expression": "swim_normal",
-      "text": "はあ……はあ……。"
+      "text": "はあ……はあ……。",
+      "background": "beach"
     },
     {
       "id": "n21",

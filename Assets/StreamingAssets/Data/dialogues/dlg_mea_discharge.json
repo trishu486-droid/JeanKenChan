@@ -78,7 +78,8 @@
       "id": "a9",
       "speaker": "mea",
       "expression": "casual_normal",
-      "text": "ねえ、お兄さん。お給料で最初に何を買うか、決めてたんだ。"
+      "text": "ねえ、お兄さん。お給料で最初に何を買うか、決めてたんだ。",
+      "background": "cg_mea_discharge"
     },
     {
       "id": "a10",

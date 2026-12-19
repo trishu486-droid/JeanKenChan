@@ -6,7 +6,7 @@
       "speaker": "inoue",
       "expression": "normal",
       "text": "来たんだ。人混み、苦手そうなのに。",
-      "background": "festival"
+      "background": "cg_inoue_festival"
     },
     {
       "id": "a2",
@@ -21,7 +21,8 @@
     },
     {
       "id": "a4",
-      "timePass": true
+      "timePass": true,
+      "background": "festival"
     },
     {
       "id": "a5",

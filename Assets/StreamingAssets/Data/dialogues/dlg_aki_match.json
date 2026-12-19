@@ -33,7 +33,8 @@
     {
       "id": "m6",
       "speaker": "player",
-      "text": "笑わねえよ。こっちも最初はグーだ。"
+      "text": "笑わねえよ。こっちも最初はグーだ。",
+      "background": "cg_aki_match"
     },
     {
       "id": "m7",

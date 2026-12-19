@@ -45,7 +45,8 @@
       "id": "a8",
       "speaker": "ribbon",
       "expression": "smile",
-      "text": "わたしは音ゲーで、{player}はジャンブレで。2人とも、ナンバーワン。"
+      "text": "わたしは音ゲーで、{player}はジャンブレで。2人とも、ナンバーワン。",
+      "background": "cg_ribbon_number1"
     },
     {
       "id": "a9",

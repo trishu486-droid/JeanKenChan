@@ -190,5 +190,30 @@ namespace JeanKenChan.Tests
             Assert.That(stage.SpeakerId, Is.EqualTo("ex_girlfriend"));
             Assert.That(stage.IsNarration, Is.False);
         }
+
+        [Test]
+        public void イベントCGのあいだは立ち絵も並びも出さず背景が変わると元に戻る()
+        {
+            var stage = new DialogueStage();
+            stage.Show(Line("ribbon", "smile"));
+
+            stage.Show(new DialogueNode { Speaker = "ribbon", Expression = "shy", Text = "…", Background = "cg_ribbon_beach" });
+            Assert.That(stage.ShowingEventCg, Is.True);
+            Assert.That(stage.PortraitCharacterId, Is.Null);
+            Assert.That(stage.SpeakerId, Is.EqualTo("ribbon"));
+
+            stage.Show(new DialogueNode { Speaker = "mea", Text = "…", Cast = new[] { "ribbon", "mea" } });
+            Assert.That(stage.PortraitCharacterId, Is.Null);
+            Assert.That(stage.HasCast, Is.False);
+            Assert.That(stage.CastBroken, Is.False);
+
+            stage.Show(Line("player", "smile"));
+            Assert.That(stage.PlayerFaceExpression, Is.EqualTo("smile"));
+
+            stage.Show(new DialogueNode { Speaker = "ribbon", Text = "…", Background = "beach" });
+            Assert.That(stage.ShowingEventCg, Is.False);
+            Assert.That(stage.PortraitCharacterId, Is.EqualTo("ribbon"));
+            Assert.That(stage.PortraitExpression, Is.EqualTo("shy"));
+        }
     }
 }

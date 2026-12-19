@@ -149,7 +149,8 @@
       "id": "g2",
       "speaker": "rui",
       "expression": "smile",
-      "text": "ばかだな。泣かせないでよ。"
+      "text": "ばかだな。泣かせないでよ。",
+      "background": "cg_rui_outside"
     },
     {
       "id": "g3",

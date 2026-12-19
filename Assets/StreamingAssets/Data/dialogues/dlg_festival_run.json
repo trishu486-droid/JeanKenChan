@@ -38,7 +38,8 @@
       "id": "a7",
       "speaker": "rui",
       "expression": "smile",
-      "text": "焼きそば、半分こしよっか。"
+      "text": "焼きそば、半分こしよっか。",
+      "background": "cg_rui_festival"
     },
     {
       "id": "a7b",
@@ -55,7 +56,8 @@
       "id": "drop",
       "speaker": "rui",
       "text": "あれ、やってみて。くっついていくの、見てるの好きなんだ。",
-      "minigame": "tanuki_game"
+      "minigame": "tanuki_game",
+      "background": "festival"
     },
     {
       "id": "drop_s",

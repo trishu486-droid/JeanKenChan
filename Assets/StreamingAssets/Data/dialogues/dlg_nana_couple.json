@@ -29,7 +29,8 @@
       "id": "p4",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "一生のお願い。最後まで、あたしのそばにいて。"
+      "text": "一生のお願い。最後まで、あたしのそばにいて。",
+      "background": "cg_nana_couple"
     },
     {
       "id": "p5",
@@ -58,7 +59,8 @@
       "id": "c1",
       "speaker": "nana",
       "expression": "hospital_smile",
-      "text": "あ、でもね。いいこと思いついちゃった。"
+      "text": "あ、でもね。いいこと思いついちゃった。",
+      "background": "hospital_room"
     },
     {
       "id": "c2",

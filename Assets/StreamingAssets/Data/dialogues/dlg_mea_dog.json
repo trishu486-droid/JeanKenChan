@@ -41,7 +41,8 @@
       "id": "g7",
       "speaker": "mea",
       "text": "かわいい〜！　ふふっ。犬を見ると、ご主人様のこと思い出しちゃう。",
-      "expression": "casual_smile"
+      "expression": "casual_smile",
+      "background": "cg_mea_suzu"
     },
     {
       "id": "g8",

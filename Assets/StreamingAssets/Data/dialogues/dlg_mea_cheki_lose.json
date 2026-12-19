@@ -6,7 +6,8 @@
       "speaker": "mea",
       "expression": "smile",
       "text": "はい、めあの勝ち〜！",
-      "se": "se_cheki"
+      "se": "se_cheki",
+      "background": "cg_mea_cheki"
     },
     {
       "id": "l2",
@@ -22,7 +23,8 @@
     {
       "id": "l4",
       "speaker": "player",
-      "text": "なあ。内緒にしてる代わりってわけじゃないけど、そのコツ、教えてくれないか。"
+      "text": "なあ。内緒にしてる代わりってわけじゃないけど、そのコツ、教えてくれないか。",
+      "background": "maid_cafe"
     },
     {
       "id": "l5",

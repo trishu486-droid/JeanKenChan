@@ -162,7 +162,8 @@
       "id": "n25",
       "speaker": "inoue",
       "expression": "swim_normal",
-      "text": "私は泳がない。日焼け止め、塗り直すから。背中、届かない。"
+      "text": "私は泳がない。日焼け止め、塗り直すから。背中、届かない。",
+      "background": "cg_inoue_beach"
     },
     {
       "id": "n26",
@@ -183,7 +184,8 @@
       "id": "n29",
       "speaker": "inoue",
       "expression": "swim_normal",
-      "text": "かき氷。採点する。"
+      "text": "かき氷。採点する。",
+      "background": "beach"
     },
     {
       "id": "n30",

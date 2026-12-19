@@ -225,7 +225,8 @@
       "id": "f2",
       "speaker": "champion",
       "expression": "calm",
-      "text": "ここまで来たか。だが、ジャンブレは運じゃない。"
+      "text": "ここまで来たか。だが、ジャンブレは運じゃない。",
+      "background": "cg_champion_finals"
     },
     {
       "id": "f2b",

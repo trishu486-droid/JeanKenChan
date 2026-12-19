@@ -19,7 +19,7 @@
       "speaker": "inoue",
       "expression": "normal",
       "text": "はい、タオル。",
-      "background": "inoue_entrance",
+      "background": "cg_inoue_towel",
       "transition": "dash"
     },
     {
@@ -53,7 +53,8 @@
       "id": "n9",
       "speaker": "inoue",
       "expression": "noglasses",
-      "text": "……見えない。"
+      "text": "……見えない。",
+      "background": "inoue_entrance"
     },
     {
       "id": "n10",

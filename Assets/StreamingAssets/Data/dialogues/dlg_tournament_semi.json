@@ -58,7 +58,8 @@
       "id": "s8",
       "speaker": "kazumi",
       "expression": "smile",
-      "text": "手を読むんじゃない。数えるんだ。人間は、自分で思っているほどランダムじゃない。"
+      "text": "手を読むんじゃない。数えるんだ。人間は、自分で思っているほどランダムじゃない。",
+      "background": "cg_kazumi_semi"
     },
     {
       "id": "s9",
@@ -81,7 +82,8 @@
       "id": "s10",
       "speaker": "aki",
       "expression": "serious",
-      "text": "{player}。数字なんか気にすんな。お前は、お前の手を出せ。"
+      "text": "{player}。数字なんか気にすんな。お前は、お前の手を出せ。",
+      "background": "arena"
     },
     {
       "id": "s11",

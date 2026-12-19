@@ -21,7 +21,8 @@
     {
       "id": "n4",
       "speaker": "player",
-      "text": "（始まって10分。左の肩が重い）"
+      "text": "（始まって10分。左の肩が重い）",
+      "background": "cg_ribbon_movie"
     },
     {
       "id": "n5",
@@ -42,7 +43,8 @@
     },
     {
       "id": "n8",
-      "timePass": "yawn"
+      "timePass": "yawn",
+      "background": "cinema"
     },
     {
       "id": "n9",

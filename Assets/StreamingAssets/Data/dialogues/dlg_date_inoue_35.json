@@ -29,7 +29,8 @@
       "id": "n5",
       "speaker": "inoue",
       "expression": "normal",
-      "text": "口、開けて。"
+      "text": "口、開けて。",
+      "background": "cg_inoue_aan"
     },
     {
       "id": "n6",
@@ -62,7 +63,8 @@
       "id": "n11",
       "speaker": "inoue",
       "expression": "surprised",
-      "text": "……。"
+      "text": "……。",
+      "background": "riverbank"
     },
     {
       "id": "n12",

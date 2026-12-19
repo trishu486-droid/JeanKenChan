@@ -164,7 +164,8 @@
       "id": "n24",
       "speaker": "nana",
       "expression": "swim_surprised",
-      "text": "冷たっ。"
+      "text": "冷たっ。",
+      "background": "cg_nana_beach"
     },
     {
       "id": "n25",

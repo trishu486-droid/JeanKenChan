@@ -192,7 +192,8 @@
       "id": "n30",
       "speaker": "mea",
       "expression": "swim_surprised",
-      "text": "しょっぱい。"
+      "text": "しょっぱい。",
+      "background": "cg_mea_beach"
     },
     {
       "id": "n31",

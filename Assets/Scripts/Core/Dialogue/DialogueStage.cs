@@ -19,6 +19,8 @@ namespace JeanKenChan.Core.Dialogue
     ///   主人公・心の声・お知らせ・名前の無い声・電話の相手のときは、全員ふつうの明るさ。
     ///   並びから外された人は <see cref="CastLeaving"/> に入る（薄くなって消える）。場面転換と電話で並びは消える。
     ///   並んでいない人が話したら、並びをやめて今までどおりその人1人を出す（台本の書きもれ。テストで見つける）
+    /// - イベントCG（背景のIDが "cg_" で始まる。2026-12-19）：その背景のあいだは立ち絵も並びも出さない（絵に人が描いてあるので）。
+    ///   名前と文だけ出す。表情は覚えておく。次に背景が変わったら元どおり
     /// </summary>
     /// <summary>並んでいる1人。</summary>
     public sealed class CastMember
@@ -57,6 +59,15 @@ namespace JeanKenChan.Core.Dialogue
 
         /// <summary>立ち絵を変えない、名前の無い声か。</summary>
         public static bool IsVoice(string characterId) => characterId != null && VoiceIds.Contains(characterId);
+
+        /// <summary>イベントCG（人が描いてある一枚絵）の背景か。CGのあいだは立ち絵を出さない。</summary>
+        public static bool IsEventCg(string backgroundId) =>
+            backgroundId != null && backgroundId.StartsWith(EventCgPrefix, StringComparison.Ordinal);
+
+        public const string EventCgPrefix = "cg_";
+
+        /// <summary>今の背景がイベントCGで、立ち絵を出していない。</summary>
+        public bool ShowingEventCg { get; private set; }
 
         /// <summary>立ち絵を出さない人か。</summary>
         public static bool HasNoPortrait(string characterId) => characterId != null && NoPortraitIds.Contains(characterId);
@@ -134,6 +145,13 @@ namespace JeanKenChan.Core.Dialogue
             if (!string.IsNullOrEmpty(node.Background))
             {
                 ClearPortrait();
+                ShowingEventCg = IsEventCg(node.Background);
+            }
+
+            if (ShowingEventCg)
+            {
+                ShowOverEventCg(node);
+                return;
             }
 
             if (node.Cast != null)
@@ -191,6 +209,37 @@ namespace JeanKenChan.Core.Dialogue
 
             PortraitCharacterId = SpeakerId;
             PortraitExpression = expression;
+        }
+
+        /// <summary>イベントCGのあいだ：立ち絵は出さず、主人公の顔アイコンと電話の相手の表情だけ変える。</summary>
+        private void ShowOverEventCg(DialogueNode node)
+        {
+            if (node.Cast != null)
+            {
+                foreach (var entry in node.Cast)
+                {
+                    var expression = DialogueNode.CastExpression(entry);
+                    if (expression != null)
+                    {
+                        _lastExpressions[DialogueNode.CastId(entry)] = expression;
+                    }
+                }
+            }
+
+            if (SpeakerId == null)
+            {
+                return;
+            }
+
+            var resolved = ResolveExpression(SpeakerId, node.Expression);
+            if (SpeakerId == PlayerId)
+            {
+                PlayerFaceExpression = resolved;
+            }
+            else if (SpeakerId == CallerId)
+            {
+                CallerExpression = resolved;
+            }
         }
 
         /// <summary>電話を切る（"end" のノードのほか、通話中のまま会話が終わったときにも呼ぶ）。通話中でなければ何もしない。</summary>

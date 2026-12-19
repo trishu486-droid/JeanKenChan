@@ -73,7 +73,8 @@
     {
       "id": "n13",
       "speaker": "player",
-      "text": "……近いな。"
+      "text": "……近いな。",
+      "background": "cg_nana_courtyard"
     },
     {
       "id": "n14",

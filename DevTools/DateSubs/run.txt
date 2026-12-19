@@ -320,6 +320,7 @@ player: なんで俺も。
 rui normal: 2人とも同じなら、2人とも目立たない。
 player: そういう理屈か。
 ~
+@cg_rui_cap
 crowd: 見て、あの2人。おそろいだ。かわいい。
 player: ……めちゃくちゃ見られてるぞ。
 rui surprised: え。
@@ -368,12 +369,14 @@ rui smile: だって、るんのときは日焼け禁止だったんだもん。
 player: 着替えは？
 rui normal: うん。ちょっと待っててね。……びっくりしないでよ？
 ~
+@cg_run_beach
 run swim_normal: お待たせ。
 player: ……るん？
 run swim_smile: 当たり。今日だけ、特別。
 player: その格好で来るとは思わなかった。
 run swim_normal: {player}くん、るんのファンだったでしょ。見せたら、喜んでくれるかなって。
 run swim_normal: 前は、るんじゃないと好きになってもらえないと思ってた。今はちがうから、平気なんだ。……変、かな？
+@beach
 player: ……
   * 似合ってる。かわいいよ -> a +3
   * ちょっと、えっちだな -> b +1

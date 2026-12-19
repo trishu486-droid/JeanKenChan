@@ -70,7 +70,8 @@
       "id": "s11",
       "speaker": "shal",
       "expression": "smile",
-      "text": "お兄さん、ノート、取ってもらえますか。"
+      "text": "お兄さん、ノート、取ってもらえますか。",
+      "background": "cg_shal_stream"
     },
     {
       "id": "s12",

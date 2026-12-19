@@ -356,6 +356,7 @@ player: それ、上のは脱がないのか。
 mea swim_normal: 日焼けしたくないの。お店、白いほうがウケるから。
 player: （……それだけ、か？）
 ~
+@cg_mea_beach
 mea swim_surprised: しょっぱい。
 player: そりゃ、海だからな。
 mea swim_normal: 波って、顔がないから読めないね。次がどっちから来るか、全然わかんない。

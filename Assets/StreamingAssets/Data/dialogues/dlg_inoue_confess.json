@@ -39,7 +39,8 @@
       "id": "c7",
       "speaker": "inoue",
       "expression": "shy",
-      "text": "ねえ。こっち。"
+      "text": "ねえ。こっち。",
+      "background": "cg_inoue_confess"
     },
     {
       "id": "c7b",

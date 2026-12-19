@@ -38,7 +38,8 @@
       "id": "a7",
       "speaker": "mea",
       "expression": "casual_smile",
-      "text": "見て、三匹。お兄さんは？"
+      "text": "見て、三匹。お兄さんは？",
+      "background": "cg_mea_festival"
     },
     {
       "id": "a8",
@@ -55,7 +56,8 @@
       "id": "drop",
       "speaker": "mea",
       "text": "あ、たぬきゲーム。……お兄さん、あれやって。めあ、見てるから。",
-      "minigame": "tanuki_game"
+      "minigame": "tanuki_game",
+      "background": "festival"
     },
     {
       "id": "drop_s",

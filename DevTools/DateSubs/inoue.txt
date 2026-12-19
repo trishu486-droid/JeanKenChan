@@ -243,12 +243,14 @@ inoue normal: プリン、また作った。採点して。
 player: 10点、取りに来たな。
 inoue normal: うん。はい。
 player: ……え。
+@cg_inoue_aan
 inoue normal: 口、開けて。
 player: スプーンで？
 inoue normal: タッパー、私のほうにあるから。
 player: ……。
 inoue normal: 早く。
 player: ……うまい。
+@riverbank
 inoue surprised: ……。
 inoue blush: 今の、なし。
 player: なしって。
@@ -319,13 +321,14 @@ place: denkigai
 @denkigai
 player: うわ、すごい雨だ。
 inoue normal: うち、すぐそこ。走って。
-@inoue_entrance dash
+@cg_inoue_towel dash
 inoue normal: はい、タオル。
 player: 助かる。びしょびしょだ。
 inoue normal: 私も。
 player: ……。
 inoue normal: なに。じろじろ見て。
 player: いや。メガネ、曇ってる。
+@inoue_entrance
 inoue noglasses: ……見えない。
 player: 外したら、もっと見えないだろ。
 inoue noglasses: うるさい。
@@ -404,10 +407,12 @@ player: 見てない。
 inoue swim_smile: 見られるより、そっちのほうが落ち着かない。
 :m
 player: ……泳ぐか。
+@cg_inoue_beach
 inoue swim_normal: 私は泳がない。日焼け止め、塗り直すから。背中、届かない。
 player: え。
 inoue swim_blush: 変な意味じゃない。合理的な判断。
 ~
+@beach
 inoue swim_normal: かき氷。採点する。
 player: 海の家のかき氷に、点つけるのか。
 inoue swim_normal: シロップが薄い。氷が粗い。2点。

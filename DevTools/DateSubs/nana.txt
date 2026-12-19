@@ -194,6 +194,7 @@ nana hospital_serious: しっ。足音。
 player: 看護師さんか。
 nana hospital_normal: こっち。植え込みの陰。
 ~
+@cg_nana_courtyard
 player: ……近いな。
 nana hospital_normal: しゃべっちゃだめ。
 player: ……。
@@ -300,8 +301,10 @@ player: いや、ほら、はぐれないようにだな。
 nana swim_smile: じゃあ、はぐれないように手でもつなぐ？
 :m
 player: ……泳ぐぞ。
+@cg_nana_beach
 nana swim_smile: 競争ね。あのブイまで。負けたほうが、かき氷おごり。
 ~
+@beach
 nana swim_normal: はあ……はあ……。
 player: 大丈夫か。
 nana swim_smile: へーき。ちょっと、はしゃぎすぎただけ。
@@ -361,6 +364,7 @@ nana swim_smile: いいよ。顔、赤いから許す。
 :m
 nana swim_smile: 足だけ、つけてくる。
 ~
+@cg_nana_beach
 nana swim_surprised: 冷たっ。
 player: 大丈夫か。
 nana swim_smile: 大丈夫。冷たいのが、ちゃんと分かる。

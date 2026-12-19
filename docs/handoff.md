@@ -984,6 +984,13 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 音：登場・名前・玉・スペシャル・VS に効果音を付けられるよう、`SeIds` に名前だけ足しておくとよい（音はあとで本人が入れる）
 - 確かめてほしいこと：プロローグのヤンキー、野良試合の連戦、`playAs` のなーちゃんのカップで、紹介が正しい向き・中身で出て、エンターで飛ばせること。動きは本人に見てもらう
 
+
+### 79. イベントCG 31枚を取り込んで、会話に付けた（2026-12-19。クラウド側。データと Core はできた。PC 側は絵の登録だけ）
+- 絵：`Assets/Art/Backgrounds/cg_*.png`（31枚。彼女25枚・男友だちと大会6枚。元は `Art/Source/backgrounds/`、manifest は `DevTools/ArtPipeline/manifests/2026-12-19-event-cgs.json`）。**.meta と ArtLibrary への登録は PC 側でお願いします**（ほかの背景と同じ形で）
+- 決まり（data-format.md の `background`）：背景のIDが `cg_` で始まるあいだは、**立ち絵も並びも出さない**（Core の `DialogueStage.ShowingEventCg`。テスト `DialogueStageTests`）。画面は今のまま `PortraitCharacterId` が null・`HasCast` が false になるだけなので、Game 側の直しは要らないはず
+- 会話：32本に `background: "cg_..."` を入れた（CGの場面が終わるところで元の背景に戻す）。なーちゃんの海は入院の前と後の2本で同じ絵
+- 確かめてほしいこと：CGの場面で立ち絵が重ならないこと、CGの前後の切り替え（フェード）が自然なこと。とくに `dlg_date_inoue_47`（ダッシュでCGに入る）、`dlg_festival_*`（たぬきゲームの前に夏祭りの背景に戻る）、`dlg_mea_cheki_lose`
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

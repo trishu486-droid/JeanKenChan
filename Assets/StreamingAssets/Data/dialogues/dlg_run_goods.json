@@ -56,7 +56,8 @@
       "id": "h1",
       "speaker": "otaku",
       "text": "む？　なんでござるか、おぬし。",
-      "expression": "angry"
+      "expression": "angry",
+      "background": "cg_rui_goods"
     },
     {
       "id": "h2",

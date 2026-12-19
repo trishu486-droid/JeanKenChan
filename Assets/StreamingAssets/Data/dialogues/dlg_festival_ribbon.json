@@ -53,7 +53,8 @@
     {
       "id": "a4",
       "speaker": "player",
-      "text": "射的、一発も外してないじゃん。"
+      "text": "射的、一発も外してないじゃん。",
+      "background": "cg_ribbon_festival"
     },
     {
       "id": "a4b",
@@ -65,7 +66,8 @@
       "id": "drop",
       "speaker": "ribbon",
       "text": "……あ、落ちもの。おにーさん、やって。見てる。",
-      "minigame": "tanuki_game"
+      "minigame": "tanuki_game",
+      "background": "festival"
     },
     {
       "id": "drop_s",

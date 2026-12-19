@@ -198,7 +198,8 @@
       "id": "n31",
       "speaker": "ribbon",
       "expression": "swim_smile",
-      "text": "浮いてる。"
+      "text": "浮いてる。",
+      "background": "cg_ribbon_beach"
     },
     {
       "id": "n32",

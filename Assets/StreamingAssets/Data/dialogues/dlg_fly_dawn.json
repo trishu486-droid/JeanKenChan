@@ -20,7 +20,8 @@
     {
       "id": "d4",
       "speaker": "player",
-      "text": "空、白くなってきた。"
+      "text": "空、白くなってきた。",
+      "background": "cg_fly_dawn"
     },
     {
       "id": "d5",

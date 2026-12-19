@@ -57,7 +57,8 @@
     {
       "id": "a9",
       "speaker": "player",
-      "text": "手、ほとんど見えなかった。ランキングの1位が光った。RIBBONBONBORI。"
+      "text": "手、ほとんど見えなかった。ランキングの1位が光った。RIBBONBONBORI。",
+      "background": "cg_ribbon_neighbor"
     },
     {
       "id": "a10",

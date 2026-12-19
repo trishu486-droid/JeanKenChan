@@ -39,7 +39,8 @@
       "id": "n7",
       "speaker": "run",
       "expression": "swim_normal",
-      "text": "お待たせ。"
+      "text": "お待たせ。",
+      "background": "cg_run_beach"
     },
     {
       "id": "n8",
@@ -73,6 +74,7 @@
       "id": "n13",
       "speaker": "player",
       "text": "……",
+      "background": "beach",
       "choices": [
         {
           "text": "似合ってる。かわいいよ",

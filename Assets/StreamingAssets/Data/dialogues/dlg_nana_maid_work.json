@@ -53,7 +53,8 @@
       "id": "w5",
       "speaker": "nana",
       "text": "萌え萌え、きゅーーん！",
-      "expression": "maid_smile"
+      "expression": "maid_smile",
+      "background": "cg_nana_maid"
     },
     {
       "id": "w5b",
@@ -68,7 +69,8 @@
     },
     {
       "id": "w6tp",
-      "timePass": true
+      "timePass": true,
+      "background": "maid_cafe"
     },
     {
       "id": "w7",

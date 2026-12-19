@@ -26,10 +26,12 @@ place: denkigai
 player: 音楽の映画、これだよな。りぼんが見たいって言ってたやつ。
 ribbon normal: うん。ピアノの人の話。
 ~
+@cg_ribbon_movie
 player: （始まって10分。左の肩が重い）
 ribbon eyesclosed: ……すー……。
 player: りぼん。おい。
 ribbon eyesclosed: ……ん。
+@cinema
 ~yawn
 player: 終わったぞ。
 ribbon surprised: ……え。終わった？
@@ -349,6 +351,7 @@ ribbon swim_blush: 音ゲーは、浮かなくていいから。
 player: 浮き輪、借りてくるか。
 ribbon swim_normal: ……うん。
 ~
+@cg_ribbon_beach
 ribbon swim_smile: 浮いてる。
 player: 浮き輪だからな。
 ribbon swim_normal: 波、3拍ごとに大きいのが来る。

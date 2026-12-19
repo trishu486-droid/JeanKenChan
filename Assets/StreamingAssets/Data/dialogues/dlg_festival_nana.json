@@ -17,7 +17,8 @@
       "id": "a3",
       "speaker": "nana",
       "expression": "smile",
-      "text": "わたあめと、ヨーヨーと、これ。光る腕輪。世界に三個しかないやつ。"
+      "text": "わたあめと、ヨーヨーと、これ。光る腕輪。世界に三個しかないやつ。",
+      "background": "cg_nana_festival"
     },
     {
       "id": "a4",
@@ -32,7 +33,8 @@
     },
     {
       "id": "a6",
-      "timePass": true
+      "timePass": true,
+      "background": "festival"
     },
     {
       "id": "a7",

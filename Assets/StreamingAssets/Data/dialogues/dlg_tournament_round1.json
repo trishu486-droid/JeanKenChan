@@ -41,7 +41,8 @@
       "id": "r7",
       "speaker": "player",
       "text": "スモークの中から、白いジャケットの男が。バラ、くわえてる。",
-      "se": "se_smoke"
+      "se": "se_smoke",
+      "background": "cg_prince_entrance"
     },
     {
       "id": "r8",
@@ -59,7 +60,8 @@
       "id": "r10",
       "speaker": "prince",
       "expression": "smile",
-      "text": "そして君が、今日の対戦相手か。ふふ、緊張しなくていいよ。"
+      "text": "そして君が、今日の対戦相手か。ふふ、緊張しなくていいよ。",
+      "background": "arena"
     },
     {
       "id": "r11",
