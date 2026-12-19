@@ -1779,7 +1779,7 @@ SCREEN_GROUPS = [
     ("動画：河川敷でりぼんを見つける（4カット・約14秒）", [
         screen("mv_ribbon_k1", "① 一枚絵：土手の階段を駆け上がる足（寄り）",
                "Night, a concrete staircase going up a grassy river embankment in a Japanese city, lit by one street "
-               "lamp. A low-angle close shot of the hero's lower legs only: black pants and sneakers, one foot "
+               "lamp. A low-angle close shot of the hero's lower legs only: black pants and white sneakers, one foot "
                "landing hard on a step in the middle of running up, the grass at the side bent by the wind. Nothing "
                "above his knees is visible. Blue night light and warm lamp light, urgent and breathless.",
                kind="cg",
@@ -1792,13 +1792,13 @@ SCREEN_GROUPS = [
                "shoulder. Far down the slope, near the bottom by the riverside path and under a street lamp, the "
                "young woman from the second attached image sits alone on the slope with her back to us, facing the "
                "river: her knees are pulled up and point down the slope toward the water, and her arms hug her "
-               "knees. She is small in the picture. Her cyan hair ribbon catches the lamp light. Lonely and quiet.",
+               "knees. She is small in the picture. Her snow-white hair and the small, muted violet ribbon bow in it catch the lamp light. Lonely and quiet.",
                kind="cg", attach="背景の夜の河川敷（riverbank_night）＋ りぼんの立ち絵（ribbon_surprised）",
                note="2カット目の元の絵。りぼんは小さく、後ろ姿。ファイル名：Art/Source/movie/ribbon_found/k2.png"),
         screen("mv_ribbon_k3", "③ 一枚絵：草の上の、湿布をした手首（大写し）",
                "A close-up at night of the right hand of the young woman from the attached image resting on the grass "
                "beside her as she sits on a river embankment. A white medical compress patch is taped on her wrist. "
-               "The edge of her gray hoodie sleeve is visible. Only her hand, wrist and the grass are in the picture: "
+               "The long sleeve of her pastel sky-blue hoodie is pushed back a little from the wrist. Only her hand, wrist and the grass are in the picture: "
                "no legs, no knees, no face. The river and the city lights are a soft blur behind.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）",
                note="3カット目の元の絵。足はくずれやすいので写さない。ファイル名：Art/Source/movie/ribbon_found/k3.png"),
@@ -1808,7 +1808,7 @@ SCREEN_GROUPS = [
                "attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in "
                "front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body "
                "and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white "
-               "headphones hang around her neck, her cyan hair ribbon moves in the wind. Her face is only seen a "
+               "headphones with cyan accents hang around her neck (exactly one pair), the small, muted violet ribbon bow in her snow-white hair moves in the wind. Her face is only seen a "
                "little from the side, sad and tired.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
                note="4カット目の「始まりのコマ」。足（特に膝）はくずれやすいので、腰から上だけにしてある。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
@@ -1862,13 +1862,13 @@ SCREEN_GROUPS = [
                note="1カット目の元の絵。病室の絵を貼ると、同じ病院らしくなる。名札は文字なし（文字はくずれるので）。ファイル名：Art/Source/movie/nana_hospital/k1.png"),
         screen("mv_nana_k2a", "②-1 一枚絵：ノックしかけた手が止まる（寄り・始まり）",
                "A close-up from the side of the hero's right hand raised to knock on the light-colored sliding door of "
-               "a hospital room, knuckles stopped just before touching it. The cuff of his dark navy shirt is visible. "
-               "Soft afternoon light from the side. Only his hand and wrist are in the picture, no face.",
+               "a hospital room, knuckles stopped just before touching it. His bare forearm and the edge of his short dark navy "
+               "sleeve are visible (no watch on this wrist). Soft afternoon light from the side. Only his hand and forearm are in the picture, no face.",
                kind="cg",
                note="2カット目の「始まりのコマ」。手だけ。ファイル名：Art/Source/movie/nana_hospital/k2a.png"),
         screen("mv_nana_k2b", "②-2 一枚絵：指がゆっくり下がる（寄り・終わり）",
                "Keep everything the same as the attached first picture: same door, same framing, same light, same "
-               "sleeve. Only change: his hand has dropped lower, near the bottom of the picture, the fingers loosened "
+               "arm and sleeve. Only change: his hand has dropped lower, near the bottom of the picture, the fingers loosened "
                "and slightly open, no longer about to knock.",
                kind="cg", attach="②-1 の絵",
                note="2カット目の「終わりのコマ」。②-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/nana_hospital/k2b.png"),
