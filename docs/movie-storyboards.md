@@ -16,4 +16,4 @@
 
 2026-12-19：本人が彼女ごとの映像を決めた（りぼん＝河川敷、なーちゃん＝病室の前、めあ＝屋敷の門の前のすず、井上＝決勝の相手は井上、るい＝引退ライブ）。めあの映像を足した。一枚絵と動画のプロンプトは `DevTools/ArtPrompts/movie_jobs.md`。彼女ごとのCG（1人5枚）は `DevTools/ArtPrompts/cg_jobs.md` の「彼女のCG」。
 
-- 2026-12-19：宇宙人の映像は Codex の確定版（13秒・音なし、`Art/Source/movie/alien_invasion/alien_invasion.mp4`、UFOが降りる・ジャケッチは光らない）を `dlg_alien_invasion` の頭で流す。病室の前は映像にせず、静止画3枚（ドア→壁にもたれる→正面）を `dlg_nana_hospital` に入れた（handoff 80）。movie_jobs.md の古い演出より、こちらが正
+- 2026-12-19：宇宙人の映像は Codex の確定版（13秒・音なし、`Art/Source/movie/alien_invasion/alien_invasion.mp4`、UFOが降りる・ジャケッチは光らない）を `dlg_alien_invasion` の頭で流す。病室の前は映像にせず、静止画3枚（ドア→壁にもたれる→正面）を `dlg_nana_hospital` に入れた（handoff 81）。movie_jobs.md の古い演出より、こちらが正
