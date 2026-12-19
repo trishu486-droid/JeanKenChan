@@ -2338,3 +2338,304 @@
 .bt-guide-name.bt-bark-name {
     color: rgb(255, 120, 128);
 }
+
+/* =====================================================================
+ * 近未来の見た目（handoff 80「4 全部近未来」、2026-12-20）。ここより上の決まりを上書きする。
+ * 見本: docs/mockups/battle_future.png / battle_future_cutin.png。並びは変えない。
+ * 暗いガラスの板に細い光のふち（自分＝水色 rgb(53,224,255)、相手＝赤 rgb(255,61,110)）、字は白。
+ * 板の地・ふち・光は BattleSkin.cs が描く。ここは字の色と、丸いターンの枠など。
+ * ===================================================================== */
+
+/* 字は昼の背景でも読めるように、白に暗い影 */
+.bt-top .bt-hud-name {
+    color: rgb(255, 255, 255);
+    text-shadow: 2px 2px 0 rgba(0, 8, 20, 0.9);
+}
+
+.bt-top .bt-hud-level,
+.bt-top .bt-gauge-label {
+    color: rgb(150, 220, 240);
+}
+
+.bt-hud--enemy .bt-hud-level,
+.bt-hud--enemy .bt-gauge-label {
+    color: rgb(255, 150, 175);
+}
+
+.bt-top .bt-hud {
+    padding: 16px 36px 16px 36px;
+}
+
+.bt-top .bt-hp-bar {
+    height: 28px;
+    background-color: rgba(4, 10, 20, 0.95);
+    border-width: 2px;
+    border-color: rgba(53, 224, 255, 0.35);
+}
+
+.bt-hud--enemy .bt-hp-bar {
+    border-color: rgba(255, 61, 110, 0.4);
+}
+
+.bt-top .bt-hp-fill--player {
+    background-color: rgb(53, 224, 255);
+}
+
+.bt-top .bt-hp-fill--enemy {
+    background-color: rgb(255, 61, 110);
+}
+
+.bt-hp-ticks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bt-top .bt-hp-text {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-color: rgb(4, 10, 20);
+}
+
+.bt-top .bt-gauge-bar {
+    height: 7px;
+    background-color: rgba(4, 10, 20, 0.95);
+    border-width: 1px;
+    border-color: rgba(255, 210, 63, 0.35);
+}
+
+.bt-top .bt-gauge-fill,
+.bt-top .bt-gauge-fill--enemy {
+    background-color: rgb(255, 210, 63);
+}
+
+/* ターン：丸い光の枠に2けたの数 */
+.bt-top .bt-turn {
+    width: 150px;
+    height: 150px;
+    border-radius: 75px;
+    border-width: 4px;
+    border-color: rgb(53, 224, 255);
+    background-color: rgba(4, 12, 24, 0.88);
+}
+
+.bt-top .bt-turn-caption {
+    font-size: 18px;
+    margin-top: 14px;
+    letter-spacing: 4px;
+    color: rgb(150, 220, 240);
+}
+
+.bt-top .bt-turn-number {
+    font-size: 70px;
+    margin-top: -10px;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* 列の見出し：「// COMMAND コマンド」 */
+.bt-controls .bt-dot {
+    display: none;
+}
+
+.bt-future-head {
+    margin: 0 8px 0 0;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: rgb(53, 224, 255);
+    -unity-text-align: middle-left;
+    text-shadow: 2px 2px 0 rgba(0, 8, 20, 0.9);
+}
+
+.bt-controls .bt-column-title {
+    font-size: 17px;
+    color: rgb(255, 255, 255);
+    text-shadow: 2px 2px 0 rgba(0, 8, 20, 0.9);
+}
+
+/* 選んでいるカードも字は白のまま（地がその色で光る） */
+.bt-controls .bt-btn.bt-ink-cursor .unity-label,
+.bt-controls .bt-btn.bt-ink-path .unity-label {
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-caption,
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-power,
+.bt-controls .bt-btn.bt-ink-path .bt-hand-level {
+    color: rgb(200, 236, 248);
+}
+
+.bt-controls .bt-btn.bt-ink-cursor .bt-slot-badge {
+    color: rgb(255, 210, 63);
+}
+
+.bt-controls .bt-slot--special.bt-ink-cursor .bt-slot-weapon {
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-ink-arrow,
+.bt-controls .bt-btn .bt-ink-arrow,
+.bt-controls .bt-btn.bt-ink-cursor .bt-ink-arrow {
+    color: rgb(53, 224, 255);
+    -unity-text-outline-color: rgb(4, 10, 20);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* アーツの詳細：丸い絵、赤い札 */
+.bt-detail-art {
+    left: 0;
+    top: -20px;
+    width: 240px;
+    height: 240px;
+    border-radius: 120px;
+    border-width: 4px;
+    border-color: rgb(255, 61, 110);
+    background-color: rgba(30, 6, 16, 0.9);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bt-controls .bt-detail-title {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-color: rgba(0, 0, 0, 0);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.bt-controls .bt-detail-sub {
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-stat-caption {
+    color: rgb(53, 224, 255);
+    letter-spacing: 2px;
+}
+
+.bt-controls .bt-stat-value {
+    color: rgb(255, 255, 255);
+}
+
+.bt-controls .bt-detail-body {
+    color: rgb(214, 232, 244);
+}
+
+.bt-controls .bt-detail-hint {
+    -unity-text-outline-color: rgba(120, 10, 30, 0.6);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.bt-controls .bt-detail-key {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* 重ねて出す画面 */
+.bt-modal .bt-sheet-title,
+.bt-close .bt-btn-text,
+.bt-modal .bt-card-name,
+.bt-modal .bt-card-level {
+    -unity-text-outline-color: rgba(0, 0, 0, 0.4);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.bt-modal .bt-tab.bt-ink-cursor .bt-btn-text {
+    color: rgb(255, 255, 255);
+}
+
+.bt-tip-title {
+    color: rgb(53, 224, 255);
+}
+
+/* 決着：まっすぐの暗い帯、光る大きな字、下に水色のふちの札 */
+.bt-result-text {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(53, 224, 255);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.bt-result .bt-result-sub {
+    color: rgb(255, 255, 255);
+}
+
+/* チャームのカットイン：まっすぐの暗い帯に「CHARM ACTIVATED」 */
+.bt-cutin,
+.bt-cutin--enemy {
+    rotate: 0;
+    background-color: rgba(4, 10, 22, 0.94);
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-color: rgb(53, 224, 255);
+}
+
+.bt-cutin--enemy {
+    border-color: rgb(255, 61, 110);
+}
+
+.bt-cutin-inner,
+.bt-cutin--enemy .bt-cutin-inner {
+    rotate: 0;
+}
+
+.bt-cutin-line {
+    background-color: rgba(53, 224, 255, 0.08);
+}
+
+.bt-cutin--enemy .bt-cutin-line {
+    background-color: rgba(255, 61, 110, 0.08);
+}
+
+.bt-cutin-halo--outer,
+.bt-cutin-halo--middle {
+    background-color: rgba(53, 224, 255, 0.16);
+}
+
+.bt-cutin-halo--inner {
+    background-color: rgba(53, 224, 255, 0.4);
+}
+
+.bt-cutin--enemy .bt-cutin-halo--outer,
+.bt-cutin--enemy .bt-cutin-halo--middle {
+    background-color: rgba(255, 61, 110, 0.18);
+}
+
+.bt-cutin--enemy .bt-cutin-halo--inner {
+    background-color: rgba(255, 61, 110, 0.42);
+}
+
+.bt-cutin-caption {
+    color: rgb(53, 224, 255);
+}
+
+.bt-cutin--enemy .bt-cutin-caption {
+    color: rgb(255, 120, 150);
+}
+
+.bt-cutin-tag {
+    position: absolute;
+    left: 760px;
+    top: 4px;
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: rgb(53, 224, 255);
+}
+
+.bt-cutin--enemy .bt-cutin-tag {
+    left: auto;
+    right: 760px;
+    color: rgb(255, 61, 110);
+}
+
+/* 相手のひとことも、暗いガラスに */
+.bt-bark .bt-guide-text {
+    color: rgb(255, 255, 255);
+}
+
+/* まっすぐの帯だと下の説明が切れるので、帯を少し太くする */
+.bt-cutin {
+    height: 300px;
+    top: 320px;
+}
+
+.bt-cutin-text {
+    top: 44px;
+}

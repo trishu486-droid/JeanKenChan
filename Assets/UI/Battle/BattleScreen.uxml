@@ -44,7 +44,7 @@
             </ui:VisualElement>
 
             <ui:VisualElement class="bt-panel bt-turn" picking-mode="Ignore">
-                <ui:Label text="ターン" class="bt-turn-caption" picking-mode="Ignore" />
+                <ui:Label text="TURN" class="bt-turn-caption" picking-mode="Ignore" />
                 <ui:Label name="turn-number" text="1" class="bt-turn-number f-head" picking-mode="Ignore" />
             </ui:VisualElement>
 

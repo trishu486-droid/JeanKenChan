@@ -15,13 +15,20 @@ namespace JeanKenChan.Game.Battle
     /// </summary>
     internal sealed class BattleSkin
     {
-        private const float Slant = 0.2126f; // tan(12°)
+        private const float Slant = 0f; // 近未来の見た目（handoff 80）は、まっすぐの板。勝負！だけななめ
+        private const float GoSlant = 0.2126f; // tan(12°)
         private const string HiddenClass = "is-hidden";
         private const string CursorClass = "is-cursor";
         private const string SelectedClass = "is-selected";
 
         private static readonly Color Ink = Rgba(21, 20, 27);
-        private static readonly Color CardFill = Rgba(26, 24, 34, 0.92f);
+        private static readonly Color CardFill = Rgba(6, 14, 26, 0.9f);
+
+        // 近未来の色（handoff 80。見本 docs/mockups/battle_future.png）：ガラスの板に細い光のふち。自分＝水色、相手＝赤
+        private static readonly Color Cyan = Rgba(53, 224, 255);
+        private static readonly Color Rose = Rgba(255, 61, 110);
+        private static readonly Color Line = Rgba(53, 224, 255, 0.3f);
+        private static readonly Color Orange = Rgba(255, 128, 60);
         private static readonly Color Cream = Rgba(255, 244, 220);
         private static readonly Color Yellow = Rgba(255, 210, 63);
         private static readonly Color Red = Rgba(255, 77, 94);
@@ -37,6 +44,9 @@ namespace JeanKenChan.Game.Battle
             public JkShape Shape;
             public Label Arrow;
 
+            /// <summary>選んだときの色（コマンド＝赤、手＝手の色、アーツ＝枠の色）。</summary>
+            public Color Tint;
+
             /// <summary>0 コマンド、1 出す手、2 アーツ。</summary>
             public int Column;
         }
@@ -48,8 +58,8 @@ namespace JeanKenChan.Game.Battle
             public Label Label;
         }
 
-        private const float Gentle = 0.05f;
-        private static readonly Color SheetFill = Rgba(26, 24, 34, 0.97f);
+        private const float Gentle = 0f;
+        private static readonly Color SheetFill = Rgba(8, 16, 28, 0.97f);
         private static readonly Color Well = Rgba(14, 13, 19);
 
         private readonly List<Card> _cards = new List<Card>();
@@ -78,15 +88,17 @@ namespace JeanKenChan.Game.Battle
             root.Query(className: "bt-hud").ForEach(hud =>
             {
                 var enemy = hud.ClassListContains("bt-hud--enemy");
-                var shape = Back(hud, CardFill, 4, new Vector2(6, 6), Shadow);
-                shape.BlockWidth = 22;
-                shape.BlockA = shape.BlockB = enemy ? Red : HandColors[2];
+                var shape = Back(hud, CardFill, 2, Vector2.zero, Color.clear);
+                var tint = enemy ? Rose : Cyan;
+                shape.Border = Fade(tint, 0.55f);
+                shape.AccentWidth = 4;
+                shape.Accent = tint;
             });
 
             var turn = root.Q(className: "bt-turn");
             if (turn != null)
             {
-                Back(turn, Yellow, 5, new Vector2(8, 8), Ink);
+                // ターンは丸い枠（USS の .bt-turn）。数は2けた
             }
 
             // 下：コマンド・出す手・アーツ
@@ -96,7 +108,7 @@ namespace JeanKenChan.Game.Battle
             for (var i = 0; i < commands.Length; i++)
             {
                 var host = root.Q(commands[i]);
-                var card = AddCard(host, 0);
+                var card = AddCard(host, 0, i == 3 ? Rgba(150, 160, 180) : Rose);
                 var block = ButtonIcons.Attach(card.Shape, commandIcons[i], 58, 50);
                 var text = host.Q<Label>(className: "bt-cmd-text");
                 if (text != null)
@@ -107,24 +119,23 @@ namespace JeanKenChan.Game.Battle
 
             for (var i = 0; i < 3; i++)
             {
-                var hand = AddCard(root.Q("hand-" + HandKeys[i]), 1);
+                var hand = AddCard(root.Q("hand-" + HandKeys[i]), 1, HandColors[i]);
                 hand.Shape.BlockWidth = 92;
-                hand.Shape.BlockA = hand.Shape.BlockB = HandColors[i];
-                hand.Shape.DividerWidth = 4;
-                hand.Shape.Divider = Ink;
+                hand.Shape.BlockA = hand.Shape.BlockB = Fade(HandColors[i], 0.22f);
+                hand.Shape.AccentWidth = 5;
+                hand.Shape.Accent = HandColors[i];
             }
 
             string[] slots = { "slot-main", "slot-sub", "slot-special" };
             for (var i = 0; i < slots.Length; i++)
             {
                 var host = root.Q(slots[i]);
-                var slot = AddCard(host, 2);
+                var slot = AddCard(host, 2, SlotA[i]);
                 slot.Shape.BlockWidth = 92;
-                slot.Shape.BlockA = SlotA[i];
-                slot.Shape.BlockB = SlotB[i];
-                slot.Shape.BlockStripes = i == 2;
-                slot.Shape.DividerWidth = 4;
-                slot.Shape.Divider = Ink;
+                slot.Shape.BlockA = Fade(SlotA[i], 0.3f);
+                slot.Shape.BlockB = Fade(SlotB[i], 0.3f);
+                slot.Shape.AccentWidth = 5;
+                slot.Shape.Accent = SlotA[i];
 
                 // 色のブロックの中に枠の絵（流れ星。ButtonIcons.uss）、右上に枠の線（メイン1本・サブ2本・スペシャル3本）
                 var icon = ButtonIcons.MakeIcon(SlotIcons[i]);
@@ -138,10 +149,10 @@ namespace JeanKenChan.Game.Battle
                     var mark = new JkShape
                     {
                         Slant = Slant,
-                        FillA = Color.white,
-                        FillB = Color.white,
+                        FillA = Cyan,
+                        FillB = Cyan,
                         Border = Ink,
-                        BorderWidth = 2,
+                        BorderWidth = 1,
                         pickingMode = PickingMode.Ignore,
                     };
                     mark.AddToClassList("bt-rank-mark");
@@ -162,10 +173,8 @@ namespace JeanKenChan.Game.Battle
                     Slant = Slant,
                     FillA = CardFill,
                     FillB = CardFill,
-                    Border = Ink,
-                    BorderWidth = 4,
-                    ShadowOffset = new Vector2(6, 6),
-                    ShadowColor = Shadow,
+                    Border = Fade(Rose, 0.5f),
+                    BorderWidth = 2,
                     pickingMode = PickingMode.Ignore,
                 };
                 card.AddToClassList("bt-detail-card");
@@ -176,19 +185,84 @@ namespace JeanKenChan.Game.Battle
             var pillHost = root.Q("detail-pill");
             if (pillHost != null)
             {
-                _pill = Back(pillHost, SlotA[0], 3, Vector2.zero, Color.clear);
+                _pill = Back(pillHost, Color.clear, 2, Vector2.zero, Color.clear);
             }
 
-            root.Query(className: "bt-stat").ForEach(stat => Back(stat, Rgba(14, 13, 19), 3, Vector2.zero, Color.clear));
+            root.Query(className: "bt-stat").ForEach(stat =>
+            {
+                var box = Back(stat, Rgba(4, 10, 20, 0.85f), 0, Vector2.zero, Color.clear);
+                box.AccentWidth = 3;
+                box.Accent = Cyan;
+            });
 
             _go = root.Q("detail-go");
             _hint = root.Q<Label>("detail-hint");
             if (_go != null)
             {
-                Back(_go, Red, 5, new Vector2(7, 7), Ink);
+                var go = Back(_go, Rose, 0, Vector2.zero, Color.clear, GoSlant);
+                go.FillB = Orange;
+                go.Glow = Fade(Rose, 0.35f);
+                go.GlowSize = 14;
             }
 
+            SkinFuture(root);
             SkinOverlays(root);
+        }
+
+        /// <summary>近未来の見た目の小物（handoff 80）：列の見出しの英字、HP の目盛り。</summary>
+        private static void SkinFuture(VisualElement root)
+        {
+            string[] heads = { "COMMAND", "HAND", "ARTS" };
+            string[] columns = { "commands", "hands", "slots" };
+            for (var i = 0; i < columns.Length; i++)
+            {
+                var row = root.Q(columns[i])?.Q(className: "bt-column-title-row");
+                if (row == null)
+                {
+                    continue;
+                }
+
+                var head = new Label("// " + heads[i]) { pickingMode = PickingMode.Ignore };
+                head.AddToClassList("bt-future-head");
+                head.AddToClassList("f-head");
+                row.Insert(0, head);
+            }
+
+            // HP のバーを、細かい区切りのある形にする（区切りの線を上に重ねる）
+            root.Query(className: "bt-hp-bar").ForEach(bar =>
+            {
+                var ticks = new VisualElement { pickingMode = PickingMode.Ignore };
+                ticks.AddToClassList("bt-hp-ticks");
+                ticks.generateVisualContent += context =>
+                {
+                    var rect = ticks.contentRect;
+                    var painter = context.painter2D;
+                    painter.fillColor = Rgba(4, 10, 20, 0.95f);
+                    const float Step = 26f;
+                    for (var x = Step; x < rect.width - 2f; x += Step)
+                    {
+                        painter.BeginPath();
+                        painter.MoveTo(new Vector2(x - 2f, 0));
+                        painter.LineTo(new Vector2(x + 2f, 0));
+                        painter.LineTo(new Vector2(x + 2f, rect.height));
+                        painter.LineTo(new Vector2(x - 2f, rect.height));
+                        painter.ClosePath();
+                        painter.Fill();
+                    }
+                };
+                var text = bar.Q(className: "bt-hp-text");
+                bar.Insert(text != null ? bar.IndexOf(text) : bar.childCount, ticks);
+            });
+        }
+
+        private static Color Fade(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
+
+        /// <summary>地の暗い色に、色を少し混ぜる（ふちが透けて見えないよう、ほぼ不透明のまま）。</summary>
+        private static Color Mix(Color color, float amount)
+        {
+            var mixed = Color.Lerp(CardFill, color, amount);
+            mixed.a = 0.92f;
+            return mixed;
         }
 
         /// <summary>
@@ -200,7 +274,7 @@ namespace JeanKenChan.Game.Battle
             root.Query(className: "bt-sheet").ForEach(sheet =>
                 Back(sheet, SheetFill, 5, new Vector2(12, 12), Rgba(0, 0, 0, 0.6f), Gentle));
 
-            (string name, Color color)[] tabs = { ("tab-player", HandColors[2]), ("tab-enemy", Red) };
+            (string name, Color color)[] tabs = { ("tab-player", Cyan), ("tab-enemy", Rose) };
             foreach (var (name, color) in tabs)
             {
                 var button = root.Q<Button>(name);
@@ -224,7 +298,12 @@ namespace JeanKenChan.Game.Battle
             root.Query<Button>(className: "bt-close").ForEach(button =>
             {
                 var ghost = button.ClassListContains("bt-close--ghost");
-                Back(button, ghost ? CardFill : Red, 4, new Vector2(7, 7), ghost ? Shadow : Ink);
+                var shape = Back(button, ghost ? CardFill : Rose, 2, Vector2.zero, Color.clear, ghost ? 0f : GoSlant);
+                if (!ghost)
+                {
+                    shape.FillB = Orange;
+                    shape.Border = Color.clear;
+                }
                 TextOnTop(button);
             });
 
@@ -253,7 +332,8 @@ namespace JeanKenChan.Game.Battle
             var plate = root.Q("result-sub-plate");
             if (plate != null)
             {
-                Back(plate, Cream, 4, new Vector2(6, 6), Ink);
+                var shape = Back(plate, CardFill, 2, Vector2.zero, Color.clear);
+                shape.Border = Fade(Cyan, 0.6f);
             }
         }
 
@@ -264,8 +344,9 @@ namespace JeanKenChan.Game.Battle
             {
                 SyncText(tab.Button, tab.Label);
                 var selected = tab.Button.ClassListContains(SelectedClass);
-                tab.Shape.FillA = tab.Shape.FillB = selected ? Yellow : CardFill;
-                tab.Shape.ShadowColor = selected ? Ink : Shadow;
+                tab.Shape.FillA = tab.Shape.FillB = selected ? Fade(tab.Shape.BlockA, 0.35f) : CardFill;
+                tab.Shape.Border = selected ? tab.Shape.BlockA : Line;
+                tab.Shape.ShadowColor = Color.clear;
                 tab.Shape.Redraw();
                 tab.Button.EnableInClassList("bt-ink-cursor", selected);
             }
@@ -302,9 +383,12 @@ namespace JeanKenChan.Game.Battle
                 // アーツの列は is-selected が「いま選んでいる」。ほかの列は is-cursor が「いま」、is-selected が「道すじ」
                 var cursor = card.Column == 2 ? card.Host.ClassListContains(SelectedClass) : card.Host.ClassListContains(CursorClass);
                 var path = card.Column != 2 && card.Host.ClassListContains(SelectedClass);
-                card.Shape.FillA = card.Shape.FillB = cursor ? Yellow : path ? Cream : CardFill;
-                card.Shape.ShadowColor = cursor ? Ink : Shadow;
-                card.Shape.ShadowOffset = cursor ? new Vector2(8, 8) : new Vector2(6, 6);
+                // 近未来：いま選んでいる＝その色で光る、道すじ＝うすくその色
+                card.Shape.FillA = cursor ? Mix(card.Tint, 0.4f) : path ? Mix(card.Tint, 0.2f) : CardFill;
+                card.Shape.FillB = cursor ? Mix(card.Tint, 0.12f) : path ? Mix(card.Tint, 0.06f) : CardFill;
+                card.Shape.Border = cursor ? card.Tint : path ? Fade(card.Tint, 0.6f) : Line;
+                card.Shape.Glow = cursor ? Fade(card.Tint, 0.25f) : Color.clear;
+                card.Shape.GlowSize = cursor ? 12 : 0;
                 card.Shape.Redraw();
                 card.Host.EnableInClassList("bt-ink-cursor", cursor);
                 card.Host.EnableInClassList("bt-ink-path", path);
@@ -324,8 +408,8 @@ namespace JeanKenChan.Game.Battle
             if (_pill != null)
             {
                 var slot = Mathf.Clamp(slotIndex, 0, 2);
-                _pill.FillA = SlotA[slot];
-                _pill.FillB = SlotB[slot];
+                _pill.Border = SlotB[slot];
+                _pill.FillA = _pill.FillB = Fade(SlotA[slot], 0.18f);
                 _pill.Redraw();
             }
 
@@ -336,15 +420,16 @@ namespace JeanKenChan.Game.Battle
             }
         }
 
-        private Card AddCard(VisualElement host, int column)
+        private Card AddCard(VisualElement host, int column, Color tint)
         {
-            var shape = Back(host, CardFill, 4, new Vector2(6, 6), Shadow);
+            var shape = Back(host, CardFill, 2, Vector2.zero, Color.clear);
+            shape.Border = Line;
             var arrow = new Label("▶") { pickingMode = PickingMode.Ignore };
             arrow.AddToClassList("bt-ink-arrow");
             arrow.AddToClassList("f-bold");
             arrow.AddToClassList(HiddenClass);
             host.Add(arrow);
-            var card = new Card { Host = host, Shape = shape, Arrow = arrow, Column = column };
+            var card = new Card { Host = host, Shape = shape, Arrow = arrow, Column = column, Tint = tint };
             _cards.Add(card);
             return card;
         }
@@ -357,7 +442,7 @@ namespace JeanKenChan.Game.Battle
                 Slant = slant,
                 FillA = fill,
                 FillB = fill,
-                Border = border > 0 ? Ink : Color.clear,
+                Border = border > 0 ? Line : Color.clear,
                 BorderWidth = border,
                 ShadowOffset = shadowOffset,
                 ShadowColor = shadow,

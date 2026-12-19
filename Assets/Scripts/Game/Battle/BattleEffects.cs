@@ -550,6 +550,11 @@ namespace JeanKenChan.Game.Battle
         public void CutIn(bool player, Texture2D face, string caption, string title, string description)
         {
             var band = BuildBand(player, face, null, caption, title, description, out _, out _);
+            // 近未来の見た目（handoff 80）：帯の上に「CHARM ACTIVATED」
+            var tag = new Label("CHARM ACTIVATED") { pickingMode = PickingMode.Ignore };
+            tag.AddToClassList("bt-cutin-tag");
+            tag.AddToClassList("f-head");
+            band.Q(className: "bt-cutin-inner")?.Add(tag);
             SlideBand(band, player, 1.53f);
             SetDark(true);
             Tween(0.01f, _ => { }, 1.53f, () => SetDark(false));

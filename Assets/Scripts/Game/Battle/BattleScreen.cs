@@ -1552,7 +1552,7 @@ namespace JeanKenChan.Game.Battle
             var player = _state.Player;
             var enemy = _state.Enemy;
             // 戦っている間は「今のターン」、決着したら「かかったターン数」
-            _turnNumber.text = (_state.IsFinished ? _state.TurnNumber : _state.TurnNumber + 1).ToString();
+            _turnNumber.text = (_state.IsFinished ? _state.TurnNumber : _state.TurnNumber + 1).ToString("00");
             _playerView.Show(player, _engine.Rules.GaugeMax, DamageCalculator.CriticalRateOf(player, _engine.Rules));
             _enemyView.Show(enemy, _engine.Rules.GaugeMax, DamageCalculator.CriticalRateOf(enemy, _engine.Rules));
             ShowChips(_playerChips, player, false);
