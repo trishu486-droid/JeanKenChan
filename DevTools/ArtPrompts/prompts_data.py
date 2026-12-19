@@ -1046,7 +1046,7 @@ CAMERA = {
     "cg_mea_beach": "at eye level from the sand, a few steps behind the hero; she is in the middle, full body, looking back at the camera.",
     "cg_mea_discharge": "at eye level from the side, medium shot; the two of them in front, the mother a step behind between them; the hospital entrance straight behind.",
     "cg_inoue_festival": "at eye level from slightly in front of them as they walk toward the camera; the stone wall on one side, the bright stalls on the other side.",
-    "cg_inoue_beach": "at standing eye level from behind and to the side of the hero, looking down a little at her on the towel; the sea and the sunset behind her.",
+    "cg_inoue_beach": "at standing eye level from behind and to the side of the hero, looking down a little at her on the towel under the umbrella; the bright sea and the crowded beach behind her.",
     "cg_inoue_towel": "from inside the hallway at eye level, looking toward the open door; she is near the camera, the hero in the doorway; the door frame straight.",
     "cg_inoue_aan": "at sitting eye level from the side, close up; both faces and the spoon between them in the middle of the picture.",
     "cg_nana_maid": "from across the table at sitting eye level, facing her; the table runs straight across the bottom; the plate in front of her, the other maid just behind her.",
@@ -1573,15 +1573,16 @@ SCREEN_GROUPS = [
                "reading his habits. A calm, quiet moment between them.",
                kind="cg", attach="井上の立ち絵（inoue_normal）",
                note="ev_festival_inoue。「人混み、苦手そうなのに」「だから、端っこ歩くの」。ファイル名：Backgrounds/cg_inoue_festival.png"),
-        screen("cg_inoue_beach", "海、夕方なら空いてる（井上）",
-               "A summer beach in the evening, the sun low over the sea, the sand glowing orange, a few people still "
-               "around. The young woman from the attached image, in the same swimsuit with the open white beach shirt "
-               "slipped down off her shoulders, sits on a beach towel with her back half turned to the hero. Without "
-               "looking at him, she holds the small tube of sunscreen out to him over her shoulder, glasses on, cheeks "
-               "faintly red, trying to look cool and rational. The hero stands frozen beside the towel. Warm sunset "
-               "light. No text on the tube.",
+        screen("cg_inoue_beach", "海、平日の昼なら空いてる（井上）",
+               "A crowded summer beach at midday under a bright blue sky, clear turquoise water and white sand, "
+               "colorful beach umbrellas and people all around. Under a big beach umbrella, the young woman from the "
+               "attached image, in the same swimsuit with the open white beach shirt slipped down off her shoulders, "
+               "sits on a beach towel in the shade with her back half turned to the hero. Without looking at him, she "
+               "holds the small tube of sunscreen out to him over her shoulder, glasses on, cheeks faintly red, trying "
+               "to look cool and rational. The hero stands frozen beside the towel. Bright summer light and the "
+               "umbrella's cool shade. No text on the tube.",
                kind="cg", attach="井上の水着の立ち絵（inoue_swim_normal）",
-               note="ev_date_inoue_beach。「背中、届かない」「変な意味じゃない。合理的な判断」。ファイル名：Backgrounds/cg_inoue_beach.png"),
+               note="ev_date_inoue_beach。「日焼け止め、塗り直すから。背中、届かない」「変な意味じゃない。合理的な判断」。2026-12-19 本人：夕方に日焼け止めは遅いので昼にした。ファイル名：Backgrounds/cg_inoue_beach.png"),
         screen("cg_inoue_towel", "タオルを借りる（井上）",
                "The small entrance hall (genkan) of an apartment on a rainy summer evening, the front door still open "
                "behind to heavy rain and a gray street. The young woman from the attached image, soaked from the rain, "

@@ -359,7 +359,7 @@ player: 近くに、って。
 inoue shy: 資料、こっちに持ってきて。そういう意味。
 
 // ---- 海（2026-12-17・本人「好感度60以上で、デートの行き先に海。1回だけ」）----
-=== inoue_beach 海：夕方なら空いてる
+=== inoue_beach 海：平日の昼なら空いてる
 type: romance
 place: beach
 pri: 50
@@ -374,7 +374,7 @@ inoue normal: ……多い。
 player: 夏休みの海だからな。
 inoue normal: 駅前と変わらない。なんで来たの、私たち。
 player: 誘ったら「行く」って言っただろ。
-inoue normal: 夕方なら空くと思ったの。読み違えた。
+inoue normal: 平日の昼なら空くと思ったの。読み違えた。
 player: 井上でも読み違えるんだな。
 inoue normal: 人のクセは読めても、人の数は読めない。着替えてくる。
 ~
@@ -418,9 +418,9 @@ inoue swim_smile: 私のノートだから、ありなの。
 ~
 @beach_evening
 inoue normal: 空いてきた。
-player: 読みどおりの時間になったな。
+player: 夕方になって、やっと空いてきたな。
 inoue normal: 遅すぎ。もう帰る時間。
 inoue smile: でも、空いた海は、悪くない。
 player: また来るか。
-inoue normal: 夕方なら。
+inoue normal: 次は、夕方から。
 inoue shy: あと、日焼け止めの係。また頼むかも。
