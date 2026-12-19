@@ -21,6 +21,8 @@ ribbon normal: 笑ってない。もう1回。
 
 === ribbon_10 映画で寝る
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @cinema
 player: 音楽の映画、これだよな。りぼんが見たいって言ってたやつ。
@@ -86,6 +88,8 @@ ribbon normal: なんでもない。音ゲー、空いた。
 
 === ribbon_15 雨のゲーセン
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @game_center
 player: 雨のせいか、ガラガラだな。
@@ -170,6 +174,8 @@ dialogue: dlg_ribbon_date_river
 === ribbon_31 景品の倉庫に閉じ込め
 req: ribbon_promise
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @storage_room
 ribbon staff_normal: 在庫、数えるの、手伝って。
@@ -199,6 +205,8 @@ ribbon eyesclosed: 見回り、遅れてもいい。
 === ribbon_33 ひざまくら
 req: ribbon_promise
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank
 ribbon normal: ひざ、貸して。
@@ -218,6 +226,8 @@ ribbon eyesclosed: 寝てる。
 === ribbon_35 色ちがいのイヤホン
 req: ribbon_promise
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 ribbon normal: イヤホン、買う。
@@ -238,6 +248,8 @@ ribbon normal: 新しいのは、紺のパーカーに合わせるから。
 === ribbon_38 ランキングに2人
 req: ribbon_promise
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @game_center
 ribbon staff_normal: 閉店した。……1曲だけ、やってく？
@@ -259,6 +271,8 @@ ribbon normal: 言わせとけばいい。
 === ribbon_39 ふたりで一台
 req: ribbon_promise
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @game_center
 player: 手首、もうやっていいのか。
@@ -281,6 +295,8 @@ ribbon smile: ランキングには、載せない。
 === ribbon_42 本当の名前
 req: ribbon_promise
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @game_center
 player: なあ。

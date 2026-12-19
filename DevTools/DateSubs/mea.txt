@@ -112,6 +112,8 @@ mea casual_smile: うん。次はお兄さんの番ね。今度は、ちゃん�
 
 === mea_12 チェキのポーズ講座
 place: street_square
+pri: 1
+affmin: 50
 ---
 @street_square
 mea casual_normal: お兄さん、ちょっとピースして。
@@ -128,6 +130,28 @@ mea casual_smile: だめ〜。はい、撮るよ。
 mea casual_smile: うん。さっきより、ずっと読みにくい。
 mea casual_blush: ……顔は、真っ赤だけど。
 player: うるさい。
+
+=== mea_13 手相
+place: denkigai
+pri: 1
+affmin: 50
+---
+@family_restaurant
+mea casual_normal: お兄さん、手、出して。
+player: なんだよ。
+mea casual_smile: 手相。お屋敷のお客さんに、たまに見てあげるの。
+player: 読めるのか、そんなの。
+mea casual_normal: 線は読めない。でも、手を出すときの顔は読める。
+player: それ、手相じゃないだろ。
+mea casual_smile: いいから。……ふーん。
+player: なんか分かったか。
+mea casual_normal: まだ。もうちょっと。
+~
+player: ……長くないか。
+mea casual_surprised: え。
+mea casual_blush: あ、ごめん。見てたの、手じゃなかった。
+player: じゃあ、どこ見てたんだよ。
+mea casual_blush: ……ないしょ。はい、おしまい。ドリンクバー、行ってくる。
 
 === mea_19 手紙の相談
 req: mea_mother
@@ -149,6 +173,8 @@ mea casual_smile: 言えば済むもん。ありがと、お兄さん。
 
 === mea_31 物置に閉じ込め
 req: couple_mea
+pri: 1
+affmin: 50
 ---
 @mea_room
 mea casual_smile: 段ボール、これで最後？
@@ -178,6 +204,8 @@ mea casual_smile: うそ。顔が見えなくても分かるもん。
 === mea_33 夕立の相合傘
 req: couple_mea
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 player: 降ってきたな。
@@ -198,6 +226,8 @@ mea casual_eyesclosed: 読まなくても分かるよ。……ありがと。
 === mea_34 寝落ち電話
 req: couple_mea
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank_night
 mea casual_smile: もう9時だ。
@@ -225,6 +255,8 @@ player: （切るタイミング、今度はこっちが分からない）
 === mea_36 人ごみで手
 req: couple_mea
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 player: 今日、なんでこんなに人が多いんだ。
@@ -245,6 +277,8 @@ mea casual_smile: ふふ。それだけ、ね。
 === mea_38 すずのリード
 req: couple_mea
 place: street_square
+pri: 1
+affmin: 50
 ---
 @street_square
 shal smile: めあちゃーん、お兄さーん。すず、連れてきましたよ。
@@ -266,6 +300,8 @@ mea casual_smile: うん。すず、ほめてほしいって。……めあも�
 
 === mea_39 ドライヤー
 req: couple_mea
+pri: 1
+affmin: 50
 ---
 @mea_room
 mea casual_smile: お兄さん、ドライヤー、お願いしていい？
@@ -286,6 +322,8 @@ mea casual_smile: 再来週も。
 req: couple_mea
 forb: mea_discharge
 set: mea_mother_met
+pri: 1
+affmin: 50
 ---
 @hospital_room
 mea_mother smile: あら、愛。そちらの方は？

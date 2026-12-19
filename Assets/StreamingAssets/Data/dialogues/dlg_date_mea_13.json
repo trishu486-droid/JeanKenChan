@@ -1,0 +1,89 @@
+{
+  "id": "dlg_date_mea_13",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お兄さん、手、出して。",
+      "background": "family_restaurant",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "なんだよ。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "手相。お屋敷のお客さんに、たまに見てあげるの。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "読めるのか、そんなの。"
+    },
+    {
+      "id": "n5",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "線は読めない。でも、手を出すときの顔は読める。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "それ、手相じゃないだろ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "いいから。……ふーん。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "なんか分かったか。"
+    },
+    {
+      "id": "n9",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "まだ。もうちょっと。"
+    },
+    {
+      "id": "n10",
+      "timePass": true
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "……長くないか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_surprised",
+      "text": "え。"
+    },
+    {
+      "id": "n13",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "あ、ごめん。見てたの、手じゃなかった。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "じゃあ、どこ見てたんだよ。"
+    },
+    {
+      "id": "n15",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "……ないしょ。はい、おしまい。ドリンクバー、行ってくる。"
+    }
+  ]
+}

@@ -184,7 +184,7 @@ namespace JeanKenChan.Tests
         {
             var database = GameDataFilesTests.Load();
             var subs = database.EventList.Where(e => e.IsDateSub).ToList();
-            var expected = new[] { ("mea", 15), ("run", 19), ("ribbon", 15), ("inoue", 18), ("nana", 15) };
+            var expected = new[] { ("mea", 16), ("run", 19), ("ribbon", 15), ("inoue", 18), ("nana", 16) };
             foreach (var (heroine, count) in expected)
             {
                 Assert.That(subs.Count(e => e.Heroine == heroine), Is.EqualTo(count), heroine);

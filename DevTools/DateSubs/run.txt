@@ -104,6 +104,8 @@ player: やめろ。
 
 === run_14 プリクラ
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @purikura
 player: プリクラ、撮るか。
@@ -124,6 +126,8 @@ rui blush: これ、いちばん好き。
 
 === run_17 手作りのお弁当
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 rui normal: お昼、作ってきたんだ。一緒に食べよ？
@@ -188,6 +192,8 @@ dialogue: dlg_run_date_denkigai
 req: run_good
 stamina: -5
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 rui normal: このお店、ずっと来てみたかったんだ。
@@ -209,16 +215,21 @@ rui smile: うん。……でも、似てるって言われるの、ちょっと
 
 === run_21 グッズ売り場にいたわけ
 req: run_good
-pri: 1
+pri: 2
 dialogue: dlg_rui_date1
+affmin: 50
 
 === run_22 高架下はいい場所
 req: run_good
 dialogue: dlg_rui_talk
+pri: 1
+affmin: 50
 
 === run_31 とっさに隠れる
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 rui normal: 次、あっちの店——
@@ -241,6 +252,8 @@ player: （心臓の音、聞こえてなかったよな）
 === run_33 すっぴん
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 player: 急に降ってきたな。
@@ -263,6 +276,8 @@ rui smile: ……でも、ちょっとうれしい。
 === run_36 止まったエレベーター
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @elevator
 rui normal: このビルの5階に、古いレコード屋があるんだって。
@@ -289,6 +304,8 @@ rui blush: もうちょっと、止まっててもよかったかも。
 === run_37 ひとくち
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 rui smile: タピオカ、新しい味。ひとくち、飲んでみて。
@@ -309,6 +326,8 @@ rui blush: 顔で言ってる。
 === run_38 おそろいの帽子
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 rui normal: 帽子、新しいのがほしいんだ。目立たないやつ。
@@ -332,6 +351,8 @@ player: 外さないのかよ。
 === run_41 ネオンの下
 req: run_good
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai_night
 rui normal: 夜のデンキ街って、好きなんだ。

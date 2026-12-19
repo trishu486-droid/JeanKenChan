@@ -218,7 +218,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `spots[].affection` / `exp` | 汎用のデートの好感度と経験値の合計（省くと 2 と 6）。経験値はグー・チョキ・パーに毎回ランダムに分かれる |
 
 - イベントは events.json に `"timing": "date"` で書く（上の events.json）。誘ったときのイベント（`place` なし）→ 行き先のイベント（`place` あり）→ **小さいイベント**（下）→ 汎用のデート、の順に見る
-- **デートの小さいイベント**（2026-12-13）：`"type": "dateSub"`、`"timing": "date"`、`heroine` を書く。ルートの話が無い日のデートで、出せるものから1つが選ばれる（`priority` の高いもの → `place` のあるもの → 残りからランダム）。`place` を省くとどの行き先でも出る。DateSubs の台本では、最初の背景がデンキ街の中（ゲーセン・映画館・カラオケ・ファミレス など）なら `place: denkigai`、河原なら `riverbank`、駅前広場なら `street_square` を書く。病室・自分の部屋・図書館など、どこから行ってもおかしくない話は省く。`dayMin`・`dayMax`・`conditions` で時期を合わせる（ルートの山場のあとの話は、そのフラグを `flagsRequired` に書く）
+- **デートの小さいイベント**（2026-12-13）：`"type": "dateSub"`、`"timing": "date"`、`heroine` を書く。ルートの話が無い日のデートで、出せるものから1つが選ばれる（`priority` の高いもの → `place` のあるもの → 残りからランダム）。`place` を省くとどの行き先でも出る。DateSubs の台本では、最初の背景がデンキ街の中（ゲーセン・映画館・カラオケ・ファミレス など）なら `place: denkigai`、河原なら `riverbank`、駅前広場なら `street_square` を書く。病室・自分の部屋・図書館など、どこから行ってもおかしくない話は省く。`dayMin`・`dayMax`・`conditions` で時期を合わせる（ルートの山場のあとの話は、そのフラグを `flagsRequired` に書く）。イチャイチャ寄りの話は `conditions.affectionMin: 50`・`priority: 1`（DateSubs の台本では `affmin: 50`・`pri: 1`。2026-12-19 本人決定の3段：ふつう／ちょっとドキッ（好感度50から）／イチャイチャ（山場のあと＋好感度50から））
   - 同じ話は二度出ない。1週間（1〜7日目、8〜14日目…）に4回まで（`GameRules.DateSubPerWeek`）。その週に出しきれなかった分は、次の週へくりこす
   - その子とデートでき、出せる話が1つでもあった週だけ数える。電話に出ない・会えない週や、話の時期が合わない週はくりこさない（セーブの `dateSubWeeks`）
   - 回数が残っていないとき・出せる話が無いときは汎用のデート。小さいイベントでも、汎用のデートと同じ好感度・経験値・体力が入る（イベントの `effects` はその上に足す）

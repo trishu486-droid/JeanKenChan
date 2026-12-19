@@ -5081,12 +5081,27 @@
     "heroine": "mea",
     "timing": "date",
     "place": "street_square",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_12"
+  },
+  {
+    "id": "ev_date_mea_13",
+    "type": "dateSub",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "denkigai",
+    "priority": 1,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": 50
+    },
+    "dialogueId": "dlg_date_mea_13"
   },
   {
     "id": "ev_date_mea_19",
@@ -5108,12 +5123,13 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_31"
   },
@@ -5123,12 +5139,13 @@
     "heroine": "mea",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_33"
   },
@@ -5138,12 +5155,13 @@
     "heroine": "mea",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_34"
   },
@@ -5153,12 +5171,13 @@
     "heroine": "mea",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_36"
   },
@@ -5168,12 +5187,13 @@
     "heroine": "mea",
     "timing": "date",
     "place": "street_square",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_38"
   },
@@ -5182,12 +5202,13 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_39"
   },
@@ -5196,6 +5217,7 @@
     "type": "dateSub",
     "heroine": "mea",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "couple_mea"
@@ -5203,7 +5225,7 @@
       "flagsForbidden": [
         "mea_discharge"
       ],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_mea_40",
     "effects": {
@@ -5343,10 +5365,11 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_14"
   },
@@ -5356,10 +5379,11 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_17"
   },
@@ -5411,12 +5435,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_07",
     "effects": {
@@ -5428,13 +5453,13 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
-    "priority": 1,
+    "priority": 2,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_rui_date1"
   },
@@ -5443,12 +5468,13 @@
     "type": "dateSub",
     "heroine": "run",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_rui_talk"
   },
@@ -5458,12 +5484,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_31"
   },
@@ -5473,12 +5500,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_33"
   },
@@ -5488,12 +5516,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_36"
   },
@@ -5503,12 +5532,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_37"
   },
@@ -5518,12 +5548,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_38"
   },
@@ -5533,12 +5564,13 @@
     "heroine": "run",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "run_good"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_run_41"
   },
@@ -5602,10 +5634,11 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_10"
   },
@@ -5641,10 +5674,11 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_15"
   },
@@ -5706,12 +5740,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_31"
   },
@@ -5721,12 +5756,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_33"
   },
@@ -5736,12 +5772,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_35"
   },
@@ -5751,12 +5788,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_38"
   },
@@ -5766,12 +5804,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_39"
   },
@@ -5781,12 +5820,13 @@
     "heroine": "ribbon",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "ribbon_promise"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_ribbon_42"
   },
@@ -5929,10 +5969,11 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_05"
   },
@@ -5955,10 +5996,11 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_10"
   },
@@ -5993,10 +6035,11 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_19"
   },
@@ -6006,12 +6049,13 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_32"
   },
@@ -6021,12 +6065,13 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_35"
   },
@@ -6036,12 +6081,13 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_40"
   },
@@ -6050,12 +6096,13 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_44"
   },
@@ -6065,12 +6112,13 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_46"
   },
@@ -6080,12 +6128,13 @@
     "heroine": "inoue",
     "timing": "date",
     "place": "denkigai",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_47"
   },
@@ -6094,12 +6143,13 @@
     "type": "dateSub",
     "heroine": "inoue",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "inoue_resolved"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_inoue_53"
   },
@@ -6206,10 +6256,11 @@
     "heroine": "nana",
     "timing": "date",
     "place": "street_square",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_16"
   },
@@ -6225,6 +6276,20 @@
       "affectionMin": null
     },
     "dialogueId": "dlg_date_nana_17"
+  },
+  {
+    "id": "ev_date_nana_18",
+    "type": "dateSub",
+    "heroine": "nana",
+    "timing": "date",
+    "place": "denkigai",
+    "priority": 1,
+    "conditions": {
+      "flagsRequired": [],
+      "flagsForbidden": [],
+      "affectionMin": 50
+    },
+    "dialogueId": "dlg_date_nana_18"
   },
   {
     "id": "ev_date_nana_21",
@@ -6277,12 +6342,13 @@
     "heroine": "nana",
     "timing": "date",
     "place": "street_square",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_13"
   },
@@ -6292,12 +6358,13 @@
     "heroine": "nana",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_19"
   },
@@ -6306,12 +6373,13 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_31"
   },
@@ -6320,12 +6388,13 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_33"
   },
@@ -6334,12 +6403,13 @@
     "type": "dateSub",
     "heroine": "nana",
     "timing": "date",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_37"
   },
@@ -6349,12 +6419,13 @@
     "heroine": "nana",
     "timing": "date",
     "place": "riverbank",
+    "priority": 1,
     "conditions": {
       "flagsRequired": [
         "nana_hospital"
       ],
       "flagsForbidden": [],
-      "affectionMin": null
+      "affectionMin": 50
     },
     "dialogueId": "dlg_date_nana_38"
   },

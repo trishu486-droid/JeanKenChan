@@ -81,6 +81,8 @@ nana smile: うん。……嘘つかないほうが、楽しいね。
 
 === nana_16 自撮りの練習
 place: street_square
+pri: 1
+affmin: 50
 ---
 @street_square
 nana smile: しゃるみたいに撮ってみたい。{player}くん、横に来て。
@@ -119,6 +121,27 @@ nana smile: おなかすいてるだけでしょ。
 player: ばれたか。
 nana smile: 帰りに、買お。
 
+=== nana_18 いちばん上の棚
+place: denkigai
+pri: 1
+affmin: 50
+---
+@anime_shop
+nana smile: あった。すぴかの新しいアクスタ。
+player: どこだ？
+nana troubled: いちばん上。……んっ。とどかない。
+player: 背伸びしても無理だろ。取るよ。
+nana surprised: あ。
+player: ほら。……どうした。
+nana blush: 今の、うしろから手がのびてきたから。
+player: 取っただけだろ。
+nana smile: 漫画だったら、ここで見開きのページになるやつ。
+player: ならない。
+nana smile: なるよ。あたしの中では、もうなった。
+player: レジ、行くぞ。
+nana blush: ……もう1個、上の棚にほしいのあるんだけど。
+player: 自分で取れ。
+
 === nana_21 今のデート：アニメショップ
 place: denkigai
 forb: nana_hospital
@@ -137,6 +160,8 @@ dialogue: dlg_nana_date_square
 === nana_13 たこ焼き
 req: nana_hospital
 place: street_square
+pri: 1
+affmin: 50
 ---
 @street_square
 nana smile: 外出許可、今日は夕方まで。
@@ -158,6 +183,8 @@ nana smile: やった。……看護師さんには、ないしょね。
 === nana_19 未来への手紙
 req: nana_hospital
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank
 nana normal: 手紙、書こうと思って。
@@ -179,6 +206,8 @@ nana tearsmile: でしょ。
 
 === nana_31 夜の中庭
 req: nana_hospital
+pri: 1
+affmin: 50
 ---
 @hospital_room
 nana hospital_smile: {player}くん。来てくれたんだ。
@@ -205,6 +234,8 @@ nana hospital_smile: ねえ。もうちょっと、ここにいよ。
 
 === nana_33 帰りのバス
 req: nana_hospital
+pri: 1
+affmin: 50
 ---
 @bus
 nana normal: バス、空いててよかった。
@@ -224,6 +255,8 @@ nana smile: ……{player}くん、嘘つくの下手だね。
 
 === nana_37 すぴかの衣装
 req: nana_hospital
+pri: 1
+affmin: 50
 ---
 @hospital_room
 nana hospital_smile: {player}くん、ちょっと目つぶってて。
@@ -244,6 +277,8 @@ nana spika_blush: 子どもたちより先に、{player}くんに見せたの。
 === nana_38 明日の指切り
 req: nana_hospital
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank
 nana smile: ねえ、指切りしよ。

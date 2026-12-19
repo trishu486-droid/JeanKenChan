@@ -15,6 +15,7 @@
     forb: flag3             （flagsForbidden）
     place: riverbank        （その行き先でだけ出る。省くとどこでも）
     pri: 1                  （優先度。大きいほど先）
+    affmin: 50              （好感度がこれ以上のときだけ出る。イチャイチャ寄りの話。2026-12-19）
     set: flag4              （見たら立つフラグ）
     stamina: -5             （体力。ふつうのデートの分に足す）
     dialogue: dlg_xxx       （今ある会話をそのまま使うとき。本文は書かない）
@@ -158,7 +159,7 @@ def main():
             ev["conditions"] = {
                 "flagsRequired": meta.get("req", "").split(),
                 "flagsForbidden": meta.get("forb", "").split(),
-                "affectionMin": None,
+                "affectionMin": int(meta["affmin"]) if "affmin" in meta else None,
             }
             if "dialogue" in meta:
                 assert not sub["body"], sub["key"]

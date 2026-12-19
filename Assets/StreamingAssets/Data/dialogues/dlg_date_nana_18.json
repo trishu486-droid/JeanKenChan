@@ -1,0 +1,84 @@
+{
+  "id": "dlg_date_nana_18",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "あった。すぴかの新しいアクスタ。",
+      "background": "anime_shop",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "どこだ？"
+    },
+    {
+      "id": "n3",
+      "speaker": "nana",
+      "expression": "troubled",
+      "text": "いちばん上。……んっ。とどかない。"
+    },
+    {
+      "id": "n4",
+      "speaker": "player",
+      "text": "背伸びしても無理だろ。取るよ。"
+    },
+    {
+      "id": "n5",
+      "speaker": "nana",
+      "expression": "surprised",
+      "text": "あ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "player",
+      "text": "ほら。……どうした。"
+    },
+    {
+      "id": "n7",
+      "speaker": "nana",
+      "expression": "blush",
+      "text": "今の、うしろから手がのびてきたから。"
+    },
+    {
+      "id": "n8",
+      "speaker": "player",
+      "text": "取っただけだろ。"
+    },
+    {
+      "id": "n9",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "漫画だったら、ここで見開きのページになるやつ。"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "ならない。"
+    },
+    {
+      "id": "n11",
+      "speaker": "nana",
+      "expression": "smile",
+      "text": "なるよ。あたしの中では、もうなった。"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "レジ、行くぞ。"
+    },
+    {
+      "id": "n13",
+      "speaker": "nana",
+      "expression": "blush",
+      "text": "……もう1個、上の棚にほしいのあるんだけど。"
+    },
+    {
+      "id": "n14",
+      "speaker": "player",
+      "text": "自分で取れ。"
+    }
+  ]
+}

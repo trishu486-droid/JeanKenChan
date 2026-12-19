@@ -97,6 +97,8 @@ inoue smile: ノートが、にぎやかになる。
 
 === inoue_05 レイトショー
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @cinema
 inoue normal: 21時半の回なら、人がいない。
@@ -138,6 +140,8 @@ inoue normal: ほめてない。事実。
 
 === inoue_10 雨宿り
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 player: 急に降ってきたな。
@@ -195,6 +199,8 @@ inoue normal: あなたがページをめくる音。ずっと一定だった。
 
 === inoue_19 線香花火の勝負
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank_night
 inoue normal: 線香花火、買ってきた。
@@ -215,6 +221,8 @@ inoue normal: いいよ。何本でも。……負けっぱなしで帰られて
 === inoue_32 ファミレスの停電
 req: inoue_resolved
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @family_restaurant_night
 player: 雷、すごいな。
@@ -237,6 +245,8 @@ inoue shy: ……戻らなくても、いい。
 === inoue_35 あーん
 req: inoue_resolved
 place: riverbank
+pri: 1
+affmin: 50
 ---
 @riverbank
 inoue normal: プリン、また作った。採点して。
@@ -261,6 +271,8 @@ inoue blush: ……あとで、ノートに書く。
 === inoue_40 送って
 req: inoue_resolved
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai_night
 player: ゼミの集まり、長かったな。
@@ -282,6 +294,8 @@ inoue shy: ……ばか。
 
 === inoue_44 夜のブランコ
 req: inoue_resolved
+pri: 1
+affmin: 50
 ---
 @park_night
 inoue normal: この公園、夜は誰もいない。
@@ -299,6 +313,8 @@ inoue normal: ほめてる。めずらしく。
 === inoue_46 おそろいのマグ
 req: inoue_resolved
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 inoue normal: 雑貨屋、寄っていい？
@@ -317,6 +333,8 @@ inoue smile: マグなら、つぶせない。
 === inoue_47 タオルを借りる
 req: inoue_resolved
 place: denkigai
+pri: 1
+affmin: 50
 ---
 @denkigai
 player: うわ、すごい雨だ。
@@ -342,6 +360,8 @@ inoue blush: ……傘、貸す。今日は、帰って。
 
 === inoue_53 ゼミ室の扇風機
 req: inoue_resolved
+pri: 1
+affmin: 50
 ---
 @seminar_room
 inoue normal: クーラー、壊れてる。
