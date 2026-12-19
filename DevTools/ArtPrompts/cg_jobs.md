@@ -13,8 +13,8 @@
 - 絵の中に字・ロゴを入れない（看板・うちわ・テレビの画面も、形だけ）
 - 全部できたら止まって、本人に見せる。できた絵は本人がダウンロードできるようにする。ゲームへの取り込みはしない
 - `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない
-- 引退ライブ（cg_run_private_live）・決勝の井上（cg_inoue_finals）・屋敷の窓（cg_mea_rescue）は、映像の仕事表（`movie_jobs.md`）で作る
-- 表は3つに分かれている：「彼女のCG」「ほかのCG」「背景」。頼まれた分だけ作る
+- 引退ライブ（cg_run_private_live）・決勝の井上（cg_inoue_finals）・屋敷の窓（cg_mea_rescue）・宇宙人（cg_alien）は、映像の仕事表（`movie_jobs.md`）で作る
+- 表は3つに分かれている：「彼女のCG」「男友だちと大会のCG」「ほかのCG」「背景」。頼まれた分だけ作る
 - 最後の「背景：」の絵は人物なし。`refs` に前の背景の out があるときは、その絵ができてから貼って作る（同じ浜に見えるように）
 
 # 彼女のCG（1人5枚。2026-12-19 本人が選んだ）
@@ -344,7 +344,85 @@ A busy pedestrian street of an Akihabara-like electric town on a sunny afternoon
 Camera: at eye level from the front, medium shot of both from the waist up; the passers-by small in the background.
 ```
 
-# ほかのCG（男友だち・大会・宇宙人などは、あとで選び直す）
+# 男友だちと大会のCG（2026-12-19）
+
+## cg_aki_match：あきと、一回だけ本気で（あき）
+
+- refs: `Assets/Art/Characters/aki/aki_serious.png`
+- out: `Art/Source/backgrounds/cg_aki_match.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A sunny station-front plaza on a summer afternoon, trees and a small fountain behind, a few people watching from a distance. The hero's best friend from the attached image and the hero face each other a few steps apart, both in the middle of throwing their first hand of rock-paper-scissors with full seriousness; the friend's face is tense and determined for once. His notebook full of sticky notes lies closed on a bench behind him. A frozen, decisive moment, warm and a little nostalgic.
+
+Camera: at eye level from the side, medium shot of both from the waist up; their hands meet in the middle of the picture.
+```
+
+## cg_shal_stream：はじめての料理配信（しゃる）
+
+- refs: `Assets/Art/Characters/shal/shal_smile.png`
+- out: `Art/Source/backgrounds/cg_shal_stream.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+The inside of a tiny, cozy old neighborhood coffee shop in present-day Japan, in the afternoon, soft sunlight through the window. Behind the short wooden counter, the young man from the attached image, in his apron, stands at the small kitchen with a smartphone on a little tripod pointed at him and a plate of freshly made spaghetti napolitan in front of him. He has just read a comment on the phone screen and smiles with wet eyes. Across the counter, the hero holds an old, worn recipe notebook open to a blank page. The phone screen shows only blurred light, no letters. Warm, quiet and moving.
+
+Camera: at eye level from the customer side of the counter, a little to the side; the counter runs straight across the picture; he is in the middle, the hero at the near edge.
+```
+
+## cg_fly_dawn：峠の夜明けにお守り（フライ）
+
+- refs: `Assets/Art/Characters/fly/fly_smile.png`
+- out: `Art/Source/backgrounds/cg_fly_dawn.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+The top of a mountain pass at dawn, the eastern sky turning white and gold, the last stars fading, the city far below still asleep in blue haze. The young man from the attached image leans against the side of his car parked at the edge of the road and holds out a small cloth charm (omamori) to the hero without looking at him, a slightly embarrassed half smile. The hero, tired from staying up all night, reaches out to take it. Fresh, quiet morning air.
+
+Camera: at eye level from the side, medium shot; the car and the road edge run straight across; the sunrise sky fills the upper half.
+```
+
+## cg_prince_entrance：ジャン王子の入場（本戦1回戦）
+
+- refs: `Assets/Art/Characters/prince/prince_normal.png`
+- out: `Art/Source/backgrounds/cg_prince_entrance.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached image walks out of the smoke down the runway holding a red rose in his teeth, giving a dazzling wink, while the audience screams, waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no letters. Comical and over the top.
+```
+
+## cg_kazumi_semi：準決勝、数見と向き合う
+
+- refs: `Assets/Art/Characters/kazumi/kazumi_normal.png`
+- out: `Art/Source/backgrounds/cg_kazumi_semi.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A huge tournament arena for the semifinal, bright spotlights on a square stage, the crowd a blur of light around it. On the stage, the young researcher from the attached image, in his white lab coat, faces the hero across the stage and holds up his tablet; its screen glows with only abstract bar charts and dots, no letters or numbers. He looks calm and certain, as if he has already calculated the result. The hero stands facing him in the foreground, seen from behind. Cool, tense, analytical.
+
+Camera: at eye level from behind the hero's shoulder; the stage floor is level and straight; the researcher in the middle.
+```
+
+## cg_champion_finals：決勝、王者と向き合う（客席に仲間）
+
+- refs: `Assets/Art/Characters/champion/champion_calm.png`、`Assets/Art/Characters/prince/prince_smile.png`、`Assets/Art/Characters/aki/aki_grin.png`
+- out: `Art/Source/backgrounds/cg_champion_finals.png`
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A huge, packed tournament arena for the final under blinding spotlights. On the square stage, the champion from the first attached image stands facing the hero, calm and heavy, one fist lowered at his side. In the front row of the stands behind the hero, the dazzling prince from the second attached image and the hero's best friend from the third attached image cheer wildly, waving pink paper fans (uchiwa) that show only hearts, no letters; around them, local fans hold a long hand-painted banner with only simple shapes. The hero stands in the foreground, seen from behind. Electric, the biggest moment of the summer.
+
+Camera: at eye level from behind the hero's shoulder; the champion in the middle of the level stage; the front row of the stands at one side, clearly behind the hero.
+```
+
+# ほかのCG
 
 ## cg_wafu_meet：風船を配るたぬき（出会い）
 
@@ -423,17 +501,6 @@ A breathtaking key frame from a high-budget theatrical anime film, used as an ev
 The summit of a mountain pass at night, the lights of a huge city spread far below and a sky full of stars. Beside a now fully built, tall homemade antenna that hums with pale blue light, stands the handsome young company president from the attached image, in his tailored navy three-piece suit with the star lapel pin. He turns toward the viewer with a calm, empty smile; his eyes and the smartwatch on his wrist glow an eerie blue. In the foreground, the hero, out of breath, seen from behind; his own wrist device glows blue too, the light leaking out around a small homemade cover shaped like a cute robot face with three round eyes in a row.
 ```
 
-## cg_alien：光の中から降りてきたもの（決勝前夜）
-
-- refs: `Assets/Art/Characters/alien/alien_normal.png`、`Assets/Art/Characters/koyama/koyama_sad.png`
-- out: `Art/Source/backgrounds/cg_alien.png`
-
-```
-A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
-
-The summit of a mountain pass at night, the sky glowing in strange, unnatural colors. A huge column of blue light pierces the sky, and the alien from the first attached image descends slowly inside it, its three glowing arms joined into a ring above it, the ends shaped like rock, scissors and paper hands. Grass and dust blow outward, the city lights far below. The hero stands facing it, small in the frame, seen from behind, fists clenched. On his wrist device is a small homemade cover shaped like a cute robot face with three round eyes in a row (the middle one a tiny camera lens), shining softly. Behind him, the young company president from the second attached image sits dazed on the ground, as if just waking up.
-```
-
 ## cg_champion_cup：駅前カップに王者が飛び入り（4日目）
 
 - refs: `Assets/Art/Characters/champion/champion_normal.png`
@@ -443,17 +510,6 @@ The summit of a mountain pass at night, the sky glowing in strange, unnatural co
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
 
 Sunday morning in a station-front plaza in a big Japanese city, summer sun. A small, homemade tournament stage with a hand-painted banner showing only abstract shapes and a few folding chairs. The reigning champion from the attached image steps onto the little stage with his arms crossed, and the small crowd of locals turns in shock. Beside the stage, a cheerful young streamer with fluffy orange-brown hair, two colorful hair clips and an orange apron holds a microphone, mouth wide open in surprise. In the foreground, seen from behind, the hero and the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an open khaki shirt freeze.
-```
-
-## cg_prince_entrance：ジャン王子の入場（本戦1回戦）
-
-- refs: `Assets/Art/Characters/prince/prince_normal.png`
-- out: `Art/Source/backgrounds/cg_prince_entrance.png`
-
-```
-A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
-
-A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached image walks out of the smoke down the runway holding a red rose in his teeth, giving a dazzling wink, while the audience screams, waving pink paper fans (uchiwa) and glow sticks. The fans show only hearts and abstract shapes, no letters. Comical and over the top.
 ```
 
 ## cg_end_true：夏の終わり、ワフワフさんが戻る（トゥルーエンド）

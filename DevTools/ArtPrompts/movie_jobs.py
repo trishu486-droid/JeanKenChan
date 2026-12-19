@@ -21,6 +21,16 @@ BRANCH = "claude/project-thread-t0a6ps"
 # 一枚絵ごとの「貼る絵」と「できた絵の置き場所」。refs の中の k〜 は、先に作った一枚絵（上から順に作る）
 # 2026-12-19 本人が決めた映像：りぼん＝河川敷、なーちゃん＝病室の前、めあ＝屋敷の門の前のすず、井上＝決勝の相手は井上、るい＝引退ライブ
 MOVIES = {
+    "alien_invasion": {
+        "mv_alien_k1a": [CH + "koyama/koyama_sad.png"],
+        "mv_alien_k1b": ["k1a"],
+        "mv_alien_k2a": [],
+        "mv_alien_k2b": ["k2a", CH + "alien/alien_normal.png"],
+        "mv_alien_k3a": [PLAYER],
+        "mv_alien_k3b": ["k3a"],
+        "cg_alien": [CH + "alien/alien_normal.png", CH + "koyama/koyama_sad.png"],
+        "mv_alien_k4a": ["k4b"],
+    },
     "mea_rescue": {
         "mv_mea_k1": [BG + "mansion.png", CH + "master/master_smile.png", CH + "suzu/suzu_normal.png", PLAYER],
         "mv_mea_k2": [PLAYER],
@@ -58,7 +68,7 @@ MOVIES = {
         "mv_nana_k3": ["k1", PLAYER],
     },
 }
-OUT_NAME = {"cg_run_private_live": "k3", "cg_mea_rescue": "k4", "cg_inoue_finals": "k4b"}
+OUT_NAME = {"cg_run_private_live": "k3", "cg_mea_rescue": "k4", "cg_inoue_finals": "k4b", "cg_alien": "k4b"}
 
 
 # 紙芝居（2026-12-19 本人：動画AIはやめて、一枚絵をズーム・パン・フェードでつないで映像にする。Codex が作る）
@@ -73,6 +83,16 @@ KAMISHIBAI_RULES = [
     "絵に字・ロゴ・字幕を足さない。色や明るさは変えない（フェードと白フラッシュだけ）",
 ]
 KAMISHIBAI = {
+    "alien_invasion": [
+        ("k1a", 2.5, "100% → 104%。主人公の背中に向かって、ゆっくり寄る", "フェード 1.0 秒"),
+        ("k1b", 2.0, "104% → 108%。上の空の光の輪に向かって寄る", "白フラッシュ 0.2 秒"),
+        ("k2a", 1.5, "100% → 103%。光の柱を見上げたまま", "フェード 0.8 秒"),
+        ("k2b", 2.0, "103% → 110%。光の中の影に向かって寄る", "カット"),
+        ("k3a", 1.0, "100% → 102%。ほとんど止まったまま", "フェード 0.4 秒"),
+        ("k3b", 1.5, "102% → 106%。光るロボの目に向かって寄る", "白フラッシュ 0.3 秒"),
+        ("k4a", 2.0, "108% → 104%。ゆっくり引く", "フェード 0.8 秒"),
+        ("k4b", 3.0, "104% → 100%。ゆっくり引いて、最後は絵の全体で 0.8 秒止める", "（終わり）"),
+    ],
     "inoue_finals": [
         ("k1a", 2.5, "100% → 108%。舞台の真ん中に向かって、ゆっくり寄る", "フェード 0.8 秒"),
         ("k1b", 2.0, "108% → 114%。奥の通路の光に向かって、さらに寄る", "白フラッシュ 0.2 秒"),
@@ -152,7 +172,7 @@ def main():
     lines += ["# 動画のAIのプロンプト（今は使わない。紙芝居にした。2026-12-19）", ""]
     for movie in MOVIES:
         vids = [sc for k, sc in screens.items() if sc["kind"] == "art" and "_v" in k
-                and k.startswith("mv_" + {"run_live": "rui", "ribbon_found": "ribbon", "nana_hospital": "nana", "mea_rescue": "mea", "inoue_finals": "inoue"}[movie] + "_v")]
+                and k.startswith("mv_" + {"run_live": "rui", "ribbon_found": "ribbon", "nana_hospital": "nana", "mea_rescue": "mea", "inoue_finals": "inoue", "alien_invasion": "alien"}[movie] + "_v")]
         for sc in vids:
             lines += ["## " + movie + " / " + sc["key"].rsplit("_", 1)[1] + "：" + sc["title"], "",
                       "使う一枚絵：" + (sc["attach"] or ""), "", "```", sc["body"], "```", ""]

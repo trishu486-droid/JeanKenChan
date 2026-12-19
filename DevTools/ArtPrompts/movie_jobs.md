@@ -7,6 +7,122 @@
 2026-12-19：立ち絵を新しい絵柄にしたので、前に作った一枚絵は使わず、5本とも全部作り直す（前の絵は `_old` を付けて残す）。顔・髪・服・色は、貼る立ち絵（今の絵）に合わせる。
 `Art/Source/movie/...` の参考の絵は、前の行で作った絵。リポジトリに無いときは、その絵だけ貼る。
 
+## alien_invasion / k1a：①-始まり 一枚絵：勝負のあとの峠（引き・静か）
+
+保存先：`Art/Source/movie/alien_invasion/k1a.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/koyama/koyama_sad.png
+Give me the finished image as a 16:9 PNG named k1a.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+The summit of a mountain pass at night, a clear sky full of stars, the city lights far below. The hero stands in the middle of the small clearing, seen from behind, catching his breath after a hard match, fists still clenched. A few steps in front of him, the young company president from the attached image sits collapsed on the grass, dazed, as if just waking up. Quiet and still: the fight is over.
+
+Camera: at eye level from behind the hero, wide shot; the summit clearing is level; the president small in front of him.
+```
+
+## alien_invasion / k1b：①-終わり 一枚絵：空が光りはじめる
+
+保存先：`Art/Source/movie/alien_invasion/k1b.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/alien_invasion/k1a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+Give me the finished image as a 16:9 PNG named k1b.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+Keep everything the same as the attached picture: same place, same camera, same people and poses. Only change: high in the sky above the summit, the stars are fading behind a wide ring of strange, pale blue light that has appeared in the thin clouds, and the whole scene is lit faintly blue from above. The hero has raised his head to look up.
+```
+
+## alien_invasion / k2a：②-始まり 一枚絵：光の柱が落ちてくる（見上げ）
+
+保存先：`Art/Source/movie/alien_invasion/k2a.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+
+Give me the finished image as a 16:9 PNG named k2a.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A low angle looking straight up from the summit of a mountain pass at night. A huge column of blue light pierces down through a ring in the clouds onto the summit, the grass at the bottom of the picture blown flat outward, dust and light particles swirling. Nothing is inside the light yet. Awe and dread.
+```
+
+## alien_invasion / k2b：②-終わり 一枚絵：光の中に影
+
+保存先：`Art/Source/movie/alien_invasion/k2b.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/alien_invasion/k2a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+2. Assets/Art/Characters/alien/alien_normal.png
+Give me the finished image as a 16:9 PNG named k2b.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+Keep everything the same as the attached picture: same camera, same column of light, same clouds and grass. Only change: high inside the column of light, a dark silhouette has appeared, slowly coming down: the alien from the second attached image, its three arms joined into a ring above it, still small and hard to make out.
+```
+
+## alien_invasion / k3a：③-始まり 一枚絵：ジャケッチのロボの顔のカバー（寄り）
+
+保存先：`Art/Source/movie/alien_invasion/k3a.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/player/player_normal.png
+Give me the finished image as a 16:9 PNG named k3a.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+A close-up at night of the hero's clenched left fist and wrist, blue light falling on it from above. On his chunky square deep-teal smartwatch is a small homemade cover shaped like a cute robot face with three round eyes in a row (the middle one a tiny camera lens); the eyes are dark. Only his hand, wrist and forearm are in the picture, and the edge of his short dark navy sleeve.
+```
+
+## alien_invasion / k3b：③-終わり 一枚絵：ロボの目が光る
+
+保存先：`Art/Source/movie/alien_invasion/k3b.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/alien_invasion/k3a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+Give me the finished image as a 16:9 PNG named k3b.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+Keep everything the same as the attached picture: same framing, same hand, same light. Only change: the three round eyes of the little robot-face cover now shine with a soft, warm light, pushing back the cold blue light around the wrist.
+```
+
+## alien_invasion / k4b：光の中から降りてきたもの（決勝前夜）
+
+保存先：`Art/Source/movie/alien_invasion/k4b.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/alien/alien_normal.png
+2. Assets/Art/Characters/koyama/koyama_sad.png
+Give me the finished image as a 16:9 PNG named k4b.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+The summit of a mountain pass at night, the sky glowing in strange, unnatural colors. A huge column of blue light pierces the sky, and the alien from the first attached image descends slowly inside it, its three glowing arms joined into a ring above it, the ends shaped like rock, scissors and paper hands. Grass and dust blow outward, the city lights far below. The hero stands facing it, small in the frame, seen from behind, fists clenched. On his wrist device is a small homemade cover shaped like a cute robot face with three round eyes in a row (the middle one a tiny camera lens), shining softly. Behind him, the young company president from the second attached image sits dazed on the ground, as if just waking up.
+```
+
+## alien_invasion / k4a：④-始まり 一枚絵：降りてくる途中（cg_alien の少し前）
+
+保存先：`Art/Source/movie/alien_invasion/k4a.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/alien_invasion/k4b.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+Give me the finished image as a 16:9 PNG named k4a.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.
+
+Keep everything the same as the attached picture: same place, same camera, same people and light. Only change: the alien is still higher up inside the column of light, a little smaller in the picture, coming down.
+```
+
 ## mea_rescue / k1：① 一枚絵：玄関でご主人様がすずに夢中（引き）
 
 保存先：`Art/Source/movie/mea_rescue/k1.png`
@@ -398,6 +514,21 @@ Keep the same corridor as the attached picture. A wider shot from a little down 
 - 「フェード」は前の絵と次の絵を重ねて入れかえる（クロスフェード）。「カット」はすぐ切りかえる。「白フラッシュ」は一瞬だけ白くして切りかえる
 - 最後の絵は、最後のコマで必ず 100%（絵の全体）・中央にもどして止める。ゲームの会話の画面に、つなぎ目なく戻るため
 - 絵に字・ロゴ・字幕を足さない。色や明るさは変えない（フェードと白フラッシュだけ）
+
+## alien_invasion（約16秒）
+
+保存先：`Art/Source/movie/alien_invasion/alien_invasion.mp4`
+
+| 順 | 絵 | 秒 | 動き | 次へのつなぎ |
+|---|---|---|---|---|
+| 1 | `Art/Source/movie/alien_invasion/k1a.png` | 2.5 | 100% → 104%。主人公の背中に向かって、ゆっくり寄る | フェード 1.0 秒 |
+| 2 | `Art/Source/movie/alien_invasion/k1b.png` | 2.0 | 104% → 108%。上の空の光の輪に向かって寄る | 白フラッシュ 0.2 秒 |
+| 3 | `Art/Source/movie/alien_invasion/k2a.png` | 1.5 | 100% → 103%。光の柱を見上げたまま | フェード 0.8 秒 |
+| 4 | `Art/Source/movie/alien_invasion/k2b.png` | 2.0 | 103% → 110%。光の中の影に向かって寄る | カット |
+| 5 | `Art/Source/movie/alien_invasion/k3a.png` | 1.0 | 100% → 102%。ほとんど止まったまま | フェード 0.4 秒 |
+| 6 | `Art/Source/movie/alien_invasion/k3b.png` | 1.5 | 102% → 106%。光るロボの目に向かって寄る | 白フラッシュ 0.3 秒 |
+| 7 | `Art/Source/movie/alien_invasion/k4a.png` | 2.0 | 108% → 104%。ゆっくり引く | フェード 0.8 秒 |
+| 8 | `Art/Source/movie/alien_invasion/k4b.png` | 3.0 | 104% → 100%。ゆっくり引いて、最後は絵の全体で 0.8 秒止める | （終わり） |
 
 ## inoue_finals（約16秒）
 

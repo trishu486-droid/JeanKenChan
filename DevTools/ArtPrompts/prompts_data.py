@@ -1061,6 +1061,12 @@ CAMERA = {
     "cg_rui_outside": "at eye level from behind the hero's shoulder; the street and the elevated tracks go straight back into the distance; he is in the middle.",
     "cg_nana_couple": "at sitting eye level from the side of the bed, medium shot; the bed runs straight across the picture; her face and her hands on his sleeve in the middle.",
     "cg_inoue_confess": "at eye level from the hero's side of the passage, medium shot; she leans out from the left edge of the shadow; the bright stage far behind her.",
+    "cg_aki_match": "at eye level from the side, medium shot of both from the waist up; their hands meet in the middle of the picture.",
+    "cg_shal_stream": "at eye level from the customer side of the counter, a little to the side; the counter runs straight across the picture; he is in the middle, the hero at the near edge.",
+    "cg_fly_dawn": "at eye level from the side, medium shot; the car and the road edge run straight across; the sunrise sky fills the upper half.",
+    "cg_kazumi_semi": "at eye level from behind the hero's shoulder; the stage floor is level and straight; the researcher in the middle.",
+    "cg_champion_finals": "at eye level from behind the hero's shoulder; the champion in the middle of the level stage; the front row of the stands at one side, clearly behind the hero.",
+    "mv_alien_k1a": "at eye level from behind the hero, wide shot; the summit clearing is level; the president small in front of him.",
     "cg_rui_cap": "at eye level from the front, medium shot of both from the waist up; the passers-by small in the background.",
 }
 
@@ -1684,6 +1690,52 @@ SCREEN_GROUPS = [
     ]),
     # 2026-12-19 本人「もうちょっとリアルなアニメーションに」で作り直した。動画は Hailuo の「最初と最後のフレーム」で作る。
     # どのカットも「始まり」の絵を先に作り、「終わり」はその絵を貼って少しだけ変える（2枚の差を小さくすると、間の動きが自然になる）
+    # 2026-12-19 本人：男友だちと大会のCGは、前に出したおすすめのまま。宇宙人はCGなしで映像だけ（cg_alien は映像の最後の絵）
+    ("イベントCG：男友だちと大会（2026-12-19。準々決勝は上の cg_prince_entrance を使う）", [
+        screen("cg_aki_match", "あきと、一回だけ本気で（あき）",
+               "A sunny station-front plaza on a summer afternoon, trees and a small fountain behind, a few people "
+               "watching from a distance. The hero's best friend from the attached image and the hero face each other "
+               "a few steps apart, both in the middle of throwing their first hand of rock-paper-scissors with full "
+               "seriousness; the friend's face is tense and determined for once. His notebook full of sticky notes "
+               "lies closed on a bench behind him. A frozen, decisive moment, warm and a little nostalgic.",
+               kind="cg", attach="あきの立ち絵（aki_serious）",
+               note="ev_aki_match。「ノートは置いてきた。今日は読まない」。ファイル名：Backgrounds/cg_aki_match.png"),
+        screen("cg_shal_stream", "はじめての料理配信（しゃる）",
+               "The inside of a tiny, cozy old neighborhood coffee shop in present-day Japan, in the afternoon, soft "
+               "sunlight through the window. Behind the short wooden counter, the young man from the attached image, "
+               "in his apron, stands at the small kitchen with a smartphone on a little tripod pointed at him and a "
+               "plate of freshly made spaghetti napolitan in front of him. He has just read a comment on the phone "
+               "screen and smiles with wet eyes. Across the counter, the hero holds an old, worn recipe notebook open "
+               "to a blank page. The phone screen shows only blurred light, no letters. Warm, quiet and moving.",
+               kind="cg", attach="しゃるの立ち絵（shal_smile）",
+               note="ev_shal_cook4。「常連さんだ。母の」「白紙のページに、なんて書くんだ」。ファイル名：Backgrounds/cg_shal_stream.png"),
+        screen("cg_fly_dawn", "峠の夜明けにお守り（フライ）",
+               "The top of a mountain pass at dawn, the eastern sky turning white and gold, the last stars fading, the "
+               "city far below still asleep in blue haze. The young man from the attached image leans against the "
+               "side of his car parked at the edge of the road and holds out a small cloth charm (omamori) to the "
+               "hero without looking at him, a slightly embarrassed half smile. The hero, tired from staying up all "
+               "night, reaches out to take it. Fresh, quiet morning air.",
+               kind="cg", attach="フライの立ち絵（fly_smile）",
+               note="ev_fly_dawn。「夜明けまで付き合ったやつにやることにしてる」「お前が一人目だ」。お守りに字は入れない。ファイル名：Backgrounds/cg_fly_dawn.png"),
+        screen("cg_kazumi_semi", "準決勝、数見と向き合う",
+               "A huge tournament arena for the semifinal, bright spotlights on a square stage, the crowd a blur of "
+               "light around it. On the stage, the young researcher from the attached image, in his white lab coat, "
+               "faces the hero across the stage and holds up his tablet; its screen glows with only abstract bar "
+               "charts and dots, no letters or numbers. He looks calm and certain, as if he has already calculated "
+               "the result. The hero stands facing him in the foreground, seen from behind. Cool, tense, analytical.",
+               kind="cg", attach="数見の立ち絵（kazumi_normal）",
+               note="ev_tournament_semi。「手を読むんじゃない。数えるんだ」。タブレットに字や数字は入れない。ファイル名：Backgrounds/cg_kazumi_semi.png"),
+        screen("cg_champion_finals", "決勝、王者と向き合う（客席に仲間）",
+               "A huge, packed tournament arena for the final under blinding spotlights. On the square stage, the "
+               "champion from the first attached image stands facing the hero, calm and heavy, one fist lowered at "
+               "his side. In the front row of the stands behind the hero, the dazzling prince from the second attached "
+               "image and the hero's best friend from the third attached image cheer wildly, waving pink paper fans "
+               "(uchiwa) that show only hearts, no letters; around them, local fans hold a long hand-painted banner "
+               "with only simple shapes. The hero stands in the foreground, seen from behind. Electric, the biggest "
+               "moment of the summer.",
+               kind="cg", attach="王者（champion_calm）＋ ジャン王子（prince_smile）＋ あき（aki_grin）",
+               note="ev_finals（井上のルートでないとき）。「ジャンブレは運じゃない」。うちわと横断幕に字は入れない。ファイル名：Backgrounds/cg_champion_finals.png"),
+    ]),
     ("動画：決勝の井上の登場（4カット・約16秒。どのカットも「始まり」と「終わり」の2枚を作って、Hailuo で間を動かす）", [
         screen("mv_inoue_k1a", "①-始まり 一枚絵：満員のアリーナ（引き・照明は客席）",
                "A huge indoor tournament arena a moment before the final match, seen from high in the stands behind the "
@@ -2027,6 +2079,61 @@ SCREEN_GROUPS = [
                kind="art", attach="始まりのコマ：③（k3）・終わりのコマ：④（cg_mea_rescue）",
                note="いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。"
                     "3本をつないだもの（音なし）：ファイル名 Art/Source/movie/mea_rescue/mea_rescue.mp4"),
+    ]),
+    # 2026-12-19 本人：宇宙人はCGなしで映像1本。紙芝居で作る。小山に勝った直後〜宇宙人が降りてくる（dlg_alien_invasion の最初）
+    ("動画：光の中から降りてきたもの（宇宙人。4カット・約16秒。最後は cg_alien で止まる）", [
+        screen("mv_alien_k1a", "①-始まり 一枚絵：勝負のあとの峠（引き・静か）",
+               "The summit of a mountain pass at night, a clear sky full of stars, the city lights far below. The "
+               "hero stands in the middle of the small clearing, seen from behind, catching his breath after a hard "
+               "match, fists still clenched. A few steps in front of him, the young company president from the "
+               "attached image sits collapsed on the grass, dazed, as if just waking up. Quiet and still: the fight "
+               "is over.",
+               kind="cg", attach="小山（koyama_sad）",
+               note="1カット目の「始まり」。連れてきた人は出さない（だれを連れてくるかで変わるので）。ファイル名：Art/Source/movie/alien_invasion/k1a.png"),
+        screen("mv_alien_k1b", "①-終わり 一枚絵：空が光りはじめる",
+               "Keep everything the same as the attached picture: same place, same camera, same people and poses. "
+               "Only change: high in the sky above the summit, the stars are fading behind a wide ring of strange, "
+               "pale blue light that has appeared in the thin clouds, and the whole scene is lit faintly blue from "
+               "above. The hero has raised his head to look up.",
+               kind="cg", attach="①-始まりの絵（k1a）",
+               note="1カット目の「終わり」。ファイル名：Art/Source/movie/alien_invasion/k1b.png"),
+        screen("mv_alien_k2a", "②-始まり 一枚絵：光の柱が落ちてくる（見上げ）",
+               "A low angle looking straight up from the summit of a mountain pass at night. A huge column of blue "
+               "light pierces down through a ring in the clouds onto the summit, the grass at the bottom of the "
+               "picture blown flat outward, dust and light particles swirling. Nothing is inside the light yet. Awe "
+               "and dread.",
+               kind="cg",
+               note="2カット目の「始まり」。人物なし。ファイル名：Art/Source/movie/alien_invasion/k2a.png"),
+        screen("mv_alien_k2b", "②-終わり 一枚絵：光の中に影",
+               "Keep everything the same as the attached picture: same camera, same column of light, same clouds and "
+               "grass. Only change: high inside the column of light, a dark silhouette has appeared, slowly coming "
+               "down: the alien from the second attached image, its three arms joined into a ring above it, still "
+               "small and hard to make out.",
+               kind="cg", attach="②-始まりの絵（k2a）＋ 宇宙人の立ち絵（alien_normal）",
+               note="2カット目の「終わり」。宇宙人はまだ小さい影。ファイル名：Art/Source/movie/alien_invasion/k2b.png"),
+        screen("mv_alien_k3a", "③-始まり 一枚絵：ジャケッチのロボの顔のカバー（寄り）",
+               "A close-up at night of the hero's clenched left fist and wrist, blue light falling on it from above. "
+               "On his chunky square deep-teal smartwatch is a small homemade cover shaped like a cute robot face with "
+               "three round eyes in a row (the middle one a tiny camera lens); the eyes are dark. Only his hand, "
+               "wrist and forearm are in the picture, and the edge of his short dark navy sleeve.",
+               kind="cg", attach="主人公（player_normal）",
+               note="3カット目の「始まり」。エドガーの「ロボの顔のカバー」。ファイル名：Art/Source/movie/alien_invasion/k3a.png"),
+        screen("mv_alien_k3b", "③-終わり 一枚絵：ロボの目が光る",
+               "Keep everything the same as the attached picture: same framing, same hand, same light. Only change: "
+               "the three round eyes of the little robot-face cover now shine with a soft, warm light, pushing back "
+               "the cold blue light around the wrist.",
+               kind="cg", attach="③-始まりの絵（k3a）",
+               note="3カット目の「終わり」。ファイル名：Art/Source/movie/alien_invasion/k3b.png"),
+        screen("mv_alien_k4a", "④-始まり 一枚絵：降りてくる途中（cg_alien の少し前）",
+               "Keep everything the same as the attached picture: same place, same camera, same people and light. "
+               "Only change: the alien is still higher up inside the column of light, a little smaller in the picture, "
+               "coming down.",
+               kind="cg", attach="④-終わりの絵（cg_alien）",
+               note="4カット目の「始まり」。先に④-終わり（cg_alien）を作ってから、それを貼って作る。ファイル名：Art/Source/movie/alien_invasion/k4a.png"),
+        screen("mv_alien_k4b", "④-終わり 一枚絵：光の中から降りてきたもの",
+               "上の cg_alien をそのまま使う（新しく作らない）。",
+               kind="art",
+               note="4カット目の「終わり」。ここから会話の「なんだ、あれ。腕が3本、輪になってる。」に戻る"),
     ]),
     ("ストア用（あとで）", [
         screen("store_wide", "横長のバナー",

@@ -51,7 +51,17 @@ HEROINE_CG = {
     "cg_rui_cap": [c("rui_smile")],
 }
 
-# ほかのイベントCG（男友だち・大会・宇宙人などは、本人があとで選び直す）
+# 男友だちと大会（2026-12-19 本人：前のおすすめのまま）
+FRIEND_CG = {
+    "cg_aki_match": [c("aki_serious")],
+    "cg_shal_stream": [c("shal_smile")],
+    "cg_fly_dawn": [c("fly_smile")],
+    "cg_prince_entrance": [c("prince_normal")],
+    "cg_kazumi_semi": [c("kazumi_normal")],
+    "cg_champion_finals": [c("champion_calm"), c("prince_smile"), c("aki_grin")],
+}
+
+# ほかのイベントCG
 CG = {
     "cg_wafu_meet": [c("wafuwafu_normal"), c("girl_normal")],
     "cg_run_reveal": [c("run_surprised"), c("rui_surprised")],
@@ -60,12 +70,10 @@ CG = {
     "cg_interrogation": [c("wafuwafu_inner")],
     "cg_antenna": [],
     "cg_koyama_touge": [c("koyama_blank")],
-    "cg_alien": [c("alien_normal"), c("koyama_sad")],
     "cg_champion_cup": [c("champion_normal")],
-    "cg_prince_entrance": [c("prince_normal")],
     "cg_end_true": [c("wafuwafu_happy"), c("girl_happy")],
 }
-# 映像の中で作るもの（movie_jobs.md）：cg_run_private_live（引退ライブ k3）・cg_inoue_finals（決勝の井上 k4）・cg_mea_rescue（屋敷 k4）
+# 映像の中で作るもの（movie_jobs.md）：cg_run_private_live（引退ライブ k3）・cg_inoue_finals（決勝の井上 k4）・cg_mea_rescue（屋敷 k4）・cg_alien（宇宙人 k4b）
 
 # 背景（2026-12-17 海のデートで足した分）。CG のあとに同じ表で作る。refs は先に作る背景の out でもよい
 BG = {
@@ -83,12 +91,12 @@ def all_screens():
 def main():
     screens = {s["key"]: s for s in all_screens()}
     jobs = []
-    for key, refs in list(HEROINE_CG.items()) + list(CG.items()):
+    for key, refs in list(HEROINE_CG.items()) + list(FRIEND_CG.items()) + list(CG.items()):
         s = screens[key]
         for p in refs:
             if not (ROOT / p).exists():
                 raise SystemExit("見つからない: " + p)
-        jobs.append({"id": key, "group": "heroine" if key in HEROINE_CG else "other", "title": s["title"], "refs": refs,
+        jobs.append({"id": key, "group": "heroine" if key in HEROINE_CG else ("friend" if key in FRIEND_CG else "other"), "title": s["title"], "refs": refs,
                      "out": "Art/Source/backgrounds/" + key + ".png", "prompt": pd.screen_prompt(s)})
     outs = {j["out"] for j in jobs}
     bgs = {k: (label, text) for label, k, text, note in pd.BACKGROUNDS}
@@ -120,12 +128,12 @@ def main():
         "- 絵の中に字・ロゴを入れない（看板・うちわ・テレビの画面も、形だけ）",
         "- 全部できたら止まって、本人に見せる。できた絵は本人がダウンロードできるようにする。ゲームへの取り込みはしない",
         "- `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない",
-        "- 引退ライブ（cg_run_private_live）・決勝の井上（cg_inoue_finals）・屋敷の窓（cg_mea_rescue）は、映像の仕事表（`movie_jobs.md`）で作る",
-        "- 表は3つに分かれている：「彼女のCG」「ほかのCG」「背景」。頼まれた分だけ作る",
+        "- 引退ライブ（cg_run_private_live）・決勝の井上（cg_inoue_finals）・屋敷の窓（cg_mea_rescue）・宇宙人（cg_alien）は、映像の仕事表（`movie_jobs.md`）で作る",
+        "- 表は3つに分かれている：「彼女のCG」「男友だちと大会のCG」「ほかのCG」「背景」。頼まれた分だけ作る",
         "- 最後の「背景：」の絵は人物なし。`refs` に前の背景の out があるときは、その絵ができてから貼って作る（同じ浜に見えるように）",
         "",
     ]
-    heads = {"heroine": "# 彼女のCG（1人5枚。2026-12-19 本人が選んだ）", "other": "# ほかのCG（男友だち・大会・宇宙人などは、あとで選び直す）",
+    heads = {"heroine": "# 彼女のCG（1人5枚。2026-12-19 本人が選んだ）", "friend": "# 男友だちと大会のCG（2026-12-19）", "other": "# ほかのCG",
              "bg": "# 背景"}
     group = None
     for j in jobs:
