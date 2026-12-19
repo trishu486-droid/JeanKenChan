@@ -1014,7 +1014,12 @@ CG_STYLE = (
     "with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single "
     "most memorable shot of a movie. Whenever the hero appears, draw him as " + HERO + "; never show his eyes. Keep "
     "the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, "
-    "letters, logos, watermarks or user interface anywhere. 16:9 widescreen."
+    "letters, logos, watermarks or user interface anywhere. 16:9 widescreen. "
+    "Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the "
+    "scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats "
+    "and walls must face a sensible direction and line up with each other and with the people using them; nothing "
+    "may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: "
+    "leave out extra props and furniture that are not mentioned, and keep the main characters large and clear."
 )
 
 FRIEND = ("the hero's best friend, a friendly young man with messy light brown hair and a pen behind one ear, in an "
@@ -1028,6 +1033,35 @@ ROOM = ("the room of a 20-year-old male university student in a modern 2020s one
         "No people")
 
 
+# 彼女のCGのカメラ（2026-12-19 本人「画角に気をつけてほしい」）。どこから・どの高さで・どこまで映すか
+CAMERA = {
+    "cg_ribbon_neighbor": "from behind the two players at shoulder height, a little to the left; both cabinets in the same straight row and the same perspective; framed from their heads down to the button panels.",
+    "cg_ribbon_festival": "at eye level from the customer side of the counter, a little to her front-left; the counter runs straight across the picture; framed from the waist up for both people; no prize shelf in view.",
+    "cg_ribbon_beach": "at water level from the side, a few steps away; the inner tube is a flat ring lying on the water; both shown from the chest up.",
+    "cg_ribbon_movie": "from the front at seat height, facing the two of them, as if from the screen; the row of seats runs straight across the picture; framed from their heads to their laps.",
+    "cg_ribbon_number1": "at their eye level from the side, close up; both faces in profile, filling the middle of the picture; the river and the bridge softly blurred behind.",
+    "cg_mea_cheki": "straight on at chest height, like the instant camera itself; both people from the waist up, centered; a plain café wall behind them.",
+    "cg_mea_suzu": "low, at the height of a crouching person, a few steps in front of her; the dog and her face large in the picture; the other two smaller behind and to the side.",
+    "cg_mea_festival": "low, at crouching height, from across the goldfish tub; the tub's rim runs straight across the bottom; both faces clear.",
+    "cg_mea_beach": "at eye level from the sand, a few steps behind the hero; she is in the middle, full body, looking back at the camera.",
+    "cg_mea_discharge": "at eye level from the side, medium shot; the two of them in front, the mother a step behind between them; the hospital entrance straight behind.",
+    "cg_inoue_festival": "at eye level from slightly in front of them as they walk toward the camera; the stone wall on one side, the bright stalls on the other side.",
+    "cg_inoue_beach": "at standing eye level from behind and to the side of the hero, looking down a little at her on the towel; the sea and the sunset behind her.",
+    "cg_inoue_towel": "from inside the hallway at eye level, looking toward the open door; she is near the camera, the hero in the doorway; the door frame straight.",
+    "cg_inoue_aan": "at sitting eye level from the side, close up; both faces and the spoon between them in the middle of the picture.",
+    "cg_nana_maid": "from across the table at sitting eye level, facing her; the table runs straight across the bottom; the plate in front of her, the other maid just behind her.",
+    "cg_nana_festival": "at eye level, a few steps in front of her; her raised arm and bracelet in the upper middle; the stall of bracelets straight behind.",
+    "cg_nana_beach": "low, near the water, from the side; the waves come in from the side of the picture; she is in the middle, full body.",
+    "cg_nana_courtyard": "low, at crouching height, from the side, close up; the hedge in the foreground at the bottom, the path and the flashlight beam behind them.",
+    "cg_rui_goods": "at eye level from the side of the merchandise table, medium shot; the table runs straight along the back; the three people from the waist up.",
+    "cg_rui_festival": "at eye level from in front of him, medium shot; the yakisoba tray held out toward the camera and the hero.",
+    "cg_run_beach": "at eye level from behind the hero's shoulder; she stands in the middle, full body, facing the camera.",
+    "cg_rui_outside": "at eye level from behind the hero's shoulder; the street and the elevated tracks go straight back into the distance; he is in the middle.",
+    "cg_nana_couple": "at sitting eye level from the side of the bed, medium shot; the bed runs straight across the picture; her face and her hands on his sleeve in the middle.",
+    "cg_inoue_confess": "at eye level from the hero's side of the passage, medium shot; she leans out from the left edge of the shadow; the bright stage far behind her.",
+    "cg_rui_cap": "at eye level from the front, medium shot of both from the waist up; the passers-by small in the background.",
+}
+
 def screen(key, title, body, note=None, attach=None, kind="ui", ref=True, redo=False):
     # redo=True：ファイルはもうあるが、作り直すのでページに出しておく
     return dict(key=key, title=title, body=body, note=note, attach=attach, kind=kind, ref=ref, redo=redo)
@@ -1035,7 +1069,8 @@ def screen(key, title, body, note=None, attach=None, kind="ui", ref=True, redo=F
 
 def screen_prompt(s):
     if s["kind"] == "cg":
-        return CG_STYLE + "\n\n" + s["body"]
+        cam = CAMERA.get(s["key"])
+        return CG_STYLE + "\n\n" + s["body"] + ("\n\nCamera: " + cam if cam else "")
     if s["kind"] == "art":
         return s["body"]
     parts = []
