@@ -28,11 +28,14 @@ MOVIES = {
         "mv_mea_k3": ["k4"],
     },
     "inoue_finals": {
-        "mv_inoue_k1": [],
-        "mv_inoue_k2": [CH + "inoue/inoue_noglasses.png"],
+        "mv_inoue_k1a": [],
+        "mv_inoue_k1b": ["k1a"],
+        "mv_inoue_k2a": [CH + "inoue/inoue_noglasses.png"],
+        "mv_inoue_k2b": ["k2a"],
         "mv_inoue_k3a": [CH + "inoue/inoue_normal.png"],
         "mv_inoue_k3b": ["k3a", CH + "inoue/inoue_noglasses.png"],
         "cg_inoue_finals": [CH + "inoue/inoue_noglasses.png"],
+        "mv_inoue_k4a": ["k4b"],
     },
     "run_live": {
         "mv_rui_k1": [BG + "live_house.png", PLAYER],
@@ -55,7 +58,7 @@ MOVIES = {
         "mv_nana_k3": ["k1", PLAYER],
     },
 }
-OUT_NAME = {"cg_run_private_live": "k3", "cg_mea_rescue": "k4", "cg_inoue_finals": "k4"}
+OUT_NAME = {"cg_run_private_live": "k3", "cg_mea_rescue": "k4", "cg_inoue_finals": "k4b"}
 
 
 def all_screens():

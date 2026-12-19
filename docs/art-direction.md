@@ -2161,101 +2161,137 @@ Camera: at eye level from the front, medium shot of both from the waist up; the 
 
 ev_date_run_38（デートの小さいイベント）。「2人とも同じなら、2人とも目立たない」。ファイル名：Backgrounds/cg_rui_cap.png
 
-#### 動画：決勝の井上の登場（4カット。先に一枚絵を作ってから、動画のAIで1カットずつ動かす）
+#### 動画：決勝の井上の登場（4カット・約16秒。どのカットも「始まり」と「終わり」の2枚を作って、Hailuo で間を動かす）
 
-##### ① 一枚絵：満員のアリーナ（引き）
+##### ①-始まり 一枚絵：満員のアリーナ（引き・照明は客席）
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
 
-A huge tournament arena just before the final match, seen from high above the crowd. Every seat is full; the audience waves pink paper fans (uchiwa) showing only hearts and abstract shapes, and glow sticks. Spotlights sweep through light stage smoke toward an empty, brightly lit square stage in the center, with a dark entrance tunnel at the far end of a long runway. Nobody is on the stage yet. Electric, expectant atmosphere.
+A huge indoor tournament arena a moment before the final match, seen from high in the stands behind the crowd. Every seat is full; thousands of people hold up glow sticks and pink paper fans (uchiwa) that show only hearts and abstract shapes. A long, straight runway leads from a dark entrance tunnel at the far end to a square stage in the center. The stage is empty and still dark; colored spotlights sweep over the crowd. Light stage haze in the air. Electric, expectant atmosphere.
 ```
 
-1カット目の元の絵。人物はいないので作りやすい。ファイル名：Art/Source/movie/inoue_finals/k1.png
+1カット目の「始まり」。人物はいない。ファイル名：Art/Source/movie/inoue_finals/k1a.png
 
-##### ② 一枚絵：通路の奥の人影（逆光）
+##### ①-終わり 一枚絵：照明が通路の入り口に集まる
+
+貼るもの：①-始まりの絵（k1a）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
+
+Keep everything the same as the attached picture: the same arena, the same camera position and framing, the same crowd. Only changes: all the spotlights have swung to the far end of the runway and meet on the dark entrance tunnel, making a bright white circle of light there; the rest of the arena is a little darker, and the glow sticks in the crowd shine brighter. The camera has moved only a little closer.
+```
+
+1カット目の「終わり」。始まりとの差は照明だけ。ファイル名：Art/Source/movie/inoue_finals/k1b.png
+
+##### ②-始まり 一枚絵：通路の奥の人影（逆光・遠い）
 
 貼るもの：井上の「メガネなし（inoue_noglasses）」
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
 
-The dark entrance tunnel at the end of the runway in a huge tournament arena, seen from the stage. Blinding white backlight floods in from behind, and light smoke drifts in the beam. In the middle of the tunnel stands the young woman from the attached image as an almost black silhouette: her bob haircut and slim shape are recognizable, one hand hanging at her side holding a pair of glasses. Her face cannot be seen. Dramatic and mysterious.
+Inside the long entrance tunnel of a huge arena, seen from the stage end, at eye level, looking straight down the tunnel. Blinding white backlight floods in from the far end and light haze drifts in the beam; the tunnel walls and floor run straight back to the light. Far away, small in the middle of the picture, stands the young woman from the attached image as an almost black silhouette: her chin-length bob and slim shape are recognizable, one hand hanging at her side holding a pair of glasses. Her face cannot be seen. Dramatic and mysterious.
 ```
 
-2カット目の元の絵。顔は見せない（だれなのかは3カット目でわかる）。ファイル名：Art/Source/movie/inoue_finals/k2.png
+2カット目の「始まり」。顔は見せない。ファイル名：Art/Source/movie/inoue_finals/k2a.png
 
-##### ③-1 一枚絵：メガネに手をかける（寄り・始まり）
+##### ②-終わり 一枚絵：人影が近づく（逆光・腰から上）
+
+貼るもの：②-始まりの絵（k2a）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
+
+Keep everything the same as the attached picture: the same tunnel, the same camera position, the same backlight and haze. Only change: the young woman has walked toward the camera and is now much closer, framed from the waist up in the middle of the picture, still an almost black silhouette against the light, with only a thin rim of light along her hair and shoulders. The glasses are still in her hanging hand. Her face still cannot be seen.
+```
+
+2カット目の「終わり」。歩く動きは Hailuo に任せる。ファイル名：Art/Source/movie/inoue_finals/k2b.png
+
+##### ③-始まり 一枚絵：メガネに手をかける（寄り）
 
 貼るもの：井上の立ち絵（inoue_normal）
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
 
-A close-up of the young woman from the attached image at the foot of the stage steps in a huge arena, spotlights behind her and the crowd a soft blur of pink light. She wears her black-rimmed glasses, eyes lowered, and has just put her fingers on the frame to take them off. Her mouth is closed. Calm and tense.
+A close-up, at her eye level, of the young woman from the attached image at the foot of the stage steps in a huge arena, framed from the chest up in the middle of the picture; spotlights behind her and the crowd a soft blur of pink light. She wears her black-rimmed glasses, eyes lowered, and has just put the fingers of her right hand on the frame of the glasses. Her mouth is closed. Calm and tense.
 ```
 
-3カット目の「始まりのコマ」。メガネをかけている。ファイル名：Art/Source/movie/inoue_finals/k3a.png
+3カット目の「始まり」。ファイル名：Art/Source/movie/inoue_finals/k3a.png
 
-##### ③-2 一枚絵：メガネを外して顔を上げる（寄り・終わり）
+##### ③-終わり 一枚絵：メガネを外して顔を上げる（寄り）
 
-貼るもの：③-1 の絵 ＋ 井上の「メガネなし（inoue_noglasses）」
+貼るもの：③-始まりの絵（k3a）＋ 井上の「メガネなし（inoue_noglasses）」
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
 
-Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has taken off the black-rimmed glasses and holds them folded down in one hand, and she has raised her eyes to look straight at the viewer, calm and fierce. Her mouth is closed. A few strands of hair are lifted by the air from the stage fans.
+Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has taken off the black-rimmed glasses and lowered her right hand to her chest, holding them folded, and she has raised her eyes to look straight into the camera, calm and fierce. Her mouth is closed. A few strands of hair are lifted by the air from the stage fans.
 ```
 
-3カット目の「終わりのコマ」。③-1 と同じチャットで続けて頼むと、そろいやすい。ファイル名：Art/Source/movie/inoue_finals/k3b.png
+3カット目の「終わり」。ファイル名：Art/Source/movie/inoue_finals/k3b.png
 
-##### ④ 一枚絵：決勝の相手は井上（にらみ合い）
+##### ④-始まり 一枚絵：最後の一段（cg_inoue_finals のほんの少し前）
+
+貼るもの：④-終わりの絵（cg_inoue_finals）
+
+```
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear.
+
+Keep everything the same as the attached picture: the same arena, the same camera position and framing, the same lights and crowd. Only change: she is one step lower on the stage stairs, so she is a little lower in the picture, her eyes lowered to the step, the folded glasses in her hand, in the middle of the last step up.
+```
+
+4カット目の「始まり」。先に④-終わり（cg_inoue_finals）を作ってから、それを貼って作る。ファイル名：Art/Source/movie/inoue_finals/k4a.png
+
+##### ④-終わり 一枚絵：決勝の相手は井上（にらみ合い）
 
 ```
 上の「イベントCG」の cg_inoue_finals をそのまま使う（新しく作らない）。
 ```
 
-4カット目は、イベントCG の cg_inoue_finals を「始まり」と「終わり」の両方に使う。動画の最後のコマがその一枚絵とぴったり同じになるので、動画が終わってから会話の画面に、つなぎ目なく戻れる
+4カット目の「終わり」。動画の最後のコマがこの一枚絵と同じなので、そのまま会話の「黙っててごめん。」に戻れる
 
-##### ① 動画：アリーナ（約4秒）
+##### ① 動画：アリーナ、照明が通路へ（約4秒）
 
-貼るもの：始まりのコマ：①（k1）
-
-```
-Slow, smooth camera move forward and slightly down over the crowd toward the empty center stage. The spotlights sweep across the arena, the crowd waves pink paper fans and glow sticks, light stage smoke drifts, a little gold confetti falls. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no people talking, no added characters. About 4 seconds.
-```
-
-動画のAIで「画像から動画（始まりのコマ）」。音は付けない（音はゲームで入れる）。ファイル名：Art/Source/movie/inoue_finals/v1.mp4
-
-##### ② 動画：通路から歩いてくる人影（約4秒）
-
-貼るもの：始まりのコマ：②（k2）
+貼るもの：最初のフレーム：①-始まり（k1a）・最後のフレーム：①-終わり（k1b）
 
 ```
-The camera stays still. The silhouette slowly walks forward out of the blinding backlight, three or four calm steps toward the camera, the glasses in her hanging hand. The smoke swirls around her legs and the light flickers once. Her face stays in shadow the whole time. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
+[Push in] Very slow, smooth camera push forward over the crowd toward the stage. The colored spotlights sweep over the audience and then swing together to the dark entrance tunnel at the end of the runway. The crowd waves glow sticks and pink paper fans in rhythm, the haze drifts slowly in the light beams. Hand-drawn anime look, natural motion like a theatrical anime film at 24 frames per second. No people walk out, no text, no subtitles, no added characters, no morphing.
 ```
 
-大きく歩かせるとくずれやすいので「3〜4歩・ゆっくり」にしてある。足がおかしければ「Only her upper body is visible, the camera slowly pulls back as she approaches.」と足す。ファイル名：Art/Source/movie/inoue_finals/v2.mp4
+Hailuo の「最初と最後のフレーム」で作る（6秒で作って、いいところを4秒に切る）。音は付けない。ファイル名：Art/Source/movie/inoue_finals/v1.mp4
+
+##### ② 動画：逆光の中を歩いてくる（約4秒）
+
+貼るもの：最初のフレーム：②-始まり（k2a）・最後のフレーム：②-終わり（k2b）
+
+```
+[Static shot] The camera stays still. The silhouette walks slowly and calmly toward the camera out of the blinding backlight, with natural, unhurried steps and a slight sway of the shoulders; the glasses swing a little in her hanging hand. Her bob hair moves softly with each step, the haze swirls around her legs, the light flickers once. Her face stays dark the whole time. Hand-drawn anime look, natural motion at 24 frames per second. No text, no subtitles, no talking, no added characters, no morphing.
+```
+
+足がおかしくなったら、最後のフレームを腰から上にしてあるので「her legs stay hidden in the haze」と足す。ファイル名：Art/Source/movie/inoue_finals/v2.mp4
 
 ##### ③ 動画：メガネを外して、顔を上げる（約4秒）
 
-貼るもの：始まりのコマ：③-1（k3a）・終わりのコマ：③-2（k3b）
+貼るもの：最初のフレーム：③-始まり（k3a）・最後のフレーム：③-終わり（k3b）
 
 ```
-She slowly takes off her black-rimmed glasses with one hand, lowers them to her side, and raises her eyes to look straight into the camera. Her hair sways gently in the air from the stage fans; the spotlights behind her shift slightly. Her mouth stays closed: she does not speak. Keep her face, hair and outfit exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
+[Static shot, slight push in] She takes one quiet breath, her shoulders rising a little. Then she slowly slides the black-rimmed glasses off with her right hand, folds them and lowers them to her chest, and lifts her eyes to look straight into the camera. She blinks once, naturally. Her hair sways gently in the air from the stage fans, the spotlights behind her shift slightly. Her mouth stays closed. Keep her face, hair and outfit exactly as in the frames. Subtle, realistic acting, hand-drawn anime look at 24 frames per second. No text, no subtitles, no added characters, no morphing.
 ```
 
-いちばん大事なカット。「始まりと終わりのコマ」が使えるAIで作る。指やメガネの形がくずれたら、作り直す（何回か作っていちばんいいものを選ぶ）。ファイル名：Art/Source/movie/inoue_finals/v3.mp4
+いちばん大事なカット。指やメガネの形がくずれたら作り直す（何回か作っていちばんいいものを選ぶ）。ファイル名：Art/Source/movie/inoue_finals/v3.mp4
 
-##### ④ 動画：にらみ合い（約3秒）
+##### ④ 動画：最後の一段を上がって、にらみ合い（約4秒）
 
-貼るもの：始まりのコマ・終わりのコマ：どちらも④（cg_inoue_finals）
+貼るもの：最初のフレーム：④-始まり（k4a）・最後のフレーム：④-終わり（cg_inoue_finals）
 
 ```
-Almost a still shot. She stands still and keeps staring at the camera, calm and fierce, mouth closed. Only small movements: her hair and clothes move slightly in the air, a spotlight flares across the lens, the crowd's lights twinkle in the blurred background, and the light glints on the glasses in her hand. The last frame must be exactly the same as the picture. No text, no subtitles, no talking. About 3 seconds.
+[Static shot] She takes the last step up onto the stage with a calm, steady stride, her body weight shifting naturally, then stops and raises her eyes to stare straight into the camera, calm and fierce. Her hair and skirt settle after the movement, a spotlight flares across the lens, the crowd's lights twinkle in the blurred background, and light glints on the glasses in her hand. Mouth closed. Hand-drawn anime look, natural motion at 24 frames per second. No text, no subtitles, no talking, no added characters, no morphing.
 ```
 
-最後は一枚絵と同じコマで止まる。ここから会話の「黙っててごめん。」に続く。4本をつないだもの（音なし）：ファイル名 Art/Source/movie/inoue_finals/inoue_finals.mp4（ゲームに入れる形は、できてから PC 側と決める）
+最後は一枚絵と同じコマで止まる。ここから会話の「黙っててごめん。」に続く。4本をつないだもの（音なし）：ファイル名 Art/Source/movie/inoue_finals/inoue_finals.mp4
 
 #### 動画：るんの引退ライブ（4カット・約16秒。暗いところから始まって、歌い出したら、るんの色（ミント）の照明が点いて明るくなる）
 
