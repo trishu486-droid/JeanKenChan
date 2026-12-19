@@ -56,7 +56,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 相手の札はスペシャルとチャームを伏せる()
+        public void 相手の札はスペシャルを伏せ_チャームは出す()
         {
             var enemy = new EnemyDef { Id = "en_yankee", Name = "ヤンキー", Title = "駅前の暴れん坊" };
             var card = BattleIntro.ForEnemy(Fighter(6, 2, 2), enemy);
@@ -65,7 +65,7 @@ namespace JeanKenChan.Tests
             Assert.That(card.BestHand, Is.EqualTo(Hand.Gu));
             Assert.That(card.HidesSpecials, Is.True);
             Assert.That(card.SpecialHands, Is.Empty);
-            Assert.That(card.CharmName, Is.Null);
+            Assert.That(card.CharmName, Is.EqualTo("最初の一手のお守り"), "2026-12-19：相手のチャームも出す（決勝の井上）");
             Assert.That(card.Title, Is.EqualTo("駅前の暴れん坊"));
         }
 

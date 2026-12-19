@@ -10,6 +10,7 @@ namespace JeanKenChan.Core.Battle
     {
         private readonly Dictionary<string, int> _cooldowns = new Dictionary<string, int>();
         private readonly Dictionary<Hand, int> _seals = new Dictionary<Hand, int>();
+        private readonly List<AbilityDef> _bonusCharms = new List<AbilityDef>();
 
         public Fighter(string name, FighterStats stats, Deck deck)
         {
@@ -44,6 +45,29 @@ namespace JeanKenChan.Core.Battle
         /// <summary>装備している特殊能力（デッキのもの）。無ければ null。</summary>
         public AbilityDef Ability => Deck.Ability;
 
+        /// <summary>
+        /// バトルの最初に、ほかのチャームから選ばれて上乗せで発動しているチャーム（<see cref="AbilityTrigger.RandomCharms"/>。決勝の井上）。
+        /// ふつうは空。
+        /// </summary>
+        public IReadOnlyList<AbilityDef> BonusCharms => _bonusCharms;
+
+        /// <summary>効いているチャーム全部（装備しているもの → 上乗せのものの順）。</summary>
+        public IEnumerable<AbilityDef> Abilities
+        {
+            get
+            {
+                if (Ability != null)
+                {
+                    yield return Ability;
+                }
+
+                foreach (var charm in _bonusCharms)
+                {
+                    yield return charm;
+                }
+            }
+        }
+
         /// <summary>前のターンの結果（この Fighter から見て）。1ターン目は null。</summary>
         public Janken.JankenOutcome? LastOutcome { get; internal set; }
 
@@ -71,10 +95,42 @@ namespace JeanKenChan.Core.Battle
             return weapon;
         }
 
-        /// <summary>その種類の特殊能力を装備しているか。</summary>
+        /// <summary>その種類の特殊能力が効いているか（上乗せのチャームも見る）。</summary>
         public bool Has(AbilityTrigger trigger)
         {
-            return Ability != null && Ability.Trigger == trigger;
+            return AbilityOf(trigger) != null;
+        }
+
+        /// <summary>その種類の特殊能力のうち、最初に見つかったもの。無ければ null。</summary>
+        public AbilityDef AbilityOf(AbilityTrigger trigger)
+        {
+            foreach (var ability in Abilities)
+            {
+                if (ability.Trigger == trigger)
+                {
+                    return ability;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>上乗せのチャームを付ける（前のものは外す）。</summary>
+        public void EquipBonusCharms(IEnumerable<AbilityDef> charms)
+        {
+            _bonusCharms.Clear();
+            if (charms == null)
+            {
+                return;
+            }
+
+            foreach (var charm in charms)
+            {
+                if (charm != null)
+                {
+                    _bonusCharms.Add(charm);
+                }
+            }
         }
 
         /// <summary>そのウェポンが使えるようになるまでの残りターン数。</summary>

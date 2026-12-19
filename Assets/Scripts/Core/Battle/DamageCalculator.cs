@@ -63,9 +63,10 @@ namespace JeanKenChan.Core.Battle
             }
 
             var rate = CriticalRate(fighter.Stats, rules);
-            if (fighter.Has(AbilityTrigger.CriticalUp))
+            var criticalUp = fighter.AbilityOf(AbilityTrigger.CriticalUp);
+            if (criticalUp != null)
             {
-                rate = Math.Min(100, rate + fighter.Ability.Amount);
+                rate = Math.Min(100, rate + criticalUp.Amount);
             }
 
             return rate;

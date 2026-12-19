@@ -30,7 +30,7 @@ namespace JeanKenChan.Core.Battle
         /// <summary>相手のスペシャルを伏せるか（画面は「？？？」）。</summary>
         public bool HidesSpecials { get; set; }
 
-        /// <summary>セットしたチャームの名前。操作する側だけ。無ければ null。</summary>
+        /// <summary>セットしたチャームの名前。無ければ null。相手のチャームも出す（2026-12-19。今は決勝の井上だけが持つ）。</summary>
         public string CharmName { get; set; }
 
         /// <summary>名前の上に小さく出す二つ名（例：駅前の暴れん坊）。無ければ null（出さない）。</summary>
@@ -92,10 +92,13 @@ namespace JeanKenChan.Core.Battle
                 HidesSpecials = !ownSide,
             };
 
-            if (ownSide && fighter?.Deck != null)
+            if (fighter?.Deck != null)
             {
-                card.SpecialHands = fighter.Deck.Specials().Select(weapon => weapon.Hand).Distinct().ToList();
                 card.CharmName = fighter.Deck.Ability?.Name;
+                if (ownSide)
+                {
+                    card.SpecialHands = fighter.Deck.Specials().Select(weapon => weapon.Hand).Distinct().ToList();
+                }
             }
 
             return card;

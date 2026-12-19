@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JeanKenChan.Core.Janken;
 
 namespace JeanKenChan.Core.Battle
@@ -31,9 +32,10 @@ namespace JeanKenChan.Core.Battle
         {
             foreach (var fighter in new[] { player, enemy })
             {
-                if (fighter != null && fighter.Has(AbilityTrigger.StartGauge))
+                var startGauge = fighter?.AbilityOf(AbilityTrigger.StartGauge);
+                if (startGauge != null)
                 {
-                    fighter.AddGauge(fighter.Ability.Amount, _rules.GaugeMax);
+                    fighter.AddGauge(startGauge.Amount, _rules.GaugeMax);
                 }
             }
 
@@ -201,12 +203,21 @@ namespace JeanKenChan.Core.Battle
 
             fighter.ConsumeGauge(GaugeCostOf(weapon));
             result.LogLines.Add(fighter.Name + "はスペシャル「" + weapon.Name + "」を発動した！");
-            var refill = fighter.Ability?.RefillAfterSpecial ?? 0;
-            if (refill > 0 && !fighter.RefillUsed)
+            AbilityDef refillCharm = null;
+            foreach (var ability in fighter.Abilities)
+            {
+                if (ability.RefillAfterSpecial > 0)
+                {
+                    refillCharm = ability;
+                    break;
+                }
+            }
+
+            if (refillCharm != null && !fighter.RefillUsed)
             {
                 fighter.RefillUsed = true;
-                fighter.AddGauge(Math.Max(0, refill - fighter.Gauge), _rules.GaugeMax);
-                result.LogLines.Add(fighter.Name + "の「" + fighter.Ability.Name + "」でゲージが戻った！");
+                fighter.AddGauge(Math.Max(0, refillCharm.RefillAfterSpecial - fighter.Gauge), _rules.GaugeMax);
+                result.LogLines.Add(fighter.Name + "の「" + refillCharm.Name + "」でゲージが戻った！");
             }
             if (fighter == result.Player)
             {
@@ -230,24 +241,35 @@ namespace JeanKenChan.Core.Battle
             var stats = attacker.Stats[attackerAction.Hand];
             var critRate = DamageCalculator.CriticalRateOf(attacker, _rules);
 
-            var forcedCritical = attacker.Has(AbilityTrigger.AfterDraw) && attacker.Ability.Amount > 0 &&
+            var afterDraw = attacker.AbilityOf(AbilityTrigger.AfterDraw);
+            var forcedCritical = afterDraw != null && afterDraw.Amount > 0 &&
                                  attacker.LastOutcome == JankenOutcome.Draw;
             var isCritical = forcedCritical || _random.NextInt(100) < critRate;
             var damage = DamageCalculator.Damage(weapon, stats, attacker.AttackBuff, isCritical, _rules);
 
-            var bonus = AttackBonusPercent(attacker, isFirstTurn);
+            var bonus = 0;
+            foreach (var ability in attacker.Abilities)
+            {
+                var add = AttackBonusPercent(attacker, ability, isFirstTurn);
+                if (add > 0)
+                {
+                    bonus += add;
+                    result.LogLines.Add(attacker.Name + "のチャーム「" + ability.Name + "」！ 威力 +" + add + "%");
+                    MarkAbility(result, attacker, ability);
+                }
+            }
+
             if (bonus > 0)
             {
                 damage = damage * (100 + bonus) / 100;
-                result.LogLines.Add(attacker.Name + "のチャーム「" + attacker.Ability.Name + "」！ 威力 +" + bonus + "%");
-                MarkAbility(result, attacker);
             }
 
-            if (defender.Has(AbilityTrigger.LoseGuard))
+            var loseGuard = defender.AbilityOf(AbilityTrigger.LoseGuard);
+            if (loseGuard != null)
             {
-                damage = Math.Max(_rules.MinimumDamage, damage * (100 - defender.Ability.Percent) / 100);
-                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」で、ダメージを減らした。");
-                MarkAbility(result, defender);
+                damage = Math.Max(_rules.MinimumDamage, damage * (100 - loseGuard.Percent) / 100);
+                result.LogLines.Add(defender.Name + "のチャーム「" + loseGuard.Name + "」で、ダメージを減らした。");
+                MarkAbility(result, defender, loseGuard);
             }
 
             damage = TakeDamage(defender, damage, result);
@@ -261,14 +283,15 @@ namespace JeanKenChan.Core.Battle
 
             ApplyEffects(attacker, defender, weapon, defenderAction.Hand, result);
 
-            if (attacker.Has(AbilityTrigger.WinHeal))
+            var winHeal = attacker.AbilityOf(AbilityTrigger.WinHeal);
+            if (winHeal != null)
             {
-                var heal = attacker.Ability.Amount + damage * attacker.Ability.Percent / 100;
+                var heal = winHeal.Amount + damage * winHeal.Percent / 100;
                 if (heal > 0)
                 {
                     attacker.Heal(heal);
-                    result.LogLines.Add(attacker.Name + "のチャーム「" + attacker.Ability.Name + "」で " + heal + " 回復した。");
-                    MarkAbility(result, attacker);
+                    result.LogLines.Add(attacker.Name + "のチャーム「" + winHeal.Name + "」で " + heal + " 回復した。");
+                    MarkAbility(result, attacker, winHeal);
                 }
             }
         }
@@ -279,19 +302,20 @@ namespace JeanKenChan.Core.Battle
         /// </summary>
         private static int TakeDamage(Fighter defender, int damage, TurnResult result)
         {
-            if (defender.Has(AbilityTrigger.LastStand) && !defender.LastStandUsed && damage >= defender.Hp)
+            var lastStand = defender.AbilityOf(AbilityTrigger.LastStand);
+            if (lastStand != null && !defender.LastStandUsed && damage >= defender.Hp)
             {
                 damage = Math.Max(0, defender.Hp - 1);
                 defender.TakeDamage(damage);
                 defender.LastStandUsed = true;
-                var target = defender.MaxHp * defender.Ability.Percent / 100;
+                var target = defender.MaxHp * lastStand.Percent / 100;
                 if (target > defender.Hp)
                 {
                     defender.Heal(target - defender.Hp);
                 }
 
-                result.LogLines.Add(defender.Name + "のチャーム「" + defender.Ability.Name + "」！ 倒れずに踏みとどまった。");
-                MarkAbility(result, defender);
+                result.LogLines.Add(defender.Name + "のチャーム「" + lastStand.Name + "」！ 倒れずに踏みとどまった。");
+                MarkAbility(result, defender, lastStand);
                 return damage;
             }
 
@@ -340,9 +364,8 @@ namespace JeanKenChan.Core.Battle
         }
 
         /// <summary>勝って攻撃するときの、特殊能力による威力の上乗せ（%）。</summary>
-        private static int AttackBonusPercent(Fighter attacker, bool isFirstTurn)
+        private static int AttackBonusPercent(Fighter attacker, AbilityDef ability, bool isFirstTurn)
         {
-            var ability = attacker.Ability;
             if (ability == null)
             {
                 return 0;
@@ -368,29 +391,42 @@ namespace JeanKenChan.Core.Battle
 
         private void ApplyDrawAbility(Fighter fighter, TurnResult result)
         {
-            if (fighter.Has(AbilityTrigger.DrawHeal) && fighter.Hp < fighter.MaxHp)
+            var drawHeal = fighter.AbilityOf(AbilityTrigger.DrawHeal);
+            if (drawHeal != null && fighter.Hp < fighter.MaxHp)
             {
-                fighter.Heal(fighter.Ability.Amount);
-                result.LogLines.Add(fighter.Name + "のチャーム「" + fighter.Ability.Name + "」で " + fighter.Ability.Amount + " 回復した。");
-                MarkAbility(result, fighter);
+                fighter.Heal(drawHeal.Amount);
+                result.LogLines.Add(fighter.Name + "のチャーム「" + drawHeal.Name + "」で " + drawHeal.Amount + " 回復した。");
+                MarkAbility(result, fighter, drawHeal);
             }
-            else if (fighter.Has(AbilityTrigger.DrawGauge))
+
+            var drawGauge = fighter.AbilityOf(AbilityTrigger.DrawGauge);
+            if (drawGauge != null)
             {
-                fighter.AddGauge(fighter.Ability.Amount, _rules.GaugeMax);
-                MarkAbility(result, fighter);
+                fighter.AddGauge(drawGauge.Amount, _rules.GaugeMax);
+                MarkAbility(result, fighter, drawGauge);
             }
         }
 
         /// <summary>このターンに特殊能力が発動したことを、演出のために覚えておく。</summary>
-        private static void MarkAbility(TurnResult result, Fighter fighter)
+        private static void MarkAbility(TurnResult result, Fighter fighter, AbilityDef ability)
         {
             if (fighter == result.Player)
             {
                 result.PlayerAbilityActivated = true;
+                AddOnce(result.PlayerActivatedCharmList, ability);
             }
             else
             {
                 result.EnemyAbilityActivated = true;
+                AddOnce(result.EnemyActivatedCharmList, ability);
+            }
+        }
+
+        private static void AddOnce(List<AbilityDef> list, AbilityDef ability)
+        {
+            if (ability != null && !list.Contains(ability))
+            {
+                list.Add(ability);
             }
         }
 

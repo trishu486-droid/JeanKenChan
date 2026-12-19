@@ -38,6 +38,12 @@ namespace JeanKenChan.Core.Battle
 
         /// <summary>1バトルに1回、倒れるはずのダメージを HP 1 で耐え、最大 HP の <see cref="AbilityDef.Percent"/>% まで回復する。</summary>
         LastStand,
+
+        /// <summary>
+        /// バトルの最初に、ほかのチャームの中からランダムに <see cref="AbilityDef.Amount"/> 個（効果の種類はかぶらない）が上乗せで発動する。
+        /// 2026-12-19 本人決定：決勝の井上のチャーム。選ぶのは <see cref="RandomCharms"/>。
+        /// </summary>
+        RandomCharms,
     }
 
     /// <summary>

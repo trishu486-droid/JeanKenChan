@@ -70,6 +70,16 @@ namespace JeanKenChan.Core.Battle
         /// <summary>このターンに相手の特殊能力が発動したか。</summary>
         public bool EnemyAbilityActivated { get; internal set; }
 
+        /// <summary>このターンに発動した主人公のチャーム（決勝の井上のように、いくつも効いているときに、どれが光ったかを出すため）。</summary>
+        public IReadOnlyList<AbilityDef> PlayerActivatedCharms => PlayerActivatedCharmList;
+
+        /// <summary>このターンに発動した相手のチャーム。</summary>
+        public IReadOnlyList<AbilityDef> EnemyActivatedCharms => EnemyActivatedCharmList;
+
+        internal readonly List<AbilityDef> PlayerActivatedCharmList = new List<AbilityDef>();
+
+        internal readonly List<AbilityDef> EnemyActivatedCharmList = new List<AbilityDef>();
+
         /// <summary>主人公がスペシャルウェポンを発動したか（あいこでは発動しない）。</summary>
         public bool PlayerUsedSpecial { get; internal set; }
 
