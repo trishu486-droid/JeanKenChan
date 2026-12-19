@@ -5287,6 +5287,47 @@
     }
   },
   {
+    "id": "ev_date_mea_costume",
+    "type": "romance",
+    "heroine": "mea",
+    "timing": "date",
+    "place": "denkigai",
+    "priority": 40,
+    "conditions": {
+      "flagsRequired": [
+        "couple_mea"
+      ],
+      "flagsForbidden": [
+        "costume_mea"
+      ],
+      "affectionMin": 70
+    },
+    "dialogueId": "dlg_date_mea_costume",
+    "effects": {
+      "setFlags": [
+        "costume_mea"
+      ],
+      "stamina": 5,
+      "affection": {
+        "mea": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
     "id": "ev_date_run_01",
     "type": "dateSub",
     "heroine": "run",
@@ -5848,6 +5889,47 @@
     "effects": {
       "setFlags": [
         "beach_ribbon"
+      ],
+      "stamina": 5,
+      "affection": {
+        "ribbon": 6
+      },
+      "train": [
+        {
+          "hand": "gu",
+          "exp": 3
+        },
+        {
+          "hand": "choki",
+          "exp": 3
+        },
+        {
+          "hand": "pa",
+          "exp": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "ev_date_ribbon_cosplay",
+    "type": "romance",
+    "heroine": "ribbon",
+    "timing": "date",
+    "place": "denkigai",
+    "priority": 40,
+    "conditions": {
+      "flagsRequired": [
+        "ribbon_promise"
+      ],
+      "flagsForbidden": [
+        "cosplay_ribbon"
+      ],
+      "affectionMin": 70
+    },
+    "dialogueId": "dlg_date_ribbon_cosplay",
+    "effects": {
+      "setFlags": [
+        "cosplay_ribbon"
       ],
       "stamina": 5,
       "affection": {

@@ -4,3 +4,5 @@
 
 | 描く背景 | 使うイベント | 今の代わり |
 |---|---|---|
+| `cg_mea_costume`（1本） | mea_costume 新しいメイド服 | maid_cafe |
+| `cg_ribbon_cosplay`（1本） | ribbon_cosplay バイトの日：来ないで | game_center |

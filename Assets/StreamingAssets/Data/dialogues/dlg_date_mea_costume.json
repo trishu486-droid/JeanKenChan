@@ -1,0 +1,195 @@
+{
+  "id": "dlg_date_mea_costume",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お兄さん、こっち。お店、もう閉めたから入って。",
+      "background": "maid_cafe",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "player",
+      "text": "デートの前に、寄り道か。"
+    },
+    {
+      "id": "n3",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "オーナーさんがね、新しいメイド服を作ったの。夏の新作なんだって。"
+    },
+    {
+      "id": "n4",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "お店に出す前に、誰かに着て見せてほしいって。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "それで、なんで俺なんだ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "お客さんの目で見てほしいから。お兄さんにだけ、見せてあげる。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "……そういうことなら。"
+    },
+    {
+      "id": "n8",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "着替えてくるね。のぞいちゃだめだよ？"
+    },
+    {
+      "id": "n9",
+      "timePass": true
+    },
+    {
+      "id": "n10",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "……お兄さん。"
+    },
+    {
+      "id": "n11",
+      "speaker": "player",
+      "text": "どうした。出てこないのか。"
+    },
+    {
+      "id": "n12",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "これ、思ってたのと、ちょっとちがう。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "いいから、見せてみろよ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "……笑わないでね。"
+    },
+    {
+      "id": "n15",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "……。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "n16",
+      "speaker": "player",
+      "text": "……。"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "（布が、少ない）"
+    },
+    {
+      "id": "n18",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "なにか言って。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "いや、その……どこを見ればいいのか、分からない。"
+    },
+    {
+      "id": "n20",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "全部見えてるからでしょ。"
+    },
+    {
+      "id": "n21",
+      "speaker": "player",
+      "text": "言うなよ。"
+    },
+    {
+      "id": "n22",
+      "speaker": "mea",
+      "expression": "casual_troubled",
+      "text": "背中、ほとんどリボンだよ、これ。オーナーさん、なに考えてるの。"
+    },
+    {
+      "id": "n23",
+      "speaker": "player",
+      "text": "夏の新作、なんだろ。"
+    },
+    {
+      "id": "n24",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "……お兄さん、さっきから目が泳いでる。"
+    },
+    {
+      "id": "n25",
+      "timePass": true
+    },
+    {
+      "id": "n26",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "着替えた。",
+      "background": "maid_cafe"
+    },
+    {
+      "id": "n27",
+      "speaker": "player",
+      "text": "早いな。"
+    },
+    {
+      "id": "n28",
+      "speaker": "mea",
+      "expression": "casual_normal",
+      "text": "これは、着れないね。お店に出したら、お客さんが倒れちゃう。"
+    },
+    {
+      "id": "n29",
+      "speaker": "player",
+      "text": "オーナーさんに、なんて言うんだ。"
+    },
+    {
+      "id": "n30",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "「試しに見せた人が倒れかけたので、だめです」って言っとく。"
+    },
+    {
+      "id": "n31",
+      "speaker": "player",
+      "text": "俺のせいにするなよ。"
+    },
+    {
+      "id": "n32",
+      "speaker": "mea",
+      "expression": "casual_blush",
+      "text": "……でも、お兄さんにだけなら、また着てあげてもいいよ。"
+    },
+    {
+      "id": "n33",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n34",
+      "speaker": "mea",
+      "expression": "casual_smile",
+      "text": "うそ。……たぶん、うそ。"
+    }
+  ]
+}

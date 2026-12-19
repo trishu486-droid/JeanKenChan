@@ -412,3 +412,54 @@ player: ん？
 mea casual_blush: また、連れてきてくれる？
 player: ああ。今度は、波の来ないとこにお城を作ろう。
 mea casual_smile: うん。約束ね。
+
+// ---- ちょっとえっちな話（2026-12-19・本人「オーナーが新しいメイド服を作って試着を頼まれた。主人公にだけ見せるけど、露出がすごすぎて着れないね、がオチ」）----
+=== mea_costume 新しいメイド服
+type: romance
+place: denkigai
+pri: 40
+req: couple_mea
+affmin: 70
+forb: costume_mea
+set: costume_mea
+aff: 6
+exp: 9
+stamina: 5
+---
+@maid_cafe
+mea casual_smile: お兄さん、こっち。お店、もう閉めたから入って。
+player: デートの前に、寄り道か。
+mea casual_normal: オーナーさんがね、新しいメイド服を作ったの。夏の新作なんだって。
+mea casual_normal: お店に出す前に、誰かに着て見せてほしいって。
+player: それで、なんで俺なんだ。
+mea casual_smile: お客さんの目で見てほしいから。お兄さんにだけ、見せてあげる。
+player: ……そういうことなら。
+mea casual_smile: 着替えてくるね。のぞいちゃだめだよ？
+~
+mea casual_normal: ……お兄さん。
+player: どうした。出てこないのか。
+mea casual_troubled: これ、思ってたのと、ちょっとちがう。
+player: いいから、見せてみろよ。
+mea casual_troubled: ……笑わないでね。
+@maid_cafe [cg_mea_costume]
+mea casual_blush: ……。
+player: ……。
+player: （布が、少ない）
+mea casual_blush: なにか言って。
+player: いや、その……どこを見ればいいのか、分からない。
+mea casual_blush: 全部見えてるからでしょ。
+player: 言うなよ。
+mea casual_troubled: 背中、ほとんどリボンだよ、これ。オーナーさん、なに考えてるの。
+player: 夏の新作、なんだろ。
+mea casual_blush: ……お兄さん、さっきから目が泳いでる。
+~
+@maid_cafe
+mea casual_normal: 着替えた。
+player: 早いな。
+mea casual_normal: これは、着れないね。お店に出したら、お客さんが倒れちゃう。
+player: オーナーさんに、なんて言うんだ。
+mea casual_smile: 「試しに見せた人が倒れかけたので、だめです」って言っとく。
+player: 俺のせいにするなよ。
+mea casual_blush: ……でも、お兄さんにだけなら、また着てあげてもいいよ。
+player: え。
+mea casual_smile: うそ。……たぶん、うそ。

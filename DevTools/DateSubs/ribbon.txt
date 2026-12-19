@@ -384,3 +384,59 @@ player: 曲みたいにか。
 ribbon normal: うん。また、聞きに来たい。
 player: 浮き輪、持って？
 ribbon smile: 浮き輪、持って。
+
+// ---- ちょっとえっちな話（2026-12-19・本人「ネコ耳で露出多めの衣装を着せられる。バイトの日に来ないでと言われて、行ったら……」）----
+=== ribbon_cosplay バイトの日：来ないで
+type: romance
+place: denkigai
+pri: 40
+req: ribbon_promise
+affmin: 70
+forb: cosplay_ribbon
+set: cosplay_ribbon
+aff: 6
+exp: 9
+stamina: 5
+---
+@denkigai
+player: そろそろ、りぼんが来る時間だな。
++call=ribbon
+ribbon normal: ……もしもし。
+player: りぼん？　どうした。
+ribbon troubled: ごめん。今日、バイトになった。店長に、どうしてもって。
+player: そうか。じゃあ、店に顔出すよ。
+ribbon surprised: だめ。
+player: え。
+ribbon serious: 来ないで。今日だけは、絶対。
++call=end
+player: ……切れた。
+player: （絶対来るなって言われると、逆に行きたくなるんだよな）
+@game_center dash
+crowd: かわいい……。写真、いいですか？
+player: なんだ、この人だかり。音ゲーの台のまわりだけ、すごいな。
+player: ……あ。
+@game_center [cg_ribbon_cosplay]
+ribbon troubled: ……。
+player: りぼん、その格好。
+ribbon troubled: 来ないでって、言った。
+player: 言われたから、来た。
+ribbon troubled: コラボの企画。この服じゃないと、台に立たせないって。店長が。
+player: ネコ耳か。
+ribbon blush: 見ないで。
+player: 見ないでって言われてもな。
+ribbon blush: ……おなか、すーすーする。
+player: （目のやり場が、どこにもない）
+~
+crowd: フルコンボだ。あの格好で。
+player: その格好でも、全部つなぐのか。
+ribbon normal: 服と指は、関係ない。
+@game_center
+ribbon staff_normal: ……着替えた。
+player: もう終わりか。
+ribbon staff_normal: 終わり。二度と着ない。
+player: もったいないな。
+ribbon blush: もったいなくない。
+ribbon staff_normal: ……スコアは、見てた？
+player: 見てた。
+ribbon blush: ならいい。服のほうは、忘れて。
+player: それは、たぶん無理だ。

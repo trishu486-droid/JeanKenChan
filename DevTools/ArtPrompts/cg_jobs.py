@@ -29,6 +29,8 @@ HEROINE_CG = {
     "cg_ribbon_beach": [c("ribbon_swim_normal")],
     "cg_ribbon_movie": [c("ribbon_eyesclosed")],
     "cg_ribbon_number1": [c("ribbon_smile")],
+    "cg_ribbon_cosplay": [c("ribbon_normal")],
+    "cg_mea_costume": [c("mea_normal")],
     "cg_nana_courtyard": [c("nana_hospital_smile")],
     "cg_nana_festival": [c("nana_smile")],
     "cg_nana_beach": [c("nana_swim_smile")],
