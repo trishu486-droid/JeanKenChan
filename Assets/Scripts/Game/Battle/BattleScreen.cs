@@ -169,6 +169,15 @@ namespace JeanKenChan.Game.Battle
         private Label _guideText;
         private string _guideFaceId;
 
+        // 相手のひとこと（handoff 72）。案内の吹き出しと同じ場所・形で、暗くせず、すっと出て消える
+        private const float BarkSeconds = 1.1f;
+        private const float BarkKeySeconds = 2f;
+        private BarkPlanner _barkPlanner;
+        private JkShape _barkBubble;
+        private Label _barkName;
+        private Label _barkText;
+        private int _barkSerial;
+
         /// <summary>戦っている最中か（決着後、「つづける」を押すまでを含む）。</summary>
         public bool IsActive => _state != null;
 
@@ -256,6 +265,14 @@ namespace JeanKenChan.Game.Battle
             SetVisible(_result, false);
             SetVisible(_root, true);
             Refresh();
+
+            // 相手のひとこと。主人公が相手のとき（なーちゃんのカップ）は出さない。大会は試合ごとに作り直す
+            HideBark();
+            _barkPlanner = opponentIsPlayer ? null : new BarkPlanner(database.Enemy(enemyId), new XorShiftRandom(Environment.TickCount));
+            if (_barkPlanner != null && CurrentGuide == null)
+            {
+                StartCoroutine(BarkAfter(0.5f, _barkPlanner.Begin()));
+            }
         }
 
         /// <summary>手と技を選んで、技の詳細まで進める（0 始まり。開発用の自動撮影でも使う）。</summary>
@@ -304,6 +321,9 @@ namespace JeanKenChan.Game.Battle
             var result = _engine.ResolveTurn(_state, action, enemyAction);
             _record.Add(result);
 
+            // 案内のターンは、案内とぶつかるので出さない
+            var bark = guided == null && _barkPlanner != null ? _barkPlanner.AfterTurn(result) : null;
+
             AddLog("―― " + result.TurnNumber + "ターン目 ――");
             foreach (var line in result.Log)
             {
@@ -334,6 +354,7 @@ namespace JeanKenChan.Game.Battle
                 PlayerHpAfter = result.PlayerHp,
                 EnemyHpAfter = result.EnemyHp,
                 Status = result.Status,
+                Bark = bark,
             }));
         }
 
@@ -863,6 +884,8 @@ namespace JeanKenChan.Game.Battle
                     yield return DrawHit(show);
                 }
 
+                ShowBark(show.Bark, BarkSituation.Draw);
+
                 if (show.PlayerAbility)
                 {
                     yield return AbilityCutIn(true);
@@ -891,6 +914,10 @@ namespace JeanKenChan.Game.Battle
                         weapon != null ? weapon.Name : "スペシャル",
                         weapon != null ? "威力 " + weapon.Power : null);
                     yield return Wait(BattleEffects.SpecialCutInSeconds);
+                    if (!playerAttacks)
+                    {
+                        ShowBark(show.Bark, BarkSituation.Special);
+                    }
                 }
 
                 if (playerAttacks ? show.EnemySpecial : show.PlayerSpecial)
@@ -911,6 +938,7 @@ namespace JeanKenChan.Game.Battle
                 }
 
                 yield return Hit(show, playerAttacks);
+                ShowBark(show.Bark, BarkSituation.Hit, BarkSituation.Hurt, BarkSituation.Pinch);
             }
 
             yield return Heals(show);
@@ -1110,6 +1138,13 @@ namespace JeanKenChan.Game.Battle
             _effects.RemoveLater(ko, 0f, 0.3f);
             yield return Wait(0.3f);
 
+            // 倒れたところに、相手のひとこと（決着の字の前）
+            if (ShowBark(show.Bark, BarkSituation.Win, BarkSituation.Lose))
+            {
+                yield return Wait(BarkKeySeconds);
+                HideBark();
+            }
+
             var enemyName = _state.Enemy.Name;
             _resultText.text = won ? "勝利！" : both ? "両者ダウン" : "敗北……";
             _resultSub.text = won ? enemyName + "に勝った！" : both ? "相打ちで、勝負は負けになった" : enemyName + "に負けた……";
@@ -1173,6 +1208,9 @@ namespace JeanKenChan.Game.Battle
             public int PlayerHpAfter;
             public int EnemyHpAfter;
             public BattleStatus Status;
+
+            /// <summary>このターンの相手のひとこと（無ければ null）。</summary>
+            public BarkShow Bark;
         }
 
         // ---- 重ねて出す画面 ----
@@ -1268,6 +1306,7 @@ namespace JeanKenChan.Game.Battle
             _fleeYes = root.Q<Button>("flee-yes");
 
             BuildGuide();
+            BuildBark();
 
             _result = root.Q("result");
             _resultText = root.Q<Label>("result-text");
@@ -1577,6 +1616,124 @@ namespace JeanKenChan.Game.Battle
                 _guideBubble.BlockImage = CharacterFaces.Get(_art, guided.Speaker, "smile");
                 _guideBubble.Redraw();
             }
+        }
+
+        /// <summary>相手のひとことの吹き出しを作る（Bind から1回）。案内の吹き出しと同じ形・同じ場所。</summary>
+        private void BuildBark()
+        {
+            _barkBubble = new JkShape
+            {
+                FillA = new Color32(21, 20, 27, 255),
+                FillB = new Color32(21, 20, 27, 255),
+                Border = new Color32(255, 244, 220, 255),
+                BorderWidth = 4,
+                BlockWidth = 200,
+                BlockA = new Color32(232, 72, 84, 255), // 相手の色（案内のあきの緑と分ける）
+                BlockB = new Color32(232, 72, 84, 255),
+                DividerWidth = 4,
+                Divider = new Color32(255, 244, 220, 255),
+                ShadowOffset = new Vector2(10, 10),
+                ShadowColor = new Color32(0, 0, 0, 160),
+                pickingMode = PickingMode.Ignore,
+            };
+            _barkBubble.AddToClassList("bt-guide-bubble");
+            _barkBubble.AddToClassList("bt-bark");
+            var texts = new VisualElement { pickingMode = PickingMode.Ignore };
+            texts.AddToClassList("bt-guide-texts");
+            _barkName = new Label { pickingMode = PickingMode.Ignore };
+            _barkName.AddToClassList("bt-guide-name");
+            _barkName.AddToClassList("bt-bark-name");
+            _barkName.AddToClassList("f-head");
+            _barkText = new Label { pickingMode = PickingMode.Ignore };
+            _barkText.AddToClassList("bt-guide-text");
+            _barkText.AddToClassList("f-bold");
+            texts.Add(_barkName);
+            texts.Add(_barkText);
+            _barkBubble.Add(texts);
+            _root.Insert(_root.IndexOf(_controls) + 1, _barkBubble);
+            SetVisible(_barkBubble, false);
+        }
+
+        private IEnumerator BarkAfter(float seconds, BarkShow bark)
+        {
+            yield return Wait(seconds);
+            ShowBark(bark, bark != null ? bark.Situation : BarkSituation.Start);
+        }
+
+        /// <summary>
+        /// 相手のひとことを出す（バトルは止めない。しばらくしたら消える）。bark の場面が situations のどれかのときだけ出す。
+        /// 出したら true。
+        /// </summary>
+        private bool ShowBark(BarkShow bark, params BarkSituation[] situations)
+        {
+            if (bark == null || _barkBubble == null || _state == null || Array.IndexOf(situations, bark.Situation) < 0)
+            {
+                return false;
+            }
+
+            _barkName.text = _state.Enemy.Name;
+            _barkText.text = Kinsoku.Apply(bark.Text);
+            _barkBubble.BlockImage = BarkFace(bark);
+            _barkBubble.Redraw();
+            _barkBubble.EnableInClassList("bt-bark--key", bark.IsKeyMoment);
+            _barkBubble.RemoveFromClassList("bt-bark--in");
+            SetVisible(_barkBubble, true);
+            var serial = ++_barkSerial;
+            _barkBubble.schedule.Execute(() =>
+            {
+                if (serial == _barkSerial)
+                {
+                    _barkBubble.AddToClassList("bt-bark--in");
+                }
+            });
+            StartCoroutine(HideBarkLater(serial, bark.IsKeyMoment ? BarkKeySeconds : BarkSeconds));
+            return true;
+        }
+
+        private IEnumerator HideBarkLater(int serial, float seconds)
+        {
+            yield return Wait(seconds);
+            if (serial == _barkSerial)
+            {
+                HideBark();
+            }
+        }
+
+        private void HideBark()
+        {
+            _barkSerial++;
+            if (_barkBubble != null)
+            {
+                _barkBubble.RemoveFromClassList("bt-bark--in");
+                SetVisible(_barkBubble, false);
+            }
+        }
+
+        /// <summary>ひとことの顔。表情の候補を前から見て、立ち絵があるものの顔を切り抜く。立ち絵が無ければちび。</summary>
+        private Texture BarkFace(BarkShow bark)
+        {
+            if (_art == null || string.IsNullOrEmpty(bark.CharacterId))
+            {
+                return _enemyFace;
+            }
+
+            if (bark.FaceCandidates != null)
+            {
+                foreach (var face in bark.FaceCandidates)
+                {
+                    if (_art.CharacterExact(bark.CharacterId, face) != null)
+                    {
+                        return CharacterFaces.Get(_art, bark.CharacterId, face);
+                    }
+                }
+            }
+
+            if (_art.CharacterExact(bark.CharacterId, ArtLibrary.DefaultExpression) != null)
+            {
+                return CharacterFaces.Get(_art, bark.CharacterId);
+            }
+
+            return _art.Character(bark.CharacterId, ChibiExpression) ?? (Texture)_enemyFace;
         }
 
         /// <summary>案内の幕と吹き出しを作る（Bind から1回）。幕は下のメニューの下、吹き出しはメニューの上に重ねる。</summary>

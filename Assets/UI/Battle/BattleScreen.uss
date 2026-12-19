@@ -2316,3 +2316,25 @@
 .bt-gauge-hand--pa {
     background-image: url("/Assets/Art/UI/hand_icon_pa.png");
 }
+
+/* 相手のひとこと（handoff 72）。案内の吹き出しと同じ場所・形。すっと出て消える。大事な場面は少し大きく */
+.bt-bark {
+    opacity: 0;
+    translate: 0 16px;
+    transition-property: opacity, translate, scale;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.bt-bark.bt-bark--in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.bt-bark.bt-bark--key.bt-bark--in {
+    scale: 1.08 1.08;
+}
+
+.bt-guide-name.bt-bark-name {
+    color: rgb(255, 120, 128);
+}
