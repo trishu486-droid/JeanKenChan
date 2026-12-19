@@ -7,7 +7,7 @@ using JeanKenChan.Core.Janken;
 namespace JeanKenChan.Core.Battle
 {
     /// <summary>
-    /// バトル前の紹介の札1枚（ひとりぶん）。2026-12-17 本人決定：いつも「ひとりずつ紹介」、エンターで飛ばせる。
+    /// バトル前の紹介の札1枚（ひとりぶん）。2026-12-17 本人決定：いつも「ひとりずつ紹介」、エンターで飛ばせる。2026-12-19：実況の文はやめて、名前の上に短い二つ名。
     /// 画面は、操作する側 → 相手の順に1枚ずつ大きく出し、最後に2人並べて「VS」。
     /// </summary>
     public sealed class IntroCard
@@ -33,40 +33,32 @@ namespace JeanKenChan.Core.Battle
         /// <summary>セットしたチャームの名前。操作する側だけ。無ければ null。</summary>
         public string CharmName { get; set; }
 
-        /// <summary>紹介のひとこと（主人公の名前は {player} のまま。会話と同じく画面で置きかえる）。無ければ null。</summary>
-        public string Line { get; set; }
-
-        /// <summary>紹介のひとことを言う人（characters.json の id。ふつうは実況 commentator）。</summary>
-        public string Speaker { get; set; }
+        /// <summary>名前の上に小さく出す二つ名（例：駅前の暴れん坊）。無ければ null（出さない）。</summary>
+        public string Title { get; set; }
     }
 
     /// <summary>バトル前の紹介の札を作る。</summary>
     public static class BattleIntro
     {
-        /// <summary>紹介のひとことを言う人の決まり。</summary>
-        public const string DefaultSpeaker = "commentator";
-
-        /// <summary>主人公の紹介のひとことのキー（characters.json の player の "battleIntro"）。得意な手が無いときは "even"。</summary>
+        /// <summary>主人公の二つ名のキー（characters.json の player の "battleTitle"）。得意な手が無いときは "even"。</summary>
         public const string EvenKey = "even";
 
         /// <summary>主人公の札。</summary>
-        public static IntroCard ForPlayer(Fighter fighter, string name, CharacterDef player, IRandomSource random, bool ownSide = true)
+        public static IntroCard ForPlayer(Fighter fighter, string name, CharacterDef player, bool ownSide = true)
         {
             var card = Base(fighter, name, ownSide);
             var key = card.BestHand.HasValue ? HandId.ToId(card.BestHand.Value) : EvenKey;
-            IReadOnlyList<string> lines = null;
-            player?.BattleIntro?.TryGetValue(key, out lines);
-            card.Line = Pick(lines, random);
-            card.Speaker = DefaultSpeaker;
+            string title = null;
+            player?.BattleTitles?.TryGetValue(key, out title);
+            card.Title = title;
             return card;
         }
 
         /// <summary>相手（enemies.json の1人）の札。<paramref name="ownSide"/> は、そのキャラを操作するとき（playAs）。</summary>
-        public static IntroCard ForEnemy(Fighter fighter, EnemyDef enemy, IRandomSource random, bool ownSide = false)
+        public static IntroCard ForEnemy(Fighter fighter, EnemyDef enemy, bool ownSide = false)
         {
             var card = Base(fighter, enemy?.Name ?? fighter?.Name, ownSide);
-            card.Line = Pick(enemy?.IntroLines, random);
-            card.Speaker = enemy?.IntroSpeaker ?? DefaultSpeaker;
+            card.Title = enemy?.Title;
             return card;
         }
 
@@ -107,16 +99,6 @@ namespace JeanKenChan.Core.Battle
             }
 
             return card;
-        }
-
-        private static string Pick(IReadOnlyList<string> lines, IRandomSource random)
-        {
-            if (lines == null || lines.Count == 0)
-            {
-                return null;
-            }
-
-            return lines[random != null ? random.NextInt(lines.Count) : 0];
         }
     }
 }

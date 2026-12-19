@@ -659,8 +659,7 @@ namespace JeanKenChan.Core.Data
                 AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
                 Barks = Barks(json, itemPath),
                 BarkCharacterId = JsonFields.OptionalString(json, "barkCharacter", itemPath),
-                IntroLines = JsonFields.StringList(json, "intro", itemPath),
-                IntroSpeaker = JsonFields.OptionalString(json, "introSpeaker", itemPath),
+                Title = JsonFields.OptionalString(json, "title", itemPath),
             };
         }
 
@@ -829,28 +828,20 @@ namespace JeanKenChan.Core.Data
                 Name = JsonFields.RequiredString(json, "name", itemPath),
                 FullName = JsonFields.OptionalString(json, "fullName", itemPath),
                 Romanceable = JsonFields.OptionalBool(json, "romanceable", itemPath),
-                BattleIntro = CharacterBattleIntro(json, itemPath),
+                BattleTitles = CharacterBattleTitles(json, itemPath),
             };
         }
 
-        /// <summary>主人公の "battleIntro": { "gu": ["…"], "choki": [...], "pa": [...], "even": [...] }。</summary>
-        private static IReadOnlyDictionary<string, IReadOnlyList<string>> CharacterBattleIntro(JsonValue json, string path)
+        /// <summary>主人公の "battleTitle": { "gu": "…", "choki": "…", "pa": "…", "even": "…" }。</summary>
+        private static IReadOnlyDictionary<string, string> CharacterBattleTitles(JsonValue json, string path)
         {
-            var map = new Dictionary<string, IReadOnlyList<string>>();
-            var intro = JsonFields.ObjectMember(json, "battleIntro", path);
-            if (intro == null)
+            var map = JsonFields.StringMap(json, "battleTitle", path);
+            foreach (var key in map.Keys)
             {
-                return map;
-            }
-
-            foreach (var pair in intro.Members)
-            {
-                if (pair.Key != BattleIntro.EvenKey && !HandId.TryParse(pair.Key, out _))
+                if (key != BattleIntro.EvenKey && !HandId.TryParse(key, out _))
                 {
-                    throw new DataLoadException("\"battleIntro\" のキーは gu / choki / pa / " + BattleIntro.EvenKey + " にしてください（" + pair.Key + "）。", path);
+                    throw new DataLoadException("\"battleTitle\" のキーは gu / choki / pa / " + BattleIntro.EvenKey + " にしてください（" + key + "）。", path);
                 }
-
-                map[pair.Key] = JsonFields.StringList(intro, pair.Key, path);
             }
 
             return map;

@@ -20,11 +20,10 @@ namespace JeanKenChan.Core.Dialogue
         public bool Romanceable { get; set; }
 
         /// <summary>
-        /// バトル前の紹介のひとこと（"battleIntro"。主人公だけ）。キーは得意な手（gu / choki / pa）か、
+        /// バトル前の紹介の二つ名（"battleTitle"。主人公だけ）。キーは得意な手（gu / choki / pa）か、
         /// いちばんが2つ以上のときの "even"。無ければ空。
         /// </summary>
-        public IReadOnlyDictionary<string, IReadOnlyList<string>> BattleIntro { get; set; } =
-            new Dictionary<string, IReadOnlyList<string>>();
+        public IReadOnlyDictionary<string, string> BattleTitles { get; set; } = new Dictionary<string, string>();
 
         public override string ToString()
         {
