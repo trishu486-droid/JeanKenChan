@@ -134,11 +134,13 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `loseGuard` | 負けたときのダメージを減らす | `percent` |
 | `startGauge` | ゲージが溜まった状態で始まる | `amount` |
 | `lastStand` | 1バトルに1回、倒れずに HP 1 で耐え、最大 HP の `percent`% まで回復 | `percent` |
+| `randomCharms` | バトルの最初に、ほかのチャームからランダムに `amount` 個（1〜5。効果の種類はかぶらない）が上乗せで発動する（決勝の井上「フルロード」。2026-12-19） | `amount` |
 
 - `obtain` はウェポンと同じ（`initial` / `levelUp`（`hand` と `level`）/ `event` / `none`）
 - `extraSpecialSlots`（任意、0〜2）：付けていると、スペシャルアーツをこの数だけ多くセットできる（ふつうは1つだけ。2026-12-07）。どの `trigger` のチャームにも付けられる。メモリはチャームの `cost` とスペシャルアーツの分を両方払う。今これを持つチャームはまだ無い
 - `enemies.json` の `deck` のスペシャルアーツも1つまで（`ability` のチャームに `extraSpecialSlots` があればその分まで）。超えていると読み込みでエラー
 - イベントの効果 `grantAbilities`（配列）で手に入る。`enemies.json` の `ability` で対戦相手にも付けられる
+- `randomCharms` のチャームは、`GameDatabase.BuildEnemyFighter` で上乗せの分を選んで付ける（`Fighter.BonusCharms`。選び方は `RandomCharms.Pick`）。同じ種類の効果が2つ効くことはない。今は対戦相手（`en_inoue`）だけが持つ（`obtain` は `none`）
 - `refillAfterSpecial`（任意、0〜100）：スペシャルアーツを撃ったあと、1バトルに1回だけ、ゲージがこの値まで戻る（ログ「〇〇の「…」でゲージが戻った！」。2026-12-11。今は「アンコール」だけ）
 - **進化**：イベントや選択肢の効果 `evolveAbilities`（`{ "もと": "進化したあと" }`）で、もとのチャームが消えて進化したほうが手に入る。もとを付けていたら、進化したほうに付け替わる。もとを持っていなくても、進化したほうは手に入る。すでに進化したほうを持っていれば何もしない。結果は `EventOutcome.EvolvedAbilities`（もと → 進化。もとを持っていなかったときは もと が null）。id は読み込みで確かめる（2026-12-11）
 - **付けているときだけ進化**：効果に `"evolveOnlyIfEquipped": true` を足すと、もとのチャームを付けているときだけ進化する（決勝の井上。2026-12-12）

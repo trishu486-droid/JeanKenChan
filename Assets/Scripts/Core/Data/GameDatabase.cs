@@ -176,8 +176,11 @@ namespace JeanKenChan.Core.Data
             return BuildEnemyFighter(enemyId);
         }
 
-        /// <summary>固定データから対戦相手の <see cref="Fighter"/> を組み立てる。</summary>
-        public Fighter BuildEnemyFighter(string enemyId)
+        /// <summary>
+        /// 固定データから対戦相手の <see cref="Fighter"/> を組み立てる。
+        /// 「ランダムにいくつものチャームが発動する」チャーム（決勝の井上）なら、ここで上乗せのチャームを選んで付ける（<paramref name="random"/>。省略時は毎回ちがう）。
+        /// </summary>
+        public Fighter BuildEnemyFighter(string enemyId, IRandomSource random = null)
         {
             var def = Enemy(enemyId);
             var deck = BuildDeck(def.DeckWeaponIds);
@@ -186,7 +189,13 @@ namespace JeanKenChan.Core.Data
                 deck.Ability = Ability(def.AbilityId);
             }
 
-            return new Fighter(def.Name, def.ToStats(), deck);
+            var fighter = new Fighter(def.Name, def.ToStats(), deck);
+            if (deck.Ability != null && deck.Ability.Trigger == AbilityTrigger.RandomCharms)
+            {
+                RandomCharms.Apply(fighter, AbilityList, random ?? new XorShiftRandom(Environment.TickCount));
+            }
+
+            return fighter;
         }
 
         /// <summary>

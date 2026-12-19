@@ -245,5 +245,16 @@
       "type": "event",
       "eventId": "ev_aki_match"
     }
+  },
+  {
+    "id": "ab_fullload",
+    "name": "フルロード",
+    "description": "バトルが始まると、ほかのチャームの中からランダムに3つが上乗せで発動する（効果の種類はかぶらない）。決勝の井上が持つ。",
+    "cost": 0,
+    "trigger": "randomCharms",
+    "amount": 3,
+    "obtain": {
+      "type": "none"
+    }
   }
 ]

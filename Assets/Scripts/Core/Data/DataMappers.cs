@@ -237,6 +237,11 @@ namespace JeanKenChan.Core.Data
                 throw new DataLoadException("\"cost\" は 0 以上にしてください。", itemPath);
             }
 
+            if (ability.Trigger == AbilityTrigger.RandomCharms && (ability.Amount < 1 || ability.Amount > 5))
+            {
+                throw new DataLoadException("\"randomCharms\" の \"amount\"（いくつ発動するか）は 1〜5 にしてください。", itemPath);
+            }
+
             if (ability.ExtraSpecialSlots < 0 || ability.ExtraSpecialSlots > 2)
             {
                 throw new DataLoadException("\"extraSpecialSlots\" は 0〜2 にしてください（スペシャルアーツは手の数の3つまで）。", itemPath);
@@ -259,6 +264,7 @@ namespace JeanKenChan.Core.Data
                 { "winHeal", AbilityTrigger.WinHeal },
                 { "loseGuard", AbilityTrigger.LoseGuard },
                 { "startGauge", AbilityTrigger.StartGauge },
+                { "randomCharms", AbilityTrigger.RandomCharms },
                 { "lastStand", AbilityTrigger.LastStand },
             };
 
