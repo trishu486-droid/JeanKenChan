@@ -1057,6 +1057,8 @@ CAMERA = {
     "cg_ribbon_festival": "at eye level from the customer side of the counter, a little to her front-left; the counter runs straight across the picture; framed from the waist up for both people; no prize shelf in view.",
     "cg_ribbon_beach": "first-person, from a little above, looking down at her in the float; the inner tube is a flat ring lying on the water.",
     "cg_ribbon_movie": "from the front at seat height, facing the two of them, as if from the screen; the row of seats runs straight across the picture; framed from their heads to their laps.",
+    "cg_ribbon_cosplay": "first-person, standing at eye level, a few steps away; she is in the middle from head to knees; her cabinet stands straight beside her; the crowd small and blurred behind.",
+    "cg_mea_costume": "first-person, standing at eye level, a few steps away; she is in the middle from head to knees; the café counter and tables level behind her.",
     "cg_ribbon_number1": "first-person, at her eye level, very close; her face in the middle; the river and bridge softly blurred behind.",
     "cg_mea_cheki": "straight on at chest height, like the instant camera itself; both people from the waist up, centered; a plain café wall behind them.",
     "cg_mea_suzu": "first-person, standing, looking down a little; she and the dog large in the middle, the young man behind them.",
@@ -1087,7 +1089,7 @@ CAMERA = {
 }
 
 # 主人公の目線で描く絵（2026-12-19 本人が仕分けを OK）。主人公は描かない（手や腕だけ出ることはある）
-POV_KEYS = {"cg_ribbon_neighbor", "cg_ribbon_beach", "cg_ribbon_number1", "cg_nana_courtyard", "cg_nana_festival", "cg_nana_beach", "cg_nana_maid", "cg_nana_couple", "cg_mea_beach", "cg_mea_festival", "cg_mea_suzu", "cg_inoue_beach", "cg_inoue_towel", "cg_inoue_aan", "cg_inoue_confess", "cg_rui_festival", "cg_run_beach", "cg_rui_outside", "cg_aki_match", "cg_shal_stream", "cg_fly_dawn", "cg_kazumi_semi", "mv_inoue_k2a", "mv_inoue_k2b", "mv_inoue_k3a", "mv_inoue_k3b", "mv_inoue_k4a", "cg_inoue_finals", "mv_rui_k4", "mv_ribbon_k4b", "mv_nana_k2a", "mv_nana_k2b", "mv_alien_k3a", "mv_alien_k3b"}
+POV_KEYS = {"cg_ribbon_cosplay", "cg_mea_costume", "cg_ribbon_neighbor", "cg_ribbon_beach", "cg_ribbon_number1", "cg_nana_courtyard", "cg_nana_festival", "cg_nana_beach", "cg_nana_maid", "cg_nana_couple", "cg_mea_beach", "cg_mea_festival", "cg_mea_suzu", "cg_inoue_beach", "cg_inoue_towel", "cg_inoue_aan", "cg_inoue_confess", "cg_rui_festival", "cg_run_beach", "cg_rui_outside", "cg_aki_match", "cg_shal_stream", "cg_fly_dawn", "cg_kazumi_semi", "mv_inoue_k2a", "mv_inoue_k2b", "mv_inoue_k3a", "mv_inoue_k3b", "mv_inoue_k4a", "cg_inoue_finals", "mv_rui_k4", "mv_ribbon_k4b", "mv_nana_k2a", "mv_nana_k2b", "mv_alien_k3a", "mv_alien_k3b"}
 
 def screen(key, title, body, note=None, attach=None, kind="ui", ref=True, redo=False):
     # redo=True：ファイルはもうあるが、作り直すのでページに出しておく
@@ -1470,6 +1472,33 @@ SCREEN_GROUPS = [
                "promise.",
                kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
                note="ev_ribbon_number1（河原のデート）。2026-12-19 本人：チャームを付けるところは意識しなくてよい。同じような画角で、すごく近くで見つめ合う。ファイル名：Backgrounds/cg_ribbon_number1.png"),
+        screen("cg_ribbon_cosplay", "バイトの日：ネコ耳の衣装（りぼん）",
+               "The rhythm-game corner of a busy arcade in an electric-town district in the evening, colorful neon "
+               "and screens showing only abstract shapes and falling notes. A small crowd is gathered around the "
+               "rhythm-game cabinets in the background, blurred, holding up smartphones whose screens show only "
+               "light. Right in front of us, beside her rhythm-game cabinet, the young woman from the attached image "
+               "has been made to wear an original collab-event costume instead of her usual clothes: a black "
+               "cat-ear headband, a short white-and-black sleeveless top that leaves her midriff bare, a short "
+               "frilly black skirt, black thigh-high socks, fingerless cat-paw gloves and a small cat-tail accessory. "
+               "It shows much more skin than she ever would choose, but nothing is explicit and no underwear is "
+               "visible. The small, muted violet ribbon bow is still in her snow-white hair. She has just noticed us: "
+               "she tugs the hem of the skirt down with one hand and covers her bare stomach with the other arm, face "
+               "bright red, eyes turned away from us, lips pressed together. Embarrassed, cute and a little funny. "
+               "No name tag. No readable text, no logos.",
+               kind="cg", attach="りぼんの立ち絵（ribbon_normal）",
+               note="ev_date_ribbon_cosplay（バイトの日：来ないで）。2026-12-19 本人：ネコ耳で露出多めの衣装を着せられて恥ずかしがる。全年齢の範囲（下着は見せない）。ファイル名：Backgrounds/cg_ribbon_cosplay.png"),
+        screen("cg_mea_costume", "新しいメイド服の試着（めあ）",
+               "The inside of a cute pastel-pink maid café at night after closing time: chairs turned up on some "
+               "tables, only the warm lights over the counter on. The young woman from the attached image steps out "
+               "from behind the curtain of the staff room in front of us, trying on a new maid outfit the café owner "
+               "designed: it is the same pink-and-black maid style, but far too daring, a tiny frilly skirt, a small "
+               "apron, bare shoulders, and a back made of only a few thin crossed ribbons. It shows much more skin "
+               "than a normal maid uniform, but nothing is explicit and no underwear is visible. She hugs her own "
+               "arms across her chest, knees pressed together, face bright red, looking at us with an embarrassed, "
+               "half-angry, half-laughing expression, as if saying \"this is impossible.\" Her long pink twin tails "
+               "and black ribbons as in the attached image. Comical and sweet. No readable text, no logos.",
+               kind="cg", attach="めあの立ち絵（mea_normal）",
+               note="ev_date_mea_costume（新しいメイド服）。2026-12-19 本人：オーナーが作った新作を主人公にだけ見せるが、露出がすごすぎて「これは着れないね」。全年齢の範囲（下着は見せない）。ファイル名：Backgrounds/cg_mea_costume.png"),
         screen("cg_run_private_live", "観客ひとりの引退ライブ（るん）",
                "A small, cozy underground live house for about fifty people, empty except for two people. On the low "
                "stage, the idol from the first attached image, in her full mint-green and white idol stage costume and "

@@ -1,0 +1,207 @@
+{
+  "id": "dlg_date_ribbon_cosplay",
+  "nodes": [
+    {
+      "id": "n1",
+      "speaker": "player",
+      "text": "そろそろ、りぼんが来る時間だな。",
+      "background": "denkigai",
+      "music": "date_lively"
+    },
+    {
+      "id": "n2",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "……もしもし。",
+      "call": "ribbon"
+    },
+    {
+      "id": "n3",
+      "speaker": "player",
+      "text": "りぼん？　どうした。"
+    },
+    {
+      "id": "n4",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "ごめん。今日、バイトになった。店長に、どうしてもって。"
+    },
+    {
+      "id": "n5",
+      "speaker": "player",
+      "text": "そうか。じゃあ、店に顔出すよ。"
+    },
+    {
+      "id": "n6",
+      "speaker": "ribbon",
+      "expression": "surprised",
+      "text": "だめ。"
+    },
+    {
+      "id": "n7",
+      "speaker": "player",
+      "text": "え。"
+    },
+    {
+      "id": "n8",
+      "speaker": "ribbon",
+      "expression": "serious",
+      "text": "来ないで。今日だけは、絶対。"
+    },
+    {
+      "id": "n9",
+      "speaker": "player",
+      "text": "……切れた。",
+      "call": "end"
+    },
+    {
+      "id": "n10",
+      "speaker": "player",
+      "text": "（絶対来るなって言われると、逆に行きたくなるんだよな）"
+    },
+    {
+      "id": "n11",
+      "speaker": "crowd",
+      "text": "かわいい……。写真、いいですか？",
+      "background": "game_center",
+      "transition": "dash"
+    },
+    {
+      "id": "n12",
+      "speaker": "player",
+      "text": "なんだ、この人だかり。音ゲーの台のまわりだけ、すごいな。"
+    },
+    {
+      "id": "n13",
+      "speaker": "player",
+      "text": "……あ。"
+    },
+    {
+      "id": "n14",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "……。",
+      "background": "game_center"
+    },
+    {
+      "id": "n15",
+      "speaker": "player",
+      "text": "りぼん、その格好。"
+    },
+    {
+      "id": "n16",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "来ないでって、言った。"
+    },
+    {
+      "id": "n17",
+      "speaker": "player",
+      "text": "言われたから、来た。"
+    },
+    {
+      "id": "n18",
+      "speaker": "ribbon",
+      "expression": "troubled",
+      "text": "コラボの企画。この服じゃないと、台に立たせないって。店長が。"
+    },
+    {
+      "id": "n19",
+      "speaker": "player",
+      "text": "ネコ耳か。"
+    },
+    {
+      "id": "n20",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "見ないで。"
+    },
+    {
+      "id": "n21",
+      "speaker": "player",
+      "text": "見ないでって言われてもな。"
+    },
+    {
+      "id": "n22",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "……おなか、すーすーする。"
+    },
+    {
+      "id": "n23",
+      "speaker": "player",
+      "text": "（目のやり場が、どこにもない）"
+    },
+    {
+      "id": "n24",
+      "timePass": true
+    },
+    {
+      "id": "n25",
+      "speaker": "crowd",
+      "text": "フルコンボだ。あの格好で。"
+    },
+    {
+      "id": "n26",
+      "speaker": "player",
+      "text": "その格好でも、全部つなぐのか。"
+    },
+    {
+      "id": "n27",
+      "speaker": "ribbon",
+      "expression": "normal",
+      "text": "服と指は、関係ない。"
+    },
+    {
+      "id": "n28",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……着替えた。",
+      "background": "game_center"
+    },
+    {
+      "id": "n29",
+      "speaker": "player",
+      "text": "もう終わりか。"
+    },
+    {
+      "id": "n30",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "終わり。二度と着ない。"
+    },
+    {
+      "id": "n31",
+      "speaker": "player",
+      "text": "もったいないな。"
+    },
+    {
+      "id": "n32",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "もったいなくない。"
+    },
+    {
+      "id": "n33",
+      "speaker": "ribbon",
+      "expression": "staff_normal",
+      "text": "……スコアは、見てた？"
+    },
+    {
+      "id": "n34",
+      "speaker": "player",
+      "text": "見てた。"
+    },
+    {
+      "id": "n35",
+      "speaker": "ribbon",
+      "expression": "blush",
+      "text": "ならいい。服のほうは、忘れて。"
+    },
+    {
+      "id": "n36",
+      "speaker": "player",
+      "text": "それは、たぶん無理だ。"
+    }
+  ]
+}
