@@ -234,6 +234,12 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 **ここに無い話し手を会話に書くと、読み込み時にエラーになる**（打ち間違い防止）。
 
+主人公（`player`）だけ、バトル前の紹介の二つ名 `"battleTitle"` を持つ（2026-12-19）。キーは得意な手（`gu` / `choki` / `pa`。いちばんレベルが高い手）と、いちばんが2つ以上のときの `even`。
+
+```json
+"battleTitle": { "gu": "まっすぐなグー", "choki": "切れ味のチョキ", "pa": "包みこむパー", "even": "すきのない三拍子" }
+```
+
 ## enemies.json
 
 ```json
@@ -245,6 +251,14 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "deck": ["wp_gu_jab", "wp_choki_cut", "wp_pa_push"],
   "strategy": "simple"
 }
+```
+
+### バトル前の紹介の二つ名（`title`。2026-12-19）
+
+バトルの前に、主人公 → 相手の順で1人ずつ、エフェクトといっしょにステータスを見せる（本人決定：いつもこの形、エンターで飛ばせる、実況の文は無し）。`"title"` は名前の上に小さく出す二つ名。短く（10字くらいまで）。
+
+```json
+"title": "駅前の暴れん坊"
 ```
 
 ### バトル中のひとこと（`barks`。2026-12-17）

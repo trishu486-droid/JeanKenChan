@@ -21,6 +21,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "駅前の暴れん坊",
     "barks": {
       "start": [
         "どけよ。肩当たったって言ってんだろ。",
@@ -81,6 +82,7 @@
       "wp_choki_bind"
     ],
     "strategy": "simple",
+    "title": "物販列の主",
     "barks": {
       "start": [
         "受けて立つでござる。",
@@ -143,6 +145,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "運を認めない王者",
     "barkFaces": {
       "hit": "cold",
       "special": "cold",
@@ -210,6 +213,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "じゃんけんの発祥者",
     "barks": {
       "start": [
         "ワレラハ、ジャンケンノ、ハッショウシャデアル。",
@@ -269,6 +273,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "クラス最強の小学生",
     "barks": {
       "start": [
         "にーちゃん、ジャンブレしよーぜ！",
@@ -328,6 +333,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "昼休みの20分",
     "barks": {
       "start": [
         "昼休み、あと20分しかないんだ。手短に頼むよ。",
@@ -387,6 +393,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "特売帰りの底力",
     "barks": {
       "start": [
         "あら、お兄ちゃん。おばちゃんと一戦どう？",
@@ -447,6 +454,7 @@
       "wp_gu_straight"
     ],
     "strategy": "simple",
+    "title": "講義より駅前",
     "barks": {
       "start": [
         "ちょうど暇してたんだよね。やる？",
@@ -507,6 +515,7 @@
       "wp_choki_bind"
     ],
     "strategy": "simple",
+    "title": "広場の顔",
     "barks": {
       "start": [
         "お、新顔だな。一本やるか。",
@@ -567,6 +576,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "張りどころを知る男",
     "barks": {
       "start": [
         "賭けるのは、手だけでいい。",
@@ -628,6 +638,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "錆びない元選手",
     "barks": {
       "start": [
         "昔は、これでも選手だったんだ。",
@@ -690,6 +701,7 @@
       "wp_choki_scissors"
     ],
     "strategy": "simple",
+    "title": "負けなしの賭け師",
     "barks": {
       "start": [
         "賭けジャンブレで負けたことねえんだよ。",
@@ -753,6 +765,7 @@
       "wp_pa_yorikiri"
     ],
     "strategy": "simple",
+    "title": "読めない老人",
     "barks": {
       "start": [
         "ほっほ。久しぶりに、手が疼くわい。",
@@ -815,6 +828,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "10年ぶりの元王者",
     "barkFaces": {
       "start": "cold",
       "hit": "cold"
@@ -883,6 +897,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "峠の一本勝負",
     "barks": {
       "start": [
         "ちょうどいい。一本やろうぜ。",
@@ -944,6 +959,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "青い目のたぬき",
     "barkFaces": {
       "all": "blank"
     },
@@ -1009,6 +1025,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "操られた社長",
     "barkFaces": {
       "all": "blank",
       "lose": "sad"
@@ -1077,6 +1094,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "リベンジの鉄拳",
     "barkCharacter": "yankee",
     "barks": {
       "start": [
@@ -1140,6 +1158,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "愛のジャンブレ",
     "barkFaces": {
       "special": "wink"
     },
@@ -1205,6 +1224,7 @@
       "wp_pa_harite"
     ],
     "strategy": "counting",
+    "title": "あいこを出さない男",
     "barkFaces": {
       "hit": "serious"
     },
@@ -1267,6 +1287,7 @@
       "wp_pa_push"
     ],
     "strategy": "simple",
+    "title": "自称・世界チャンピオン",
     "barks": {
       "start": [
         "世界チャンピオンのなーちゃんでーす。",
@@ -1328,7 +1349,8 @@
       "wp_pa_push",
       "wp_pa_harite"
     ],
-    "strategy": "simple"
+    "strategy": "simple",
+    "title": "自称・世界チャンピオン"
   },
   {
     "id": "en_mea",
@@ -1353,6 +1375,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "顔色を読むメイド",
     "barks": {
       "start": [
         "めあ、こう見えて強いよ。",
@@ -1421,6 +1444,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
+    "title": "白い手袋の主",
     "barkFaces": {
       "hit": "cold",
       "special": "cold",
@@ -1487,6 +1511,7 @@
       "wp_gu_straight"
     ],
     "strategy": "counting",
+    "title": "最初の一手を読む男",
     "barks": {
       "start": [
         "一回だけ、本気でいくぞ。",
