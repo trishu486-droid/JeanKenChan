@@ -1934,20 +1934,23 @@ SCREEN_GROUPS = [
                note="3カット目の元の絵。足はくずれやすいので写さない。ファイル名：Art/Source/movie/ribbon_found/k3.png"),
         screen("mv_ribbon_k4a", "④-1 一枚絵：川を見ている（後ろ斜め・始まり）",
                "Night on a grassy river embankment, the river and the city lights across it glowing in the background, "
-               "one street lamp above. A shot from behind and slightly to the side of the young woman from the "
-               "attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in "
-               "front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body "
-               "and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white "
-               "headphones with cyan accents hang around her neck (exactly one pair), the small, muted violet ribbon bow in her snow-white hair moves in the wind. No name tag on her hoodie. Her face is only seen a "
-               "little from the side, sad and tired.",
+               "one street lamp above. A close shot from behind and slightly to the side of the young woman from the "
+               "attached image, framed from the chest up (a bust shot): the bottom edge of the picture cuts across "
+               "her upper back and shoulders. She sits on the slope facing the river, her legs stretched out down the "
+               "slope far below the frame; she is not hugging her knees, and no legs, knees, thighs or skirt appear "
+               "anywhere in the picture. Her hands are not in the picture either. She looks down at the water. The "
+               "camera is a little higher up the slope behind her, looking slightly down. Her white headphones with "
+               "cyan accents hang around her neck (exactly one pair). The small, muted violet ribbon bow is clearly "
+               "visible in her snow-white hair, on the side of her head facing the camera, moving in the wind. No "
+               "name tag on her hoodie. Her face is only seen a little from the side, sad and tired.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
-               note="4カット目の「始まりのコマ」。足（特に膝）はくずれやすいので、腰から上だけにしてある。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
+               note="4カット目の「始まりのコマ」。ひざを抱えると足がくずれたので（2026-12-19）、胸から上だけにして足と手を画面に入れない。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
         screen("mv_ribbon_k4b", "④-2 一枚絵：足音に気づいて振り返る（終わり）",
                "Keep everything the same as the attached first picture: same place, same framing, same lighting, same "
-               "outfit and hair, framed from the waist up with no legs in the picture. Only change: she has turned her "
-               "head and shoulders to look back over her shoulder "
-               "straight at the viewer, cyan eyes wide open in surprise, lips slightly parted. A few strands of hair "
-               "are blown across her cheek.",
+               "outfit and hair, framed from the chest up with no legs, knees or hands in the picture. Only change: "
+               "she has turned her head and shoulders to look back over her shoulder straight at the viewer, cyan "
+               "eyes wide open in surprise, lips slightly parted. A few strands of hair are blown across her cheek. "
+               "The small, muted violet ribbon bow stays clearly visible in her hair.",
                kind="cg", attach="④-1 の絵 ＋ りぼんの立ち絵（ribbon_surprised）",
                note="4カット目の「終わりのコマ」。④-1 と同じチャットで続けて頼む。ファイル名：Art/Source/movie/ribbon_found/k4b.png"),
         screen("mv_ribbon_v1", "① 動画：駆け上がる足（約3秒）",
