@@ -22,6 +22,36 @@ def c(name):
 
 # 一枚絵ごとの「貼る絵」。prompts_data.py の attach と同じもので、プロンプトに出てくる順（first / second attached image の順）。
 # 主人公とあきは、プロンプトの文で描き方を書いてあるので貼らない
+# 彼女ごとの5枚（2026-12-19 本人が選んだ）。序盤・夏祭り・海・デートの小さいイベント・クライマックス。表のいちばん上に出す
+HEROINE_CG = {
+    "cg_ribbon_neighbor": [c("ribbon_normal")],
+    "cg_ribbon_festival": [c("ribbon_normal")],
+    "cg_ribbon_beach": [c("ribbon_swim_normal")],
+    "cg_ribbon_movie": [c("ribbon_eyesclosed")],
+    "cg_ribbon_number1": [c("ribbon_smile")],
+    "cg_nana_courtyard": [c("nana_hospital_smile")],
+    "cg_nana_festival": [c("nana_smile")],
+    "cg_nana_beach": [c("nana_swim_smile")],
+    "cg_nana_couple": [c("nana_hospital_tearsmile")],
+    "cg_nana_maid": [c("nana_maid_smile"), c("mea_smile")],
+    "cg_mea_beach": [c("mea_swim_smile")],
+    "cg_mea_festival": [c("mea_casual_smile")],
+    "cg_mea_suzu": [c("mea_casual_smile"), c("suzu_normal"), c("shal_smile")],
+    "cg_mea_discharge": [c("mea_casual_smile")],
+    "cg_mea_cheki": [c("mea_smile")],
+    "cg_inoue_beach": [c("inoue_swim_normal")],
+    "cg_inoue_festival": [c("inoue_normal")],
+    "cg_inoue_towel": [c("inoue_blush")],
+    "cg_inoue_aan": [c("inoue_blush")],
+    "cg_inoue_confess": [c("inoue_noglasses"), c("inoue_shy")],
+    "cg_rui_goods": [c("rui_surprised"), c("otaku_angry")],
+    "cg_rui_festival": [c("rui_smile")],
+    "cg_run_beach": [c("run_swim_smile")],
+    "cg_rui_outside": [c("rui_sad")],
+    "cg_rui_cap": [c("rui_smile")],
+}
+
+# ほかのイベントCG（男友だち・大会・宇宙人などは、本人があとで選び直す）
 CG = {
     "cg_wafu_meet": [c("wafuwafu_normal"), c("girl_normal")],
     "cg_run_reveal": [c("run_surprised"), c("rui_surprised")],
@@ -33,14 +63,9 @@ CG = {
     "cg_alien": [c("alien_normal"), c("koyama_sad")],
     "cg_champion_cup": [c("champion_normal")],
     "cg_prince_entrance": [c("prince_normal")],
-    "cg_inoue_finals": [c("inoue_noglasses")],
-    "cg_inoue_confess": [c("inoue_noglasses"), c("inoue_shy")],
-    "cg_ribbon_number1": [c("ribbon_smile")],
-    "cg_nana_couple": [c("nana_hospital_tearsmile")],
-    "cg_mea_rescue": [c("mea_surprised"), c("master_smile"), c("suzu_normal")],
     "cg_end_true": [c("wafuwafu_happy"), c("girl_happy")],
 }
-# cg_run_private_live（引退ライブ）は、映像の仕事表（movie_jobs.md の run_live / k3）で作る
+# 映像の中で作るもの（movie_jobs.md）：cg_run_private_live（引退ライブ k3）・cg_inoue_finals（決勝の井上 k4）・cg_mea_rescue（屋敷 k4）
 
 # 背景（2026-12-17 海のデートで足した分）。CG のあとに同じ表で作る。refs は先に作る背景の out でもよい
 BG = {
@@ -58,12 +83,12 @@ def all_screens():
 def main():
     screens = {s["key"]: s for s in all_screens()}
     jobs = []
-    for key, refs in CG.items():
+    for key, refs in list(HEROINE_CG.items()) + list(CG.items()):
         s = screens[key]
         for p in refs:
             if not (ROOT / p).exists():
                 raise SystemExit("見つからない: " + p)
-        jobs.append({"id": key, "title": s["title"], "refs": refs,
+        jobs.append({"id": key, "group": "heroine" if key in HEROINE_CG else "other", "title": s["title"], "refs": refs,
                      "out": "Art/Source/backgrounds/" + key + ".png", "prompt": pd.screen_prompt(s)})
     outs = {j["out"] for j in jobs}
     bgs = {k: (label, text) for label, k, text, note in pd.BACKGROUNDS}
@@ -75,7 +100,7 @@ def main():
         full = text if text.startswith("Turn this") else pd.BG_STYLE + " " + text
         out = "Art/Source/backgrounds/" + key + ".png"
         outs.add(out)
-        jobs.append({"id": key, "title": "背景：" + label, "refs": refs, "out": out, "prompt": full})
+        jobs.append({"id": key, "group": "bg", "title": "背景：" + label, "refs": refs, "out": out, "prompt": full})
     (ROOT / "DevTools/ArtPrompts/cg_jobs.json").write_text(
         json.dumps(jobs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -95,11 +120,18 @@ def main():
         "- 絵の中に字・ロゴを入れない（看板・うちわ・テレビの画面も、形だけ）",
         "- 全部できたら止まって、本人に見せる。できた絵は本人がダウンロードできるようにする。ゲームへの取り込みはしない",
         "- `Assets/Scripts/Game/` とデータのファイルは触らない。git の commit と push はしない",
-        "- 引退ライブ（cg_run_private_live）は、映像の仕事表（`movie_jobs.md` の run_live / k3）で作る",
+        "- 引退ライブ（cg_run_private_live）・決勝の井上（cg_inoue_finals）・屋敷の窓（cg_mea_rescue）は、映像の仕事表（`movie_jobs.md`）で作る",
+        "- 表は3つに分かれている：「彼女のCG」「ほかのCG」「背景」。頼まれた分だけ作る",
         "- 最後の「背景：」の絵は人物なし。`refs` に前の背景の out があるときは、その絵ができてから貼って作る（同じ浜に見えるように）",
         "",
     ]
+    heads = {"heroine": "# 彼女のCG（1人5枚。2026-12-19 本人が選んだ）", "other": "# ほかのCG（男友だち・大会・宇宙人などは、あとで選び直す）",
+             "bg": "# 背景"}
+    group = None
     for j in jobs:
+        if j["group"] != group:
+            group = j["group"]
+            lines += [heads[group], ""]
         lines += ["## " + j["id"] + "：" + j["title"], "",
                   "- refs: " + ("、".join("`" + r + "`" for r in j["refs"]) or "なし"),
                   "- out: `" + j["out"] + "`", "", "```", j["prompt"], "```", ""]

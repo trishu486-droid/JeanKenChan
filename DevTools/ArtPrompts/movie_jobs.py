@@ -16,10 +16,24 @@ CH = "Assets/Art/Characters/"
 BG = "Assets/Art/Backgrounds/"
 PLAYER = CH + "player/player_normal.png"
 REPO = "trishu486-droid/JeanKenChan"
-BRANCH = "claude/project-thread-6ydaxc"
+BRANCH = "claude/project-thread-t0a6ps"
 
-# 一枚絵ごとの「貼る絵」と「できた絵の置き場所」。refs の中の k〜 は、先に作った一枚絵
+# 一枚絵ごとの「貼る絵」と「できた絵の置き場所」。refs の中の k〜 は、先に作った一枚絵（上から順に作る）
+# 2026-12-19 本人が決めた映像：りぼん＝河川敷、なーちゃん＝病室の前、めあ＝屋敷の門の前のすず、井上＝決勝の相手は井上、るい＝引退ライブ
 MOVIES = {
+    "mea_rescue": {
+        "mv_mea_k1": [BG + "mansion.png", CH + "master/master_smile.png", CH + "suzu/suzu_normal.png", PLAYER],
+        "mv_mea_k2": [PLAYER],
+        "cg_mea_rescue": [CH + "mea/mea_surprised.png", CH + "master/master_smile.png", CH + "suzu/suzu_normal.png"],
+        "mv_mea_k3": ["k4"],
+    },
+    "inoue_finals": {
+        "mv_inoue_k1": [],
+        "mv_inoue_k2": [CH + "inoue/inoue_noglasses.png"],
+        "mv_inoue_k3a": [CH + "inoue/inoue_normal.png"],
+        "mv_inoue_k3b": ["k3a", CH + "inoue/inoue_noglasses.png"],
+        "cg_inoue_finals": [CH + "inoue/inoue_noglasses.png"],
+    },
     "run_live": {
         "mv_rui_k1": [BG + "live_house.png", PLAYER],
         "mv_rui_k2a": [CH + "run/run_normal.png"],
@@ -41,7 +55,7 @@ MOVIES = {
         "mv_nana_k3": ["k1", PLAYER],
     },
 }
-OUT_NAME = {"cg_run_private_live": "k3"}
+OUT_NAME = {"cg_run_private_live": "k3", "cg_mea_rescue": "k4", "cg_inoue_finals": "k4"}
 
 
 def all_screens():
@@ -95,7 +109,7 @@ def main():
     lines += ["# 動画（一枚絵が全部できてから。音は付けない）", ""]
     for movie in MOVIES:
         vids = [sc for k, sc in screens.items() if sc["kind"] == "art" and "_v" in k
-                and k.startswith("mv_" + {"run_live": "rui", "ribbon_found": "ribbon", "nana_hospital": "nana"}[movie] + "_v")]
+                and k.startswith("mv_" + {"run_live": "rui", "ribbon_found": "ribbon", "nana_hospital": "nana", "mea_rescue": "mea", "inoue_finals": "inoue"}[movie] + "_v")]
         for sc in vids:
             lines += ["## " + movie + " / " + sc["key"].rsplit("_", 1)[1] + "：" + sc["title"], "",
                       "使う一枚絵：" + (sc["attach"] or ""), "", "```", sc["body"], "```", ""]

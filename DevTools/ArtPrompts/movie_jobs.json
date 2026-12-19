@@ -1,5 +1,99 @@
 [
   {
+    "movie": "mea_rescue",
+    "id": "k1",
+    "title": "① 一枚絵：玄関でご主人様がすずに夢中（引き）",
+    "refs": [
+      "Assets/Art/Backgrounds/mansion.png",
+      "Assets/Art/Characters/master/master_smile.png",
+      "Assets/Art/Characters/suzu/suzu_normal.png",
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/mea_rescue/k1.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep the same place as the attached background picture: the gate and front garden of a grand Western-style mansion on a hill at night, moonlight and warm light from the windows. By the open front door, the aristocratic young man from the second attached image kneels on the stone path hugging the scruffy gray miniature schnauzer from the third attached image in pure bliss, eyes closed, rubbing his cheek against its face; the dog looks deadpan. In the dark foreground, the hero from the fourth attached image crouches behind a trimmed hedge, seen from behind, about to slip away toward the side of the house. A little funny and tense."
+  },
+  {
+    "movie": "mea_rescue",
+    "id": "k2",
+    "title": "② 一枚絵：塀を越える手（寄り）",
+    "refs": [
+      "Assets/Art/Characters/player/player_normal.png"
+    ],
+    "out": "Art/Source/movie/mea_rescue/k2.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nNight, a close shot from below of the hero's hands and forearms gripping the top of a tall stone wall covered with ivy, one sneaker pushing against the wall, as he pulls himself up. Only his arms, shoulders and the back of his head (jet-black hair) are visible; his face is not. Above the wall, out of focus, a lit second-floor window of a mansion glows warm. Moonlight, blue night tones. Urgent and breathless."
+  },
+  {
+    "movie": "mea_rescue",
+    "id": "k4",
+    "title": "屋敷の窓から連れ出す（めあ）",
+    "refs": [
+      "Assets/Art/Characters/mea/mea_surprised.png",
+      "Assets/Art/Characters/master/master_smile.png",
+      "Assets/Art/Characters/suzu/suzu_normal.png"
+    ],
+    "out": "Art/Source/movie/mea_rescue/k4.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nNight at a grand Western-style mansion on a hill. In the foreground, the hero has climbed up to a lit second-floor window and holds out his hand; the young woman from the first attached image, in her maid outfit, leans out of the window and grabs it, eyes wide and teary. Far below, by the open front door, the aristocratic young man from the second attached image kneels hugging a scruffy gray miniature schnauzer (the dog from the third attached image) in pure bliss, not noticing anything. Moonlight and warm window light, a little funny and very romantic."
+  },
+  {
+    "movie": "mea_rescue",
+    "id": "k3",
+    "title": "③ 一枚絵：明かりのついた窓（始まり）",
+    "refs": [
+      "Art/Source/movie/mea_rescue/k4.png"
+    ],
+    "out": "Art/Source/movie/mea_rescue/k3.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached picture: same place, same framing, same lighting, same people far below by the door. Only changes: the second-floor window is still closed, with a pale curtain glowing warm and the soft shadow of a young woman with twin tails behind it; nobody leans out. The hero has just reached the window and lifts one hand to knock on the glass."
+  },
+  {
+    "movie": "inoue_finals",
+    "id": "k1",
+    "title": "① 一枚絵：満員のアリーナ（引き）",
+    "refs": [],
+    "out": "Art/Source/movie/inoue_finals/k1.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA huge tournament arena just before the final match, seen from high above the crowd. Every seat is full; the audience waves pink paper fans (uchiwa) showing only hearts and abstract shapes, and glow sticks. Spotlights sweep through light stage smoke toward an empty, brightly lit square stage in the center, with a dark entrance tunnel at the far end of a long runway. Nobody is on the stage yet. Electric, expectant atmosphere."
+  },
+  {
+    "movie": "inoue_finals",
+    "id": "k2",
+    "title": "② 一枚絵：通路の奥の人影（逆光）",
+    "refs": [
+      "Assets/Art/Characters/inoue/inoue_noglasses.png"
+    ],
+    "out": "Art/Source/movie/inoue_finals/k2.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nThe dark entrance tunnel at the end of the runway in a huge tournament arena, seen from the stage. Blinding white backlight floods in from behind, and light smoke drifts in the beam. In the middle of the tunnel stands the young woman from the attached image as an almost black silhouette: her bob haircut and slim shape are recognizable, one hand hanging at her side holding a pair of glasses. Her face cannot be seen. Dramatic and mysterious."
+  },
+  {
+    "movie": "inoue_finals",
+    "id": "k3a",
+    "title": "③-1 一枚絵：メガネに手をかける（寄り・始まり）",
+    "refs": [
+      "Assets/Art/Characters/inoue/inoue_normal.png"
+    ],
+    "out": "Art/Source/movie/inoue_finals/k3a.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA close-up of the young woman from the attached image at the foot of the stage steps in a huge arena, spotlights behind her and the crowd a soft blur of pink light. She wears her black-rimmed glasses, eyes lowered, and has just put her fingers on the frame to take them off. Her mouth is closed. Calm and tense."
+  },
+  {
+    "movie": "inoue_finals",
+    "id": "k3b",
+    "title": "③-2 一枚絵：メガネを外して顔を上げる（寄り・終わり）",
+    "refs": [
+      "Art/Source/movie/inoue_finals/k3a.png",
+      "Assets/Art/Characters/inoue/inoue_noglasses.png"
+    ],
+    "out": "Art/Source/movie/inoue_finals/k3b.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nKeep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has taken off the black-rimmed glasses and holds them folded down in one hand, and she has raised her eyes to look straight at the viewer, calm and fierce. Her mouth is closed. A few strands of hair are lifted by the air from the stage fans."
+  },
+  {
+    "movie": "inoue_finals",
+    "id": "k4",
+    "title": "決勝の相手は井上",
+    "refs": [
+      "Assets/Art/Characters/inoue/inoue_noglasses.png"
+    ],
+    "out": "Art/Source/movie/inoue_finals/k4.png",
+    "prompt": "A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.\n\nA huge tournament arena under blinding spotlights, the crowd a blur of light and pink paper fans behind. The young woman from the attached image walks up the steps onto the final stage without her glasses, holding them folded in one hand, her eyes fixed on the viewer, calm and fierce. Light glints off the glasses' lenses. Her hair moves slightly in the air from the stage fans."
+  },
+  {
     "movie": "run_live",
     "id": "k1",
     "title": "① 一枚絵：暗い客席、ペンライトを1本持って（引き）",

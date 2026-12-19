@@ -5,12 +5,144 @@
 1枚ごとのコードの枠を、そのまま Dots などの AI に貼る。参考の絵は GitHub のパスで書いてあるので、絵を貼らなくてよい。
 `Art/Source/movie/...` の参考の絵は、前の行で作った絵。リポジトリに無いときは、その絵だけ貼る。
 
+## mea_rescue / k1：① 一枚絵：玄関でご主人様がすずに夢中（引き）
+
+保存先：`Art/Source/movie/mea_rescue/k1.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Backgrounds/mansion.png
+2. Assets/Art/Characters/master/master_smile.png
+3. Assets/Art/Characters/suzu/suzu_normal.png
+4. Assets/Art/Characters/player/player_normal.png
+Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep the same place as the attached background picture: the gate and front garden of a grand Western-style mansion on a hill at night, moonlight and warm light from the windows. By the open front door, the aristocratic young man from the second attached image kneels on the stone path hugging the scruffy gray miniature schnauzer from the third attached image in pure bliss, eyes closed, rubbing his cheek against its face; the dog looks deadpan. In the dark foreground, the hero from the fourth attached image crouches behind a trimmed hedge, seen from behind, about to slip away toward the side of the house. A little funny and tense.
+```
+
+## mea_rescue / k2：② 一枚絵：塀を越える手（寄り）
+
+保存先：`Art/Source/movie/mea_rescue/k2.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/player/player_normal.png
+Give me the finished image as a 16:9 PNG named k2.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Night, a close shot from below of the hero's hands and forearms gripping the top of a tall stone wall covered with ivy, one sneaker pushing against the wall, as he pulls himself up. Only his arms, shoulders and the back of his head (jet-black hair) are visible; his face is not. Above the wall, out of focus, a lit second-floor window of a mansion glows warm. Moonlight, blue night tones. Urgent and breathless.
+```
+
+## mea_rescue / k4：屋敷の窓から連れ出す（めあ）
+
+保存先：`Art/Source/movie/mea_rescue/k4.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/mea/mea_surprised.png
+2. Assets/Art/Characters/master/master_smile.png
+3. Assets/Art/Characters/suzu/suzu_normal.png
+Give me the finished image as a 16:9 PNG named k4.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Night at a grand Western-style mansion on a hill. In the foreground, the hero has climbed up to a lit second-floor window and holds out his hand; the young woman from the first attached image, in her maid outfit, leans out of the window and grabs it, eyes wide and teary. Far below, by the open front door, the aristocratic young man from the second attached image kneels hugging a scruffy gray miniature schnauzer (the dog from the third attached image) in pure bliss, not noticing anything. Moonlight and warm window light, a little funny and very romantic.
+```
+
+## mea_rescue / k3：③ 一枚絵：明かりのついた窓（始まり）
+
+保存先：`Art/Source/movie/mea_rescue/k3.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/mea_rescue/k4.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached picture: same place, same framing, same lighting, same people far below by the door. Only changes: the second-floor window is still closed, with a pale curtain glowing warm and the soft shadow of a young woman with twin tails behind it; nobody leans out. The hero has just reached the window and lifts one hand to knock on the glass.
+```
+
+## inoue_finals / k1：① 一枚絵：満員のアリーナ（引き）
+
+保存先：`Art/Source/movie/inoue_finals/k1.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+
+Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A huge tournament arena just before the final match, seen from high above the crowd. Every seat is full; the audience waves pink paper fans (uchiwa) showing only hearts and abstract shapes, and glow sticks. Spotlights sweep through light stage smoke toward an empty, brightly lit square stage in the center, with a dark entrance tunnel at the far end of a long runway. Nobody is on the stage yet. Electric, expectant atmosphere.
+```
+
+## inoue_finals / k2：② 一枚絵：通路の奥の人影（逆光）
+
+保存先：`Art/Source/movie/inoue_finals/k2.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/inoue/inoue_noglasses.png
+Give me the finished image as a 16:9 PNG named k2.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+The dark entrance tunnel at the end of the runway in a huge tournament arena, seen from the stage. Blinding white backlight floods in from behind, and light smoke drifts in the beam. In the middle of the tunnel stands the young woman from the attached image as an almost black silhouette: her bob haircut and slim shape are recognizable, one hand hanging at her side holding a pair of glasses. Her face cannot be seen. Dramatic and mysterious.
+```
+
+## inoue_finals / k3a：③-1 一枚絵：メガネに手をかける（寄り・始まり）
+
+保存先：`Art/Source/movie/inoue_finals/k3a.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/inoue/inoue_normal.png
+Give me the finished image as a 16:9 PNG named k3a.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A close-up of the young woman from the attached image at the foot of the stage steps in a huge arena, spotlights behind her and the crowd a soft blur of pink light. She wears her black-rimmed glasses, eyes lowered, and has just put her fingers on the frame to take them off. Her mouth is closed. Calm and tense.
+```
+
+## inoue_finals / k3b：③-2 一枚絵：メガネを外して顔を上げる（寄り・終わり）
+
+保存先：`Art/Source/movie/inoue_finals/k3b.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Art/Source/movie/inoue_finals/k3a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
+2. Assets/Art/Characters/inoue/inoue_noglasses.png
+Give me the finished image as a 16:9 PNG named k3b.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+Keep everything the same as the attached first picture: same place, same framing, same lighting, same outfit and hair. Only change: she has taken off the black-rimmed glasses and holds them folded down in one hand, and she has raised her eyes to look straight at the viewer, calm and fierce. Her mouth is closed. A few strands of hair are lifted by the air from the stage fans.
+```
+
+## inoue_finals / k4：決勝の相手は井上
+
+保存先：`Art/Source/movie/inoue_finals/k4.png`
+
+```
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+1. Assets/Art/Characters/inoue/inoue_noglasses.png
+Give me the finished image as a 16:9 PNG named k4.png. Do not change anything in the repository.
+
+A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy shirt over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen.
+
+A huge tournament arena under blinding spotlights, the crowd a blur of light and pink paper fans behind. The young woman from the attached image walks up the steps onto the final stage without her glasses, holding them folded in one hand, her eyes fixed on the viewer, calm and fierce. Light glints off the glasses' lenses. Her hair moves slightly in the air from the stage fans.
+```
+
 ## run_live / k1：① 一枚絵：暗い客席、ペンライトを1本持って（引き）
 
 保存先：`Art/Source/movie/run_live/k1.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Backgrounds/live_house.png
 2. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in the repository.
@@ -25,7 +157,7 @@ Keep the same place as the attached background picture, but make it feel small a
 保存先：`Art/Source/movie/run_live/k2a.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/run/run_normal.png
 Give me the finished image as a 16:9 PNG named k2a.png. Do not change anything in the repository.
 
@@ -39,7 +171,7 @@ A close-up from the front, slightly low, of the idol from the attached image on 
 保存先：`Art/Source/movie/run_live/k2b.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Art/Source/movie/run_live/k2a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
 2. Assets/Art/Characters/run/run_normal.png
 Give me the finished image as a 16:9 PNG named k2b.png. Do not change anything in the repository.
@@ -54,7 +186,7 @@ Keep everything the same as the attached first picture: same framing, same face,
 保存先：`Art/Source/movie/run_live/k3.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/run/run_normal.png
 2. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in the repository.
@@ -69,7 +201,7 @@ A small, cozy underground live house for about fifty people, empty except for tw
 保存先：`Art/Source/movie/run_live/k4.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Art/Source/movie/run_live/k3.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
 Give me the finished image as a 16:9 PNG named k4.png. Do not change anything in the repository.
 
@@ -83,7 +215,7 @@ Keep everything the same as the attached picture: same place, same framing, same
 保存先：`Art/Source/movie/ribbon_found/k1.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in the repository.
 
@@ -97,7 +229,7 @@ Night, a concrete staircase going up a grassy river embankment in a Japanese cit
 保存先：`Art/Source/movie/ribbon_found/k2.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Backgrounds/riverbank_night.png
 2. Assets/Art/Characters/ribbon/ribbon_surprised.png
 3. Assets/Art/Characters/player/player_normal.png
@@ -113,7 +245,7 @@ Keep the same place and the same night sky as the attached background picture: t
 保存先：`Art/Source/movie/ribbon_found/k3.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/ribbon/ribbon_surprised.png
 Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in the repository.
 
@@ -127,7 +259,7 @@ A close-up at night of the right hand of the young woman from the attached image
 保存先：`Art/Source/movie/ribbon_found/k4a.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/ribbon/ribbon_surprised.png
 2. Assets/Art/Backgrounds/riverbank_night.png
 Give me the finished image as a 16:9 PNG named k4a.png. Do not change anything in the repository.
@@ -142,7 +274,7 @@ Night on a grassy river embankment, the river and the city lights across it glow
 保存先：`Art/Source/movie/ribbon_found/k4b.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Art/Source/movie/ribbon_found/k4a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
 2. Assets/Art/Characters/ribbon/ribbon_surprised.png
 Give me the finished image as a 16:9 PNG named k4b.png. Do not change anything in the repository.
@@ -157,7 +289,7 @@ Keep everything the same as the attached first picture: same place, same framing
 保存先：`Art/Source/movie/nana_hospital/k1.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Backgrounds/hospital_room.png
 Give me the finished image as a 16:9 PNG named k1.png. Do not change anything in the repository.
 
@@ -171,7 +303,7 @@ Keep the same hospital as the attached picture: the same bright, clean, modern s
 保存先：`Art/Source/movie/nana_hospital/k2a.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k2a.png. Do not change anything in the repository.
 
@@ -185,7 +317,7 @@ A close-up from the side of the hero's right hand raised to knock on the light-c
 保存先：`Art/Source/movie/nana_hospital/k2b.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Art/Source/movie/nana_hospital/k2a.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
 Give me the finished image as a 16:9 PNG named k2b.png. Do not change anything in the repository.
 
@@ -199,7 +331,7 @@ Keep everything the same as the attached first picture: same door, same framing,
 保存先：`Art/Source/movie/nana_hospital/k3.png`
 
 ```
-Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-6ydaxc. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
+Make one image. Reference images are in the GitHub repository trishu486-droid/JeanKenChan, branch claude/project-thread-t0a6ps. The image files are stored with Git LFS, so fetch the real files (git lfs pull), not the small pointer files. Use these files as the attached images, in this order ("the attached image" means number 1, "the second attached image" means number 2, and so on):
 1. Art/Source/movie/nana_hospital/k1.png (the picture you made in the earlier step; if it is not in the repository, I will attach it)
 2. Assets/Art/Characters/player/player_normal.png
 Give me the finished image as a 16:9 PNG named k3.png. Do not change anything in the repository.
@@ -210,6 +342,62 @@ Keep the same corridor as the attached picture. A wider shot from a little down 
 ```
 
 # 動画（一枚絵が全部できてから。音は付けない）
+
+## mea_rescue / v1：① 動画：すずに夢中のご主人様（約4秒）
+
+使う一枚絵：始まりのコマ：①（k1）
+
+```
+The aristocratic man keeps hugging and petting the dog, rubbing his cheek against its face in bliss; the dog puffs out its cheeks once with a deadpan look. In the foreground, the hero quietly rises from behind the hedge and slips out of the picture to the side. Slow camera drift. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
+```
+
+## mea_rescue / v2：② 動画：塀を越える（約3秒）
+
+使う一枚絵：始まりのコマ：②（k2）
+
+```
+Handheld-feeling camera from below as the hero pulls himself up over the stone wall, his sneaker scraping the ivy, a few leaves falling. The lit window above stays out of focus. His face is never shown. No text, no subtitles, no added characters. About 3 seconds.
+```
+
+## mea_rescue / v3：③ 動画：窓が開いて、手をつかむ（約5秒）
+
+使う一枚絵：始まりのコマ：③（k3）・終わりのコマ：④（cg_mea_rescue）
+
+```
+The hero knocks lightly on the glass. The curtain is pulled aside, the window opens, and the young woman in the maid outfit leans out, eyes wide and teary, and grabs his outstretched hand. Far below, the man by the door keeps hugging the dog and notices nothing. Keep her face, hair and outfit exactly as in the pictures. Smooth, cinematic motion. The last frame must be exactly the same as the end picture. No text, no subtitles, no talking. About 5 seconds.
+```
+
+## inoue_finals / v1：① 動画：アリーナ（約4秒）
+
+使う一枚絵：始まりのコマ：①（k1）
+
+```
+Slow, smooth camera move forward and slightly down over the crowd toward the empty center stage. The spotlights sweep across the arena, the crowd waves pink paper fans and glow sticks, light stage smoke drifts, a little gold confetti falls. Nobody walks onto the stage. Keep the anime art style of the picture. No text, no subtitles, no people talking, no added characters. About 4 seconds.
+```
+
+## inoue_finals / v2：② 動画：通路から歩いてくる人影（約4秒）
+
+使う一枚絵：始まりのコマ：②（k2）
+
+```
+The camera stays still. The silhouette slowly walks forward out of the blinding backlight, three or four calm steps toward the camera, the glasses in her hanging hand. The smoke swirls around her legs and the light flickers once. Her face stays in shadow the whole time. Keep the anime art style of the picture. No text, no subtitles, no talking, no added characters. About 4 seconds.
+```
+
+## inoue_finals / v3：③ 動画：メガネを外して、顔を上げる（約4秒）
+
+使う一枚絵：始まりのコマ：③-1（k3a）・終わりのコマ：③-2（k3b）
+
+```
+She slowly takes off her black-rimmed glasses with one hand, lowers them to her side, and raises her eyes to look straight into the camera. Her hair sways gently in the air from the stage fans; the spotlights behind her shift slightly. Her mouth stays closed: she does not speak. Keep her face, hair and outfit exactly as in the pictures. Smooth, slow, cinematic motion. No text, no subtitles, no added characters. About 4 seconds.
+```
+
+## inoue_finals / v4：④ 動画：にらみ合い（約3秒）
+
+使う一枚絵：始まりのコマ・終わりのコマ：どちらも④（cg_inoue_finals）
+
+```
+Almost a still shot. She stands still and keeps staring at the camera, calm and fierce, mouth closed. Only small movements: her hair and clothes move slightly in the air, a spotlight flares across the lens, the crowd's lights twinkle in the blurred background, and the light glints on the glasses in her hand. The last frame must be exactly the same as the picture. No text, no subtitles, no talking. About 3 seconds.
+```
 
 ## run_live / v1：① 動画：暗い客席、ペンライトが点く（約4秒）
 
