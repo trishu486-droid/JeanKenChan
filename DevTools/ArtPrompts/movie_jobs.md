@@ -385,7 +385,36 @@ A breathtaking key frame from a high-budget theatrical anime film, used as an ev
 Keep the same corridor as the attached picture. A wider shot from a little down the corridor: the hero stands still in front of the closed sliding door, seen from the side, head bowed, his eyes hidden by his bangs, one hand hanging at his side. He stands in the shadow between the stripes of sunlight. The corridor is empty and very quiet.
 ```
 
-# 動画（一枚絵が全部できてから。音は付けない）
+# 紙芝居（一枚絵が全部できてから、つないで映像にする）
+
+動画のAIは使わない。一枚絵をズーム・パン・フェードでつないで、1本の映像にする。
+
+決まり：
+
+- 1920x1080、30fps、H.264 の mp4。音は付けない（音はゲームで入れる）
+- 一枚絵は 16:9 のまま使い、黒い帯や切れ目を出さない。ズームは必ず 100% 以上（絵の外が見えないように）
+- 動きはゆっくり、なめらかに（ffmpeg の zoompan を使うなら、先に絵を 4 倍に大きくしてから動かし、最後に 1920x1080 に縮める。そうしないと画面がガタガタする）
+- 動きの始めと終わりは、ふわっと（ease-in-out）。急に止まったり、急に動き出したりしない
+- 「フェード」は前の絵と次の絵を重ねて入れかえる（クロスフェード）。「カット」はすぐ切りかえる。「白フラッシュ」は一瞬だけ白くして切りかえる
+- 最後の絵は、最後のコマで必ず 100%（絵の全体）・中央にもどして止める。ゲームの会話の画面に、つなぎ目なく戻るため
+- 絵に字・ロゴ・字幕を足さない。色や明るさは変えない（フェードと白フラッシュだけ）
+
+## inoue_finals（約16秒）
+
+保存先：`Art/Source/movie/inoue_finals/inoue_finals.mp4`
+
+| 順 | 絵 | 秒 | 動き | 次へのつなぎ |
+|---|---|---|---|---|
+| 1 | `Art/Source/movie/inoue_finals/k1a.png` | 2.5 | 100% → 108%。舞台の真ん中に向かって、ゆっくり寄る | フェード 0.8 秒 |
+| 2 | `Art/Source/movie/inoue_finals/k1b.png` | 2.0 | 108% → 114%。奥の通路の光に向かって、さらに寄る | 白フラッシュ 0.2 秒 |
+| 3 | `Art/Source/movie/inoue_finals/k2a.png` | 2.0 | 100% → 104%。真ん中の人影に向かって、ほんの少し寄る | フェード 1.0 秒 |
+| 4 | `Art/Source/movie/inoue_finals/k2b.png` | 2.0 | 104% → 110%。人影に向かって寄る（近づいてくるように見せる） | カット |
+| 5 | `Art/Source/movie/inoue_finals/k3a.png` | 1.5 | 100% → 102%。ほとんど止まったまま | フェード 0.4 秒 |
+| 6 | `Art/Source/movie/inoue_finals/k3b.png` | 2.0 | 102% → 108%。目に向かって、ゆっくり寄る | 白フラッシュ 0.2 秒 |
+| 7 | `Art/Source/movie/inoue_finals/k4a.png` | 1.0 | 106% → 104%。少しだけ引く | フェード 0.5 秒 |
+| 8 | `Art/Source/movie/inoue_finals/k4b.png` | 3.0 | 104% → 100%。ゆっくり引いて、最後は絵の全体で 0.8 秒止める | （終わり） |
+
+# 動画のAIのプロンプト（今は使わない。紙芝居にした。2026-12-19）
 
 ## mea_rescue / v1：① 動画：すずに夢中のご主人様（約4秒）
 
