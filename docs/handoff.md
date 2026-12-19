@@ -991,6 +991,15 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 会話：32本に `background: "cg_..."` を入れた（CGの場面が終わるところで元の背景に戻す）。なーちゃんの海は入院の前と後の2本で同じ絵
 - 確かめてほしいこと：CGの場面で立ち絵が重ならないこと、CGの前後の切り替え（フェード）が自然なこと。とくに `dlg_date_inoue_47`（ダッシュでCGに入る）、`dlg_festival_*`（たぬきゲームの前に夏祭りの背景に戻る）、`dlg_mea_cheki_lose`
 
+
+### 80. 決勝前夜のUFOの映像と、なーちゃんの病室の3枚を会話に入れた（2026-12-19。クラウド側。データと Core はできた。**映像を流す画面は PC 側**）
+- 素材は Codex の確定版（2dff952・158136f）。movie_jobs.md の古い演出ではなく、こちらを使う
+- **UFO の映像**：`Assets/StreamingAssets/Movies/alien_invasion.mp4`（13秒・音なし・1920x1080。元は `Art/Source/movie/alien_invasion/`）。`dlg_alien_invasion` の最初に `{"id": "a0", "movie": "alien_invasion"}` を足した。流れは、峠で小山に勝つ → `dlg_touge_koyama_win`（「降りてくるぞ」と連れの一言）→ 宇宙人のバトル（`winFollowUpBattle`）の前の会話の頭で映像 → 「なんだ、あれ」から今までどおり。宇宙人の会話・分岐は変えていない
+- **新しい仕組み**（data-format.md の `movie`）：Core の `DialogueNode.Movie`・`HasMovie`・`DialogueNode.MoviePath(id)`（"Movies/<id>.mp4"）。読み込みで、ほかの項目と一緒に書いたらエラー。テスト `会話で流す映像は_StreamingAssetsのMoviesにそろっている`
+- **画面でしてほしいこと**（`Game/Dialogue`）：`node.HasMovie` のノードに来たら、会話の窓を隠して VideoPlayer で `Application.streamingAssetsPath + "/" + DialogueNode.MoviePath(node.Movie)` を全画面で流す。終わったら、または決定キー・クリックで、次のノードへ（timePass と同じ進め方）。曲は止めない。最初の1フレームが出るまで黒にしておく
+- **なーちゃんの病室**（`dlg_nana_hospital`。見舞いに行くルート）：h6「この部屋か」＝半開きのドア（`cg_nana_door`）→ h7 医者の声＝壁にもたれて聞く主人公（`cg_nana_wall`）→ h8b「……そう、ですよね」＝病室のなーちゃんと廊下の主人公の正面（`cg_nana_corridor`）→ h10「え。……来たんだ」で病室（`hospital_room`）に戻る。3枚とも静止画で、`cg_` なので立ち絵は出ない（79 と同じ）。セリフと明かす順番は変えていない
+- PC でやること：`cg_nana_door`・`cg_nana_wall`・`cg_nana_corridor` の .meta と ArtLibrary への登録（79 の31枚と一緒に）、`alien_invasion.mp4` の .meta、映像を流す画面
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

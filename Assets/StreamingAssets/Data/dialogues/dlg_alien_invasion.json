@@ -2,6 +2,10 @@
   "id": "dlg_alien_invasion",
   "nodes": [
     {
+      "id": "a0",
+      "movie": "alien_invasion"
+    },
+    {
       "id": "a1",
       "speaker": "player",
       "text": "なんだ、あれ。腕が3本、輪になってる。星見電機のロゴと、同じ形だ。",

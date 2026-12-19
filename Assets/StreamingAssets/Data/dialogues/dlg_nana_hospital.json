@@ -93,13 +93,14 @@
       "id": "h6",
       "speaker": "player",
       "text": "この部屋か。中から、声がする。",
-      "background": "hospital_room",
-      "transition": "dash"
+      "transition": "dash",
+      "background": "cg_nana_door"
     },
     {
       "id": "h7",
       "speaker": "doctor",
-      "text": "検査の結果は、変わりませんでした。半年。次の夏までは、難しいでしょう。"
+      "text": "検査の結果は、変わりませんでした。半年。次の夏までは、難しいでしょう。",
+      "background": "cg_nana_wall"
     },
     {
       "id": "h8",
@@ -110,7 +111,8 @@
       "id": "h8b",
       "speaker": "nana",
       "text": "……そう、ですよね。",
-      "expression": "hospital_normal"
+      "expression": "hospital_normal",
+      "background": "cg_nana_corridor"
     },
     {
       "id": "h8c",
@@ -122,7 +124,8 @@
       "id": "h10",
       "speaker": "nana",
       "text": "え。……来たんだ。",
-      "expression": "hospital_normal"
+      "expression": "hospital_normal",
+      "background": "hospital_room"
     },
     {
       "id": "h11",

@@ -931,6 +931,14 @@ namespace JeanKenChan.Core.Data
                     throw new DataLoadException("\"minigame\" は選択肢・timePass のノードには書けません。", itemPath + " ノード \"" + nodeId + "\"");
                 }
 
+                var movie = JsonFields.OptionalString(nodeJson, "movie", itemPath);
+                if (movie != null && (choices.Count > 0 || isTimePass || isNotice || minigame != null
+                    || JsonFields.OptionalString(nodeJson, "speaker", itemPath) != null
+                    || !string.IsNullOrEmpty(JsonFields.OptionalString(nodeJson, "text", itemPath))))
+                {
+                    throw new DataLoadException("\"movie\" のノードには speaker・text・notice・choices・timePass・minigame を書けません（映像だけを流す）。", itemPath + " ノード \"" + nodeId + "\"");
+                }
+
                 var jakecchiGuide = JakecchiGuide(nodeJson, itemPath + " ノード \"" + nodeId + "\"");
                 if (jakecchiGuide.Count > 0 && choices.Count > 0)
                 {
@@ -981,6 +989,7 @@ namespace JeanKenChan.Core.Data
                     Music = music,
                     Call = JsonFields.OptionalString(nodeJson, "call", itemPath),
                     Minigame = minigame,
+                    Movie = movie,
                     Next = JsonFields.OptionalString(nodeJson, "next", itemPath),
                     IsEnd = JsonFields.OptionalBool(nodeJson, "end", itemPath),
                     Choices = choices,
