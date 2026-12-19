@@ -142,6 +142,18 @@ namespace JeanKenChan.Core.Dialogue
 
         public bool HasMinigame => !string.IsNullOrEmpty(Minigame);
 
+        /// <summary>
+        /// 映像（2026-12-19）。そのノードに来たら、会話の窓をしまって
+        /// <c>StreamingAssets/Movies/&lt;id&gt;.mp4</c> を全画面で流し、終わったら（決定キーで飛ばしても）次のノードへ進む。
+        /// 音は付いていない映像なので、流れている曲は止めない。speaker・text・notice・choices・timePass・minigame とは一緒に書けない。
+        /// </summary>
+        public string Movie { get; set; }
+
+        public bool HasMovie => !string.IsNullOrEmpty(Movie);
+
+        /// <summary>映像のファイルを置く場所（StreamingAssets から見た道筋）。</summary>
+        public static string MoviePath(string movieId) => "Movies/" + movieId + ".mp4";
+
         public IReadOnlyList<JakecchiGuideStep> JakecchiGuide { get; set; } = Array.Empty<JakecchiGuideStep>();
 
         public bool HasJakecchiGuide => JakecchiGuide != null && JakecchiGuide.Count > 0;
