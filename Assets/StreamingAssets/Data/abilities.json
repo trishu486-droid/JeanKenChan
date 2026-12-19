@@ -249,7 +249,7 @@
   {
     "id": "ab_fullload",
     "name": "フルロード",
-    "description": "バトルが始まると、ほかのチャームの中からランダムに3つが上乗せで発動する（効果の種類はかぶらない）。決勝の井上が持つ。",
+    "description": "ほかのチャームから、ランダムに3つが同時に発動する。",
     "cost": 0,
     "trigger": "randomCharms",
     "amount": 3,

@@ -70,7 +70,7 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 紹介の札に読み込むチャームと上乗せのチャームが出る()
+        public void 紹介の札にはフルロードだけが出る()
         {
             var deck = TestFactory.MainOnlyDeck("e");
             deck.Ability = new AbilityDef { Id = "ab_full", Name = "フルロード", Trigger = AbilityTrigger.RandomCharms, Amount = 3 };
@@ -79,7 +79,7 @@ namespace JeanKenChan.Tests
 
             var card = BattleIntro.ForEnemy(enemy, new EnemyDef { Id = "en_inoue", Name = "井上 一花" });
             Assert.That(card.CharmName, Is.EqualTo("フルロード"));
-            Assert.That(card.BonusCharmNames, Is.EqualTo(new[] { "根性", "背水" }));
+            Assert.That(enemy.BonusCharms.Count, Is.EqualTo(2), "上乗せの3つはバトルが始まってから見せる（Fighter.BonusCharms）");
             Assert.That(card.HidesSpecials, Is.True, "スペシャルは伏せたまま");
         }
 

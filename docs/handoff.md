@@ -968,7 +968,7 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 見た目：**動くデモの「近未来の中継風」**（本人「いい感じかも」）。デモは https://claude.ai/artifact/VBG8ZCb81pX5YS4QHShJ5n （元は `/mnt/project-files/battle-barks/battle_intro_demo.html`。PC 側で見られなければ本人に頼む）。細かいところはまだ本人と詰めている。バトルの画面の「マンガのインク・電脳っぽさは無し」とは別で、紹介だけは中継の映像（ジャケッチの映す立体映像）として近未来に寄せる
 - **データ**（入れた）：`enemies.json` の各相手に `"title"`（二つ名。25人分）。主人公は `characters.json` の `player` に `"battleTitle"`（得意な手 `gu`/`choki`/`pa` ごとと、いちばんが2つ以上のときの `even`）
 - **Core**（入れた。テスト `BattleIntroTests`・`RandomCharmTests`）：`Core/Battle/BattleIntro.cs`
-  - `BattleIntro.ForPlayer(playerFighter, 主人公の名前, characters["player"])` と `BattleIntro.ForEnemy(enemyFighter, enemyDef)` が `IntroCard` を返す（`Name`・`Title`・`Levels`・`BestHand`・`SpecialHands`・`HidesSpecials`・`CharmName`・`BonusCharmNames`・`IsOwnSide`）
+  - `BattleIntro.ForPlayer(playerFighter, 主人公の名前, characters["player"])` と `BattleIntro.ForEnemy(enemyFighter, enemyDef)` が `IntroCard` を返す（`Name`・`Title`・`Levels`・`BestHand`・`SpecialHands`・`HidesSpecials`・`CharmName`・`IsOwnSide`）
   - スペシャルの手は操作する側だけ。相手は `HidesSpecials` が true。チャームは相手のものも出す（今は決勝の井上だけが持つ）。`playAs` のときは、操作するキャラを `ForEnemy(..., ownSide: true)`、相手の主人公を `ForPlayer(..., ownSide: false)` で作る
   - アーツは `fighter.Deck`（手ごとのメインとサブ、スペシャル）から出す
 - **画面でしてほしいこと**（`Game/Battle`。今の「〇〇とジャンブレ！」の前にはさむ。1人4〜5秒）：
@@ -977,15 +977,16 @@ if (!end.HasNextDay) { 夏休みおわり }
   3. **アーツ**：ROCK・SCISSORS・PAPER の3枚の板が順にパタパタ開き、それぞれにメインとサブのアーツの絵と名前。セットしていない枠は「なし」
   4. **スペシャル（大きく）**：画面を暗くして、まん中にスペシャルの絵を丸く大きく。光の柱、回る輪、目盛りの輪、名前をノイズつきで大きく。画面がゆれて光の粒が散る。相手は絵のかわりに「？」、赤い「ACCESS DENIED」が押される
   5. **チャーム**：スペシャルが引いたあと、下に「SPECIAL」「CHARM」の小さな札がはまる（チャームの札は金色）
-  6. **相手**：同じ流れ。**決勝の井上だけ**、4 のあとに「チャームの読み込み」をはさむ（このあとの「決勝の井上のチャーム」）
+  6. **相手**：同じ流れ。決勝の井上も、紹介ではチャームの札「フルロード」が1つ出るだけ（3つの発動はバトルが始まってから。下）
   7. **VS**：左右に2人、まん中に雷が落ちて画面が白く光る。そのあとも「VS」の文字のまわりで電気がバチバチし続け、主人公側へ水色、相手側へ赤の電気が走る。「VS」の文字は小さくふるえる。**VS のまわりの丸は無し**（本人）。下に2人の名前
   8. **エンター（決定キー）で全部飛ばして** VS の形へ。クリックでも飛ばせるとよい。大会の連戦は試合ごとに紹介する
-- **決勝の井上のチャーム「フルロード」**（2026-12-19 本人決定）：バトルの最初に、ほかのチャームからランダムに3つ（効果の種類はかぶらない）が上乗せで発動する。紹介ではこう見せる（デモの「相手：決勝の井上」）：
-  - 金色のメダルが大きく出て「CHARM LOADING　フルロード」、読み込みの棒と％が 100％ まで進む
-  - 100％ で赤い「OVERLOAD」、まわりに金の光の筋が回り、画面がゆれる
-  - 上乗せの3つ（`IntroCard.BonusCharmNames`）が、左・まん中・右に1つずつ「きゅいん」と回りながら飛び出す（広がる輪と光の粒。色はそれぞれ変える）。名前と短い効果
-  - 引いたあと、「CHARM ×3　フルロード」の札と、3つの小さい札が並ぶ
-  - バトル中にどの上乗せチャームが光ったかは `TurnResult.EnemyActivatedCharms`（主人公側は `PlayerActivatedCharms`）
+- **決勝の井上のチャーム「フルロード」**（2026-12-19 本人決定）：バトルの最初に、ほかのチャームからランダムに3つ（効果の種類はかぶらない）が上乗せで発動する。3つは `GameDatabase.BuildEnemyFighter` で選ばれて `Fighter.BonusCharms` に入っている。**紹介では「フルロード」1つだけ**。3つを見せるのは**バトルが始まってから**（本人）。デモの「相手：決勝の井上」で、VS のあとに続く見本：
+  1. バトルの画面に切りかわる（デモは仮の画面。今のバトル画面のままでよい）
+  2. **いつものチャームのカットイン**（`BattleEffects.CutIn`。相手なので右から）で「井上 一花のチャーム／フルロード／説明」
+  3. カットインが抜けたら、画面が暗くなって金の光の筋が回り、赤い「OVERLOAD」。上乗せの3つが、左・まん中・右に1つずつ「きゅいん」と回りながら飛び出す（広がる輪と光の粒、色はそれぞれ変える。名前と短い効果）。3つ目で画面が白く光る
+  4. 3つが引いて、相手の HP の下に「フルロード」と3つの小さい札が残る
+  - `Fighter.BonusCharms` が空でない側があれば、1ターン目の前にこれを出す（主人公側に付くことは今は無い）
+  - バトル中にチャームが光ったときのカットインは、`Deck.Ability` ではなく `TurnResult.EnemyActivatedCharms`（主人公は `PlayerActivatedCharms`）の名前と説明を出してほしい（今の `BattleScreen.AbilityCutIn` は `Deck.Ability` を出すので、井上だと「フルロード」と出てしまう）
 - 音：登場・名前・アーツ・スペシャル・チャーム・VS（雷）に効果音を付けられるよう、`SeIds` に名前だけ足しておくとよい（音はあとで本人が入れる）
 - 確かめてほしいこと：プロローグのヤンキー、野良試合の連戦、`playAs` のなーちゃんのカップ、決勝の井上で、紹介が正しい向き・中身で出て、エンターで飛ばせること。動きは本人に見てもらう
 

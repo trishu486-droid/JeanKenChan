@@ -33,12 +33,6 @@ namespace JeanKenChan.Core.Battle
         /// <summary>セットしたチャームの名前。無ければ null。相手のチャームも出す（2026-12-19。今は決勝の井上だけが持つ）。</summary>
         public string CharmName { get; set; }
 
-        /// <summary>
-        /// チャームを読み込んだあと、続けて発動する上乗せのチャームの名前（決勝の井上。ふつうは空）。
-        /// 2026-12-19 本人決定：ひとつずつ「きゅいん」と発動させて、圧倒的なチート感を出す。
-        /// </summary>
-        public IReadOnlyList<string> BonusCharmNames { get; set; } = Array.Empty<string>();
-
         /// <summary>名前の上に小さく出す二つ名（例：駅前の暴れん坊）。無ければ null（出さない）。</summary>
         public string Title { get; set; }
     }
@@ -101,7 +95,6 @@ namespace JeanKenChan.Core.Battle
             if (fighter?.Deck != null)
             {
                 card.CharmName = fighter.Deck.Ability?.Name;
-                card.BonusCharmNames = fighter.BonusCharms.Select(charm => charm.Name).ToList();
                 if (ownSide)
                 {
                     card.SpecialHands = fighter.Deck.Specials().Select(weapon => weapon.Hand).Distinct().ToList();
