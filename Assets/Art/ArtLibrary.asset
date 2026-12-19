@@ -508,6 +508,68 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 554daca93aa66004f947bc8b8ed9ec09, type: 3}
   - Key: cafe_charlotte
     Texture: {fileID: 2800000, guid: 2d9c3e13de59bb147bee67c8ce21e6d8, type: 3}
+  - Key: cg_aki_match
+    Texture: {fileID: 2800000, guid: 93ee3666c31d444a89e9220bcd86c6b4, type: 3}
+  - Key: cg_champion_finals
+    Texture: {fileID: 2800000, guid: d4fe8e9ccf7d4c6dbd135e289b8c2d7b, type: 3}
+  - Key: cg_fly_dawn
+    Texture: {fileID: 2800000, guid: ce5c5700aa2649abaf973b8d22c6b3db, type: 3}
+  - Key: cg_inoue_aan
+    Texture: {fileID: 2800000, guid: b0eb27dbcaf240808bb2633a3334aa54, type: 3}
+  - Key: cg_inoue_beach
+    Texture: {fileID: 2800000, guid: 04eb3f296c1b43debd0f428b2924094c, type: 3}
+  - Key: cg_inoue_confess
+    Texture: {fileID: 2800000, guid: 04e09df9cef34760aeca20807945d1bd, type: 3}
+  - Key: cg_inoue_festival
+    Texture: {fileID: 2800000, guid: b97729c66237437e94800d97e3cac909, type: 3}
+  - Key: cg_inoue_towel
+    Texture: {fileID: 2800000, guid: bfff7c4aecb24159b98bb8edd2e38bb7, type: 3}
+  - Key: cg_kazumi_semi
+    Texture: {fileID: 2800000, guid: bdf695cb4bde4483a1a3cbcca99bea7f, type: 3}
+  - Key: cg_mea_beach
+    Texture: {fileID: 2800000, guid: d2b5752a7bb94161ad794341448eeb92, type: 3}
+  - Key: cg_mea_cheki
+    Texture: {fileID: 2800000, guid: 36ad05f8b040455b8e27c1618188b758, type: 3}
+  - Key: cg_mea_discharge
+    Texture: {fileID: 2800000, guid: 5e90aed1b87547b7bb66ac6ae474fcc8, type: 3}
+  - Key: cg_mea_festival
+    Texture: {fileID: 2800000, guid: e8beace6b8974108b03631209e559973, type: 3}
+  - Key: cg_mea_suzu
+    Texture: {fileID: 2800000, guid: 4b0aae4379134b85bfe4c51aa6e5cee3, type: 3}
+  - Key: cg_nana_beach
+    Texture: {fileID: 2800000, guid: 6b0337fd0de4484e929ec84b41e447fa, type: 3}
+  - Key: cg_nana_couple
+    Texture: {fileID: 2800000, guid: a2d8a0e0ad724e09acbc81e5fc5bdbf8, type: 3}
+  - Key: cg_nana_courtyard
+    Texture: {fileID: 2800000, guid: a3d4e792932b451594ca2b1e168f7900, type: 3}
+  - Key: cg_nana_festival
+    Texture: {fileID: 2800000, guid: 3dd99cf2440640558e4aa72282475a86, type: 3}
+  - Key: cg_nana_maid
+    Texture: {fileID: 2800000, guid: d3a40e0e946a4e40afdf642f882c7122, type: 3}
+  - Key: cg_prince_entrance
+    Texture: {fileID: 2800000, guid: 5e6384b47501488d82e993e85bd32482, type: 3}
+  - Key: cg_ribbon_beach
+    Texture: {fileID: 2800000, guid: e6e6f3cc0d154016903d72b74c9c47cb, type: 3}
+  - Key: cg_ribbon_festival
+    Texture: {fileID: 2800000, guid: 0463303b60e748b7a3a85d0a9ceac274, type: 3}
+  - Key: cg_ribbon_movie
+    Texture: {fileID: 2800000, guid: 21cf0d60750d4970bf825cabda586d40, type: 3}
+  - Key: cg_ribbon_neighbor
+    Texture: {fileID: 2800000, guid: dad5a48972e549c99dae1acecfc0612b, type: 3}
+  - Key: cg_ribbon_number1
+    Texture: {fileID: 2800000, guid: c6400a6cc3e34135b776ba9ac59f70b5, type: 3}
+  - Key: cg_rui_cap
+    Texture: {fileID: 2800000, guid: f6dc7217c6744691bc4a5a085cb02599, type: 3}
+  - Key: cg_rui_festival
+    Texture: {fileID: 2800000, guid: ddbe979511e64dd4b08f7060f351bd62, type: 3}
+  - Key: cg_rui_goods
+    Texture: {fileID: 2800000, guid: b2245310030149c1a61a8e689b45f832, type: 3}
+  - Key: cg_rui_outside
+    Texture: {fileID: 2800000, guid: dcd6d545f9594c78b398a82491854d75, type: 3}
+  - Key: cg_run_beach
+    Texture: {fileID: 2800000, guid: e2740c261c164966aaa3f3cff0d0d17a, type: 3}
+  - Key: cg_shal_stream
+    Texture: {fileID: 2800000, guid: 412a46b82a0b46ea97385ca17f7ddccd, type: 3}
   - Key: cinema
     Texture: {fileID: 2800000, guid: 19df42ccc876732409ead0924a3babd7, type: 3}
   - Key: denkigai
