@@ -662,6 +662,11 @@ namespace JeanKenChan.Game.Dialogue
             HideGymParts();
             HideTimePassParts();
             HideCharmPicture();
+            if (_movieBack != null)
+            {
+                _video.Stop();
+                SetVisible(_movieBack, false);
+            }
         }
 
         /// <summary>名前も顔も立ち絵も無い、地の文だけのウィンドウ。</summary>
@@ -748,6 +753,13 @@ namespace JeanKenChan.Game.Dialogue
             if (node.IsTimePass)
             {
                 StartCoroutine(RunTimePass(node));
+                return;
+            }
+
+            // 映像を流すノード（handoff 81）
+            if (node.HasMovie)
+            {
+                StartCoroutine(RunMovie(node));
                 return;
             }
 

@@ -538,14 +538,20 @@ MonoBehaviour:
     Texture: {fileID: 2800000, guid: 4b0aae4379134b85bfe4c51aa6e5cee3, type: 3}
   - Key: cg_nana_beach
     Texture: {fileID: 2800000, guid: 6b0337fd0de4484e929ec84b41e447fa, type: 3}
+  - Key: cg_nana_corridor
+    Texture: {fileID: 2800000, guid: 081f3ae919f8410da2d2bdd29b5cbb13, type: 3}
   - Key: cg_nana_couple
     Texture: {fileID: 2800000, guid: a2d8a0e0ad724e09acbc81e5fc5bdbf8, type: 3}
   - Key: cg_nana_courtyard
     Texture: {fileID: 2800000, guid: a3d4e792932b451594ca2b1e168f7900, type: 3}
+  - Key: cg_nana_door
+    Texture: {fileID: 2800000, guid: 61ec710afd624a5889d1921940bdf7fc, type: 3}
   - Key: cg_nana_festival
     Texture: {fileID: 2800000, guid: 3dd99cf2440640558e4aa72282475a86, type: 3}
   - Key: cg_nana_maid
     Texture: {fileID: 2800000, guid: d3a40e0e946a4e40afdf642f882c7122, type: 3}
+  - Key: cg_nana_wall
+    Texture: {fileID: 2800000, guid: bd5647a53c56425d9479d9cc52184194, type: 3}
   - Key: cg_prince_entrance
     Texture: {fileID: 2800000, guid: 5e6384b47501488d82e993e85bd32482, type: 3}
   - Key: cg_ribbon_beach
