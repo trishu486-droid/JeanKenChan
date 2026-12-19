@@ -247,8 +247,8 @@
     }
   },
   {
-    "id": "ab_fullload",
-    "name": "フルロード",
+    "id": "ab_inoue_champion",
+    "name": "チャンピオン",
     "description": "ほかのチャームから、ランダムに3つが同時に発動する。",
     "cost": 0,
     "trigger": "randomCharms",

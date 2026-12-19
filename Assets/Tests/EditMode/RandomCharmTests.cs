@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace JeanKenChan.Tests
 {
-    /// <summary>ランダムにいくつものチャームが発動するチャーム（決勝の井上「フルロード」。2026-12-19）。</summary>
+    /// <summary>ランダムにいくつものチャームが発動するチャーム（決勝の井上「チャンピオン」。2026-12-19）。</summary>
     public class RandomCharmTests
     {
         private static readonly BattleAction Gu = new BattleAction(Hand.Gu, WeaponSlot.Main);
@@ -70,15 +70,15 @@ namespace JeanKenChan.Tests
         }
 
         [Test]
-        public void 紹介の札にはフルロードだけが出る()
+        public void 紹介の札にはチャンピオンだけが出る()
         {
             var deck = TestFactory.MainOnlyDeck("e");
-            deck.Ability = new AbilityDef { Id = "ab_full", Name = "フルロード", Trigger = AbilityTrigger.RandomCharms, Amount = 3 };
+            deck.Ability = new AbilityDef { Id = "ab_full", Name = "チャンピオン", Trigger = AbilityTrigger.RandomCharms, Amount = 3 };
             var enemy = new Fighter("井上", TestFactory.Stats(), deck);
             enemy.EquipBonusCharms(new[] { Charm("根性", AbilityTrigger.LastStand), Charm("背水", AbilityTrigger.LowHpPower) });
 
             var card = BattleIntro.ForEnemy(enemy, new EnemyDef { Id = "en_inoue", Name = "井上 一花" });
-            Assert.That(card.CharmName, Is.EqualTo("フルロード"));
+            Assert.That(card.CharmName, Is.EqualTo("チャンピオン"));
             Assert.That(enemy.BonusCharms.Count, Is.EqualTo(2), "上乗せの3つはバトルが始まってから見せる（Fighter.BonusCharms）");
             Assert.That(card.HidesSpecials, Is.True, "スペシャルは伏せたまま");
         }

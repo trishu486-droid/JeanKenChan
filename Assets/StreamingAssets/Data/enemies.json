@@ -828,7 +828,7 @@
       "wp_pa_harite"
     ],
     "strategy": "simple",
-    "ability": "ab_fullload",
+    "ability": "ab_inoue_champion",
     "title": "10年ぶりの元王者",
     "barkFaces": {
       "start": "cold",

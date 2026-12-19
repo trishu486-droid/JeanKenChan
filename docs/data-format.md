@@ -134,7 +134,7 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 | `loseGuard` | 負けたときのダメージを減らす | `percent` |
 | `startGauge` | ゲージが溜まった状態で始まる | `amount` |
 | `lastStand` | 1バトルに1回、倒れずに HP 1 で耐え、最大 HP の `percent`% まで回復 | `percent` |
-| `randomCharms` | バトルの最初に、ほかのチャームからランダムに `amount` 個（1〜5。効果の種類はかぶらない）が上乗せで発動する（決勝の井上「フルロード」。2026-12-19） | `amount` |
+| `randomCharms` | バトルの最初に、ほかのチャームからランダムに `amount` 個（1〜5。効果の種類はかぶらない）が上乗せで発動する（決勝の井上「チャンピオン」。2026-12-19） | `amount` |
 
 - `obtain` はウェポンと同じ（`initial` / `levelUp`（`hand` と `level`）/ `event` / `none`）
 - `extraSpecialSlots`（任意、0〜2）：付けていると、スペシャルアーツをこの数だけ多くセットできる（ふつうは1つだけ。2026-12-07）。どの `trigger` のチャームにも付けられる。メモリはチャームの `cost` とスペシャルアーツの分を両方払う。今これを持つチャームはまだ無い
