@@ -988,7 +988,8 @@ UI_STYLE_REF = (
 )
 
 HERO = ("the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely "
-        "hide his eyes, in an open dark navy shirt over a white T-shirt and black pants")
+        "hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a "
+        "white T-shirt and black pants")
 
 # プロローグの元カノ。頭と髪はいつも傘で隠す（誰なのかを決めないため。story-research.md 5-5）
 EX = ("a slim young woman in a white short-sleeved blouse, a long pale-gray pleated skirt and "
@@ -1395,12 +1396,13 @@ SCREEN_GROUPS = [
                note="dlg_inoue_confess（優勝インタビューで井上のことを話したあと「ねえ。こっち」）。ファイル名：Backgrounds/cg_inoue_confess.png"),
         screen("cg_ribbon_number1", "2人ともナンバーワン（りぼん）",
                "A riverbank at sunset in late summer, the grassy slope and the river glowing gold, a railway bridge far "
-               "off. The hero and the young woman from the attached image sit side by side on the slope. She is "
-               "carefully tying a second tiny music-note charm onto the small charm on the hero's wrist device, her "
-               "head bowed, a gentle smile, her own wrist free of bandages. Warm backlight, the wind moving the grass "
-               "and her soft, muted violet hair ribbon.",
+               "off. The hero and the young woman from the attached image sit side by side on the slope, turned toward "
+               "each other, very close: their faces are only a hand's width apart and they look straight into each "
+               "other's eyes. She has a gentle, shy smile, cheeks red; her own wrist is free of bandages. No name tag "
+               "on her hoodie. Warm backlight between them, the wind moving the grass and the small, muted violet "
+               "ribbon bow in her snow-white hair. Quiet, tender and full of promise.",
                kind="cg", attach="りぼんの立ち絵（ribbon_smile）",
-               note="ev_ribbon_number1（河原のデート）。ファイル名：Backgrounds/cg_ribbon_number1.png"),
+               note="ev_ribbon_number1（河原のデート）。2026-12-19 本人：チャームを付けるところは意識しなくてよい。同じような画角で、すごく近くで見つめ合う。ファイル名：Backgrounds/cg_ribbon_number1.png"),
         screen("cg_run_private_live", "観客ひとりの引退ライブ（るん）",
                "A small, cozy underground live house for about fifty people, empty except for two people. On the low "
                "stage, the idol from the first attached image, in her full mint-green and white idol stage costume and "
@@ -1442,43 +1444,49 @@ SCREEN_GROUPS = [
     # 盛り上がるところ（河川敷・病室の前・屋敷・決勝の井上・引退ライブ）は映像にする。
     ("イベントCG：彼女ごとの5枚（2026-12-19 本人が選んだ。cg_ribbon_number1・cg_nana_couple・cg_inoue_confess は上のものを使う）", [
         screen("cg_ribbon_neighbor", "隣の台の店員さん（りぼん・序盤）",
-               "The rhythm-game corner of a busy arcade in an electric-town district in the evening: rows of glowing "
-               "rhythm-game cabinets, colorful button lights, screens showing only abstract shapes and falling notes. "
-               "Two cabinets side by side. At the near one, the hero has stopped playing and turns his head toward his "
-               "neighbor in surprise, seen from a three-quarter back angle. At the next cabinet, the young woman from "
-               "the attached image, on her day off (no name tag), plays with effortless, lightning-fast hands, her "
-               "headphones on her ears, eyes calm and half-closed, the faintest smile. Neon light reflects on her white "
-               "hair and its cyan inner color. Cool and a little magical: the moment he learns that she is the "
-               "top-ranked player.",
+               "The rhythm-game corner of a busy arcade in an electric-town district in the evening, colorful neon and "
+               "screens showing only abstract shapes and falling notes. Two identical rhythm-game cabinets stand side by "
+               "side in a straight row, facing the same way, and the camera looks at both from behind and a little to "
+               "the side at the same angle, so both players and both screens are seen the same way. At the left cabinet, "
+               "the hero sits with his hands resting on the edge of the panel, turning only his head toward his "
+               "neighbor in surprise. At the right cabinet, the young woman from the attached image, on her day off, "
+               "plays with lightning-fast hands; her fingertips are really pressing down the glowing round buttons. "
+               "Her headphones are on her ears, the small, muted violet ribbon bow is in her snow-white hair, eyes "
+               "calm and half-closed, the faintest smile. No name tag on her hoodie. Cool and a little magical: the "
+               "moment he learns that she is the top-ranked player.",
                kind="cg", attach="りぼんの立ち絵（ribbon_normal）",
-               note="ev_ribbon_neighbor。ランキング1位が本人だとわかる場面。ファイル名：Backgrounds/cg_ribbon_neighbor.png"),
+               note="ev_ribbon_neighbor。ランキング1位が本人だとわかる場面。2026-12-19 本人：台の向きと紫のリボン、ボタンを押していない手を直す。ファイル名：Backgrounds/cg_ribbon_neighbor.png"),
         screen("cg_ribbon_festival", "夏祭り、パーカーで射的（りぼん）",
-               "A summer festival at night: rows of food stalls under strings of red and white paper lanterns, a crowd "
-               "in yukata blurred in the background, a taiko drum stage glowing far off. At a shooting-gallery stall, "
-               "the young woman from the attached image, in her usual hoodie and skirt (not a yukata), leans over the "
-               "counter and aims a cork gun with calm, perfect focus, one eye closed; a small prize on the shelf is "
-               "just tipping over from her shot. Beside her, the hero watches, impressed, holding a bag of the prizes "
-               "she has already won. Warm lantern light, cool and cute.",
+               "A summer festival at night: strings of red and white paper lanterns, a crowd in yukata blurred in the "
+               "background, a taiko drum stage glowing far off. Seen from the side and a little in front of a "
+               "shooting-gallery counter: the young woman from the attached image, in her usual hoodie and skirt (not a "
+               "yukata, no name tag), leans over the counter and aims a toy cork gun with calm, perfect focus, one eye "
+               "closed; a small round cork has just popped out of the muzzle and flies out of the picture. The shelf of "
+               "prizes is outside the picture; we only see the counter, her and the hero. Beside her, the hero watches, "
+               "impressed, holding a clear bag of the prizes she has already won. Warm lantern light, cool and cute.",
                kind="cg", attach="りぼんの立ち絵（ribbon_normal）",
-               note="ev_festival_ribbon。「的、止まってるから。譜面より簡単」。ファイル名：Backgrounds/cg_ribbon_festival.png"),
+               note="ev_festival_ribbon。「的、止まってるから。譜面より簡単」。2026-12-19 本人：コルク銃にして、景品の棚は映さない。ファイル名：Backgrounds/cg_ribbon_festival.png"),
         screen("cg_ribbon_beach", "海、浮き輪（りぼん）",
                "A bright summer beach with clear turquoise water and white sand, the shore and beach umbrellas a little "
                "behind. The young woman from the attached image, in the same swimsuit (she has left the white hoodie "
-               "and the headphones on the sand for the water), floats in a big pastel inner tube with her arms resting "
-               "on it, looking up at the hero with a small, satisfied, sleepy smile. The hero stands waist-deep in the "
-               "water beside her, holding the tube to keep her from drifting. Sparkling water and light reflections, "
-               "calm and sweet.",
+               "and the headphones on the sand for the water), floats in a big pastel inner tube: she is inside the "
+               "ring, her body goes down through the hole of the tube into the water, and her arms rest on the top of "
+               "the tube in front of her. She looks up at the hero with a small, satisfied, sleepy smile. The hero "
+               "stands waist-deep in the water beside her in plain dark navy swim trunks, bare-chested (no shirt, no "
+               "T-shirt), holding the tube so she does not drift. Sparkling water and light reflections, calm and "
+               "sweet.",
                kind="cg", attach="りぼんの水着の立ち絵（ribbon_swim_normal）",
-               note="ev_date_ribbon_beach（海のデート）。泳げないので浮き輪。「浮いてる」。ファイル名：Backgrounds/cg_ribbon_beach.png"),
+               note="ev_date_ribbon_beach（海のデート）。泳げないので浮き輪。「浮いてる」。2026-12-19 本人：主人公は水着、りぼんは浮き輪の輪の中に入る。ファイル名：Backgrounds/cg_ribbon_beach.png"),
         screen("cg_ribbon_movie", "映画で寝る（りぼん）",
-               "Inside a dark movie theater. The big screen is outside the picture and lights the rows of seats with "
-               "soft blue-white light. The young woman from the attached image has fallen fast asleep with her head "
-               "on the hero's left shoulder, mouth slightly open, her headphones around her neck, one sleeve-covered "
-               "hand still holding a half-eaten bucket of popcorn on her lap. The hero sits stiffly upright and stares "
-               "at the screen, not daring to move. Seen from slightly in front and to the side, a few empty seats "
-               "around them. Quiet, warm and a little funny.",
+               "Inside a dark movie theater, seen from the front, from below the big screen: the screen is behind the "
+               "camera, and its soft blue-white light shines straight onto the two of them and the rows of seats behind "
+               "them; there is no other light. The young woman from the attached image has fallen fast asleep with her "
+               "head on the hero's shoulder, mouth slightly open, her headphones around her neck, one sleeve-covered "
+               "hand still holding a half-eaten bucket of popcorn on her lap. No name tag on her hoodie. The hero sits "
+               "stiffly upright and stares at the screen, not daring to move; both of his hands rest naturally on his "
+               "knees. A few empty seats around them. Quiet, warm and a little funny.",
                kind="cg", attach="りぼんの「目を閉じた（ribbon_eyesclosed）」",
-               note="ev_date_ribbon_10（デートの小さいイベント）。「肩、いい枕だった」。ファイル名：Backgrounds/cg_ribbon_movie.png"),
+               note="ev_date_ribbon_10（デートの小さいイベント）。「肩、いい枕だった」。2026-12-19 本人：名札を外す、光はスクリーンから、主人公の腕を自然に。ファイル名：Backgrounds/cg_ribbon_movie.png"),
         screen("cg_mea_cheki", "じゃんけんチェキ（めあ・序盤）",
                "Inside a cute pastel maid café with cream walls, pink accents and warm lights. Seen from the point of "
                "view of the instant camera: the young woman from the attached image, in her maid outfit, poses for an "
@@ -1808,7 +1816,7 @@ SCREEN_GROUPS = [
                "attached image, framed from the waist up: she sits on the slope facing the river, her arms folded in "
                "front of her, looking down at the water. Her legs and knees are not in the picture (hidden by her body "
                "and cropped out at the bottom). The camera is a little higher up the slope behind her. Her white "
-               "headphones with cyan accents hang around her neck (exactly one pair), the small, muted violet ribbon bow in her snow-white hair moves in the wind. Her face is only seen a "
+               "headphones with cyan accents hang around her neck (exactly one pair), the small, muted violet ribbon bow in her snow-white hair moves in the wind. No name tag on her hoodie. Her face is only seen a "
                "little from the side, sad and tired.",
                kind="cg", attach="りぼんの立ち絵（ribbon_surprised）＋ 背景の夜の河川敷（riverbank_night）",
                note="4カット目の「始まりのコマ」。足（特に膝）はくずれやすいので、腰から上だけにしてある。ファイル名：Art/Source/movie/ribbon_found/k4a.png"),
