@@ -679,6 +679,22 @@ BACKGROUNDS = [
      "A mountain pass viewpoint parking lot in Japan on a summer night. A winding road with guardrails, a few parked sports "
      "cars with red tail lights glowing, and the glittering lights of a huge city spread out far below. Deep blue night sky with "
      "stars. No people. No readable text, no logos, no real car brands. 16:9 landscape.", None),
+    ("峠のてっぺん（夜・灯台）", "touge_summit_night",
+     "The open summit of a mountain above a Japanese coastal city on a clear summer night. A small grassy clearing at "
+     "the very top with a short gravel path and a low wooden fence along the edge. At one side of the clearing stands an "
+     "old, retired white lighthouse, a short round tower with a dark glass lamp room on top; its lamp is off. Beyond the "
+     "fence, far below, the glittering lights of a big city spread out to a dark sea and a thin curve of the coast. A "
+     "huge, wide night sky full of stars fills the upper half of the picture, open and empty, with room for something to "
+     "come down from the sky. Cool blue moonlight on the grass and the tower. The camera stands on the clearing at eye "
+     "level; the ground is level and the tower stands straight. No people. No readable text, no logos. 16:9 landscape.", None),
+    ("峠のてっぺん（昼・灯台）", "touge_summit",
+     "The same open summit of a mountain above a Japanese coastal city on a bright summer afternoon, seen from the same "
+     "place and angle. A small grassy clearing at the very top with a short gravel path and a low wooden fence along the "
+     "edge. At one side of the clearing stands an old, retired white lighthouse, a short round tower with a glass lamp "
+     "room on top. Beyond the fence, far below, the city spreads out to a blue sea and the curve of the coast. A wide "
+     "deep-blue sky with tall summer clouds fills the upper half of the picture. Tall summer grass moving in the wind. "
+     "The camera stands on the clearing at eye level; the ground is level and the tower stands straight. No people. No "
+     "readable text, no logos. 16:9 landscape.", None),
     ("ファミレス（昼・井上）", "family_restaurant",
      "The inside of an ordinary family restaurant on the second floor of a building in a busy Japanese city on a summer afternoon. Booth seats by a large window looking down on a crowded street, "
      "sunlight on the table, a drink bar in the background, glasses of iced tea on the table. Calm, everyday atmosphere. "
