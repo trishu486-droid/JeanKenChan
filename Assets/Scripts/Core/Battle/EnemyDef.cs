@@ -35,6 +35,12 @@ namespace JeanKenChan.Core.Battle
         /// <summary>ひとことの顔の絵のキャラID（"barkCharacter"）。無ければ null（IDから「en_」を取ったもの）。</summary>
         public string BarkCharacterId { get; set; }
 
+        /// <summary>バトル前の紹介のひとこと（"intro"）。どれか1つを出す。無ければ空。</summary>
+        public IReadOnlyList<string> IntroLines { get; set; } = Array.Empty<string>();
+
+        /// <summary>紹介のひとことを言う人（"introSpeaker"）。無ければ null（実況）。</summary>
+        public string IntroSpeaker { get; set; }
+
         public FighterStats ToStats()
         {
             var stats = new FighterStats { MaxHp = MaxHp, Critical = Critical };

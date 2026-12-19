@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace JeanKenChan.Core.Dialogue
 {
     /// <summary>
@@ -16,6 +18,13 @@ namespace JeanKenChan.Core.Dialogue
 
         /// <summary>攻略対象か。</summary>
         public bool Romanceable { get; set; }
+
+        /// <summary>
+        /// バトル前の紹介のひとこと（"battleIntro"。主人公だけ）。キーは得意な手（gu / choki / pa）か、
+        /// いちばんが2つ以上のときの "even"。無ければ空。
+        /// </summary>
+        public IReadOnlyDictionary<string, IReadOnlyList<string>> BattleIntro { get; set; } =
+            new Dictionary<string, IReadOnlyList<string>>();
 
         public override string ToString()
         {

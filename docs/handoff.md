@@ -962,6 +962,23 @@ if (!end.HasNextDay) { 夏休みおわり }
 - 確かめてほしいこと：候補がいるときに選択肢が出て、選んだ人のセリフだけが出ること。だれもいないときに選択肢が出ないこと。小山に勝ったら宇宙人戦に続くこと
 - あわせて、メインの会話（小山の記事・盗難のニュース・逮捕のニュース・インタビュー・峠の受信機・予選・準決勝・決勝の前・宇宙人）にやり取りを足した
 
+### 78. バトル前に、主人公と相手を1人ずつ紹介する（2026-12-19。クラウド側。データと Core はできた。画面は PC 側）
+- 本人の願い：戦う前に、お互いのカスタマイズを紹介する場面がほしい（イメージはムシキングの最初の虫紹介。まねはしない）
+- 本人が決めたこと：**いつも「ひとりずつ紹介」**（野良試合も）。**エンターで飛ばせる**。図の案：`/mnt/project-files/battle-barks/バトル前の紹介の案.png` の案B
+- **データ**（入れた）：`enemies.json` の各相手に `"intro"`（実況の紹介のひとこと。25人分）。主人公は `characters.json` の `player` に `"battleIntro"`（得意な手ごとと、`even`）。書き方は [data-format.md](data-format.md)
+- **Core**（入れた。テスト `BattleIntroTests`）：`Core/Battle/BattleIntro.cs`
+  - `BattleIntro.ForPlayer(playerFighter, 主人公の名前, characters["player"], random)` と `BattleIntro.ForEnemy(enemyFighter, enemyDef, random)` が `IntroCard` を返す（`Name`・`Levels`（3つの手のレベル）・`BestHand`（得意な手。無ければ null）・`SpecialHands`・`HidesSpecials`・`CharmName`・`Line`・`Speaker`）
+  - 操作する側だけ、スペシャルの手とチャームの名前が入る。相手は `HidesSpecials` が true（画面は「スペシャル：？？？」）。`playAs` のときは、操作するキャラを `ForEnemy(..., ownSide: true)`、相手の主人公を `ForPlayer(..., ownSide: false)` で作る
+  - `Line` の `{player}` は、会話と同じように主人公の名前に置きかえる（`PlayerNames`）
+- **画面でしてほしいこと**（`Game/Battle`）：
+  1. 「〇〇とジャンブレ！」の前に、この場面をはさむ。1枚目＝操作する側（左寄せ・青っぽい地）、2枚目＝相手（右寄せ・赤っぽい地）。札ごとに、大きなちび（無ければ立ち絵）、名前、「得意な手：グー」（無ければ「得意な手：なし」でなく、この行を出さない）、赤・黄・青の玉とレベル、スペシャルの手（相手は「？？？」）、チャームの名前（操作する側だけ）
+  2. 下に実況の帯を出して `Line` を流す（名前の札は `Speaker` の名前）。字は `Kinsoku.Apply` を通す
+  3. 1枚 3秒くらい。最後に2人を並べて「VS」を1秒。そのあと今の「〇〇とジャンブレ！」へ
+  4. **エンター（決定キー）で全部飛ばして**「〇〇とジャンブレ！」へ。クリックでも飛ばせるとよい
+  5. 相手のひとこと（72 の `start`）は、紹介の2枚目の最後か、VS のところで出すと自然につながる（今の「バトルの始め」の代わり）
+  6. 大会の連戦は、試合ごとに紹介する。チュートリアル（`battleGuide` のあるバトル）も紹介してよい
+- 確かめてほしいこと：プロローグのヤンキー、野良試合の連戦、`playAs` のなーちゃんのカップで、紹介が正しい向き・中身で出て、エンターで飛ばせること
+
 ## 物語で決まったこと（要約）
 
 詳しくは [decisions.md](decisions.md) と [heroines.md](heroines.md)。

@@ -234,6 +234,12 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
 
 **ここに無い話し手を会話に書くと、読み込み時にエラーになる**（打ち間違い防止）。
 
+主人公（`player`）だけ、バトル前の紹介のひとこと `"battleIntro"` を持つ（2026-12-19）。キーは得意な手（`gu` / `choki` / `pa`。いちばんレベルが高い手）と、いちばんが2つ以上のときの `even`。`{player}` は会話と同じく主人公の名前になる。
+
+```json
+"battleIntro": { "gu": ["{player}、まっすぐなグーで押していく。"], "even": ["得意な手はない。そのかわり、すきもない。{player}だ！"] }
+```
+
 ## enemies.json
 
 ```json
@@ -245,6 +251,14 @@ dotnet test DevTools/CoreTests/CoreTests.csproj
   "deck": ["wp_gu_jab", "wp_choki_cut", "wp_pa_push"],
   "strategy": "simple"
 }
+```
+
+### バトル前の紹介（`intro`。2026-12-19）
+
+バトルの前に、主人公 → 相手の順で1人ずつ大きく出して紹介する（本人決定：いつもこの形、エンターで飛ばせる）。`"intro"` はそのときの実況のひとこと（いくつか書けば、どれか1つ）。言う人は `"introSpeaker"`（書かなければ実況 `commentator`）。仕組みの言葉（レベル、HP など）は使わない。
+
+```json
+"intro": ["雨の駅前に現れたのは、目つきの悪いヤンキー。グーの重さは本物だ！"]
 ```
 
 ### バトル中のひとこと（`barks`。2026-12-17）

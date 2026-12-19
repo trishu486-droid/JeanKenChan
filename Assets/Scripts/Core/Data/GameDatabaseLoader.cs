@@ -101,6 +101,14 @@ namespace JeanKenChan.Core.Data
 
             var errors = new List<string>();
 
+            foreach (var enemy in database.EnemyList)
+            {
+                if (enemy.IntroSpeaker != null && database.CharacterList.Count > 0 && !database.Characters.ContainsKey(enemy.IntroSpeaker))
+                {
+                    errors.Add("対戦相手 " + enemy.Id + ": 紹介のひとことを言う人（introSpeaker）" + enemy.IntroSpeaker + " が characters.json にいません。");
+                }
+            }
+
             foreach (var def in database.EventList)
             {
                 if (def.FollowUpBattleId != null &&

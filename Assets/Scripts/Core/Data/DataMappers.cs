@@ -659,6 +659,8 @@ namespace JeanKenChan.Core.Data
                 AbilityId = JsonFields.OptionalString(json, "ability", itemPath),
                 Barks = Barks(json, itemPath),
                 BarkCharacterId = JsonFields.OptionalString(json, "barkCharacter", itemPath),
+                IntroLines = JsonFields.StringList(json, "intro", itemPath),
+                IntroSpeaker = JsonFields.OptionalString(json, "introSpeaker", itemPath),
             };
         }
 
@@ -827,7 +829,31 @@ namespace JeanKenChan.Core.Data
                 Name = JsonFields.RequiredString(json, "name", itemPath),
                 FullName = JsonFields.OptionalString(json, "fullName", itemPath),
                 Romanceable = JsonFields.OptionalBool(json, "romanceable", itemPath),
+                BattleIntro = CharacterBattleIntro(json, itemPath),
             };
+        }
+
+        /// <summary>主人公の "battleIntro": { "gu": ["…"], "choki": [...], "pa": [...], "even": [...] }。</summary>
+        private static IReadOnlyDictionary<string, IReadOnlyList<string>> CharacterBattleIntro(JsonValue json, string path)
+        {
+            var map = new Dictionary<string, IReadOnlyList<string>>();
+            var intro = JsonFields.ObjectMember(json, "battleIntro", path);
+            if (intro == null)
+            {
+                return map;
+            }
+
+            foreach (var pair in intro.Members)
+            {
+                if (pair.Key != BattleIntro.EvenKey && !HandId.TryParse(pair.Key, out _))
+                {
+                    throw new DataLoadException("\"battleIntro\" のキーは gu / choki / pa / " + BattleIntro.EvenKey + " にしてください（" + pair.Key + "）。", path);
+                }
+
+                map[pair.Key] = JsonFields.StringList(intro, pair.Key, path);
+            }
+
+            return map;
         }
 
         public static DialogueDef Dialogue(JsonValue json, string path)
