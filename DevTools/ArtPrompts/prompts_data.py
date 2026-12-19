@@ -377,7 +377,7 @@ CHARACTERS = [
         note="",
     ),
     dict(
-        id="champion", name="RSPチャンピオン", full="（名前は未定）", age=28, role="対戦相手・決勝の王者（4日目の駅前カップに飛び入りしてくる）",
+        id="champion", name="チャンピオン", full="（名前は未定）", age=28, role="対戦相手・決勝の王者（4日目の駅前カップに飛び入りしてくる）",
         color=("黒と金", "#1E1E1E"), point="黒地に金のラインのジャージ。手首に古いテーピング",
         pos="his",
         pose="standing still with arms crossed, looking down at the viewer with calm, cold confidence.",
@@ -1210,7 +1210,7 @@ SCREEN_GROUPS = [
         mob("street_gambler", "ストリートの勝負師", "a sly, grinning street gambler in his 30s, thin and wiry, in round tinted sunglasses and a loud aloha shirt worn open over a tank top, with a toothpick in his mouth and a thin gold chain. A shady, talkative charm, not scary.", "choki", 2),
         mob("street_veteran", "元選手のおじさん", "a big, burly former pro player in his 50s, broad-shouldered, with a gray crew cut and a thick neck, in an old, faded plain navy team jacket with no marks or lettering, his fingers wrapped in white tape.", "gu", 3),
         mob("street_hustler", "賭けジャンブレの猛者", "a wild-looking, intimidating hustler in his 30s, medium build, with long, unkempt dark-brown hair tied back in a loose low ponytail, stubble, and a wide, fearless grin with sharp, gleaming eyes. A dark-red embroidered souvenir jacket with an original white crane design on the back, worn open over a plain white T-shirt, baggy black pants, and wooden geta sandals. A thick wad of play money sticking out of his jacket pocket. Not sleek or stylish: rough and dangerous.", "pa", 3,
-            note="RSPチャンピオン（オールバック・黒と金のジャージ・静かでクール）と似ないように、長髪をしばった荒っぽい見た目と赤いスカジャンにした"),
+            note="チャンピオン（オールバック・黒と金のジャージ・静かでクール）と似ないように、長髪をしばった荒っぽい見た目と赤いスカジャンにした"),
         mob("street_oldman", "謎の老人", "a tiny, mysterious old man, about as short as the kid, with a long white beard and bushy eyebrows, in a plain gray yukata and wooden sandals, leaning on a cane with one hand, eyes closed and smiling calmly.", "choki", 3,
             note="ちびキャラが無くても、通常の立ち絵があればそれが出る"),
     ]),
@@ -1420,7 +1420,7 @@ SCREEN_GROUPS = [
                "crowd of locals turns in shock. Beside the stage, a cheerful young streamer with fluffy orange-brown "
                "hair, two colorful hair clips and an orange apron holds a microphone, mouth wide open in surprise. In "
                "the foreground, seen from behind, the hero and " + FRIEND + " freeze.",
-               kind="cg", attach="RSPチャンピオンの立ち絵（champion_normal）",
+               kind="cg", attach="チャンピオンの立ち絵（champion_normal）",
                note="ev_cup_champion。司会はしゃる。ここで負けて「決勝であいつに勝つ」が目標になる。ファイル名：Backgrounds/cg_champion_cup.png"),
         screen("cg_prince_entrance", "ジャン王子の入場（本戦1回戦）",
                "A big indoor tournament arena. Pink smoke and spotlights; the dazzling prince character from the attached "

@@ -122,7 +122,7 @@
   },
   {
     "id": "en_champion",
-    "name": "RSPチャンピオン",
+    "name": "チャンピオン",
     "maxHp": 380,
     "hands": {
       "gu": {

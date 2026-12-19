@@ -28,7 +28,7 @@
 | フライ | 赤 | レーシングジャケットと、くるくる回す車のキー |
 | ワフワフさん | くすんだ茶色 | 少し古びて毛玉だらけの、たぬきの着ぐるみ。子どもにだけ配る赤い風船 |
 | ヤンキー | 赤紫 | きっちり固めたリーゼント |
-| RSPチャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
+| チャンピオン | 黒と金 | 黒地に金のラインのジャージ。手首に古いテーピング |
 | 宇宙人 | 青白い光 | たくさんの触手のうち3本の先が、グー・チョキ・パーの形の小さな手になっている |
 | あき | カーキ | 付箋だらけのボロボロのノート（ジャンブレのデータ帳） |
 | エドガー | ネオングリーンとさび色 | ネオングリーンのモヒカンと、両腕にじゃらじゃら巻いた分解途中のスマートウォッチ |
@@ -711,7 +711,7 @@ No text, letters, or kanji anywhere, including on clothing and accessories. No r
 Make a chibi version of this same character: about 2.5 heads tall, cute super-deformed proportions, keeping the same pompadour, the toothpick, and the open purple jacket. Energetic pose thrusting his clenched fist forward, as if throwing "rock" in rock-paper-scissors. Same clean lineart and flat cel shading. Plain white background.
 ```
 
-#### RSPチャンピオン（（名前は未定）・28）
+#### チャンピオン（（名前は未定）・28）
 
 - 対戦相手・決勝の王者（4日目の駅前カップに飛び入りしてくる）
 - イメージカラー：黒と金
@@ -1476,7 +1476,7 @@ Make another chibi character for the same rock-paper-scissors battle game, in ex
 Make another chibi character for the same rock-paper-scissors battle game, in exactly the same art style as the attached chibis: the same head size, line weight, flat cel shading and colors, about 2.5 heads tall, full body, plain white background. No text, letters, numbers or logos anywhere, not even on clothes. The character: a wild-looking, intimidating hustler in his 30s, medium build, with long, unkempt dark-brown hair tied back in a loose low ponytail, stubble, and a wide, fearless grin with sharp, gleaming eyes. A dark-red embroidered souvenir jacket with an original white crane design on the back, worn open over a plain white T-shirt, baggy black pants, and wooden geta sandals. A thick wad of play money sticking out of his jacket pocket. Not sleek or stylish: rough and dangerous. A calm, composed but intimidating stance with a strong presence, thrusting their open palm forward, as if throwing "paper" in rock-paper-scissors.
 ```
 
-ファイル名：Characters/street_hustler/street_hustler_chibi.png。RSPチャンピオン（オールバック・黒と金のジャージ・静かでクール）と似ないように、長髪をしばった荒っぽい見た目と赤いスカジャンにした
+ファイル名：Characters/street_hustler/street_hustler_chibi.png。チャンピオン（オールバック・黒と金のジャージ・静かでクール）と似ないように、長髪をしばった荒っぽい見た目と赤いスカジャンにした
 
 ##### 謎の老人
 
@@ -1739,7 +1739,7 @@ ev_alien_invasion。小山社長に勝ったあと、峠で見る（前の案の
 
 ##### 駅前カップに王者が飛び入り（4日目）
 
-貼るもの：RSPチャンピオンの立ち絵（champion_normal）
+貼るもの：チャンピオンの立ち絵（champion_normal）
 
 ```
 A breathtaking key frame from a high-budget theatrical anime film, used as an event illustration in a modern Japanese dating sim. A highly detailed, painterly background with rich, realistic lighting and atmosphere: volumetric light, soft bloom, light particles in the air, reflections, gentle depth of field and cinematic color grading. The characters are drawn in the same clean anime style as the attached images and stay faithful to their designs (same face, hair, outfit and colors), with large expressive eyes, fine lineart and soft cel shading with delicate highlights. An emotional, story-telling composition with one clear focal point, like the single most memorable shot of a movie. Whenever the hero appears, draw him as the hero (the player character): a cool, handsome young man with jet-black hair whose long bangs completely hide his eyes, in an open dark navy short-sleeved shirt (short sleeves, never long or rolled-up sleeves) over a white T-shirt and black pants; never show his eyes. Keep the bottom quarter of the picture calm and simple, because a dialogue box will be placed there. No text, letters, logos, watermarks or user interface anywhere. 16:9 widescreen. Camera and perspective: use a natural, believable camera like a real film shot, at about eye level unless the scene says otherwise, with one consistent perspective for the whole picture. Tables, counters, machines, seats and walls must face a sensible direction and line up with each other and with the people using them; nothing may look tilted, warped or floating. Hands really touch what they hold or press. Show only what the scene needs: leave out extra props and furniture that are not mentioned, and keep the main characters large and clear. Body shape: keep each character's figure and proportions exactly as in the attached character images, including height, slimness and bust size; do not make the bust bigger or smaller than in the attached image.

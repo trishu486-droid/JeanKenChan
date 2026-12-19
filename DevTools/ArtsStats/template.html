@@ -325,7 +325,7 @@ const cc=c=>`<article class="ccard${c.now?"":" plan"}" data-id="${c.id}"><span c
 const SN={aki:"あき",shal:"しゃる",fly:"フライ",wafuwafu:"ワフワフさん",edgar:"エドガー"};
 const evoIds=new Set(C.evolve.flat());
 const side=Object.keys(SN).flatMap(k=>C.list.filter(c=>c.g===k));
-const EN={en_yankee:"ヤンキー",en_champion:"RSPチャンピオン",en_alien:"宇宙人",en_koyama:"小山 昴",en_prince:"ジャン王子",en_kazumi:"数見",en_otaku:"厄介オタ",en_master:"ご主人様"};
+const EN={en_yankee:"ヤンキー",en_champion:"チャンピオン",en_alien:"宇宙人",en_koyama:"小山 昴",en_prince:"ジャン王子",en_kazumi:"数見",en_otaku:"厄介オタ",en_master:"ご主人様"};
 const enemy=Object.keys(EN).flatMap(k=>C.list.filter(c=>c.g===k));
 const common=C.list.filter(c=>!evoIds.has(c.id)&&!SN[c.g]&&!EN[c.g]);
 const enemyHtml=`<h3>敵だけのチャーム（ストーリーでは手に入らない。何周もして条件を満たすと、アカウントで手に入る。オンラインで使える）</h3><div class="cgrid">${enemy.map(c=>cc(c).replace('<h4>',`<span class="tg">${esc2(EN[c.g])}</span><h4>`)).join("")}</div>`;

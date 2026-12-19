@@ -1,4 +1,4 @@
-# RSPチャンピオンの立ち絵の作り直し（Codex 用の仕事表）
+# チャンピオンの立ち絵の作り直し（Codex 用の仕事表）
 
 このファイルは `python3 DevTools/ArtPrompts/char_jobs.py` が作る。手で直さない。全体の一覧は [README.md](README.md)。
 

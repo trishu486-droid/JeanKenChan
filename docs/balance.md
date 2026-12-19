@@ -131,7 +131,7 @@ dotnet run --project DevTools/Prototype -- --playstyle all --summers 40
 **要確認**: 育成全振りでも5割を切る。裏ボスとしては妥当とも言えるが、きつすぎるなら
 `enemies.json` の `en_alien` を弱くする（HP 520 / 攻撃 28 が現在値）。
 
-### 決勝（RSPチャンピオン・60日目）
+### 決勝（チャンピオン・60日目）
 
 | 育成 | 勝率 |
 |---|---|
